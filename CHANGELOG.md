@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Advents-Erinnerung ohne Umweg** (2026-11-28, PR #332): Wer in der
+  Spielhalle Mitteilungen erlaubt hat, bekommt die Erinnerung ans
+  Adventstürchen um 18 Uhr jetzt schon ab dem 1. Dezember, ohne vorher den
+  Kalender öffnen oder etwas einstellen zu müssen.
 - **Hinter jedem Türchen eine Überraschung** (2026-11-28, PR #331): Der
   Adventskalender verschenkt nicht mehr fast jeden Tag Coins, sondern jeden
   Tag etwas anderes. Mal regnet es 15 Sekunden lang Coins, Sternschnuppen

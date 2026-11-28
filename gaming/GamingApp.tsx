@@ -32,7 +32,7 @@ import { MINI_GAMES, MiniGameDialog, MiniGameId } from './components/MiniGames';
 import { HallOfFame } from './components/HallOfFame';
 import { BoardGame, formatScore, MiniBoardGame } from './lib/highscores';
 import { RivalNews, markRivalsSeen, unseenRivalNews } from './lib/rivals';
-import { challengeMade, rivalNotesWanted } from '../lib/push';
+import { adventHello, challengeMade, rivalNotesWanted } from '../lib/push';
 import { BackToZeitreise } from './components/BackToZeitreise';
 import { CounterCorner, emuPlayId, miniPlayId, PlayCorner, PlayZone, withRecent } from './components/PlayZone';
 import { LegendCorner } from './components/LegendCorner';
@@ -905,6 +905,11 @@ export const GamingApp: React.FC = () => {
 
   // Attract mode: a minute without input in the hall and the covers run by.
   const [attract, setAttract] = useState(false);
+  // The advent reminder is on by default: tell the server early (before
+  // December 1), not only when the calendar is first opened.
+  useEffect(() => {
+    if (screen === 'hub') adventHello();
+  }, [screen]);
   // The advent calendar's sleigh bell coins.
   useEffect(() => {
     chip.bells = effectOn('bells', state);
