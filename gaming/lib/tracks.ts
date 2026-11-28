@@ -5,7 +5,7 @@
 
 import { tr } from '../../lib/i18n';
 
-export type TrackId = 'quest' | 'c64' | 'turbo' | 'dungeon' | 'beach' | 'space' | 'boss' | 'night' | 'castle';
+export type TrackId = 'quest' | 'c64' | 'turbo' | 'dungeon' | 'beach' | 'space' | 'boss' | 'night' | 'castle' | 'xmas';
 
 export interface StepTrack {
   bpm: number;
@@ -229,6 +229,33 @@ const CASTLE: StepTrack = {
   hats: 'sparse',
 };
 
+/** Root and fifth in turn: the oom-pah of a sleigh ride. */
+const oompah = (root: string, fifth: string) => [root, '-', fifth, '-', root, '-', fifth, '-'];
+
+// "Jingle Bells" (James Lord Pierpont, 1857, public domain): the chorus, for
+// the advent calendar's door 13 (advent.ts).
+// prettier-ignore
+const XMAS: StepTrack = {
+  bpm: 150,
+  lead: [
+    'E5','E5','E5','=','E5','E5','E5','=',  'E5','G5','C5','D5','E5','=','=','-',
+    'F5','F5','F5','F5','F5','E5','E5','E5', 'E5','D5','D5','E5','D5','=','G5','-',
+    'E5','E5','E5','=','E5','E5','E5','=',  'E5','G5','C5','D5','E5','=','=','-',
+    'F5','F5','F5','F5','F5','E5','E5','E5', 'G5','G5','F5','D5','C5','=','=','-',
+  ],
+  bass: [
+    ...oompah('C3','G2'), ...oompah('C3','G2'), ...oompah('F2','C3'), ...oompah('G2','D3'),
+    ...oompah('C3','G2'), ...oompah('C3','G2'), ...oompah('F2','C3'), ...oompah('G2','C3'),
+  ],
+  chords: [
+    ['C4','E4','G4'], ['C4','E4','G4'], ['F4','A4','C5'], ['G3','B3','D4'],
+    ['C4','E4','G4'], ['C4','E4','G4'], ['F4','A4','C5'], ['C4','E4','G4'],
+  ],
+  leadWave: 'square', leadGain: 0.07,
+  bassWave: 'triangle', bassGain: 0.2,
+  hats: 'all',
+};
+
 export const TRACKS: Track[] = [
   { id: 'quest', label: tr('ADVENTURE', 'ABENTEUER'), text: tr('The classic hub melody in A minor.', 'Die klassische Hub-Melodie in a-Moll.'), steps: QUEST },
   { id: 'c64', label: 'C64', text: tr('The theme song in the style of the Commodore 64 sound chip.', 'Der Titelsong im Stil des Commodore-64-Soundchips.'), steps: null },
@@ -240,6 +267,8 @@ export const TRACKS: Track[] = [
   { id: 'boss', label: tr('BOSS FIGHT', 'BOSSKAMPF'), text: tr('Frantic and dramatic, for the final boss.', 'Hektisch und dramatisch, für den Endgegner.'), steps: BOSS },
   { id: 'night', label: tr('NIGHT DRIVE', 'NACHTFAHRT'), text: tr('A drive through neon city at night.', 'Eine Fahrt durch die Neonstadt bei Nacht.'), steps: NIGHT },
   { id: 'castle', label: tr('CASTLE', 'SCHLOSS'), text: tr('Stately and a bit spooky, for the last castle.', 'Feierlich und ein bisschen gruselig, fürs letzte Schloss.'), steps: CASTLE },
+  // From the advent calendar (advent.ts, door 13).
+  { id: 'xmas', label: 'JINGLE BELLS', text: tr('Jingle Bells on the sound chip.', 'Jingle Bells auf dem Soundchip.'), steps: XMAS },
 ];
 
 export const isTrackId = (v: unknown): v is TrackId => TRACKS.some((t) => t.id === v);

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { activeQuests, duelGame, effectOn, freshLog, PRIZES, streakReward, today } from '../lib/quests';
+import { ADVENT_PRIZES } from '../lib/advent';
 import { Entry, fetchDayBoard, fetchWeekBoard, formatScore } from '../lib/highscores';
 import { CHALLENGE_REWARD, dailyChallenge, todaysLog } from '../lib/challenge';
 import { MINI_GAMES, MiniGameId } from './MiniGames';
@@ -256,6 +257,27 @@ export const QuestBoard: React.FC<{
             );
           })}
         </div>
+        {/* The advent calendar's presents (lib/advent.ts): never for sale, switched here once owned. */}
+        {ADVENT_PRIZES.some((p) => state.owned.includes(p.id)) && (
+          <>
+            <h4 className="pixel-font advent-prizes-title">{tr('🎄 ADVENT PRESENTS', '🎄 ADVENTSGESCHENKE')}</h4>
+            <div className="prize-list">
+              {ADVENT_PRIZES.filter((p) => state.owned.includes(p.id)).map((p) => {
+                const inUse = p.kind === 'palette' ? state.palette === p.id : p.kind === 'track' ? state.track === p.id : effectOn(p.id, state);
+                return (
+                  <div key={p.id} className="prize owned advent-prize">
+                    <span className="pixel-font prize-kind">{p.kind === 'palette' ? 'DESIGN' : p.kind === 'track' ? tr('MUSIC', 'MUSIK') : tr('EFFECT', 'EFFEKT')}</span>
+                    <span className="pixel-font prize-name">{p.label}</span>
+                    <span className="prize-text">{p.text}</span>
+                    <button className="px-btn" aria-pressed={inUse} onClick={() => onUse(p.id)} disabled={p.kind !== 'effect' && inUse} data-nav>
+                      {p.kind === 'effect' ? (inUse ? tr('ON', 'AN') : tr('OFF', 'AUS')) : inUse ? tr('ACTIVE', 'AKTIV') : tr('USE', 'BENUTZEN')}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
       </section>
     </div>
   );

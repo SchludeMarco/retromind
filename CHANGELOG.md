@@ -7,6 +7,18 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Adventskalender in der Spielhalle** (2026-11-28, PR #330): Vom
+  1. Dezember an steht oben rechts unter dem Preis-Knopf ein Tannenbaum. Er
+  öffnet einen Adventskalender mit 24 Türchen und jeden Tag einem neuen
+  Geschenk. Das Türchen des Tages leuchtet, spätere bleiben zu, verpasste
+  kann man bis zum 6. Januar nachholen. Meist liegen Coins drin, dazu
+  Geschenke, die es nur im Kalender gibt: Schneefall über der Halle am
+  Nikolaustag, Jingle Bells als Hallenmusik am 13. und ein
+  Weihnachts-Design am 20. Am 24. öffnet man das große Türchen: 150 Coins,
+  eine Weihnachtsmütze auf dem Logo und die Trophäe „Frohe Weihnachten!“.
+  Wer alle 24 öffnet, wird „Adventsprofi“. Vom 1. bis 24. Dezember kommt um
+  18 Uhr eine Erinnerung, wenn das Türchen noch zu ist (abschaltbar im
+  Kalender und in den Einstellungen).
 - **Begrüßung ohne „Player One“** (2026-11-28, PR #329): Die Begrüßung in
   der Halle sprach erst mit deinen Buchstaben an und dann mit „Player One“.
   Jetzt heißt es „Willkommen zurück, LIQ! Die Automaten sind warmgelaufen.

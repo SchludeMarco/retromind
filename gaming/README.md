@@ -91,6 +91,19 @@ zeigen dürfen.
 
 ### In der Halle
 
+- **Adventskalender** – vom 1. Dezember bis 6. Januar ein Tannenbaum oben
+  rechts (unter dem Preis-Knopf, mit rotem Punkt und „Tür X“, solange das
+  Türchen des Tages zu ist). 24 Türchen in gemischter Reihenfolge, Nr. 24
+  groß; verpasste lassen sich nachholen. Geschenke: meist 15–25 Coins, am 6.
+  Schneefall (Effekt), am 13. „Jingle Bells“ (Hallenmusik, gemeinfrei), am
+  20. Design „Weihnachten“, am 24. 150 Coins + Weihnachtsmütze auf dem Logo
+  (Effekt) + Trophäe „Frohe Weihnachten!“; alle 24 → „Adventsprofi“. Die
+  Kalender-Preise stehen nach dem Öffnen unter „Adventsgeschenke“ am
+  Preis-Tresen. Erinnerung 1.–24.12. um 18 Uhr (Push-Thema `advent`, läuft
+  im Challenge-Cron mit, standardmäßig an, Glocke im Kalender). Logik in
+  [`lib/advent.ts`](lib/advent.ts), Kalender in
+  [`components/AdventCalendar.tsx`](components/AdventCalendar.tsx), Stand
+  in `advent` im Spielstand (synchronisiert).
 - **Endgegner des Tages** – unter der Tages-Challenge in „Zocken“ jeden Tag
   ein Boss (Glitch-König, Mecha-Kong, Pixel-Hexe, Dr. Bit im Wechsel,
   sonntags der Arcade-Overlord mit 4 Runden, höheren Zielen und doppelten

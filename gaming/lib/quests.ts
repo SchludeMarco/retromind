@@ -1,4 +1,5 @@
 import { tr } from '../../lib/i18n';
+import { ADVENT_PRIZES } from './advent';
 
 // Quests and the prize counter: every day three small tasks in the hall and
 // one bigger one per week. Each finished quest pays tokens (Spielmarken),
@@ -145,7 +146,10 @@ export const effectOn = (id: string, s: { owned: string[]; partyLogo: boolean; e
   s.owned.includes(id) && (id === 'party' ? s.partyLogo : (s.effects ?? []).includes(id));
 
 /** Designs and tunes that are only available from the prize counter. */
-export const PRIZE_IDS = new Set(PRIZES.map((p) => p.id));
+// The advent calendar's own prizes (advent.ts): never for sale, but owned like the others.
+/** Every prize there is: the counter's and the advent calendar's. */
+export const ALL_PRIZES: Prize[] = [...PRIZES, ...ADVENT_PRIZES];
+export const PRIZE_IDS = new Set(ALL_PRIZES.map((p) => p.id));
 export const isOwned = (id: string, owned: string[]) => !PRIZE_IDS.has(id) || owned.includes(id);
 
 // --- Streak (tester feedback, 2026-10-18: a reason to come back tomorrow) ---

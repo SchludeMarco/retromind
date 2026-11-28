@@ -17,6 +17,7 @@
 // POST /api/highscores {prefs: {on, rivals, chat, room} | null} → notification settings for all
 //      devices of this guest (api/_push.js)
 // POST /api/highscores {challengeWon: "YYYY-MM-DD"} → no challenge reminder for me that day
+// POST /api/highscores {adventOpened: "YYYY-12-DD"} → no advent reminder for me that day
 // GET  /api/highscores?likes=1          → { likes: {game: count}, mine: [game] }: who likes which game
 // POST /api/highscores {like: game, on}  → like or unlike a game (one like per guest) → { count, liked };
 //      game is a mini game or "g:<id>" for a game of the catalog (the Hall of Fame show, game pages)
@@ -34,7 +35,7 @@
 
 import { readJsonBody } from "./_admin.js";
 import { readCookie } from "./_guests.js";
-import { challengeWon, playerOf, sendChallengeReminders, sendPush, setPrefs, setPush, vapidKeys } from "./_push.js";
+import { adventOpened, challengeWon, playerOf, sendAdventReminders, sendChallengeReminders, sendPush, setPrefs, setPush, vapidKeys } from "./_push.js";
 import chatHandler from "./_chat.js";
 
 // Highest believable score per game, so a typo in a hand-made request
@@ -220,7 +221,13 @@ async function cron(req, res) {
   if (!ok) return res.status(401).json({ error: "cron_only" });
   if (!configured()) return res.status(200).json({ sent: 0, ready: false });
   try {
-    return res.status(200).json(await sendChallengeReminders());
+    const challenge = await sendChallengeReminders();
+    // The advent calendar reminder rides along (Dec 1–24, 18:00 in Germany).
+    const advent = await sendAdventReminders().catch((e) => {
+      console.error("advent cron:", e?.message || e);
+      return { advent: 0 };
+    });
+    return res.status(200).json({ ...challenge, ...advent });
   } catch (e) {
     console.error("challenge cron:", e?.message || e);
     return res.status(200).json({ sent: 0, ok: false });
@@ -242,7 +249,7 @@ export default async function handler(req, res) {
     if (req.query?.likes) return res.status(200).json({ likes: {}, mine: [], ready: false });
     if (req.query?.tops) return res.status(200).json({ tops: {}, ready: false });
     if (req.method === "POST" && "like" in body) return res.status(200).json({ ok: false, ready: false });
-    if (req.method === "POST" && ("push" in body || "prefs" in body || "challengeWon" in body)) return res.status(200).json({ ok: false });
+    if (req.method === "POST" && ("push" in body || "prefs" in body || "challengeWon" in body || "adventOpened" in body)) return res.status(200).json({ ok: false });
   }
   const me = configured() ? await playerId(req) : null;
 
@@ -301,6 +308,10 @@ export default async function handler(req, res) {
     if (req.method === "POST" && "challengeWon" in body) {
       if (!me) return res.status(200).json({ ok: false });
       return res.status(200).json(await challengeWon(me, body.challengeWon));
+    }
+    if (req.method === "POST" && "adventOpened" in body) {
+      if (!me) return res.status(200).json({ ok: false });
+      return res.status(200).json(await adventOpened(me, body.adventOpened));
     }
     if (req.method === "POST" && "prefs" in body) {
       if (!me) return res.status(200).json({ ok: false });
