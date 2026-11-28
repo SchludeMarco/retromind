@@ -51,8 +51,8 @@ import { FitMarquee } from '../components/FitMarquee';
 import { FavoriteHeart } from '../components/FavoriteSongs';
 import { QuestBoard } from './components/QuestBoard';
 import { ActiveQuest, ALL_PRIZES, effectOn, PRIZES, today } from './lib/quests';
-import { AdventCalendar, SantaHat } from './components/AdventCalendar';
-import { adventLog, adventSeason } from './lib/advent';
+import { AdventCalendar, HiddenPresent, SantaHat } from './components/AdventCalendar';
+import { ADVENT_GIFTS, ADVENT_PRIZES, adventLog, adventSeason, huntSpot, openHunts } from './lib/advent';
 import { CHALLENGE_REWARD, dailyChallenge, RESULT_EVENT, todaysLog } from './lib/challenge';
 import { asksMeaningOfLife, cheatFor, Egg } from './lib/eggs';
 import { toggleMuted, useMuted, withMuteParam } from '../lib/mute';
@@ -176,7 +176,7 @@ export const GamingApp: React.FC = () => {
   // The daily streak is counted at start but announced once the player is in the hall.
   const [streakNews, setStreakNews] = useState<{ days: number; coins: number; forgiven: boolean } | null>(null);
   const onStreak = useCallback((days: number, coins: number, forgiven: boolean) => setStreakNews({ days, coins, forgiven }), []);
-  const { state, discover, toggleIn, unlock, set, track, buy, findEgg, earn, challengeResult, bossRound, bossContinue, bossFirst, bossEntered, openDoor } = useArcadeState(onAchievement, onQuest, onEgg, onStreak);
+  const { state, discover, toggleIn, unlock, set, track, buy, findEgg, earn, challengeResult, bossRound, bossContinue, bossFirst, bossEntered, openDoor, adventReward } = useArcadeState(onAchievement, onQuest, onEgg, onStreak);
   const cloud = useCloudSync();
   // The daily challenge (Marco, 2026-10-21): every finished mini game reports its result (minigames/shared Done).
   useEffect(() => {
@@ -845,7 +845,10 @@ export const GamingApp: React.FC = () => {
       }}
       data-nav
     >
-      <BossSprite boss={boss} size={4} className="boss-card-sprite" />
+      <span className="boss-sprite-wrap">
+        <BossSprite boss={boss} size={4} className="boss-card-sprite" />
+        {effectOn('bosshat', state) && <SantaHat className="boss-hat small" />}
+      </span>
       <span className="boss-card-text">
         <span className="pixel-font boss-card-kicker">
           {boss.super ? tr('☠ SUNDAY FINAL BOSS', '☠ SONNTAGS-ENDBOSS') : tr('☠ BOSS OF THE DAY', '☠ ENDGEGNER DES TAGES')}
@@ -902,6 +905,10 @@ export const GamingApp: React.FC = () => {
 
   // Attract mode: a minute without input in the hall and the covers run by.
   const [attract, setAttract] = useState(false);
+  // The advent calendar's sleigh bell coins.
+  useEffect(() => {
+    chip.bells = effectOn('bells', state);
+  }, [state.owned, state.effects]); // eslint-disable-line react-hooks/exhaustive-deps
   // An area's picture the first time it opens; the Hall of Fame and the boss have theirs too.
   useEffect(() => {
     if (screen !== 'hub' || posters.open) return;
@@ -927,7 +934,7 @@ export const GamingApp: React.FC = () => {
 
   return (
     <div
-      className={`arcade${rainbow ? ' rainbow' : ''}${flicker ? ' flicker' : ''}${effectOn('party', state) ? ' party' : ''}${effectOn('crt', state) ? ' fx-crt' : ''}${effectOn('cursor', state) ? ' fx-cursor' : ''}${effectOn('vip', state) ? ' fx-vip' : ''}${effectOn('snow', state) ? ' fx-snow' : ''}${effectOn('santa', state) ? ' fx-santa' : ''}`}
+      className={`arcade${rainbow ? ' rainbow' : ''}${flicker ? ' flicker' : ''}${effectOn('party', state) ? ' party' : ''}${effectOn('crt', state) ? ' fx-crt' : ''}${effectOn('cursor', state) ? ' fx-cursor' : ''}${effectOn('vip', state) ? ' fx-vip' : ''}${effectOn('snow', state) ? ' fx-snow' : ''}${effectOn('santa', state) ? ' fx-santa' : ''}${effectOn('goldsnow', state) ? ' fx-goldsnow' : ''}`}
       data-palette={state.palette}
     >
       <div className="stars" aria-hidden="true" />
@@ -972,7 +979,45 @@ export const GamingApp: React.FC = () => {
           }}
         />
       ) : (
+        <>
+        {effectOn('lights', state) && (
+          <div className="xmas-lights" aria-hidden="true">
+            {Array.from({ length: 24 }, (_, i) => (
+              <span key={i} />
+            ))}
+          </div>
+        )}
+        {effectOn('sleigh', state) && (
+          <div className="xmas-sleigh" aria-hidden="true">
+            🦌🦌🦌🛷
+          </div>
+        )}
         <main className="hub">
+          {/* An elf's lost present (advent hunt doors), in its area of the hall. */}
+          {season &&
+            advent &&
+            openHunts(advent)
+              .filter((d) => {
+                const g = ADVENT_GIFTS[d - 1];
+                return g.kind === 'hunt' && g.view === view && !selected;
+              })
+              .map((d) => {
+                const g = ADVENT_GIFTS[d - 1];
+                const spot = huntSpot(advent.year, d);
+                return (
+                  <HiddenPresent
+                    key={d}
+                    top={spot.top}
+                    left={spot.left}
+                    onFind={() => {
+                      const paid = adventReward(d, g.kind === 'hunt' ? g.coins : 0);
+                      if (!paid) return;
+                      chip.play('powerup');
+                      showToast(tr(`FOUND IT! +${paid} COINS`, `GEFUNDEN! +${paid} COINS`), tr('The elf says thank you. Merry Christmas!', 'Der Wichtel sagt danke. Frohe Weihnachten!'), '🎁');
+                    }}
+                  />
+                );
+              })}
           <header className="hud pixel-font">
             {/* Way back to the Zeitreise, right above the logo, for everyone (Marco, 2026-11-25). */}
             <div className="brand-wrap">
@@ -1389,6 +1434,7 @@ export const GamingApp: React.FC = () => {
             <a href={IMPRINT_URL}>{tr('Legal notice', 'Impressum')}</a>
           </footer>
         </main>
+        </>
       )}
 
       {/* The fun-fact ticker, pinned just above the dock (Marco, 2026-10-18). */}
@@ -1691,11 +1737,36 @@ export const GamingApp: React.FC = () => {
         <AdventCalendar
           log={advent}
           upTo={season.upTo}
+          stats={{
+            initials: getInitials(),
+            discovered: state.discovered.length,
+            trophies: state.achievements.length,
+            bestStreak: state.streak?.best ?? 0,
+            bosses: state.boss?.wins ?? 0,
+            doors: advent.opened.length,
+          }}
+          jokers={state.bossJokers ?? 0}
           onOpen={(door) => {
             const gift = openDoor(door);
-            if (gift?.prize === 'xmas') set('track', 'xmas');
-            if (gift?.prize === 'xmasdesign') set('palette', 'xmasdesign');
+            // New music and designs start playing and showing right away.
+            if (gift?.kind === 'prize') {
+              const p = ADVENT_PRIZES.find((x) => x.id === gift.prize);
+              if (p?.kind === 'track') set('track', p.id as never);
+              if (p?.kind === 'palette') set('palette', p.id as never);
+            }
             return gift;
+          }}
+          onReward={(door, coins) => {
+            const paid = adventReward(door, coins);
+            if (paid) chip.play('coin');
+            return paid;
+          }}
+          onGoHunt={(door) => {
+            const gift = ADVENT_GIFTS[door - 1];
+            if (gift.kind !== 'hunt') return;
+            setAdventOpen(false);
+            setView(gift.view);
+            showToast(tr('THE HUNT IS ON!', 'DIE SUCHE BEGINNT!'), tr('The present is hiding somewhere in this area. Scroll and look closely!', 'Das Geschenk versteckt sich irgendwo in diesem Bereich. Scroll und schau genau hin!'), '🔍');
           }}
           onClose={() => {
             chip.play('back');
@@ -1711,6 +1782,8 @@ export const GamingApp: React.FC = () => {
           reducedMotion={reducedMotion}
           onRound={bossRound}
           onContinue={bossContinue}
+          jokers={state.bossJokers ?? 0}
+          hat={effectOn('bosshat', state)}
           onFirst={bossFirst}
           onEntered={bossEntered}
           onClose={() => {

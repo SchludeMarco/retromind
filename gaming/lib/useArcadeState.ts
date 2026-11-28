@@ -5,7 +5,7 @@ import { DEFAULT_TRACK, TrackId, isTrackId } from './tracks';
 import { ActiveQuest, activeQuests, freshLog, PRIZES, QuestEvent, QuestLog, record, Streak, visitStreak } from './quests';
 import { Egg, EGGS } from './eggs';
 import { CHALLENGE_REWARD, ChallengeLog, recordChallenge } from './challenge';
-import { ADVENT_GIFTS, AdventLog, adventLog, adventSeason } from './advent';
+import { ADVENT_GIFTS, ADVENT_PRIZES, AdventLog, adventLog, adventSeason } from './advent';
 import { bossOfDay, BossLog, continued, CONTINUE_COST, coinsFor, BOSS_COINS, playRound, todaysBoss } from './boss';
 import { BoardGame } from './highscores';
 import { tr } from '../../lib/i18n';
@@ -13,7 +13,7 @@ import { tr } from '../../lib/i18n';
 // Everything the Gaming edition remembers between visits, in localStorage
 // only (separate key from the main RetroMind journey).
 
-export type Palette = 'modul' | 'arcade' | 'gameboy' | 'amber' | 'vapor' | 'virtualboy' | 'commodore' | 'matrix' | 'outrun' | 'famicom' | 'xmasdesign';
+export type Palette = 'modul' | 'arcade' | 'gameboy' | 'amber' | 'vapor' | 'virtualboy' | 'commodore' | 'matrix' | 'outrun' | 'famicom' | 'xmasdesign' | 'gingerbread';
 
 export type MusicSource = 'spotify' | 'chip';
 const isMusicSource = (v: unknown): v is MusicSource => v === 'spotify' || v === 'chip';
@@ -55,6 +55,8 @@ export interface ArcadeState {
   challenge?: ChallengeLog;
   /** The advent calendar's opened doors (advent.ts). */
   advent?: AdventLog;
+  /** Free continues against the boss, from the advent calendar. */
+  bossJokers?: number;
   /** Today's fight against the boss of the day (boss.ts), and the bosses beaten in total. */
   boss?: BossLog;
   /** "Selbst zocken": last played first, "emu:<id>" or "mini:<id>" (components/PlayZone.tsx). */
@@ -267,14 +269,17 @@ export function useArcadeState(
     [unlock]
   );
 
-  /** A continue against the boss: all hearts back for Coins; false when they aren't enough. */
-  const bossContinue = useCallback(() => {
+  /** A continue against the boss: all hearts back for Coins, or for an advent joker; false when neither is there. */
+  const bossContinue = useCallback((joker = false) => {
     const s = stateRef.current;
     const log = todaysBoss(s.boss);
-    if (s.tokens < CONTINUE_COST || log.won) return false;
+    if (log.won) return false;
+    if (joker ? (s.bossJokers ?? 0) < 1 : s.tokens < CONTINUE_COST) return false;
     const next = continued(log);
-    stateRef.current = { ...s, boss: next, tokens: s.tokens - CONTINUE_COST };
-    setState((x) => ({ ...x, boss: next, tokens: x.tokens - CONTINUE_COST }));
+    const cost = joker ? 0 : CONTINUE_COST;
+    const jokers = (s.bossJokers ?? 0) - (joker ? 1 : 0);
+    stateRef.current = { ...s, boss: next, tokens: s.tokens - cost, bossJokers: jokers };
+    setState((x) => ({ ...x, boss: next, tokens: x.tokens - cost, bossJokers: jokers }));
     return true;
   }, []);
 
@@ -289,7 +294,7 @@ export function useArcadeState(
     return coins;
   }, []);
 
-  /** Opens an advent door (advent.ts): pays its coins and gives its prize; null when it can't be opened (yet). */
+  /** Opens an advent door (advent.ts) and hands over what's behind it; null when it can't be opened (yet). */
   const openDoor = useCallback(
     (door: number) => {
       const season = adventSeason();
@@ -298,19 +303,37 @@ export function useArcadeState(
       const s = stateRef.current;
       const log = adventLog(s.advent, season.year);
       if (log.opened.includes(door)) return null;
-      const advent = { year: season.year, opened: [...log.opened, door] };
-      const owned = gift.prize && !s.owned.includes(gift.prize) ? [...s.owned, gift.prize] : s.owned;
-      // Effects come switched on, like a bought one.
-      const effects = gift.prize === 'snow' || gift.prize === 'santa' ? [...(s.effects ?? []).filter((e) => e !== gift.prize), gift.prize] : s.effects;
-      const next = { ...s, advent, owned, effects, tokens: s.tokens + gift.coins };
-      stateRef.current = next;
-      setState((x) => ({ ...x, advent, owned, effects, tokens: x.tokens + gift.coins }));
+      const advent = { ...log, opened: [...log.opened, door] };
+      const prizes = gift.kind === 'prize' ? [gift.prize] : gift.kind === 'big' ? gift.prizes : [];
+      const owned = [...s.owned, ...prizes.filter((p) => !s.owned.includes(p))];
+      // Presents that are effects come switched on, like a bought one.
+      const fx = prizes.filter((p) => ADVENT_PRIZES.find((x) => x.id === p)?.kind === 'effect');
+      const effects = fx.length ? [...(s.effects ?? []).filter((e) => !fx.includes(e)), ...fx] : s.effects;
+      const coins = gift.kind === 'big' ? gift.coins : 0;
+      const jokers = (s.bossJokers ?? 0) + (gift.kind === 'joker' ? 1 : 0);
+      const patch = { advent, owned, effects, bossJokers: jokers };
+      stateRef.current = { ...s, ...patch, tokens: s.tokens + coins };
+      setState((x) => ({ ...x, ...patch, tokens: x.tokens + coins }));
       if (door === 24) unlock('advent-24');
       if (advent.opened.length >= 24) unlock('advent-all');
       return gift;
     },
     [unlock]
   );
+
+  /** The surprise behind an opened door was played, found or answered: pays its coins once. */
+  const adventReward = useCallback((door: number, coins: number) => {
+    const season = adventSeason();
+    if (!season) return 0;
+    const s = stateRef.current;
+    const log = adventLog(s.advent, season.year);
+    if (!log.opened.includes(door) || (log.done ?? []).includes(door)) return 0;
+    const advent = { ...log, done: [...(log.done ?? []), door] };
+    const paid = Math.max(0, Math.round(coins));
+    stateRef.current = { ...s, advent, tokens: s.tokens + paid };
+    setState((x) => ({ ...x, advent, tokens: x.tokens + paid }));
+    return paid;
+  }, []);
 
   /** Entered on today's table of boss slayers. */
   const bossEntered = useCallback(() => {
@@ -340,5 +363,5 @@ export function useArcadeState(
     setState((s) => ({ ...s, [key]: value }));
   }, []);
 
-  return { state, discover, toggleIn, unlock, set, track, buy, findEgg, earn, challengeResult, bossRound, bossContinue, bossFirst, bossEntered, openDoor };
+  return { state, discover, toggleIn, unlock, set, track, buy, findEgg, earn, challengeResult, bossRound, bossContinue, bossFirst, bossEntered, openDoor, adventReward };
 }

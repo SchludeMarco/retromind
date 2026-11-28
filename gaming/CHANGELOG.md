@@ -8,6 +8,21 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Hinter jedem Türchen eine Überraschung** (2026-11-28, PR #331): Der
+  Adventskalender verschenkt nicht mehr fast jeden Tag Coins, sondern jeden
+  Tag etwas anderes. Mal regnet es 15 Sekunden lang Coins, Sternschnuppen
+  oder Schneeflocken zum Fangen. Mal hat ein Wichtel ein Geschenk irgendwo
+  in der Halle verloren, das man suchen muss. Dazu kommen Weihnachtsfragen
+  im Quiz und Joker, die gegen den Endgegner ein Gratis-Continue geben.
+  Exklusive Geschenke gibt es nur hier: Lichterkette, Schneefall, Deck the
+  Halls und Jingle Bells als Hallenmusik, das Lebkuchen- und das
+  Weihnachts-Design, Glöckchen-Coins, ein Endgegner mit Weihnachtsmütze und
+  der Rentierschlitten, der ab und zu durch die Halle fliegt. Am 23. kommt
+  eine persönliche Weihnachtskarte. Der 24. beginnt mit einer Weihnachtsshow
+  mit Schlitten vor dem Mond und Feuerwerk, danach gibt es 150 Coins, die
+  Weihnachtsmütze, goldenen Schnee, die Trophäe und den eigenen
+  Jahresrückblick.
+
 - **Adventskalender in der Spielhalle** (2026-11-28, PR #330): Vom
   1. Dezember an steht oben rechts unter dem Preis-Knopf ein Tannenbaum. Er
   öffnet einen Adventskalender mit 24 Türchen und jeden Tag einem neuen

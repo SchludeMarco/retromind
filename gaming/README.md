@@ -94,16 +94,23 @@ zeigen dürfen.
 - **Adventskalender** – vom 1. Dezember bis 6. Januar ein Tannenbaum oben
   rechts (unter dem Preis-Knopf, mit rotem Punkt und „Tür X“, solange das
   Türchen des Tages zu ist). 24 Türchen in gemischter Reihenfolge, Nr. 24
-  groß; verpasste lassen sich nachholen. Geschenke: meist 15–25 Coins, am 6.
-  Schneefall (Effekt), am 13. „Jingle Bells“ (Hallenmusik, gemeinfrei), am
-  20. Design „Weihnachten“, am 24. 150 Coins + Weihnachtsmütze auf dem Logo
-  (Effekt) + Trophäe „Frohe Weihnachten!“; alle 24 → „Adventsprofi“. Die
-  Kalender-Preise stehen nach dem Öffnen unter „Adventsgeschenke“ am
-  Preis-Tresen. Erinnerung 1.–24.12. um 18 Uhr (Push-Thema `advent`, läuft
-  im Challenge-Cron mit, standardmäßig an, Glocke im Kalender). Logik in
+  groß; verpasste lassen sich nachholen. Hinter jedem eine andere
+  Überraschung: Münz-/Sternschnuppen-/Schneeflocken-Regen zum Fangen (15 s,
+  höchstens 40 Coins), ein verstecktes Geschenk in einem Bereich der Halle
+  (Katalog, Zocken, Quests, Legenden; feste Stelle pro Tag), drei
+  Weihnachts-Quizfragen (30 Coins, 5 fürs Mitraten), Joker gegen den
+  Endgegner (Gratis-Continue), exklusive Preise (Lichterkette, Schneefall,
+  Deck the Halls, Lebkuchen-Design, Jingle Bells, Boss mit Mütze,
+  Glöckchen-Coins, Weihnachts-Design, Rentierschlitten), am 23. eine
+  persönliche Weihnachtskarte, am 24. die Weihnachtsshow (Schlitten,
+  Feuerwerk) mit 150 Coins, Weihnachtsmütze, goldenem Schnee, Trophäe und
+  Jahresrückblick; alle 24 → „Adventsprofi“. Offene Mitmach-Türchen tragen
+  ein rotes „!“. Kalender-Preise stehen unter „Adventsgeschenke“ am
+  Preis-Tresen. Erinnerung 1.–24.12. um 18 Uhr (Push-Thema `advent`, im
+  Challenge-Cron, standardmäßig an, Glocke im Kalender). Logik in
   [`lib/advent.ts`](lib/advent.ts), Kalender in
   [`components/AdventCalendar.tsx`](components/AdventCalendar.tsx), Stand
-  in `advent` im Spielstand (synchronisiert).
+  in `advent`/`bossJokers` im Spielstand (synchronisiert).
 - **Endgegner des Tages** – unter der Tages-Challenge in „Zocken“ jeden Tag
   ein Boss (Glitch-König, Mecha-Kong, Pixel-Hexe, Dr. Bit im Wechsel,
   sonntags der Arcade-Overlord mit 4 Runden, höheren Zielen und doppelten

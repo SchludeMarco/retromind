@@ -5,7 +5,7 @@
 
 import { tr } from '../../lib/i18n';
 
-export type TrackId = 'quest' | 'c64' | 'turbo' | 'dungeon' | 'beach' | 'space' | 'boss' | 'night' | 'castle' | 'xmas';
+export type TrackId = 'quest' | 'c64' | 'turbo' | 'dungeon' | 'beach' | 'space' | 'boss' | 'night' | 'castle' | 'xmas' | 'deck';
 
 export interface StepTrack {
   bpm: number;
@@ -256,6 +256,30 @@ const XMAS: StepTrack = {
   hats: 'all',
 };
 
+// "Deck the Halls" (traditional Welsh melody, public domain): for the advent
+// calendar's door 4.
+// prettier-ignore
+const DECK: StepTrack = {
+  bpm: 128,
+  lead: [
+    'G5','=','=','F5','E5','=','D5','=',   'C5','=','D5','=','E5','=','C5','=',
+    'D5','E5','F5','D5','E5','=','=','D5', 'C5','=','B4','=','C5','=','=','-',
+    'G5','=','=','F5','E5','=','D5','=',   'C5','=','D5','=','E5','=','C5','=',
+    'D5','E5','F5','D5','E5','=','=','D5', 'C5','=','B4','=','C5','=','=','-',
+  ],
+  bass: [
+    ...oompah('C3','G2'), ...oompah('C3','G2'), ...oompah('G2','D3'), ...oompah('C3','G2'),
+    ...oompah('C3','G2'), ...oompah('C3','G2'), ...oompah('G2','D3'), ...oompah('C3','G2'),
+  ],
+  chords: [
+    ['C4','E4','G4'], ['C4','E4','G4'], ['G3','B3','D4'], ['C4','E4','G4'],
+    ['C4','E4','G4'], ['F4','A4','C5'], ['G3','B3','D4'], ['C4','E4','G4'],
+  ],
+  leadWave: 'triangle', leadGain: 0.12,
+  bassWave: 'square', bassGain: 0.06,
+  hats: 'offbeat',
+};
+
 export const TRACKS: Track[] = [
   { id: 'quest', label: tr('ADVENTURE', 'ABENTEUER'), text: tr('The classic hub melody in A minor.', 'Die klassische Hub-Melodie in a-Moll.'), steps: QUEST },
   { id: 'c64', label: 'C64', text: tr('The theme song in the style of the Commodore 64 sound chip.', 'Der Titelsong im Stil des Commodore-64-Soundchips.'), steps: null },
@@ -269,6 +293,7 @@ export const TRACKS: Track[] = [
   { id: 'castle', label: tr('CASTLE', 'SCHLOSS'), text: tr('Stately and a bit spooky, for the last castle.', 'Feierlich und ein bisschen gruselig, fürs letzte Schloss.'), steps: CASTLE },
   // From the advent calendar (advent.ts, door 13).
   { id: 'xmas', label: 'JINGLE BELLS', text: tr('Jingle Bells on the sound chip.', 'Jingle Bells auf dem Soundchip.'), steps: XMAS },
+  { id: 'deck', label: 'DECK THE HALLS', text: tr('Deck the Halls on the sound chip. Fa la la la la!', 'Deck the Halls auf dem Soundchip. Fa la la la la!'), steps: DECK },
 ];
 
 export const isTrackId = (v: unknown): v is TrackId => TRACKS.some((t) => t.id === v);
