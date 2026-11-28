@@ -13,7 +13,7 @@ import { getLang } from './i18n';
 //   when today's daily challenge is still open, off unless switched on). They are synced (lib/sync.ts) and stored on the
 //   server once per guest, so they apply to all devices.
 
-export type PushTopic = 'rivals' | 'chat' | 'room' | 'challenge';
+export type PushTopic = 'rivals' | 'chat' | 'room' | 'challenge' | 'advent';
 export type PushState = 'unsupported' | 'install-first' | 'blocked' | 'off' | 'on';
 export interface NotifyPrefs {
   on: boolean;
@@ -21,6 +21,8 @@ export interface NotifyPrefs {
   chat: boolean;
   room: boolean;
   challenge: boolean;
+  /** Gaming, December 1–24: "today's door is waiting" at 18:00 (Marco, 2026-11-28); on unless switched off. */
+  advent: boolean;
   /** When the challenge reminder comes, a full hour in German time (api/_push.js). */
   challengeHour: number;
 }
@@ -33,7 +35,7 @@ const PREFS = 'retromind.notify';
 // #262). Device only (lib/sync.ts); only read to carry the old choice over.
 const OLD_TOPICS = 'retromind.push.topics';
 
-const DEFAULTS: NotifyPrefs = { on: true, rivals: true, chat: true, room: false, challenge: false, challengeHour: 18 };
+const DEFAULTS: NotifyPrefs = { on: true, rivals: true, chat: true, room: false, challenge: false, advent: true, challengeHour: 18 };
 
 function storedPrefs(): NotifyPrefs | null {
   try {
@@ -66,6 +68,26 @@ export function getPrefs(): NotifyPrefs {
 export function challengeMade(day: string) {
   const prefs = storedPrefs();
   if (prefs?.on && prefs.challenge) void tellServer({ challengeWon: day });
+}
+
+/** Tells the server that today's advent door is open, so the evening reminder skips this player. */
+export function adventDoorOpened(day: string) {
+  const prefs = getPrefs();
+  if (prefs.on && prefs.advent) void tellServer({ adventOpened: day });
+}
+
+/**
+ * Settings saved before the advent reminder existed don't have it yet: hand
+ * the default (on) to the server once, so the evening reminder can come.
+ */
+export function adventHello() {
+  try {
+    const raw = localStorage.getItem(PREFS);
+    if (!raw || 'advent' in JSON.parse(raw)) return;
+  } catch {
+    return;
+  }
+  void savePrefs(getPrefs());
 }
 
 /** Whether the "Overtaken!" note may pop up in the arcade (the note stays in the Hall of Fame either way). */
@@ -169,7 +191,7 @@ export function useNotifySettings() {
       setBusy(true);
       try {
         // Switching something on on a device that isn't signed up yet asks the browser right away.
-        const wantsDevice = next.on && (next.rivals || next.chat || next.room || next.challenge);
+        const wantsDevice = next.on && (next.rivals || next.chat || next.room || next.challenge || next.advent);
         if (wantsDevice && device === 'off') setDevice(await deviceOn());
         await savePrefs(next);
       } finally {

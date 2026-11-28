@@ -32,6 +32,7 @@ export const PALETTES: { id: Palette; label: string }[] = [
   { id: 'matrix', label: 'TERMINAL' },
   { id: 'outrun', label: 'OUTRUN' },
   { id: 'famicom', label: 'FAMICOM' },
+  { id: 'xmasdesign', label: tr('CHRISTMAS', 'WEIHNACHTEN') },
 ];
 
 const SYNC_TEXT: Record<Cloud['sync'], string> = {
@@ -464,6 +465,12 @@ const Notifications: React.FC = () => {
         `A reminder around ${n.prefs.challengeHour % 12 || 12} ${n.prefs.challengeHour < 12 ? 'AM' : 'PM'} if you haven’t made today’s challenge yet. Change the time with the bell next to it under Play.`,
         `Gegen ${n.prefs.challengeHour}:00 Uhr eine Erinnerung, wenn du die Challenge des Tages noch nicht geschafft hast. Die Uhrzeit stellst du mit der Glocke daneben unter Zocken um.`
       ),
+    },
+    {
+      id: 'advent',
+      icon: '🎄',
+      label: tr('ADVENT CALENDAR', 'ADVENTSKALENDER'),
+      hint: tr('From December 1 to 24, around 6 PM, when today’s door is still closed.', 'Vom 1. bis 24. Dezember gegen 18 Uhr, wenn das Türchen des Tages noch zu ist.'),
     },
   ];
   const click = (fn: () => unknown) => () => {

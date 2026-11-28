@@ -5,6 +5,7 @@ import { DEFAULT_TRACK, TrackId, isTrackId } from './tracks';
 import { ActiveQuest, activeQuests, freshLog, PRIZES, QuestEvent, QuestLog, record, Streak, visitStreak } from './quests';
 import { Egg, EGGS } from './eggs';
 import { CHALLENGE_REWARD, ChallengeLog, recordChallenge } from './challenge';
+import { ADVENT_GIFTS, AdventLog, adventLog, adventSeason } from './advent';
 import { bossOfDay, BossLog, continued, CONTINUE_COST, coinsFor, BOSS_COINS, playRound, todaysBoss } from './boss';
 import { BoardGame } from './highscores';
 import { tr } from '../../lib/i18n';
@@ -12,7 +13,7 @@ import { tr } from '../../lib/i18n';
 // Everything the Gaming edition remembers between visits, in localStorage
 // only (separate key from the main RetroMind journey).
 
-export type Palette = 'modul' | 'arcade' | 'gameboy' | 'amber' | 'vapor' | 'virtualboy' | 'commodore' | 'matrix' | 'outrun' | 'famicom';
+export type Palette = 'modul' | 'arcade' | 'gameboy' | 'amber' | 'vapor' | 'virtualboy' | 'commodore' | 'matrix' | 'outrun' | 'famicom' | 'xmasdesign';
 
 export type MusicSource = 'spotify' | 'chip';
 const isMusicSource = (v: unknown): v is MusicSource => v === 'spotify' || v === 'chip';
@@ -52,6 +53,8 @@ export interface ArcadeState {
   streak?: Streak;
   /** Today's daily challenge (challenge.ts): best result, made or not, wins in total. */
   challenge?: ChallengeLog;
+  /** The advent calendar's opened doors (advent.ts). */
+  advent?: AdventLog;
   /** Today's fight against the boss of the day (boss.ts), and the bosses beaten in total. */
   boss?: BossLog;
   /** "Selbst zocken": last played first, "emu:<id>" or "mini:<id>" (components/PlayZone.tsx). */
@@ -124,6 +127,8 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'boss-perfect', title: tr('Flawless', 'Makellos'), text: tr('Beat a boss without losing a single heart.', 'Einen Endgegner besiegt, ohne ein einziges Herz zu verlieren.') },
   { id: 'boss-overlord', title: tr('Overthrown', 'Gestürzt'), text: tr('Beat the Arcade Overlord on a Sunday. The hall is yours!', 'Den Arcade-Overlord an einem Sonntag besiegt. Die Halle gehört dir!') },
   { id: 'boss-7', title: tr('Boss Hunter', 'Boss-Jäger'), text: tr('Beat 7 bosses. They fear you now.', '7 Endgegner besiegt. Jetzt fürchten sie dich.') },
+  { id: 'advent-24', title: tr('Merry Christmas!', 'Frohe Weihnachten!'), text: tr('Opened the big door 24 of the advent calendar.', 'Das große Türchen 24 im Adventskalender geöffnet.') },
+  { id: 'advent-all', title: tr('Advent Champion', 'Adventsprofi'), text: tr('Opened all 24 doors of the advent calendar.', 'Alle 24 Türchen im Adventskalender geöffnet.') },
   { id: 'konami', title: '↑↑↓↓←→←→BA', text: tr('Entered the most famous cheat in the world. Old-school legend!', 'Den berühmtesten Cheat der Welt eingegeben. Oldschool-Legende!') },
 ];
 
@@ -284,6 +289,29 @@ export function useArcadeState(
     return coins;
   }, []);
 
+  /** Opens an advent door (advent.ts): pays its coins and gives its prize; null when it can't be opened (yet). */
+  const openDoor = useCallback(
+    (door: number) => {
+      const season = adventSeason();
+      const gift = ADVENT_GIFTS[door - 1];
+      if (!season || !gift || door > season.upTo) return null;
+      const s = stateRef.current;
+      const log = adventLog(s.advent, season.year);
+      if (log.opened.includes(door)) return null;
+      const advent = { year: season.year, opened: [...log.opened, door] };
+      const owned = gift.prize && !s.owned.includes(gift.prize) ? [...s.owned, gift.prize] : s.owned;
+      // Effects come switched on, like a bought one.
+      const effects = gift.prize === 'snow' || gift.prize === 'santa' ? [...(s.effects ?? []).filter((e) => e !== gift.prize), gift.prize] : s.effects;
+      const next = { ...s, advent, owned, effects, tokens: s.tokens + gift.coins };
+      stateRef.current = next;
+      setState((x) => ({ ...x, advent, owned, effects, tokens: x.tokens + gift.coins }));
+      if (door === 24) unlock('advent-24');
+      if (advent.opened.length >= 24) unlock('advent-all');
+      return gift;
+    },
+    [unlock]
+  );
+
   /** Entered on today's table of boss slayers. */
   const bossEntered = useCallback(() => {
     const next = { ...todaysBoss(stateRef.current.boss), entered: true };
@@ -312,5 +340,5 @@ export function useArcadeState(
     setState((s) => ({ ...s, [key]: value }));
   }, []);
 
-  return { state, discover, toggleIn, unlock, set, track, buy, findEgg, earn, challengeResult, bossRound, bossContinue, bossFirst, bossEntered };
+  return { state, discover, toggleIn, unlock, set, track, buy, findEgg, earn, challengeResult, bossRound, bossContinue, bossFirst, bossEntered, openDoor };
 }

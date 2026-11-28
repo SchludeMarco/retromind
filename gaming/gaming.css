@@ -92,6 +92,17 @@
   --a3: #ffd319;
   --ok: #05d9e8;
 }
+.arcade[data-palette='xmasdesign'] {
+  --bg: #0c2416;
+  --bg2: #123220;
+  --panel: #173d28;
+  --fg: #fff6e6;
+  --dim: #c8d8c4;
+  --a1: #f2c14e;
+  --a2: #d42a2a;
+  --a3: #fff6e6;
+  --ok: #7bd389;
+}
 .arcade[data-palette='famicom'] {
   --bg: #2b0d0d;
   --bg2: #3d1414;
@@ -6273,5 +6284,363 @@ button.pcard {
 @media (prefers-reduced-motion: reduce) {
   .door-initials.shake {
     animation: none;
+  }
+}
+
+/* --- The advent calendar (components/AdventCalendar.tsx, Marco 2026-11-28) --- */
+.advent-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+.advent-corner-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  font-size: 21px;
+  background: radial-gradient(circle at 35% 30%, #3fa565, #145c32 60%, #0a2e19);
+  border: 2px solid #1b1033;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #d42a2a, 0 0 10px rgba(212, 42, 42, 0.55);
+}
+.advent-corner.waiting .advent-corner-icon {
+  animation: advent-corner-glow 1.6s ease-in-out infinite;
+}
+.advent-corner.waiting .advent-corner-icon::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 11px;
+  height: 11px;
+  background: #ff3b3b;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.advent-corner-label {
+  font: 8px/1 'Press Start 2P', monospace;
+  color: #fff;
+  background: #d42a2a;
+  border: 1px solid #ffb4b4;
+  border-radius: 9999px;
+  padding: 4px 7px 3px;
+}
+@keyframes advent-corner-glow {
+  50% { box-shadow: 0 0 0 2px #f2c14e, 0 0 18px rgba(242, 193, 78, 0.9); transform: scale(1.06); }
+}
+@media (max-width: 640px) {
+  .advent-corner-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+}
+
+.advent-overlay {
+  z-index: 650;
+}
+.advent {
+  position: relative;
+  width: min(620px, 100%);
+  overflow: hidden;
+  text-align: center;
+  color: #fff6e6;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(80, 120, 200, 0.35), transparent 60%),
+    linear-gradient(180deg, #0b1633 0%, #13274f 60%, #1d3a2a 100%);
+  border: 3px solid #f2c14e;
+  box-shadow: 0 0 0 3px #d42a2a, 0 0 30px rgba(242, 193, 78, 0.35);
+}
+.advent > * {
+  position: relative;
+  z-index: 1;
+}
+.advent-snow,
+.arcade.fx-snow::before {
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 80px 120px, #fff, transparent),
+    radial-gradient(3px 3px at 150px 60px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 220px 180px, #fff, transparent),
+    radial-gradient(3px 3px at 280px 20px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(2px 2px at 330px 140px, #fff, transparent);
+  background-size: 360px 220px;
+  animation: advent-snowfall 12s linear infinite;
+}
+.advent-snow {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0 !important;
+  opacity: 0.7;
+}
+.arcade.fx-snow::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  opacity: 0.55;
+}
+@keyframes advent-snowfall {
+  from { background-position: 0 0; }
+  to { background-position: 40px 220px; }
+}
+.advent-title {
+  margin: 4px 40px 6px;
+  font-size: clamp(14px, 4vw, 20px);
+  color: #f2c14e;
+  text-shadow: 3px 3px 0 #7f1d1d, 0 0 12px rgba(242, 193, 78, 0.6);
+}
+.advent-sub {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+.advent-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  perspective: 700px;
+}
+.advent-door {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  font: inherit;
+  background: #0a1a10;
+  border: 2px solid rgba(242, 193, 78, 0.5);
+  cursor: pointer;
+}
+.advent-door.big {
+  grid-column: span 2;
+  grid-row: span 2;
+  border-color: #f2c14e;
+}
+.advent-inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  background: radial-gradient(circle, rgba(242, 193, 78, 0.35), transparent 70%);
+}
+.advent-door.big .advent-inside {
+  font-size: 54px;
+}
+.advent-leaf {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 6px, transparent 6px 12px),
+    #b91c1c;
+  border: 2px solid #f2c14e;
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1);
+  backface-visibility: hidden;
+}
+.advent-door:nth-child(3n) .advent-leaf {
+  background-color: #14632f;
+}
+.advent-door:nth-child(4n + 1) .advent-leaf {
+  background-color: #1f3f8a;
+}
+.advent-door.big .advent-leaf {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 44%, #f2c14e 44% 56%, transparent 56%),
+    repeating-linear-gradient(0deg, transparent 0 44%, #f2c14e 44% 56%, transparent 56%),
+    #b91c1c;
+}
+.advent-num {
+  font-size: 13px;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+}
+.advent-door.big .advent-num {
+  font-size: 30px;
+  padding: 4px 8px;
+  background: rgba(185, 28, 28, 0.85);
+}
+.advent-bow {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 22px;
+}
+.advent-door.open .advent-leaf {
+  transform: rotateY(-105deg);
+}
+.advent-door:not(.open):not(.ready) .advent-leaf {
+  filter: saturate(0.55) brightness(0.75);
+}
+.advent-door.ready .advent-leaf {
+  box-shadow: inset 0 0 10px rgba(242, 193, 78, 0.6);
+}
+.advent-door.today {
+  border-color: #fff;
+  animation: advent-today 1.4s ease-in-out infinite;
+  z-index: 1;
+}
+@keyframes advent-today {
+  50% { box-shadow: 0 0 14px 3px rgba(242, 193, 78, 0.9); }
+}
+.advent-door.locked {
+  animation: door-initials-shake 0.5s;
+}
+.advent-wait {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translate(-50%, 100%);
+  z-index: 3;
+  white-space: nowrap;
+  padding: 3px 5px;
+  font-size: 7px;
+  color: #fff;
+  background: #000;
+  border: 1px solid #f2c14e;
+}
+.advent-door:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.advent-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+.advent-count {
+  font-size: 9px;
+  color: #f2c14e;
+}
+.advent-bell.on {
+  background: #145c32;
+  color: #fff;
+}
+.advent-note {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+.advent-gift {
+  position: absolute !important;
+  inset: 0;
+  z-index: 5 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 10, 25, 0.82);
+}
+.advent-gift-card {
+  width: min(380px, 100%);
+  padding: 16px;
+  background: #fff6e6;
+  color: #2a1a10;
+  border: 4px solid #d42a2a;
+  box-shadow: 0 0 0 4px #f2c14e, 0 0 30px rgba(242, 193, 78, 0.6);
+  animation: advent-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.advent-gift.big .advent-gift-card {
+  border-color: #f2c14e;
+  box-shadow: 0 0 0 4px #d42a2a, 0 0 50px rgba(242, 193, 78, 0.9);
+}
+.advent-gift-door {
+  margin: 0;
+  font-size: 10px;
+  color: #b91c1c;
+}
+.advent-gift-icon {
+  display: block;
+  margin: 8px 0;
+  font-size: 56px;
+  animation: advent-wiggle 1.2s ease-in-out infinite;
+}
+.advent-gift.big .advent-gift-icon {
+  font-size: 80px;
+}
+.advent-gift-label {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: bold;
+}
+.advent-gift-coins {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #b8860b;
+}
+.advent-gift-hint {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #5a4a3a !important;
+}
+.advent-merry {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #b91c1c;
+}
+@keyframes advent-pop {
+  from { transform: scale(0.4) rotate(-6deg); opacity: 0; }
+}
+@keyframes advent-wiggle {
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+.advent-prizes-title {
+  margin: 16px 0 8px;
+  font-size: 11px;
+  color: #f2c14e;
+}
+.santa-hat {
+  position: absolute;
+  top: -14px;
+  left: 2px;
+  width: 30px;
+  height: auto;
+  transform: rotate(-18deg);
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}
+.brand {
+  position: relative;
+}
+.santa-star {
+  margin-right: 4px;
+  filter: drop-shadow(0 0 4px #f2c14e);
+}
+@media (max-width: 480px) {
+  .advent-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .advent-num {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .advent-snow,
+  .arcade.fx-snow::before,
+  .advent-corner.waiting .advent-corner-icon,
+  .advent-door.today,
+  .advent-gift-icon,
+  .advent-gift-card {
+    animation: none !important;
+  }
+  .advent-leaf {
+    transition: none;
   }
 }

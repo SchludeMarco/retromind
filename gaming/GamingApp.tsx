@@ -50,7 +50,9 @@ import { MusicDock, openMusicDock } from '../components/MusicDock';
 import { FitMarquee } from '../components/FitMarquee';
 import { FavoriteHeart } from '../components/FavoriteSongs';
 import { QuestBoard } from './components/QuestBoard';
-import { ActiveQuest, effectOn, PRIZES, today } from './lib/quests';
+import { ActiveQuest, ALL_PRIZES, effectOn, PRIZES, today } from './lib/quests';
+import { AdventCalendar, SantaHat } from './components/AdventCalendar';
+import { adventLog, adventSeason } from './lib/advent';
 import { CHALLENGE_REWARD, dailyChallenge, RESULT_EVENT, todaysLog } from './lib/challenge';
 import { asksMeaningOfLife, cheatFor, Egg } from './lib/eggs';
 import { toggleMuted, useMuted, withMuteParam } from '../lib/mute';
@@ -174,7 +176,7 @@ export const GamingApp: React.FC = () => {
   // The daily streak is counted at start but announced once the player is in the hall.
   const [streakNews, setStreakNews] = useState<{ days: number; coins: number; forgiven: boolean } | null>(null);
   const onStreak = useCallback((days: number, coins: number, forgiven: boolean) => setStreakNews({ days, coins, forgiven }), []);
-  const { state, discover, toggleIn, unlock, set, track, buy, findEgg, earn, challengeResult, bossRound, bossContinue, bossFirst, bossEntered } = useArcadeState(onAchievement, onQuest, onEgg, onStreak);
+  const { state, discover, toggleIn, unlock, set, track, buy, findEgg, earn, challengeResult, bossRound, bossContinue, bossFirst, bossEntered, openDoor } = useArcadeState(onAchievement, onQuest, onEgg, onStreak);
   const cloud = useCloudSync();
   // The daily challenge (Marco, 2026-10-21): every finished mini game reports its result (minigames/shared Done).
   useEffect(() => {
@@ -280,6 +282,11 @@ export const GamingApp: React.FC = () => {
   const [miniGame, setMiniGame] = useState<MiniGameId | null>(null);
   // The fight against the boss of the day (components/BossFight.tsx).
   const [bossOpen, setBossOpen] = useState(false);
+  // The advent calendar (Marco, 2026-11-28; lib/advent.ts): December 1 to January 6.
+  const [adventOpen, setAdventOpen] = useState(false);
+  const season = adventSeason();
+  const advent = season ? adventLog(state.advent, season.year) : null;
+  const doorWaiting = !!season && !!advent && season.upTo >= 1 && !advent.opened.includes(season.upTo) && season.upTo <= 24;
   // The Hall of Fame (all tables) and the note that someone passed you (lib/rivals.ts).
   const [hall, setHall] = useState<{ start?: MiniBoardGame } | null>(null);
   // The legend card to scroll to when the Legenden-Ecke opens from the catalog.
@@ -470,6 +477,7 @@ export const GamingApp: React.FC = () => {
       if (selected) closeDetail();
       else if (miniGame) setMiniGame(null);
       else if (bossOpen) setBossOpen(false);
+      else if (adventOpen) setAdventOpen(false);
       else if (hall) setHall(null);
       else if (pickerOpen) setPickerOpen(false);
       else if (guruOpen) setGuruOpen(false);
@@ -901,7 +909,7 @@ export const GamingApp: React.FC = () => {
     else if (hall) posters.showOnce('hof');
     else posters.showOnce(view);
   }, [screen, view, hall, bossOpen, posters.open, posters.showOnce]); // eslint-disable-line react-hooks/exhaustive-deps
-  const attractAllowed = screen === 'hub' && !posters.busy && !selected && !inserting && !miniGame && !bossOpen && !hall && !rival && !emu && !videoPlaying && !settingsOpen && !feedbackOpen && !guruOpen && !pickerOpen;
+  const attractAllowed = screen === 'hub' && !posters.busy && !selected && !inserting && !miniGame && !bossOpen && !adventOpen && !hall && !rival && !emu && !videoPlaying && !settingsOpen && !feedbackOpen && !guruOpen && !pickerOpen;
   useEffect(() => {
     if (!attractAllowed || reducedMotion) return;
     let id = window.setTimeout(() => setAttract(true), ATTRACT_AFTER_MS);
@@ -919,7 +927,7 @@ export const GamingApp: React.FC = () => {
 
   return (
     <div
-      className={`arcade${rainbow ? ' rainbow' : ''}${flicker ? ' flicker' : ''}${effectOn('party', state) ? ' party' : ''}${effectOn('crt', state) ? ' fx-crt' : ''}${effectOn('cursor', state) ? ' fx-cursor' : ''}${effectOn('vip', state) ? ' fx-vip' : ''}`}
+      className={`arcade${rainbow ? ' rainbow' : ''}${flicker ? ' flicker' : ''}${effectOn('party', state) ? ' party' : ''}${effectOn('crt', state) ? ' fx-crt' : ''}${effectOn('cursor', state) ? ' fx-cursor' : ''}${effectOn('vip', state) ? ' fx-vip' : ''}${effectOn('snow', state) ? ' fx-snow' : ''}${effectOn('santa', state) ? ' fx-santa' : ''}`}
       data-palette={state.palette}
     >
       <div className="stars" aria-hidden="true" />
@@ -971,6 +979,7 @@ export const GamingApp: React.FC = () => {
             <BackToZeitreise className="back-hub" />
             <h1 className="brand rgb-split" onClick={tapLogo}>
               <img className="brand-motif" src="/gaming/motif.webp" alt="" />
+              {effectOn('santa', state) && <SantaHat />}
               RETROMIND
               <small>GAMING</small>
               {/* Which section is open, so it's clear where you are. */}
@@ -994,6 +1003,26 @@ export const GamingApp: React.FC = () => {
             <div className="hud-corners">
               <PlayCorner active={view === 'chill'} onOpen={openPlayZone} />
               <CounterCorner active={view === 'quests'} tokens={state.tokens} onOpen={openCounter} />
+              {season && advent && (
+                <button
+                  className={`advent-corner${doorWaiting ? ' waiting' : ''}`}
+                  onClick={() => {
+                    chip.play('select');
+                    setAdventOpen(true);
+                  }}
+                  aria-label={
+                    doorWaiting
+                      ? tr(`Advent calendar: door ${season.upTo} is waiting`, `Adventskalender: Türchen ${season.upTo} wartet`)
+                      : tr('Advent calendar', 'Adventskalender')
+                  }
+                  data-nav
+                >
+                  <span className="advent-corner-icon" aria-hidden="true">
+                    🎄
+                  </span>
+                  <span className="advent-corner-label">{doorWaiting ? tr(`DOOR ${season.upTo}`, `TÜR ${season.upTo}`) : tr('ADVENT', 'ADVENT')}</span>
+                </button>
+              )}
             </div>
             {cloud.status === 'signed_in' && cloud.user?.name && (
               <div>
@@ -1011,6 +1040,11 @@ export const GamingApp: React.FC = () => {
               title={cloud.status === 'signed_in' ? tr('Coins: to the prize counter', 'Coins: zum Preis-Tresen') : tr('Coins: only saved on this device. Sign in with Google to keep them safe.', 'Coins: nur auf diesem Gerät gespeichert. Mit Google anmelden, um sie zu sichern.')}
               data-nav
             >
+              {effectOn('santa', state) && (
+                <span className="santa-star" aria-hidden="true">
+                  ⭐
+                </span>
+              )}
               {effectOn('vip', state) && (
                 <span className="vip-crown" aria-label="VIP">
                   👑
@@ -1248,7 +1282,7 @@ export const GamingApp: React.FC = () => {
                 showToast(tr(`UNLOCKED: ${prize.label}`, `FREIGESCHALTET: ${prize.label}`), tr('Active right now. You can switch back in the settings anytime.', 'Läuft ab sofort. In den Einstellungen kannst du jederzeit zurückwechseln.'), '🪙');
               }}
               onUse={(id) => {
-                const prize = PRIZES.find((p) => p.id === id)!;
+                const prize = ALL_PRIZES.find((p) => p.id === id)!;
                 chip.play('select');
                 if (prize.kind === 'effect') {
                   if (id === 'party') set('partyLogo', !state.partyLogo);
@@ -1649,6 +1683,23 @@ export const GamingApp: React.FC = () => {
           onClose={() => {
             chip.play('back');
             setMiniGame(null);
+          }}
+        />
+      )}
+
+      {adventOpen && season && advent && (
+        <AdventCalendar
+          log={advent}
+          upTo={season.upTo}
+          onOpen={(door) => {
+            const gift = openDoor(door);
+            if (gift?.prize === 'xmas') set('track', 'xmas');
+            if (gift?.prize === 'xmasdesign') set('palette', 'xmasdesign');
+            return gift;
+          }}
+          onClose={() => {
+            chip.play('back');
+            setAdventOpen(false);
           }}
         />
       )}

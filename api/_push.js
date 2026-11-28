@@ -16,7 +16,7 @@ import crypto from "node:crypto";
 import webpush from "web-push";
 
 const PUSH_DAYS = 180;
-export const TOPICS = ["rivals", "chat", "room", "challenge"];
+export const TOPICS = ["rivals", "chat", "room", "challenge", "advent"];
 // When the daily challenge reminder comes (Berlin time, full hours; Marco
 // 2026-11-27: "Zeitmäßig umstellen"). Same list as lib/push.ts; vercel.json
 // has one daily cron per UTC hour that can land on these hours in winter and
@@ -45,6 +45,11 @@ const pushKey = (pid) => `rm:hs:push:${pid}`;
 const prefsKey = (pid) => `rm:hs:pushprefs:${pid}`;
 // Players who want the evening reminder, and who already made today's challenge.
 const REMIND = "rm:ch:remind";
+// Players who want the advent calendar reminder (Dec 1–24 at 18:00 Berlin, Marco
+// 2026-11-28), and who already opened today's door.
+const ADVENT = "rm:adv:remind";
+const ADVENT_HOUR = 18;
+const openedKey = (day, pid) => `rm:adv:opened:${day}:${pid}`;
 const wonKey = (day, pid) => `rm:ch:won:${day}:${pid}`;
 
 /** The player behind a guest's e-mail: a short one-way hash (same as the high score tables). */
@@ -110,7 +115,7 @@ export async function setPush(pid, body) {
  */
 export async function setPrefs(pid, prefs) {
   if (prefs === null) {
-    await redis([["DEL", prefsKey(pid)], ["SREM", REMIND, pid]]);
+    await redis([["DEL", prefsKey(pid)], ["SREM", REMIND, pid], ["SREM", ADVENT, pid]]);
     return { ok: true, prefs: null };
   }
   if (!prefs || typeof prefs !== "object") return { ok: false };
@@ -120,6 +125,7 @@ export async function setPrefs(pid, prefs) {
   await redis([
     ["SET", prefsKey(pid), JSON.stringify(clean), "EX", PUSH_DAYS * 86_400],
     clean.on && clean.challenge ? ["SADD", REMIND, pid] : ["SREM", REMIND, pid],
+    clean.on && clean.advent ? ["SADD", ADVENT, pid] : ["SREM", ADVENT, pid],
   ]);
   return { ok: true, prefs: clean };
 }
@@ -215,4 +221,46 @@ export async function sendChallengeReminders() {
     )
   );
   return { day, hour, sent: open.length };
+}
+
+// --- Advent calendar (gaming/lib/advent.ts, Marco 2026-11-28) ---
+
+/** A player opened today's door: no reminder for them tonight. */
+export async function adventOpened(pid, day) {
+  if (typeof day !== "string" || !/^\d{4}-12-(0[1-9]|1\d|2[0-4])$/.test(day)) return { ok: false };
+  await redis([["SET", openedKey(day, pid), "1", "EX", 2 * 86_400]]);
+  return { ok: true };
+}
+
+/**
+ * From December 1 to 24, at 18:00 in Germany: "Door X is waiting" to everyone
+ * who wants it and hasn't opened today's door yet; on the 24th the big door.
+ * Rides along with the challenge cron (one run per UTC hour).
+ */
+export async function sendAdventReminders() {
+  const day = berlinDay();
+  const [, month, date] = day.split("-").map(Number);
+  if (month !== 12 || date > 24 || berlinHour() !== ADVENT_HOUR) return { advent: 0 };
+  const [players] = await redis([["SMEMBERS", ADVENT]]);
+  if (!players?.length) return { advent: 0 };
+  const opened = await redis(players.map((pid) => ["EXISTS", openedKey(day, pid)]));
+  const due = players.filter((_, i) => !opened[i]);
+  if (!due.length) return { advent: 0 };
+  const first = await redis(due.map((pid) => ["SET", `rm:adv:sent:${day}:${pid}`, "1", "NX", "EX", 2 * 86_400]));
+  const open = due.filter((_, i) => first[i] === "OK");
+  const big = date === 24;
+  await Promise.all(
+    open.map((pid) =>
+      sendPush(pid, "advent", (lang) =>
+        lang === "de"
+          ? big
+            ? { title: "🎁 Heute ist das große Türchen dran!", body: "Türchen 24 im Adventskalender der Spielhalle: dein großes Weihnachtsgeschenk wartet. Frohe Weihnachten!", tag: "rm-advent", open: "/gaming/" }
+            : { title: `🎄 Türchen ${date} wartet auf dich`, body: "Im Adventskalender der Spielhalle liegt heute ein neues Geschenk. Mach es auf!", tag: "rm-advent", open: "/gaming/" }
+          : big
+            ? { title: "🎁 Today is the big door!", body: "Door 24 in the arcade's advent calendar: your big Christmas present is waiting. Merry Christmas!", tag: "rm-advent", open: "/gaming/" }
+            : { title: `🎄 Door ${date} is waiting for you`, body: "A new present is waiting in the arcade's advent calendar today. Open it!", tag: "rm-advent", open: "/gaming/" }
+      ).catch((e) => console.error("advent push:", e?.message || e))
+    )
+  );
+  return { advent: open.length };
 }
