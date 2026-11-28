@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Advents-Erinnerung ohne Umweg': {
+    title: 'Advent reminder without a detour',
+    text: 'If you allowed notifications in the arcade, the 6 PM reminder for the advent door now comes from December 1, without having to open the calendar or change a setting first.',
+  },
   'Hinter jedem Türchen eine Überraschung': {
     title: 'A surprise behind every door',
     text: 'The advent calendar no longer gives coins almost every day, but something different each day. Sometimes coins, shooting stars or snowflakes rain down for 15 seconds to catch. Sometimes an elf has lost a present somewhere in the hall that you have to find. There are Christmas quiz questions and jokers that give you a free continue against the boss. Exclusive presents only come from here: fairy lights, snowfall, Deck the Halls and Jingle Bells as hall music, the gingerbread and Christmas designs, sleigh bell coins, a boss in a Santa hat and Santa’s sleigh that flies across the hall now and then. On the 23rd a personal Christmas card arrives. The 24th starts with a Christmas show with the sleigh in front of the moon and fireworks, then come 150 coins, the Santa hat, golden snow, the trophy and your own year in review.',
