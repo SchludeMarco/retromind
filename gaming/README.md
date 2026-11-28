@@ -599,12 +599,6 @@ Feedback-To-Dos stehen in der [Haupt-README](../README.md#to-do).
 
 ### Sollte
 
-- **Bild-Anleitungen nachbessern:** Auf den Bildern Zocken, Stash, Trophäen
-  und Legenden sind noch Figuren, die den Space-Invaders-Aliens sehr ähneln
-  (Jacke, Module, Rucksack); besser gegen eigene Pixel-Monster tauschen. Auf
-  dem Zocken-Bild heißt die Liste „Blitz Challenges“ statt „Lightning
-  Challenges“, auf dem Boss-Bild steht „Beginner’s Bonus“/„First Defeat“
-  statt „First in the hall“.
 - **Weitere Gaming-Stitch-Screens umsetzen:** Trophäen-Schrank mit
   Fortschrittsbalken und Seltenheit, Spieleseite mit großem Screenshot oben und
   „Frag den Game-Guru“-Leiste (Entwurf in `docs/stitch/gaming/`).
