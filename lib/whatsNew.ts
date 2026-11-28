@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Begrüßung ohne „Player One“': {
+    title: 'Greeting without “Player One”',
+    text: 'The greeting in the hall first used your initials and then called you “Player One”. Now it says “Welcome back, LIQ! The machines are warmed up. The hall is yours!”',
+  },
   'Deine drei Buchstaben direkt am Eingang': {
     title: 'Your three initials right at the entrance',
     text: 'The first time you stand in front of the Gaming arcade without initials, you now set your three letters right at the door, like on the old high score tables. Only then does the door open. The letters stay on this device and, signed in with Google, in your account, so on your other devices too. Known players aren’t asked, they’re greeted: “Welcome back, LIQ!” at the door and “Hi LIQ!” inside the hall.',

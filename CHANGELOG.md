@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Begrüßung ohne „Player One“** (2026-11-28, PR #329): Die Begrüßung in
+  der Halle sprach erst mit deinen Buchstaben an und dann mit „Player One“.
+  Jetzt heißt es „Willkommen zurück, LIQ! Die Automaten sind warmgelaufen.
+  Die Halle gehört dir!“
 - **Deine drei Buchstaben direkt am Eingang** (2026-11-28, PR #327): Wer
   zum ersten Mal vor der Gaming-Halle steht und noch kein Kürzel hat, legt
   seine drei Buchstaben jetzt gleich an der Tür fest, wie an den alten
