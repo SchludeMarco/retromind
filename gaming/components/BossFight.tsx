@@ -6,6 +6,7 @@ import { Entry, fetchDayBoard, lastInitials, submitScore } from '../lib/highscor
 import { InitialsPicker } from '../../components/InitialsPicker';
 import { ScoreTable } from './minigames/HighscoreBoard';
 import { BlitzBossContext } from './minigames/bossContext';
+import { SantaHat } from './AdventCalendar';
 import { today } from '../lib/quests';
 
 // The fight against the boss of the day (lib/boss.ts, Marco 2026-11-28).
@@ -59,11 +60,15 @@ export const BossFight: React.FC<{
   tokens: number;
   reducedMotion: boolean;
   onRound: (score: number) => Result;
-  onContinue: () => boolean;
+  onContinue: (joker?: boolean) => boolean;
+  /** Free continues from the advent calendar. */
+  jokers?: number;
+  /** The advent calendar's Santa hat for the boss. */
+  hat?: boolean;
   onFirst: (first: boolean) => number;
   onEntered: () => void;
   onClose: () => void;
-}> = ({ log, tokens, reducedMotion, onRound, onContinue, onFirst, onEntered, onClose }) => {
+}> = ({ log, tokens, reducedMotion, onRound, onContinue, onFirst, onEntered, onClose, jokers = 0, hat = false }) => {
   const boss = useMemo(() => bossOfDay(), []);
   const [phase, setPhase] = useState<'lobby' | 'round'>('lobby');
   const [line, setLine] = useState(() => (log.won ? boss.defeat : boss.taunt));
@@ -143,8 +148,8 @@ export const BossFight: React.FC<{
     setPhase('round');
   };
 
-  const cont = () => {
-    if (!onContinue()) return chip.play('error');
+  const cont = (joker = false) => {
+    if (!onContinue(joker)) return chip.play('error');
     chip.play('coin');
     setLine(tr('Back for more? Fine by me!', 'Noch nicht genug? Na schön!'));
   };
@@ -182,7 +187,10 @@ export const BossFight: React.FC<{
         {phase === 'lobby' ? (
           <>
             <div className={`boss-stage${fx ? ` fx-${fx}` : ''}`}>
-              <BossSprite boss={boss} size={10} className="boss-sprite" />
+              <span className="boss-sprite-wrap">
+                <BossSprite boss={boss} size={10} className="boss-sprite" />
+                {hat && <SantaHat className="boss-hat" />}
+              </span>
               <p className="boss-says" aria-live="polite">
                 „{line}“
               </p>
@@ -206,7 +214,12 @@ export const BossFight: React.FC<{
             ) : out ? (
               <div className="boss-actions">
                 <p className="pixel-font boss-over blink">GAME OVER</p>
-                <button className="px-btn big" onClick={cont} disabled={tokens < CONTINUE_COST} data-nav autoFocus>
+                {jokers > 0 && (
+                  <button className="px-btn big boss-joker" onClick={() => cont(true)} data-nav autoFocus>
+                    {tr(`🃏 USE A JOKER (${jokers} LEFT)`, `🃏 JOKER EINSETZEN (NOCH ${jokers})`)}
+                  </button>
+                )}
+                <button className="px-btn big" onClick={() => cont()} disabled={tokens < CONTINUE_COST} data-nav autoFocus={jokers === 0}>
                   {tr(`CONTINUE? ${CONTINUE_COST} COINS`, `CONTINUE? ${CONTINUE_COST} COINS`)}
                 </button>
                 <p className="dim">

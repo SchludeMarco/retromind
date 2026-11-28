@@ -103,6 +103,17 @@
   --a3: #fff6e6;
   --ok: #7bd389;
 }
+.arcade[data-palette='gingerbread'] {
+  --bg: #3b2414;
+  --bg2: #4a2e1a;
+  --panel: #5a3820;
+  --fg: #fff8ef;
+  --dim: #e6d2bc;
+  --a1: #ffffff;
+  --a2: #e8a25a;
+  --a3: #fff8ef;
+  --ok: #f5d6a8;
+}
 .arcade[data-palette='famicom'] {
   --bg: #2b0d0d;
   --bg2: #3d1414;
@@ -6537,9 +6548,9 @@ button.pcard {
   font-size: 16px;
 }
 .advent-gift {
-  position: absolute !important;
+  position: fixed !important;
   inset: 0;
-  z-index: 5 !important;
+  z-index: 790 !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6642,5 +6653,353 @@ button.pcard {
   }
   .advent-leaf {
     transition: none;
+  }
+}
+
+/* --- Advent surprises (AdventCalendar.tsx, Marco 2026-11-28: "every day
+   something special and unexpected") --- */
+.advent-gift-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #b91c1c;
+}
+.advent-gift-label {
+  font-weight: normal !important;
+  font-size: 18px !important;
+}
+.advent-gift-card {
+  max-height: calc(100dvh - 60px);
+  overflow-y: auto;
+}
+.advent-ok {
+  margin-top: 10px;
+}
+.advent-door.pending::after {
+  content: '!';
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  font: 10px/18px 'Press Start 2P', monospace;
+  color: #fff;
+  background: #ff3b3b;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  animation: challenge-bang 1s steps(2) infinite;
+}
+.advent-big-list {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+  font: 11px/2 'Press Start 2P', monospace;
+  color: #2a1a10;
+}
+/* Catch what falls from the sky. */
+.advent-rain {
+  position: relative;
+  height: 300px;
+  margin: 8px 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0b1633, #1d3a6a);
+  border: 3px solid #2a1a10;
+  touch-action: manipulation;
+}
+.advent-rain-head {
+  position: relative;
+  z-index: 2;
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #fff;
+}
+.advent-drop {
+  position: absolute;
+  top: -40px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 30px;
+  line-height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  animation: advent-drop linear forwards;
+  -webkit-tap-highlight-color: transparent;
+}
+@keyframes advent-drop {
+  to { transform: translateY(360px) rotate(200deg); }
+}
+/* The quiz. */
+.advent-quiz-q {
+  margin: 8px 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+.advent-quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.advent-quiz-options .px-btn.right {
+  background: #2e8b57 !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+.advent-quiz-options .px-btn.wrong {
+  background: #b91c1c !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+.advent-quiz-fact {
+  margin: 8px 0 0;
+  font-size: 16px;
+  text-align: left;
+}
+/* The Christmas card and the year in review. */
+.advent-card {
+  margin: 10px 0;
+  padding: 14px;
+  text-align: left;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(242, 193, 78, 0.35), transparent 40%),
+    #14381f;
+  color: #fff6e6;
+  border: 3px double #f2c14e;
+}
+.advent-card-tree {
+  float: right;
+  font-size: 44px;
+  margin: 0 0 4px 8px;
+}
+.advent-card-to,
+.advent-card-from {
+  margin: 0 0 8px;
+  font-size: 10px;
+  color: #f2c14e;
+}
+.advent-card-from {
+  margin: 10px 0 0;
+  text-align: right;
+}
+.advent-card-text {
+  margin: 0;
+  font-size: 17px;
+}
+.advent-card-stats {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  line-height: 1.5;
+}
+/* Door 24: the Christmas show. */
+.advent-show {
+  position: fixed !important;
+  inset: 0;
+  z-index: 800 !important;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 100%, #1d3a2a, #050a1a 70%);
+  animation: advent-show-in 0.8s ease-out;
+}
+@keyframes advent-show-in {
+  from { opacity: 0; }
+}
+.advent-show-moon {
+  position: absolute;
+  top: 12%;
+  right: 14%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fffbe6, #f2e3a6);
+  box-shadow: 0 0 40px rgba(255, 245, 200, 0.7);
+}
+.advent-show-sleigh {
+  position: absolute;
+  top: 18%;
+  left: 100%;
+  font-size: 38px;
+  white-space: nowrap;
+  animation: advent-sleigh-fly 3.2s ease-in-out forwards;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+}
+@keyframes advent-sleigh-fly {
+  from { transform: translate(0, 40px); }
+  50% { transform: translate(-70vw, -10px); }
+  to { transform: translate(-150vw, 30px); }
+}
+.advent-show-fireworks span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: advent-firework 1.6s ease-out infinite;
+  box-shadow:
+    0 -40px 0 #f2c14e, 28px -28px 0 #ff4d6d, 40px 0 0 #4dd2ff, 28px 28px 0 #7bd389,
+    0 40px 0 #f2c14e, -28px 28px 0 #ff4d6d, -40px 0 0 #4dd2ff, -28px -28px 0 #7bd389;
+}
+@keyframes advent-firework {
+  0% { transform: scale(0.1); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.advent-show-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0 12px;
+  animation: advent-pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.advent-show-text p {
+  margin: 0;
+  font-size: clamp(16px, 5vw, 26px);
+  color: #f2c14e;
+  text-shadow: 3px 3px 0 #7f1d1d, 0 0 18px rgba(242, 193, 78, 0.8);
+}
+.advent-show-skip {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 8px;
+  font-size: 8px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+/* In the hall: fairy lights, the sleigh, golden snow, a lost present. */
+.xmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  height: 22px;
+  padding: 0 6px;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 14px at 50% 0, transparent 70%, transparent) ;
+  border-top: 2px solid #1d3a2a;
+}
+.xmas-lights span {
+  width: 8px;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: #ff3b3b;
+  box-shadow: 0 0 8px #ff3b3b;
+  animation: xmas-bulb 1.6s steps(2) infinite;
+}
+.xmas-lights span:nth-child(4n + 2) {
+  background: #f2c14e;
+  box-shadow: 0 0 8px #f2c14e;
+  animation-delay: 0.4s;
+}
+.xmas-lights span:nth-child(4n + 3) {
+  background: #4dd2ff;
+  box-shadow: 0 0 8px #4dd2ff;
+  animation-delay: 0.8s;
+}
+.xmas-lights span:nth-child(4n) {
+  background: #7bd389;
+  box-shadow: 0 0 8px #7bd389;
+  animation-delay: 1.2s;
+}
+@keyframes xmas-bulb {
+  50% { opacity: 0.35; box-shadow: none; }
+}
+.xmas-sleigh {
+  position: fixed;
+  top: 14%;
+  left: 100%;
+  z-index: 6;
+  font-size: 30px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: xmas-sleigh 40s linear infinite;
+}
+@keyframes xmas-sleigh {
+  0%, 82% { transform: translate(0, 0); }
+  91% { transform: translate(-70vw, -30px); }
+  100% { transform: translate(-130vw, 10px); }
+}
+.arcade.fx-goldsnow::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(2px 2px at 40px 50px, #f2c14e, transparent),
+    radial-gradient(3px 3px at 130px 150px, #ffe28a, transparent),
+    radial-gradient(2px 2px at 250px 90px, #f2c14e, transparent),
+    radial-gradient(2px 2px at 320px 190px, #fff1b8, transparent);
+  background-size: 360px 240px;
+  animation: advent-snowfall 16s linear infinite;
+}
+.hidden-present {
+  position: absolute;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 30px;
+  line-height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: 0.85;
+  animation: hidden-present 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgba(242, 193, 78, 0.8));
+}
+@keyframes hidden-present {
+  0%, 80%, 100% { transform: rotate(0); }
+  85% { transform: rotate(-14deg); }
+  90% { transform: rotate(14deg); }
+}
+.boss-sprite-wrap {
+  position: relative;
+  display: inline-block;
+}
+.boss-hat {
+  position: absolute;
+  top: -22%;
+  left: 18%;
+  width: 46%;
+  height: auto;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.boss-hat.small {
+  top: -30%;
+}
+.boss-joker {
+  background: #145c32;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .advent-drop {
+    animation-timing-function: linear;
+  }
+  .xmas-lights span,
+  .xmas-sleigh,
+  .arcade.fx-goldsnow::after,
+  .hidden-present,
+  .advent-show-sleigh,
+  .advent-show-fireworks span,
+  .advent-door.pending::after {
+    animation: none !important;
+  }
+  .xmas-sleigh {
+    display: none;
   }
 }

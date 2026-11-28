@@ -33,6 +33,7 @@ export const PALETTES: { id: Palette; label: string }[] = [
   { id: 'outrun', label: 'OUTRUN' },
   { id: 'famicom', label: 'FAMICOM' },
   { id: 'xmasdesign', label: tr('CHRISTMAS', 'WEIHNACHTEN') },
+  { id: 'gingerbread', label: tr('GINGERBREAD', 'LEBKUCHEN') },
 ];
 
 const SYNC_TEXT: Record<Cloud['sync'], string> = {

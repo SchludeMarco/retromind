@@ -184,6 +184,9 @@ class ChipSound {
     src.stop(start + 0.06);
   }
 
+  /** Coins ring like sleigh bells (advent calendar present). */
+  bells = false;
+
   play(name: SfxName) {
     if (this.sfxEnabled) buzz(BUZZ[name]);
     if (!this.sfxEnabled || !this.ctx || !this.sfxBus) return;
@@ -202,7 +205,11 @@ class ChipSound {
         seq(['B5', 'E5'], 0.06);
         break;
       case 'coin':
-        seq(['C6', 'G6', 'C7'], 0.07);
+        // The advent calendar's sleigh bell coins (advent.ts, door 18).
+        if (this.bells) {
+          seq(['E7', 'G7', 'E7', 'C8'], 0.045, 'triangle', 0.16);
+          seq(['B7', 'D8'], 0.03, 'sine', 0.06);
+        } else seq(['C6', 'G6', 'C7'], 0.07);
         break;
       case 'powerup':
         seq(['C5', 'E5', 'G5', 'C6', 'E6', 'G6', 'C7'], 0.05);
