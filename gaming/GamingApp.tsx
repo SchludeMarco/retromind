@@ -207,7 +207,7 @@ export const GamingApp: React.FC = () => {
     const me = getInitials();
     const hello = me && !greeted.current ? `Hi ${me}! ` : '';
     if (!streakNews) {
-      if (me && !greeted.current) showToast(tr(`WELCOME BACK, ${me}!`, `WILLKOMMEN ZURÜCK, ${me}!`), tr('Ready, Player One? The hall is yours.', 'Bereit, Player One? Die Halle gehört dir.'), '👾');
+      if (me && !greeted.current) showToast(tr(`WELCOME BACK, ${me}!`, `WILLKOMMEN ZURÜCK, ${me}!`), tr('The machines are warmed up. The hall is yours!', 'Die Automaten sind warmgelaufen. Die Halle gehört dir!'), '👾');
       greeted.current = true;
       return;
     }
