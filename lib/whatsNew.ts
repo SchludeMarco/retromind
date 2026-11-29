@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  '„Was ist neu?“ jetzt auch in der Gaming-Halle': {
+    title: '“What’s new?” now in the Gaming arcade too',
+    text: 'The Gaming settings now have the same “✨ What’s new?” button under “News” as RetroMind. It shows the same list of all changes with date and area (Gaming or time journey): the eight newest first, older ones on request. A red dot tells you there is something new since you last looked; once read is read, whether you opened the list in the arcade or in RetroMind.',
+  },
   'Spotify-Hinweis auch auf dem Willkommensbildschirm': {
     title: 'The Spotify hint now on the welcome screen too',
     text: 'Just like at the door of the Gaming arcade, the time journey now checks right on the welcome screen whether your own Spotify app is ready for full songs on your phone. If not, a green button under “Go back in time” opens it. When you come back it says “Spotify ready: full songs on your journey”, and the journey starts right away with full tracks instead of short previews. If your Spotify sign-in has expired, the button offers to sign in again.',

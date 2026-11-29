@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„Was ist neu?“ jetzt auch in der Gaming-Halle** (2026-11-29, PR #334):
+  In den Einstellungen der Gaming-Edition gibt es unter „Neuigkeiten“ jetzt
+  denselben Knopf „✨ Was ist neu?“ wie in RetroMind. Er zeigt dieselbe Liste
+  aller Änderungen mit Datum und Bereich (Gaming oder Zeitreise), zuerst die
+  acht neuesten, ältere auf Wunsch. Ein roter Punkt zeigt an, dass es seit
+  dem letzten Blick etwas Neues gibt; gelesen ist gelesen, egal ob man die
+  Liste in der Halle oder in RetroMind geöffnet hat.
+
 - **Spotify-Hinweis auch auf dem Willkommensbildschirm** (2026-11-29, PR #333):
   Wie vor der Tür der Gaming-Halle prüft jetzt auch die Zeitreise schon auf
   dem Willkommensbildschirm, ob auf dem Handy die eigene Spotify-App für

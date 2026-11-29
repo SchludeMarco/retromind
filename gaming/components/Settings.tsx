@@ -19,6 +19,8 @@ import { installSteps, promptInstall, useInstall } from '../../lib/install';
 import { downloadReminder, googleCalendarLink } from '../../lib/calendarReminder';
 import { PushTopic, useNotifySettings } from '../../lib/push';
 import { useChristmas } from '../../lib/season';
+import { hasUnseenNews } from '../../lib/whatsNew';
+import { WhatsNew } from './WhatsNew';
 
 export const PALETTES: { id: Palette; label: string }[] = [
   { id: 'modul', label: 'MODUL' },
@@ -58,6 +60,9 @@ interface Props {
 // preferences to every device) plus sound and screen colour.
 export const Settings: React.FC<Props> = ({ cloud, spotifyAuth, state, set, onClose, controls }) => {
   const muted = useMuted();
+  // "What's new?", like in the main app's settings.
+  const [newsOpen, setNewsOpen] = useState(false);
+  const [unseen, setUnseen] = useState(hasUnseenNews);
   const musicVolume = useMusicVolume();
   const tint = Math.round(useColorTint() * 100);
   const youtube = useConsent('youtube') === true;
@@ -386,6 +391,25 @@ export const Settings: React.FC<Props> = ({ cloud, spotifyAuth, state, set, onCl
               </button>
             ))}
           </div>
+        </section>
+
+        <section>
+          <h3 className="pixel-font">{tr('NEWS', 'NEUIGKEITEN')}</h3>
+          <div className="settings-row">
+            <button
+              className="px-btn news-btn"
+              onClick={() => {
+                chip.play('select');
+                setNewsOpen(true);
+                setUnseen(false);
+              }}
+              data-nav
+            >
+              {tr('✨ WHAT’S NEW?', '✨ WAS IST NEU?')}
+              {unseen && <span className="news-dot" aria-label={tr('new entries', 'neue Einträge')} />}
+            </button>
+          </div>
+          {newsOpen && <WhatsNew onClose={() => setNewsOpen(false)} />}
         </section>
 
         <section>

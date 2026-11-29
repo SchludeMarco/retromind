@@ -7003,3 +7003,80 @@ button.pcard {
     display: none;
   }
 }
+
+/* "What's new?" from the settings (WhatsNew.tsx, Marco 2026-11-29). */
+.news-overlay {
+  z-index: 700;
+}
+.news {
+  width: min(640px, 100%);
+  text-align: left;
+}
+.news-kicker {
+  margin: 0 40px 4px 0;
+  font-size: 9px;
+  color: var(--a2);
+}
+.news-title {
+  margin: 0 40px 16px 0;
+  font-size: 16px;
+  color: var(--a1);
+}
+.news-version {
+  margin: 0 0 10px;
+  padding-bottom: 4px;
+  font-size: 10px;
+  color: var(--a3);
+  border-bottom: 2px dashed var(--a2);
+}
+.news-section {
+  margin-bottom: 18px;
+}
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.news-list li {
+  margin: 0 0 14px;
+}
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 15px;
+  color: var(--dim);
+}
+.news-module,
+.news-german {
+  padding: 1px 5px;
+  font: 8px/1.6 'Press Start 2P', monospace;
+  border: 1px solid var(--a2);
+  color: var(--a2);
+}
+.news-entry-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 19px;
+  color: var(--fg);
+}
+.news-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+.news-btn {
+  position: relative;
+}
+.news-dot {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 12px;
+  height: 12px;
+  background: #ff3b3b;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
