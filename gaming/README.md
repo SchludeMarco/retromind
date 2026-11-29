@@ -532,6 +532,10 @@ zeigen dürfen.
 - **Feedback** – roter Knopf im Fenster hinter dem Griff; läuft über dieselbe
   `/api/feedback` wie die Zeitreise und ist in Mail und `feedback.md` mit
   „(Gaming)“ markiert.
+- **Was ist neu?** – in den Einstellungen unter „Neuigkeiten“, dieselbe
+  Änderungsliste wie in RetroMind (aus `CHANGELOG.md`, über
+  [`lib/whatsNew.ts`](../lib/whatsNew.ts)) im Hallen-Look, mit rotem Punkt
+  für Ungelesenes ([`components/WhatsNew.tsx`](components/WhatsNew.tsx)).
 - **Version** – unten in den Einstellungen „Version 2.<PR-Nummer> (<Commit>)“.
 - **Neu laden bleibt auf der Seite** – Halle oder Eingang, Reiter, Filter,
   Suche und ein offenes Spiel bleiben beim Neuladen erhalten
