@@ -9,7 +9,7 @@ import { MuteButton } from './MuteButton';
 import { BackToZeitreise } from './BackToZeitreise';
 import { LoudSign } from '../../components/LoudSign';
 import { isGerman, tr } from '../../lib/i18n';
-import { checkSpotifyApp, useConnectPlayback, useLoginLost } from '../../lib/spotifyPremium';
+import { useSpotifyAppCheck } from '../../hooks/useSpotifyAppCheck';
 import { openSpotifyApp } from '../../lib/spotifyConnect';
 import { beginSpotifyLogin } from '../../lib/spotifyAuth';
 import { setInitials, useInitials } from '../../lib/initials';
@@ -160,29 +160,7 @@ const DoorLogins: React.FC<{ cloud: Cloud; spotifyAuth: SpotifyAuth; disabled: b
  * button opens it; back here, it checks again and says when it's ready.
  */
 const SpotifyAppCheck: React.FC = () => {
-  const connect = useConnectPlayback();
-  const lost = useLoginLost();
-  const [app, setApp] = useState<'ready' | 'missing' | 'login' | null>(null);
-  useEffect(() => {
-    if (!connect) return setApp(null);
-    let alive = true;
-    const check = () => {
-      if (document.hidden) return;
-      checkSpotifyApp().then((r) => alive && setApp(r));
-    };
-    check();
-    // Back from the Spotify app (or every few seconds meanwhile): look again.
-    const poll = window.setInterval(check, 6000);
-    document.addEventListener('visibilitychange', check);
-    window.addEventListener('focus', check);
-    return () => {
-      alive = false;
-      window.clearInterval(poll);
-      document.removeEventListener('visibilitychange', check);
-      window.removeEventListener('focus', check);
-    };
-  }, [connect]);
-  const state = lost ? 'login' : app;
+  const state = useSpotifyAppCheck(true);
   if (!state) return null;
   if (state === 'ready')
     return <p className="pixel-font door-spotify ready">{tr('♪ SPOTIFY READY: FULL SONGS INSIDE', '♪ SPOTIFY BEREIT: DRINNEN GANZE SONGS')}</p>;

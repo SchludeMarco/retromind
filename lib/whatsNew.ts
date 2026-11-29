@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Spotify-Hinweis auch auf dem Willkommensbildschirm': {
+    title: 'The Spotify hint now on the welcome screen too',
+    text: 'Just like at the door of the Gaming arcade, the time journey now checks right on the welcome screen whether your own Spotify app is ready for full songs on your phone. If not, a green button under “Go back in time” opens it. When you come back it says “Spotify ready: full songs on your journey”, and the journey starts right away with full tracks instead of short previews. If your Spotify sign-in has expired, the button offers to sign in again.',
+  },
   'Advents-Erinnerung ohne Umweg': {
     title: 'Advent reminder without a detour',
     text: 'If you allowed notifications in the arcade, the 6 PM reminder for the advent door now comes from December 1, without having to open the calendar or change a setting first.',

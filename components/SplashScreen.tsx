@@ -7,6 +7,9 @@ import { tr } from '../lib/i18n';
 import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
 import { TimeCircuitRow, type Stamp } from './ArrivalShow';
 import { TravelDatePicker } from './TravelDatePicker';
+import { useSpotifyAppCheck } from '../hooks/useSpotifyAppCheck';
+import { openSpotifyApp } from '../lib/spotifyConnect';
+import { beginSpotifyLogin } from '../lib/spotifyAuth';
 
 // After the start button the time machine pulls you in (Marco, 2026-10-14):
 // everything spirals into the clock's face while rings rush towards its
@@ -40,6 +43,38 @@ const BOLTS = {
   b: ['M150 -10 L196 110 L150 140 L232 270 L190 290 L262 430', 'M150 140 L96 230 L118 262 L70 340'],
   c: ['M880 -10 L842 96 L890 126 L800 250 L846 272 L772 400', 'M890 126 L940 210 L912 236 L960 320'],
 } as const;
+
+/**
+ * Phones with a Spotify Premium login play the decade's hits as full songs in
+ * the visitor's own Spotify app. Like at the gaming door (Marco, 2026-11-29:
+ * "Die Open Spotify Meldung … sollte im Hauptspiel auch so sein"), the welcome
+ * screen checks first: no app found, a green button opens it; back here it
+ * says the journey starts with full songs.
+ */
+const SpotifyAppCheck: React.FC<{ active: boolean }> = ({ active }) => {
+  const state = useSpotifyAppCheck(active);
+  if (!state) return null;
+  if (state === 'ready')
+    return (
+      <p className="rm-splash-spotify is-ready relative" aria-live="polite">
+        {tr('♪ Spotify ready: full songs on your journey', '♪ Spotify bereit: auf der Reise ganze Songs')}
+      </p>
+    );
+  return (
+    <button
+      type="button"
+      className="rm-splash-spotify relative"
+      onClick={() => {
+        if (state === 'login') beginSpotifyLogin().catch(() => undefined);
+        else openSpotifyApp();
+      }}
+    >
+      {state === 'login'
+        ? tr('♪ Sign in to Spotify again for full songs', '♪ Für ganze Songs neu bei Spotify anmelden')
+        : tr('♪ Open your Spotify app first for full songs, then come back', '♪ Für ganze Songs erst die Spotify-App öffnen, dann zurückkommen')}
+    </button>
+  );
+};
 
 /**
  * Lightning: three bolts flicker now and then (one strikes the clock) and
@@ -354,6 +389,7 @@ export const SplashScreen: React.FC<{
         </button>
         <LoudSign show={!muted && !struck} />
       </div>
+      <SpotifyAppCheck active={musicAllowed && !struck} />
       <p
         aria-live="polite"
         className={`relative mt-3 text-sm text-[#c9ab78]/80 transition-opacity duration-500 ${
