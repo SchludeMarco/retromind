@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Spotify-Hinweis auch auf dem Willkommensbildschirm** (2026-11-29, PR #333):
+  Wie vor der Tür der Gaming-Halle prüft jetzt auch die Zeitreise schon auf
+  dem Willkommensbildschirm, ob auf dem Handy die eigene Spotify-App für
+  ganze Songs bereit ist. Wenn nicht, öffnet ein grüner Knopf unter „Ab in
+  die Vergangenheit“ die App. Kommt man zurück, steht da „Spotify bereit:
+  auf der Reise ganze Songs“, und die Reise startet gleich mit vollen
+  Titeln statt mit kurzen Ausschnitten. Ist die Spotify-Anmeldung
+  abgelaufen, bietet der Knopf die neue Anmeldung an.
 - **Advents-Erinnerung ohne Umweg** (2026-11-28, PR #332): Wer in der
   Spielhalle Mitteilungen erlaubt hat, bekommt die Erinnerung ans
   Adventstürchen um 18 Uhr jetzt schon ab dem 1. Dezember, ohne vorher den

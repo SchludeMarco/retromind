@@ -406,7 +406,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   (Spotify gibt jeden Erneuerungs-Schlüssel nur einmal her), bei
   Netzfehlern bleibt die Anmeldung erhalten; geht ein Premium-Login doch
   verloren, steht oben „Nur Ausschnitte: für ganze Songs neu bei Spotify
-  anmelden“.
+  anmelden“. Schon auf dem Willkommensbildschirm der Zeitreise prüft
+  RetroMind auf dem Handy, ob die Spotify-App bereit ist (wie vor der Tür
+  der Gaming-Halle): Wenn nicht, öffnet ein grüner, pulsierender Knopf sie;
+  zurück in RetroMind steht dort „Spotify bereit: auf der Reise ganze
+  Songs“, und die Reise startet gleich mit vollen Titeln. Ist die Anmeldung
+  abgelaufen, bietet der Knopf die neue Anmeldung an
+  ([`hooks/useSpotifyAppCheck.ts`](hooks/useSpotifyAppCheck.ts)).
   Ohne Premium, ohne Anmeldung oder wenn Spotifys Player nicht startet,
   bleibt es beim eingebetteten Player. Kommt über Spotifys Player nach dem Start kein Song (Spotify lehnt
   das Abspielen ab oder es bleibt still), übernimmt nach spätestens etwa
