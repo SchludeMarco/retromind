@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { chip } from '../../lib/chiptune';
 import { tr } from '../../../lib/i18n';
 import { Done, saveBest, useGameKeys, themeColors } from './shared';
+import { holdKey } from './pad';
 
 // Asteroids like the 1979 vector cabinet: turn, thrust and shoot the rocks
 // to pieces; big ones split into two smaller, faster ones. The screen wraps
@@ -259,16 +260,7 @@ export const Asteroids: React.FC<{ onWin: () => void }> = ({ onWin }) => {
     return true;
   });
 
-  const hold = (key: keyof typeof keys.current) => ({
-    onPointerDown: (e: React.PointerEvent) => {
-      (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
-      keys.current[key] = true;
-    },
-    onPointerUp: () => (keys.current[key] = false),
-    onPointerLeave: () => (keys.current[key] = false),
-    onPointerCancel: () => (keys.current[key] = false),
-    onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
-  });
+  const hold = (key: keyof typeof keys.current) => holdKey((down) => (keys.current[key] = down));
 
   const again = () => {
     chip.play('select');

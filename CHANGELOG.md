@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Bessere Steuerung in den Gaming-Minispielen** (2026-11-29, PR #335):
+  Die Knöpfe unter den Spielen fühlen sich jetzt an wie ein echter
+  Controller. Sie reagieren schon beim Drücken statt erst beim Loslassen.
+  Snake, Froschhüpfer und 2048 haben ein Steuerkreuz statt vier Pfeilen in
+  einer Reihe. Hält man im Blockstapler ◄ oder ► gedrückt, wandert der
+  Stein weiter. Und wer im Höhlenflug den Finger auf dem Bildschirm lässt,
+  bekommt kein „Kopieren“-Menü mehr, auch nicht in den anderen Spielen.
+
 - **„Was ist neu?“ jetzt auch in der Gaming-Halle** (2026-11-29, PR #334):
   In den Einstellungen der Gaming-Edition gibt es unter „Neuigkeiten“ jetzt
   denselben Knopf „✨ Was ist neu?“ wie in RetroMind. Er zeigt dieselbe Liste

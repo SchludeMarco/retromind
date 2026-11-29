@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { chip } from '../../lib/chiptune';
 import { tr } from '../../../lib/i18n';
 import { Done, saveBest, useGameKeys, themeColors } from './shared';
+import { holdKey, press } from './pad';
 
 // A little invasion from space in the style of the 1978 arcade hit: the
 // rows march sideways and step down; shoot them before they land. Drag on
@@ -209,11 +210,7 @@ export const Invaders: React.FC<{ onWin: () => void }> = ({ onWin }) => {
     const rect = canvas.current!.getBoundingClientRect();
     st.current.ship = ((e.clientX - rect.left) / rect.width) * W;
   };
-  const hold = (dir: 'left' | 'right') => ({
-    onPointerDown: () => (keys.current[dir] = true),
-    onPointerUp: () => (keys.current[dir] = false),
-    onPointerLeave: () => (keys.current[dir] = false),
-  });
+  const hold = (dir: 'left' | 'right') => holdKey((down) => (keys.current[dir] = down));
 
   const again = () => {
     chip.play('select');
@@ -244,7 +241,7 @@ export const Invaders: React.FC<{ onWin: () => void }> = ({ onWin }) => {
           <button className="px-btn" {...hold('left')} aria-label={tr('Left', 'Nach links')}>
             ◄
           </button>
-          <button className="px-btn" onClick={fire}>
+          <button className="px-btn" {...press(fire)}>
             {tr('FIRE', 'FEUER')}
           </button>
           <button className="px-btn" {...hold('right')} aria-label={tr('Right', 'Nach rechts')}>

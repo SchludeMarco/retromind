@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { chip } from '../../lib/chiptune';
 import { tr } from '../../../lib/i18n';
 import { Done, saveBest, useGameKeys } from './shared';
+import { DPad } from './pad';
 
 // 2048, the sliding number puzzle of 2014 that kept everyone up at night:
 // swipe (or arrows), equal tiles merge into their sum, a new 2 or 4 appears
@@ -145,20 +146,7 @@ export const Merge2048: React.FC<{ onWin: () => void }> = ({ onWin }) => {
         ))}
       </div>
       {!result && (
-        <div className="game-pad pad-4">
-          <button className="px-btn" onClick={() => move(-1, 0)} aria-label={tr('Left', 'Links')}>
-            ◄
-          </button>
-          <button className="px-btn" onClick={() => move(0, -1)} aria-label={tr('Up', 'Hoch')}>
-            ▲
-          </button>
-          <button className="px-btn" onClick={() => move(0, 1)} aria-label={tr('Down', 'Runter')}>
-            ▼
-          </button>
-          <button className="px-btn" onClick={() => move(1, 0)} aria-label={tr('Right', 'Rechts')}>
-            ►
-          </button>
-        </div>
+        <DPad onDir={(d) => (d === 'left' ? move(-1, 0) : d === 'right' ? move(1, 0) : d === 'up' ? move(0, -1) : move(0, 1))} />
       )}
       {result && (
         <Done

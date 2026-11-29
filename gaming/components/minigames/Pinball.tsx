@@ -292,6 +292,7 @@ export const Pinball: React.FC<{ onWin: () => void }> = ({ onWin }) => {
     onPointerUp: () => press(side, false),
     onPointerLeave: () => press(side, false),
     onPointerCancel: () => press(side, false),
+    onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
   });
 
   const again = () => {

@@ -381,6 +381,11 @@ zeigen dürfen.
   10.000 Punkte eine Stadt zurück)
   ([`components/MiniGames.tsx`](components/MiniGames.tsx),
   [`components/minigames/`](components/minigames/)).
+- **Steuerung wie am Controller** – die Touch-Knöpfe der Minispiele reagieren
+  schon beim Drücken, gehaltene Richtungsknöpfe laufen weiter (Blockstapler),
+  Snake, Froschhüpfer und 2048 haben ein Steuerkreuz statt vier Pfeilen in
+  einer Reihe, und langes Halten (z. B. im Höhlenflug) öffnet kein
+  Kopieren-Menü mehr ([`components/minigames/pad.tsx`](components/minigames/pad.tsx)).
 - **Blitz-Spiele** (in der Liste „Blitz-Challenges“ mit blinkendem ⚡) – sechs Spiele, gemacht für die
   Blitz-Challenge, ganz oben in „Zocken“ und gleich aufgeklappt: genau 30
   Sekunden mit 3-2-1-Countdown, und an einem Tag für alle exakt dieselbe
