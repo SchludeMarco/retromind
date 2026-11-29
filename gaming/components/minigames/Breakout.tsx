@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { chip } from '../../lib/chiptune';
 import { tr } from '../../../lib/i18n';
 import { Done, saveBest, useGameKeys, themeColors } from './shared';
+import { holdKey, press } from './pad';
 
 // A small Breakout: bounce the ball off the paddle into the wall of bricks.
 // Drag on the playfield (or use the arrow keys / buttons) to move the paddle.
@@ -189,11 +190,7 @@ export const Breakout: React.FC<{ onWin: () => void }> = ({ onWin }) => {
     setResult(null);
   };
 
-  const hold = (dir: 'left' | 'right') => ({
-    onPointerDown: () => (keys.current[dir] = true),
-    onPointerUp: () => (keys.current[dir] = false),
-    onPointerLeave: () => (keys.current[dir] = false),
-  });
+  const hold = (dir: 'left' | 'right') => holdKey((down) => (keys.current[dir] = down));
 
   return (
     <>
@@ -217,7 +214,7 @@ export const Breakout: React.FC<{ onWin: () => void }> = ({ onWin }) => {
           <button className="px-btn" {...hold('left')} aria-label={tr('Left', 'Nach links')}>
             ◄
           </button>
-          <button className="px-btn" onClick={launch}>
+          <button className="px-btn" {...press(launch)}>
             {tr('GO', 'LOS')}
           </button>
           <button className="px-btn" {...hold('right')} aria-label={tr('Right', 'Nach rechts')}>

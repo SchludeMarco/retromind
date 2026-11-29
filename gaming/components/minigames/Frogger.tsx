@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { chip } from '../../lib/chiptune';
 import { tr } from '../../../lib/i18n';
 import { Done, saveBest, useGameKeys, themeColors } from './shared';
+import { DPad } from './pad';
 
 // A frog crossing like the 1981 arcade game: hop over the busy road, then
 // ride the logs and turtles across the river into one of the five homes.
@@ -335,20 +336,7 @@ export const Frogger: React.FC<{ onWin: () => void }> = ({ onWin }) => {
         aria-label={tr('Playfield: tap to hop forward, swipe to hop sideways or back', 'Spielfeld: tippen hüpft vorwärts, wischen hüpft zur Seite oder zurück')}
       />
       {!result && (
-        <div className="game-pad pad-4">
-          <button className="px-btn" onClick={() => hop(-1, 0)} aria-label={tr('Left', 'Links')}>
-            ◄
-          </button>
-          <button className="px-btn" onClick={() => hop(0, -1)} aria-label={tr('Forward', 'Vorwärts')}>
-            ▲
-          </button>
-          <button className="px-btn" onClick={() => hop(0, 1)} aria-label={tr('Back', 'Zurück')}>
-            ▼
-          </button>
-          <button className="px-btn" onClick={() => hop(1, 0)} aria-label={tr('Right', 'Rechts')}>
-            ►
-          </button>
-        </div>
+        <DPad onDir={(d) => (d === 'left' ? hop(-1, 0) : d === 'right' ? hop(1, 0) : d === 'up' ? hop(0, -1) : hop(0, 1))} />
       )}
       {result && (
         <Done

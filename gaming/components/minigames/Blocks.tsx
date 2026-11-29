@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { chip } from '../../lib/chiptune';
 import { tr } from '../../../lib/i18n';
 import { Done, saveBest, useGameKeys, themeColors } from './shared';
+import { press, useRepeat } from './pad';
 
 // Falling blocks in the style of the Game Boy classic. Starts slow and only
 // speeds up a little every ten lines, so it stays a calm game. On the phone:
@@ -158,6 +159,7 @@ export const Blocks: React.FC<{ onWin: () => void }> = ({ onWin }) => {
     if (!fits(s.board, s.piece)) finish();
   }, [finish]);
 
+  const repeat = useRepeat();
   const move = useCallback(
     (dx: number) => {
       const s = st.current;
@@ -303,16 +305,16 @@ export const Blocks: React.FC<{ onWin: () => void }> = ({ onWin }) => {
       />
       {!result && (
         <div className="game-pad">
-          <button className="px-btn" onClick={() => move(-1)} aria-label={tr('Left', 'Nach links')}>
+          <button className="px-btn" {...repeat(() => move(-1))} aria-label={tr('Left', 'Nach links')}>
             ◄
           </button>
-          <button className="px-btn" onClick={turn} aria-label={tr('Rotate', 'Drehen')}>
+          <button className="px-btn" {...press(turn)} aria-label={tr('Rotate', 'Drehen')}>
             ⟳
           </button>
-          <button className="px-btn" onClick={() => move(1)} aria-label={tr('Right', 'Nach rechts')}>
+          <button className="px-btn" {...repeat(() => move(1))} aria-label={tr('Right', 'Nach rechts')}>
             ►
           </button>
-          <button className="px-btn" onClick={hardDrop} aria-label={tr('Drop', 'Fallen lassen')}>
+          <button className="px-btn" {...press(hardDrop)} aria-label={tr('Drop', 'Fallen lassen')}>
             ▼
           </button>
           <button className="px-btn" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>

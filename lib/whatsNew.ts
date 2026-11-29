@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Bessere Steuerung in den Gaming-Minispielen': {
+    title: 'Better controls in the Gaming mini games',
+    text: 'The buttons under the games now feel like a real controller. They react the moment you press them instead of when you let go. Snake, Frog Hop and 2048 have a D-pad instead of four arrows in a row. Hold ◄ or ► in Block Stacker and the piece keeps moving. And keeping your finger on the screen in Cave Copter no longer brings up a “Copy” menu, in the other games neither.',
+  },
   '„Was ist neu?“ jetzt auch in der Gaming-Halle': {
     title: '“What’s new?” now in the Gaming arcade too',
     text: 'The Gaming settings now have the same “✨ What’s new?” button under “News” as RetroMind. It shows the same list of all changes with date and area (Gaming or time journey): the eight newest first, older ones on request. A red dot tells you there is something new since you last looked; once read is read, whether you opened the list in the arcade or in RetroMind.',

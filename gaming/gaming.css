@@ -7080,3 +7080,49 @@ button.pcard {
   border: 2px solid #fff;
   border-radius: 50%;
 }
+
+/* Mini game controls (pad.tsx, Davie's feedback 2026-11-29): a cross-shaped
+   D-pad like on a real controller, and no text selection / copy menu when a
+   finger stays on the playfield or a button. */
+.dpad {
+  grid-template-columns: repeat(3, 68px);
+  grid-template-rows: repeat(3, 56px);
+  grid-template-areas: '. up .' 'left mid right' '. down .';
+  justify-content: center;
+  gap: 4px;
+}
+.dpad .px-btn {
+  padding: 0;
+  font-size: 20px;
+}
+.dpad .pad-up { grid-area: up; }
+.dpad .pad-left { grid-area: left; }
+.dpad .pad-right { grid-area: right; }
+.dpad .pad-down { grid-area: down; }
+.dpad .pad-mid { grid-area: mid; font-size: 10px; }
+.dpad .pad-hub {
+  border-radius: 50%;
+  margin: 12px;
+  background: var(--panel);
+  border: 2px solid var(--dim);
+  opacity: 0.6;
+}
+.game-pad .px-btn:active {
+  transform: translateY(2px);
+  filter: brightness(1.3);
+}
+.mini-dialog,
+.boss-dialog,
+.mini-dialog canvas,
+.game-pad,
+.game-pad .px-btn {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mini-dialog input,
+.mini-dialog textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}

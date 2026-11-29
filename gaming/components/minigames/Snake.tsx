@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { chip } from '../../lib/chiptune';
 import { tr } from '../../../lib/i18n';
 import { Done, saveBest, useGameKeys, themeColors } from './shared';
+import { DPad } from './pad';
 
 // Snake like on the old phones: eat the apples, don't bite your own tail.
 // Swipe on the playfield, use the arrow keys or the buttons. Walls wrap
@@ -142,20 +143,7 @@ export const Snake: React.FC<{ onWin: () => void }> = ({ onWin }) => {
         aria-label={tr('Playfield: swipe to steer', 'Spielfeld: wischen zum Lenken')}
       />
       {!result && (
-        <div className="game-pad pad-4">
-          <button className="px-btn" onClick={() => turn([-1, 0])} aria-label={tr('Left', 'Links')}>
-            ◄
-          </button>
-          <button className="px-btn" onClick={() => turn([0, -1])} aria-label={tr('Up', 'Hoch')}>
-            ▲
-          </button>
-          <button className="px-btn" onClick={() => turn([0, 1])} aria-label={tr('Down', 'Runter')}>
-            ▼
-          </button>
-          <button className="px-btn" onClick={() => turn([1, 0])} aria-label={tr('Right', 'Rechts')}>
-            ►
-          </button>
-        </div>
+        <DPad onDir={(d) => turn(d === 'left' ? [-1, 0] : d === 'right' ? [1, 0] : d === 'up' ? [0, -1] : [0, 1])} />
       )}
       {result && (
         <Done
