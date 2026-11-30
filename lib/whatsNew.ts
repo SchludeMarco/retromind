@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Benachrichtigungen nur noch einmal pro Handy': {
+    title: 'Notifications only once per phone',
+    text: 'If you use RetroMind and the Gaming edition on the same phone (as an app and in the browser), the same reminder could arrive up to three times. Now each message arrives only once per device, and the arcade’s reminders (daily challenge, advent calendar) only come from the Gaming edition. This takes effect once you have opened the apps.',
+  },
   'Bessere Steuerung in den Gaming-Minispielen': {
     title: 'Better controls in the Gaming mini games',
     text: 'The buttons under the games now feel like a real controller. They react the moment you press them instead of when you let go. Snake, Frog Hop and 2048 have a D-pad instead of four arrows in a row. Hold ◄ or ► in Block Stacker and the piece keeps moving. And keeping your finger on the screen in Cave Copter no longer brings up a “Copy” menu, in the other games neither.',

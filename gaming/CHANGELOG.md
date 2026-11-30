@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Benachrichtigungen nur noch einmal pro Handy** (2026-11-30, PR #336):
+  Wer RetroMind und die Gaming-Edition auf demselben Handy nutzt (als App
+  und im Browser), bekam dieselbe Erinnerung bis zu dreimal. Jetzt kommt
+  jede Nachricht nur einmal pro Gerät an, und die Erinnerungen der
+  Spielhalle (Tages-Challenge, Adventskalender) kommen nur noch von der
+  Gaming-Edition. Das greift, sobald man die Apps einmal geöffnet hat.
+
 - **Bessere Steuerung in den Gaming-Minispielen** (2026-11-29, PR #335):
   Die Knöpfe unter den Spielen fühlen sich jetzt an wie ein echter
   Controller. Sie reagieren schon beim Drücken statt erst beim Loslassen.
