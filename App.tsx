@@ -185,6 +185,10 @@ const App: React.FC = () => {
   useEffect(() => {
     import('./lib/whatsNew').then((m) => setUnseenNews(m.hasUnseenNews())).catch(() => {});
   }, []);
+  // Push: tell the server this device's site, so each message comes once per phone (api/_push.js).
+  useEffect(() => {
+    import('./lib/push').then((m) => m.refreshDevice()).catch(() => {});
+  }, []);
   const warm = useWarmChrome();
   const [aiAvailability, setAiAvailability] = useState<AiAvailability>('unknown');
   const [toast, setToast] = useState<string | null>(null);

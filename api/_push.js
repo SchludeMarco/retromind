@@ -11,6 +11,12 @@
 // switch plus one per topic. Players who never opened those settings keep
 // the old per-device topics (subscriptions from before topics existed count
 // as "rivals"). Files starting with "_" are not routes.
+// One message per phone (Marco 2026-11-30: three "daily challenge" pushes at
+// once, from the installed arcade, a Chrome tab of the main app and an old
+// Chrome sign-up): every sign-up now records its site (host), a hash of the
+// browser (ua) and when the app last checked in (at; lib/push.ts
+// refreshDevice). sendPush picks one sign-up per browser, only the live
+// sites, and for the arcade's own reminders only the arcade.
 
 import crypto from "node:crypto";
 import webpush from "web-push";
@@ -79,7 +85,12 @@ const topicsOf = (record) => (Array.isArray(record.topics) ? record.topics : ["r
  * off removes the device altogether ("Delete my data"). Returns
  * { ok, topics } with the topics this device still gets.
  */
-export async function setPush(pid, body) {
+const LIVE_HOSTS = ["retromind.vercel.app", "retromind-gaming.vercel.app"];
+const GAMING_HOST = "retromind-gaming.vercel.app";
+/** Reminders that belong to the arcade alone. */
+const GAMING_TOPICS = ["challenge", "advent"];
+
+export async function setPush(pid, body, userAgent = "") {
   const endpoint = String(body.push?.endpoint || body.endpoint || "");
   if (!/^https:\/\//.test(endpoint) || endpoint.length > 1000) return { ok: false };
   const topic = TOPICS.includes(body.topic) ? body.topic : null;
@@ -99,8 +110,18 @@ export async function setPush(pid, body) {
   }
   const { keys } = body.push;
   if (!keys || typeof keys.p256dh !== "string" || typeof keys.auth !== "string") return { ok: false };
-  const topics = [...new Set([...(old ? topicsOf(old) : []), topic || "rivals"])];
-  const sub = { subscription: { endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } }, lang: body.lang === "de" ? "de" : "en", topics };
+  // A check-in (body.refresh) only renews site, browser and time, it asks for no topic.
+  const topics = body.refresh && old ? topicsOf(old) : [...new Set([...(old ? topicsOf(old) : []), topic || "rivals"])];
+  const host = /^[a-z0-9.-]{1,100}(:\d+)?$/.test(String(body.host || "")) ? String(body.host) : old?.host;
+  const ua = userAgent ? crypto.createHash("sha256").update(String(userAgent)).digest("hex").slice(0, 12) : old?.ua;
+  const sub = {
+    subscription: { endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } },
+    lang: body.lang === "de" ? "de" : "en",
+    topics,
+    ...(host ? { host } : {}),
+    ...(ua ? { ua } : {}),
+    at: Date.now(),
+  };
   await redis([
     ["HSET", pushKey(pid), field, JSON.stringify(sub)],
     ["EXPIRE", pushKey(pid), PUSH_DAYS * 86_400],
@@ -131,6 +152,25 @@ export async function setPrefs(pid, prefs) {
 }
 
 /**
+ * Which sign-ups get a message: one per browser (the newest check-in), only
+ * on the live sites, and the arcade's reminders only in the arcade. Sign-ups
+ * from before 2026-11-30 carry no site; once the player's apps have checked
+ * in, those old ones are left out (they are the duplicates).
+ */
+export function pickDevices(subs, topic) {
+  const known = subs.filter((s) => s.host);
+  let pool = known.length ? known.filter((s) => LIVE_HOSTS.includes(s.host)) : subs;
+  if (GAMING_TOPICS.includes(topic) && pool.some((s) => s.host === GAMING_HOST)) pool = pool.filter((s) => s.host === GAMING_HOST);
+  const best = new Map();
+  for (const s of pool) {
+    const key = s.ua || s.field;
+    const had = best.get(key);
+    if (!had || (s.at || 0) > (had.at || 0)) best.set(key, s);
+  }
+  return [...best.values()];
+}
+
+/**
  * Sends `message(lang)` → {title, body, tag, chat?} to every device of the
  * player, if their settings allow the topic (without settings: the devices
  * that asked for it).
@@ -150,21 +190,22 @@ export async function sendPush(pid, topic, message) {
   if (prefs && (prefs.on === false || prefs[topic] !== true)) return;
   webpush.setVapidDetails("https://retromind-gaming.vercel.app", keys.publicKey, keys.privateKey);
   const gone = [];
+  const all = [];
+  for (let i = 0; i < subs.length; i += 2) {
+    try {
+      all.push({ field: subs[i], ...JSON.parse(subs[i + 1]) });
+    } catch {
+      gone.push(subs[i]);
+    }
+  }
+  const targets = pickDevices(all.filter((sub) => prefs || topicsOf(sub).includes(topic)), topic);
   await Promise.all(
-    Array.from({ length: subs.length / 2 }, async (_, i) => {
-      const field = subs[2 * i];
-      let sub;
-      try {
-        sub = JSON.parse(subs[2 * i + 1]);
-      } catch {
-        return gone.push(field);
-      }
-      if (!prefs && !topicsOf(sub).includes(topic)) return;
+    targets.map(async (sub) => {
       try {
         await webpush.sendNotification(sub.subscription, JSON.stringify(message(sub.lang === "de" ? "de" : "en")), { TTL: 86_400 });
       } catch (e) {
         // The browser dropped the subscription (app removed, permission taken back).
-        if (e?.statusCode === 404 || e?.statusCode === 410) gone.push(field);
+        if (e?.statusCode === 404 || e?.statusCode === 410) gone.push(sub.field);
         else console.error("push:", e?.statusCode || e?.message || e);
       }
     })

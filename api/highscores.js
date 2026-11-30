@@ -303,7 +303,7 @@ export default async function handler(req, res) {
     }
     if (req.method === "POST" && "push" in body) {
       if (!me) return res.status(200).json({ ok: false });
-      return res.status(200).json(await setPush(me, body));
+      return res.status(200).json(await setPush(me, body, req.headers?.["user-agent"] || ""));
     }
     if (req.method === "POST" && "challengeWon" in body) {
       if (!me) return res.status(200).json({ ok: false });

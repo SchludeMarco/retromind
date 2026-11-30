@@ -90,6 +90,21 @@ export function adventHello() {
   void savePrefs(getPrefs());
 }
 
+/**
+ * Once per app start: tells the server this device's site and language, so it
+ * sends each message only once per phone (api/_push.js pickDevices). Does
+ * nothing on a device without notifications.
+ */
+export async function refreshDevice() {
+  try {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || Notification.permission !== 'granted') return;
+    const sub = await (await registration())?.pushManager.getSubscription();
+    if (sub) await tellServer({ push: sub.toJSON(), lang: getLang(), host: location.host, refresh: true });
+  } catch {
+    /* offline: next start */
+  }
+}
+
 /** Whether the "Overtaken!" note may pop up in the arcade (the note stays in the Hall of Fame either way). */
 export function rivalNotesWanted(): boolean {
   const stored = storedPrefs();
@@ -153,7 +168,7 @@ async function deviceOn(): Promise<PushState> {
     if (!key) return 'unsupported';
     const had = await reg.pushManager.getSubscription();
     const sub = had ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: fromB64url(key) }));
-    if ((await tellServer({ push: sub.toJSON(), lang: getLang() })).ok) return 'on';
+    if ((await tellServer({ push: sub.toJSON(), lang: getLang(), host: location.host })).ok) return 'on';
     if (!had) await sub.unsubscribe();
   } catch {
     /* subscribing failed (private window, blocked push service) */
