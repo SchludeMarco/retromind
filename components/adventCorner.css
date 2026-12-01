@@ -1,0 +1,91 @@
+/* The Christmas tree at the top right, left of the Gaming joystick
+   (components/AdventCorner.tsx). */
+.rm-advent-corner {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+  line-height: 1;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rm-advent-tree {
+  font-size: 1.9rem;
+  line-height: 2.25rem;
+  height: 2.25rem;
+  display: block;
+  transition: transform 0.18s ease-out;
+}
+.rm-advent-corner.is-waiting .rm-advent-tree {
+  animation: rm-advent-glow 2.4s ease-in-out infinite;
+}
+@keyframes rm-advent-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.5)); }
+  50% { filter: drop-shadow(0 0 9px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 3px #f59e0b); }
+}
+.rm-advent-dot {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 3px;
+  border-radius: 9999px;
+  background: #b91c1c;
+  color: #fff;
+  font: 800 0.62rem/1.15rem system-ui, -apple-system, 'Segoe UI', sans-serif;
+  text-align: center;
+  box-shadow: 0 0 0 2px #fff;
+}
+.rm-advent-label {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #14532d;
+  border: 1px solid #facc15;
+  border-radius: 9999px;
+  padding: 2px 6px 1px;
+}
+.rm-advent-corner:hover .rm-advent-tree,
+.rm-advent-corner:focus-visible .rm-advent-tree {
+  transform: scale(1.1) rotate(4deg);
+}
+.rm-advent-corner:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+/* Classic and Night shift: left of the joystick, scrolling with the page. */
+.rm-advent-corner.is-on-page {
+  position: absolute;
+  top: 1.75rem;
+  right: 5.6rem;
+  z-index: 520;
+}
+@media (min-width: 768px) {
+  .rm-advent-corner.is-on-page {
+    right: 7rem;
+  }
+  .rm-advent-tree {
+    font-size: 2.2rem;
+    line-height: 2.6rem;
+    height: 2.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-advent-tree {
+    transition: none;
+  }
+  .rm-advent-corner.is-waiting .rm-advent-tree {
+    animation: none;
+    filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
+  }
+}

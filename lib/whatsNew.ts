@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zeitreise: Adventskalender oben rechts': {
+    title: 'Time Travel: advent calendar at the top right',
+    text: 'The advent calendar now belongs to all of RetroMind, not just the arcade. From December 1 to January 6, Time Travel also has a Christmas tree at the top right next to the Gaming joystick, in every design and on every page. While today’s door is still shut it glows and carries a red number with the day. One tap opens the calendar directly, without the detour through Explore.',
+  },
   'Benachrichtigungen nur noch einmal pro Handy': {
     title: 'Notifications only once per phone',
     text: 'If you use RetroMind and the Gaming edition on the same phone (as an app and in the browser), the same reminder could arrive up to three times. Now each message arrives only once per device, and the arcade’s reminders (daily challenge, advent calendar) only come from the Gaming edition. This takes effect once you have opened the apps.',

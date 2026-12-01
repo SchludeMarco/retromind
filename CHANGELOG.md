@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zeitreise: Adventskalender oben rechts** (2026-12-01, PR #337): Der
+  Adventskalender gehört jetzt zu ganz RetroMind, nicht nur zur Spielhalle.
+  Vom 1. Dezember bis 6. Januar steht auch in der Zeitreise oben rechts ein
+  Tannenbaum neben dem Gaming-Joystick, in jedem Design und auf jeder Seite.
+  Solange das heutige Türchen noch zu ist, leuchtet er und trägt eine rote
+  Zahl mit dem Tag. Ein Tipp öffnet den Kalender direkt, ohne Umweg über
+  Erkunden.
+
 - **Benachrichtigungen nur noch einmal pro Handy** (2026-11-30, PR #336):
   Wer RetroMind und die Gaming-Edition auf demselben Handy nutzt (als App
   und im Browser), bekam dieselbe Erinnerung bis zu dreimal. Jetzt kommt

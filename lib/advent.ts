@@ -200,4 +200,18 @@ export function saveOpened(days: number[]) {
   } catch {
     /* not remembered, still open for this visit */
   }
+  try {
+    window.dispatchEvent(new Event(ADVENT_EVENT));
+  } catch {
+    /* no window (tests) */
+  }
+}
+
+/** Fired when a door opens, so the tree at the top right stops glowing. */
+export const ADVENT_EVENT = 'retromind-advent';
+
+/** Today's door (1–24 in December) is still shut: the tree at the top right glows. */
+export function doorWaiting(d = new Date()): boolean {
+  if (d.getMonth() !== 11 || d.getDate() > 24) return false;
+  return !readOpened().includes(d.getDate());
 }

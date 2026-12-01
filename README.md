@@ -171,7 +171,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Automatisch, jetzt an oder aus
   ([`lib/season.ts`](lib/season.ts),
   [`components/ChristmasDeco.tsx`](components/ChristmasDeco.tsx)).
-- **Adventskalender** – ab dem 1. Dezember eine Kachel beim Erkunden:
+- **Adventskalender** – ab dem 1. Dezember ein Tannenbaum oben rechts neben
+  dem Gaming-Joystick (in allen Designs, auf jeder Seite; er leuchtet mit der
+  Tageszahl, solange das heutige Türchen zu ist, und öffnet den Kalender
+  direkt, [`components/AdventCorner.tsx`](components/AdventCorner.tsx)) und
+  eine Kachel beim Erkunden:
   24 verstreute Türchen auf grünem Grund, jeden Tag geht eins mehr auf
   (bis 6. Januar bleiben alle offen, danach verschwindet die Kachel). Dahinter ein
   Weihnachtslied fürs Radio, ein Rezept aus Omas Weihnachtsbäckerei, eine
@@ -993,6 +997,9 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
+- **Advents-Erinnerung auch für die Zeitreise:** Die Push-Erinnerung um
+  18 Uhr gilt bisher nur für das Türchen der Spielhalle. Sie könnte auch an
+  das Zeitreise-Türchen erinnern (oder an beide in einer Nachricht).
 - **Noch kleinerer Start:** Einstellungen, Stube (CozyRoom) und die
   Spieldaten der Gaming-Halle (Katalog, Cover-Szenen, Legenden) könnten
   ebenfalls erst bei Bedarf laden; das spart weitere 20 bis 30 KB.

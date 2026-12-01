@@ -2,6 +2,7 @@ import React from 'react';
 import { AppPhase } from '../types';
 import { STATION_NAME } from '../lib/stations';
 import { GamingCorner } from './GamingCorner';
+import { AdventCorner } from './AdventCorner';
 
 // The top strip of the "Retro Warm" design (lib/theme.ts), after the Google
 // Stitch mock-ups: logo, RETROMIND and the stop you are at, and at the
@@ -10,7 +11,7 @@ import { GamingCorner } from './GamingCorner';
 // 2026-10-18 it holds no buttons any more: sound, settings, accounts, music
 // and the bottom navigation moved behind the handle at the right edge
 // (components/ControlHandle; the old bars are in _removed_content/).
-export const WarmTopBar: React.FC<{ phase: AppPhase }> = ({ phase }) => (
+export const WarmTopBar: React.FC<{ phase: AppPhase; onAdvent: () => void }> = ({ phase, onAdvent }) => (
   <header className="rm-fixed fixed top-0 inset-x-0 z-[60] bg-retro-paper/95 backdrop-blur">
     <div className="max-w-6xl mx-auto px-3 sm:px-4 md:px-8 h-16 flex items-center gap-3">
       <img src="/retromind-logo-header.webp" alt="" width={640} height={756} className="rm-logo-pop w-8 sm:w-9 h-auto flex-shrink-0" />
@@ -18,6 +19,7 @@ export const WarmTopBar: React.FC<{ phase: AppPhase }> = ({ phase }) => (
         <span className="block font-serif font-bold text-base sm:text-lg md:text-xl tracking-tight text-retro-amber-dark truncate">RETROMIND</span>
         <span className="block text-xs text-retro-brown truncate">{STATION_NAME[phase]}</span>
       </div>
+      <AdventCorner inBar onOpen={onAdvent} />
       <GamingCorner inBar />
     </div>
     <div aria-hidden="true" className="rm-wood-rail" />
