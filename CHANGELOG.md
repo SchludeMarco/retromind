@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Advents-Erinnerung für beide Kalender** (2026-12-01, PR #338): Die
+  Erinnerung um 18 Uhr (1. bis 24. Dezember) denkt jetzt auch an das
+  Türchen in der Zeitreise, nicht nur an das in der Spielhalle. Ist nur noch
+  das Zeitreise-Türchen zu, kommt die Nachricht von RetroMind und ein Tipp
+  darauf öffnet direkt den Kalender. Sind beide noch zu, heißt es
+  „Türchen 1 wartet zweimal“. Wer beide geöffnet hat, bekommt nichts. Die
+  Zeitreise zählt mit, sobald man dort ein Türchen geöffnet hat oder
+  Benachrichtigungen in RetroMind erlaubt hat. Ein- und ausschalten lässt
+  sie sich wie bisher unter Benachrichtigungen („Adventskalender“).
+
 - **Zeitreise: Adventskalender oben rechts** (2026-12-01, PR #337): Der
   Adventskalender gehört jetzt zu ganz RetroMind, nicht nur zur Spielhalle.
   Vom 1. Dezember bis 6. Januar steht auch in der Zeitreise oben rechts ein

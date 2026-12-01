@@ -56,6 +56,11 @@ const REMIND = "rm:ch:remind";
 const ADVENT = "rm:adv:remind";
 const ADVENT_HOUR = 18;
 const openedKey = (day, pid) => `rm:adv:opened:${day}:${pid}`;
+// The Time Travel calendar (lib/advent.ts) has its own doors (Marco,
+// 2026-12-01: the reminder is for both calendars): today's Time Travel door,
+// and who has opened one this season (so the reminder knows they use it).
+const ttOpenedKey = (day, pid) => `rm:adv:tt:${day}:${pid}`;
+const TT_SEEN = "rm:adv:tt:seen";
 const wonKey = (day, pid) => `rm:ch:won:${day}:${pid}`;
 
 /** The player behind a guest's e-mail: a short one-way hash (same as the high score tables). */
@@ -87,6 +92,7 @@ const topicsOf = (record) => (Array.isArray(record.topics) ? record.topics : ["r
  */
 const LIVE_HOSTS = ["retromind.vercel.app", "retromind-gaming.vercel.app"];
 const GAMING_HOST = "retromind-gaming.vercel.app";
+const TT_HOST = "retromind.vercel.app";
 /** Reminders that belong to the arcade alone. */
 const GAMING_TOPICS = ["challenge", "advent"];
 
@@ -157,10 +163,12 @@ export async function setPrefs(pid, prefs) {
  * from before 2026-11-30 carry no site; once the player's apps have checked
  * in, those old ones are left out (they are the duplicates).
  */
-export function pickDevices(subs, topic) {
+export function pickDevices(subs, topic, site = null) {
   const known = subs.filter((s) => s.host);
   let pool = known.length ? known.filter((s) => LIVE_HOSTS.includes(s.host)) : subs;
-  if (GAMING_TOPICS.includes(topic) && pool.some((s) => s.host === GAMING_HOST)) pool = pool.filter((s) => s.host === GAMING_HOST);
+  // site "tt": a message about Time Travel goes to Time Travel where it can.
+  if (site === "tt" && pool.some((s) => s.host === TT_HOST)) pool = pool.filter((s) => s.host === TT_HOST);
+  else if (GAMING_TOPICS.includes(topic) && pool.some((s) => s.host === GAMING_HOST)) pool = pool.filter((s) => s.host === GAMING_HOST);
   const best = new Map();
   for (const s of pool) {
     const key = s.ua || s.field;
@@ -173,9 +181,9 @@ export function pickDevices(subs, topic) {
 /**
  * Sends `message(lang)` → {title, body, tag, chat?} to every device of the
  * player, if their settings allow the topic (without settings: the devices
- * that asked for it).
+ * that asked for it). `site` "tt" prefers the Time Travel devices (pickDevices).
  */
-export async function sendPush(pid, topic, message) {
+export async function sendPush(pid, topic, message, site = null) {
   const keys = vapidKeys();
   if (!keys) return;
   const [subs, rawPrefs] = await redis([["HGETALL", pushKey(pid)], ["GET", prefsKey(pid)]]);
@@ -198,7 +206,7 @@ export async function sendPush(pid, topic, message) {
       gone.push(subs[i]);
     }
   }
-  const targets = pickDevices(all.filter((sub) => prefs || topicsOf(sub).includes(topic)), topic);
+  const targets = pickDevices(all.filter((sub) => prefs || topicsOf(sub).includes(topic)), topic, site);
   await Promise.all(
     targets.map(async (sub) => {
       try {
@@ -266,11 +274,63 @@ export async function sendChallengeReminders() {
 
 // --- Advent calendar (gaming/lib/advent.ts, Marco 2026-11-28) ---
 
-/** A player opened today's door: no reminder for them tonight. */
-export async function adventOpened(pid, day) {
+/**
+ * A player opened today's door, in the arcade or (app "tt") in Time Travel:
+ * no reminder for that calendar tonight.
+ */
+export async function adventOpened(pid, day, app = "gaming") {
   if (typeof day !== "string" || !/^\d{4}-12-(0[1-9]|1\d|2[0-4])$/.test(day)) return { ok: false };
-  await redis([["SET", openedKey(day, pid), "1", "EX", 2 * 86_400]]);
+  if (app === "tt") {
+    await redis([
+      ["SET", ttOpenedKey(day, pid), "1", "EX", 2 * 86_400],
+      ["SADD", TT_SEEN, pid],
+      ["EXPIRE", TT_SEEN, 60 * 86_400],
+    ]);
+  } else {
+    await redis([["SET", openedKey(day, pid), "1", "EX", 2 * 86_400]]);
+  }
   return { ok: true };
+}
+
+/**
+ * Tonight's advent message for one player: which doors are still shut
+ * (arcade, Time Travel or both) and where it goes. Pure, for the tests.
+ */
+export function adventMessage({ date, arcadeShut, ttShut }) {
+  if (!arcadeShut && !ttShut) return null;
+  const big = date === 24;
+  const site = arcadeShut ? null : "tt";
+  const open = arcadeShut ? "/gaming/" : "/?advent=1";
+  const tag = "rm-advent";
+  return {
+    site,
+    message: (lang) => {
+      const de = lang === "de";
+      if (arcadeShut && ttShut)
+        return big
+          ? de
+            ? { title: "🎁 Heute sind die großen Türchen dran!", body: "Türchen 24 wartet zweimal: in der Zeitreise und in der Spielhalle. Frohe Weihnachten!", tag, open }
+            : { title: "🎁 Today is the big door!", body: "Door 24 is waiting twice: in Time Travel and in the arcade. Merry Christmas!", tag, open }
+          : de
+            ? { title: `🎄 Türchen ${date} wartet zweimal`, body: "Heute ist in beiden Adventskalendern noch ein Türchen zu: in der Zeitreise und in der Spielhalle.", tag, open }
+            : { title: `🎄 Door ${date} is waiting twice`, body: "Both advent calendars still have today's door shut: in Time Travel and in the arcade.", tag, open };
+      if (arcadeShut)
+        return big
+          ? de
+            ? { title: "🎁 Heute ist das große Türchen dran!", body: "Türchen 24 im Adventskalender der Spielhalle: dein großes Weihnachtsgeschenk wartet. Frohe Weihnachten!", tag, open }
+            : { title: "🎁 Today is the big door!", body: "Door 24 in the arcade's advent calendar: your big Christmas present is waiting. Merry Christmas!", tag, open }
+          : de
+            ? { title: `🎄 Türchen ${date} wartet auf dich`, body: "Im Adventskalender der Spielhalle liegt heute ein neues Geschenk. Mach es auf!", tag, open }
+            : { title: `🎄 Door ${date} is waiting for you`, body: "A new present is waiting in the arcade's advent calendar today. Open it!", tag, open };
+      return big
+        ? de
+          ? { title: "🎁 Heute ist das große Türchen dran!", body: "Türchen 24 im Adventskalender der Zeitreise wartet. Frohe Weihnachten!", tag, open }
+          : { title: "🎁 Today is the big door!", body: "Door 24 in the Time Travel advent calendar is waiting. Merry Christmas!", tag, open }
+        : de
+          ? { title: `🎄 Türchen ${date} wartet auf dich`, body: "Im Adventskalender der Zeitreise ist heute ein neues Türchen dran. Mach es auf!", tag, open }
+          : { title: `🎄 Door ${date} is waiting for you`, body: "A new door is waiting in the Time Travel advent calendar today. Open it!", tag, open };
+    },
+  };
 }
 
 /**
@@ -282,25 +342,33 @@ export async function sendAdventReminders() {
   const day = berlinDay();
   const [, month, date] = day.split("-").map(Number);
   if (month !== 12 || date > 24 || berlinHour() !== ADVENT_HOUR) return { advent: 0 };
-  const [players] = await redis([["SMEMBERS", ADVENT]]);
+  const [players, seen] = await redis([["SMEMBERS", ADVENT], ["SMEMBERS", TT_SEEN]]);
   if (!players?.length) return { advent: 0 };
-  const opened = await redis(players.map((pid) => ["EXISTS", openedKey(day, pid)]));
-  const due = players.filter((_, i) => !opened[i]);
+  const ttUsers = new Set(seen || []);
+  const rows = await redis(
+    players.flatMap((pid) => [["EXISTS", openedKey(day, pid)], ["EXISTS", ttOpenedKey(day, pid)], ["HVALS", pushKey(pid)]])
+  );
+  const due = [];
+  players.forEach((pid, i) => {
+    const hosts = (rows[3 * i + 2] || []).map((raw) => {
+      try {
+        return JSON.parse(raw).host || null;
+      } catch {
+        return null;
+      }
+    });
+    // Time Travel counts for anyone who opened a door there this season or
+    // gets messages on the Time Travel site.
+    const usesTT = ttUsers.has(pid) || hosts.includes(TT_HOST);
+    const plan = adventMessage({ date, arcadeShut: !rows[3 * i], ttShut: usesTT && !rows[3 * i + 1] });
+    if (plan) due.push({ pid, plan });
+  });
   if (!due.length) return { advent: 0 };
-  const first = await redis(due.map((pid) => ["SET", `rm:adv:sent:${day}:${pid}`, "1", "NX", "EX", 2 * 86_400]));
+  const first = await redis(due.map(({ pid }) => ["SET", `rm:adv:sent:${day}:${pid}`, "1", "NX", "EX", 2 * 86_400]));
   const open = due.filter((_, i) => first[i] === "OK");
-  const big = date === 24;
   await Promise.all(
-    open.map((pid) =>
-      sendPush(pid, "advent", (lang) =>
-        lang === "de"
-          ? big
-            ? { title: "🎁 Heute ist das große Türchen dran!", body: "Türchen 24 im Adventskalender der Spielhalle: dein großes Weihnachtsgeschenk wartet. Frohe Weihnachten!", tag: "rm-advent", open: "/gaming/" }
-            : { title: `🎄 Türchen ${date} wartet auf dich`, body: "Im Adventskalender der Spielhalle liegt heute ein neues Geschenk. Mach es auf!", tag: "rm-advent", open: "/gaming/" }
-          : big
-            ? { title: "🎁 Today is the big door!", body: "Door 24 in the arcade's advent calendar: your big Christmas present is waiting. Merry Christmas!", tag: "rm-advent", open: "/gaming/" }
-            : { title: `🎄 Door ${date} is waiting for you`, body: "A new present is waiting in the arcade's advent calendar today. Open it!", tag: "rm-advent", open: "/gaming/" }
-      ).catch((e) => console.error("advent push:", e?.message || e))
+    open.map(({ pid, plan }) =>
+      sendPush(pid, "advent", plan.message, plan.site).catch((e) => console.error("advent push:", e?.message || e))
     )
   );
   return { advent: open.length };

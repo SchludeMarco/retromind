@@ -559,7 +559,7 @@ const Notifications: React.FC = () => {
     { id: 'room', label: tr('Group chat “Everyone” (every new message)', 'Gruppenchat „Alle zusammen“ (jede neue Nachricht)') },
     { id: 'rivals', label: tr('Gaming: someone passed your high score', 'Gaming: jemand hat deinen Highscore überholt') },
     { id: 'challenge', label: tr('Gaming: evening reminder when the Blitz Challenge is still open', 'Gaming: abends erinnern, wenn die Blitz-Challenge noch offen ist') },
-    { id: 'advent', label: tr('Gaming: advent calendar, Dec 1–24 at 6 PM when today’s door is still closed', 'Gaming: Adventskalender, 1.–24. Dezember um 18 Uhr, wenn das Türchen noch zu ist') },
+    { id: 'advent', label: tr('Advent calendars (Time Travel and Gaming): Dec 1–24 at 6 PM when today’s door is still closed', 'Adventskalender (Zeitreise und Gaming): 1.–24. Dezember um 18 Uhr, wenn das Türchen noch zu ist') },
   ];
   return (
     <div className="mt-6 pt-5 border-t border-retro-ink/20">

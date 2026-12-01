@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Advents-Erinnerung für beide Kalender': {
+    title: 'Advent reminder for both calendars',
+    text: 'The 6 PM reminder (December 1 to 24) now also thinks of the door in Time Travel, not just the one in the arcade. If only the Time Travel door is still shut, the message comes from RetroMind and a tap opens the calendar straight away. If both are still shut, it says “Door 1 is waiting twice”. If you opened both, nothing comes. Time Travel counts once you have opened a door there or allowed notifications in RetroMind. You can switch it on and off as before under Notifications (“Advent calendars”).',
+  },
   'Zeitreise: Adventskalender oben rechts': {
     title: 'Time Travel: advent calendar at the top right',
     text: 'The advent calendar now belongs to all of RetroMind, not just the arcade. From December 1 to January 6, Time Travel also has a Christmas tree at the top right next to the Gaming joystick, in every design and on every page. While today’s door is still shut it glows and carries a red number with the day. One tap opens the calendar directly, without the detour through Explore.',

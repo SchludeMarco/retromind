@@ -21,6 +21,8 @@ export const AdventCorner: React.FC<{ inBar?: boolean; onOpen: () => void }> = (
     window.addEventListener(ADVENT_EVENT, update);
     window.addEventListener('focus', update);
     const id = window.setInterval(update, 60_000);
+    // Hands the reminder setting (default on) to the server once, like the arcade does.
+    if (showAdvent()) void import('../lib/push').then((m) => m.adventHello()).catch(() => {});
     return () => {
       window.removeEventListener(ADVENT_EVENT, update);
       window.removeEventListener('focus', update);
