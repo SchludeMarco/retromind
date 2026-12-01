@@ -8,6 +8,16 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Advents-Erinnerung für beide Kalender** (2026-12-01, PR #338): Die
+  Erinnerung um 18 Uhr (1. bis 24. Dezember) denkt jetzt auch an das
+  Türchen in der Zeitreise, nicht nur an das in der Spielhalle. Ist nur noch
+  das Zeitreise-Türchen zu, kommt die Nachricht von RetroMind und ein Tipp
+  darauf öffnet direkt den Kalender. Sind beide noch zu, heißt es
+  „Türchen 1 wartet zweimal“. Wer beide geöffnet hat, bekommt nichts. Die
+  Zeitreise zählt mit, sobald man dort ein Türchen geöffnet hat oder
+  Benachrichtigungen in RetroMind erlaubt hat. Ein- und ausschalten lässt
+  sie sich wie bisher unter Benachrichtigungen („Adventskalender“).
+
 - **Benachrichtigungen nur noch einmal pro Handy** (2026-11-30, PR #336):
   Wer RetroMind und die Gaming-Edition auf demselben Handy nutzt (als App
   und im Browser), bekam dieselbe Erinnerung bis zu dreimal. Jetzt kommt

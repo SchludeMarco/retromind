@@ -17,7 +17,8 @@
 // POST /api/highscores {prefs: {on, rivals, chat, room} | null} → notification settings for all
 //      devices of this guest (api/_push.js)
 // POST /api/highscores {challengeWon: "YYYY-MM-DD"} → no challenge reminder for me that day
-// POST /api/highscores {adventOpened: "YYYY-12-DD"} → no advent reminder for me that day
+// POST /api/highscores {adventOpened: "YYYY-12-DD", app?: "tt"} → no advent reminder for me that day
+//      (for the arcade calendar, or with app "tt" for the Time Travel one)
 // GET  /api/highscores?likes=1          → { likes: {game: count}, mine: [game] }: who likes which game
 // POST /api/highscores {like: game, on}  → like or unlike a game (one like per guest) → { count, liked };
 //      game is a mini game or "g:<id>" for a game of the catalog (the Hall of Fame show, game pages)
@@ -311,7 +312,7 @@ export default async function handler(req, res) {
     }
     if (req.method === "POST" && "adventOpened" in body) {
       if (!me) return res.status(200).json({ ok: false });
-      return res.status(200).json(await adventOpened(me, body.adventOpened));
+      return res.status(200).json(await adventOpened(me, body.adventOpened, body.app === "tt" ? "tt" : "gaming"));
     }
     if (req.method === "POST" && "prefs" in body) {
       if (!me) return res.status(200).json({ ok: false });

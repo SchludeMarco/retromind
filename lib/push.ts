@@ -70,10 +70,13 @@ export function challengeMade(day: string) {
   if (prefs?.on && prefs.challenge) void tellServer({ challengeWon: day });
 }
 
-/** Tells the server that today's advent door is open, so the evening reminder skips this player. */
-export function adventDoorOpened(day: string) {
+/**
+ * Tells the server that today's advent door is open, so the evening reminder
+ * skips this calendar: the arcade's, or with app "tt" the Time Travel one.
+ */
+export function adventDoorOpened(day: string, app: 'gaming' | 'tt' = 'gaming') {
   const prefs = getPrefs();
-  if (prefs.on && prefs.advent) void tellServer({ adventOpened: day });
+  if (prefs.on && prefs.advent) void tellServer(app === 'tt' ? { adventOpened: day, app } : { adventOpened: day });
 }
 
 /**

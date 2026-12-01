@@ -175,7 +175,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   dem Gaming-Joystick (in allen Designs, auf jeder Seite; er leuchtet mit der
   Tageszahl, solange das heutige Türchen zu ist, und öffnet den Kalender
   direkt, [`components/AdventCorner.tsx`](components/AdventCorner.tsx)) und
-  eine Kachel beim Erkunden:
+  eine Kachel beim Erkunden. Die Erinnerung um 18 Uhr (1.–24.12.) gilt für
+  beide Kalender: Ist nur das Zeitreise-Türchen zu, öffnet ein Tipp
+  `/?advent=1`, sind beide zu, „wartet zweimal“ (`adventMessage` in
+  [`api/_push.js`](api/_push.js)). Inhalt der Zeitreise-Türchen:
   24 verstreute Türchen auf grünem Grund, jeden Tag geht eins mehr auf
   (bis 6. Januar bleiben alle offen, danach verschwindet die Kachel). Dahinter ein
   Weihnachtslied fürs Radio, ein Rezept aus Omas Weihnachtsbäckerei, eine
@@ -997,9 +1000,6 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
-- **Advents-Erinnerung auch für die Zeitreise:** Die Push-Erinnerung um
-  18 Uhr gilt bisher nur für das Türchen der Spielhalle. Sie könnte auch an
-  das Zeitreise-Türchen erinnern (oder an beide in einer Nachricht).
 - **Noch kleinerer Start:** Einstellungen, Stube (CozyRoom) und die
   Spieldaten der Gaming-Halle (Katalog, Cover-Szenen, Legenden) könnten
   ebenfalls erst bei Bedarf laden; das spart weitere 20 bis 30 KB.

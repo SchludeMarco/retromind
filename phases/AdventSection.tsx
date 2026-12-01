@@ -94,6 +94,12 @@ export const AdventSection: React.FC<{
       const next = [...opened, day];
       setOpened(next);
       saveOpened(next);
+      // Today's door: no 6 PM reminder for this calendar tonight (api/_push.js).
+      const now = new Date();
+      if (now.getMonth() === 11 && now.getDate() === day) {
+        const dd = String(day).padStart(2, '0');
+        void import('../lib/push').then((m) => m.adventDoorOpened(`${now.getFullYear()}-12-${dd}`, 'tt')).catch(() => {});
+      }
     }
     setShown(day);
   };

@@ -266,6 +266,26 @@ const App: React.FC = () => {
     goTo('exploration');
   };
 
+  // The 6 PM reminder for the Time Travel door opens /?advent=1 (api/_push.js).
+  const adventLink = useRef((() => {
+    try {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has('advent')) return false;
+      url.searchParams.delete('advent');
+      window.history.replaceState(window.history.state, '', url.toString());
+      return true;
+    } catch {
+      return false;
+    }
+  })());
+  useEffect(() => {
+    if (!adventLink.current || !verified) return;
+    adventLink.current = false;
+    // Behind the welcome screen, so its "Start" lands right in the calendar.
+    openAdvent();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [verified]);
+
   const goHome = () => {
     playSFX('click');
     setResumeTarget(phase);
