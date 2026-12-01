@@ -20,6 +20,7 @@ import { ChristmasDeco } from './components/ChristmasDeco';
 import { Header, SettingsModal, FeedbackModal, ChatBot, BootOverlay, CrtOverlay, SplashScreen, VerifyGate, MusicConsentBanner, BackToTop, MusicDock } from './components';
 import { ControlCenter, ControlHandle } from './components/ControlHandle';
 import { GamingCorner } from './components/GamingCorner';
+import { AdventCorner } from './components/AdventCorner';
 import { HelpBot } from './components/HelpBot';
 import { GuestChat } from './components/GuestChat';
 import { useChatOpenRequest, useChatUnread } from './lib/chat';
@@ -255,6 +256,14 @@ const App: React.FC = () => {
   const openStage = (p: AppPhase) => {
     setResumeTarget(null);
     goTo(p);
+  };
+
+  // The tree at the top right (components/AdventCorner): straight into the
+  // advent calendar in Explore, from wherever you are.
+  const openAdvent = () => {
+    setResumeTarget(null);
+    setExploreSparte('advent');
+    goTo('exploration');
   };
 
   const goHome = () => {
@@ -808,7 +817,7 @@ const App: React.FC = () => {
       {!isSettingsOpen && !isHelpOpen && !isGuestChatOpen && (
         <ControlHandle hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} />
       )}
-      {warm && !showSplash && verified && <WarmTopBar phase={phase} />}
+      {warm && !showSplash && verified && <WarmTopBar phase={phase} onAdvent={openAdvent} />}
       {showSplash && <SplashScreen destinationDate={destinationDate} onDestinationChange={setTravelDate} onLaunch={launchFromSplash} onReveal={() => setMenuRevealed(true)} onStart={() => setShowSplash(false)} />}
       {/* Off-screen, always mounted: autoplays the era's real Spotify
           playlist in the background once the first tap/click unlocks audio
@@ -828,6 +837,7 @@ const App: React.FC = () => {
       {verified && (!warm || phase === 'intro') && <Header compact={phase !== 'intro'} />}
       {/* The way into Gaming at the very top right (Retro Warm has it in its top strip). */}
       {verified && !showSplash && !warm && <GamingCorner />}
+      {verified && !showSplash && !warm && <AdventCorner onOpen={openAdvent} />}
       {/* Coming out of the time machine: the dark clock room opens from the
           middle onto the app (after "Set the clock" on the ticket). */}
       {arrival && (
