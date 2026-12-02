@@ -54,12 +54,37 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Aufleuchten ([`lib/microFx.ts`](lib/microFx.ts),
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
-- **„Wie war’s damals?“ – das Frage-Antwort-Spiel als Start der Reise**
+- **Zeitreise als Zugfahrt: das Lebensinterview**
+  ([`lib/interview.ts`](lib/interview.ts),
+  [`lib/trainStations.ts`](lib/trainStations.ts),
+  [`components/Interview.tsx`](components/Interview.tsx),
+  [`components/train/TrainParts.tsx`](components/train/TrainParts.tsx)) –
+  die ganze Reise ist ein geführtes Interview, gestaltet als Zugfahrt
+  (verspielt und rund, Entwurf mit Lovable, Schriften Baloo 2 und Nunito).
+  Jedes Kapitel ist eine Station mit erfundenem Namen, Bahnhofsuhr mit
+  eigener Uhrzeit, rundem Emaille-Schild, Wetter, Stimmung und einer eigenen
+  fahrenden Landschaft im Fenster (Parallax aus SVG, Regen, Schnee, Blätter,
+  Sterne; ruhig bei „Bewegung reduzieren“): Bahnhof Morgenrot (Ankommen,
+  06:40, Morgennebel), Kinderwiese (Kindheit, 15:20, Sommersonne),
+  Regenbogenallee (Jugend, 19:50, Regen in der Dämmerung); Sternenstadt,
+  Herbsthausen, Schneeglück und die Endstation Buchbinderei stehen schon
+  im Fahrplan. Eine Frage pro Bildschirm, Antworten als Karten (mehrere
+  gleichzeitig, außer wo nur eine passt) oder in eigenen Worten mit
+  Spracheingabe, Folgefragen greifen frühere Antworten auf. Name und
+  Geburtstag sind die ersten Fragen („Uhr zurückdrehen“ lässt die
+  Bahnhofsuhr rückwärts rasen) und ersetzen die Fahrkarte. Alle vier
+  Antworten ein **kurzer Halt** im Jahr der Antwort (Nr. 1 Hit, Damals
+  angesagt, Damals & heute, „Aussteigen in die Stube von …“), am Ende einer
+  Station ein Rückblick, der **Fahrplan** zeigt alle Stationen mit Stand.
+  Antworten sind Seiten im Erinnerungsbuch (`iv-<frage>` bzw. `lq-<frage>`
+  mit Jahr) und stehen in `retromind.interview` (synchronisiert). In der
+  Stube zeigt die Karte „Deine Zugfahrt durchs Leben“ die nächste Frage und
+  „Wieder einsteigen“; der Griff am rechten Rand öffnet den Fahrplan.
+- **„Wie war’s damals?“ – der Fragenkatalog**
   ([`lib/lifeQuestions.ts`](lib/lifeQuestions.ts),
-  [`components/LifeQuestions.tsx`](components/LifeQuestions.tsx)) – nach
-  der Fahrkarte stellt die Zeitmaschine im dunklen Uhrenzimmer drei Fragen
-  (Lieblingsspielzeug, erste Platte, erstes Auto; „Überspringen“ oben
-  rechts). Rund 25 Fragen über das eigene Leben, jede mit einem Katalog von
+  [`components/LifeQuestions.tsx`](components/LifeQuestions.tsx)) – die
+  Fragen mit Jahr in der Zugfahrt (Lieblingsspielzeug, erste Platte, …)
+  kommen aus diesem Katalog. Rund 25 Fragen über das eigene Leben, jede mit einem Katalog von
   Antworten, die je nach Jahr und Sprache passen (Trabant und Kadett auf
   Deutsch, Pinto und Mustang auf Englisch; bei „erste Platte“ und „unser
   Lied“ die Nr. 1 Hits der Jahre um das geschätzte Jahr), „Mehr …“ für alle,
@@ -74,7 +99,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Fortschrittsbalken, leere Stellen („?“) stellen die nächste Frage, ein
   Tipp auf einen Baustein zeigt ihn wieder, ändert ihn oder **reist in sein
   Jahr** (Zielzeit = Geburtstag in diesem Jahr, mit Zeitmaschine und
-  Ankunft). Nach den drei Fragen landet man im Jahr der letzten Antwort. Ist
+  Ankunft). Ist
   ein Kapitel ganz erzählt, gibt es als Belohnung einen **Brief aus diesem
   Lebensabschnitt** („Liebes Ich von damals …“), der als Seite ins Buch
   kommt. In der Stube liegt danach immer die nächste Fragekarte (Karte
@@ -269,14 +294,6 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   schneller, ein Luftsog schwillt an, und bei der Ankunft schlägt der Gong.
   Alles beginnt leise und wird lauter, nie ein Knall, und bleibt still, wenn
   der Ton aus ist ([`lib/clockSounds.ts`](lib/clockSounds.ts) `playWarp`).
-- **Fahrkarte in die Vergangenheit** – Name und Geburtstag trägt man nicht in
-  ein helles Formular ein, sondern im selben dunklen Uhrenzimmer wie der
-  Willkommensbildschirm („In der Zeitmaschine – Wohin geht die Reise?“) auf
-  eine Papier-Fahrkarte mit Abriss. „Uhr zurückdrehen“ lässt die Zeiger
-  rückwärts rasen, die Ticks werden langsamer bis zu einem kleinen Glöckchen,
-  und das Uhrenzimmer öffnet sich wie eine Blende auf die Stube
-  ([`components/VerifyGate.tsx`](components/VerifyGate.tsx)). Das Profil
-  danach heißt „Pack deinen Koffer“.
 - **Gaming-Joystick oben rechts** – ganz oben rechts steht in allen Designs
   ein kleiner Neon-Joystick mit dem Schild „GAMING“, der alle drei Sekunden
   kurz aufflackert (in Retro Warm in der
@@ -1021,6 +1038,11 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 
 ### Sollte
 
+- **Zugfahrt weiterbauen:** die Stationen Sternenstadt (Junge Jahre),
+  Herbsthausen (Später) und Schneeglück (Heute) mit eigenen Fragen, Briefe
+  pro Station, und die Endstation Buchbinderei, in der die Antworten zur
+  Lebensgeschichte werden. Danach die alte Reiseleiste archivieren und
+  Erkunden als Abstecher vom Zug aus.
 - **Die anderen Apps schicken bei der täglichen Gästeprüfung ihre App-ID mit**
   (`appGuest` mit `app`): Dann wirkt das Wegnehmen einer einzelnen App
   spätestens nach einem Tag. Bisher greift es erst, wenn der Gast in der
@@ -1028,7 +1050,7 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
   spätestens einem Tag raus.
 
 - **Design-System auf die übrigen Bildschirme übertragen:** Die Halte der
-  Reise, die Reiseleiste und die Fahrkarte nutzen es schon
+  Reise und die Reiseleiste nutzen es schon
   ([`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md)); Einstellungen, die
   Fenster (Erinnerungsfrage, Postkarten, Feedback), die Startseite und die
   Helden-Seiten haben noch eigene Knopf- und Kartenstile.

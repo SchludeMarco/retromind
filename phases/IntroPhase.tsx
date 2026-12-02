@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AppPhase, CapturedMemory, GalleryItem } from '../types';
+import { AppPhase, CapturedMemory, GalleryItem, UserProfile } from '../types';
 import { DECADES_DB } from '../constants';
 import { useWarmChrome } from '../lib/theme';
 import { viaProxy } from '../lib/privacy';
@@ -16,8 +16,8 @@ import { StayInTouch } from '../components/StayInTouch';
 import { dailyMemoryId } from '../lib/dailyQuestion';
 import { lazyLoad } from '../lib/lazyLoad';
 
-// "Wie war's damals?" (components/LifeQuestions.tsx), a download of its own.
-const LifeCorner = lazyLoad(() => import('../components/LifeQuestions').then((m) => m.LifeCorner));
+// The life interview's card (components/Interview.tsx), a download of its own.
+const InterviewCard = lazyLoad(() => import('../components/Interview').then((m) => m.InterviewCard));
 
 export const IntroPhase: React.FC<{
   resumeTarget: AppPhase | null;
@@ -38,6 +38,10 @@ export const IntroPhase: React.FC<{
   /** "Wie war's damals?": travel to the year of a building block, open the life line. */
   onTravelYear: (year: number) => void;
   onOpenLifeLine: () => void;
+  /** The life interview: continue it, or its overview of the chapters. */
+  onOpenInterview: (where?: 'next' | 'overview') => void;
+  /** The profile, for where the interview stands. */
+  profile: UserProfile;
 }> = (props) => (useWarmChrome() ? <WarmIntro {...props} /> : <ClassicIntro {...props} />);
 
 type IntroProps = React.ComponentProps<typeof IntroPhase>;
@@ -45,18 +49,18 @@ type IntroProps = React.ComponentProps<typeof IntroPhase>;
 // Something new every day under the Stube (tester feedback, 2026-10-18): a
 // letter for whoever comes back, the question of the day, what happened
 // today in your youth, the family book and a way to keep RetroMind close.
-const DailyCorner: React.FC<IntroProps & { warm: boolean }> = ({ warm, userName, focusDecade, memories, onSaveMemory, birthYear, onTravelYear, onOpenLifeLine }) => (
+const DailyCorner: React.FC<IntroProps & { warm: boolean }> = ({ warm, userName, focusDecade, memories, onSaveMemory, birthYear, onOpenLifeLine, onOpenInterview, profile }) => (
   <>
     <WelcomeBackLetter warm={warm} userName={userName} dailyAnswered={memories.some((m) => m.id === dailyMemoryId())} />
-    {/* The question card on the coffee table (Marco, 2026-12-02). */}
+    {/* Where the life interview stands, and "continue" (Marco, 2026-12-02). */}
     <React.Suspense fallback={null}>
-      <LifeCorner warm={warm} birthYear={birthYear} memories={memories} onSave={onSaveMemory} onTravel={onTravelYear} onOpenLine={onOpenLifeLine} />
+      <InterviewCard warm={warm} profile={profile} memories={memories} onOpen={() => onOpenInterview('next')} onOverview={() => onOpenInterview('overview')} onOpenLine={onOpenLifeLine} />
     </React.Suspense>
     <DailyQuestion warm={warm} focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
   </>
 );
 
-// The card on the side table in the Stube scrolls down to the question.
+// The card on the side table in the Stube scrolls down to the interview's card.
 const toLifeCorner = () => document.getElementById('rm-life-corner')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
 const KeepClose: React.FC<{ warm: boolean }> = ({ warm }) => (

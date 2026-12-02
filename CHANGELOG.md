@@ -7,6 +7,26 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zeitreise als Zugfahrt: das Lebensinterview** (2026-12-02, PR #341):
+  Die Zeitreise ist jetzt eine Zugfahrt durchs eigene Leben, verspielt und
+  rund gestaltet (Entwurf mit Lovable). Man sitzt im Abteil, und draußen
+  zieht an jeder Station eine eigene Landschaft vorbei: Morgennebel mit
+  Vögeln am **Bahnhof Morgenrot**, Sommersonne mit Drachen und Schaf auf der
+  **Kinderwiese**, Regen in der Dämmerung über der Stadt in der
+  **Regenbogenallee**. Jede Station hat eine Bahnhofsuhr mit eigener
+  Uhrzeit, ein rundes Stationsschild, Wetter und Stimmung; beim
+  Stationswechsel drehen sich die Zeiger und es macht „Ding-dong“. An jeder
+  Station kommt eine Frage nach der anderen: antworten mit Karten (mehrere
+  gleichzeitig) oder in eigenen Worten, auch per Mikrofon. Folgefragen
+  greifen auf, was man gesagt hat („Was hast du mit Anna angestellt?“).
+  Name und Geburtstag sind jetzt die ersten Fragen am Bahnhof Morgenrot und
+  ersetzen die Fahrkarte und die drei Startfragen. Alle paar Antworten hält
+  der Zug kurz in deinem Jahr (Nr. 1 Hit, was damals angesagt war, Damals &
+  heute), am Ende einer Station gibt es einen Rückblick, und der
+  **Fahrplan** zeigt alle Stationen. „Aussteigen“ führt in die Stube, dort
+  steht „Wieder einsteigen“ bereit. Die Stationen Sternenstadt,
+  Herbsthausen, Schneeglück und die Endstation Buchbinderei folgen.
+
 - **Früher vs. heute: So machte man’s** (2026-12-02, PR #340): In
   Erkunden → „Damals & heute“ gibt es neben dem Wörterbuch einen zweiten
   Reiter „So machte man’s“. Jede Karte zeigt, wie man etwas früher gemacht

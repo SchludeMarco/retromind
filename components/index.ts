@@ -4,7 +4,6 @@ export { MantelClock } from './MantelClock';
 export { CrtOverlay } from './CrtOverlay';
 export { Header } from './Header';
 export { FontSizeControl } from './FontSizeControl';
-export { VerifyGate } from './VerifyGate';
 export { SettingsModal } from './SettingsModal';
 export { FeedbackModal } from './FeedbackModal';
 export { Modal } from './Modal';

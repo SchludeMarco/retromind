@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zeitreise als Zugfahrt: das Lebensinterview': {
+    title: 'Time Travel as a train ride: your life interview',
+    text: 'Time Travel is now a train ride through your own life, playful and round. You sit in the compartment while a landscape of its own passes the window at every station: morning mist and birds at Daybreak Station, summer sun with a kite and a sheep at Kids’ Meadow, rain at dusk over the city on Rainbow Avenue. Every station has a station clock with its own time, a round station sign, weather and a mood; when the train moves on, the hands spin and it goes “ding-dong”. At every station one question follows the next: answer with cards (as many as you like) or in your own words, also by voice. Follow-up questions pick up what you said. Your name and birthday are now the first questions at Daybreak Station, replacing the ticket and the three opening questions. Every few answers the train stops briefly in your year (No. 1 hit, what was in, then & now), each station ends with a look back, and the timetable shows all stations. “Get off” takes you to the living room, where “Board the train” waits. Star City, Autumnville, Snowy Bliss and the last stop, The Bindery, are coming.',
+  },
   'Früher vs. heute: So machte man’s': {
     title: 'Then vs. now: How it was done',
     text: 'In Explore → “Then & Now” there is now a second tab next to the dictionary, “How it was done”. Each card shows how something was done back then and how it is done today, for example the wringer washer and the washing machine, or the road atlas and GPS. On the sense-o-meter from −5 to +5 you first guess how much more sense today’s way makes, then it is revealed: with the reasons (time, money, health, environment, togetherness), a fact to back it up and the other side. Sometimes back then was better, like fixing things or walking to school. About 26 American cards in English and their own German ones.',

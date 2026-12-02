@@ -17,7 +17,7 @@ import {
 import { RetroTicker } from './components/RetroTicker';
 import { AmbientLife } from './components/AmbientLife';
 import { ChristmasDeco } from './components/ChristmasDeco';
-import { Header, SettingsModal, FeedbackModal, ChatBot, BootOverlay, CrtOverlay, SplashScreen, VerifyGate, MusicConsentBanner, BackToTop, MusicDock } from './components';
+import { Header, SettingsModal, FeedbackModal, ChatBot, BootOverlay, CrtOverlay, SplashScreen, MusicConsentBanner, BackToTop, MusicDock } from './components';
 import { ControlCenter, ControlHandle } from './components/ControlHandle';
 import { GamingCorner } from './components/GamingCorner';
 import { AdventCorner } from './components/AdventCorner';
@@ -38,7 +38,6 @@ import { playRewind } from './lib/clockSounds';
 import { JourneyBar } from './components/JourneyBar';
 import { IMPRINT_URL, PRIVACY_URL, setConsent } from './lib/privacy';
 import { lazyLoad } from './lib/lazyLoad';
-import { markWarmupDone, warmupDone } from './lib/lifeWarmup';
 import { useWarmChrome } from './lib/theme';
 import { WarmTopBar } from './components/WarmChrome';
 import {
@@ -71,9 +70,10 @@ import { findTrack, useAutoTheme, useSpotifyApi } from './lib/spotifyApi';
 
 // Where this tab was before a reload: the open page and whether the welcome screen was passed.
 const WhatsNewModal = lazyLoad(() => import('./components/WhatsNewModal').then((m) => m.WhatsNewModal));
-// "Wie war's damals?" (Marco, 2026-12-02): three questions after the ticket,
-// then one at a time from the Stube, and the life line (components/LifeQuestions).
-const LifeWarmup = lazyLoad(() => import('./components/LifeQuestions').then((m) => m.LifeWarmup));
+// "Das Lebensinterview" (Marco, 2026-12-02): the journey as one guided
+// interview (components/Interview), plus the quiz and the life line of
+// "Wie war's damals?" (components/LifeQuestions).
+const Interview = lazyLoad(() => import('./components/Interview').then((m) => m.Interview));
 const LifeQuiz = lazyLoad(() => import('./components/LifeQuestions').then((m) => m.LifeQuiz));
 const LifeLine = lazyLoad(() => import('./components/LifeQuestions').then((m) => m.LifeLine));
 
@@ -169,7 +169,10 @@ const App: React.FC = () => {
   const [arrival, setArrival] = useState(false);
   // "Wie war's damals?": the three questions after the ticket, the quiz
   // (true, or a question id to start with) and the life line.
-  const [lifeWarmup, setLifeWarmup] = useState(false);
+  // The interview: closed, at the next question, or on its overview.
+  const [interviewOpen, setInterviewOpen] = useState<false | 'next' | 'overview'>(false);
+  // Just through name and birthday: closing the interview opens the room.
+  const freshArrivalRef = useRef(false);
   const [lifeQuiz, setLifeQuiz] = useState<string | true | null>(null);
   const [lifeLineOpen, setLifeLineOpen] = useState(false);
   // The open "Sparte" on the Explore stop, lifted here so the journey bar
@@ -250,11 +253,6 @@ const App: React.FC = () => {
     playSFX('click');
     setPhase(p);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const startJourney = () => {
-    playSFX('click');
-    setPhase('onboarding');
   };
 
   const resumeJourney = () => {
@@ -716,24 +714,66 @@ const App: React.FC = () => {
   }, [videoOn, spotify.isPlaying]);
 
   // --- verification ---
+  // Name and birthday come as the first questions of the interview; it
+  // carries on right away, and the room opens once it is closed.
   const handleVerified = (name: string, birthDate: string) => {
     setUser((prev) => ({ ...prev, name, birthDate }));
     setVerified(true);
-    // The first time: three questions in the clock room before landing.
-    if (!warmupDone() && !memories.some((m) => m.id.startsWith('lq-'))) {
-      setLifeWarmup(true);
-      return;
+    setProfileEditRequested(false);
+    freshArrivalRef.current = true;
+    setInterviewOpen('next');
+  };
+  const closeInterview = () => {
+    playSFX('click');
+    setInterviewOpen(false);
+    refreshInterviewDone();
+    if (freshArrivalRef.current) {
+      freshArrivalRef.current = false;
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setArrival(true);
     }
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setArrival(true);
   };
-  // After the three questions the time machine lands in the year of the last
-  // answer (concept, Marco 2026-12-02); skipped, the room just opens.
-  const finishLifeWarmup = (lastYear: number | null) => {
-    markWarmupDone();
-    setLifeWarmup(false);
-    if (lastYear && travelToYear(lastYear)) return;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setArrival(true);
+  const openInterview = (where: 'next' | 'overview' = 'next') => {
+    playSFX('click');
+    setIsSettingsOpen(false);
+    setInterviewOpen(where);
   };
+  // Is the interview told (as far as it goes)? Then the TV continues the old stops.
+  const [interviewDone, setInterviewDone] = useState(false);
+  const userRef = useRef(user);
+  userRef.current = user;
+  const memoriesRef = useRef(memories);
+  memoriesRef.current = memories;
+  const refreshInterviewDone = useCallback(() => {
+    import('./lib/interview')
+      .then((m) => {
+        const birthYear = /^\d{4}/.test(userRef.current.birthDate) ? Number(userRef.current.birthDate.slice(0, 4)) : null;
+        setInterviewDone(!m.nextOpen({ profile: userRef.current, birthYear, answers: m.readAnswers(), memories: memoriesRef.current }));
+      })
+      .catch(() => {});
+  }, []);
+  // Each visit, once the welcome screen and the arrival are over, the
+  // interview picks up where you left it (once per tab, until it is told).
+  useEffect(() => {
+    if (!verified || showSplash || arrivalShow || warping || interviewOpen) return;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('rm-iv-auto') === '1';
+      sessionStorage.setItem('rm-iv-auto', '1');
+    } catch {
+      /* private mode */
+    }
+    if (seen) return refreshInterviewDone();
+    import('./lib/interview')
+      .then((m) => {
+        const u = userRef.current;
+        const birthYear = /^\d{4}/.test(u.birthDate) ? Number(u.birthDate.slice(0, 4)) : null;
+        const open = m.nextOpen({ profile: u, birthYear, answers: m.readAnswers(), memories: memoriesRef.current });
+        setInterviewDone(!open);
+        if (open) setInterviewOpen('next');
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [verified, showSplash, arrivalShow, warping]);
 
   // Once name and birthday are known (saved on this device or from a Drive
   // backup; the name may also come from the signed-in Google account), there's no need to ask
@@ -990,6 +1030,7 @@ const App: React.FC = () => {
               onFeedback={() => { playSFX('click'); setIsSettingsOpen(false); setIsFeedbackOpen(true); }}
               onOpenGuestChat={verified ? () => { playSFX('click'); setIsSettingsOpen(false); setIsHelpOpen(false); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
               onOpenLifeLine={verified && !showSplash ? () => { playSFX('click'); setIsSettingsOpen(false); setLifeLineOpen(true); } : undefined}
+              onOpenInterview={verified && !showSplash ? () => openInterview('overview') : undefined}
               guestChatNews={chatUnread}
             />
           }
@@ -1009,11 +1050,6 @@ const App: React.FC = () => {
         </Suspense>
       )}
 
-      {verified && lifeWarmup && (
-        <Suspense fallback={<div className="rm-night-room fixed inset-0 z-[700]" />}>
-          <LifeWarmup birthYear={birthYear} memories={memories} onSave={upsertMemory} onDone={finishLifeWarmup} />
-        </Suspense>
-      )}
       {verified && lifeQuiz && (
         <Suspense fallback={null}>
           <LifeQuiz
@@ -1040,18 +1076,27 @@ const App: React.FC = () => {
         </Suspense>
       )}
 
-      {!verified ? (
-        <VerifyGate
-          googleStatus={googleAuth.status}
-          googleUser={googleAuth.user}
-          initialName={user.name}
-          initialBirthDate={user.birthDate}
-          maxBirthDate={todayStamp()}
-          onGoogleSignIn={handleGoogleSignIn}
-          onVerified={handleVerified}
-          revealed={menuRevealed || !showSplash}
-        />
-      ) : (
+      {(!verified || interviewOpen) && (
+        <Suspense fallback={<div className="rm-night-room fixed inset-0 z-[700]" />}>
+          <Interview
+            key={verified ? 'in' : 'gate'}
+            profile={user}
+            onProfile={(patch) => setUser((prev) => ({ ...prev, ...patch }))}
+            memories={memories}
+            onSaveMemory={upsertMemory}
+            verified={verified}
+            onVerified={handleVerified}
+            googleStatus={googleAuth.status}
+            googleUser={googleAuth.user}
+            onGoogleSignIn={handleGoogleSignIn}
+            onClose={closeInterview}
+            onTravelYear={(y) => travelToYear(y)}
+            startWithOverview={interviewOpen === 'overview'}
+            revealed={menuRevealed || !showSplash}
+          />
+        </Suspense>
+      )}
+      {!verified ? null : (
         <>
           {phase !== 'intro' && (
             <JourneyBar
@@ -1099,8 +1144,10 @@ const App: React.FC = () => {
             <IntroPhase
               resumeTarget={resumeTarget}
               memoriesCount={memories.length}
-              onStart={startJourney}
-              onResume={resumeJourney}
+              onStart={() => openInterview()}
+              onResume={interviewDone ? resumeJourney : () => openInterview()}
+              onOpenInterview={(where) => openInterview(where)}
+              profile={user}
               onReset={handleResetJourney}
               focusDecade={focusDecade}
               onSelectGalleryItem={selectGalleryItem}
