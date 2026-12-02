@@ -7,12 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Zugfahrt: „Tut tut“ und „tschiki-tiki-tiki“** (2026-12-02, PR #343):
-  Der Zug ist jetzt deutlich zu hören. Bei jeder Abfahrt und jeder Ankunft
-  kommt ein klares „Tut tut“, und solange der Zug rollt, rattern die
-  Schienen durchgehend „tschiki-tiki-tiki-tiki“, bei der Fahrt zur nächsten
-  Station etwas schneller. Beim kurzen Halt wird es still. Wie alle
-  Zuggeräusche im Browser erzeugt, kostenlos und GEMA-frei.
+- **Zugfahrt: echtes Zughorn und Schienenrattern** (2026-12-02, PR #343):
+  Der Zug klingt jetzt echt. Bei jeder Abfahrt und jeder Ankunft ertönt
+  ein Zughorn, und solange der Zug rollt, rattern die Schienen durchgehend,
+  auf dem Weg zur nächsten Station etwas schneller. Beim kurzen Halt wird es
+  still. Beide Aufnahmen hat Marco ausgesucht, sie sind kostenlos und frei
+  nutzbar (Pixabay). Der Ankunftsgong fällt dafür weg.
 - **Zugfahrt: Überraschungswetter, Zauberregen und Fahrgeräusche** (2026-12-02, PR #342):
   Vor dem Zugfenster kann jetzt zufällig Wetter aufziehen: Sturm, Hagel,
   Gewitter mit Blitzen oder Schneefall, passend zur Jahreszeit (im Winter

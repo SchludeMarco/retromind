@@ -1,14 +1,14 @@
 import { isMuted, subscribeMuted } from './mute';
 import type { WeatherEvent } from './trainWeather';
 
-// Sounds of the train ride (components/Interview.tsx): the rails go
-// "tschi-ki-ti-ki" while the train rolls, a clear "tut tut" on every
-// departure and arrival, and the weather
-// outside can be heard: rain, magic rain with little bells, wind, hail,
-// thunder, the whisper of snow. Calm weather stays silent. Everything is
-// synthesized with Web Audio (no recordings, so no licence questions; Marco:
-// "GEMA frei versteht sich"), quiet and with slow fades ("ganz gediegen"),
-// and silent while sound is switched off (lib/mute.ts).
+// Sounds of the train ride (components/Interview.tsx): the rails clatter
+// while the train rolls and the horn sounds on every departure and arrival
+// (real recordings, see "the running train" below). The weather outside can
+// be heard too: rain, magic rain with little bells, wind, hail, thunder, the
+// whisper of snow; calm weather stays silent. The weather is synthesized with
+// Web Audio (free; Marco: "GEMA frei versteht sich"), quiet and with slow
+// fades ("ganz gediegen"). Everything is silent while sound is switched off
+// (lib/mute.ts).
 
 const WEATHER_FADE_S = 4;
 
@@ -221,6 +221,7 @@ if (typeof window !== 'undefined') {
 export function setTrainSoundActive(on: boolean) {
   active = on;
   if (on) {
+    preloadTrainSounds();
     applyWeather(1.5);
     applyRunning();
   } else {
@@ -236,50 +237,59 @@ export function setTrainWeatherSound(kind: WeatherEvent) {
 }
 
 // --- the running train -----------------------------------------------------------
-// While the train rolls (every question screen) the rails go
-// "tschi-ki-ti-ki" without a break (Marco: "während dem Fahren immer ein
-// chiki tiki tiki"); at every departure and arrival a clear "tut tut".
+// While the train rolls (every question screen) the rails clatter without a
+// break, and every departure and arrival gets the train horn. Both are real
+// recordings Marco picked on Pixabay (free to use, no attribution needed;
+// public/audio/train/): "train on railway loop" and "train sound musical".
+
+const RAILS_URL = '/audio/train/rails-loop.mp3';
+const HORN_URL = '/audio/train/horn.mp3';
+const ROLL_LEVEL = 0.45;
+const HORN_LEVEL = 1.5;
 
 let running = false;
-let roll: { bus: GainNode; hum: AudioBufferSourceNode; timer: number; next: number; step: number } | null = null;
-let boostUntil = 0;
+let roll: { bus: GainNode; src: AudioBufferSourceNode } | null = null;
 let lastHorn = 0;
-const ROLL_LEVEL = 0.7;
-const ACCENT = [1, 0.4, 0.7, 0.4];
+const buffers: Record<string, Promise<AudioBuffer | null> | undefined> = {};
+const loaded: Record<string, AudioBuffer | null | undefined> = {};
+
+function load(c: AudioContext, url: string): Promise<AudioBuffer | null> {
+  if (!buffers[url]) {
+    buffers[url] = fetch(url)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((data) => new Promise<AudioBuffer>((ok, fail) => c.decodeAudioData(data, ok, fail)))
+      .then((buf) => (loaded[url] = buf))
+      .catch(() => {
+        buffers[url] = undefined;
+        return null;
+      });
+  }
+  return buffers[url]!;
+}
 
 function startRoll(c: AudioContext) {
   if (roll || !master) return;
+  const buf = loaded[RAILS_URL];
+  if (!buf) {
+    void load(c, RAILS_URL).then(() => applyRunning());
+    return;
+  }
   const bus = c.createGain();
   bus.gain.setValueAtTime(0, c.currentTime);
-  bus.gain.linearRampToValueAtTime(ROLL_LEVEL, c.currentTime + 1.2);
+  bus.gain.linearRampToValueAtTime(ROLL_LEVEL, c.currentTime + 1.5);
   bus.connect(master);
-  const hum = noise(c);
-  const hg = c.createGain();
-  hg.gain.value = 0.18;
-  hum.connect(filter(c, 'lowpass', 140)).connect(hg).connect(bus);
-  hum.start();
-  const r = { bus, hum, timer: 0, next: c.currentTime + 0.1, step: 0 };
-  r.timer = window.setInterval(() => {
-    const fast = performance.now() < boostUntil;
-    const gap = fast ? 0.085 : 0.11;
-    while (r.next < c.currentTime + 0.25) {
-      const k = r.step % 4;
-      const a = ACCENT[k] * (fast ? 1.25 : 1);
-      if (k === 0) {
-        // "tschi": a little longer, with a soft knock of the wheel
-        burst(c, bus, r.next, 4800, 1.2, 0.3 * a, 0.08);
-        burst(c, bus, r.next, 260, 1, 0.25 * a, 0.09, 'lowpass');
-      } else {
-        burst(c, bus, r.next, 7000, 0.8, 0.22 * a, 0.035, 'highpass');
-      }
-      r.step++;
-      r.next += gap;
-    }
-  }, 50);
-  roll = r;
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.loop = true;
+  // Skip the few milliseconds of mp3 padding at both ends, so the loop is seamless.
+  src.loopStart = 0.03;
+  src.loopEnd = buf.duration - 0.03;
+  src.connect(bus);
+  src.start(c.currentTime, 0.03);
+  roll = { bus, src };
 }
 
-function stopRoll(fade = 1.2) {
+function stopRoll(fade = 1.5) {
   if (!roll || !ctx) {
     roll = null;
     return;
@@ -290,11 +300,8 @@ function stopRoll(fade = 1.2) {
   r.bus.gain.cancelScheduledValues(t);
   r.bus.gain.setValueAtTime(r.bus.gain.value, t);
   r.bus.gain.linearRampToValueAtTime(0, t + fade);
-  window.setTimeout(() => {
-    window.clearInterval(r.timer);
-    try { r.hum.stop(); } catch { /* already stopped */ }
-    r.bus.disconnect();
-  }, fade * 1000 + 300);
+  try { r.src.stop(t + fade + 0.05); } catch { /* already stopped */ }
+  window.setTimeout(() => r.bus.disconnect(), fade * 1000 + 300);
 }
 
 function applyRunning() {
@@ -304,32 +311,21 @@ function applyRunning() {
   else stopRoll();
 }
 
-/** "Tut tut": two clear blasts of the train horn. */
+/** The train horn, at most every few seconds so it never piles up. */
 function horn() {
   const c = active ? audio() : null;
   if (!c || !master) return;
   const now = performance.now();
-  if (now - lastHorn < 1500) return;
+  if (now - lastHorn < 2500) return;
   lastHorn = now;
-  const t0 = c.currentTime + 0.05;
-  [t0, t0 + 0.48].forEach((t) => {
+  void load(c, HORN_URL).then((buf) => {
+    if (!buf || !master || c.state === 'closed') return;
+    const src = c.createBufferSource();
+    src.buffer = buf;
     const g = c.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.5, t + 0.03);
-    g.gain.setValueAtTime(0.5, t + 0.3);
-    g.gain.linearRampToValueAtTime(0, t + 0.36);
-    const lp = filter(c, 'lowpass', 2000);
-    lp.connect(g).connect(master!);
-    [311.1, 392, 466.2].forEach((f) => {
-      const o = c.createOscillator();
-      o.type = 'sawtooth';
-      o.frequency.value = f;
-      const og = c.createGain();
-      og.gain.value = 0.33;
-      o.connect(og).connect(lp);
-      o.start(t);
-      o.stop(t + 0.4);
-    });
+    g.gain.value = HORN_LEVEL;
+    src.connect(g).connect(master);
+    src.start();
   });
 }
 
@@ -341,9 +337,8 @@ export function setTrainRunning(on: boolean) {
   applyRunning();
 }
 
-/** Off to another station: "tut tut", and the rails go faster for the ride. */
+/** Off to another station: horn, and the rails roll a little faster for the ride. */
 export function playTravel(ms: number) {
-  boostUntil = performance.now() + ms;
   horn();
   const c = active ? audio() : null;
   if (!c || !master) return;
@@ -351,10 +346,25 @@ export function playTravel(ms: number) {
     startRoll(c);
     window.setTimeout(() => { if (!running) stopRoll(); }, ms);
   }
+  if (roll) {
+    const r = roll.src.playbackRate;
+    const t = c.currentTime;
+    r.cancelScheduledValues(t);
+    r.setValueAtTime(r.value, t);
+    r.linearRampToValueAtTime(1.18, t + ms / 2000);
+    r.linearRampToValueAtTime(1, t + ms / 1000);
+  }
 }
 
-/** Arrived: "tut tut". */
+/** Arrived: horn. */
 export function playArrival() {
-  lastHorn = 0;
   horn();
+}
+
+/** Fetch the recordings early, so the first horn is not late. */
+export function preloadTrainSounds() {
+  const c = audio();
+  if (!c) return;
+  void load(c, RAILS_URL);
+  void load(c, HORN_URL);
 }

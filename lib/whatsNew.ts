@@ -32,9 +32,9 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
-  'Zugfahrt: „Tut tut“ und „tschiki-tiki-tiki“': {
-    title: 'Train ride: “toot toot” and “clickety-clack”',
-    text: 'You can really hear the train now. Every departure and every arrival gets a clear “toot toot”, and while the train rolls the rails keep going “clickety-clickety-clack”, a little faster on the way to the next station. It goes quiet during a short stop. Like all the train sounds, it is made in the browser, free and royalty-free.',
+  'Zugfahrt: echtes Zughorn und Schienenrattern': {
+    title: 'Train ride: a real train horn and clattering rails',
+    text: 'The train sounds real now. Every departure and every arrival gets a train horn, and while the train rolls the rails keep clattering, a little faster on the way to the next station. It goes quiet during a short stop. Both recordings are free to use (Pixabay). The arrival chime is gone in return.',
   },
   'Zugfahrt: Überraschungswetter, Zauberregen und Fahrgeräusche': {
     title: 'Train ride: surprise weather, magic rain and train sounds',

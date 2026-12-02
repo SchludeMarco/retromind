@@ -83,10 +83,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Zurückfahren ist animiert (Landschaft zieht schneller vorbei, dann sanfte
   Überblendung), Wetter blendet über Sekunden, die Bahnhofsuhr läuft langsam
   weiter. **Fahrgeräusche** ([`lib/trainSounds.ts`](lib/trainSounds.ts),
-  Web Audio, keine Aufnahmen): „Tut tut“ bei jeder Abfahrt und Ankunft,
-  durchgehendes Schienenrattern „tschiki-tiki-tiki“ solange der Zug rollt
-  (schneller bei der Fahrt, still beim Halt) und hörbares Wetter, still bei
-  Ton aus.
+  echte Aufnahmen in `public/audio/train/`, kostenlos von Pixabay): Zughorn
+  bei jeder Abfahrt und Ankunft, durchgehendes Schienenrattern solange der
+  Zug rollt (schneller bei der Fahrt, still beim Halt); dazu hörbares Wetter
+  aus Web Audio. Alles still bei Ton aus.
   Antworten sind Seiten im Erinnerungsbuch (`iv-<frage>` bzw. `lq-<frage>`
   mit Jahr) und stehen in `retromind.interview` (synchronisiert). In der
   Stube zeigt die Karte „Deine Zugfahrt durchs Leben“ die nächste Frage und
@@ -1049,9 +1049,9 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 
 ### Sollte
 
-- **Zugfahrt-Geräusche verfeinern:** bei Bedarf einzelne kostenlose
-  CC0-Aufnahmen (z. B. Freesound) für Regen oder Rattern statt der
-  erzeugten Klänge, ohne laufende Kosten.
+- **Wettergeräusche als echte Aufnahmen:** Regen, Wind, Donner usw. wie
+  Horn und Rattern durch kostenlose Aufnahmen (Pixabay) ersetzen, die Marco
+  aussucht.
 - **Zugfahrt weiterbauen:** die Stationen Sternenstadt (Junge Jahre),
   Herbsthausen (Später) und Schneeglück (Heute) mit eigenen Fragen, Briefe
   pro Station, und die Endstation Buchbinderei, in der die Antworten zur
