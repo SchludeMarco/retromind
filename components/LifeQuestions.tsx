@@ -12,15 +12,16 @@ import { Modal } from './Modal';
 import {
   CHAPTERS, Chapter, LifeQuestion, catalogFor, chapterName, chapterOf, chapterQuestions, chapterYears,
   decadeOfYear, guessYear, isLifeMemoryId, lifeMemoryId, nextQuestion, questionById, questionText,
-  shortText, warmupQuestions,
+  shortText,
 } from '../lib/lifeQuestions';
 import './lifeQuestions.css';
 
 // "Wie war's damals?" (Marco, 2026-12-02): a question about your life, an
 // answer from the catalog or your own, the year it happened, and the time
-// machine answers back with that year. Three questions right after the ticket
-// (LifeWarmup), then one at a time from the Stube (LifeCorner, LifeQuiz), and
-// all answers as building blocks on the life line (LifeLine). The catalog is
+// machine answers back with that year. The guided life interview
+// (components/Interview.tsx) uses QuestionCard/AnswerBack for its catalog
+// questions; LifeQuiz asks more, and all answers are building blocks on the
+// life line (LifeLine). The catalog is
 // lib/lifeQuestions.ts; answers are memory-book pages "lq-<id>" with a year.
 
 const NOW = new Date().getFullYear();
@@ -65,7 +66,9 @@ export const QuestionCard: React.FC<{
   title?: string;
   /** No eyebrow and title: the surrounding card already shows the question. */
   bare?: boolean;
-}> = ({ q, birthYear, saved, onSaved, onSkip, skipLabel, step, toMemory, title, bare = false }) => {
+  /** The label of the main button (the interview says "Weiter"). */
+  goLabel?: string;
+}> = ({ q, birthYear, saved, onSaved, onSkip, skipLabel, step, toMemory, title, bare = false, goLabel }) => {
   const [year, setYear] = useState(saved?.year ?? guessYear(q, birthYear));
   const [showAll, setShowAll] = useState(false);
   const chips = useMemo(() => catalogFor(q, year, showAll), [q, year, showAll]);
@@ -171,7 +174,7 @@ export const QuestionCard: React.FC<{
       </div>
       <div className="rm-lq-actions">
         <button type="button" className="rm-lq-go" onClick={save} disabled={!answer}>
-          {saved ? tr('Save changes', 'Änderung speichern') : tr('Add to my life line', 'In meine Lebensleiste')}
+          {goLabel ?? (saved ? tr('Save changes', 'Änderung speichern') : tr('Add to my life line', 'In meine Lebensleiste'))}
         </button>
         {onSkip && (
           <button type="button" className="rm-lq-skip" onClick={onSkip}>
@@ -192,7 +195,11 @@ export const AnswerBack: React.FC<{
   nextLabel: string;
   onTravel?: (year: number) => void;
   onEdit?: () => void;
-}> = ({ memory, q, onNext, nextLabel, onTravel, onEdit }) => {
+  /** Label of the travel button (default "⟲ Travel to <year>"). */
+  travelLabel?: string;
+  /** No "building block" line (a stop that shows a year without an answer). */
+  noBrick?: boolean;
+}> = ({ memory, q, onNext, nextLabel, onTravel, onEdit, travelLabel, noBrick = false }) => {
   const year = memory.year ?? NOW;
   const decade = decadeOfYear(year);
   const seed = hash(memory.id + year);
@@ -225,7 +232,7 @@ export const AnswerBack: React.FC<{
   return (
     <div className="rm-lq-back" aria-live="polite">
       <div className="rm-lq-warp">
-        <span className="rm-lq-small">{memory.answer} · {q ? shortText(q) : memory.term}</span>
+        {(memory.answer || memory.term) && <span className="rm-lq-small">{[memory.answer, q ? shortText(q) : memory.term].filter(Boolean).join(' · ')}</span>}
         <span className="rm-lq-bigyear">{year}</span>
         {line && <span className="rm-lq-small">{line}</span>}
       </div>
@@ -261,75 +268,16 @@ export const AnswerBack: React.FC<{
           </div>
         </div>
       )}
-      <p className="rm-lq-brick">＋ {tr(`Building block “${q ? shortText(q) : memory.term}” is on your life line, and a page in your memory book.`, `Baustein „${q ? shortText(q) : memory.term}“ steht in deiner Lebensleiste und als Seite im Erinnerungsbuch.`)}</p>
+      {!noBrick && <p className="rm-lq-brick">＋ {tr(`Building block “${q ? shortText(q) : memory.term}” is on your life line, and a page in your memory book.`, `Baustein „${q ? shortText(q) : memory.term}“ steht in deiner Lebensleiste und als Seite im Erinnerungsbuch.`)}</p>}
       <div className="rm-lq-actions">
         <button type="button" className="rm-lq-go" onClick={onNext}>{nextLabel}</button>
         {onTravel && (
           <button type="button" className="rm-lq-skip" onClick={() => onTravel(year)}>
-            {tr(`⟲ Travel to ${year}`, `⟲ Nach ${year} reisen`)}
+            {travelLabel ?? tr(`⟲ Travel to ${year}`, `⟲ Nach ${year} reisen`)}
           </button>
         )}
         {onEdit && (
           <button type="button" className="rm-lq-skip" onClick={onEdit}>{tr('✏️ Change answer', '✏️ Antwort ändern')}</button>
-        )}
-      </div>
-    </div>
-  );
-};
-
-// --- three questions right after the ticket -----------------------------------
-
-export const LifeWarmup: React.FC<LifeProps & { onDone: (lastYear: number | null) => void }> = ({ birthYear, memories, onSave, onDone }) => {
-  const questions = useMemo(() => warmupQuestions(birthYear), [birthYear]);
-  const answers = lifeAnswers(memories);
-  const [i, setI] = useState(0);
-  const [shown, setShown] = useState<CapturedMemory | null>(null);
-  const [lastYear, setLastYear] = useState<number | null>(null);
-  const q = questions[i];
-  const last = i >= questions.length - 1;
-  const next = () => {
-    setShown(null);
-    if (last) onDone(lastYear);
-    else setI(i + 1);
-  };
-  useEffect(() => {
-    if (!q) onDone(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q]);
-  useEffect(() => {
-    document.getElementById('rm-lq-warmup')?.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [i, shown]);
-  if (!q) return null;
-  return (
-    <div id="rm-lq-warmup" className="rm-lq-warmup rm-night-room" role="dialog" aria-modal="true" aria-label={tr('What was it like back then?', 'Wie war’s damals?')}>
-      <div className="grainy-bg" />
-      <div className="rm-lq-warmup-inner">
-        <button type="button" className="rm-lq-skipall" onClick={() => onDone(lastYear)}>{tr('Skip', 'Überspringen')}</button>
-        <p className="rm-gate-eyebrow">{tr('Inside the time machine', 'In der Zeitmaschine')}</p>
-        <h2 className="rm-gate-title">{tr('What was it like back then?', 'Wie war’s damals?')}</h2>
-        <p className="rm-gate-lead">
-          {shown
-            ? tr('The time machine answers:', 'Die Zeitmaschine antwortet:')
-            : tr('Three questions before we land. Tap an answer or write your own: each one becomes a building block of your life line.', 'Drei Fragen, bevor wir landen. Tippe eine Antwort an oder schreib deine eigene: Jede wird ein Baustein deiner Lebensleiste.')}
-        </p>
-        {shown ? (
-          <AnswerBack
-            memory={shown}
-            q={q}
-            onNext={next}
-            nextLabel={last ? tr(`Land in ${shown.year} →`, `Landen in ${shown.year} →`) : tr('Next question →', 'Nächste Frage →')}
-          />
-        ) : (
-          <QuestionCard
-            key={q.id}
-            q={q}
-            birthYear={birthYear}
-            saved={answers.get(q.id)}
-            step={[i + 1, questions.length]}
-            onSkip={next}
-            skipLabel={last ? tr('Skip and land', 'Überspringen und landen') : tr('Skip this one', 'Diese überspringen')}
-            onSaved={(m) => { onSave(m); setLastYear(m.year ?? null); setShown(m); }}
-          />
         )}
       </div>
     </div>
@@ -547,55 +495,6 @@ const ChapterLetter: React.FC<{
         <button type="button" className="rm-lq-go" onClick={onBack}>{tr('← Back to the life line', '← Zurück zur Lebensleiste')}</button>
       </div>
     </div>
-  );
-};
-
-// --- the card in the Stube ----------------------------------------------------------
-
-export const LifeCorner: React.FC<LifeProps & {
-  warm: boolean;
-  onTravel: (year: number) => void;
-  onOpenLine: () => void;
-}> = ({ warm, birthYear, memories, onSave, onTravel, onOpenLine }) => {
-  const answers = lifeAnswers(memories);
-  const [skipped, setSkipped] = useState<string[]>([]);
-  const [shown, setShown] = useState<CapturedMemory | null>(null);
-  const [asked, setAsked] = useState<LifeQuestion | null>(null);
-  const q = asked ?? nextQuestion(new Set(answers.keys()), birthYear, skipped);
-  const blocks = lifeBlocks(memories);
-  return (
-    <section
-      id="rm-life-corner"
-      aria-label={tr('What was it like back then?', 'Wie war’s damals?')}
-      className={warm ? 'rounded-2xl bg-retro-paper-white p-5 md:p-6 text-left retro-card' : 'retro-card w-full max-w-2xl mx-auto mb-6 p-6 bg-white text-left'}
-    >
-      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <p className="text-xs uppercase tracking-widest font-bold text-retro-amber-dark">🃏 {tr('What was it like back then?', 'Wie war’s damals?')}</p>
-        <button type="button" onClick={onOpenLine} className="text-sm underline font-semibold">
-          ▤ {tr(`My life line (${blocks.length})`, `Meine Lebensleiste (${blocks.length})`)}
-        </button>
-      </div>
-      {shown ? (
-        <AnswerBack
-          memory={shown}
-          q={asked ?? undefined}
-          nextLabel={tr('Next question →', 'Nächste Frage →')}
-          onNext={() => { setShown(null); setAsked(null); }}
-          onTravel={onTravel}
-        />
-      ) : q ? (
-        <QuestionCard
-          key={q.id}
-          q={q}
-          birthYear={birthYear}
-          saved={answers.get(q.id)}
-          onSaved={(m) => { setAsked(q); onSave(m); setShown(m); }}
-          onSkip={() => setSkipped((s) => [...s, q.id])}
-        />
-      ) : (
-        <p>{tr('You’ve answered every question so far. New ones are on the way.', 'Du hast alle Fragen beantwortet. Neue sind unterwegs.')}</p>
-      )}
-    </section>
   );
 };
 
