@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zugfahrt: echtes Zughorn und Schienenrattern': {
+    title: 'Train ride: a real train horn and clattering rails',
+    text: 'The train sounds real now. Every departure and every arrival gets a train horn, and while the train rolls the rails keep clattering, a little faster on the way to the next station. It goes quiet during a short stop. Both recordings are free to use (Pixabay). The arrival chime is gone in return.',
+  },
   'Zugfahrt: Überraschungswetter, Zauberregen und Fahrgeräusche': {
     title: 'Train ride: surprise weather, magic rain and train sounds',
     text: 'Weather can now blow up outside the train window at random: a storm, hail, a thunderstorm with lightning or snowfall, depending on the season (snow in winter, thunder in summer). Most of the time it stays calm. Rain is magic: glowing colorful drops, twinkling sparkles, drops trickling down the glass and a rainbow. When the train moves on or goes back, you see the ride: the landscape rushes past (backwards when you go back), then the new station fades in gently. Weather and time change slowly, and the station clock keeps ticking. With quiet sounds too: wheels clattering on the ride, a chime on arrival, rain, little bells in the magic rain, wind, hail and thunder. All made in the browser, free, and silent when sound is off.',
