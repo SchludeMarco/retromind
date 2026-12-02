@@ -76,6 +76,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Antworten ein **kurzer Halt** im Jahr der Antwort (Nr. 1 Hit, Damals
   angesagt, Damals & heute, „Aussteigen in die Stube von …“), am Ende einer
   Station ein Rückblick, der **Fahrplan** zeigt alle Stationen mit Stand.
+  **Überraschungswetter** ([`lib/trainWeather.ts`](lib/trainWeather.ts)):
+  meistens ruhig, manchmal Sturm, Hagel, Gewitter oder Schnee nach
+  Jahreszeit, neu gewürfelt an jeder Station und jede Minute; Regen ist
+  **Zauberregen** (leuchtende Tropfen, Funkeln, Regenbogen). Weiter- und
+  Zurückfahren ist animiert (Landschaft zieht schneller vorbei, dann sanfte
+  Überblendung), Wetter blendet über Sekunden, die Bahnhofsuhr läuft langsam
+  weiter. **Fahrgeräusche** ([`lib/trainSounds.ts`](lib/trainSounds.ts),
+  Web Audio, keine Aufnahmen): Räderrattern, Ankunftsgong und hörbares
+  Wetter, still bei Ton aus.
   Antworten sind Seiten im Erinnerungsbuch (`iv-<frage>` bzw. `lq-<frage>`
   mit Jahr) und stehen in `retromind.interview` (synchronisiert). In der
   Stube zeigt die Karte „Deine Zugfahrt durchs Leben“ die nächste Frage und
@@ -1038,6 +1047,9 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 
 ### Sollte
 
+- **Zugfahrt-Geräusche verfeinern:** bei Bedarf einzelne kostenlose
+  CC0-Aufnahmen (z. B. Freesound) für Regen oder Rattern statt der
+  erzeugten Klänge, ohne laufende Kosten.
 - **Zugfahrt weiterbauen:** die Stationen Sternenstadt (Junge Jahre),
   Herbsthausen (Später) und Schneeglück (Heute) mit eigenen Fragen, Briefe
   pro Station, und die Endstation Buchbinderei, in der die Antworten zur

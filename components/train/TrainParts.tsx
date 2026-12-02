@@ -1,5 +1,6 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useEffect, useRef, useState } from 'react';
 import { tr } from '../../lib/i18n';
+import { WeatherEvent } from '../../lib/trainWeather';
 import './train.css';
 
 // The train ride's pieces (design: Lovable, "Stationen der Erinnerung",
@@ -58,19 +59,68 @@ export const StationSign: React.FC<{ label: string; sub?: string; size?: number 
 
 // --- the window ---------------------------------------------------------------------
 
-export const TrainWindow: React.FC<{ station: number; stopped?: boolean; ding?: string | null }> = ({ station, stopped = false, ding }) => {
-  const Scene = SCENES[station] ?? SCENES[0];
+/** How long the ride between two stations takes, and the slow crossfade
+ *  of the landscape at the end of it (Marco: "fließender Wechsel, ganz
+ *  entspannt"). */
+export const TRAVEL_MS = 2600;
+const FADE_MS = 2400;
+const WEATHER_FADE_MS = 4000;
+
+export const TrainWindow: React.FC<{ station: number; stopped?: boolean; ding?: string | null; weather?: WeatherEvent }> = ({ station, stopped = false, ding, weather = 'calm' }) => {
+  // The ride: the old landscape races past (backwards when going back),
+  // then the new one slowly fades in.
+  const [shown, setShown] = useState(station);
+  const [leaving, setLeaving] = useState<number | null>(null);
+  const [travel, setTravel] = useState<'' | 'fwd' | 'back'>('');
+  const shownRef = useRef(station);
+  useEffect(() => {
+    if (station === shownRef.current) return;
+    const from = shownRef.current;
+    shownRef.current = station;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(station); setLeaving(null); setTravel(''); return; }
+    setTravel(station > from ? 'fwd' : 'back');
+    setLeaving(from);
+    const t1 = window.setTimeout(() => { setShown(station); setTravel(''); }, TRAVEL_MS);
+    const t2 = window.setTimeout(() => setLeaving(null), TRAVEL_MS + FADE_MS);
+    return () => { window.clearTimeout(t1); window.clearTimeout(t2); setShown(station); setLeaving(null); setTravel(''); };
+  }, [station]);
+
+  // The weather drifts in and out slowly; the old one fades while the new one comes.
+  const [wx, setWx] = useState<{ kind: WeatherEvent; id: number; out?: boolean }[]>(() => [{ kind: weather, id: 0 }]);
+  useEffect(() => {
+    setWx((list) => {
+      if (list[list.length - 1]?.kind === weather) return list;
+      const id = Date.now();
+      window.setTimeout(() => setWx((l) => l.filter((x) => !x.out || x.id > id)), WEATHER_FADE_MS);
+      return [...list.map((x) => ({ ...x, out: true })), { kind: weather, id }];
+    });
+  }, [weather]);
+
+  const Old = leaving !== null ? SCENES[leaving] ?? SCENES[0] : null;
+  const Scene = SCENES[shown] ?? SCENES[0];
+  const moving = !stopped || travel !== '';
   return (
-    <div className={`rmt-window-wrap ${stopped ? '' : 'rmt-rumble'}`}>
+    <div className={`rmt-window-wrap ${moving ? 'rmt-rumble' : ''}`}>
       <div className="rmt-window">
-        <div className={`rmt-glass ${stopped ? 'is-paused' : ''}`} aria-hidden="true">
-          <div key={station} className="rmt-fadein absolute inset-0">
-            <Scene />
-          </div>
+        <div className={`rmt-glass ${moving ? '' : 'is-paused'} ${travel ? `is-travel is-${travel}` : ''}`} aria-hidden="true">
+          {Old && travel !== '' ? (
+            <div className="absolute inset-0"><Old /></div>
+          ) : (
+            <>
+              {Old && <div className="absolute inset-0"><Old /></div>}
+              <div key={shown} className="rmt-scene-in absolute inset-0" style={{ animationDuration: `${Old ? FADE_MS : 800}ms` }}>
+                <Scene />
+              </div>
+            </>
+          )}
+          {travel && <div className="rmt-streaks" />}
+          {wx.map((x) => x.kind !== 'calm' && (
+            <div key={x.id} className={`rmt-wx-layer ${x.out ? 'is-out' : ''}`}><WeatherOverlay kind={x.kind} /></div>
+          ))}
           <div className="rmt-glare" />
           <div className="rmt-vignette" />
         </div>
-        {ding && (
+        {ding && !travel && (
           <div key={ding} className="rmt-ding" role="status">
             <div className="rmt-ding-title">{tr('Ding-dong!', 'Ding-dong!')} 🔔</div>
             <div className="rmt-ding-sub">{tr(`Next stop: ${ding}`, `Nächster Halt: ${ding}`)}</div>
@@ -80,6 +130,56 @@ export const TrainWindow: React.FC<{ station: number; stopped?: boolean; ding?: 
     </div>
   );
 };
+
+// --- surprise weather (lib/trainWeather.ts) -----------------------------------------
+
+const WeatherOverlay: React.FC<{ kind: WeatherEvent }> = ({ kind }) => (
+  <div className={`rmt-wx rmt-wx-${kind}`}>
+    {kind === 'storm' && (
+      <>
+        <div className="rmt-wx-dark" />
+        {particles(14).map((p, i) => (
+          <span key={i} className="rmt-gust" style={{ top: `${(i * 31) % 90}%`, width: 40 + p.size * 18, animationDelay: `${p.delay / 3}s`, animationDuration: `${0.5 + p.dur / 3}s` }} />
+        ))}
+        {particles(8).map((p, i) => (
+          <span key={`l${i}`} className="rmt-leaf absolute -right-6 rounded-[0_70%_0_70%]" style={{ top: `${(i * 37) % 85}%`, width: 10 + p.size * 2, height: 8 + p.size * 2, background: ['#6b8f3a', '#a5531f', '#c9a35a'][i % 3], animationDelay: `${p.delay / 2}s`, animationDuration: `${0.9 + p.dur / 2}s` }} />
+        ))}
+      </>
+    )}
+    {kind === 'hail' && (
+      <>
+        <div className="rmt-wx-dark is-light" />
+        {particles(50).map((p, i) => (
+          <span key={i} className="rmt-hail" style={{ left: `${p.left}%`, width: p.size + 3, height: p.size + 3, animationDelay: `${p.delay / 3}s`, animationDuration: `${0.45 + p.dur / 6}s` }} />
+        ))}
+      </>
+    )}
+    {kind === 'thunder' && (
+      <>
+        <div className="rmt-wx-dark is-heavy" />
+        <svg viewBox="0 0 60 120" className="rmt-bolt" aria-hidden="true"><path d="M34 0 L12 58 H28 L18 120 L50 46 H33 L44 0Z" fill="#fff6b0" /></svg>
+        <div className="rmt-flash" />
+        <Rain />
+      </>
+    )}
+    {kind === 'snow' && <Snow />}
+    {kind === 'magicRain' && (
+      <>
+        <div className="rmt-wx-dark is-magic" />
+        <div className="rmt-rainbow" />
+        {particles(36).map((p, i) => (
+          <span key={i} className="rmt-magic-drop" style={{ left: `${p.left}%`, animationDelay: `${p.delay / 3}s`, animationDuration: `${0.9 + p.dur / 3}s`, background: ['#bfe9ff', '#ffe9a8', '#e7c9ff', '#c8ffe4'][i % 4] }} />
+        ))}
+        {particles(10).map((p, i) => (
+          <span key={`g${i}`} className="rmt-glass-drop" style={{ left: `${(p.left * 3) % 95}%`, top: `${(i * 23) % 50}%`, width: p.size * 3 + 4, height: p.size * 3.6 + 5, animationDelay: `${p.delay}s`, animationDuration: `${5 + p.dur * 2}s` }} />
+        ))}
+        {particles(16).map((p, i) => (
+          <span key={`s${i}`} className="rmt-sparkle" style={{ left: `${(p.left * 7) % 100}%`, top: `${(i * 41) % 90}%`, animationDelay: `${p.delay}s` }}>✦</span>
+        ))}
+      </>
+    )}
+  </div>
+);
 
 // --- the landscapes ---------------------------------------------------------------
 

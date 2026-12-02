@@ -39,7 +39,7 @@
 
 /* Top bar */
 .rmt-top { padding: 0.75rem 1rem 0.75rem; color: var(--rmt-cream); }
-.rmt-top-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; align-items: start; }
+.rmt-top-row { display: flex; flex-wrap: wrap-reverse; justify-content: space-between; gap: 0.5rem; align-items: flex-end; }
 .rmt-kicker { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 248, 236, 0.7); }
 .rmt-title { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.6rem; line-height: 1.1; }
 .rmt-title small { display: block; font-size: 1.05rem; color: var(--rmt-sun); font-weight: 700; }
@@ -70,6 +70,8 @@
   box-shadow: 0 0 0 6px rgba(217, 84, 43, 0.35), 0 0 20px 6px var(--rmt-primary);
 }
 .rmt-stop.is-end span { width: 2rem; height: 2rem; }
+.rmt-pill.is-surprise { background: rgba(243, 198, 78, 0.28); animation: rmtFadein 1.5s ease-in-out; }
+.rmt-pills .rmt-pill:not(.is-surprise) { animation: rmtFadein 1.5s ease-in-out; }
 .rmt-pills { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .rmt-pill {
   display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.4rem; padding: 0 0.9rem;
@@ -106,6 +108,8 @@
 }
 .rmt-glass { position: relative; height: 15rem; overflow: hidden; border-radius: 2rem; }
 .rmt-glass.is-paused * { animation-play-state: paused !important; }
+/* the weather keeps going while the train stands */
+.rmt-glass.is-paused .rmt-wx, .rmt-glass.is-paused .rmt-wx * { animation-play-state: running !important; }
 .rmt-glare {
   pointer-events: none; position: absolute; inset: 0;
   background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 38%, transparent 46%, transparent 60%, rgba(255, 255, 255, 0.12) 64%, transparent 70%);
@@ -247,7 +251,63 @@
 .rmt-plan-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; font-weight: 800; font-size: 0.9rem; margin-top: 0.2rem; }
 .rmt-plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
 
+/* Surprise weather */
+.rmt-wx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.rmt-wx-layer { position: absolute; inset: 0; pointer-events: none; animation: rmtFadein 4s ease-in-out both; transition: opacity 4s ease-in-out; }
+.rmt-wx-layer.is-out { opacity: 0; }
+
+/* The ride between stations: the landscape races past, streaks of speed,
+   then the new landscape fades in slowly. Backwards it runs the other way. */
+.rmt-scene-in { animation: rmtFadein 2.4s ease-in-out both; }
+.rmt-glass.is-travel .rmt-scroll { animation-duration: 1.4s !important; }
+.rmt-glass.is-back .rmt-scroll { animation-direction: reverse; }
+.rmt-glass.is-travel > div:first-child { filter: blur(1.2px) saturate(1.1); transition: filter .6s; }
+.rmt-streaks {
+  position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background: repeating-linear-gradient(180deg, transparent 0 22px, rgba(255, 255, 255, .5) 22px 24px, transparent 24px 61px);
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 80px, transparent 80px 190px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 80px, transparent 80px 190px);
+  animation: rmtStreak .35s linear infinite, rmtFadein .6s ease-out;
+}
+.rmt-glass.is-back .rmt-streaks { animation-direction: reverse, normal; }
+.rmt-wx-dark { position: absolute; inset: 0; background: rgba(30, 32, 48, 0.35); }
+.rmt-wx-dark.is-light { background: rgba(60, 70, 90, 0.25); }
+.rmt-wx-dark.is-heavy { background: rgba(15, 16, 32, 0.55); }
+.rmt-wx-storm .rmt-wx-dark { animation: rmtGloom 4s ease-in-out infinite; }
+.rmt-gust { position: absolute; right: -40%; height: 2px; border-radius: 999px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent); animation: rmtGust 0.8s linear infinite; }
+.rmt-hail { position: absolute; top: -8px; border-radius: 999px; background: #f4fbff; box-shadow: 0 0 2px rgba(0, 0, 0, 0.3); animation: rmtHail 0.6s linear infinite; }
+.rmt-bolt { position: absolute; left: 58%; top: 2%; width: 3rem; height: 6rem; opacity: 0; filter: drop-shadow(0 0 10px #fff6b0); animation: rmtBolt 5s linear infinite; }
+.rmt-flash { position: absolute; inset: 0; background: #fffbe6; opacity: 0; animation: rmtFlash 5s linear infinite; }
+/* Magic rain: glowing drops, drops running down the glass, sparkles, a rainbow */
+.rmt-wx-dark.is-magic { background: linear-gradient(rgba(70, 40, 120, 0.35), rgba(40, 60, 120, 0.2)); }
+.rmt-rainbow {
+  position: absolute; left: -10%; right: -10%; top: 18%; height: 160%; border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 72%, rgba(255, 80, 80, .45) 74%, rgba(255, 170, 60, .45) 77%, rgba(255, 240, 90, .45) 80%, rgba(90, 220, 110, .45) 83%, rgba(80, 160, 255, .45) 86%, rgba(160, 100, 255, .45) 89%, transparent 92%);
+  opacity: 0; animation: rmtRainbow 9s ease-in-out infinite;
+}
+.rmt-magic-drop {
+  position: absolute; top: -2rem; width: 3px; height: 1.6rem; border-radius: 999px;
+  box-shadow: 0 0 6px 1px currentColor, 0 0 10px rgba(255, 255, 255, .8); opacity: .9;
+  animation: rmtMagicDrop 1.2s linear infinite;
+}
+.rmt-glass-drop {
+  position: absolute; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .95), rgba(190, 230, 255, .35) 45%, rgba(255, 255, 255, .1) 70%);
+  box-shadow: 0 0 8px rgba(200, 230, 255, .8); animation: rmtTrickle 6s ease-in infinite;
+}
+.rmt-sparkle { position: absolute; color: #fff6c8; font-size: .9rem; text-shadow: 0 0 6px #ffd36b; opacity: 0; animation: rmtSparkle 2.6s ease-in-out infinite; }
+
 /* Motion */
+@keyframes rmtMagicDrop { to { transform: translate(-24px, 300px); } }
+@keyframes rmtTrickle { 0%, 30% { transform: translateY(0); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(170px); opacity: 0; } }
+@keyframes rmtSparkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(90deg); } }
+@keyframes rmtRainbow { 0%, 15% { opacity: 0; } 45%, 75% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes rmtStreak { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: -190px 0; mask-position: -190px 0; } }
+@keyframes rmtGust { to { transform: translateX(-260%); } }
+@keyframes rmtHail { 0% { transform: translate(0, 0); } 85% { transform: translate(-12px, 230px); } 92% { transform: translate(-16px, 218px); } 100% { transform: translate(-20px, 232px); opacity: 0; } }
+@keyframes rmtGloom { 0%, 100% { opacity: .8; } 50% { opacity: 1; } }
+@keyframes rmtFlash { 0%, 61%, 66%, 69%, 100% { opacity: 0; } 62% { opacity: .85; } 67% { opacity: .5; } }
+@keyframes rmtBolt { 0%, 61%, 70%, 100% { opacity: 0; } 62%, 68% { opacity: 1; } }
 @keyframes rmtScroll { to { transform: translateX(-50%); } }
 @keyframes rmtRumble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(.4px, -.8px); } 50% { transform: translate(-.4px, .6px); } 75% { transform: translate(.3px, -.4px); } }
 @keyframes rmtPop { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
@@ -287,4 +347,5 @@
 @media (prefers-reduced-motion: reduce) {
   .rmt *, .rmt *::before, .rmt *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .rmt-ding { animation: none; opacity: 0; }
+  .rmt-flash, .rmt-bolt { display: none; }
 }
