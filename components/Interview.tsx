@@ -13,7 +13,9 @@ import {
   questionByIdIv, readAnswers, visibleQuestions, writeAnswer,
 } from '../lib/interview';
 import { STATIONS, TrainStation, stationOf, stationYears } from '../lib/trainStations';
-import { StationClock, StationSign, TrainWindow } from './train/TrainParts';
+import { StationClock, StationSign, TRAVEL_MS, TrainWindow } from './train/TrainParts';
+import { WEATHER_LABEL, WeatherEvent, rollWeather } from '../lib/trainWeather';
+import { playArrival, playTravel, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
 import './lifeQuestions.css';
 import './train/train.css';
 
@@ -172,11 +174,44 @@ export const Interview: React.FC<InterviewProps> = (props) => {
     if (lastStation.current === station.index) return;
     lastStation.current = station.index;
     setTurns((t) => t + 1);
+    setDrift(0);
     const name = station.name();
-    setDing(name);
-    const t = window.setTimeout(() => setDing((d) => (d === name ? null : d)), 1800);
-    return () => window.clearTimeout(t);
+    // "Ding-dong" when the train arrives, after the ride.
+    playTravel(TRAVEL_MS);
+    const t0 = window.setTimeout(() => { setDing(name); playArrival(); }, TRAVEL_MS);
+    const t = window.setTimeout(() => setDing((d) => (d === name ? null : d)), TRAVEL_MS + 1800);
+    return () => { window.clearTimeout(t0); window.clearTimeout(t); };
   }, [station]);
+
+  // Time flows on: the station clock moves a minute every six seconds, so
+  // the hour slowly changes while you tell (Marco: "ganz gediegen").
+  const [drift, setDrift] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setDrift((d) => d + 1), 6000);
+    return () => window.clearInterval(id);
+  }, []);
+  const [bh, bm] = station.time.split(':').map(Number);
+  const tm = (bh * 60 + bm + drift) % 1440;
+  const clockTime = `${String(Math.floor(tm / 60)).padStart(2, '0')}:${String(tm % 60).padStart(2, '0')}`;
+
+  // Surprise weather: a new roll at every station and every minute.
+  // (sessionStorage "rm-train-weather" pins one, for checking the looks.)
+  const pinned = (() => { try { return sessionStorage.getItem('rm-train-weather') as WeatherEvent | null; } catch { return null; } })();
+  const [weather, setWeather] = useState<WeatherEvent>(() => pinned ?? 'calm');
+  useEffect(() => {
+    if (pinned) return setWeather(pinned);
+    setWeather((w) => rollWeather(station.index, w));
+    const id = window.setInterval(() => setWeather((w) => rollWeather(station.index, w)), 60000);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [station.index]);
+  // The weather can be heard too (quiet, fading in and out slowly).
+  useEffect(() => {
+    setTrainSoundActive(true);
+    return () => setTrainSoundActive(false);
+  }, []);
+  useEffect(() => setTrainWeatherSound(weather), [weather]);
+  const wx = weather !== 'calm' ? WEATHER_LABEL[weather] : null;
 
   const list = chapter ? visibleQuestions(ctx).filter((q) => q.chapter === chapter) : [];
   const pos = current ? list.findIndex((q) => q.id === current.id) + 1 : 0;
@@ -202,7 +237,7 @@ export const Interview: React.FC<InterviewProps> = (props) => {
             )}
           </div>
           <div className="rmt-station">
-            <StationClock time={station.time} turns={turns} size={72} rewinding={rewinding} />
+            <StationClock time={clockTime} turns={turns} size={72} rewinding={rewinding} />
             <StationSign label={station.name()} sub={tr(`${station.time}`, `${station.time} Uhr`)} size={104} />
           </div>
           <nav aria-label={tr('Route', 'Strecke')} className="rmt-route">
@@ -226,12 +261,14 @@ export const Interview: React.FC<InterviewProps> = (props) => {
             })}
           </nav>
           <div className="rmt-pills">
-            <span className="rmt-pill">{station.weatherIcon} {station.weather()}</span>
+            {wx
+              ? <span key={weather} className="rmt-pill is-surprise" role="status">{wx.icon} {wx.text()}</span>
+              : <span key="base" className="rmt-pill">{station.weatherIcon} {station.weather()}</span>}
             <span className="rmt-pill">{tr('Mood', 'Stimmung')}: {station.mood()}</span>
           </div>
         </header>
 
-        <TrainWindow station={station.index} stopped={stopped} ding={ding} />
+        <TrainWindow station={station.index} stopped={stopped} ding={ding} weather={weather} />
 
         {screen.kind === 'q' && current && (
           <QuestionScreen
@@ -288,7 +325,7 @@ export const Interview: React.FC<InterviewProps> = (props) => {
         {screen.kind === 'stop' && (
           <section className="rmt-card">
             <div className="rmt-halt-top">
-              <StationClock time={station.time} turns={turns} size={76} />
+              <StationClock time={clockTime} turns={turns} size={76} />
               <StationSign label={String(screen.memory.year ?? '')} sub={tr('Platform', 'Bahnsteig')} size={96} />
             </div>
             <p className="rmt-kicker-red rmt-center mt-3">{screen.arrive ? tr('Your time', 'Deine Zeit') : tr('A short stop', 'Kurzer Halt')}</p>

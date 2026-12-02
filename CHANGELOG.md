@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zugfahrt: Überraschungswetter, Zauberregen und Fahrgeräusche** (2026-12-02, PR #342):
+  Vor dem Zugfenster kann jetzt zufällig Wetter aufziehen: Sturm, Hagel,
+  Gewitter mit Blitzen oder Schneefall, passend zur Jahreszeit (im Winter
+  eher Schnee, im Sommer eher Gewitter). Meistens bleibt es aber ruhig.
+  Regen ist magisch: leuchtende bunte Tropfen, funkelnde Sternchen, Tropfen
+  rinnen an der Scheibe herab und ein Regenbogen erscheint. Fährt der Zug
+  weiter oder zurück, sieht man die Fahrt: die Landschaft zieht schneller
+  vorbei (rückwärts in die andere Richtung), dann blendet die neue Station
+  sanft ein. Wetter und Uhrzeit wechseln ganz gemächlich, die Bahnhofsuhr
+  läuft langsam weiter. Dazu gibt es leise Geräusche: Räderrattern bei der
+  Fahrt, ein Gong bei der Ankunft, Regen, Glöckchen beim Zauberregen, Wind,
+  Hagel und Donner. Alles im Browser erzeugt, kostenlos und GEMA-frei, und
+  still, wenn der Ton aus ist.
 - **Zeitreise als Zugfahrt: das Lebensinterview** (2026-12-02, PR #341):
   Die Zeitreise ist jetzt eine Zugfahrt durchs eigene Leben, verspielt und
   rund gestaltet (Entwurf mit Lovable). Man sitzt im Abteil, und draußen
