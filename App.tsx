@@ -38,6 +38,7 @@ import { playRewind } from './lib/clockSounds';
 import { JourneyBar } from './components/JourneyBar';
 import { IMPRINT_URL, PRIVACY_URL, setConsent } from './lib/privacy';
 import { lazyLoad } from './lib/lazyLoad';
+import { markWarmupDone, warmupDone } from './lib/lifeWarmup';
 import { useWarmChrome } from './lib/theme';
 import { WarmTopBar } from './components/WarmChrome';
 import {
@@ -70,6 +71,11 @@ import { findTrack, useAutoTheme, useSpotifyApi } from './lib/spotifyApi';
 
 // Where this tab was before a reload: the open page and whether the welcome screen was passed.
 const WhatsNewModal = lazyLoad(() => import('./components/WhatsNewModal').then((m) => m.WhatsNewModal));
+// "Wie war's damals?" (Marco, 2026-12-02): three questions after the ticket,
+// then one at a time from the Stube, and the life line (components/LifeQuestions).
+const LifeWarmup = lazyLoad(() => import('./components/LifeQuestions').then((m) => m.LifeWarmup));
+const LifeQuiz = lazyLoad(() => import('./components/LifeQuestions').then((m) => m.LifeQuiz));
+const LifeLine = lazyLoad(() => import('./components/LifeQuestions').then((m) => m.LifeLine));
 
 const PAGE_KEY = 'retromind.page';
 type OpenPage = { phase: AppPhase; splashDone: boolean };
@@ -161,6 +167,11 @@ const App: React.FC = () => {
   const [verified, setVerified] = useState(false);
   // The dark room opening onto the app right after the ticket (see render).
   const [arrival, setArrival] = useState(false);
+  // "Wie war's damals?": the three questions after the ticket, the quiz
+  // (true, or a question id to start with) and the life line.
+  const [lifeWarmup, setLifeWarmup] = useState(false);
+  const [lifeQuiz, setLifeQuiz] = useState<string | true | null>(null);
+  const [lifeLineOpen, setLifeLineOpen] = useState(false);
   // The open "Sparte" on the Explore stop, lifted here so the journey bar
   // can show it as a breadcrumb ("Explore › Music").
   const [exploreSparte, setExploreSparte] = useState<Sparte | null>(null);
@@ -618,6 +629,24 @@ const App: React.FC = () => {
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [destinationDate, verified]);
+  // A building block of "Wie war's damals?" is a destination: the time machine
+  // goes there right away (no settling time like typing a date), on the
+  // birthday's day of that year. False if it is already there.
+  const travelToYear = (year: number): boolean => {
+    const day = /^\d{4}-\d{2}-\d{2}$/.test(user.birthDate) ? user.birthDate.slice(5) : '06-15';
+    const date = `${year}-${day === '02-29' ? '02-28' : day}`;
+    if (date === destinationDate) return false;
+    dateSeenRef.current = date;
+    setTravelDate(date);
+    setDecadeOverXmas(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setWarping((n) => n + 1);
+    else {
+      playRewind();
+      setTravel((n) => n + 1);
+    }
+    return true;
+  };
   useEffect(() => {
     if (!travel) return;
     const atStart = startTravelRef.current;
@@ -690,6 +719,19 @@ const App: React.FC = () => {
   const handleVerified = (name: string, birthDate: string) => {
     setUser((prev) => ({ ...prev, name, birthDate }));
     setVerified(true);
+    // The first time: three questions in the clock room before landing.
+    if (!warmupDone() && !memories.some((m) => m.id.startsWith('lq-'))) {
+      setLifeWarmup(true);
+      return;
+    }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setArrival(true);
+  };
+  // After the three questions the time machine lands in the year of the last
+  // answer (concept, Marco 2026-12-02); skipped, the room just opens.
+  const finishLifeWarmup = (lastYear: number | null) => {
+    markWarmupDone();
+    setLifeWarmup(false);
+    if (lastYear && travelToYear(lastYear)) return;
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setArrival(true);
   };
 
@@ -947,6 +989,7 @@ const App: React.FC = () => {
               companionOpen={isChatOpen}
               onFeedback={() => { playSFX('click'); setIsSettingsOpen(false); setIsFeedbackOpen(true); }}
               onOpenGuestChat={verified ? () => { playSFX('click'); setIsSettingsOpen(false); setIsHelpOpen(false); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
+              onOpenLifeLine={verified && !showSplash ? () => { playSFX('click'); setIsSettingsOpen(false); setLifeLineOpen(true); } : undefined}
               guestChatNews={chatUnread}
             />
           }
@@ -962,6 +1005,37 @@ const App: React.FC = () => {
             aboveSplash={showSplash}
             onDismiss={() => setIsWhatsNewOpen(false)}
             onCloseClick={() => { playSFX('click'); setIsWhatsNewOpen(false); }}
+          />
+        </Suspense>
+      )}
+
+      {verified && lifeWarmup && (
+        <Suspense fallback={<div className="rm-night-room fixed inset-0 z-[700]" />}>
+          <LifeWarmup birthYear={birthYear} memories={memories} onSave={upsertMemory} onDone={finishLifeWarmup} />
+        </Suspense>
+      )}
+      {verified && lifeQuiz && (
+        <Suspense fallback={null}>
+          <LifeQuiz
+            birthYear={birthYear}
+            memories={memories}
+            onSave={upsertMemory}
+            startWith={typeof lifeQuiz === 'string' ? lifeQuiz : undefined}
+            onClose={() => setLifeQuiz(null)}
+            onTravel={(y) => travelToYear(y)}
+            onOpenLine={() => setLifeLineOpen(true)}
+          />
+        </Suspense>
+      )}
+      {verified && lifeLineOpen && (
+        <Suspense fallback={null}>
+          <LifeLine
+            birthYear={birthYear}
+            memories={memories}
+            onSave={upsertMemory}
+            onClose={() => setLifeLineOpen(false)}
+            onTravel={(y) => travelToYear(y)}
+            onAsk={(id) => setLifeQuiz(id ?? true)}
           />
         </Suspense>
       )}
@@ -1036,6 +1110,8 @@ const App: React.FC = () => {
               birthYear={birthYear}
               memories={memories}
               onSaveMemory={upsertMemory}
+              onTravelYear={(y) => { playSFX('click'); travelToYear(y); }}
+              onOpenLifeLine={() => { playSFX('click'); setLifeLineOpen(true); }}
               travel={{
                 value: destinationDate,
                 chosen: isTravelDate(travelDate),

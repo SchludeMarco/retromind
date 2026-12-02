@@ -54,11 +54,41 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Aufleuchten ([`lib/microFx.ts`](lib/microFx.ts),
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
+- **„Wie war’s damals?“ – das Frage-Antwort-Spiel als Start der Reise**
+  ([`lib/lifeQuestions.ts`](lib/lifeQuestions.ts),
+  [`components/LifeQuestions.tsx`](components/LifeQuestions.tsx)) – nach
+  der Fahrkarte stellt die Zeitmaschine im dunklen Uhrenzimmer drei Fragen
+  (Lieblingsspielzeug, erste Platte, erstes Auto; „Überspringen“ oben
+  rechts). Rund 25 Fragen über das eigene Leben, jede mit einem Katalog von
+  Antworten, die je nach Jahr und Sprache passen (Trabant und Kadett auf
+  Deutsch, Pinto und Mustang auf Englisch; bei „erste Platte“ und „unser
+  Lied“ die Nr. 1 Hits der Jahre um das geschätzte Jahr), „Mehr …“ für alle,
+  dazu ein Feld für die eigene Antwort mit Spracheingabe. Das Jahr schätzt
+  die App aus dem Geburtsjahr und dem typischen Alter, es lässt sich mit
+  − und + verschieben. Danach **antwortet die Zeitmaschine**: das Jahr groß,
+  sein Satz („das Jahr von …“), der Nr. 1 Hit mit „▶ Reinhören“ (nur mit
+  erlaubter Musik), ein Stichwort „Damals angesagt“ und ein Paar aus
+  „Damals & heute“. Jede Antwort ist eine Seite im Erinnerungsbuch (Id
+  `lq-<frage>`, mit Jahr) und ein Baustein der **Lebensleiste**: Kapitel
+  Kindheit, Jugend, Junge Jahre und Später mit „x von y erzählt“ und
+  Fortschrittsbalken, leere Stellen („?“) stellen die nächste Frage, ein
+  Tipp auf einen Baustein zeigt ihn wieder, ändert ihn oder **reist in sein
+  Jahr** (Zielzeit = Geburtstag in diesem Jahr, mit Zeitmaschine und
+  Ankunft). Nach den drei Fragen landet man im Jahr der letzten Antwort. Ist
+  ein Kapitel ganz erzählt, gibt es als Belohnung einen **Brief aus diesem
+  Lebensabschnitt** („Liebes Ich von damals …“), der als Seite ins Buch
+  kommt. In der Stube liegt danach immer die nächste Fragekarte (Karte
+  „Wie war’s damals?“ unter der Stube, eine Fragekarte auf dem
+  Beistelltisch zum Antippen), die Lebensleiste öffnet sich auch über den
+  Griff am rechten Rand. Keine KI und keine eigene Server-Funktion: alles
+  aus vorhandenen Listen, synchronisiert mit der Reise.
 - **Jeden Tag etwas Neues** – unter der Stube: die **Frage des Tages**
   ([`lib/dailyQuestion.ts`](lib/dailyQuestion.ts),
   [`components/DailyQuestion.tsx`](components/DailyQuestion.tsx)), jeden Tag
   eine andere und für alle dieselbe; die Antwort wird eine Seite im
-  Erinnerungsbuch. **Heute in deiner Jugend**
+  Erinnerungsbuch. Fragen, die es auch in „Wie war’s damals?“ gibt, bekommen
+  Antworten zum Antippen und ein Jahr und werden so auch ein Baustein der
+  Lebensleiste. **Heute in deiner Jugend**
   ([`components/YouthToday.tsx`](components/YouthToday.tsx)): was an diesem
   Datum geschah, als man 6 bis 20 war (Wikipedia „Was geschah am …“ über den
   eigenen Proxy), mit der Nr. 1 des Jahres. Ein **Brief „Seit deinem letzten
@@ -1000,6 +1030,11 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
+- **„Wie war’s damals?“ weiter ausbauen:** mehr Fragen (besonders für
+  „Später“: Hochzeit, Kinder, Umzüge), Fotos zu einem Baustein, die
+  Lebensleiste als Seite im ausgedruckten Erinnerungsbuch, und „Vergleiche
+  mit der Familie“: dieselbe Frage im Familienbuch und die Antworten der
+  anderen nebeneinander.
 - **Noch kleinerer Start:** Einstellungen, Stube (CozyRoom) und die
   Spieldaten der Gaming-Halle (Katalog, Cover-Szenen, Legenden) könnten
   ebenfalls erst bei Bedarf laden; das spart weitere 20 bis 30 KB.

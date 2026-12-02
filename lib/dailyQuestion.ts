@@ -7,55 +7,57 @@ import { tr } from './i18n';
 // never stops growing. The family question of the week (lib/familyBook.ts)
 // comes from its own list below.
 
-const DAILY: [en: string, de: string][] = [
+// The third entry links a question to the catalog of "Wie war's damals?"
+// (lib/lifeQuestions.ts): then it gets answers to tap and a year.
+const DAILY: [en: string, de: string, life?: string][] = [
   ['What did Sunday lunch at your grandparents’ smell like?', 'Wie roch es sonntags beim Mittagessen bei deinen Großeltern?'],
-  ['Which toy did you want so badly that you can still picture it?', 'Welches Spielzeug wolltest du so sehr, dass du es heute noch vor dir siehst?'],
+  ['Which toy did you want so badly that you can still picture it?', 'Welches Spielzeug wolltest du so sehr, dass du es heute noch vor dir siehst?', 'toy'],
   ['Who was your best friend in primary school, and what did you get up to?', 'Wer war dein bester Freund oder deine beste Freundin in der Grundschule, und was habt ihr angestellt?'],
-  ['What was the first record, tape or CD you bought yourself?', 'Was war die erste Platte, Kassette oder CD, die du dir selbst gekauft hast?'],
+  ['What was the first record, tape or CD you bought yourself?', 'Was war die erste Platte, Kassette oder CD, die du dir selbst gekauft hast?', 'firstRecord'],
   ['Which TV show did the whole family watch together?', 'Welche Fernsehsendung hat die ganze Familie zusammen geschaut?'],
   ['What did your childhood bedroom look like?', 'Wie sah dein Kinderzimmer aus?'],
-  ['Which sweets from the corner shop did you love most?', 'Welche Süßigkeiten vom Kiosk mochtest du am liebsten?'],
+  ['Which sweets from the corner shop did you love most?', 'Welche Süßigkeiten vom Kiosk mochtest du am liebsten?', 'sweets'],
   ['Where did your family go on holiday, and what do you remember most?', 'Wohin ging es in den Urlaub, und woran erinnerst du dich am meisten?'],
   ['What was your favorite game in the schoolyard?', 'Was war dein liebstes Spiel auf dem Schulhof?'],
   ['Which teacher do you still remember, and why?', 'An welche Lehrerin oder welchen Lehrer erinnerst du dich noch, und warum?'],
   ['How did you celebrate your birthdays as a child?', 'Wie hast du als Kind Geburtstag gefeiert?'],
-  ['What did you want to be when you grew up?', 'Was wolltest du werden, wenn du groß bist?'],
-  ['Which song takes you straight back to your teens?', 'Welches Lied bringt dich sofort zurück in deine Jugend?'],
+  ['What did you want to be when you grew up?', 'Was wolltest du werden, wenn du groß bist?', 'dreamJob'],
+  ['Which song takes you straight back to your teens?', 'Welches Lied bringt dich sofort zurück in deine Jugend?', 'firstRecord'],
   ['What was the first thing you saved up for?', 'Worauf hast du als Erstes gespart?'],
   ['What did your parents’ car look like, and where did you sit?', 'Wie sah das Auto deiner Eltern aus, und wo hast du gesessen?'],
   ['What was a typical Saturday like when you were ten?', 'Wie sah ein ganz normaler Samstag aus, als du zehn warst?'],
   ['Which smell reminds you of your childhood home?', 'Welcher Geruch erinnert dich an dein Elternhaus?'],
-  ['What was your first pet, or the pet you always wanted?', 'Was war dein erstes Haustier, oder welches hättest du gern gehabt?'],
+  ['What was your first pet, or the pet you always wanted?', 'Was war dein erstes Haustier, oder welches hättest du gern gehabt?', 'pet'],
   ['Which dish did your mother or father make best?', 'Welches Gericht konnte deine Mutter oder dein Vater am besten?'],
   ['What did you do on rainy afternoons?', 'Was hast du an verregneten Nachmittagen gemacht?'],
   ['Which comic, book or magazine did you devour?', 'Welches Comic, Buch oder Heft hast du verschlungen?'],
-  ['What was your first job, and what did you earn?', 'Was war dein erster Job, und was hast du verdient?'],
+  ['What was your first job, and what did you earn?', 'Was war dein erster Job, und was hast du verdient?', 'firstJob'],
   ['Who taught you to ride a bike, and how did it go?', 'Wer hat dir Fahrradfahren beigebracht, und wie lief es?'],
   ['What did your first school bag look like?', 'Wie sah dein erster Schulranzen aus?'],
-  ['Which fashion did you wear proudly that makes you smile today?', 'Welche Mode hast du stolz getragen, über die du heute schmunzelst?'],
-  ['Where did you and your friends hang out?', 'Wo habt ihr euch als Jugendliche getroffen?'],
+  ['Which fashion did you wear proudly that makes you smile today?', 'Welche Mode hast du stolz getragen, über die du heute schmunzelst?', 'fashion'],
+  ['Where did you and your friends hang out?', 'Wo habt ihr euch als Jugendliche getroffen?', 'hangout'],
   ['What was the best present you ever got as a child?', 'Was war das schönste Geschenk deiner Kindheit?'],
   ['What did Christmas Eve look like in your family?', 'Wie sah Heiligabend bei euch zu Hause aus?'],
-  ['Which film did you see at the cinema and never forget?', 'Welchen Film hast du im Kino gesehen und nie vergessen?'],
+  ['Which film did you see at the cinema and never forget?', 'Welchen Film hast du im Kino gesehen und nie vergessen?', 'film'],
   ['What did you get up to that your parents never found out about?', 'Was hast du angestellt, das deine Eltern nie erfahren haben?'],
-  ['Which household gadget was the big new thing at home?', 'Welches Gerät war bei euch zu Hause die große Neuheit?'],
+  ['Which household gadget was the big new thing at home?', 'Welches Gerät war bei euch zu Hause die große Neuheit?', 'gadget'],
   ['How did you talk to friends before everyone had a phone in their pocket?', 'Wie hast du dich mit Freunden verabredet, bevor jeder ein Handy hatte?'],
   ['What did your grandparents tell you about their own youth?', 'Was haben dir deine Großeltern von ihrer eigenen Jugend erzählt?'],
   ['What was your favorite place to hide?', 'Wo war dein liebstes Versteck?'],
   ['Which sport or club were you in?', 'In welchem Sport oder Verein warst du?'],
   ['What did the street you grew up on look like?', 'Wie sah die Straße aus, in der du aufgewachsen bist?'],
-  ['What was your first concert or big festival?', 'Was war dein erstes Konzert oder großes Fest?'],
+  ['What was your first concert or big festival?', 'Was war dein erstes Konzert oder großes Fest?', 'firstConcert'],
   ['Which school trip do you still remember?', 'An welche Klassenfahrt erinnerst du dich noch?'],
   ['What was in your pockets as a kid?', 'Was hattest du als Kind in den Hosentaschen?'],
   ['Which word or saying did everyone use back then?', 'Welches Wort oder welchen Spruch hat damals jeder gesagt?'],
   ['What did summer holidays at home feel like?', 'Wie fühlten sich Sommerferien zu Hause an?'],
   ['Who was your first crush?', 'Wer war dein erster Schwarm?'],
   ['What did you have for breakfast before school?', 'Was gab es vor der Schule zum Frühstück?'],
-  ['Which poster hung on your wall?', 'Welches Poster hing bei dir an der Wand?'],
+  ['Which poster hung on your wall?', 'Welches Poster hing bei dir an der Wand?', 'poster'],
   ['What was the most exciting news you remember from your youth?', 'Welche Nachricht aus deiner Jugend hat dich am meisten bewegt?'],
   ['Which game did you play with your family in the evening?', 'Welches Spiel habt ihr abends in der Familie gespielt?'],
   ['How did you spend your pocket money?', 'Wofür hast du dein Taschengeld ausgegeben?'],
-  ['What did your first own room or flat look like?', 'Wie sah dein erstes eigenes Zimmer oder deine erste Wohnung aus?'],
+  ['What did your first own room or flat look like?', 'Wie sah dein erstes eigenes Zimmer oder deine erste Wohnung aus?', 'firstHome'],
   ['Which neighbor do you still think of?', 'An welche Nachbarin oder welchen Nachbarn denkst du heute noch?'],
   ['What was the snowiest winter you remember?', 'Welcher Winter war der schneereichste, an den du dich erinnerst?'],
   ['Which radio show or DJ did you listen to?', 'Welche Radiosendung oder welchen Moderator hast du gehört?'],
@@ -64,15 +66,15 @@ const DAILY: [en: string, de: string][] = [
   ['Which shop in town did you love to look around in?', 'In welchem Laden in der Stadt hast du am liebsten gestöbert?'],
   ['What did you build, sew or tinker with your own hands?', 'Was hast du mit eigenen Händen gebaut, genäht oder gebastelt?'],
   ['Which rule at home did you find unfair?', 'Welche Regel zu Hause fandest du ungerecht?'],
-  ['What did your first phone look like, and whom did you call?', 'Wie sah dein erstes Telefon aus, und wen hast du angerufen?'],
+  ['What did your first phone look like, and whom did you call?', 'Wie sah dein erstes Telefon aus, und wen hast du angerufen?', 'phone'],
   ['Which day from your childhood would you like to live again?', 'Welchen Tag aus deiner Kindheit würdest du gern noch einmal erleben?'],
   ['What did your family do on Sunday afternoons?', 'Was hat deine Familie sonntagnachmittags gemacht?'],
   ['Which dance or party do you remember from your teens?', 'An welche Tanzstunde oder Party aus deiner Jugend erinnerst du dich?'],
   ['Who was your hero when you were young?', 'Wer war dein großes Vorbild, als du jung warst?'],
   ['What was the first meal you cooked yourself?', 'Was war das erste Essen, das du selbst gekocht hast?'],
-  ['Which car, motorbike or moped did you dream of?', 'Von welchem Auto, Motorrad oder Mofa hast du geträumt?'],
+  ['Which car, motorbike or moped did you dream of?', 'Von welchem Auto, Motorrad oder Mofa hast du geträumt?', 'firstCar'],
   ['What was the funniest thing that happened on a family outing?', 'Was war das Lustigste, das bei einem Familienausflug passiert ist?'],
-  ['What did you collect as a child?', 'Was hast du als Kind gesammelt?'],
+  ['What did you collect as a child?', 'Was hast du als Kind gesammelt?', 'collect'],
   ['Which piece of advice from back then has stayed with you?', 'Welcher Rat von damals ist dir geblieben?'],
   ['What did the kitchen look like where you grew up?', 'Wie sah die Küche aus, in der du aufgewachsen bist?'],
   ['Which smell or sound means summer to you?', 'Welcher Geruch oder welches Geräusch bedeutet für dich Sommer?'],
@@ -137,6 +139,11 @@ export function questionOfDay(day = dayKey()): string {
 export function familyQuestion(week = weekKey()): string {
   const [en, de] = FAMILY[mod(Math.floor(dayNumber(week) / 7), FAMILY.length)];
   return tr(en, de);
+}
+
+/** The "Wie war's damals?" question with answers to tap, if today's question has one. */
+export function lifeLinkOfDay(day = dayKey()): string | null {
+  return DAILY[mod(dayNumber(day), DAILY.length)][2] ?? null;
 }
 
 export const dailyMemoryId = (day = dayKey()) => `dq-${day}`;

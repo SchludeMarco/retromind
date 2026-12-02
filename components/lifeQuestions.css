@@ -1,0 +1,341 @@
+/* "Wie war's damals?" (components/LifeQuestions.tsx). In the Stube and in the
+   dialogs the parts take the design's colours (--color-retro-*); in the dark
+   clock room right after the ticket they sit on a paper card like the ticket. */
+
+.rm-lq-card,
+.rm-lq-back {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--color-retro-ink);
+}
+.rm-lq-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-retro-amber-dark);
+}
+.rm-lq-question {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 4.6vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.rm-lq-meter {
+  display: flex;
+  gap: 0.3rem;
+}
+.rm-lq-meter i {
+  flex: 1;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-retro-tan) 30%, transparent);
+}
+.rm-lq-meter i.is-on {
+  background: var(--color-retro-amber);
+}
+.rm-lq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.rm-lq-chip {
+  border: 1.5px solid color-mix(in srgb, var(--color-retro-tan) 45%, transparent);
+  background: var(--color-retro-paper-white, #fff);
+  color: var(--color-retro-ink);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  min-height: 2.5rem;
+  transition: transform 0.15s, background 0.15s;
+}
+.rm-lq-chip:hover { border-color: var(--color-retro-amber); }
+.rm-lq-chip.is-on {
+  background: var(--color-retro-amber);
+  border-color: var(--color-retro-amber);
+  color: #fff;
+  transform: scale(1.04);
+}
+.rm-lq-chip.is-ghost {
+  border-style: dashed;
+  background: transparent;
+  color: var(--color-retro-brown);
+}
+.rm-lq-own {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.rm-lq-own input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1.5px solid color-mix(in srgb, var(--color-retro-tan) 45%, transparent);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #231c16;
+  font-size: 1rem;
+}
+.rm-lq-mic {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--color-retro-highlight);
+  border: 1.5px solid color-mix(in srgb, var(--color-retro-tan) 45%, transparent);
+  flex: none;
+}
+.rm-lq-mic.is-on { background: var(--color-retro-amber); animation: rmLqPulse 1s infinite; }
+@keyframes rmLqPulse { 50% { opacity: 0.6; } }
+.rm-lq-year {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--color-retro-highlight);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+}
+.rm-lq-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.rm-lq-stepper b {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-retro-amber-dark);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2ch;
+  text-align: center;
+}
+.rm-lq-stepper button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--color-retro-paper-white, #fff);
+  border: 1.5px solid color-mix(in srgb, var(--color-retro-tan) 45%, transparent);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--color-retro-ink);
+}
+.rm-lq-stepper button:disabled { opacity: 0.35; }
+.rm-lq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.rm-lq-go {
+  background: var(--color-retro-amber-dark);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  min-height: 2.9rem;
+}
+.rm-lq-go:disabled { opacity: 0.45; }
+.rm-lq-skip {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--color-retro-tan) 45%, transparent);
+  font-weight: 600;
+  color: var(--color-retro-brown);
+  background: transparent;
+  min-height: 2.75rem;
+}
+
+/* The time machine answers */
+.rm-lq-warp {
+  background: radial-gradient(circle at 50% 15%, #3b2a20, #1a1411 72%);
+  color: #f7ead8;
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+.rm-lq-bigyear {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 13vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #e8a838;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px rgba(232, 168, 56, 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rm-lq-bigyear { animation: rmLqYear 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  @keyframes rmLqYear { from { transform: scale(0.6); opacity: 0; filter: blur(6px); } to { transform: none; opacity: 1; filter: none; } }
+}
+.rm-lq-small {
+  font-size: 0.9rem;
+  color: #dcc7b0;
+}
+.rm-lq-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1.5px solid color-mix(in srgb, var(--color-retro-tan) 30%, transparent);
+  background: var(--color-retro-paper-white, #fff);
+  border-radius: 0.85rem;
+  padding: 0.6rem 0.75rem;
+}
+.rm-lq-row > div { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.rm-lq-row b { font-size: 0.95rem; }
+.rm-lq-row span { font-size: 0.9rem; color: var(--color-retro-brown); }
+.rm-lq-ico {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.6rem;
+  background: var(--color-retro-highlight);
+  color: var(--color-retro-amber-dark) !important;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex: none;
+}
+.rm-lq-play {
+  flex: none;
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  background: var(--color-retro-highlight);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.rm-lq-brick {
+  border: 2px dashed var(--color-retro-amber);
+  border-radius: 0.85rem;
+  padding: 0.6rem 0.8rem;
+  font-weight: 600;
+  color: var(--color-retro-amber-dark);
+  background: color-mix(in srgb, var(--color-retro-highlight) 60%, transparent);
+}
+
+/* Three questions in the clock room right after the ticket */
+.rm-lq-warmup {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  overflow-y: auto;
+  text-align: center;
+}
+.rm-lq-warmup-inner {
+  position: relative;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.1rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rm-lq-warmup .rm-lq-card,
+.rm-lq-warmup .rm-lq-back {
+  width: 100%;
+  text-align: left;
+  background: #fbf4e6;
+  border-radius: 1.1rem;
+  padding: 1.1rem;
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(232, 168, 56, 0.25);
+  margin-top: 0.5rem;
+  /* Paper keeps paper colours in every design. */
+  --color-retro-ink: #231c16;
+  --color-retro-brown: #67584e;
+  --color-retro-tan: #6e5a50;
+  --color-retro-amber: #d95d39;
+  --color-retro-amber-dark: #a43716;
+  --color-retro-highlight: #f5e3d2;
+  --color-retro-paper-white: #fffdf8;
+}
+.rm-lq-skipall {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: #e9d8c2;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  padding: 0.5rem;
+}
+
+/* The life line */
+.rm-lq-modal { text-align: left; }
+.rm-lq-lane {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 3rem;
+  align-items: center;
+  border-radius: 0.85rem;
+  border: 1.5px solid color-mix(in srgb, var(--color-retro-tan) 30%, transparent);
+  background: color-mix(in srgb, var(--color-retro-highlight) 55%, var(--color-retro-paper-white, #fff));
+  padding: 0.5rem;
+}
+.rm-lq-block {
+  max-width: 100%;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  min-height: 2.1rem;
+}
+.rm-lq-block small { font-weight: 600; opacity: 0.85; font-variant-numeric: tabular-nums; }
+.rm-lq-block.is-a { background: #c84f2c; }
+.rm-lq-block.is-b { background: #34645c; }
+.rm-lq-block.is-c { background: #9a6a1c; }
+.rm-lq-block.is-empty {
+  background: transparent;
+  border: 2px dashed var(--color-retro-tan);
+  color: var(--color-retro-brown);
+  box-shadow: none;
+  min-width: 2.4rem;
+  text-align: center;
+}
+.rm-lq-progress {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-retro-tan) 25%, transparent);
+  margin-top: 0.35rem;
+  overflow: hidden;
+}
+.rm-lq-progress i {
+  display: block;
+  height: 100%;
+  background: var(--color-retro-amber);
+}
+
+/* The chapter letter (the reward for a chapter that is told) */
+.rm-lq-letter-btn {
+  margin-top: 0.5rem;
+  width: 100%;
+  text-align: left;
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  font-weight: 700;
+  background: color-mix(in srgb, #e8a838 22%, var(--color-retro-paper-white, #fff));
+  border: 1.5px solid #e8a838;
+  color: var(--color-retro-ink);
+}
+.rm-lq-letter {
+  background: #fdf6e3 repeating-linear-gradient(transparent 0 1.55rem, rgba(110, 90, 80, 0.14) 1.55rem 1.6rem);
+  color: #231c16;
+  border-radius: 0.5rem;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-elegant, Georgia, serif);
+  box-shadow: 0 10px 24px -14px rgba(60, 30, 10, 0.5);
+  transform: rotate(-0.6deg);
+}
