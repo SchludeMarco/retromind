@@ -64,7 +64,9 @@ export const ControlCenter: React.FC<{
   /** The chat corner with the other guests (components/GuestChat.tsx). */
   onOpenGuestChat?: () => void;
   guestChatNews?: boolean;
-}> = ({ phase, onSelectStop, music, onOpenMusic, onOpenCompanion, companionOpen = false, onFeedback, onOpenGuestChat, guestChatNews = false }) => {
+  /** "Wie war's damals?": the building blocks of your life (components/LifeQuestions). */
+  onOpenLifeLine?: () => void;
+}> = ({ phase, onSelectStop, music, onOpenMusic, onOpenCompanion, companionOpen = false, onFeedback, onOpenGuestChat, guestChatNews = false, onOpenLifeLine }) => {
   const muted = useMuted();
   const index = phase ? PHASES.indexOf(phase) : -1;
   return (
@@ -112,6 +114,11 @@ export const ControlCenter: React.FC<{
           {onOpenCompanion && (
             <button type="button" onClick={onOpenCompanion} aria-pressed={companionOpen} className={btn}>
               💬 {companionOpen ? tr('Close companion', 'Begleiter schließen') : tr('Ask the companion', 'Begleiter fragen')}
+            </button>
+          )}
+          {onOpenLifeLine && (
+            <button type="button" onClick={onOpenLifeLine} className={btn}>
+              ▤ {tr('My life line', 'Meine Lebensleiste')}
             </button>
           )}
           {onOpenGuestChat && (

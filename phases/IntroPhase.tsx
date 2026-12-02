@@ -14,6 +14,10 @@ import { YouthToday } from '../components/YouthToday';
 import { FamilyBook } from '../components/FamilyBook';
 import { StayInTouch } from '../components/StayInTouch';
 import { dailyMemoryId } from '../lib/dailyQuestion';
+import { lazyLoad } from '../lib/lazyLoad';
+
+// "Wie war's damals?" (components/LifeQuestions.tsx), a download of its own.
+const LifeCorner = lazyLoad(() => import('../components/LifeQuestions').then((m) => m.LifeCorner));
 
 export const IntroPhase: React.FC<{
   resumeTarget: AppPhase | null;
@@ -31,6 +35,9 @@ export const IntroPhase: React.FC<{
   onSaveMemory: (memory: CapturedMemory) => void;
   /** The settable destination date above the Stube (components/TravelDatePicker). */
   travel: TravelProps;
+  /** "Wie war's damals?": travel to the year of a building block, open the life line. */
+  onTravelYear: (year: number) => void;
+  onOpenLifeLine: () => void;
 }> = (props) => (useWarmChrome() ? <WarmIntro {...props} /> : <ClassicIntro {...props} />);
 
 type IntroProps = React.ComponentProps<typeof IntroPhase>;
@@ -38,12 +45,19 @@ type IntroProps = React.ComponentProps<typeof IntroPhase>;
 // Something new every day under the Stube (tester feedback, 2026-10-18): a
 // letter for whoever comes back, the question of the day, what happened
 // today in your youth, the family book and a way to keep RetroMind close.
-const DailyCorner: React.FC<IntroProps & { warm: boolean }> = ({ warm, userName, focusDecade, memories, onSaveMemory }) => (
+const DailyCorner: React.FC<IntroProps & { warm: boolean }> = ({ warm, userName, focusDecade, memories, onSaveMemory, birthYear, onTravelYear, onOpenLifeLine }) => (
   <>
     <WelcomeBackLetter warm={warm} userName={userName} dailyAnswered={memories.some((m) => m.id === dailyMemoryId())} />
-    <DailyQuestion warm={warm} focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} />
+    {/* The question card on the coffee table (Marco, 2026-12-02). */}
+    <React.Suspense fallback={null}>
+      <LifeCorner warm={warm} birthYear={birthYear} memories={memories} onSave={onSaveMemory} onTravel={onTravelYear} onOpenLine={onOpenLifeLine} />
+    </React.Suspense>
+    <DailyQuestion warm={warm} focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
   </>
 );
+
+// The card on the side table in the Stube scrolls down to the question.
+const toLifeCorner = () => document.getElementById('rm-life-corner')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
 const KeepClose: React.FC<{ warm: boolean }> = ({ warm }) => (
   <section
@@ -73,6 +87,7 @@ const ClassicIntro: React.FC<IntroProps> = (props) => {
       onResume={onResume}
       onOpenStage={onOpenStage}
       travel={props.travel}
+      onQuestion={toLifeCorner}
     />
     <DailyCorner {...props} warm={false} />
     <div className="retro-card w-full p-5 sm:p-8 md:p-12 max-w-2xl bg-retro-cream mb-6 break-words">
@@ -196,6 +211,7 @@ const WarmIntro: React.FC<IntroProps> = (props) => {
           onResume={onResume}
           onOpenStage={onOpenStage}
           travel={props.travel}
+          onQuestion={toLifeCorner}
         />
         <div className="px-2">
           <p className="text-lg leading-relaxed mb-5">

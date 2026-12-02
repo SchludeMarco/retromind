@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
 import { CapturedMemory } from '../types';
 import { tr, LOCALE } from '../lib/i18n';
-import { dailyMemoryId, dayKey, questionOfDay } from '../lib/dailyQuestion';
+import { dailyMemoryId, dayKey, lifeLinkOfDay, questionOfDay } from '../lib/dailyQuestion';
 import { playChime } from '../lib/uiSounds';
+import { lazyLoad } from '../lib/lazyLoad';
 import { MemoryAnswer } from './MemoryAnswer';
+
+// A question that also exists in "Wie war's damals?" gets its answers to tap
+// and a year, so the answer is a building block on the life line too.
+const DailyLifeCard = lazyLoad(() => import('./LifeQuestions').then((m) => m.DailyLifeCard));
 
 // The question of the day, right under the Stube (lib/dailyQuestion.ts). A new
 // one every day, the same for everyone; the answer becomes a page in the
@@ -13,7 +18,8 @@ export const DailyQuestion: React.FC<{
   focusDecade: string;
   memories: CapturedMemory[];
   onSave: (memory: CapturedMemory) => void;
-}> = ({ warm, focusDecade, memories, onSave }) => {
+  birthYear?: number | null;
+}> = ({ warm, focusDecade, memories, onSave, birthYear = null }) => {
   const day = dayKey();
   const id = dailyMemoryId(day);
   const question = questionOfDay(day);
@@ -21,6 +27,8 @@ export const DailyQuestion: React.FC<{
   const answered = memories.filter((m) => m.id.startsWith('dq-')).length;
   const [draft, setDraft] = useState(saved?.answer ?? '');
   const [editing, setEditing] = useState(!saved);
+  const life = lifeLinkOfDay(day);
+  const term = tr(`Question of the day, ${new Date().toLocaleDateString(LOCALE)}`, `Frage des Tages, ${new Date().toLocaleDateString(LOCALE)}`);
 
   const save = () => {
     if (!draft.trim()) return;
@@ -28,7 +36,7 @@ export const DailyQuestion: React.FC<{
       id,
       kind: 'note',
       decade: focusDecade,
-      term: tr(`Question of the day, ${new Date().toLocaleDateString(LOCALE)}`, `Frage des Tages, ${new Date().toLocaleDateString(LOCALE)}`),
+      term,
       prompt: question,
       answer: draft.trim(),
       createdAt: saved?.createdAt ?? Date.now(),
@@ -52,7 +60,19 @@ export const DailyQuestion: React.FC<{
       <h2 id="rm-daily-q" className={`${warm ? 'text-xl md:text-2xl' : 'text-2xl'} retro-serif mb-3`}>
         {question}
       </h2>
-      {editing ? (
+      {editing && life ? (
+        <React.Suspense fallback={<p className="text-sm text-retro-brown">…</p>}>
+          <DailyLifeCard
+            questionId={life}
+            title={question}
+            birthYear={birthYear}
+            saved={saved}
+            toMemory={(answer, year) => ({ id, kind: 'note', decade: String(Math.min(2020, Math.max(1960, Math.floor(year / 10) * 10))), term, prompt: question, answer, year, createdAt: saved?.createdAt ?? Date.now() })}
+            onSaved={(m) => { onSave(m); setDraft(m.answer); setEditing(false); }}
+            onCancel={saved ? () => setEditing(false) : undefined}
+          />
+        </React.Suspense>
+      ) : editing ? (
         <>
           <MemoryAnswer
             value={draft}
@@ -76,7 +96,7 @@ export const DailyQuestion: React.FC<{
         </>
       ) : (
         <>
-          <p className="whitespace-pre-wrap leading-relaxed italic mb-3">“{saved?.answer}”</p>
+          <p className="whitespace-pre-wrap leading-relaxed italic mb-3">“{saved?.answer}”{saved?.year ? ` · ${saved.year}` : ''}</p>
           <p className="text-sm text-retro-brown mb-2">
             {tr(
               `✓ In your memory book. ${answered === 1 ? 'Your first question of the day' : `${answered} questions of the day so far`}. Tomorrow there’s a new one.`,
