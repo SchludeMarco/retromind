@@ -124,6 +124,8 @@ export interface RoomActions {
   onBooks?: () => void;
   /** The arcade machine in the corner: off to RetroMind – Gaming. */
   onArcade?: () => void;
+  /** The question card leaning on the side table ("Wie war's damals?"). */
+  onQuestion?: () => void;
 }
 
 export const CozyRoom: React.FC<{
@@ -143,7 +145,7 @@ export const CozyRoom: React.FC<{
   const [petted, setPetted] = useState(0);
   const [tvOn, setTvOn] = useState(false);
   const [arcadeOn, setArcadeOn] = useState(false);
-  const [wobble, setWobble] = useState<'' | 'picture' | 'books'>('');
+  const [wobble, setWobble] = useState<'' | 'picture' | 'books' | 'card'>('');
   const timers = useRef<number[]>([]);
   const muted = useMuted();
   const style = eraStyle(useRoomEra());
@@ -198,7 +200,7 @@ export const CozyRoom: React.FC<{
     setPetted((n) => n + 1);
     later(() => setPetted((n) => Math.max(0, n - 1)), 2600);
   };
-  const wiggle = (what: 'picture' | 'books', go?: () => void) => {
+  const wiggle = (what: 'picture' | 'books' | 'card', go?: () => void) => {
     playClick();
     setWobble(what);
     later(() => setWobble(''), 700);
@@ -479,6 +481,22 @@ export const CozyRoom: React.FC<{
         <ellipse cx="318" cy="146" rx="9" ry="1.6" fill="#e9d2b0" />
         <path className="cozy-steam" d="M316 128c-3-4 3-6 0-10s3-6 0-9" fill="none" stroke="#b98b62" strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
         <path className="cozy-steam cozy-steam-2" d="M321 128c-3-4 3-6 0-10" fill="none" stroke="#b98b62" strokeWidth="1.4" strokeLinecap="round" opacity="0.55" />
+        {/* A question card hanging over the table's edge: "Wie war's damals?" */}
+        {interactive && actions.onQuestion && (
+          <Hot
+            on
+            label={tr('Question card: what was it like back then?', 'Fragekarte: Wie war’s damals?')}
+            onAct={() => wiggle('card', actions.onQuestion)}
+            box={[296, 144, 26, 22]}
+            hint
+          >
+            <g className={wobble === 'card' ? 'cozy-wobble' : ''}><g transform="rotate(-7 309 155)">
+              <rect x="298" y="147" width="22" height="15" rx="1.5" fill="#fffdf8" stroke="#d9c7ae" strokeWidth="0.6" />
+              <circle cx="309" cy="147.5" r="1.6" fill="#d95d39" />
+              <text x="309" y="158.5" textAnchor="middle" fontSize="9" fontWeight="800" fill="#a43716" fontFamily="Georgia, serif">?</text>
+            </g></g>
+          </Hot>
+        )}
       </g>
 
       {/* The old tube TV on its cabinet: the way into the time travel. */}

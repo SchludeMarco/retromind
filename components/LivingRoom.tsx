@@ -51,7 +51,9 @@ export const LivingRoom: React.FC<{
   onOpenStage: (phase: AppPhase) => void;
   /** The destination date: set on the time circuits under the room, it furnishes the room and picks the music. */
   travel?: TravelProps;
-}> = ({ warm, userName, resuming, onStart, onResume, onOpenStage, travel }) => {
+  /** The question card on the side table ("Wie war's damals?"). */
+  onQuestion?: () => void;
+}> = ({ warm, userName, resuming, onStart, onResume, onOpenStage, travel, onQuestion }) => {
   const time = dayTime();
   const weather = useWindowWeather();
   const greeting = cozyGreeting(time, userName);
@@ -72,6 +74,7 @@ export const LivingRoom: React.FC<{
             onPicture: resuming ? () => onOpenStage('exploration') : undefined,
             onBooks: resuming ? () => onOpenStage('book') : undefined,
             onArcade: () => window.location.assign(gamingHref()),
+            onQuestion,
           }}
         />
       </div>

@@ -82,6 +82,8 @@ export interface CapturedMemory {
   answer: string;
   /** downscaled data URL, only for photo memories */
   photo?: string;
+  /** The year it happened, for the building blocks of "Wie war's damals?" (lib/lifeQuestions.ts). */
+  year?: number;
   createdAt: number;
 }
 

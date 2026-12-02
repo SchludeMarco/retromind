@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zeitreise: „Wie war’s damals?“': {
+    title: 'Time Travel: “What was it like back then?”',
+    text: 'Time Travel now starts with a question-and-answer game. After the ticket, the time machine asks three questions, such as “What was your first car?”. Tap an answer from a catalog that fits your year of birth, or write or speak your own. The year is already guessed and can be moved. Then the time machine answers with that year, its No. 1 hit (to listen to), what was all the rage and a word from “Then & now”. Every answer becomes a building block of your life line (childhood, youth, young years, later, with “3 of 9 told”) and a page in your memory book. After the third question you land in the living room, furnished in the year of your last answer. From then on a new question card always waits in the living room (also on the side table to tap), tapping a building block travels to its year, and once a chapter is told you get a letter from that time of your life for the memory book. The question of the day also gets answers to tap and a year where it fits. The life line opens from the handle at the right edge too.',
+  },
   'Advents-Erinnerung für beide Kalender': {
     title: 'Advent reminder for both calendars',
     text: 'The 6 PM reminder (December 1 to 24) now also thinks of the door in Time Travel, not just the one in the arcade. If only the Time Travel door is still shut, the message comes from RetroMind and a tap opens the calendar straight away. If both are still shut, it says “Door 1 is waiting twice”. If you opened both, nothing comes. Time Travel counts once you have opened a door there or allowed notifications in RetroMind. You can switch it on and off as before under Notifications (“Advent calendars”).',

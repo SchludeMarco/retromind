@@ -7,6 +7,24 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zeitreise: „Wie war’s damals?“** (2026-12-02, PR #339): Die Zeitreise
+  beginnt jetzt mit einem Frage-Antwort-Spiel. Nach der Fahrkarte stellt die
+  Zeitmaschine drei Fragen, zum Beispiel „Was war dein erstes Auto?“. Man
+  tippt eine Antwort aus einem Katalog an, der zum eigenen Jahrgang passt
+  (Golf, Kadett, Trabant …), oder schreibt bzw. spricht die eigene Antwort.
+  Das Jahr ist schon geschätzt und lässt sich verschieben. Dann antwortet die
+  Zeitmaschine mit dem Jahr, seinem Nr. 1 Hit (zum Reinhören), was damals
+  angesagt war und einem Wort aus „Damals & heute“. Jede Antwort wird ein
+  Baustein der **Lebensleiste** (Kindheit, Jugend, Junge Jahre, Später, mit
+  „3 von 9 erzählt“) und eine Seite im Erinnerungsbuch. Nach der dritten
+  Frage landet man in der Stube, eingerichtet im Jahr der letzten Antwort.
+  In der Stube liegt danach immer eine neue Fragekarte (auch auf dem
+  Beistelltisch zum Antippen), ein Tipp auf einen Baustein reist in sein
+  Jahr, und ist ein Kapitel erzählt, gibt es einen Brief aus diesem
+  Lebensabschnitt fürs Erinnerungsbuch. Die Frage des Tages bekommt bei
+  passenden Fragen ebenfalls Antworten zum Antippen und ein Jahr. Die
+  Lebensleiste öffnet sich auch über den Griff am rechten Rand.
+
 - **Advents-Erinnerung für beide Kalender** (2026-12-01, PR #338): Die
   Erinnerung um 18 Uhr (1. bis 24. Dezember) denkt jetzt auch an das
   Türchen in der Zeitreise, nicht nur an das in der Spielhalle. Ist nur noch
