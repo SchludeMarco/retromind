@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Früher vs. heute: So machte man’s** (2026-12-02, PR #PRNUM): In
+- **Früher vs. heute: So machte man’s** (2026-12-02, PR #340): In
   Erkunden → „Damals & heute“ gibt es neben dem Wörterbuch einen zweiten
   Reiter „So machte man’s“. Jede Karte zeigt, wie man etwas früher gemacht
   hat und wie heute, zum Beispiel Waschtag und Waschmaschine oder Autoatlas
