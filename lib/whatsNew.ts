@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Früher vs. heute: So machte man’s': {
+    title: 'Then vs. now: How it was done',
+    text: 'In Explore → “Then & Now” there is now a second tab next to the dictionary, “How it was done”. Each card shows how something was done back then and how it is done today, for example the wringer washer and the washing machine, or the road atlas and GPS. On the sense-o-meter from −5 to +5 you first guess how much more sense today’s way makes, then it is revealed: with the reasons (time, money, health, environment, togetherness), a fact to back it up and the other side. Sometimes back then was better, like fixing things or walking to school. About 26 American cards in English and their own German ones.',
+  },
   'Advents-Erinnerung für beide Kalender': {
     title: 'Advent reminder for both calendars',
     text: 'The 6 PM reminder (December 1 to 24) now also thinks of the door in Time Travel, not just the one in the arcade. If only the Time Travel door is still shut, the message comes from RetroMind and a tap opens the calendar straight away. If both are still shut, it says “Door 1 is waiting twice”. If you opened both, nothing comes. Time Travel counts once you have opened a door there or allowed notifications in RetroMind. You can switch it on and off as before under Notifications (“Advent calendars”).',

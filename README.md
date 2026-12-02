@@ -160,6 +160,19 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   amerikanische Begriffe statt Übersetzungen, je rund 47 Paare pro Sprache
   ([`phases/GlossarySection.tsx`](phases/GlossarySection.tsx),
   [`lib/glossary.ts`](lib/glossary.ts)).
+- **So machte man’s** – der zweite Reiter in „Damals & heute“: Wie hat
+  man Alltägliches früher erledigt, wie macht man es heute, und wie viel
+  sinnvoller ist der heutige Weg? Jede Karte (Waschtag → Waschmaschine,
+  Autoatlas → Navi, Reparieren → Wegwerfen …) hat ein Sinnvoll-Meter von
+  −5 („früher viel besser“) bis +5 („heute viel sinnvoller“). Man schiebt
+  erst seinen eigenen Tipp, dann wird aufgedeckt: Wertung, Gründe als
+  Pfeile (Zeit, Geld, Gesundheit & Sicherheit, Umwelt, Miteinander), ein
+  Fakt mit Zahl und die andere Seite („Was früher besser war“). Filter
+  „Heute besser“, „Früher besser“, „Geschmackssache“; die Karten der
+  eigenen Zeit kommen zuerst, und eine Zeile zählt, wie oft man richtig
+  lag. Rund 28 Karten auf Deutsch und 26 eigene amerikanische auf Englisch
+  ([`phases/WaysSection.tsx`](phases/WaysSection.tsx),
+  [`lib/howItWasDone.ts`](lib/howItWasDone.ts)).
 - **Weihnachtszeit** – vom 1. November bis 6. Januar öffnet in Omas
   Kochbuch die Weihnachtsbäckerei (Plätzchen, Bratäpfel, Kinderpunsch), und
   die Zeitreise trägt Weihnachtslook: Lichterkette oben, viele kleine
@@ -1058,6 +1071,10 @@ Ideen nur für die Gaming-Edition stehen in deren
   Beispielsätze vorlesen lassen. Die Gaming-Edition könnte ein eigenes
   Spieler-Wörterbuch bekommen (Modul → Download, Joypad → Controller,
   Speicherkarte → Cloud-Speicherstand).
+- **Mehr aus „So machte man’s“:** „So sehen es die anderen Gäste“ (der
+  Durchschnitt aller Tipps neben der eigenen Wertung), eigene Karten der
+  Familie („So haben wir das gemacht“) und einzelne Karten als Frage im
+  Fragespiel „Wie war’s damals?“.
 - **Adventskalender jedes Jahr neu:** Für jedes Jahr eine andere Füllung
   der 24 Türchen, damit es im nächsten Dezember wieder Überraschungen gibt.
 

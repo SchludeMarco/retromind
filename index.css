@@ -2896,6 +2896,93 @@ html[data-theme="nachtschicht"] .splash-start:active {
 }
 .glossary-remember.is-done { color: var(--color-retro-green); }
 
+/* So machte man's (phases/WaysSection.tsx): then vs. now with the
+   Sinnvoll-Meter, red (back then better) to green (today far better). */
+.ways-tabs { display: flex; flex-wrap: wrap; gap: var(--rm-space-2); }
+.ways-paper { display: flex; flex-direction: column; gap: var(--rm-space-4); }
+.ways-paper .glossary-topics { margin-bottom: 0; }
+.ways-stats { margin: 0; }
+.ways-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-retro-ink);
+}
+.ways-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rm-space-2); }
+@media (min-width: 640px) { .ways-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.ways-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--rm-space-3);
+  background: var(--color-retro-paper-white);
+  border-radius: min(var(--rm-radius-card), 0.5rem);
+  border-top: 3px solid var(--color-retro-tan);
+  color: var(--color-retro-ink);
+  line-height: 1.45;
+}
+.ways-side.is-now { border-top-color: var(--rm-accent); }
+.ways-guess, .ways-result { display: flex; flex-direction: column; gap: var(--rm-space-2); }
+.ways-question { font-weight: 700; color: var(--color-retro-ink); }
+.ways-meter { position: relative; padding: 6px 0; }
+.ways-bar,
+.ways-slider {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c2553a, #d9b45a 50%, #3f8f5a);
+}
+.ways-bar { position: relative; }
+.ways-slider { -webkit-appearance: none; appearance: none; min-height: 14px; cursor: pointer; }
+.ways-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--color-retro-paper-white);
+  border: 3px solid var(--color-retro-ink);
+  box-shadow: var(--rm-shadow-float);
+}
+.ways-slider::-moz-range-thumb {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--color-retro-paper-white);
+  border: 3px solid var(--color-retro-ink);
+}
+.ways-slider:focus-visible { outline: 2px solid var(--rm-accent); outline-offset: 4px; }
+.ways-pin {
+  position: absolute;
+  top: -7px;
+  width: 6px;
+  height: 28px;
+  border-radius: 3px;
+  background: var(--color-retro-ink);
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 2px var(--color-retro-paper-white);
+}
+.ways-pin.is-guess {
+  width: 14px;
+  height: 22px;
+  top: -4px;
+  background: transparent;
+  border: 2px dashed var(--color-retro-ink);
+  box-shadow: none;
+}
+.ways-ends { display: flex; justify-content: space-between; gap: var(--rm-space-2); font-size: 0.75rem; color: var(--color-retro-tan); }
+.ways-draft { color: var(--color-retro-brown); }
+.ways-buttons { display: flex; flex-wrap: wrap; gap: var(--rm-space-3); align-items: center; }
+.ways-verdict { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--color-retro-ink); }
+.ways-score { font-variant-numeric: tabular-nums; color: var(--rm-accent); margin-right: 0.25rem; }
+.ways-feedback { color: var(--color-retro-brown); font-style: italic; }
+.ways-reasons { display: flex; flex-wrap: wrap; gap: var(--rm-space-2) var(--rm-space-4); font-size: 0.9rem; color: var(--color-retro-ink); }
+.ways-reasons li { display: flex; align-items: center; gap: 6px; }
+.ways-arrow { font-weight: 700; letter-spacing: -2px; }
+.ways-arrow.is-up { color: #3f8f5a; }
+.ways-arrow.is-down { color: #c2553a; }
+.ways-arrow.is-even { color: var(--color-retro-tan); }
+.ways-again { align-self: flex-start; }
+
 /* The Stube furnished in your decade (lib/roomEra.ts, components/EraDecor.tsx) */
 .rm-era-note {
   font-size: 0.85rem;
