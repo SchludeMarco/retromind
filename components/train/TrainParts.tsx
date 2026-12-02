@@ -63,10 +63,12 @@ export const StationSign: React.FC<{ label: string; sub?: string; size?: number 
  *  of the landscape at the end of it (Marco: "fließender Wechsel, ganz
  *  entspannt"). */
 export const TRAVEL_MS = 2600;
+/** A short hop between two questions at the same station. */
+export const HOP_MS = 1700;
 const FADE_MS = 2400;
 const WEATHER_FADE_MS = 4000;
 
-export const TrainWindow: React.FC<{ station: number; stopped?: boolean; ding?: string | null; weather?: WeatherEvent }> = ({ station, stopped = false, ding, weather = 'calm' }) => {
+export const TrainWindow: React.FC<{ station: number; stopped?: boolean; ding?: string | null; weather?: WeatherEvent; hop?: { n: number; dir: 'fwd' | 'back' } }> = ({ station, stopped = false, ding, weather = 'calm', hop }) => {
   // The ride: the old landscape races past (backwards when going back),
   // then the new one slowly fades in.
   const [shown, setShown] = useState(station);
@@ -84,6 +86,16 @@ export const TrainWindow: React.FC<{ station: number; stopped?: boolean; ding?: 
     const t2 = window.setTimeout(() => setLeaving(null), TRAVEL_MS + FADE_MS);
     return () => { window.clearTimeout(t1); window.clearTimeout(t2); setShown(station); setLeaving(null); setTravel(''); };
   }, [station]);
+
+  // "All aboard" at the same station: the landscape speeds up for a moment.
+  const hopN = hop?.n ?? 0;
+  useEffect(() => {
+    if (!hopN || leaving !== null || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setTravel(hop?.dir ?? 'fwd');
+    const t = window.setTimeout(() => setTravel(''), HOP_MS);
+    return () => { window.clearTimeout(t); setTravel(''); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hopN]);
 
   // The weather drifts in and out slowly; the old one fades while the new one comes.
   const [wx, setWx] = useState<{ kind: WeatherEvent; id: number; out?: boolean }[]>(() => [{ kind: weather, id: 0 }]);

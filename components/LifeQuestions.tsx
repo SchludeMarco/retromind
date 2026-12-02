@@ -8,6 +8,7 @@ import { getConsent } from '../lib/privacy';
 import { isMuted } from '../lib/mute';
 import { duckMusic } from '../lib/musicDuck';
 import { playChime } from '../lib/uiSounds';
+import { tapFeel } from '../lib/roomSounds';
 import { Modal } from './Modal';
 import {
   CHAPTERS, Chapter, LifeQuestion, catalogFor, chapterName, chapterOf, chapterQuestions, chapterYears,
@@ -96,7 +97,24 @@ export const QuestionCard: React.FC<{
     rec.start();
   };
 
+  // A press must be felt: a short "pressed" moment before saving; without an
+  // answer the cards wiggle and a hint says what is missing.
+  const [nudge, setNudge] = useState(0);
+  const [sending, setSending] = useState(false);
   const save = () => {
+    if (sending) return;
+    if (!answer) {
+      tapFeel(40);
+      setNudge((n) => n + 1);
+      return;
+    }
+    tapFeel(15);
+    setSending(true);
+    window.setTimeout(commitSave, 380);
+  };
+
+  const commitSave = () => {
+    setSending(false);
     if (!answer) return;
     const memory = toMemory
       ? toMemory(answer, year)
@@ -130,7 +148,7 @@ export const QuestionCard: React.FC<{
           <h3 id={qId} className="rm-lq-question">{title ?? questionText(q)}</h3>
         </>
       )}
-      <div className="rm-lq-chips">
+      <div key={`chips-${nudge}`} className={`rm-lq-chips ${nudge && !answer ? 'is-nudge' : ''}`}>
         {chips.map((c) => (
           <button
             key={c}
@@ -173,13 +191,18 @@ export const QuestionCard: React.FC<{
         </span>
       </div>
       <div className="rm-lq-actions">
-        <button type="button" className="rm-lq-go" onClick={save} disabled={!answer}>
-          {goLabel ?? (saved ? tr('Save changes', 'Änderung speichern') : tr('Add to my life line', 'In meine Lebensleiste'))}
+        <button type="button" className={`rm-lq-go ${sending ? 'is-sending' : ''}`} onClick={save} aria-disabled={!answer}>
+          {sending && goLabel ? tr('🚂 Off we go …', '🚂 Es geht los …') : goLabel ?? (saved ? tr('Save changes', 'Änderung speichern') : tr('Add to my life line', 'In meine Lebensleiste'))}
         </button>
         {onSkip && (
           <button type="button" className="rm-lq-skip" onClick={onSkip}>
             {skipLabel ?? tr('Another question', 'Andere Frage')}
           </button>
+        )}
+        {nudge > 0 && !answer && (
+          <p key={nudge} className="rm-lq-nudge" role="status">
+            {tr('Pick a card first, or write in your own words.', 'Wähl erst eine Karte oder schreib in eigenen Worten.')}
+          </p>
         )}
       </div>
     </div>

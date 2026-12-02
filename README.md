@@ -85,8 +85,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   weiter. **Fahrgeräusche** ([`lib/trainSounds.ts`](lib/trainSounds.ts),
   echte Aufnahmen in `public/audio/train/`, kostenlos von Pixabay): Zughorn
   bei jeder Abfahrt und Ankunft, durchgehendes Schienenrattern solange der
-  Zug rollt (schneller bei der Fahrt, still beim Halt); dazu hörbares Wetter
-  aus Web Audio. Alles still bei Ton aus.
+  Zug rollt (schneller bei der Fahrt, leise beim Halt, nie ganz weg); dazu
+  hörbares Wetter aus Web Audio. Alles still bei Ton aus. Jedes
+  „Weiterfahren“ fährt los: Knopf sinkt ein („🚂 Es geht los …“, kurze
+  Vibration), Horn und kurzer Fahrtschub im Fenster, dann gleitet der
+  Bildschirm langsam zur nächsten Frage (auch beim Einsteigen nach 1,6 s);
+  ohne Antwort wackeln die Karten
+  und ein Hinweis erscheint.
   Antworten sind Seiten im Erinnerungsbuch (`iv-<frage>` bzw. `lq-<frage>`
   mit Jahr) und stehen in `retromind.interview` (synchronisiert). In der
   Stube zeigt die Karte „Deine Zugfahrt durchs Leben“ die nächste Frage und

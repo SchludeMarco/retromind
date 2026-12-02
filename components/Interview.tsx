@@ -3,6 +3,7 @@ import { CapturedMemory, GoogleUser, UserProfile } from '../types';
 import { GoogleAuthStatus } from '../hooks/useGoogleAuth';
 import { tr, LOCALE } from '../lib/i18n';
 import { playChime } from '../lib/uiSounds';
+import { tapFeel } from '../lib/roomSounds';
 import { playRewind, REWIND_SECONDS } from '../lib/clockSounds';
 import { FavoriteBands } from './FavoriteBands';
 import { AnswerBack, QuestionCard } from './LifeQuestions';
@@ -13,7 +14,7 @@ import {
   questionByIdIv, readAnswers, visibleQuestions, writeAnswer,
 } from '../lib/interview';
 import { STATIONS, TrainStation, stationOf, stationYears } from '../lib/trainStations';
-import { StationClock, StationSign, TRAVEL_MS, TrainWindow } from './train/TrainParts';
+import { HOP_MS, StationClock, StationSign, TRAVEL_MS, TrainWindow } from './train/TrainParts';
 import { WEATHER_LABEL, WeatherEvent, rollWeather } from '../lib/trainWeather';
 import { playArrival, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
 import './lifeQuestions.css';
@@ -81,9 +82,50 @@ export const Interview: React.FC<InterviewProps> = (props) => {
   const told = useRef(0);
   const lastLife = useRef<CapturedMemory | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  const firstScreen = useRef(true);
   useEffect(() => {
-    boxRef.current?.scrollTo({ top: 0 });
-    boxRef.current?.querySelector<HTMLElement>('.rmt-card h2')?.focus({ preventScroll: true });
+    // On boarding the window and station show first, then the view sinks
+    // slowly to the question (Marco: "manuell nach unten scrollen sollte
+    // nicht sein").
+    const first = firstScreen.current;
+    firstScreen.current = false;
+    // Glide slowly down (or up) to the next question (Marco: "der Bildschirm
+    // sollte langsam runterfahren, dass man die nächste Frage sieht").
+    const box = boxRef.current;
+    const card = box?.querySelector<HTMLElement>('.rmt-card');
+    card?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+    if (!box || !card) return;
+    let raf = 0;
+    const begin = () => {
+      // Target: the top of the question card, a little air above it
+      // (measured now, after the scene and fonts have settled).
+      const target = Math.max(0, Math.min(
+        box.scrollHeight - box.clientHeight,
+        card.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 36,
+      ));
+      const from = box.scrollTop;
+      if (Math.abs(target - from) < 4) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTo({ top: target }); return; }
+      const ms = Math.min(2400, 1400 + Math.abs(target - from) * 1.2);
+      let start = 0;
+      const step = (now: number) => {
+        if (!start) start = now;
+        const t = Math.min(1, (now - start) / ms);
+        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        box.scrollTop = from + (target - from) * ease;
+        if (t < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const delay = window.setTimeout(begin, first ? 1600 : 0);
+    const stop = () => { window.clearTimeout(delay); cancelAnimationFrame(raf); };
+    box.addEventListener('touchstart', stop, { once: true, passive: true });
+    box.addEventListener('wheel', stop, { once: true, passive: true });
+    return () => {
+      stop();
+      box.removeEventListener('touchstart', stop);
+      box.removeEventListener('wheel', stop);
+    };
   }, [screen]);
 
   const current = screen.kind === 'q' ? questionByIdIv(screen.id) : undefined;
@@ -218,6 +260,21 @@ export const Interview: React.FC<InterviewProps> = (props) => {
   const pos = current ? list.findIndex((q) => q.id === current.id) + 1 : 0;
   const years = stationYears(station, birthYear);
   const stopped = screen.kind !== 'q' && !rewinding;
+  // Every "All aboard" sets off: a new question at the same station is a
+  // short hop (horn, faster rails, the landscape speeds up); going back
+  // a question rolls the other way.
+  const [hop, setHop] = useState<{ n: number; dir: 'fwd' | 'back' }>({ n: 0, dir: 'fwd' });
+  const hopRef = useRef({ id: current?.id, station: station.index, depth: history.length });
+  useEffect(() => {
+    const last = hopRef.current;
+    hopRef.current = { id: current?.id ?? last.id, station: station.index, depth: history.length };
+    if (!current || current.id === last.id || station.index !== last.station || !last.id) return;
+    if (current.kind === 'name' || current.kind === 'date') return;
+    const dir = history.length < last.depth ? 'back' : 'fwd';
+    setHop((h) => ({ n: h.n + 1, dir }));
+    playTravel(HOP_MS);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current?.id]);
   // The rails go "tschi-ki-ti-ki" while the train rolls, "tut tut" when it starts or stops.
   useEffect(() => setTrainRunning(!stopped), [stopped]);
 
@@ -271,7 +328,7 @@ export const Interview: React.FC<InterviewProps> = (props) => {
           </div>
         </header>
 
-        <TrainWindow station={station.index} stopped={stopped} ding={ding} weather={weather} />
+        <TrainWindow station={station.index} stopped={stopped} ding={ding} weather={weather} hop={hop} />
 
         {screen.kind === 'q' && current && (
           <QuestionScreen
@@ -448,8 +505,24 @@ const QuestionScreen: React.FC<InterviewProps & {
       : q.kind === 'bands' ? profile.favoriteArtists.length > 0
       : !!text.trim();
 
+  // A press must be felt: a ready answer sets off with a short "pressed"
+  // moment; without an answer the cards wiggle and a hint says what is missing.
+  const [nudge, setNudge] = useState(0);
+  const [sending, setSending] = useState(false);
   const go = () => {
-    if (!ready || rewinding) return;
+    if (rewinding || sending) return;
+    if (!ready) {
+      tapFeel(40);
+      setNudge((n) => n + 1);
+      return;
+    }
+    tapFeel(15);
+    setSending(true);
+    window.setTimeout(commit, 380);
+  };
+
+  const commit = () => {
+    setSending(false);
     const at = Date.now();
     if (q.kind === 'name') return onSave(null, undefined, { name: text.trim() });
     if (q.kind === 'date') return onSave(null, undefined, { birthDate: text });
@@ -527,7 +600,7 @@ const QuestionScreen: React.FC<InterviewProps & {
               </>
             )}
             {cards && (
-              <div className="rmt-cards" role="group" aria-labelledby={`${inputId}-q`}>
+              <div key={`cards-${nudge}`} className={`rmt-cards ${nudge && !ready ? 'is-nudge' : ''}`} role="group" aria-labelledby={`${inputId}-q`}>
                 {options.map((x) => {
                   const on = picks.includes(x.id);
                   return (
@@ -578,9 +651,18 @@ const QuestionScreen: React.FC<InterviewProps & {
             )}
           </div>
           <div className="rmt-actions">
-            <button type="button" className="rmt-go" onClick={go} disabled={!ready || rewinding}>
-              {q.kind === 'date' && !rewinding ? tr('Turn back the clock →', 'Uhr zurückdrehen →') : rewinding ? tr('The clock turns back …', 'Die Uhr dreht zurück …') : tr('All aboard →', 'Weiterfahren →')}
+            <button type="button" className={`rmt-go ${sending ? 'is-sending' : ''}`} onClick={go} disabled={rewinding} aria-disabled={!ready}>
+              {q.kind === 'date' && !rewinding ? tr('Turn back the clock →', 'Uhr zurückdrehen →') : rewinding ? tr('The clock turns back …', 'Die Uhr dreht zurück …') : sending ? tr('🚂 Off we go …', '🚂 Es geht los …') : tr('All aboard →', 'Weiterfahren →')}
             </button>
+            {nudge > 0 && !ready && (
+              <p key={nudge} className="rmt-nudge" role="status">
+                {q.kind === 'chips' || q.kind === 'multi'
+                  ? tr('Pick a card first, or write in your own words.', 'Wähl erst eine Karte oder schreib in eigenen Worten.')
+                  : q.kind === 'date' ? tr('Enter your birthday first.', 'Trag erst deinen Geburtstag ein.')
+                  : q.kind === 'bands' ? tr('Add at least one band first.', 'Füg erst mindestens eine Band hinzu.')
+                  : tr('Write your answer first.', 'Schreib erst deine Antwort.')}
+              </p>
+            )}
             {!q.required && <button type="button" className="rmt-soft" onClick={onSkip}>{tr('Skip', 'Überspringen')}</button>}
           </div>
         </>
