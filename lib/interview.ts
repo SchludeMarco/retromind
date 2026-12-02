@@ -23,8 +23,10 @@ export type QuestionKind = 'name' | 'date' | 'chips' | 'multi' | 'text' | 'bands
 export interface Answer {
   /** What was answered, in the words shown (a chip's label or your own text). */
   v: string;
-  /** The chip's id, so follow-ups don't depend on the language. */
+  /** The chip's id, so follow-ups don't depend on the language (the first one picked). */
   opt?: string;
+  /** All picked cards (several can be picked, Marco 2026-12-02). */
+  opts?: string[];
   /** A second line, e.g. the name of the place. */
   extra?: string;
   skipped?: boolean;
@@ -56,6 +58,8 @@ export interface InterviewQuestion {
   options?: (c: Ctx) => Option[];
   /** A text field under the chips (the place, the names). */
   extra?: { label: () => string; placeholder: () => string };
+  /** Only one card can be picked (e.g. how many siblings). */
+  single?: boolean;
   /** The question in lib/lifeQuestions.ts whose catalog and year it uses. */
   life?: string;
   /** Only asked when this holds (follow-ups). */
@@ -112,7 +116,7 @@ export const QUESTIONS: InterviewQuestion[] = [
     extra: { label: () => tr('What was the place called?', 'Wie hieß der Ort?'), placeholder: () => tr('e.g. Springfield', 'z. B. Kirchdorf') },
   },
   {
-    id: 'siblings', chapter: 'arrive', kind: 'chips',
+    id: 'siblings', chapter: 'arrive', kind: 'chips', single: true,
     q: (c) => (place(c) ? tr(`Who else lived with you in ${place(c)}: did you have brothers or sisters?`, `Wer war in ${place(c)} noch mit dabei: Hattest du Geschwister?`) : tr('Did you have brothers or sisters?', 'Hattest du Geschwister?')),
     options: () => [o('none', 'No, only child', 'Nein, Einzelkind'), o('one', 'One', 'Eins'), o('two', 'Two', 'Zwei'), o('more', 'Three or more', 'Drei oder mehr')],
   },
