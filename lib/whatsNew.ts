@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zugfahrt: Weiterfahren fühlt sich an wie Losfahren': {
+    title: 'Train ride: “All aboard” really sets off',
+    text: 'You can now feel every tap on “All aboard”: the button sinks in, glows briefly and says “🚂 Off we go …”, the phone gives a short buzz, the horn sounds and the landscape outside rushes past for a moment, even between two questions at the same station. Then the screen glides slowly to the next question. If an answer is still missing, the cards wiggle and a hint tells you what is needed. The clatter of the rails can now always be heard softly, even during a short stop.',
+  },
   'Zugfahrt: echtes Zughorn und Schienenrattern': {
     title: 'Train ride: a real train horn and clattering rails',
     text: 'The train sounds real now. Every departure and every arrival gets a train horn, and while the train rolls the rails keep clattering, a little faster on the way to the next station. It goes quiet during a short stop. Both recordings are free to use (Pixabay). The arrival chime is gone in return.',

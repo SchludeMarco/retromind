@@ -245,6 +245,8 @@ export function setTrainWeatherSound(kind: WeatherEvent) {
 const RAILS_URL = '/audio/train/rails-loop.mp3';
 const HORN_URL = '/audio/train/horn.mp3';
 const ROLL_LEVEL = 0.45;
+/** At a halt the rails stay faintly audible (Marco: "leise, aber sollte immer da sein"). */
+const ROLL_QUIET = 0.14;
 const HORN_LEVEL = 1.5;
 
 let running = false;
@@ -276,7 +278,7 @@ function startRoll(c: AudioContext) {
   }
   const bus = c.createGain();
   bus.gain.setValueAtTime(0, c.currentTime);
-  bus.gain.linearRampToValueAtTime(ROLL_LEVEL, c.currentTime + 1.5);
+  bus.gain.linearRampToValueAtTime(running ? ROLL_LEVEL : ROLL_QUIET, c.currentTime + 1.5);
   bus.connect(master);
   const src = c.createBufferSource();
   src.buffer = buf;
@@ -307,8 +309,13 @@ function stopRoll(fade = 1.5) {
 function applyRunning() {
   const c = active ? audio() : null;
   if (!c) return;
-  if (running) startRoll(c);
-  else stopRoll();
+  if (!roll) return startRoll(c);
+  // Louder while rolling, faint at a halt: never silent.
+  const g = roll.bus.gain;
+  const t = c.currentTime;
+  g.cancelScheduledValues(t);
+  g.setValueAtTime(g.value, t);
+  g.linearRampToValueAtTime(running ? ROLL_LEVEL : ROLL_QUIET, t + 1.5);
 }
 
 /** The train horn, at most every few seconds so it never piles up. */
@@ -342,10 +349,7 @@ export function playTravel(ms: number) {
   horn();
   const c = active ? audio() : null;
   if (!c || !master) return;
-  if (!running) {
-    startRoll(c);
-    window.setTimeout(() => { if (!running) stopRoll(); }, ms);
-  }
+  if (!roll) startRoll(c);
   if (roll) {
     const r = roll.src.playbackRate;
     const t = c.currentTime;

@@ -140,7 +140,13 @@
   font-size: 1.05rem;
   min-height: 2.9rem;
 }
-.rm-lq-go:disabled { opacity: 0.45; }
+.rm-lq-go:disabled, .rm-lq-go[aria-disabled="true"] { opacity: 0.45; }
+.rm-lq-go { transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s; }
+.rm-lq-go.is-sending { transform: translateY(3px) scale(0.98); box-shadow: 0 0 0 6px rgba(255, 196, 120, 0.45); }
+.rm-lq-chips.is-nudge { animation: rmLqNudge 0.45s ease-in-out; }
+@keyframes rmLqNudge { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+.rm-lq-nudge { flex-basis: 100%; margin: 0; font-weight: 700; color: var(--color-retro-amber-dark); }
+@media (prefers-reduced-motion: reduce) { .rm-lq-chips.is-nudge { animation: none; } }
 .rm-lq-skip {
   padding: 0.55rem 1rem;
   border-radius: 999px;
