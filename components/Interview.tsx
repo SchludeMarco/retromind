@@ -15,7 +15,7 @@ import {
 import { STATIONS, TrainStation, stationOf, stationYears } from '../lib/trainStations';
 import { StationClock, StationSign, TRAVEL_MS, TrainWindow } from './train/TrainParts';
 import { WEATHER_LABEL, WeatherEvent, rollWeather } from '../lib/trainWeather';
-import { playArrival, playTravel, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
+import { playArrival, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
 import './lifeQuestions.css';
 import './train/train.css';
 
@@ -211,12 +211,15 @@ export const Interview: React.FC<InterviewProps> = (props) => {
     return () => setTrainSoundActive(false);
   }, []);
   useEffect(() => setTrainWeatherSound(weather), [weather]);
+
   const wx = weather !== 'calm' ? WEATHER_LABEL[weather] : null;
 
   const list = chapter ? visibleQuestions(ctx).filter((q) => q.chapter === chapter) : [];
   const pos = current ? list.findIndex((q) => q.id === current.id) + 1 : 0;
   const years = stationYears(station, birthYear);
   const stopped = screen.kind !== 'q' && !rewinding;
+  // The rails go "tschi-ki-ti-ki" while the train rolls, "tut tut" when it starts or stops.
+  useEffect(() => setTrainRunning(!stopped), [stopped]);
 
   return (
     <div ref={boxRef} className="rmt" role="dialog" aria-modal="true" aria-label={tr('Your life interview: a train ride', 'Dein Lebensinterview: eine Zugfahrt')}>

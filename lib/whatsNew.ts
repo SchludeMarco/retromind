@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zugfahrt: „Tut tut“ und „tschiki-tiki-tiki“': {
+    title: 'Train ride: “toot toot” and “clickety-clack”',
+    text: 'You can really hear the train now. Every departure and every arrival gets a clear “toot toot”, and while the train rolls the rails keep going “clickety-clickety-clack”, a little faster on the way to the next station. It goes quiet during a short stop. Like all the train sounds, it is made in the browser, free and royalty-free.',
+  },
   'Zugfahrt: Überraschungswetter, Zauberregen und Fahrgeräusche': {
     title: 'Train ride: surprise weather, magic rain and train sounds',
     text: 'Weather can now blow up outside the train window at random: a storm, hail, a thunderstorm with lightning or snowfall, depending on the season (snow in winter, thunder in summer). Most of the time it stays calm. Rain is magic: glowing colorful drops, twinkling sparkles, drops trickling down the glass and a rainbow. When the train moves on or goes back, you see the ride: the landscape rushes past (backwards when you go back), then the new station fades in gently. Weather and time change slowly, and the station clock keeps ticking. With quiet sounds too: wheels clattering on the ride, a chime on arrival, rain, little bells in the magic rain, wind, hail and thunder. All made in the browser, free, and silent when sound is off.',

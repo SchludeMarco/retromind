@@ -83,8 +83,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Zurückfahren ist animiert (Landschaft zieht schneller vorbei, dann sanfte
   Überblendung), Wetter blendet über Sekunden, die Bahnhofsuhr läuft langsam
   weiter. **Fahrgeräusche** ([`lib/trainSounds.ts`](lib/trainSounds.ts),
-  Web Audio, keine Aufnahmen): Räderrattern, Ankunftsgong und hörbares
-  Wetter, still bei Ton aus.
+  Web Audio, keine Aufnahmen): „Tut tut“ bei jeder Abfahrt und Ankunft,
+  durchgehendes Schienenrattern „tschiki-tiki-tiki“ solange der Zug rollt
+  (schneller bei der Fahrt, still beim Halt) und hörbares Wetter, still bei
+  Ton aus.
   Antworten sind Seiten im Erinnerungsbuch (`iv-<frage>` bzw. `lq-<frage>`
   mit Jahr) und stehen in `retromind.interview` (synchronisiert). In der
   Stube zeigt die Karte „Deine Zugfahrt durchs Leben“ die nächste Frage und

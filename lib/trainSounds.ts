@@ -1,8 +1,9 @@
 import { isMuted, subscribeMuted } from './mute';
 import type { WeatherEvent } from './trainWeather';
 
-// Sounds of the train ride (components/Interview.tsx): the wheels clatter
-// while the train travels, a soft "ding-dong" on arrival, and the weather
+// Sounds of the train ride (components/Interview.tsx): the rails go
+// "tschi-ki-ti-ki" while the train rolls, a clear "tut tut" on every
+// departure and arrival, and the weather
 // outside can be heard: rain, magic rain with little bells, wind, hail,
 // thunder, the whisper of snow. Calm weather stays silent. Everything is
 // synthesized with Web Audio (no recordings, so no licence questions; Marco:
@@ -191,6 +192,7 @@ function applyWeather(fade = WEATHER_FADE_S) {
 }
 
 function stopAll() {
+  stopRoll(0.05);
   if (layer && ctx) layer.stop(ctx.currentTime);
   layer = null;
   try { void ctx?.close(); } catch { /* ignore */ }
@@ -201,19 +203,30 @@ function stopAll() {
 if (typeof window !== 'undefined') {
   subscribeMuted(() => {
     if (isMuted()) stopAll();
-    else applyWeather(1.5);
+    else {
+      applyWeather(1.5);
+      applyRunning();
+    }
   });
   // Browsers only allow sound after a touch: pick the weather up then.
   window.addEventListener('pointerdown', () => {
-    if (active && !isMuted() && (!ctx || ctx.state !== 'running')) applyWeather(1.5);
+    if (active && !isMuted() && (!ctx || ctx.state !== 'running')) {
+      applyWeather(1.5);
+      applyRunning();
+    }
   }, { passive: true });
 }
 
 /** The ride window is open (true) or closed (false). */
 export function setTrainSoundActive(on: boolean) {
   active = on;
-  if (on) applyWeather(1.5);
-  else stopAll();
+  if (on) {
+    applyWeather(1.5);
+    applyRunning();
+  } else {
+    running = false;
+    stopAll();
+  }
 }
 
 /** The weather outside changes; it fades over a few seconds. */
@@ -222,40 +235,126 @@ export function setTrainWeatherSound(kind: WeatherEvent) {
   applyWeather();
 }
 
-/** Wheels clatter over the rail joints while the train travels. */
-export function playTravel(ms: number) {
-  const c = active ? audio() : null;
-  if (!c || !master) return;
-  const t = c.currentTime + 0.05;
-  const end = t + ms / 1000;
+// --- the running train -----------------------------------------------------------
+// While the train rolls (every question screen) the rails go
+// "tschi-ki-ti-ki" without a break (Marco: "während dem Fahren immer ein
+// chiki tiki tiki"); at every departure and arrival a clear "tut tut".
+
+let running = false;
+let roll: { bus: GainNode; hum: AudioBufferSourceNode; timer: number; next: number; step: number } | null = null;
+let boostUntil = 0;
+let lastHorn = 0;
+const ROLL_LEVEL = 0.7;
+const ACCENT = [1, 0.4, 0.7, 0.4];
+
+function startRoll(c: AudioContext) {
+  if (roll || !master) return;
   const bus = c.createGain();
-  bus.gain.setValueAtTime(0, t);
-  bus.gain.linearRampToValueAtTime(1, t + 0.6);
-  bus.gain.setValueAtTime(1, end - 0.8);
-  bus.gain.linearRampToValueAtTime(0, end);
+  bus.gain.setValueAtTime(0, c.currentTime);
+  bus.gain.linearRampToValueAtTime(ROLL_LEVEL, c.currentTime + 1.2);
   bus.connect(master);
-  // Low rumble underneath.
   const hum = noise(c);
   const hg = c.createGain();
-  hg.gain.value = 0.35;
+  hg.gain.value = 0.18;
   hum.connect(filter(c, 'lowpass', 140)).connect(hg).connect(bus);
-  hum.start(t);
-  hum.stop(end + 0.1);
-  // "ta-tam … ta-tam", a bit faster in the middle of the ride.
-  for (let at = t + 0.15, gap = 0.5; at < end - 0.3; at += gap, gap = Math.max(0.36, gap - 0.03)) {
-    burst(c, bus, at, 1700, 2, 0.16, 0.06);
-    burst(c, bus, at, 220, 1, 0.4, 0.12, 'lowpass');
-    burst(c, bus, at + 0.13, 1500, 2, 0.12, 0.06);
-    burst(c, bus, at + 0.13, 200, 1, 0.32, 0.12, 'lowpass');
-  }
-  window.setTimeout(() => bus.disconnect(), ms + 600);
+  hum.start();
+  const r = { bus, hum, timer: 0, next: c.currentTime + 0.1, step: 0 };
+  r.timer = window.setInterval(() => {
+    const fast = performance.now() < boostUntil;
+    const gap = fast ? 0.085 : 0.11;
+    while (r.next < c.currentTime + 0.25) {
+      const k = r.step % 4;
+      const a = ACCENT[k] * (fast ? 1.25 : 1);
+      if (k === 0) {
+        // "tschi": a little longer, with a soft knock of the wheel
+        burst(c, bus, r.next, 4800, 1.2, 0.3 * a, 0.08);
+        burst(c, bus, r.next, 260, 1, 0.25 * a, 0.09, 'lowpass');
+      } else {
+        burst(c, bus, r.next, 7000, 0.8, 0.22 * a, 0.035, 'highpass');
+      }
+      r.step++;
+      r.next += gap;
+    }
+  }, 50);
+  roll = r;
 }
 
-/** "Ding-dong" when the train has arrived. */
-export function playArrival() {
+function stopRoll(fade = 1.2) {
+  if (!roll || !ctx) {
+    roll = null;
+    return;
+  }
+  const r = roll;
+  roll = null;
+  const t = ctx.currentTime;
+  r.bus.gain.cancelScheduledValues(t);
+  r.bus.gain.setValueAtTime(r.bus.gain.value, t);
+  r.bus.gain.linearRampToValueAtTime(0, t + fade);
+  window.setTimeout(() => {
+    window.clearInterval(r.timer);
+    try { r.hum.stop(); } catch { /* already stopped */ }
+    r.bus.disconnect();
+  }, fade * 1000 + 300);
+}
+
+function applyRunning() {
+  const c = active ? audio() : null;
+  if (!c) return;
+  if (running) startRoll(c);
+  else stopRoll();
+}
+
+/** "Tut tut": two clear blasts of the train horn. */
+function horn() {
   const c = active ? audio() : null;
   if (!c || !master) return;
-  const t = c.currentTime + 0.05;
-  bell(c, master, t, 659.3, 0.16, 1.4);
-  bell(c, master, t + 0.45, 523.3, 0.16, 1.8);
+  const now = performance.now();
+  if (now - lastHorn < 1500) return;
+  lastHorn = now;
+  const t0 = c.currentTime + 0.05;
+  [t0, t0 + 0.48].forEach((t) => {
+    const g = c.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.5, t + 0.03);
+    g.gain.setValueAtTime(0.5, t + 0.3);
+    g.gain.linearRampToValueAtTime(0, t + 0.36);
+    const lp = filter(c, 'lowpass', 2000);
+    lp.connect(g).connect(master!);
+    [311.1, 392, 466.2].forEach((f) => {
+      const o = c.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.value = f;
+      const og = c.createGain();
+      og.gain.value = 0.33;
+      o.connect(og).connect(lp);
+      o.start(t);
+      o.stop(t + 0.4);
+    });
+  });
+}
+
+/** The train rolls (true) or stands at a halt (false); "tut tut" on every change. */
+export function setTrainRunning(on: boolean) {
+  if (on === running) return;
+  running = on;
+  horn();
+  applyRunning();
+}
+
+/** Off to another station: "tut tut", and the rails go faster for the ride. */
+export function playTravel(ms: number) {
+  boostUntil = performance.now() + ms;
+  horn();
+  const c = active ? audio() : null;
+  if (!c || !master) return;
+  if (!running) {
+    startRoll(c);
+    window.setTimeout(() => { if (!running) stopRoll(); }, ms);
+  }
+}
+
+/** Arrived: "tut tut". */
+export function playArrival() {
+  lastHorn = 0;
+  horn();
 }
