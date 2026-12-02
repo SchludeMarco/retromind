@@ -84,32 +84,41 @@ export const Interview: React.FC<InterviewProps> = (props) => {
   const boxRef = useRef<HTMLDivElement>(null);
   const firstScreen = useRef(true);
   useEffect(() => {
-    if (firstScreen.current) { firstScreen.current = false; return; }
+    // On boarding the window and station show first, then the view sinks
+    // slowly to the question (Marco: "manuell nach unten scrollen sollte
+    // nicht sein").
+    const first = firstScreen.current;
+    firstScreen.current = false;
     // Glide slowly down (or up) to the next question (Marco: "der Bildschirm
     // sollte langsam runterfahren, dass man die nächste Frage sieht").
     const box = boxRef.current;
     const card = box?.querySelector<HTMLElement>('.rmt-card');
     card?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
     if (!box || !card) return;
-    // Target: the top of the question card, a little air above it.
-    const target = Math.max(0, Math.min(
-      box.scrollHeight - box.clientHeight,
-      card.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 36,
-    ));
-    const from = box.scrollTop;
-    if (Math.abs(target - from) < 4) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTo({ top: target }); return; }
-    const start = performance.now();
-    const ms = Math.min(2400, 1400 + Math.abs(target - from) * 1.2);
     let raf = 0;
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / ms);
-      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      box.scrollTop = from + (target - from) * ease;
-      if (t < 1) raf = requestAnimationFrame(step);
+    const begin = () => {
+      // Target: the top of the question card, a little air above it
+      // (measured now, after the scene and fonts have settled).
+      const target = Math.max(0, Math.min(
+        box.scrollHeight - box.clientHeight,
+        card.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 36,
+      ));
+      const from = box.scrollTop;
+      if (Math.abs(target - from) < 4) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTo({ top: target }); return; }
+      const ms = Math.min(2400, 1400 + Math.abs(target - from) * 1.2);
+      let start = 0;
+      const step = (now: number) => {
+        if (!start) start = now;
+        const t = Math.min(1, (now - start) / ms);
+        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        box.scrollTop = from + (target - from) * ease;
+        if (t < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
     };
-    raf = requestAnimationFrame(step);
-    const stop = () => cancelAnimationFrame(raf);
+    const delay = window.setTimeout(begin, first ? 1600 : 0);
+    const stop = () => { window.clearTimeout(delay); cancelAnimationFrame(raf); };
     box.addEventListener('touchstart', stop, { once: true, passive: true });
     box.addEventListener('wheel', stop, { once: true, passive: true });
     return () => {

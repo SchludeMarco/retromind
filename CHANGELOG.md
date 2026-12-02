@@ -12,7 +12,8 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
   ein, leuchtet kurz auf, sagt „🚂 Es geht los …“, das Handy vibriert kurz,
   das Zughorn ertönt und die Landschaft im Fenster zieht einen Moment
   schneller vorbei, auch zwischen zwei Fragen an derselben Station. Danach
-  gleitet der Bildschirm langsam zur nächsten Frage. Fehlt noch eine
+  gleitet der Bildschirm langsam zur nächsten Frage, und beim Einsteigen
+  sinkt er nach einem Blick auf Bahnhof und Fenster von selbst zur Frage. Fehlt noch eine
   Antwort, wackeln die Karten und ein Hinweis sagt, was fehlt. Das
   Schienenrattern ist jetzt immer leise zu hören, auch beim kurzen Halt.
 - **Zugfahrt: echtes Zughorn und Schienenrattern** (2026-12-02, PR #343):

@@ -89,7 +89,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   hörbares Wetter aus Web Audio. Alles still bei Ton aus. Jedes
   „Weiterfahren“ fährt los: Knopf sinkt ein („🚂 Es geht los …“, kurze
   Vibration), Horn und kurzer Fahrtschub im Fenster, dann gleitet der
-  Bildschirm langsam zur nächsten Frage; ohne Antwort wackeln die Karten
+  Bildschirm langsam zur nächsten Frage (auch beim Einsteigen nach 1,6 s);
+  ohne Antwort wackeln die Karten
   und ein Hinweis erscheint.
   Antworten sind Seiten im Erinnerungsbuch (`iv-<frage>` bzw. `lq-<frage>`
   mit Jahr) und stehen in `retromind.interview` (synchronisiert). In der
