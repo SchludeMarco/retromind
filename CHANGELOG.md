@@ -7,6 +7,17 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Früher vs. heute: So machte man’s** (2026-12-02, PR #340): In
+  Erkunden → „Damals & heute“ gibt es neben dem Wörterbuch einen zweiten
+  Reiter „So machte man’s“. Jede Karte zeigt, wie man etwas früher gemacht
+  hat und wie heute, zum Beispiel Waschtag und Waschmaschine oder Autoatlas
+  und Navi. Auf dem Sinnvoll-Meter von −5 bis +5 tippt man zuerst selbst,
+  wie viel sinnvoller der heutige Weg ist, dann wird aufgedeckt: mit
+  Gründen (Zeit, Geld, Gesundheit, Umwelt, Miteinander), einer Zahl dazu
+  und der anderen Seite. Manchmal war es früher besser, etwa beim
+  Reparieren oder beim Schulweg zu Fuß. Rund 28 Karten auf Deutsch und
+  eigene amerikanische auf Englisch.
+
 - **Zeitreise: „Wie war’s damals?“** (2026-12-02, PR #339): Die Zeitreise
   beginnt jetzt mit einem Frage-Antwort-Spiel. Nach der Fahrkarte stellt die
   Zeitmaschine drei Fragen, zum Beispiel „Was war dein erstes Auto?“. Man

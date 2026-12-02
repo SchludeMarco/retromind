@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
+import { lazyLoad } from '../lib/lazyLoad';
 import { GLOSSARY, GlossaryEntry, GlossaryTopic, glossaryDecades, searchGlossary } from '../lib/glossary';
 import { tr } from '../lib/i18n';
 
@@ -8,6 +9,11 @@ import { tr } from '../lib/i18n';
 // decades (your own first) like Omas Kochbuch, topics to narrow it down, a
 // search over everything, and a guessing mode that covers up "today" until
 // you tap it.
+
+// The second tab, "So machte man's" (Marco, 2026-12-02): how things were done
+// then and now, rated on the Sinnvoll-Meter. Its own download, fetched when
+// the tab is opened.
+const WaysSection = lazyLoad(() => import('./WaysSection').then((m) => m.WaysSection));
 
 const TOPIC: Record<GlossaryTopic, { icon: string; label: string }> = {
   tech: { icon: '📞', label: tr('Gadgets', 'Technik') },
@@ -82,6 +88,7 @@ export const GlossarySection: React.FC<{
   const [query, setQuery] = useState('');
   const [guessing, setGuessing] = useState(false);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
+  const [tab, setTab] = useState<'words' | 'ways'>('words');
 
   const searching = query.trim().length > 0;
   const inDecade = GLOSSARY.filter((e) => e.decade === decade);
@@ -118,13 +125,33 @@ export const GlossarySection: React.FC<{
             <span aria-hidden="true">🗝️</span> {tr('Then & Now', 'Damals & heute')}
           </h2>
           <p className="rm-lead">
-            {tr(
-              'Words and things from back then, next to what they are today, each with a sentence as you said it then and as you say it now.',
-              'Begriffe und Dinge von damals neben dem, was sie heute sind, jeweils mit einem Satz, wie man ihn damals sagte und wie man ihn heute sagt.'
-            )}
+            {tab === 'words'
+              ? tr(
+                  'Words and things from back then, next to what they are today, each with a sentence as you said it then and as you say it now.',
+                  'Begriffe und Dinge von damals neben dem, was sie heute sind, jeweils mit einem Satz, wie man ihn damals sagte und wie man ihn heute sagt.'
+                )
+              : tr(
+                  'How things were done back then, how we do them today, and whether today’s way really makes more sense.',
+                  'Wie man es damals gemacht hat, wie man es heute macht, und ob der heutige Weg wirklich sinnvoller ist.'
+                )}
           </p>
         </div>
+        <div className="ways-tabs" role="tablist" aria-label={tr('Then & Now', 'Damals & heute')}>
+          <button role="tab" aria-selected={tab === 'words'} onClick={() => setTab('words')} className={`glossary-chip ${tab === 'words' ? 'is-active' : ''}`}>
+            <span aria-hidden="true">💬</span> {tr('Words', 'Wörter')}
+          </button>
+          <button role="tab" aria-selected={tab === 'ways'} onClick={() => setTab('ways')} className={`glossary-chip ${tab === 'ways' ? 'is-active' : ''}`}>
+            <span aria-hidden="true">⚖️</span> {tr('How it was done', 'So machte man’s')}
+          </button>
+        </div>
       </header>
+
+      {tab === 'ways' ? (
+        <Suspense fallback={<p className="cookbook-story">{tr('Loading…', 'Lädt…')}</p>}>
+          <WaysSection focusDecade={focusDecade} />
+        </Suspense>
+      ) : (
+      <>
 
       <div className="glossary-tools">
         <label className="glossary-search">
@@ -201,6 +228,8 @@ export const GlossarySection: React.FC<{
           )}
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 };

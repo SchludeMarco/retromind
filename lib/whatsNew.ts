@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Früher vs. heute: So machte man’s': {
+    title: 'Then vs. now: How it was done',
+    text: 'In Explore → “Then & Now” there is now a second tab next to the dictionary, “How it was done”. Each card shows how something was done back then and how it is done today, for example the wringer washer and the washing machine, or the road atlas and GPS. On the sense-o-meter from −5 to +5 you first guess how much more sense today’s way makes, then it is revealed: with the reasons (time, money, health, environment, togetherness), a fact to back it up and the other side. Sometimes back then was better, like fixing things or walking to school. About 26 American cards in English and their own German ones.',
+  },
   'Zeitreise: „Wie war’s damals?“': {
     title: 'Time Travel: “What was it like back then?”',
     text: 'Time Travel now starts with a question-and-answer game. After the ticket, the time machine asks three questions, such as “What was your first car?”. Tap an answer from a catalog that fits your year of birth, or write or speak your own. The year is already guessed and can be moved. Then the time machine answers with that year, its No. 1 hit (to listen to), what was all the rage and a word from “Then & now”. Every answer becomes a building block of your life line (childhood, youth, young years, later, with “3 of 9 told”) and a page in your memory book. After the third question you land in the living room, furnished in the year of your last answer. From then on a new question card always waits in the living room (also on the side table to tap), tapping a building block travels to its year, and once a chapter is told you get a letter from that time of your life for the memory book. The question of the day also gets answers to tap and a year where it fits. The life line opens from the handle at the right edge too.',
