@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zugfahrt: Bandauswahl wieder lesbar** (2026-12-03, PR #345): Im dunklen
+  Design „Nachtschicht“ war der Block mit den Lieblingsbands im Interview
+  dunkel auf dunkel und kaum zu lesen (Eingabefeld, Plus-Taste, gewählte
+  Bands und die Ideen). Die helle Interviewkarte behält jetzt in allen
+  Designs ihre hellen Farben.
 - **Zugfahrt: Weiterfahren fühlt sich an wie Losfahren** (2026-12-02, PR #344):
   Ein Druck auf „Weiterfahren“ ist jetzt deutlich zu merken: Der Knopf sinkt
   ein, leuchtet kurz auf, sagt „🚂 Es geht los …“, das Handy vibriert kurz,
