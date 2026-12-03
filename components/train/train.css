@@ -138,6 +138,21 @@
   --color-retro-amber-dark: #9c3415;
   --color-retro-highlight: #fde2c8;
   --color-retro-paper-white: #fffdf8;
+  /* Dark designs (Nachtschicht) re-point white, paper and grays to dark
+     browns; the card is always light, so pin them back (Marco: the band
+     ideas were dark on dark). */
+  color-scheme: light;
+  color: var(--color-retro-ink);
+  --color-white: #ffffff;
+  --color-retro-paper: #f7f3e9;
+  --color-retro-cream: #fff1e8;
+  --color-retro-cream-light: #fffdf8;
+  --color-retro-purple: #4b7b72;
+  --color-retro-green: #34645c;
+  --color-gray-100: #faebe1;
+  --color-gray-400: #b8a89c;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
 }
 .rmt-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .rmt-badge { border-radius: 999px; background: var(--rmt-primary); color: #fff; padding: 0.35rem 1rem; font-size: 0.9rem; font-weight: 800; }
