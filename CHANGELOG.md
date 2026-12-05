@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zugfahrt: der Knopf für die Seitenleiste funktioniert wieder** (2026-12-05, PR #350):
+  Während der Zugfahrt (Lebensinterview) ging die Seitenleiste mit allen
+  Einstellungen hinter dem Zug auf, man sah nichts, und der Knopf am Rand war
+  verschwunden. Jetzt öffnet sie sich wie überall sonst über allem, auch in
+  der Lebensleiste.
+
 - **Gaming: auch ein Tipp auf „Willkommen zurück“ öffnet die Tür** (2026-12-05, PR #349):
   Die Begrüßung vor der Spielhalle liegt über der Tür. Wer auf den Text
   „Willkommen zurück, …!“ tippt, geht jetzt genauso hinein wie mit einem Tipp

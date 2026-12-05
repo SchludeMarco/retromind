@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zugfahrt: der Knopf für die Seitenleiste funktioniert wieder': {
+    title: 'Train ride: the side panel button works again',
+    text: 'During the train ride (life interview) the side panel with all settings opened behind the train: you saw nothing, and the button at the edge was gone. Now it opens on top of everything as it does elsewhere, in the life line too.',
+  },
   'Gaming: auch ein Tipp auf „Willkommen zurück“ öffnet die Tür': {
     title: 'Gaming: tapping “Welcome back” opens the door too',
     text: 'The greeting outside the arcade sits on top of the door. Tapping the “Welcome back, …!” text now takes you inside just like tapping the door itself.',
