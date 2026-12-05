@@ -328,7 +328,12 @@ export const Entrance: React.FC<{
         <img className="door-logo" src="/gaming/logo.webp" alt="" />
       </div>
       <div className="entrance-controls">
-        {initials && <p className="pixel-font door-hello">{tr(`WELCOME BACK, ${initials}!`, `WILLKOMMEN ZURÜCK, ${initials}!`)}</p>}
+        {/* The greeting lies over the door: tapping it opens the door too (Marco, 2026-12-05). */}
+        {initials && (
+          <button type="button" className="pixel-font door-hello" onClick={enter} disabled={entering} tabIndex={-1}>
+            {tr(`WELCOME BACK, ${initials}!`, `WILLKOMMEN ZURÜCK, ${initials}!`)}
+          </button>
+        )}
         {needInitials && <DoorInitials nudge={nudge} />}
         <p className="dim entrance-hint">
           {muted

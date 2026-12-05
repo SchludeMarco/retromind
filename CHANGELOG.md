@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Gaming: auch ein Tipp auf „Willkommen zurück“ öffnet die Tür** (2026-12-05, PR #349):
+  Die Begrüßung vor der Spielhalle liegt über der Tür. Wer auf den Text
+  „Willkommen zurück, …!“ tippt, geht jetzt genauso hinein wie mit einem Tipp
+  auf die Tür selbst.
+
 - **Gaming: oben links geht es erst zum Eingang, dann zu RetroMind** (2026-12-05, PR #348):
   In der Spielhalle steht oben links über dem Logo jetzt „Zurück zum
   Eingang“, das bringt dich vor die Tür. Dort oben links geht es wie gewohnt

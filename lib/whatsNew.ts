@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Gaming: auch ein Tipp auf „Willkommen zurück“ öffnet die Tür': {
+    title: 'Gaming: tapping “Welcome back” opens the door too',
+    text: 'The greeting outside the arcade sits on top of the door. Tapping the “Welcome back, …!” text now takes you inside just like tapping the door itself.',
+  },
   'Gaming: oben links geht es erst zum Eingang, dann zu RetroMind': {
     title: 'Gaming: top left takes you to the entrance first, then to RetroMind',
     text: 'In the arcade, the button top left above the logo now says “Back to the entrance” and takes you outside the door. There, top left, “Back to RetroMind” takes you to the time journey as before.',
