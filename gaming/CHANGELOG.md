@@ -8,6 +8,11 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Gaming: oben links geht es erst zum Eingang, dann zu RetroMind** (2026-12-05, PR #348):
+  In der Spielhalle steht oben links über dem Logo jetzt „Zurück zum
+  Eingang“, das bringt dich vor die Tür. Dort oben links geht es wie gewohnt
+  mit „Zurück zu RetroMind“ in die Zeitreise.
+
 - **Gaming: kein Songwechsel mehr kurz nach dem Betreten der Halle** (2026-12-05, PR #346):
   Beim Betreten der Spielhalle lief manchmal kurz ein Song an, brach ab und
   ein anderer startete. Wacht die Spotify-App auf dem Handy erst nach dem
