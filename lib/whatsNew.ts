@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zugfahrt: erst in Ruhe ankommen, dann zur Frage': {
+    title: 'Train ride: arrive calmly first, then the question',
+    text: 'When you board and at every new station, the window picture now stays for a while before the view slowly glides down to the question. When boarding it waits until the ice over the parlour has fully thawed, at a new station until the ride and the “ding-dong” are over. Then it glides down more gently. If you scroll yourself, it leaves you alone.',
+  },
   'Gaming: kein Songwechsel mehr kurz nach dem Betreten der Halle': {
     title: 'Gaming: no more song switch right after entering the hall',
     text: 'Entering the arcade, a song sometimes started, broke off and another one began. If the Spotify app on your phone only wakes up after you walk in, the same song now carries on instead of a new random one. And the Spotify app gets more time to start before the hall skips to the next song on its own.',
