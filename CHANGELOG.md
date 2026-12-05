@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Gaming: oben links geht es erst zum Eingang, dann zu RetroMind** (2026-12-05, PR #348):
+  In der Spielhalle steht oben links über dem Logo jetzt „Zurück zum
+  Eingang“, das bringt dich vor die Tür. Dort oben links geht es wie gewohnt
+  mit „Zurück zu RetroMind“ in die Zeitreise.
+
 - **Zugfahrt: erst in Ruhe ankommen, dann zur Frage** (2026-12-05, PR #347):
   Beim Einsteigen und an jeder neuen Station bleibt das Fensterbild jetzt
   eine Weile stehen, bevor die Ansicht langsam zur Frage hinunterfährt.

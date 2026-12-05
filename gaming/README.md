@@ -67,10 +67,10 @@ zeigen dürfen.
   eigenen Google Drive) und mit Spotify (Hallenmusik); beides geht auch später
   in den Einstellungen. Beide Anmeldungen bleiben auf dem Gerät, bis du dich
   abmeldest, und gelten auch in der Zeitreise.
-- **Zurück zu RetroMind** – vor der Tür oben links und in der Halle direkt
-  über dem Logo „RetroMind Gaming“ steht immer der gelbe Knopf „Zurück zu
-  RetroMind“, der zur Zeitreise führt; Ton, Google-Anmeldung und alle Daten
-  kommen mit ([`lib/cameFrom.ts`](lib/cameFrom.ts),
+- **Zurück, Schritt für Schritt** – in der Halle steht oben links über dem
+  Logo der gelbe Knopf „Zurück zum Eingang“, vor der Tür oben links „Zurück
+  zu RetroMind“, der zur Zeitreise führt; Ton, Google-Anmeldung und alle
+  Daten kommen mit ([`lib/cameFrom.ts`](lib/cameFrom.ts),
   [`components/BackToZeitreise.tsx`](components/BackToZeitreise.tsx)).
 
 ### Am Eingang

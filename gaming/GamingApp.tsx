@@ -33,7 +33,7 @@ import { HallOfFame } from './components/HallOfFame';
 import { BoardGame, formatScore, MiniBoardGame } from './lib/highscores';
 import { RivalNews, markRivalsSeen, unseenRivalNews } from './lib/rivals';
 import { adventHello, challengeMade, refreshDevice, rivalNotesWanted } from '../lib/push';
-import { BackToZeitreise } from './components/BackToZeitreise';
+import { BackToDoor } from './components/BackToZeitreise';
 import { CounterCorner, emuPlayId, miniPlayId, PlayCorner, PlayZone, withRecent } from './components/PlayZone';
 import { LegendCorner } from './components/LegendCorner';
 import { Legend, legendOfTheDay } from './data/legends';
@@ -1027,9 +1027,9 @@ export const GamingApp: React.FC = () => {
                 );
               })}
           <header className="hud pixel-font">
-            {/* Way back to the Zeitreise, right above the logo, for everyone (Marco, 2026-11-25). */}
+            {/* Top left: back out to the entrance; RetroMind itself is reached from there (Marco, 2026-12-05). */}
             <div className="brand-wrap">
-            <BackToZeitreise className="back-hub" />
+            <BackToDoor className="back-hub" onLeave={leaveClub} />
             <h1 className="brand rgb-split" onClick={tapLogo}>
               <img className="brand-motif" src="/gaming/motif.webp" alt="" />
               {effectOn('santa', state) && <SantaHat />}
