@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zugfahrt: erst in Ruhe ankommen, dann zur Frage** (2026-12-05, PR #347):
+  Beim Einsteigen und an jeder neuen Station bleibt das Fensterbild jetzt
+  eine Weile stehen, bevor die Ansicht langsam zur Frage hinunterfährt.
+  Beim Einsteigen wartet sie, bis das Eis über der Stube ganz weggetaut ist,
+  an einer neuen Station, bis die Fahrt und das „Ding-dong“ vorbei sind.
+  Danach gleitet sie gemächlicher nach unten. Wer selbst scrollt, wird nicht
+  mehr bewegt.
+
 - **Gaming: kein Songwechsel mehr kurz nach dem Betreten der Halle** (2026-12-05, PR #346):
   Beim Betreten der Spielhalle lief manchmal kurz ein Song an, brach ab und
   ein anderer startete. Wacht die Spotify-App auf dem Handy erst nach dem

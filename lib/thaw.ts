@@ -50,6 +50,12 @@ function crackle() {
 }
 
 let running: HTMLElement | null = null;
+let thawEndsAt = 0;
+
+/** How long the frost/thaw over the screen still lasts (0 when none). */
+export function thawLeftMs(): number {
+  return running ? Math.max(0, thawEndsAt - Date.now()) : 0;
+}
 
 /** Freezes the screen and lets it thaw again. */
 export function startThaw() {
@@ -67,6 +73,7 @@ export function startThaw() {
   }
   document.body.appendChild(el);
   running = el;
+  thawEndsAt = Date.now() + FROZEN_MS + THAW_MS;
   root.classList.add('rm-frozen');
   window.setTimeout(() => {
     root.classList.remove('rm-frozen');

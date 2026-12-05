@@ -5,6 +5,7 @@ import { tr, LOCALE } from '../lib/i18n';
 import { playChime } from '../lib/uiSounds';
 import { tapFeel } from '../lib/roomSounds';
 import { playRewind, REWIND_SECONDS } from '../lib/clockSounds';
+import { thawLeftMs } from '../lib/thaw';
 import { FavoriteBands } from './FavoriteBands';
 import { AnswerBack, QuestionCard } from './LifeQuestions';
 import { decadeOfYear, questionById as lifeById } from '../lib/lifeQuestions';
@@ -33,6 +34,9 @@ const SpeechRecognitionImpl: any =
   typeof window !== 'undefined' ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition : undefined;
 
 const todayIso = () => new Date().toISOString().slice(0, 10);
+
+/** How long the window picture stays at a new station before the view sinks to the question. */
+const ARRIVE_PAUSE_MS = 4000;
 
 export function useInterviewAnswers() {
   const raw = useSyncExternalStore(onAnswers, () => localStorage.getItem('retromind.interview') || '{}');
@@ -83,12 +87,20 @@ export const Interview: React.FC<InterviewProps> = (props) => {
   const lastLife = useRef<CapturedMemory | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const firstScreen = useRef(true);
+  const lastChapter = useRef<string | null>(null);
   useEffect(() => {
     // On boarding the window and station show first, then the view sinks
     // slowly to the question (Marco: "manuell nach unten scrollen sollte
     // nicht sein").
+    // Arriving at a new station (the first screen, or a question from another
+    // chapter) the window picture stays a while before the view sinks, so you
+    // can arrive and look around first (Marco, 2026-12-05: "Dieses Bild sollte
+    // ein bisschen länger da bleiben … ich will ja erst mal in Ruhe ankommen").
+    const station = screen.kind === 'q' ? (questionByIdIv(screen.id)?.chapter ?? 'q') : screen.kind;
     const first = firstScreen.current;
+    const arrived = first || station !== lastChapter.current;
     firstScreen.current = false;
+    lastChapter.current = station;
     // Glide slowly down (or up) to the next question (Marco: "der Bildschirm
     // sollte langsam runterfahren, dass man die nächste Frage sieht").
     const box = boxRef.current;
@@ -106,7 +118,7 @@ export const Interview: React.FC<InterviewProps> = (props) => {
       const from = box.scrollTop;
       if (Math.abs(target - from) < 4) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTo({ top: target }); return; }
-      const ms = Math.min(2400, 1400 + Math.abs(target - from) * 1.2);
+      const ms = arrived ? Math.min(3600, 2200 + Math.abs(target - from) * 1.5) : Math.min(2400, 1400 + Math.abs(target - from) * 1.2);
       let start = 0;
       const step = (now: number) => {
         if (!start) start = now;
@@ -117,7 +129,18 @@ export const Interview: React.FC<InterviewProps> = (props) => {
       };
       raf = requestAnimationFrame(step);
     };
-    const delay = window.setTimeout(begin, first ? 1600 : 0);
+    // Boarding: first the frost over the Stube has to thaw away (lib/thaw),
+    // then the picture stays. At a new station: the ride and the "Ding-dong"
+    // first, then the picture stays.
+    let delay = 0;
+    const wait = (ms: number) => {
+      delay = window.setTimeout(() => {
+        const frost = thawLeftMs();
+        if (frost > 0) return wait(frost + ARRIVE_PAUSE_MS);
+        begin();
+      }, ms);
+    };
+    wait(!arrived ? 0 : first ? ARRIVE_PAUSE_MS : TRAVEL_MS + 1800 + ARRIVE_PAUSE_MS);
     const stop = () => { window.clearTimeout(delay); cancelAnimationFrame(raf); };
     box.addEventListener('touchstart', stop, { once: true, passive: true });
     box.addEventListener('wheel', stop, { once: true, passive: true });
