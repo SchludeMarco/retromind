@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Gaming: kein Songwechsel mehr kurz nach dem Betreten der Halle': {
+    title: 'Gaming: no more song switch right after entering the hall',
+    text: 'Entering the arcade, a song sometimes started, broke off and another one began. If the Spotify app on your phone only wakes up after you walk in, the same song now carries on instead of a new random one. And the Spotify app gets more time to start before the hall skips to the next song on its own.',
+  },
   'Zugfahrt: Bandauswahl wieder lesbar': {
     title: 'Train ride: band picker readable again',
     text: 'In the dark “Night Shift” design, the favorite bands block in the interview was dark on dark and hard to read (the input, the plus button, your bands and the ideas). The light interview card now keeps its light colors in every design.',
