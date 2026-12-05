@@ -253,14 +253,17 @@ export async function createConnectController(source: TokenSource, scope: string
         waitingFor = null;
         arrived = true;
       } else {
-        // The app never took the song: try once more, then give up quietly.
-        if (Date.now() - waitingSince > 8000) {
+        // The app never took the song: give up quietly (a sleeping phone app
+        // can take a while to wake, so wait long enough before that).
+        if (Date.now() - waitingSince > 18000) {
           waitingFor = null;
           emit({ isPaused: true, position: 1, duration: 0, track: null });
         }
         return;
       }
     }
+    // The song came after all, just late: it plays, nothing to skip.
+    if (!arrived && item && isTrack(item, uri)) arrived = true;
     if (!arrived) return;
     // A single song that is over: the app moved on (autoplay) or stopped.
     if (single && item && !isTrack(item, uri)) {

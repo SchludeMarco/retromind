@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Gaming: kein Songwechsel mehr kurz nach dem Betreten der Halle** (2026-12-05, PR #346):
+  Beim Betreten der Spielhalle lief manchmal kurz ein Song an, brach ab und
+  ein anderer startete. Wacht die Spotify-App auf dem Handy erst nach dem
+  Eintreten auf, spielt jetzt derselbe Song weiter statt eines neuen
+  Zufallssongs. Außerdem bekommt die Spotify-App mehr Zeit zum Starten,
+  bevor die Halle von sich aus zum nächsten Song springt.
+
 - **Zugfahrt: Bandauswahl wieder lesbar** (2026-12-03, PR #345): Im dunklen
   Design „Nachtschicht“ war der Block mit den Lieblingsbands im Interview
   dunkel auf dunkel und kaum zu lesen (Eingabefeld, Plus-Taste, gewählte

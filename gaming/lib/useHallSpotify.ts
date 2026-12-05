@@ -59,6 +59,11 @@ export const XMAS_HALL_PLAYLIST_ID = '37i9dQZF1DX0LctmTPNQ3v';
 // going; once a song really runs, Spotify is back. A pause pressed in the
 // player, the speaker switch and the music setting are always respected.
 const STALL_MS = 7000;
+// Through the Spotify app on the phone (Connect) a start takes longer: the
+// app may first have to wake up. Skipping after 7 s then cut off the song
+// that was just about to start (Marco, 2026-12-05: "startet kurz ein Song,
+// der aber nach kurzer Zeit wieder abbricht und gleich wieder ein anderer").
+const CONNECT_STALL_MS = 20000;
 const PROBE_MS = 120000;
 const WATCH_EVERY_MS = 1500;
 
@@ -119,6 +124,10 @@ export function useHallSpotify(wanted: boolean, enabled: boolean, outside = fals
   shouldPlay.current = on && !muted && !userPaused && (!fallback || probingRef.current);
   const [playing, setPlaying] = useState(false);
   const [song, setSong] = useState<string | null>(null);
+  // The hall song chosen last and its playlist: a rebuilt player (the
+  // Spotify app turned up, Premium came or went) carries on with that song
+  // instead of a new random one (Marco, 2026-12-05).
+  const songRef = useRef<{ id: string; playlist: string } | null>(null);
   const historyRef = useRef<SongHistory>({ ids: [] });
   const tracksRef = useRef<string[]>([]);
   // The current song played > 1 s (so a stop at 0 means it is over).
@@ -153,6 +162,7 @@ export function useHallSpotify(wanted: boolean, enabled: boolean, outside = fals
       if (!controller) return;
       setSpecial(null);
       setSong(id);
+      songRef.current = { id, playlist: songRef.current?.playlist ?? '' };
       heardRef.current = false;
       lastPosRef.current = -1;
       controller.loadUri(trackUri(id));
@@ -290,9 +300,11 @@ export function useHallSpotify(wanted: boolean, enabled: boolean, outside = fals
     playlistTracksWithin(playlistId, 4000)
       .then((tracks) => {
         tracksRef.current = tracks;
-        historyRef.current = { ids: [] };
-        const first = randomTrack(tracks);
-        if (first) rememberSong(historyRef.current, first);
+        const kept = songRef.current?.playlist === playlistId ? songRef.current.id : null;
+        if (!kept) historyRef.current = { ids: [] };
+        const first = kept ?? randomTrack(tracks);
+        if (first && !kept) rememberSong(historyRef.current, first);
+        if (first) songRef.current = { id: first, playlist: playlistId };
         // A new player (e.g. the embed taking over) starts with the own music.
         setSpecial(null);
         setSong(first);
@@ -400,7 +412,7 @@ export function useHallSpotify(wanted: boolean, enabled: boolean, outside = fals
         if (now - probeAtRef.current >= PROBE_MS) probe();
         return kick();
       }
-      if (now - aliveAtRef.current < STALL_MS) return;
+      if (now - aliveAtRef.current < (connect ? CONNECT_STALL_MS : STALL_MS)) return;
       kick();
       // The track list may have failed to load: ask again for the next try.
       if (!tracksRef.current.length) {
@@ -446,7 +458,7 @@ export function useHallSpotify(wanted: boolean, enabled: boolean, outside = fals
       setFallback(true);
     }, WATCH_EVERY_MS);
     return () => window.clearInterval(timer);
-  }, [active, on, sync, nextSong, probe, playlistId]);
+  }, [active, on, sync, nextSong, probe, playlistId, connect]);
 
   return {
     containerRef,

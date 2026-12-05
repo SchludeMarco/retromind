@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Gaming: kein Songwechsel mehr kurz nach dem Betreten der Halle** (2026-12-05, PR #346):
+  Beim Betreten der Spielhalle lief manchmal kurz ein Song an, brach ab und
+  ein anderer startete. Wacht die Spotify-App auf dem Handy erst nach dem
+  Eintreten auf, spielt jetzt derselbe Song weiter statt eines neuen
+  Zufallssongs. Außerdem bekommt die Spotify-App mehr Zeit zum Starten,
+  bevor die Halle von sich aus zum nächsten Song springt.
+
 - **Advents-Erinnerung für beide Kalender** (2026-12-01, PR #338): Die
   Erinnerung um 18 Uhr (1. bis 24. Dezember) denkt jetzt auch an das
   Türchen in der Zeitreise, nicht nur an das in der Spielhalle. Ist nur noch
