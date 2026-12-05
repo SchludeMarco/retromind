@@ -48,7 +48,10 @@ export const Modal: React.FC<{ onClose: () => void; label: string; above?: boole
 
   return (
     <div
-      className={`rm-fixed fixed inset-0 bg-black/60 ${above ? 'z-[1100]' : 'z-[650]'} flex ${side ? 'justify-end' : 'items-center justify-center p-4'} backdrop-blur-sm`}
+      // 750: above the full-screen train ride, life line and night room (700),
+      // so the settings handle works in there too (Marco, 2026-12-05: the
+      // panel opened behind the train and the handle just vanished).
+      className={`rm-fixed fixed inset-0 bg-black/60 ${above ? 'z-[1100]' : 'z-[750]'} flex ${side ? 'justify-end' : 'items-center justify-center p-4'} backdrop-blur-sm`}
       onClick={onClose}
     >
       <div
