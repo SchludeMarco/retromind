@@ -459,9 +459,19 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Ein Tipp schiebt von rechts ein Fenster mit allem herein: oben die sieben
   Halte der Zeitreise (der aktuelle markiert), die Musik, Ton an/aus, der
   Begleiter, ein Knopf „Spielhalle“ direkt in die Gaming-Edition und
-  Feedback, darunter alle Einstellungen. Sonst liegen keine
-  Knöpfe mehr über der Seite (nur „Nach oben“ beim Scrollen). Ein roter
-  Punkt am Griff meldet Neues unter „Was ist neu?“.
+  Feedback, „Fragen zur App“ (die KI-Hilfe, früher das runde „?“) und
+  darunter alle Einstellungen samt „Wie RetroMind mit deinen Daten umgeht“.
+  In der Stube (Retro Warm) sitzt derselbe Zugang als „Menü“ rechts im
+  Laufband statt am Rand, damit nichts über den Karten liegt. „Nach oben“
+  gibt es nur noch auf großen Bildschirmen. Ein roter Punkt am Griff bzw.
+  am Menü meldet Neues unter „Was ist neu?“.
+- **Aufgeräumte Stube** (Retro Warm, [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx)) –
+  oben der nächste Schritt (die Zugfahrt mit „Wieder einsteigen“), darunter
+  die Stube zum Antippen und die Frage des Tages. Alles Weitere wartet unter
+  „Mehr von damals“ hinter sechs Kacheln, die sich an Ort und Stelle öffnen:
+  Reisedatum, Heute damals, Jahrzehnte, Archiv, Familienbuch und
+  Erinnerungsbuch. Der Begrüßungstext („Hol dir eine Decke …“) kommt nur beim
+  ersten Besuch; App-Installation und Kalender stehen in der Seitenleiste.
 - **Spotify-Login (optional)** – „Mit Spotify anmelden“ (Authorization Code +
   PKCE, komplett clientseitig, kein eigener Auth-Server) holt Name und
   Premium-/Free-Status ab. Mit **Spotify Premium** läuft die Musik

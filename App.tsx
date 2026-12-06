@@ -907,8 +907,12 @@ const App: React.FC = () => {
       }}
     />
   ) : null;
+  // On the Stube the menu sits in the ticker at the bottom instead of the
+  // handle at the right edge, so nothing lies over the cards (2026-12-06).
+  const menuInTicker = warm && verified && !showSplash && phase === 'intro' && !interviewOpen;
+
   return (
-    <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${warm ? 'pt-16 pb-24' : 'pb-16'}`}>
+    <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${warm ? 'pt-16 pb-24' : 'pb-16'} ${menuInTicker ? 'rm-no-handle' : ''}`}>
       <BootOverlay />
       <CrtOverlay />
       <ChristmasDeco />
@@ -916,7 +920,7 @@ const App: React.FC = () => {
       {/* All controls behind one handle at the right edge, halfway down
           (Marco, 2026-10-18); on the welcome screen too, so sound and
           language can be set before the first note. */}
-      {!isSettingsOpen && !isHelpOpen && !isGuestChatOpen && (
+      {!isSettingsOpen && !isHelpOpen && !isGuestChatOpen && !menuInTicker && (
         <ControlHandle hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} />
       )}
       {warm && !showSplash && verified && <WarmTopBar phase={phase} onAdvent={openAdvent} />}
@@ -1031,6 +1035,7 @@ const App: React.FC = () => {
               onOpenGuestChat={verified ? () => { playSFX('click'); setIsSettingsOpen(false); setIsHelpOpen(false); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
               onOpenLifeLine={verified && !showSplash ? () => { playSFX('click'); setIsSettingsOpen(false); setLifeLineOpen(true); } : undefined}
               onOpenInterview={verified && !showSplash ? () => openInterview('overview') : undefined}
+              onOpenHelp={() => { playSFX('click'); setIsSettingsOpen(false); setIsChatOpen(false); setIsGuestChatOpen(false); setIsHelpOpen(true); }}
               guestChatNews={chatUnread}
             />
           }
@@ -1115,7 +1120,8 @@ const App: React.FC = () => {
           <HelpBot
             app="zeitreise"
             open={isHelpOpen}
-            hidden={isGuestChatOpen}
+            // No round "?" any more: the help opens from the side panel (2026-12-06).
+            hidden
             onOpenChange={(o) => { setIsHelpOpen(o); if (o) { setIsChatOpen(false); setIsGuestChatOpen(false); } }}
             onSound={() => playSFX('click')}
           />
@@ -1253,7 +1259,14 @@ const App: React.FC = () => {
             />
           )}
           </div>
-          {phase === 'intro' && <RetroTicker warm={warm} focusDecade={focusDecade} />}
+          {phase === 'intro' && (
+            <RetroTicker
+              warm={warm}
+              focusDecade={focusDecade}
+              onMenu={menuInTicker ? () => { playSFX('click'); setIsSettingsOpen(true); } : undefined}
+              menuNews={unseenNews || chatUnread}
+            />
+          )}
 
           {selectedGalleryItem && (
             <GalleryDetailModal

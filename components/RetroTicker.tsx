@@ -150,7 +150,13 @@ const GrabbelkisteModal: React.FC<{ ids: string[]; onClose: () => void }> = ({ i
   );
 };
 
-export const RetroTicker: React.FC<{ warm: boolean; focusDecade: string }> = ({ warm, focusDecade }) => {
+export const RetroTicker: React.FC<{
+  warm: boolean;
+  focusDecade: string;
+  /** The app's menu (settings and controls) at the right end, on the Stube. */
+  onMenu?: () => void;
+  menuNews?: boolean;
+}> = ({ warm, focusDecade, onMenu, menuNews = false }) => {
   const feed = useTickerFeed<TickerItem>({
     key: 'zeitreise',
     pool: tickerPool,
@@ -236,6 +242,23 @@ export const RetroTicker: React.FC<{ warm: boolean; focusDecade: string }> = ({ 
           <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
         )}
       </button>
+      {onMenu && (
+        <button
+          type="button"
+          onClick={onMenu}
+          className="rm-ticker-menu"
+          aria-label={menuNews ? tr('Menu: settings and controls (something new)', 'Menü: Einstellungen und Steuerung (etwas Neues)') : tr('Menu: settings and controls', 'Menü: Einstellungen und Steuerung')}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+            <circle cx="9" cy="6" r="2.2" fill="currentColor" />
+            <circle cx="15" cy="12" r="2.2" fill="currentColor" />
+            <circle cx="7" cy="18" r="2.2" fill="currentColor" />
+          </svg>
+          <span>{tr('Menu', 'Menü')}</span>
+          {menuNews && <span className="rm-ticker-menu-dot" aria-hidden="true" />}
+        </button>
+      )}
       <p aria-live="polite" className="sr-only">{announce}</p>
       {/* Portalled: the pinned ticker is its own layer below the top bar. */}
       {infoItem && createPortal(

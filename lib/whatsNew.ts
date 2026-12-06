@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Stube ist aufgeräumt': {
+    title: 'The parlour is tidied up',
+    text: 'The time travel start page used to be seven phone screens long. Now your next step is on top, the train ride with “Board the train”, followed by the parlour and the question of the day. Everything else sits under “More from back then” behind six tiles that open when you tap them: travel date, today back then, decades, archive, family book and memory book. The welcome text only shows on your first visit. “Install the app”, “Calendar” and “How RetroMind handles your data” are in the side panel. Instead of the handle at the right edge, the parlour has a “Menu” button at the bottom right of the ticker, so nothing covers the cards any more. The round “?” is now “Questions about the app” in the menu, and “Back to top” is gone on phones because the page is short enough. This applies to the “Retro Warm” design.',
+  },
   'Leichter zu lesen und zu treffen': {
     title: 'Easier to read and to tap',
     text: 'After a walk through the whole app, a lot is bigger and easier to tap. The labels of the time display (month, day, year, destination, present) and the hints in the side panel are bigger. Small links like “Privacy” and “Legal notice”, the side panel’s ✕, the check boxes, “Timetable”, “My life line”, “Speak your answer” and the ticker arrows have a finger-sized touch area. On phones the side panel handle is slimmer and covers less. While you type in a field, the round “?” and “↑” buttons step aside. On the train ride, typing a favorite band is enough: “Ride on” takes it along, even without “+”.',
