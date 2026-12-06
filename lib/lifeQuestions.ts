@@ -31,6 +31,10 @@ export interface LifeQuestion {
   short: [en: string, de: string];
   /** Answers from the catalog; 'hits' = the No. 1 hits of the years around. */
   answers: CatalogItem[] | 'hits';
+  /** Several answers fit (collections, sweets, posters …): the cards can all be
+   *  ticked, the answer is the list (Marco, 2026-12-06: "mehrere Antworten
+   *  auswählen"). Questions about a first or a single thing stay one pick. */
+  multi?: boolean;
 }
 
 const NOW = new Date().getFullYear();
@@ -41,7 +45,7 @@ const any = (label: CatalogItem[0], only?: 'en' | 'de'): CatalogItem => [label, 
 // everywhere at once instead of the childhood first.
 export const LIFE_QUESTIONS: LifeQuestion[] = [
   {
-    id: 'toy', age: 7,
+    id: 'toy', multi: true, age: 7,
     q: ['What was your favorite toy?', 'Was war dein Lieblingsspielzeug?'],
     short: ['Favorite toy', 'Lieblingsspielzeug'],
     answers: [
@@ -81,7 +85,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'tv', age: 7,
+    id: 'tv', multi: true, age: 7,
     q: ['Which children’s show did you love to watch?', 'Welche Kindersendung hast du am liebsten geschaut?'],
     short: ['Favorite show', 'Lieblingssendung'],
     answers: [
@@ -109,7 +113,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'poster', age: 14,
+    id: 'poster', multi: true, age: 14,
     q: ['Which poster hung on your wall?', 'Welches Poster hing bei dir an der Wand?'],
     short: ['Poster', 'Poster'],
     answers: [
@@ -136,7 +140,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'sweets', age: 8,
+    id: 'sweets', multi: true, age: 8,
     q: ['Which sweets did you buy with your pocket money?', 'Welche Süßigkeiten hast du dir vom Taschengeld gekauft?'],
     short: ['Sweets', 'Süßigkeiten'],
     answers: [
@@ -149,7 +153,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'musicPlayer', age: 14,
+    id: 'musicPlayer', multi: true, age: 14,
     q: ['What did you play your music on?', 'Womit hast du Musik gehört?'],
     short: ['Music player', 'Musik hören'],
     answers: [
@@ -160,7 +164,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'film', age: 14,
+    id: 'film', multi: true, age: 14,
     q: ['Which film at the cinema did you never forget?', 'Welchen Film hast du im Kino gesehen und nie vergessen?'],
     short: ['Cinema', 'Kino'],
     answers: [
@@ -174,7 +178,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'hangout', age: 15,
+    id: 'hangout', multi: true, age: 15,
     q: ['Where did you hang out with your friends?', 'Wo habt ihr euch als Jugendliche getroffen?'],
     short: ['Hangout', 'Treffpunkt'],
     answers: [
@@ -196,7 +200,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'collect', age: 9,
+    id: 'collect', multi: true, age: 9,
     q: ['What did you collect as a child?', 'Was hast du als Kind gesammelt?'],
     short: ['Collection', 'Sammlung'],
     answers: [
@@ -228,7 +232,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'fashion', age: 16,
+    id: 'fashion', multi: true, age: 16,
     q: ['Which fashion did you wear with pride?', 'Welche Mode hast du stolz getragen?'],
     short: ['Fashion', 'Mode'],
     answers: [
@@ -285,7 +289,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'gadget', age: 10,
+    id: 'gadget', multi: true, age: 10,
     q: ['Which gadget was the big new thing at home?', 'Welches Gerät war bei euch zu Hause die große Neuheit?'],
     short: ['New at home', 'Neu zu Hause'],
     answers: [

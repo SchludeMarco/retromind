@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Mehrere Antworten auf einmal** (2026-12-06, PR #354):
+  Bei Fragen, auf die mehr als eine Antwort passt, kannst du jetzt mehrere
+  Karten antippen, zum Beispiel bei „Was hast du gesammelt?“, Spielzeug,
+  Süßigkeiten, Lieblingssendung, Poster, Mode, Treffpunkt, Musikgerät, Film
+  und der großen Neuheit zu Hause. Ausgewählte Karten bekommen ein Häkchen,
+  dazu kannst du noch etwas Eigenes schreiben. Alles landet zusammen in
+  deinem Buch. Fragen nach dem Ersten oder nach genau einer Sache bleiben
+  bei einer Antwort. Lange Wörter wie „Überraschungsei-Figuren“ ragen nicht
+  mehr über die Karte hinaus.
+
 - **Neues Design „Fotoalbum“: die App sieht ganz neu aus** (2026-12-06, PR #353):
   RetroMind hat einen neuen Look wie ein Fotoalbum aus dem Wohnzimmerschrank:
   cremefarbenes Papier, Petrol, 70er-Orange und Senfgelb, warme Überschriften
