@@ -7,6 +7,20 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Stube ist aufgeräumt** (2026-12-06, PR #352):
+  Die Startseite der Zeitreise war über sieben Handy-Bildschirme lang. Jetzt
+  steht oben dein nächster Schritt, die Zugfahrt mit „Wieder einsteigen“,
+  darunter die Stube und die Frage des Tages. Alles Weitere liegt unter
+  „Mehr von damals“ hinter sechs Kacheln, die sich beim Antippen öffnen:
+  Reisedatum, Heute damals, Jahrzehnte, Archiv, Familienbuch und
+  Erinnerungsbuch. Der Begrüßungstext kommt nur noch beim ersten Besuch.
+  „App installieren“, „Kalender“ und „Wie RetroMind mit deinen Daten umgeht“
+  findest du in der Seitenleiste. Statt des Griffs am rechten Rand gibt es
+  in der Stube unten rechts im Laufband einen Knopf „Menü“, so liegt nichts
+  mehr über den Karten. Das runde „?“ ist jetzt „Fragen zur App“ im Menü,
+  und „Nach oben“ gibt es auf dem Handy nicht mehr, weil die Seite kurz
+  genug ist. Das gilt für das Design „Retro Warm“.
+
 - **Leichter zu lesen und zu treffen** (2026-12-06, PR #351):
   Nach einem Rundgang durch die ganze App ist vieles größer und leichter zu
   tippen. Die Beschriftungen der Zeitanzeige (Monat, Tag, Jahr, Zielzeit,

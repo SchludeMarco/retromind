@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ChildhoodMusicSwitch } from './ChildhoodMusicSwitch';
 import { StayInTouch } from './StayInTouch';
+import { DataNotes } from './DataNotes';
 import { InitialsPicker } from './InitialsPicker';
 import { setInitials, useInitials } from '../lib/initials';
 import { Modal } from './Modal';
@@ -500,6 +501,7 @@ export const SettingsModal: React.FC<{
             {tr('Legal Notice', 'Impressum')}
           </a>
         </p>
+        <DataNotes />
         <span className="block text-xs uppercase font-bold text-retro-brown mt-4 mb-2">{tr('Your data', 'Deine Daten')}</span>
         <div className="flex flex-wrap gap-2">
           <button

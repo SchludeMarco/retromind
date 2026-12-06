@@ -3822,3 +3822,71 @@ body:has(:is(input:not([type='checkbox']):not([type='radio']):not([type='range']
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+/* "Mehr von damals": the tiles under the Stube (phases/IntroPhase.tsx). */
+.rm-more-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 5rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid #e6dac8;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}
+.rm-more-tile.is-open {
+  background: var(--color-retro-amber-dark, #b45309);
+  border-color: transparent;
+  color: #fff;
+}
+/* The menu at the right end of the pinned ticker on the Stube. */
+.rm-ticker-menu {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.9rem;
+  background: #b45309;
+  color: #fffdf7;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.rm-ticker-menu:active { background: #92400e; }
+.rm-ticker-menu-dot {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #dc2626;
+  border: 2px solid #fffdf7;
+}
+/* On phones the page is short enough now: no floating "↑". */
+@media (max-width: 767px) {
+  .rm-back-to-top { display: none !important; }
+}
+
+/* No handle at the edge (the menu sits in the ticker): the page uses the
+   full width again. With the slimmer phone handle a smaller margin is enough. */
+@media (max-width: 480px) {
+  .rm-app { padding-right: 2.5rem; }
+}
+@media (max-width: 1240px) {
+  .rm-app.rm-no-handle { padding-right: 1rem; }
+}
+@media (min-width: 768px) and (max-width: 1240px) {
+  .rm-app.rm-no-handle { padding-right: 2rem; }
+}
+.rm-more-tile > span:last-child { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+/* Narrow phones: the ticker keeps room for its sayings next to the menu. */
+@media (max-width: 420px) {
+  .rm-ticker:has(.rm-ticker-menu) .rm-ticker-step { display: none; }
+  .rm-ticker-menu { padding: 0 0.75rem; }
+}

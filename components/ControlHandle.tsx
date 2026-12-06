@@ -68,7 +68,9 @@ export const ControlCenter: React.FC<{
   onOpenLifeLine?: () => void;
   /** The life interview's overview (components/Interview). */
   onOpenInterview?: () => void;
-}> = ({ phase, onSelectStop, music, onOpenMusic, onOpenCompanion, companionOpen = false, onFeedback, onOpenGuestChat, guestChatNews = false, onOpenLifeLine, onOpenInterview }) => {
+  /** The AI help (components/HelpBot), now here instead of the round "?". */
+  onOpenHelp?: () => void;
+}> = ({ phase, onSelectStop, music, onOpenMusic, onOpenCompanion, companionOpen = false, onFeedback, onOpenGuestChat, guestChatNews = false, onOpenLifeLine, onOpenInterview, onOpenHelp }) => {
   const muted = useMuted();
   const index = phase ? PHASES.indexOf(phase) : -1;
   return (
@@ -146,6 +148,11 @@ export const ControlCenter: React.FC<{
           >
             🕹️ {tr('Gaming zone', 'Spielhalle')}
           </a>
+          {onOpenHelp && (
+            <button type="button" onClick={onOpenHelp} className={btn}>
+              ❓ {tr('Questions about the app', 'Fragen zur App')}
+            </button>
+          )}
           {onFeedback && (
             <button type="button" onClick={onFeedback} className={`${btn} !bg-[#c62828] !text-white`}>
               ✉️ Feedback

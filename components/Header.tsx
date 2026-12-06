@@ -29,7 +29,7 @@ export const Header: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
   ) : (
   <header className="pt-8 pb-6 text-center">
     <h1 className="m-0">
-      <MetalLogo className="mx-auto w-44 md:w-56" />
+      <MetalLogo className="mx-auto w-32 sm:w-44 md:w-56" />
     </h1>
     <p className="text-lg italic text-retro-brown mt-3">{tr('… welcome back to the past', '… willkommen zurück in der Vergangenheit')}</p>
     <div className="rm-header-rule w-32 h-1 bg-retro-ink mx-auto mt-4" />
