@@ -51,7 +51,7 @@ export const MemoryAnswer: React.FC<{
           type="button"
           onClick={toggleVoice}
           aria-pressed={listening}
-          className={`mt-2 text-xs font-bold uppercase border-2 border-retro-ink px-3 py-1.5 ${
+          className={`mt-2 text-sm font-bold uppercase border-2 border-retro-ink px-4 py-2.5 ${
             listening ? 'bg-retro-amber text-white animate-pulse' : 'bg-white text-retro-ink'
           }`}
         >

@@ -123,7 +123,7 @@ export const YearWelcome: React.FC<{
                 `A video from ${year} plays here from YouTube. It only loads once you allow it; data such as your IP address then goes to Google, and YouTube may set cookies.`,
                 `Hier läuft ein Video aus ${year} von YouTube. Es lädt erst, wenn du es erlaubst; dabei gehen Daten wie deine IP-Adresse an Google, und YouTube kann Cookies setzen.`
               )}{' '}
-              <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline">
+              <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline rm-tap">
                 {tr('Privacy', 'Datenschutz')}
               </a>
             </p>

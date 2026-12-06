@@ -20,7 +20,7 @@ export const MusicConsentBanner: React.FC = () => {
           'The music comes from Spotify. The Spotify player only loads once you agree. When it does, data such as your IP address goes to Spotify, and Spotify may set cookies.',
           'Die Musik kommt von Spotify. Erst wenn du zustimmst, wird der Spotify-Player geladen. Dabei gehen Daten wie deine IP-Adresse an Spotify, und Spotify kann Cookies setzen.'
         )}{' '}
-        <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline font-bold">
+        <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline font-bold rm-tap">
           {tr('Privacy', 'Datenschutz')}
         </a>
       </p>

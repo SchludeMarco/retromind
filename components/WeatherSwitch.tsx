@@ -98,7 +98,7 @@ export const WeatherSwitch: React.FC<{ openSignal?: number }> = ({ openSignal = 
           'For this, our server asks the free weather service Open-Meteo. Your place is rounded to about 10 km and stays on this device.',
           'Dafür fragt unser Server beim freien Wetterdienst Open-Meteo nach. Dein Ort wird auf etwa 10 km gerundet und bleibt auf diesem Gerät.'
         )}{' '}
-        <a href={PRIVACY_URL} className="underline">{tr('Privacy', 'Datenschutz')}</a>
+        <a href={PRIVACY_URL} className="underline rm-tap">{tr('Privacy', 'Datenschutz')}</a>
       </p>
       <button type="button" onClick={useLocation} disabled={busy} className="retro-button bg-retro-amber text-white w-full py-3 font-bold mb-3 disabled:opacity-60">
         {tr('📍 Use my location', '📍 Meinen Standort nehmen')}

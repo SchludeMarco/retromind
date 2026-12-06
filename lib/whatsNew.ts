@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Leichter zu lesen und zu treffen': {
+    title: 'Easier to read and to tap',
+    text: 'After a walk through the whole app, a lot is bigger and easier to tap. The labels of the time display (month, day, year, destination, present) and the hints in the side panel are bigger. Small links like “Privacy” and “Legal notice”, the side panel’s ✕, the check boxes, “Timetable”, “My life line”, “Speak your answer” and the ticker arrows have a finger-sized touch area. On phones the side panel handle is slimmer and covers less. While you type in a field, the round “?” and “↑” buttons step aside. On the train ride, typing a favorite band is enough: “Ride on” takes it along, even without “+”.',
+  },
   'Zugfahrt: der Knopf für die Seitenleiste funktioniert wieder': {
     title: 'Train ride: the side panel button works again',
     text: 'During the train ride (life interview) the side panel with all settings opened behind the train: you saw nothing, and the button at the edge was gone. Now it opens on top of everything as it does elsewhere, in the life line too.',

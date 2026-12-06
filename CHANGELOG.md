@@ -7,6 +7,18 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Leichter zu lesen und zu treffen** (2026-12-06, PR #351):
+  Nach einem Rundgang durch die ganze App ist vieles größer und leichter zu
+  tippen. Die Beschriftungen der Zeitanzeige (Monat, Tag, Jahr, Zielzeit,
+  Gegenwart) und die Hinweise in der Seitenleiste sind größer. Kleine Links
+  wie „Datenschutz“ und „Impressum“, das ✕ der Seitenleiste, die Häkchen,
+  „Fahrplan“, „Meine Lebensleiste“, „Antwort sprechen“ und die Pfeile im
+  Laufband haben eine fingergroße Tippfläche. Der Griff für die Seitenleiste
+  ist auf dem Handy schmaler und verdeckt weniger. Beim Tippen in ein Feld
+  machen die runden Knöpfe „?“ und „↑“ Platz. In der Zugfahrt reicht es bei
+  den Lieblingsbands, einen Namen einzutippen: „Weiterfahren“ nimmt ihn mit,
+  auch ohne „+“.
+
 - **Zugfahrt: der Knopf für die Seitenleiste funktioniert wieder** (2026-12-05, PR #350):
   Während der Zugfahrt (Lebensinterview) ging die Seitenleiste mit allen
   Einstellungen hinter dem Zug auf, man sah nichts, und der Knopf am Rand war

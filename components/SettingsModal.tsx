@@ -107,7 +107,7 @@ export const SettingsModal: React.FC<{
 
   return (
     <Modal onClose={onDismiss} label={tr('Controls and settings', 'Steuerung und Einstellungen')} above={aboveSplash} side>
-      <button onClick={onCloseClick} aria-label={tr('Close', 'Schließen')} className="absolute top-3 right-3 text-2xl leading-none">
+      <button onClick={onCloseClick} aria-label={tr('Close', 'Schließen')} className="absolute top-1 right-1 w-11 h-11 flex items-center justify-center text-2xl leading-none">
         ✕
       </button>
       <span className="text-xs uppercase font-bold text-retro-amber-dark block">{tr('Everything in one place', 'Alles an einem Ort')}</span>
@@ -156,7 +156,7 @@ export const SettingsModal: React.FC<{
             {tag === initials ? tr('✓ Saved', '✓ Gespeichert') : tr('Save', 'Speichern')}
           </button>
         </div>
-        <p className="text-[10px] text-retro-tan mt-2">
+        <p className="text-[13px] text-retro-tan mt-2">
           {googleStatus === 'signed_in'
             ? tr(
                 'Three characters, like on the old pinball high score tables. They are also kept in your Google account and show up on the high score tables in RetroMind – Gaming.',
@@ -217,7 +217,7 @@ export const SettingsModal: React.FC<{
                       ? tr('Sign in with Google again', 'Erneut mit Google anmelden')
                       : tr('☁️ Sign in with Google', '☁️ Mit Google anmelden')}
                   </button>
-                  <p className="text-[10px] text-retro-tan mt-2">
+                  <p className="text-[13px] text-retro-tan mt-2">
                     {tr(
                       'Backs your journey up to your own Google Drive, so you can continue on any device. Also applies to RetroMind – Gaming.',
                       'Sichert deine Reise in deinem eigenen Google Drive, damit du auf jedem Gerät weitermachen kannst. Gilt auch für RetroMind – Gaming.'
@@ -251,7 +251,7 @@ export const SettingsModal: React.FC<{
                       ? tr('Sign in with Spotify again', 'Erneut mit Spotify anmelden')
                       : tr('🎧 Sign in with Spotify', '🎧 Mit Spotify anmelden')}
                   </button>
-                  <p className="text-[10px] text-retro-tan mt-2">
+                  <p className="text-[13px] text-retro-tan mt-2">
                     {tr(
                       'With Spotify Premium the songs play in full instead of as 30-second previews.',
                       'Mit Spotify Premium laufen die Songs ganz statt als 30-Sekunden-Vorschau.'
@@ -284,12 +284,12 @@ export const SettingsModal: React.FC<{
               </span>
               <span className="flex-grow">
                 <span className="block font-bold text-sm">{theme === t.id ? '● ' : ''}{t.name}</span>
-                <span className="block text-[10px] text-retro-tan">{t.description}</span>
+                <span className="block text-[13px] text-retro-tan">{t.description}</span>
               </span>
             </button>
           ))}
         </div>
-        <p className="text-[10px] text-retro-tan mt-2">{tr('Takes effect right away and stays saved in this browser.', 'Gilt sofort und bleibt in diesem Browser gespeichert.')}</p>
+        <p className="text-[13px] text-retro-tan mt-2">{tr('Takes effect right away and stays saved in this browser.', 'Gilt sofort und bleibt in diesem Browser gespeichert.')}</p>
       </div>
 
       <div className="mt-6 pt-5 border-t border-retro-ink/20">
@@ -310,7 +310,7 @@ export const SettingsModal: React.FC<{
             </button>
           ))}
         </div>
-        <p className="text-[10px] text-retro-tan mt-2">{tr('The page reloads once and remembers your choice in this browser.', 'Die Seite lädt einmal neu und merkt sich deine Wahl in diesem Browser.')}</p>
+        <p className="text-[13px] text-retro-tan mt-2">{tr('The page reloads once and remembers your choice in this browser.', 'Die Seite lädt einmal neu und merkt sich deine Wahl in diesem Browser.')}</p>
       </div>
 
       <div className="mt-6 pt-5 border-t border-retro-ink/20">
@@ -330,14 +330,14 @@ export const SettingsModal: React.FC<{
             </button>
           ))}
         </div>
-        <p className="text-[10px] text-retro-tan mt-2">
+        <p className="text-[13px] text-retro-tan mt-2">
           {tr(
             'Fairy lights, snow, Christmas songs on the radio, jingles, the advent calendar and Grandma’s Christmas bakery in the cookbook. Automatic means November 1 to January 6; Off turns all of it off.',
             'Lichterkette, Schnee, Weihnachtslieder im Radio, Glöckchen, Adventskalender und Omas Weihnachtsbäckerei im Kochbuch. Automatisch heißt vom 1. November bis 6. Januar; Aus schaltet alles ab.'
           )}
         </p>
-        <label className="mt-3 flex items-center gap-2 text-sm font-bold cursor-pointer">
-          <input type="checkbox" checked={xmasSounds} onChange={(e) => setXmasSounds(e.target.checked)} className="w-4 h-4 accent-retro-ink" />
+        <label className="mt-2 flex items-center gap-3 py-1.5 text-sm font-bold cursor-pointer">
+          <input type="checkbox" checked={xmasSounds} onChange={(e) => setXmasSounds(e.target.checked)} className="w-6 h-6 shrink-0 accent-retro-ink" />
           {tr('Christmas jingles and “Ho ho ho”', 'Weihnachtsglöckchen und „Ho ho ho“')}
         </label>
       </div>
@@ -351,7 +351,7 @@ export const SettingsModal: React.FC<{
         >
           {muted ? tr('🔇 Sound is off – turn on', '🔇 Ton ist aus – einschalten') : tr('🔊 Sound is on – mute', '🔊 Ton ist an – stummschalten')}
         </button>
-        <p className="text-[10px] text-retro-tan mt-2">
+        <p className="text-[13px] text-retro-tan mt-2">
           {tr(
             'Applies to all of RetroMind, including RetroMind – Gaming. “Quick access” at the top of this panel toggles it too.',
             'Gilt für ganz RetroMind, auch für RetroMind – Gaming. Der Schnellzugriff oben in diesem Fenster schaltet ebenfalls um.'
@@ -365,12 +365,12 @@ export const SettingsModal: React.FC<{
         <div className="mt-6 pt-5 border-t border-retro-ink/20">
           <span className="block text-xs uppercase font-bold text-retro-brown mb-2">{tr('Real hits from this decade', 'Echte Hits dieser Dekade')}</span>
           <div className="flex justify-between items-center mb-3">
-            <label htmlFor="rm-era" className="text-[10px] font-bold uppercase text-retro-tan">{tr('Choose an era', 'Ära wählen')}</label>
+            <label htmlFor="rm-era" className="text-[13px] font-bold uppercase text-retro-tan">{tr('Choose an era', 'Ära wählen')}</label>
             <select
               id="rm-era"
               value={currentDecade}
               onChange={(e) => onDecadeChange(e.target.value)}
-              className="text-sm bg-transparent font-bold cursor-pointer"
+              className="text-sm bg-transparent font-bold cursor-pointer min-h-[44px] px-1"
             >
               {Object.keys(DECADES_DB).map((d) => (
                 <option key={d} value={d}>{tr(`${d}s`, `${d}er`)}</option>
@@ -388,7 +388,7 @@ export const SettingsModal: React.FC<{
               >
                 {tr('🎵 Allow music from Spotify', '🎵 Musik von Spotify erlauben')}
               </button>
-              <p className="text-[10px] text-retro-tan mt-2">
+              <p className="text-[13px] text-retro-tan mt-2">
                 {tr(
                   'The Spotify player only loads after you say OK. When it does, data such as your IP address goes to Spotify, and Spotify may set cookies.',
                   'Der Spotify-Player lädt erst nach deinem OK. Dabei gehen Daten wie deine IP-Adresse an Spotify, und Spotify kann Cookies setzen.'
@@ -414,7 +414,7 @@ export const SettingsModal: React.FC<{
                 : tr('Paused', 'Pausiert')}
             </p>
           </div>
-          <p className="text-[10px] text-retro-tan">
+          <p className="text-[13px] text-retro-tan">
             {tr(
               'Plays automatically in the background once you’ve tapped/clicked anywhere – streams straight from Spotify (third party). Spotify offers no volume interface we could use for this. Only a 30-second preview?',
               'Läuft automatisch im Hintergrund, sobald du einmal irgendwo getippt/geklickt hast – streamt direkt von Spotify (Drittanbieter). Spotify hat dafür keine Lautstärke-Schnittstelle, die wir ansprechen könnten. Nur eine 30-Sekunden-Vorschau?'
@@ -434,7 +434,7 @@ export const SettingsModal: React.FC<{
           </p>
           <button
             onClick={() => setConsent('spotify', false)}
-            className="text-[10px] underline font-bold text-retro-brown mt-2"
+            className="text-[13px] underline font-bold text-retro-brown mt-2"
           >
             {tr('Stop loading Spotify', 'Spotify nicht mehr laden')}
           </button>
@@ -492,11 +492,11 @@ export const SettingsModal: React.FC<{
           )}
         </p>
         <p className="text-xs mt-2">
-          <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline font-bold text-retro-amber-dark">
+          <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline font-bold text-retro-amber-dark rm-tap">
             {tr('Privacy Policy', 'Datenschutzerklärung')}
           </a>
           {' · '}
-          <a href={IMPRINT_URL} target="_blank" rel="noreferrer" className="underline font-bold text-retro-amber-dark">
+          <a href={IMPRINT_URL} target="_blank" rel="noreferrer" className="underline font-bold text-retro-amber-dark rm-tap">
             {tr('Legal Notice', 'Impressum')}
           </a>
         </p>
@@ -515,7 +515,7 @@ export const SettingsModal: React.FC<{
             {tr('✕ Delete all my data', '✕ Alle meine Daten löschen')}
           </button>
         </div>
-        <p className="text-[10px] text-retro-tan mt-2">
+        <p className="text-[13px] text-retro-tan mt-2">
           {tr(
             'Everything RetroMind knows about you is stored in this browser. The file contains all of it; deleting removes all of it from this device.',
             'Alles, was RetroMind über dich weiß, liegt in diesem Browser. Die Datei enthält alles davon; Löschen entfernt alles von diesem Gerät.'
@@ -540,7 +540,7 @@ const YouTubeChoice: React.FC = () => {
       >
         {allowed ? tr('Stop loading YouTube', 'YouTube nicht mehr laden') : tr('▶ Allow videos from YouTube', '▶ Videos von YouTube erlauben')}
       </button>
-      <p className="text-[10px] text-retro-tan mt-2">
+      <p className="text-[13px] text-retro-tan mt-2">
         {tr(
           'After every journey a video from that year plays under “Welcome to the year …”. YouTube only loads after you say OK; data such as your IP address then goes to Google.',
           'Nach jeder Reise läuft unter „Willkommen im Jahr …“ ein Video aus diesem Jahr. YouTube lädt erst nach deinem OK; dabei gehen Daten wie deine IP-Adresse an Google.'
@@ -574,18 +574,18 @@ const Notifications: React.FC = () => {
       </button>
       {n.prefs.on &&
         topics.map((t) => (
-          <label key={t.id} className="mt-3 flex items-center gap-2 text-sm font-bold cursor-pointer">
+          <label key={t.id} className="mt-2 flex items-center gap-3 py-1.5 text-sm font-bold cursor-pointer">
             <input
               type="checkbox"
               checked={n.prefs[t.id]}
               disabled={n.busy}
               onChange={(e) => n.setTopic(t.id, e.target.checked)}
-              className="w-4 h-4 accent-retro-ink"
+              className="w-6 h-6 shrink-0 accent-retro-ink"
             />
             {t.label}
           </label>
         ))}
-      <p className="text-[10px] text-retro-tan mt-2">
+      <p className="text-[13px] text-retro-tan mt-2">
         {n.device === 'install-first'
           ? tr(
               'On iPhone and iPad, notifications only work in the app on your home screen: install RetroMind first, then allow them there.',
@@ -601,9 +601,9 @@ const Notifications: React.FC = () => {
               : tr('All notifications are off, on all your devices.', 'Alle Benachrichtigungen sind aus, auf all deinen Geräten.')}
       </p>
       {n.prefs.on && (n.device === 'on' || n.device === 'off') && (
-        <p className="text-[10px] text-retro-tan mt-1">
+        <p className="text-[13px] text-retro-tan mt-1">
           {n.device === 'on' ? tr('This device shows them.', 'Dieses Gerät zeigt sie an.') : tr('This device doesn’t show them yet.', 'Dieses Gerät zeigt sie noch nicht an.')}{' '}
-          <button type="button" onClick={n.device === 'on' ? n.stopHere : n.allowHere} disabled={n.busy} className="underline font-bold text-retro-amber-dark">
+          <button type="button" onClick={n.device === 'on' ? n.stopHere : n.allowHere} disabled={n.busy} className="underline font-bold text-retro-amber-dark rm-tap">
             {n.device === 'on' ? tr('Not on this device', 'Nicht auf diesem Gerät') : tr('Allow on this device', 'Auf diesem Gerät erlauben')}
           </button>
         </p>
