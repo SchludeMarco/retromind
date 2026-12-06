@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AppPhase, CapturedMemory, GalleryItem, UserProfile } from '../types';
 import { DECADES_DB } from '../constants';
-import { useWarmChrome } from '../lib/theme';
+import { useAlbum, useWarmChrome } from '../lib/theme';
 import { viaProxy } from '../lib/privacy';
 import { JourneyStages } from '../components/JourneyStages';
 import { tr } from '../lib/i18n';
@@ -21,6 +21,7 @@ import { DataNotes } from '../components/DataNotes';
 
 // The life interview's card (components/Interview.tsx), a download of its own.
 const InterviewCard = lazyLoad(() => import('../components/Interview').then((m) => m.InterviewCard));
+const AlbumTrainCard = lazyLoad(() => import('../components/Interview').then((m) => m.AlbumTrainCard));
 
 export const IntroPhase: React.FC<{
   resumeTarget: AppPhase | null;
@@ -45,7 +46,14 @@ export const IntroPhase: React.FC<{
   onOpenInterview: (where?: 'next' | 'overview') => void;
   /** The profile, for where the interview stands. */
   profile: UserProfile;
-}> = (props) => (useWarmChrome() ? <WarmIntro {...props} /> : <ClassicIntro {...props} />);
+  /** Photo album look: the year card ("Willkommen im Jahr …" with its video), opened from "Dein Jahr". */
+  yearCard?: React.ReactNode;
+  travelYear?: number;
+}> = (props) => {
+  const warm = useWarmChrome();
+  const album = useAlbum();
+  return album ? <WarmIntro {...props} album /> : warm ? <WarmIntro {...props} /> : <ClassicIntro {...props} />;
+};
 
 type IntroProps = React.ComponentProps<typeof IntroPhase>;
 
@@ -177,8 +185,8 @@ const FEATURES = [
 // only; installing, the calendar and the data notes live in the side panel.
 type TileId = 'date' | 'today' | 'decades' | 'archive' | 'family' | 'book';
 
-const WarmIntro: React.FC<IntroProps> = (props) => {
-  const {
+const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
+  const { album = false, yearCard, travelYear,
     resumeTarget, memoriesCount, onStart, onResume, onReset,
     focusDecade, onSelectGalleryItem, diaryWritten, onOpenStage, userName, birthYear,
     memories, onSaveMemory, onOpenLifeLine, onOpenInterview, profile,
@@ -186,6 +194,7 @@ const WarmIntro: React.FC<IntroProps> = (props) => {
   const decades = Object.keys(DECADES_DB);
   const [shownDecade, setShownDecade] = useState(DECADES_DB[focusDecade] ? focusDecade : decades[0]);
   const [tile, setTile] = useState<TileId | null>(null);
+  const [yearOpen, setYearOpen] = useState(false);
   const shown = DECADES_DB[shownDecade];
   const finds = Object.values(DECADES_DB)
     .flatMap((d) => d.galleryItems)
@@ -272,13 +281,8 @@ const WarmIntro: React.FC<IntroProps> = (props) => {
     );
   };
 
-  return (
-    <div className="max-w-2xl mx-auto space-y-6 pb-4 animate-fadeIn">
-      {/* 1. The one next step: the train ride through your life. */}
-      <React.Suspense fallback={null}>
-        <InterviewCard warm profile={profile} memories={memories} onOpen={() => onOpenInterview('next')} onOverview={() => onOpenInterview('overview')} onOpenLine={onOpenLifeLine} />
-      </React.Suspense>
-
+  const resumeBlock = (
+    <>
       {resumeTarget && (
         <div className="rounded-2xl bg-retro-highlight p-4 text-center">
           <p className="font-semibold mb-3">
@@ -299,6 +303,10 @@ const WarmIntro: React.FC<IntroProps> = (props) => {
         </div>
       )}
 
+    </>
+  );
+  const roomBlock = (
+    <>
       {/* 2. The room you can touch. */}
       <section className="retro-card bg-retro-paper-white p-4 md:p-6">
         <LivingRoom
@@ -330,10 +338,10 @@ const WarmIntro: React.FC<IntroProps> = (props) => {
         )}
       </section>
 
-      {/* 3. Something new every day. */}
-      <WelcomeBackLetter warm userName={userName} dailyAnswered={memories.some((m) => m.id === dailyMemoryId())} />
-      <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
-
+    </>
+  );
+  const moreBlock = (
+    <>
       {/* 4. Everything else, behind a tap. */}
       <section aria-labelledby="rm-more-title">
         <h2 id="rm-more-title" className="text-sm uppercase tracking-wider font-semibold text-retro-brown mb-3">
@@ -360,6 +368,49 @@ const WarmIntro: React.FC<IntroProps> = (props) => {
           </div>
         )}
       </section>
+    </>
+  );
+  if (album)
+    return (
+      <div className="max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
+        <React.Suspense fallback={null}>
+          <AlbumTrainCard profile={profile} memories={memories} onOpen={() => onOpenInterview('next')} onOverview={() => onOpenInterview('overview')} />
+        </React.Suspense>
+        {resumeBlock}
+        <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
+        <div className="grid grid-cols-2 gap-3">
+          <button type="button" className={`rm-album-stat ${yearOpen ? 'is-open' : ''}`} aria-expanded={yearOpen} onClick={() => setYearOpen((o) => !o)}>
+            <span className="rm-album-stat-label">{tr('Your year', 'Dein Jahr')}</span>
+            <span className="rm-album-stat-num">{travelYear ?? ''}</span>
+            <span className="rm-album-stat-note">{tr('Tap for the year’s film', 'Antippen für den Film zum Jahr')}</span>
+          </button>
+          <button type="button" className="rm-album-stat" onClick={onOpenLifeLine}>
+            <span className="rm-album-stat-label">{tr('Your book', 'Dein Buch')}</span>
+            <span className="rm-album-stat-num">{memoriesCount}</span>
+            <span className="rm-album-stat-note">{memoriesCount === 1 ? tr('memory collected', 'Erinnerung gesammelt') : tr('memories collected', 'Erinnerungen gesammelt')}</span>
+          </button>
+        </div>
+        {yearOpen && yearCard}
+        <WelcomeBackLetter warm userName={userName} dailyAnswered={memories.some((m) => m.id === dailyMemoryId())} />
+        <div className="rm-album-room">{roomBlock}</div>
+        {moreBlock}
+      </div>
+    );
+
+  return (
+    <div className="max-w-2xl mx-auto space-y-6 pb-4 animate-fadeIn">
+      {/* 1. The one next step: the train ride through your life. */}
+      <React.Suspense fallback={null}>
+        <InterviewCard warm profile={profile} memories={memories} onOpen={() => onOpenInterview('next')} onOverview={() => onOpenInterview('overview')} onOpenLine={onOpenLifeLine} />
+      </React.Suspense>
+
+      {resumeBlock}
+      {roomBlock}
+      {/* 3. Something new every day. */}
+      <WelcomeBackLetter warm userName={userName} dailyAnswered={memories.some((m) => m.id === dailyMemoryId())} />
+      <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
+
+      {moreBlock}
     </div>
   );
 };

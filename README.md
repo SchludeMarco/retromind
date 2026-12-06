@@ -465,6 +465,18 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Laufband statt am Rand, damit nichts über den Karten liegt. „Nach oben“
   gibt es nur noch auf großen Bildschirmen. Ein roter Punkt am Griff bzw.
   am Menü meldet Neues unter „Was ist neu?“.
+- **Neues Design „Fotoalbum“** (Standard, [`components/album/`](components/album/AlbumChrome.tsx),
+  [`lib/theme.ts`](lib/theme.ts)) – ein durchgehender Look wie ein Fotoalbum
+  aus dem Wohnzimmerschrank: cremefarbenes Papier, Petrol, 70er-Orange und
+  Senfgelb, Überschriften in Fraunces, Text in Atkinson Hyperlegible (für
+  gute Lesbarkeit gemacht). Oben eine Begrüßung mit Datum, Reiseziel,
+  Adventskalender und dem runden „M“ für das Menü; unten eine feste Leiste
+  mit vier Bereichen: Zuhause (Zugfahrt als nächster Schritt, Frage des
+  Tages, „Dein Jahr“ mit dem Film zum Jahr, „Dein Buch“, die Stube und „Mehr
+  von damals“), Zugfahrt, Erinnerungen und Spielhalle (ein ruhiger Eingang
+  in RetroMind Gaming, das selbst unverändert bleibt). Kein Schnee über dem
+  Text. Die alten Designs bleiben in den Einstellungen wählbar; wer bisher
+  Retro Warm hatte, bekommt einmalig das neue Design.
 - **Aufgeräumte Stube** (Retro Warm, [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx)) –
   oben der nächste Schritt (die Zugfahrt mit „Wieder einsteigen“), darunter
   die Stube zum Antippen und die Frage des Tages. Alles Weitere wartet unter

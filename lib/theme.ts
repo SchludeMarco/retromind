@@ -15,6 +15,21 @@ import { tr } from './i18n';
 
 export const THEMES = [
   {
+    // The new look (Marco, 2026-12-06: "3", a whole new surface): a photo
+    // album from the living-room cupboard, one style throughout, four areas
+    // in a bar at the bottom (components/album/). Builds on Retro Warm's
+    // CSS (data-theme="retro-warm") with its own colours, fonts and frame
+    // (data-album, index.css).
+    id: 'fotoalbum',
+    name: tr('Photo album', 'Fotoalbum'),
+    description: tr(
+      'Cream paper, petrol and 70s orange, very readable type, four areas at the bottom.',
+      'Cremefarbenes Papier, Petrol und 70er-Orange, sehr gut lesbare Schrift, vier Bereiche unten.'
+    ),
+    swatches: ['#f6eedf', '#1f4e5a', '#d9642b'],
+    browserColor: '#f6eedf',
+  },
+  {
     id: 'retro-warm',
     name: 'Retro Warm',
     description: tr(
@@ -46,7 +61,9 @@ export const THEMES = [
 export type ThemeId = (typeof THEMES)[number]['id'];
 
 const KEY = 'retromind.theme';
-const DEFAULT: ThemeId = 'retro-warm';
+const DEFAULT: ThemeId = 'fotoalbum';
+/** Once: whoever had the old default (Retro Warm) stored gets the new look. */
+const ALBUM_MOVED = 'retromind.theme.album';
 /** The design the CSS is written for; it needs no data-theme attribute. */
 const BASE: ThemeId = 'klassisch';
 
@@ -61,6 +78,11 @@ function isThemeId(v: unknown): v is ThemeId {
 function readInitial(): ThemeId {
   try {
     const stored = localStorage.getItem(KEY);
+    if (stored === 'retro-warm' && !localStorage.getItem(ALBUM_MOVED)) {
+      localStorage.setItem(ALBUM_MOVED, '1');
+      localStorage.setItem(KEY, 'fotoalbum');
+      return 'fotoalbum';
+    }
     if (isThemeId(stored)) return stored;
   } catch {
     /* storage unavailable — default design */
@@ -72,7 +94,9 @@ function apply(id: ThemeId) {
   try {
     const root = document.documentElement;
     if (id === BASE) delete root.dataset.theme;
-    else root.dataset.theme = id;
+    else root.dataset.theme = id === 'fotoalbum' ? 'retro-warm' : id;
+    if (id === 'fotoalbum') root.dataset.album = '';
+    else delete root.dataset.album;
     const color = THEMES.find((t) => t.id === id)?.browserColor;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta && color) meta.setAttribute('content', color);
@@ -103,7 +127,13 @@ export function getTheme(): ThemeId {
 
 /** React binding for the Stitch design's own app frame. */
 export function useWarmChrome(): boolean {
-  return useTheme() === 'retro-warm';
+  const t = useTheme();
+  return t === 'retro-warm' || t === 'fotoalbum';
+}
+
+/** React binding for the photo album look (components/album/). */
+export function useAlbum(): boolean {
+  return useTheme() === 'fotoalbum';
 }
 
 export function setTheme(id: ThemeId) {

@@ -106,7 +106,7 @@ export const LivingRoom: React.FC<{
             )}
       </p>
       <WeatherSwitch openSignal={weatherAsk} />
-      <div className={warm ? 'px-2' : ''}>
+      <div className={`rm-room-greeting ${warm ? 'px-2' : ''}`}>
         <h2 className={warm ? 'text-2xl md:text-3xl mt-1 mb-1' : 'text-3xl md:text-4xl mb-1'}>{greeting.title}</h2>
         <p className="text-lg italic text-retro-brown mb-4">{greeting.line}</p>
       </div>

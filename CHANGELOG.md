@@ -7,6 +7,21 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Neues Design „Fotoalbum“: die App sieht ganz neu aus** (2026-12-06, PR #353):
+  RetroMind hat einen neuen Look wie ein Fotoalbum aus dem Wohnzimmerschrank:
+  cremefarbenes Papier, Petrol, 70er-Orange und Senfgelb, warme Überschriften
+  und eine Schrift, die besonders gut zu lesen ist. Oben begrüßt dich die App
+  mit Datum und Reiseziel, rechts sitzen der Adventskalender und das runde
+  „M“ für das Menü. Unten gibt es jetzt eine feste Leiste mit vier Bereichen:
+  Zuhause, Zugfahrt, Erinnerungen und Spielhalle. Auf „Zuhause“ steht oben
+  dein nächster Schritt in der Zugfahrt, darunter die Frage des Tages, „Dein
+  Jahr“ (antippen für den Film zum Jahr), „Dein Buch“, die Stube und „Mehr
+  von damals“. Die Spielhalle ist ein ruhiger Eingang, drinnen bleibt
+  RetroMind Gaming, wie es ist. Schnee fliegt nicht mehr über den Text. Die
+  Zugfahrt und die Erinnerungen bekommen den neuen Look in den nächsten
+  Schritten. Die bisherigen Designs kannst du in den Einstellungen weiter
+  wählen.
+
 - **Die Stube ist aufgeräumt** (2026-12-06, PR #352):
   Die Startseite der Zeitreise war über sieben Handy-Bildschirme lang. Jetzt
   steht oben dein nächster Schritt, die Zugfahrt mit „Wieder einsteigen“,
