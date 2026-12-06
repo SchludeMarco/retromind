@@ -41,7 +41,15 @@
   flex-wrap: wrap;
   gap: 0.45rem;
 }
+.rm-lq-multi {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-retro-amber-dark);
+}
 .rm-lq-chip {
+  overflow-wrap: anywhere;
+  hyphens: auto;
   border: 1.5px solid color-mix(in srgb, var(--color-retro-tan) 45%, transparent);
   background: var(--color-retro-paper-white, #fff);
   color: var(--color-retro-ink);

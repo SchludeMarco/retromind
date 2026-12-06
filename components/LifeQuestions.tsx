@@ -73,12 +73,25 @@ export const QuestionCard: React.FC<{
   const [year, setYear] = useState(saved?.year ?? guessYear(q, birthYear));
   const [showAll, setShowAll] = useState(false);
   const chips = useMemo(() => catalogFor(q, year, showAll), [q, year, showAll]);
-  const [picked, setPicked] = useState<string | null>(saved && chips.includes(saved.answer) ? saved.answer : null);
-  const [own, setOwn] = useState(saved && !chips.includes(saved.answer) ? saved.answer : '');
+  // One pick, or for questions where several fit (q.multi) any number of
+  // cards plus your own words; the saved answer is then "A, B, own".
+  const multi = !!q.multi;
+  const savedParts = saved ? (multi ? saved.answer.split(', ') : [saved.answer]) : [];
+  const [picks, setPicks] = useState<string[]>(() => savedParts.filter((p) => chips.includes(p)));
+  const [own, setOwn] = useState(() => savedParts.filter((p) => !chips.includes(p)).join(', '));
   const [listening, setListening] = useState(false);
   const recRef = useRef<any>(null);
   const minYear = birthYear ?? 1940;
-  const answer = own.trim() || picked || '';
+  const answer = multi ? [...picks, own.trim()].filter(Boolean).join(', ') : own.trim() || picks[0] || '';
+  const isOn = (c: string) => picks.includes(c) && (multi || !own.trim());
+  const toggle = (c: string) => {
+    if (!multi) {
+      setPicks([c]);
+      setOwn('');
+      return;
+    }
+    setPicks((now) => (now.includes(c) ? now.filter((p) => p !== c) : [...now, c]));
+  };
 
   const listen = () => {
     if (!SpeechRecognitionImpl) return;
@@ -88,7 +101,7 @@ export const QuestionCard: React.FC<{
     rec.interimResults = false;
     rec.onresult = (e: any) => {
       setOwn(Array.from(e.results).map((r: any) => r[0].transcript).join(' '));
-      setPicked(null);
+      if (!multi) setPicks([]);
     };
     rec.onend = () => setListening(false);
     rec.onerror = () => setListening(false);
@@ -148,15 +161,23 @@ export const QuestionCard: React.FC<{
           <h3 id={qId} className="rm-lq-question">{title ?? questionText(q)}</h3>
         </>
       )}
+      {multi && (
+        <p className="rm-lq-multi">
+          {picks.length > 1
+            ? tr(`${picks.length} picked, tap as many as fit`, `${picks.length} ausgewählt, tippe alle an, die passen`)
+            : tr('Several answers possible: tap all that fit.', 'Mehrere Antworten möglich: tippe alle an, die passen.')}
+        </p>
+      )}
       <div key={`chips-${nudge}`} className={`rm-lq-chips ${nudge && !answer ? 'is-nudge' : ''}`}>
         {chips.map((c) => (
           <button
             key={c}
             type="button"
-            aria-pressed={picked === c && !own.trim()}
-            className={`rm-lq-chip ${picked === c && !own.trim() ? 'is-on' : ''}`}
-            onClick={() => { setPicked(c); setOwn(''); }}
+            aria-pressed={isOn(c)}
+            className={`rm-lq-chip ${isOn(c) ? 'is-on' : ''}`}
+            onClick={() => toggle(c)}
           >
+            {multi && isOn(c) && <span aria-hidden="true">✓ </span>}
             {c}
           </button>
         ))}
@@ -173,7 +194,7 @@ export const QuestionCard: React.FC<{
           value={own}
           onChange={(e) => setOwn(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') save(); }}
-          placeholder={tr('Or write your own …', 'Oder selbst schreiben …')}
+          placeholder={multi ? tr('Something else …', 'Noch etwas anderes …') : tr('Or write your own …', 'Oder selbst schreiben …')}
           maxLength={200}
         />
         {SpeechRecognitionImpl && (

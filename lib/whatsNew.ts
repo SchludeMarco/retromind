@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Mehrere Antworten auf einmal': {
+    title: 'Several answers at once',
+    text: 'For questions where more than one answer fits, you can now tap several cards, for example “What did you collect?”, toys, sweets, favourite TV show, posters, fashion, hangout, music player, film and the big new gadget at home. Picked cards get a tick, and you can add something of your own. It all goes into your book together. Questions about a first or about exactly one thing keep one answer. Long words like “Kinder Surprise figures” no longer stick out of the card.',
+  },
   'Neues Design „Fotoalbum“: die App sieht ganz neu aus': {
     title: 'New design “Photo album”: the app looks all new',
     text: 'RetroMind has a new look like a photo album from the living-room cupboard: cream paper, petrol, 70s orange and mustard, warm headings and a typeface that is especially easy to read. At the top the app greets you with the date and your destination, on the right sit the Advent calendar and the round “M” for the menu. At the bottom there is now a fixed bar with four areas: Home, Train ride, Memories and Arcade. On “Home” your next step on the train ride is on top, then the question of the day, “Your year” (tap for the year’s film), “Your book”, the parlour and “More from back then”. The arcade is a calm entrance; inside, RetroMind Gaming stays as it is. Snow no longer drifts over the text. The train ride and the memories get the new look in the next steps. You can still pick the previous designs in the settings.',
