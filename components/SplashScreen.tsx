@@ -427,7 +427,7 @@ export const SplashScreen: React.FC<{
             'The music comes from Spotify. Only once you switch it on does Spotify get your IP address and may set cookies.',
             'Die Musik kommt von Spotify. Erst wenn du sie einschaltest, bekommt Spotify deine IP-Adresse und kann Cookies setzen.'
           )}{' '}
-          <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline">
+          <a href={PRIVACY_URL} target="_blank" rel="noreferrer" className="underline rm-tap">
             {tr('Privacy', 'Datenschutz')}
           </a>
         </p>

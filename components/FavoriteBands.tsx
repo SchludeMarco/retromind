@@ -15,7 +15,8 @@ export const FavoriteBands: React.FC<{
   inputId: string;
   notMine: string[];
   onNotMineChange: (notMine: string[]) => void;
-}> = ({ artists, onChange, birthDate, inputId, notMine, onNotMineChange }) => {
+  onDraftChange?: (draft: string) => void;
+}> = ({ artists, onChange, birthDate, inputId, notMine, onNotMineChange, onDraftChange }) => {
   const birthYear = birthYearOf(birthDate);
   const groups = useMemo(() => bandIdeas(birthYear, artists), [birthYear, artists]);
 
@@ -41,6 +42,7 @@ export const FavoriteBands: React.FC<{
       notMine={notMine}
       onNotMineChange={onNotMineChange}
       bundle={(n) => tr(`${n} favorites`, `${n} Favoriten`)}
+      onDraftChange={onDraftChange}
     />
   );
 };

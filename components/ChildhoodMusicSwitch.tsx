@@ -16,7 +16,7 @@ export const ChildhoodMusicSwitch: React.FC<{ decade?: string; className?: strin
     >
       <span className="text-left leading-tight">
         🧸 {tr('Music of my childhood', 'Musik meiner Kindheit')}
-        {era && <small className="block text-[11px] font-normal opacity-80">{tr(`plays the ${era}s, whatever the date`, `spielt die ${era}er, egal welches Datum`)}</small>}
+        {era && <small className="block text-[13px] font-normal opacity-80">{tr(`plays the ${era}s, whatever the date`, `spielt die ${era}er, egal welches Datum`)}</small>}
       </span>
       <span aria-hidden="true" className={`relative shrink-0 w-11 h-6 rounded-full transition-colors ${on ? 'bg-[#bf4b28]' : 'bg-[#8a7a6a]'}`}>
         <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-[#f7ecd6] transition-transform ${on ? 'translate-x-5' : ''}`} />

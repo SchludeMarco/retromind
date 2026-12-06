@@ -24,8 +24,14 @@ export const ChipPicker: React.FC<{
    *  only a count and the first names show. Gets the item count, returns the
    *  noun ("12 favorites"). */
   bundle?: (count: number) => string;
-}> = ({ label, inputId, placeholder, items, onChange, groups, ideasLabel, ideasIntro, ideasOpen: openAtStart = false, notMine, onNotMineChange, bundle }) => {
-  const [draft, setDraft] = useState('');
+  /** Hears what is typed but not yet added (the interview's "Weiterfahren"). */
+  onDraftChange?: (draft: string) => void;
+}> = ({ label, inputId, placeholder, items, onChange, groups, ideasLabel, ideasIntro, ideasOpen: openAtStart = false, notMine, onNotMineChange, bundle, onDraftChange }) => {
+  const [draft, setDraftState] = useState('');
+  const setDraft = (v: string) => {
+    setDraftState(v);
+    onDraftChange?.(v);
+  };
   const [ideasOpen, setIdeasOpen] = useState(openAtStart);
   const [listOpen, setListOpen] = useState(false);
   const bundled = !!bundle && items.length > 1;

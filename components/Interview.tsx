@@ -520,21 +520,32 @@ const QuestionScreen: React.FC<InterviewProps & {
   const toggle = (id: string) =>
     setPicks((p) => (p.includes(id) ? p.filter((x) => x !== id) : q.single ? [id] : [...p, id]));
 
+  const [bandDraft, setBandDraft] = useState('');
   const ready =
     q.kind === 'name' ? !!text.trim()
       : q.kind === 'date' ? /^\d{4}-\d{2}-\d{2}$/.test(text) && text <= todayIso()
       : q.kind === 'chips' ? picks.length > 0 || !!extra.trim()
       : q.kind === 'multi' ? picks.length > 0
-      : q.kind === 'bands' ? profile.favoriteArtists.length > 0
+      : q.kind === 'bands' ? profile.favoriteArtists.length > 0 || !!bandDraft.trim()
       : !!text.trim();
 
   // A press must be felt: a ready answer sets off with a short "pressed"
   // moment; without an answer the cards wiggle and a hint says what is missing.
   const [nudge, setNudge] = useState(0);
   const [sending, setSending] = useState(false);
+  const pendingBands = useRef<string[] | null>(null);
   const go = () => {
     if (rewinding || sending) return;
-    if (!ready) {
+    // A band typed but not yet added with "+" counts too: it joins the list
+    // as you ride on (Marco, 2026-12-06: typed "Nena", the button stayed pale).
+    const typed = q.kind === 'bands' ? bandDraft.trim() : '';
+    pendingBands.current = null;
+    if (typed) {
+      const list = profile.favoriteArtists.some((a) => a.toLowerCase() === typed.toLowerCase()) ? profile.favoriteArtists : [...profile.favoriteArtists, typed];
+      pendingBands.current = list;
+      onProfile({ favoriteArtists: list });
+    }
+    if (!ready && !typed) {
       tapFeel(40);
       setNudge((n) => n + 1);
       return;
@@ -564,7 +575,7 @@ const QuestionScreen: React.FC<InterviewProps & {
       const v = picks.map((id) => options.find((x) => x.id === id)?.label ?? id).join(', ');
       return onSave({ v, opts: picks, at }, undefined, { interests: picks });
     }
-    if (q.kind === 'bands') return onSave({ v: profile.favoriteArtists.join(', '), at });
+    if (q.kind === 'bands') return onSave({ v: (pendingBands.current ?? profile.favoriteArtists).join(', '), at });
     onSave({ v: text.trim(), at }, text.trim());
   };
 
@@ -669,6 +680,7 @@ const QuestionScreen: React.FC<InterviewProps & {
                   birthDate={profile.birthDate}
                   notMine={profile.notMine ?? []}
                   onNotMineChange={(notMine) => onProfile({ notMine })}
+                  onDraftChange={setBandDraft}
                 />
               </div>
             )}
@@ -814,8 +826,8 @@ export const InterviewCard: React.FC<{
         </>
       )}
       <div className="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-sm font-semibold">
-        <button type="button" onClick={onOverview} className="underline">🗺 {tr('Timetable', 'Fahrplan')}</button>
-        <button type="button" onClick={onOpenLine} className="underline">▤ {tr(`My life line (${blocks})`, `Meine Lebensleiste (${blocks})`)}</button>
+        <button type="button" onClick={onOverview} className="underline rm-tap">🗺 {tr('Timetable', 'Fahrplan')}</button>
+        <button type="button" onClick={onOpenLine} className="underline rm-tap">▤ {tr(`My life line (${blocks})`, `Meine Lebensleiste (${blocks})`)}</button>
       </div>
     </section>
   );
