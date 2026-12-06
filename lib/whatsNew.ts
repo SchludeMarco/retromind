@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Neues Design „Fotoalbum“: die App sieht ganz neu aus': {
+    title: 'New design “Photo album”: the app looks all new',
+    text: 'RetroMind has a new look like a photo album from the living-room cupboard: cream paper, petrol, 70s orange and mustard, warm headings and a typeface that is especially easy to read. At the top the app greets you with the date and your destination, on the right sit the Advent calendar and the round “M” for the menu. At the bottom there is now a fixed bar with four areas: Home, Train ride, Memories and Arcade. On “Home” your next step on the train ride is on top, then the question of the day, “Your year” (tap for the year’s film), “Your book”, the parlour and “More from back then”. The arcade is a calm entrance; inside, RetroMind Gaming stays as it is. Snow no longer drifts over the text. The train ride and the memories get the new look in the next steps. You can still pick the previous designs in the settings.',
+  },
   'Die Stube ist aufgeräumt': {
     title: 'The parlour is tidied up',
     text: 'The time travel start page used to be seven phone screens long. Now your next step is on top, the train ride with “Board the train”, followed by the parlour and the question of the day. Everything else sits under “More from back then” behind six tiles that open when you tap them: travel date, today back then, decades, archive, family book and memory book. The welcome text only shows on your first visit. “Install the app”, “Calendar” and “How RetroMind handles your data” are in the side panel. Instead of the handle at the right edge, the parlour has a “Menu” button at the bottom right of the ticker, so nothing covers the cards any more. The round “?” is now “Questions about the app” in the menu, and “Back to top” is gone on phones because the page is short enough. This applies to the “Retro Warm” design.',

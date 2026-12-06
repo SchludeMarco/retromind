@@ -38,8 +38,9 @@ import { playRewind } from './lib/clockSounds';
 import { JourneyBar } from './components/JourneyBar';
 import { IMPRINT_URL, PRIVACY_URL, setConsent } from './lib/privacy';
 import { lazyLoad } from './lib/lazyLoad';
-import { useWarmChrome } from './lib/theme';
+import { useAlbum, useWarmChrome } from './lib/theme';
 import { WarmTopBar } from './components/WarmChrome';
+import { AlbumHeader, AlbumTabBar, AlbumArcade, type AlbumTab } from './components/album/AlbumChrome';
 import {
   IntroPhase,
   OnboardingPhase,
@@ -205,6 +206,9 @@ const App: React.FC = () => {
     import('./lib/push').then((m) => m.refreshDevice()).catch(() => {});
   }, []);
   const warm = useWarmChrome();
+  // The photo album look (lib/theme.ts): its own frame on the home page.
+  const album = useAlbum();
+  const [albumTab, setAlbumTab] = useState<AlbumTab>('home');
   const [aiAvailability, setAiAvailability] = useState<AiAvailability>('unknown');
   const [toast, setToast] = useState<string | null>(null);
 
@@ -909,10 +913,11 @@ const App: React.FC = () => {
   ) : null;
   // On the Stube the menu sits in the ticker at the bottom instead of the
   // handle at the right edge, so nothing lies over the cards (2026-12-06).
-  const menuInTicker = warm && verified && !showSplash && phase === 'intro' && !interviewOpen;
+  const albumHome = album && verified && !showSplash && phase === 'intro';
+  const menuInTicker = !album && warm && verified && !showSplash && phase === 'intro' && !interviewOpen;
 
   return (
-    <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${warm ? 'pt-16 pb-24' : 'pb-16'} ${menuInTicker ? 'rm-no-handle' : ''}`}>
+    <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${albumHome ? 'pt-4 pb-28' : warm ? 'pt-16 pb-24' : 'pb-16'} ${menuInTicker || albumHome ? 'rm-no-handle' : ''}`}>
       <BootOverlay />
       <CrtOverlay />
       <ChristmasDeco />
@@ -920,10 +925,10 @@ const App: React.FC = () => {
       {/* All controls behind one handle at the right edge, halfway down
           (Marco, 2026-10-18); on the welcome screen too, so sound and
           language can be set before the first note. */}
-      {!isSettingsOpen && !isHelpOpen && !isGuestChatOpen && !menuInTicker && (
+      {!isSettingsOpen && !isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && !interviewOpen) && (
         <ControlHandle hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} />
       )}
-      {warm && !showSplash && verified && <WarmTopBar phase={phase} onAdvent={openAdvent} />}
+      {warm && !albumHome && !showSplash && verified && <WarmTopBar phase={phase} onAdvent={openAdvent} />}
       {showSplash && <SplashScreen destinationDate={destinationDate} onDestinationChange={setTravelDate} onLaunch={launchFromSplash} onReveal={() => setMenuRevealed(true)} onStart={() => setShowSplash(false)} />}
       {/* Off-screen, always mounted: autoplays the era's real Spotify
           playlist in the background once the first tap/click unlocks audio
@@ -940,7 +945,16 @@ const App: React.FC = () => {
           gets this card once they are through the name form, not in it. */}
       {!showSplash && verified && <MusicConsentBanner />}
 
-      {verified && (!warm || phase === 'intro') && <Header compact={phase !== 'intro'} />}
+      {verified && !albumHome && (!warm || phase === 'intro') && <Header compact={phase !== 'intro'} />}
+      {albumHome && (
+        <AlbumHeader
+          name={user.name}
+          year={travelYear}
+          hasNews={unseenNews || chatUnread}
+          onMenu={() => { playSFX('click'); setIsSettingsOpen(true); }}
+          onAdvent={openAdvent}
+        />
+      )}
       {/* The way into Gaming at the very top right (Retro Warm has it in its top strip). */}
       {verified && !showSplash && !warm && <GamingCorner />}
       {verified && !showSplash && !warm && <AdventCorner onOpen={openAdvent} />}
@@ -1111,9 +1125,9 @@ const App: React.FC = () => {
               onSelect={(p) => { if (p === 'intro') goHome(); else if (p !== phase) goTo(p); }}
             />
           )}
-          <YearWelcome year={travelYear} travel={travel} onPlayingChange={handleYearVideo} />
+          {!albumHome && <YearWelcome year={travelYear} travel={travel} onPlayingChange={handleYearVideo} />}
           {musicDock}
-          <BackToTop warm={warm} hidden={isChatOpen} onClick={() => playSFX('click')} />
+          {!albumHome && <BackToTop warm={warm} hidden={isChatOpen} onClick={() => playSFX('click')} />}
           {/* What's playing, between "Nach oben" and the "?" help (Marco, 2026-10-18). */}
           {!showSplash && musicMini && !isChatOpen && <div className="rm-bottom-music rm-fixed no-print">{musicMini('float')}</div>}
           {/* Questions about the app: the AI help at the very bottom right. */}
@@ -1146,8 +1160,11 @@ const App: React.FC = () => {
           {/* A corner of the Stube above every station (components/StationCorner.tsx). */}
           {phase !== 'intro' && <StationCorner phase={phase} warm={warm} />}
 
-          {phase === 'intro' && (
+          {albumHome && albumTab === 'arcade' && <AlbumArcade />}
+          {phase === 'intro' && !(albumHome && albumTab === 'arcade') && (
             <IntroPhase
+              yearCard={<YearWelcome year={travelYear} travel={travel} onPlayingChange={handleYearVideo} />}
+              travelYear={travelYear}
               resumeTarget={resumeTarget}
               memoriesCount={memories.length}
               onStart={() => openInterview()}
@@ -1259,7 +1276,21 @@ const App: React.FC = () => {
             />
           )}
           </div>
-          {phase === 'intro' && (
+          {albumHome && !interviewOpen && (
+            <AlbumTabBar
+              active={albumTab}
+              onTab={(t) => {
+                playSFX('click');
+                if (t === 'train') openInterview('next');
+                else if (t === 'memories') setLifeLineOpen(true);
+                else {
+                  setAlbumTab(t);
+                  window.scrollTo({ top: 0 });
+                }
+              }}
+            />
+          )}
+          {phase === 'intro' && !albumHome && (
             <RetroTicker
               warm={warm}
               focusDecade={focusDecade}
