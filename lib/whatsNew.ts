@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Erinnerungen als Polaroid-Buch': {
+    title: 'Memories as a polaroid book',
+    text: 'Step 3 of the new design: the “Memories” area in the bar at the bottom now shows your book. Every memory is a little polaroid with your answer as a quote and where it came from underneath (say “Train ride · Childhood”); short answers show the question too. Everything is sorted by decade (“The 80s”, “The 90s” …), and at the top you can filter by childhood, youth and later. “Share” sends a small selection to family or friends, and “Leaf through as a book” opens the life line as before. While the book is still empty, a button takes you straight onto the train.',
+  },
   'Die Zugfahrt im Fotoalbum-Look': {
     title: 'The train ride in the photo album look',
     text: 'Step 2 of the new design: the train ride now looks like the rest of the app. Light paper instead of dark wood, the window in a petrol frame like a photo glued into an album, headings in the album typeface. The answer cards lie straight and calm, picked ones turn petrol blue, and “All aboard” is the one orange button. The clock, station sign, landscape, weather, stamp and departure board are all still there. In the Classic and Night Shift designs the train ride stays as it was.',

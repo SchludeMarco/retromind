@@ -490,6 +490,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   helles Papier statt dunklem Holz, Fenster im Petrol-Rahmen wie ein Foto,
   ruhige gerade Antwortkarten (gewählt = Petrol) und ein klarer orangefarbener
   „Weiterfahren“-Knopf.
+  Der Bereich „Erinnerungen“ ist ein Polaroid-Buch
+  ([`components/album/AlbumMemories.tsx`](components/album/AlbumMemories.tsx)):
+  alles Erzählte als kleine Fotos mit Zitat und Herkunft, nach Jahrzehnten
+  sortiert, filterbar nach Kindheit, Jugend und Später, mit „Teilen“ und
+  „Als Buch durchblättern“ (öffnet die Lebensleiste).
 - **Aufgeräumte Stube** (Retro Warm, [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx)) –
   oben der nächste Schritt (die Zugfahrt mit „Wieder einsteigen“), darunter
   die Stube zum Antippen und die Frage des Tages. Alles Weitere wartet unter
