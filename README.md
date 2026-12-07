@@ -54,6 +54,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Aufleuchten ([`lib/microFx.ts`](lib/microFx.ts),
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
+- **Station geschafft** ([`components/train/StationStamp.tsx`](components/train/StationStamp.tsx),
+  [`components/Interview.tsx`](components/Interview.tsx)) – am Ende jeder
+  Station der Zugfahrt landet ein Stempel „Erzählt“ mit Funken, Plopp und
+  kurzem Vibrieren, dazu „Herzlichen Glückwunsch! Station … abgeschlossen“.
+  Vor der Weiterfahrt zeigt eine Anzeigetafel im Fenster „Der Zug fährt ab –
+  Vorsicht! Nächster Halt: …“ mit Pfiff und Hupe. Jede Antwort der Station
+  lässt sich antippen und neu beantworten; „Station wiederholen“ und „Neu
+  starten“ (mit Rückfrage) gibt es am Stationsende und im Fahrplan.
 - **Zeitreise als Zugfahrt: das Lebensinterview**
   ([`lib/interview.ts`](lib/interview.ts),
   [`lib/trainStations.ts`](lib/trainStations.ts),

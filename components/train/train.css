@@ -259,7 +259,11 @@
 
 /* Told answers and the timetable */
 .rmt-told { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
-.rmt-told li { border-radius: 1.25rem; padding: 0.75rem 1rem; background: var(--rmt-p6); }
+.rmt-told li { border-radius: 1.25rem; background: var(--rmt-p6); }
+.rmt-told-row { position: relative; display: block; width: 100%; text-align: left; padding: 0.75rem 2.6rem 0.75rem 1rem; border-radius: 1.25rem; color: inherit; }
+.rmt-told-row i { position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 1.1rem; color: var(--rmt-primary); }
+.rmt-told-row:active { transform: scale(0.99); }
+.rmt-told b.is-open { font-weight: 700; font-style: italic; color: rgba(43, 29, 20, 0.55); }
 .rmt-told li:nth-child(odd) { background: var(--rmt-p2); }
 .rmt-told span { display: block; font-size: 0.9rem; font-weight: 700; color: rgba(43, 29, 20, 0.7); }
 .rmt-told b { display: block; font-size: 1.1rem; font-weight: 800; }
@@ -379,3 +383,92 @@
   .rmt-ding { animation: none; opacity: 0; }
   .rmt-flash, .rmt-bolt { display: none; }
 }
+
+/* A station is told: the "Erzählt" stamp and its sparks (StationStamp.tsx) */
+.rmt-stamp-wrap {
+  position: absolute; top: -2.4rem; right: 0.9rem; z-index: 3; width: 5.6rem; height: 5.6rem;
+  pointer-events: none;
+}
+.rmt-stamp-wrap.is-inline { position: relative; top: auto; right: auto; margin: 0.9rem auto 0.2rem; }
+.rmt-stamp {
+  position: absolute; inset: 0; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--rmt-cream); color: var(--rmt-primary);
+  border: 3px solid var(--rmt-primary); box-shadow: inset 0 0 0 3px var(--rmt-cream), inset 0 0 0 5px var(--rmt-primary), 0 8px 18px -6px rgba(0, 0, 0, 0.45);
+  transform: rotate(-12deg); opacity: 0; line-height: 1;
+}
+.rmt-stamp-check { font-size: 1.35rem; font-weight: 900; }
+.rmt-stamp b { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.1rem; }
+.rmt-stamp small { max-width: 4.4rem; font-size: 0.6rem; font-weight: 800; line-height: 1.1; text-align: center; color: var(--rmt-wood-light); margin-top: 0.15rem; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rmt-stamp-wrap.is-on .rmt-stamp { animation: rmtStamp 0.62s cubic-bezier(.5, 0, .4, 1) forwards; }
+@keyframes rmtStamp {
+  0% { opacity: 0; transform: rotate(-30deg) scale(2.3); }
+  50% { opacity: 1; transform: rotate(-10deg) scale(0.9); }
+  68% { transform: rotate(-13deg) scale(1.06); }
+  100% { opacity: 1; transform: rotate(-12deg) scale(1); }
+}
+.rmt-sparks { position: absolute; left: 50%; top: 50%; }
+.rmt-sparks i {
+  position: absolute; left: calc(var(--s) / -2); top: calc(var(--s) / -2); width: var(--s); height: var(--s);
+  border-radius: 999px; background: var(--rmt-primary); opacity: 0;
+  box-shadow: 0 0 6px 1px rgba(243, 198, 78, 0.8);
+}
+.rmt-sparks i.is-gold { background: var(--rmt-sun); }
+.rmt-sparks i.is-star { border-radius: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); width: calc(var(--s) * 2); height: calc(var(--s) * 2); left: calc(var(--s) * -1); top: calc(var(--s) * -1); box-shadow: none; }
+.rmt-stamp-wrap.is-on .rmt-sparks i { animation: rmtSpark 0.95s cubic-bezier(.15, .7, .3, 1) var(--d) forwards; }
+@keyframes rmtSpark {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 14px)) scale(0.2) rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rmt-stamp-wrap.is-on .rmt-stamp { animation: none; opacity: 1; }
+  .rmt-sparks { display: none; }
+}
+.rmt-kicker-stamped { padding-right: 6rem; }
+
+/* Leaving a told station: the departure board over the window (Interview goOn) */
+.rmt-depart {
+  position: absolute; left: 50%; top: 14%; z-index: 11; width: min(19rem, 86%);
+  transform: translateX(-50%); transform-origin: 50% -2rem;
+  border-radius: 1.25rem; border: 4px solid var(--rmt-cream); background: var(--rmt-enamel);
+  padding: 0.7rem 1rem 0.85rem; text-align: center; color: var(--rmt-cream);
+  box-shadow: 0 22px 34px -12px rgba(0, 0, 0, 0.6);
+  animation: rmtDepartIn 0.75s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+.rmt-depart-warn {
+  display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px; background: var(--rmt-sun); color: var(--rmt-wood);
+  padding: 0.25rem 0.75rem; font-size: 0.85rem; font-weight: 800;
+}
+.rmt-depart-warn i { width: 0.6rem; height: 0.6rem; border-radius: 999px; background: var(--rmt-primary); animation: rmtBlink 0.7s steps(2, start) infinite; }
+.rmt-depart-label { margin-top: 0.55rem; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 248, 236, 0.8); }
+.rmt-depart-name { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.75rem; line-height: 1.1; color: #fff; }
+.rmt-depart-sub { margin-top: 0.15rem; font-size: 0.95rem; font-weight: 700; color: var(--rmt-sun); }
+@keyframes rmtDepartIn {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-1.5rem) rotate(-8deg); }
+  55% { opacity: 1; transform: translateX(-50%) rotate(4deg); }
+  80% { transform: translateX(-50%) rotate(-1.5deg); }
+  100% { opacity: 1; transform: translateX(-50%) rotate(0); }
+}
+@keyframes rmtBlink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .rmt-depart { animation: none; } .rmt-depart-warn i { animation: none; } }
+/* "Herzlichen Glückwunsch! Station … abgeschlossen" under the stamp */
+.rmt-congrats {
+  margin-top: 0.2rem; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.15rem; line-height: 1.2; color: var(--rmt-wood);
+  animation: rmtCongrats 0.5s ease-out 0.45s both;
+}
+@keyframes rmtCongrats { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rmt-congrats { animation: none; } }
+
+/* Repeat a station / start it over (Interview StationRedo) */
+.rmt-redo { margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.rmt-redo.is-small { margin: 0.4rem 0 0 3.75rem; justify-content: flex-start; }
+.rmt-redo-btn {
+  min-height: 44px; border-radius: 999px; border: 2px solid rgba(43, 29, 20, 0.18); background: transparent;
+  padding: 0.4rem 1rem; font-weight: 800; font-size: 0.95rem; color: var(--rmt-wood);
+}
+.rmt-redo-btn:active { transform: translateY(1px); }
+.rmt-redo-btn.is-danger { border-color: var(--rmt-primary); background: var(--rmt-primary); color: #fff; }
+.rmt-redo-ask { margin-top: 0.9rem; border-radius: 1.25rem; background: var(--rmt-p6); padding: 0.85rem 1rem; text-align: center; }
+.rmt-redo-ask p { font-weight: 700; color: var(--rmt-wood); line-height: 1.35; }
+.rmt-redo-ask .rmt-redo { margin-top: 0.6rem; }

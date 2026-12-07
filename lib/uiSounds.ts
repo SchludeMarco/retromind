@@ -167,6 +167,53 @@ export function playChime() {
   if (c) buildChime(c, c.destination);
 }
 
+/**
+ * A station is told: a rubber stamp lands on the paper (a soft thump), then a
+ * little sparkle of high tines while the sparks fly (components/train/StationStamp).
+ * `delay` is when the stamp hits the paper.
+ */
+export function playStamp(delay = 0.3) {
+  const c = audio();
+  if (!c) return;
+  const t = c.currentTime + delay;
+  const thump = c.createOscillator();
+  thump.type = 'sine';
+  thump.frequency.setValueAtTime(170, t);
+  thump.frequency.exponentialRampToValueAtTime(65, t + 0.14);
+  const tg = c.createGain();
+  tg.gain.setValueAtTime(0.0001, t);
+  tg.gain.exponentialRampToValueAtTime(0.32, t + 0.006);
+  tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+  thump.connect(tg).connect(c.destination);
+  thump.start(t);
+  thump.stop(t + 0.22);
+  // the rubber on the paper
+  const n = noise(c, 0.07);
+  const f = c.createBiquadFilter();
+  f.type = 'lowpass';
+  f.frequency.value = 900;
+  const ng = c.createGain();
+  ng.gain.setValueAtTime(0.18, t);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+  n.connect(f).connect(ng).connect(c.destination);
+  n.start(t);
+  n.stop(t + 0.08);
+  // the sparkle
+  [2093, 2637, 3136, 3951, 3136].forEach((freq, i) => {
+    const s = t + 0.08 + i * 0.06;
+    const o = c.createOscillator();
+    o.type = 'sine';
+    o.frequency.value = freq * vary(0.01);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, s);
+    g.gain.exponentialRampToValueAtTime(CHIME_GAIN * 0.45, s + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, s + 0.4);
+    o.connect(g).connect(c.destination);
+    o.start(s);
+    o.stop(s + 0.42);
+  });
+}
+
 export function playPop() {
   const c = audio();
   if (c) buildPop(c, c.destination);

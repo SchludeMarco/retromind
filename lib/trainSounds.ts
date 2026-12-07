@@ -360,6 +360,32 @@ export function playTravel(ms: number) {
   }
 }
 
+/**
+ * Leaving a told station: the conductor's whistle (a short trill), then the
+ * horn. The ride itself (playTravel) follows a few seconds later.
+ */
+export function playDeparture() {
+  const c = active ? audio() : null;
+  if (!c || !master) return;
+  const t = c.currentTime + 0.05;
+  const o = c.createOscillator();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(2350, t);
+  const lfo = c.createOscillator();
+  lfo.frequency.value = 26;
+  const depth = c.createGain();
+  depth.gain.value = 90;
+  lfo.connect(depth).connect(o.frequency);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.05, t + 0.03);
+  g.gain.setValueAtTime(0.05, t + 0.5);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+  o.connect(g).connect(master);
+  [o, lfo].forEach((x) => { x.start(t); x.stop(t + 0.8); });
+  window.setTimeout(horn, 900);
+}
+
 /** Arrived: horn. */
 export function playArrival() {
   horn();

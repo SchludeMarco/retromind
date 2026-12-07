@@ -68,7 +68,9 @@ export const HOP_MS = 1700;
 const FADE_MS = 2400;
 const WEATHER_FADE_MS = 4000;
 
-export const TrainWindow: React.FC<{ station: number; stopped?: boolean; ding?: string | null; weather?: WeatherEvent; hop?: { n: number; dir: 'fwd' | 'back' } }> = ({ station, stopped = false, ding, weather = 'calm', hop }) => {
+export type Departure = { name: string; sub: string };
+
+export const TrainWindow: React.FC<{ station: number; stopped?: boolean; ding?: string | null; weather?: WeatherEvent; hop?: { n: number; dir: 'fwd' | 'back' }; depart?: Departure | null }> = ({ station, stopped = false, ding, weather = 'calm', hop, depart }) => {
   // The ride: the old landscape races past (backwards when going back),
   // then the new one slowly fades in.
   const [shown, setShown] = useState(station);
@@ -132,7 +134,15 @@ export const TrainWindow: React.FC<{ station: number; stopped?: boolean; ding?: 
           <div className="rmt-glare" />
           <div className="rmt-vignette" />
         </div>
-        {ding && !travel && (
+        {depart && (
+          <div className="rmt-depart" role="status">
+            <div className="rmt-depart-warn"><i aria-hidden="true" />{tr('The train is leaving – mind the doors!', 'Der Zug fährt ab – Vorsicht!')}</div>
+            <div className="rmt-depart-label">{tr('Next stop:', 'Nächster Halt:')}</div>
+            <div className="rmt-depart-name">{depart.name}</div>
+            {depart.sub && <div className="rmt-depart-sub">{depart.sub}</div>}
+          </div>
+        )}
+        {ding && !travel && !depart && (
           <div key={ding} className="rmt-ding" role="status">
             <div className="rmt-ding-title">{tr('Ding-dong!', 'Ding-dong!')} 🔔</div>
             <div className="rmt-ding-sub">{tr(`Next stop: ${ding}`, `Nächster Halt: ${ding}`)}</div>

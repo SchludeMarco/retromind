@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Station geschafft: Stempel, Funken und eine richtige Abfahrt** (2026-12-07, PR #356):
+  Ist eine Station der Zugfahrt fertig, landet ein runder Stempel „Erzählt“
+  mit einem dumpfen Plopp auf der Karte, kleine Funken sprühen und das Handy
+  vibriert kurz. Darunter steht „Herzlichen Glückwunsch! Station … abgeschlossen“.
+  Weiter geht es nicht mehr einfach so: Die Ansicht fährt hoch zum Fenster, eine
+  Anzeigetafel meldet „Der Zug fährt ab – Vorsicht! Nächster Halt:
+  Regenbogenallee“, der Schaffner pfeift, die Hupe ertönt, und erst dann rollt
+  der Zug los. Am Ende einer Station kannst du jetzt auf jede Antwort tippen und
+  genau diese Frage neu beantworten. Mit „Station wiederholen“ gehst du alle
+  Fragen noch einmal durch (deine Antworten sind schon eingetragen), mit „Neu
+  starten“ fängst du die Station nach einer Rückfrage leer von vorn an. Beides
+  gibt es auch im Fahrplan bei jeder begonnenen Station.
+
 - **Auch bei Haustier und Traumberuf mehrere Antworten** (2026-12-07, PR #355):
   Bei „Welches Haustier hattest du?“ und „Was wolltest du werden?“ kannst du
   jetzt ebenfalls mehrere Karten antippen, etwa Hund und Katze oder erst
