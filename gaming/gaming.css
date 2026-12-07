@@ -7134,3 +7134,13 @@ button.pcard {
   -webkit-user-select: text;
   user-select: text;
 }
+
+/* One calendar for both apps: the big door 24 sits where the Zeitreise hangs it, the grid closes the gaps. */
+.advent-grid { grid-auto-flow: dense; }
+.advent-zeitreise {
+  margin: 12px 0 4px; padding: 10px 12px; border: 2px dashed #c99a3a; border-radius: 10px;
+  background: rgba(242, 193, 78, 0.12); text-align: center; display: grid; gap: 6px; justify-items: center;
+}
+.advent-zeitreise-kicker { font-size: 9px; color: #8a4a12; letter-spacing: 0.05em; line-height: 1.4; }
+.advent-zeitreise-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.advent-zeitreise-go { text-decoration: none; }

@@ -306,14 +306,16 @@ export function adventMessage({ date, arcadeShut, ttShut }) {
     site,
     message: (lang) => {
       const de = lang === "de";
+      // Since 2026-12-07 one calendar for both apps (lib/advent.ts): a door opened in
+      // either app counts in both, so this is the usual case.
       if (arcadeShut && ttShut)
         return big
           ? de
-            ? { title: "🎁 Heute sind die großen Türchen dran!", body: "Türchen 24 wartet zweimal: in der Zeitreise und in der Spielhalle. Frohe Weihnachten!", tag, open }
-            : { title: "🎁 Today is the big door!", body: "Door 24 is waiting twice: in Time Travel and in the arcade. Merry Christmas!", tag, open }
+            ? { title: "🎁 Heute ist das große Türchen dran!", body: "Hinter Türchen 24 warten dein großes Weihnachtsgeschenk für die Spielhalle und eine Überraschung für die Zeitreise. Frohe Weihnachten!", tag, open }
+            : { title: "🎁 Today is the big door!", body: "Behind door 24: your big Christmas present for the arcade and a surprise for Time Travel. Merry Christmas!", tag, open }
           : de
-            ? { title: `🎄 Türchen ${date} wartet zweimal`, body: "Heute ist in beiden Adventskalendern noch ein Türchen zu: in der Zeitreise und in der Spielhalle.", tag, open }
-            : { title: `🎄 Door ${date} is waiting twice`, body: "Both advent calendars still have today's door shut: in Time Travel and in the arcade.", tag, open };
+            ? { title: `🎄 Türchen ${date} wartet auf dich`, body: "Hinter dem heutigen Türchen stecken ein Geschenk für die Spielhalle und eine Überraschung für die Zeitreise.", tag, open }
+            : { title: `🎄 Door ${date} is waiting for you`, body: "Behind today's door: a present for the arcade and a surprise for Time Travel.", tag, open };
       if (arcadeShut)
         return big
           ? de

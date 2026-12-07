@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Ein Adventskalender für RetroMind und die Spielhalle': {
+    title: 'One Advent calendar for RetroMind and the arcade',
+    text: 'The two Advent calendars are now one. The doors hang in the same order in RetroMind and in the arcade, and behind every door there are both: the RetroMind surprise (a song, Grandma’s recipe, a story or a memory question) and the arcade’s present (coins, a quiz, coin rain, a hall present …), with a button that takes you straight to the same door in the other app. A door you open in one app is open in the other too; in the arcade a red “!” shows the present there is still waiting to be collected. The 6 PM reminder now comes just once, for the shared calendar.',
+  },
   'Die Stube ist der Einstieg, oben steht „Als Nächstes“': {
     title: 'The living room is where you start, with “Up next” at the top',
     text: 'Opening the app now always takes you to the living room. The train ride no longer starts by itself, only when you choose it. At the very top a green-framed box “Up next” shows exactly one next step: while questions are open, the train ride with station and question (say “Continue your train ride: Kinderwiese, question 1 of 9”), otherwise in December today’s Advent door, then the question of the day, and finally “Open your book”. Right below it is the living room, and everything else follows further down.',

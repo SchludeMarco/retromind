@@ -3,6 +3,8 @@ import { chip } from '../lib/chiptune';
 import { tr } from '../../lib/i18n';
 import { ADVENT_GIFTS, ADVENT_PRIZES, AdventGift, AdventLog, DOOR_ORDER, doorDay } from '../lib/advent';
 import { adventDoorOpened, adventHello, useNotifySettings } from '../../lib/push';
+import { ADVENT_DOORS } from '../../lib/advent';
+import { zeitreiseHref } from '../lib/cameFrom';
 
 // The advent calendar (lib/advent.ts, Marco 2026-11-28): 24 doors on a
 // winter night, today's glows, later ones are locked. Behind each door a
@@ -20,6 +22,10 @@ export interface YearStats {
 
 export const AdventCalendar: React.FC<{
   log: AdventLog;
+  /** Doors opened in either app (lib/advent.ts): shown open here too, their hall present still to collect. */
+  shared: number[];
+  /** Open the calendar right at this door (a link from the Zeitreise). */
+  startDoor?: number | null;
   upTo: number;
   stats: YearStats;
   jokers: number;
@@ -27,14 +33,18 @@ export const AdventCalendar: React.FC<{
   onReward: (door: number, coins: number) => number;
   onGoHunt: (door: number) => void;
   onClose: () => void;
-}> = ({ log, upTo, stats, jokers, onOpen, onReward, onGoHunt, onClose }) => {
+}> = ({ log, shared, startDoor, upTo, stats, jokers, onOpen, onReward, onGoHunt, onClose }) => {
   const [shown, setShown] = useState<{ door: number; fresh: boolean } | null>(null);
+  const isOpen = (door: number) => log.opened.includes(door) || shared.includes(door);
+  const opened = new Set([...log.opened, ...shared.filter((d) => d <= upTo)]).size;
   const [locked, setLocked] = useState<number | null>(null);
   const n = useNotifySettings();
   const reminder = n.prefs.on && n.prefs.advent && n.device === 'on';
 
   useEffect(() => {
     adventHello();
+    if (startDoor && startDoor <= upTo) tap(startDoor);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -47,7 +57,7 @@ export const AdventCalendar: React.FC<{
     return () => window.removeEventListener('keydown', onKey, true);
   }, [shown, onClose]);
 
-  const tap = (door: number) => {
+  function tap(door: number) {
     if (log.opened.includes(door)) {
       chip.play('blip');
       return setShown({ door, fresh: false });
@@ -61,9 +71,13 @@ export const AdventCalendar: React.FC<{
     const gift = onOpen(door);
     if (!gift) return chip.play('error');
     chip.play(door === 24 ? 'start' : 'achievement');
-    if (door === upTo) adventDoorOpened(doorDay(log.year, door));
+    // One calendar for both apps: the evening reminder knows the Zeitreise's door is open too.
+    if (door === upTo) {
+      adventDoorOpened(doorDay(log.year, door));
+      adventDoorOpened(doorDay(log.year, door), 'tt');
+    }
     setShown({ door, fresh: true });
-  };
+  }
 
   const daysLeft = (door: number) => door - upTo;
   const done = (door: number) => (log.done ?? []).includes(door);
@@ -84,18 +98,22 @@ export const AdventCalendar: React.FC<{
 
         <div className="advent-grid">
           {DOOR_ORDER.map((door) => {
-            const open = log.opened.includes(door);
+            const open = isOpen(door) && door <= upTo;
             const ready = !open && door <= upTo;
             const gift = ADVENT_GIFTS[door - 1];
+            // Opened in the Zeitreise: the hall's present behind it still waits to be collected.
+            const collect = open && !log.opened.includes(door);
             // A game, hunt or quiz that is still waiting to be played.
-            const pending = open && (gift.kind === 'hunt' || gift.kind === 'rain' || gift.kind === 'quiz') && !done(door);
+            const pending = collect || (open && (gift.kind === 'hunt' || gift.kind === 'rain' || gift.kind === 'quiz') && !done(door));
             return (
               <button
                 key={door}
                 className={`advent-door${door === 24 ? ' big' : ''}${open ? ' open' : ''}${ready ? ' ready' : ''}${door === upTo && !open ? ' today' : ''}${locked === door ? ' locked' : ''}${pending ? ' pending' : ''}`}
                 onClick={() => tap(door)}
                 aria-label={
-                  open
+                  collect
+                    ? tr(`Door ${door}: opened in RetroMind, your present here is waiting`, `Türchen ${door}: in RetroMind geöffnet, dein Geschenk hier wartet`)
+                    : open
                     ? tr(`Door ${door}: ${gift.title()}`, `Türchen ${door}: ${gift.title()}`)
                     : ready
                       ? tr(`Door ${door}: open it`, `Türchen ${door}: öffnen`)
@@ -122,7 +140,7 @@ export const AdventCalendar: React.FC<{
 
         <div className="advent-foot">
           <span className="pixel-font advent-count">
-            {tr(`OPENED: ${log.opened.length} / 24`, `GEÖFFNET: ${log.opened.length} / 24`)}
+            {tr(`OPENED: ${opened} / 24`, `GEÖFFNET: ${opened} / 24`)}
             {jokers > 0 && ` · 🃏 ×${jokers}`}
           </span>
           {n.device !== null && n.device !== 'unsupported' && (
@@ -162,6 +180,38 @@ export const AdventCalendar: React.FC<{
   );
 };
 
+/** The Zeitreise's surprise behind the same door: one calendar for both apps (lib/advent.ts). */
+const ZeitreiseDoor: React.FC<{ door: number }> = ({ door }) => {
+  const d = ADVENT_DOORS.find((x) => x.day === door);
+  if (!d) return null;
+  const t = (x: { en: string; de: string }) => tr(x.en, x.de);
+  const extra = d.kind === 'song' ? ` „${d.song}“ · ${d.artist}` : '';
+  const href = () => {
+    const u = new URL(zeitreiseHref(), window.location.href);
+    u.searchParams.set('adventDoor', String(door));
+    return u.toString();
+  };
+  return (
+    <div className="advent-zeitreise">
+      <p className="pixel-font advent-zeitreise-kicker">{tr('ALSO BEHIND THIS DOOR IN RETROMIND', 'AUSSERDEM HINTER DIESEM TÜRCHEN IN RETROMIND')}</p>
+      <p className="advent-zeitreise-title">
+        <span aria-hidden="true">{d.icon}</span> {t(d.title)}
+        {extra}
+      </p>
+      <a
+        className="px-btn advent-zeitreise-go"
+        href={href()}
+        onClick={(e) => {
+          e.currentTarget.href = href();
+        }}
+        data-nav
+      >
+        {d.kind === 'song' ? tr('▶ LISTEN IN RETROMIND', '▶ IN RETROMIND ANHÖREN') : d.kind === 'recipe' ? tr('🍪 TO THE RECIPE', '🍪 ZUM REZEPT') : tr('➜ OPEN IN RETROMIND', '➜ IN RETROMIND ÖFFNEN')}
+      </a>
+    </div>
+  );
+};
+
 /** What's behind one door. */
 const DoorView: React.FC<{
   door: number;
@@ -192,6 +242,7 @@ const DoorView: React.FC<{
         </span>
         <p className="pixel-font advent-gift-title">{gift.title()}</p>
         <p className="advent-gift-label">{gift.text()}</p>
+        <ZeitreiseDoor door={door} />
 
         {gift.kind === 'prize' && prizeHint}
         {gift.kind === 'joker' && <p className="pixel-font advent-gift-coins">+1 JOKER 🃏</p>}

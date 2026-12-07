@@ -110,7 +110,11 @@ zeigen dürfen.
   Challenge-Cron, standardmäßig an, Glocke im Kalender). Logik in
   [`lib/advent.ts`](lib/advent.ts), Kalender in
   [`components/AdventCalendar.tsx`](components/AdventCalendar.tsx), Stand
-  in `advent`/`bossJokers` im Spielstand (synchronisiert).
+  in `advent`/`bossJokers` im Spielstand (synchronisiert). Seit 2026-12-07
+  **ein Kalender mit der Zeitreise**: gleiche Reihenfolge der Türchen, in
+  RetroMind geöffnete Türchen sind hier auch offen (rotes „!“, bis das
+  Geschenk abgeholt ist), und im Geschenk steht, was in RetroMind hinter
+  demselben Türchen steckt, mit Link dorthin.
 - **Endgegner des Tages** – unter der Tages-Challenge in „Zocken“ jeden Tag
   ein Boss (Glitch-König, Mecha-Kong, Pixel-Hexe, Dr. Bit im Wechsel,
   sonntags der Arcade-Overlord mit 4 Runden, höheren Zielen und doppelten

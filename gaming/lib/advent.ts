@@ -156,8 +156,8 @@ export const ADVENT_GIFTS: AdventGift[] = [
   },
 ];
 
-/** The order of the doors on the calendar, mixed like on a real one; 24 is the big one at the end. */
-export const DOOR_ORDER = [7, 15, 2, 21, 11, 4, 18, 9, 13, 1, 23, 6, 16, 10, 19, 3, 12, 20, 5, 14, 22, 8, 17, 24];
+/** The order of the doors: the same as on the Zeitreise's calendar (one calendar for both apps, lib/advent.ts). */
+export { DOOR_ORDER } from '../../lib/advent';
 
 export interface AdventLog {
   /** The year of the December. */

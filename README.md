@@ -276,10 +276,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   dem Gaming-Joystick (in allen Designs, auf jeder Seite; er leuchtet mit der
   Tageszahl, solange das heutige Türchen zu ist, und öffnet den Kalender
   direkt, [`components/AdventCorner.tsx`](components/AdventCorner.tsx)) und
-  eine Kachel beim Erkunden. Die Erinnerung um 18 Uhr (1.–24.12.) gilt für
-  beide Kalender: Ist nur das Zeitreise-Türchen zu, öffnet ein Tipp
-  `/?advent=1`, sind beide zu, „wartet zweimal“ (`adventMessage` in
-  [`api/_push.js`](api/_push.js)). Inhalt der Zeitreise-Türchen:
+  eine Kachel beim Erkunden. **Ein Kalender für beide Apps** (seit
+  2026-12-07): gleiche Türchen in gleicher Reihenfolge wie in der Spielhalle,
+  hinter jedem Türchen die Zeitreise-Überraschung und darunter das
+  Spielhallen-Geschenk mit „In der Spielhalle abholen“ (`?adventDoor=N`).
+  Welche Türchen offen sind, steht in einem gemeinsamen Schlüssel
+  (`markOpened` in [`lib/advent.ts`](lib/advent.ts)), der wie alle
+  „retromind…“-Daten zwischen den Apps und Geräten reist. Die Erinnerung um
+  18 Uhr (1.–24.12.) kommt einmal für den gemeinsamen Kalender
+  (`adventMessage` in [`api/_push.js`](api/_push.js)). Inhalt der Zeitreise-Türchen:
   24 verstreute Türchen auf grünem Grund, jeden Tag geht eins mehr auf
   (bis 6. Januar bleiben alle offen, danach verschwindet die Kachel). Dahinter ein
   Weihnachtslied fürs Radio, ein Rezept aus Omas Weihnachtsbäckerei, eine
