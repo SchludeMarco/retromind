@@ -6,6 +6,7 @@ import { ActiveQuest, activeQuests, freshLog, PRIZES, QuestEvent, QuestLog, reco
 import { Egg, EGGS } from './eggs';
 import { CHALLENGE_REWARD, ChallengeLog, recordChallenge } from './challenge';
 import { ADVENT_GIFTS, ADVENT_PRIZES, AdventLog, adventLog, adventSeason } from './advent';
+import { markOpened } from '../../lib/advent';
 import { bossOfDay, BossLog, continued, CONTINUE_COST, coinsFor, BOSS_COINS, playRound, todaysBoss } from './boss';
 import { BoardGame } from './highscores';
 import { tr } from '../../lib/i18n';
@@ -314,6 +315,8 @@ export function useArcadeState(
       const patch = { advent, owned, effects, bossJokers: jokers };
       stateRef.current = { ...s, ...patch, tokens: s.tokens + coins };
       setState((x) => ({ ...x, ...patch, tokens: x.tokens + coins }));
+      // One calendar for both apps: the door is open in the Zeitreise too (lib/advent.ts).
+      markOpened(door);
       if (door === 24) unlock('advent-24');
       if (advent.opened.length >= 24) unlock('advent-all');
       return gift;

@@ -207,6 +207,39 @@ export function saveOpened(days: number[]) {
   }
 }
 
+/**
+ * One calendar for both apps (Marco, 2026-12-07: "Die Adventspäckchen von
+ * RetroMind und RetroMind Gaming … sollten gleich sein. Und es sollten auch
+ * immer alle gleich geöffnet sein"): the same doors in the same order, and
+ * behind each one both surprises, the Zeitreise's (ADVENT_DOORS) and the
+ * hall's (gaming/lib/advent.ts ADVENT_GIFTS). Which doors are open lives in
+ * this one key, which travels between the apps and devices like every
+ * "retromind…" key (lib/sync.ts). Opening a door in either app marks it here.
+ */
+export function markOpened(day: number) {
+  const now = readOpened();
+  if (!now.includes(day)) saveOpened([...now, day]);
+}
+
+/** A door to show straight away when the calendar opens (a link from the other app: ?adventDoor=7). */
+const SHOW_KEY = 'rm-advent-show';
+export function rememberDoorToShow(day: number) {
+  try {
+    sessionStorage.setItem(SHOW_KEY, String(day));
+  } catch {
+    /* private mode */
+  }
+}
+export function takeDoorToShow(): number | null {
+  try {
+    const v = Number(sessionStorage.getItem(SHOW_KEY));
+    sessionStorage.removeItem(SHOW_KEY);
+    return v >= 1 && v <= 24 ? v : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Fired when a door opens, so the tree at the top right stops glowing. */
 export const ADVENT_EVENT = 'retromind-advent';
 

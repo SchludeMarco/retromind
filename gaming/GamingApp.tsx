@@ -52,6 +52,7 @@ import { FavoriteHeart } from '../components/FavoriteSongs';
 import { QuestBoard } from './components/QuestBoard';
 import { ActiveQuest, ALL_PRIZES, effectOn, PRIZES, today } from './lib/quests';
 import { AdventCalendar, HiddenPresent, SantaHat } from './components/AdventCalendar';
+import { ADVENT_EVENT, readOpened } from '../lib/advent';
 import { ADVENT_GIFTS, ADVENT_PRIZES, adventLog, adventSeason, huntSpot, openHunts } from './lib/advent';
 import { CHALLENGE_REWARD, dailyChallenge, RESULT_EVENT, todaysLog } from './lib/challenge';
 import { asksMeaningOfLife, cheatFor, Egg } from './lib/eggs';
@@ -286,7 +287,36 @@ export const GamingApp: React.FC = () => {
   const [adventOpen, setAdventOpen] = useState(false);
   const season = adventSeason();
   const advent = season ? adventLog(state.advent, season.year) : null;
-  const doorWaiting = !!season && !!advent && season.upTo >= 1 && !advent.opened.includes(season.upTo) && season.upTo <= 24;
+  // One calendar for both apps (lib/advent.ts): doors opened in the Zeitreise count as open here too.
+  const [sharedOpen, setSharedOpen] = useState<number[]>(readOpened);
+  useEffect(() => {
+    const again = () => setSharedOpen(readOpened());
+    window.addEventListener(ADVENT_EVENT, again);
+    window.addEventListener('focus', again);
+    return () => {
+      window.removeEventListener(ADVENT_EVENT, again);
+      window.removeEventListener('focus', again);
+    };
+  }, []);
+  // A link from the Zeitreise's calendar (?adventDoor=7) opens the calendar right at that door.
+  const [adventDoorLink] = useState<number | null>(() => {
+    try {
+      const url = new URL(window.location.href);
+      const v = Number(url.searchParams.get('adventDoor'));
+      if (!url.searchParams.has('adventDoor')) return null;
+      url.searchParams.delete('adventDoor');
+      window.history.replaceState(window.history.state, '', url.toString());
+      return v >= 1 && v <= 24 ? v : 0;
+    } catch {
+      return null;
+    }
+  });
+  useEffect(() => {
+    if (adventDoorLink !== null && season) setAdventOpen(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const doorWaiting =
+    !!season && !!advent && season.upTo >= 1 && season.upTo <= 24 && !advent.opened.includes(season.upTo) && !sharedOpen.includes(season.upTo);
   // The Hall of Fame (all tables) and the note that someone passed you (lib/rivals.ts).
   const [hall, setHall] = useState<{ start?: MiniBoardGame } | null>(null);
   // The legend card to scroll to when the Legenden-Ecke opens from the catalog.
@@ -1744,6 +1774,8 @@ export const GamingApp: React.FC = () => {
       {adventOpen && season && advent && (
         <AdventCalendar
           log={advent}
+          shared={sharedOpen}
+          startDoor={adventDoorLink || null}
           upTo={season.upTo}
           stats={{
             initials: getInitials(),

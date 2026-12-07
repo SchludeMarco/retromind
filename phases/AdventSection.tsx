@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ADVENT_DOORS, AdventDoor, canOpen, daysUntilDoor, DOOR_ORDER, isPreview, readOpened, saveOpened } from '../lib/advent';
+import { ADVENT_DOORS, AdventDoor, canOpen, daysUntilDoor, DOOR_ORDER, isPreview, readOpened, saveOpened, takeDoorToShow, ADVENT_EVENT } from '../lib/advent';
+import { ADVENT_GIFTS } from '../gaming/lib/advent';
+import { gamingHref } from '../lib/gamingLink';
 import { t, XMAS_RECIPES } from '../lib/recipes';
 import { tr } from '../lib/i18n';
 import type { SpotifyHit } from '../lib/spotifyApi';
@@ -9,13 +11,43 @@ import type { SpotifyHit } from '../lib/spotifyApi';
 // recipe from Grandma's Christmas bakery, a story from Christmas back then or
 // a question for the memory book.
 
+/** The hall's present behind the same door: one calendar for both apps (lib/advent.ts). */
+const HallGift: React.FC<{ day: number }> = ({ day }) => {
+  const gift = ADVENT_GIFTS[day - 1];
+  if (!gift) return null;
+  const href = () => {
+    const u = new URL(gamingHref());
+    u.searchParams.set('adventDoor', String(day));
+    return u.toString();
+  };
+  return (
+    <div className="advent-hall">
+      <p className="rm-eyebrow">{tr('Also behind this door: a present in the arcade', 'Außerdem hinter diesem Türchen: ein Geschenk in der Spielhalle')}</p>
+      <p className="advent-hall-title">
+        <span aria-hidden="true">{gift.icon}</span> {gift.title()}
+      </p>
+      <p className="text-retro-brown leading-relaxed">{gift.text()}</p>
+      <a
+        className="retro-button rm-btn bg-retro-ink text-white inline-flex"
+        href={href()}
+        onClick={(e) => {
+          e.currentTarget.href = href();
+        }}
+      >
+        {tr('Collect it in the arcade 🕹️', 'In der Spielhalle abholen 🕹️')}
+      </a>
+    </div>
+  );
+};
+
 const Surprise: React.FC<{
   door: AdventDoor;
+  hall?: React.ReactNode;
   remembered: boolean;
   onRemember: () => void;
   onRecipe: (id: string) => void;
   onPlaySong?: (hit: SpotifyHit) => void;
-}> = ({ door, remembered, onRemember, onRecipe, onPlaySong }) => (
+}> = ({ door, hall, remembered, onRemember, onRecipe, onPlaySong }) => (
   <article className="advent-surprise" aria-live="polite">
     <span aria-hidden="true" className="advent-surprise-icon">{door.icon}</span>
     <div className="space-y-3 min-w-0">
@@ -56,6 +88,7 @@ const Surprise: React.FC<{
           </button>
         </div>
       )}
+      {hall}
     </div>
   </article>
 );
@@ -69,7 +102,23 @@ export const AdventSection: React.FC<{
   backButton: React.ReactNode;
 }> = ({ focusDecade, isAnswered, onRemember, onRecipe, onPlaySong, backButton }) => {
   const [opened, setOpened] = useState<number[]>(readOpened);
-  const [shown, setShown] = useState<number | null>(null);
+  // A link from the hall's calendar (?adventDoor=7) shows that door right away.
+  const [shown, setShown] = useState<number | null>(() => {
+    const d = takeDoorToShow();
+    return d && canOpen(d) ? d : null;
+  });
+  useEffect(() => {
+    if (shown !== null && !readOpened().includes(shown)) saveOpened([...readOpened(), shown]);
+    // Doors opened in the hall (one calendar for both apps) show up open here too.
+    const again = () => setOpened(readOpened());
+    window.addEventListener(ADVENT_EVENT, again);
+    window.addEventListener('focus', again);
+    return () => {
+      window.removeEventListener(ADVENT_EVENT, again);
+      window.removeEventListener('focus', again);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [hint, setHint] = useState<string | null>(null);
   const preview = isPreview();
   const door = ADVENT_DOORS.find((d) => d.day === shown) ?? null;
@@ -98,7 +147,13 @@ export const AdventSection: React.FC<{
       const now = new Date();
       if (now.getMonth() === 11 && now.getDate() === day) {
         const dd = String(day).padStart(2, '0');
-        void import('../lib/push').then((m) => m.adventDoorOpened(`${now.getFullYear()}-12-${dd}`, 'tt')).catch(() => {});
+        // One calendar for both apps: the evening reminder knows both are open.
+        void import('../lib/push')
+          .then((m) => {
+            m.adventDoorOpened(`${now.getFullYear()}-12-${dd}`, 'tt');
+            m.adventDoorOpened(`${now.getFullYear()}-12-${dd}`, 'gaming');
+          })
+          .catch(() => {});
       }
     }
     setShown(day);
@@ -131,6 +186,7 @@ export const AdventSection: React.FC<{
         <div ref={surpriseRef}>
         <Surprise
           door={door}
+          hall={<HallGift day={door.day} />}
           remembered={isAnswered(`advent-${door.day}`)}
           onRemember={() =>
             door.kind === 'question' && onRemember(`advent-${door.day}`, t(door.title), t(door.text), focusDecade, t(door.question))

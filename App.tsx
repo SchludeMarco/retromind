@@ -287,8 +287,12 @@ const App: React.FC = () => {
   const adventLink = useRef((() => {
     try {
       const url = new URL(window.location.href);
-      if (!url.searchParams.has('advent')) return false;
+      if (!url.searchParams.has('advent') && !url.searchParams.has('adventDoor')) return false;
+      // ?adventDoor=7 from the hall's calendar: show door 7 right away (one calendar for both apps).
+      const door = Number(url.searchParams.get('adventDoor'));
+      if (door >= 1 && door <= 24) void import('./lib/advent').then((m) => m.rememberDoorToShow(door));
       url.searchParams.delete('advent');
+      url.searchParams.delete('adventDoor');
       window.history.replaceState(window.history.state, '', url.toString());
       return true;
     } catch {

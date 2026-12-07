@@ -7,6 +7,17 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Ein Adventskalender für RetroMind und die Spielhalle** (2026-12-07, PR #362):
+  Beide Adventskalender sind jetzt ein gemeinsamer Kalender. Die Türchen
+  hängen in RetroMind und in der Spielhalle in derselben Reihenfolge, und
+  hinter jedem Türchen steckt beides: die Überraschung aus RetroMind (Lied,
+  Omas Rezept, Geschichte oder Erinnerungsfrage) und das Geschenk der
+  Spielhalle (Coins, Quiz, Münzregen, Hallen-Geschenk …). Ein Knopf bringt dich
+  jeweils direkt zum selben Türchen in der anderen App. Öffnest du ein
+  Türchen in einer App, ist es auch in der anderen offen. In der Spielhalle
+  zeigt ein rotes „!“, dass das Geschenk dort noch abgeholt werden will. Die
+  Erinnerung um 18 Uhr kommt nur noch einmal für den gemeinsamen Kalender.
+
 - **Die Stube ist der Einstieg, oben steht „Als Nächstes“** (2026-12-07, PR #361):
   Beim Öffnen der App landest du jetzt immer in der Stube. Die Zugfahrt startet
   nicht mehr von selbst, sondern erst, wenn du sie auswählst. Ganz oben steht
