@@ -472,3 +472,57 @@
 .rmt-redo-ask { margin-top: 0.9rem; border-radius: 1.25rem; background: var(--rmt-p6); padding: 0.85rem 1rem; text-align: center; }
 .rmt-redo-ask p { font-weight: 700; color: var(--rmt-wood); line-height: 1.35; }
 .rmt-redo-ask .rmt-redo { margin-top: 0.6rem; }
+
+/* Back into the Stube (Interview toStube): a door opens, lamp light floods the screen */
+.rmt-home {
+  position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.6rem; padding: 2rem; text-align: center; overflow: hidden;
+  background: rgba(30, 20, 14, 0); animation: rmtHomeDim 2.9s ease-in-out forwards;
+}
+@keyframes rmtHomeDim {
+  0% { background: rgba(30, 20, 14, 0); }
+  20% { background: rgba(30, 20, 14, 0.82); }
+  100% { background: rgba(30, 20, 14, 0.82); }
+}
+.rmt-home-light {
+  position: absolute; left: 50%; top: 42%; width: 9rem; height: 9rem; margin: -4.5rem 0 0 -4.5rem; border-radius: 999px;
+  background: radial-gradient(circle, #ffe2a3 0%, #f6c66b 35%, #f6eedf 70%);
+  transform: scale(0); opacity: 0; animation: rmtHomeLight 2.9s cubic-bezier(.6, 0, .3, 1) forwards;
+}
+@keyframes rmtHomeLight {
+  0%, 30% { transform: scale(0); opacity: 0; }
+  45% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(14); opacity: 1; }
+}
+.rmt-home-door {
+  position: relative; width: 6.5rem; height: 9.5rem; border-radius: 3.25rem 3.25rem 0.4rem 0.4rem;
+  border: 6px solid #6b4a2e; background: #2b1d14; perspective: 500px;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.7);
+  opacity: 0; animation: rmtHomeDoor 2.9s ease-out forwards;
+}
+@keyframes rmtHomeDoor {
+  0% { opacity: 0; transform: translateY(16px) scale(0.92); }
+  15%, 70% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+.rmt-home-glow { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 50% 60%, #fff1c9, #f3b54a 70%); opacity: 0; animation: rmtHomeGlow 2.9s ease-out forwards; }
+@keyframes rmtHomeGlow { 0%, 18% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 1; } }
+.rmt-home-leaf {
+  position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #7a5236, #5a3f2c);
+  transform-origin: left center; animation: rmtHomeLeaf 2.9s cubic-bezier(.5, 0, .3, 1) forwards;
+}
+.rmt-home-leaf i { position: absolute; right: 0.7rem; top: 55%; width: 0.6rem; height: 0.6rem; border-radius: 999px; background: #e3a72f; }
+@keyframes rmtHomeLeaf { 0%, 18% { transform: rotateY(0); } 42% { transform: rotateY(-100deg); } 100% { transform: rotateY(-100deg); } }
+.rmt-home-kicker, .rmt-home-title { position: relative; opacity: 0; }
+.rmt-home-kicker { margin-top: 1rem; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8a4a1e; animation: rmtHomeText 2.9s ease-out forwards; }
+.rmt-home-title { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(1.7rem, 7vw, 2.2rem); line-height: 1.15; color: #2b1d14; max-width: 18rem; animation: rmtHomeText 2.9s ease-out forwards; }
+html[data-album] .rmt-home-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; }
+@keyframes rmtHomeText { 0%, 50% { opacity: 0; transform: translateY(10px); } 62%, 100% { opacity: 1; transform: none; } }
+/* the last moment fades into the paper of the living room, so the room doesn't pop in */
+.rmt-home::after { content: ''; position: absolute; inset: 0; background: #f6eedf; opacity: 0; animation: rmtHomeOut 2.9s ease-in forwards; pointer-events: none; }
+@keyframes rmtHomeOut { 0%, 86% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .rmt-home { animation: none; background: #f6eedf; }
+  .rmt-home-light, .rmt-home-door, .rmt-home::after { display: none; }
+  .rmt-home-kicker, .rmt-home-title { animation: none; opacity: 1; }
+}

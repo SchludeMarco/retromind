@@ -54,6 +54,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Aufleuchten ([`lib/microFx.ts`](lib/microFx.ts),
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
+- **Heimkehr in die Stube** ([`components/Interview.tsx`](components/Interview.tsx)) –
+  wer die Zugfahrt verlässt, sieht eine Holztür aufgehen, warmes Lampenlicht
+  füllt den Bildschirm, „Endstation – Willkommen zurück in der Stube“, dann
+  blendet es weich in die Stube über.
 - **Station geschafft** ([`components/train/StationStamp.tsx`](components/train/StationStamp.tsx),
   [`components/Interview.tsx`](components/Interview.tsx)) – am Ende jeder
   Station der Zugfahrt landet ein Stempel „Erzählt“ mit Funken, Plopp und

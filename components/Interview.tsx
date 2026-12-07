@@ -41,6 +41,8 @@ const todayIso = () => new Date().toISOString().slice(0, 10);
 const ARRIVE_PAUSE_MS = 4000;
 /** How long the departure board shows before the train leaves for the next station. */
 const DEPART_MS = 3800;
+/** How long the way home into the Stube takes (door, lamp light, greeting). */
+const HOME_MS = 2900;
 
 export function useInterviewAnswers() {
   const raw = useSyncExternalStore(onAnswers, () => localStorage.getItem('retromind.interview') || '{}');
@@ -363,7 +365,24 @@ export const Interview: React.FC<InterviewProps> = (props) => {
       setScreen({ kind: 'q', id: nextId });
     }, DEPART_MS);
   };
-  const stopped = screen.kind !== 'q' && !rewinding && !depart;
+  // Back into the Stube is a moment too (Marco, 2026-12-07: "Wenn man auf Ab in
+  // die Stube klickt, passiert … eigentlich gar nichts"): the train stops, a
+  // door opens, warm lamp light floods the screen, "Willkommen zurück in der
+  // Stube", and only then the living room appears.
+  const [homeward, setHomeward] = useState(false);
+  const homeTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(homeTimer.current), []);
+  const toStube = () => {
+    if (homeward) return;
+    if (!verified) return onClose();
+    setHomeward(true);
+    playArrival();
+    tapFeel(20);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.setTimeout(playChime, reduce ? 200 : 900);
+    homeTimer.current = window.setTimeout(onClose, reduce ? 1400 : HOME_MS);
+  };
+  const stopped = (screen.kind !== 'q' && !rewinding && !depart) || homeward;
   // Every "All aboard" sets off: a new question at the same station is a
   // short hop (horn, faster rails, the landscape speeds up); going back
   // a question rolls the other way.
@@ -396,7 +415,7 @@ export const Interview: React.FC<InterviewProps> = (props) => {
                 {screen.kind !== 'overview' && (
                   <button type="button" className="rmt-ghost" onClick={() => setScreen({ kind: 'overview' })}>🗺 {tr('Timetable', 'Fahrplan')}</button>
                 )}
-                <button type="button" className="rmt-ghost" onClick={onClose}>{tr('Get off', 'Aussteigen')}</button>
+                <button type="button" className="rmt-ghost" onClick={toStube}>{tr('Get off', 'Aussteigen')}</button>
               </div>
             )}
           </div>
@@ -528,12 +547,12 @@ export const Interview: React.FC<InterviewProps> = (props) => {
             onReplay={() => replayStation(screen.chapter)}
             onRestart={() => restartStation(screen.chapter)}
             hasNext={!!screen.next}
-            onLater={onClose}
+            onLater={toStube}
           />
         )}
 
         {screen.kind === 'overview' && (
-          <Timetable ctx={ctx} current={station.index} onOpen={(id) => { setReplay(null); setEditOnly(null); setScreen({ kind: 'q', id }); }} onReplay={replayStation} onRestart={restartStation} onLater={onClose} />
+          <Timetable ctx={ctx} current={station.index} onOpen={(id) => { setReplay(null); setEditOnly(null); setScreen({ kind: 'q', id }); }} onReplay={replayStation} onRestart={restartStation} onLater={toStube} />
         )}
 
         {screen.kind === 'end' && (
@@ -547,12 +566,23 @@ export const Interview: React.FC<InterviewProps> = (props) => {
               )}
             </p>
             <div className="rmt-actions">
-              <button type="button" className="rmt-go" onClick={onClose}>{tr('Off to the living room', 'Ab in die Stube')}</button>
+              <button type="button" className="rmt-go" onClick={toStube}>{tr('Off to the living room', 'Ab in die Stube')}</button>
               <button type="button" className="rmt-soft" onClick={() => setScreen({ kind: 'overview' })}>{tr('Timetable', 'Fahrplan')}</button>
             </div>
           </section>
         )}
       </div>
+      {homeward && (
+        <div className="rmt-home" role="status">
+          <div className="rmt-home-light" aria-hidden="true" />
+          <div className="rmt-home-door" aria-hidden="true">
+            <span className="rmt-home-glow" />
+            <span className="rmt-home-leaf"><i /></span>
+          </div>
+          <p className="rmt-home-kicker">{tr('Last stop', 'Endstation')}</p>
+          <p className="rmt-home-title">{tr('Welcome back to the living room', 'Willkommen zurück in der Stube')}</p>
+        </div>
+      )}
     </div>
   );
 };
