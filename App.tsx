@@ -88,7 +88,7 @@ const App: React.FC = () => {
     phase, setPhase,
     resumeTarget, setResumeTarget,
     user, setUser,
-    memories, memoryFor, perspectiveFor, upsertMemory,
+    memories, setMemories, memoryFor, perspectiveFor, upsertMemory,
     diaryEntry, setDiaryEntry,
     clickedBuzzwords, setClickedBuzzwords,
     travelDate, setTravelDate,
@@ -1103,6 +1103,7 @@ const App: React.FC = () => {
             onProfile={(patch) => setUser((prev) => ({ ...prev, ...patch }))}
             memories={memories}
             onSaveMemory={upsertMemory}
+            onRemoveMemories={(ids) => setMemories((prev) => prev.filter((m) => !ids.includes(m.id)))}
             verified={verified}
             onVerified={handleVerified}
             googleStatus={googleAuth.status}

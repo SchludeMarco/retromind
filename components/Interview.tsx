@@ -15,9 +15,10 @@ import {
   questionByIdIv, readAnswers, visibleQuestions, writeAnswer,
 } from '../lib/interview';
 import { STATIONS, TrainStation, stationOf, stationYears } from '../lib/trainStations';
-import { HOP_MS, StationClock, StationSign, TRAVEL_MS, TrainWindow } from './train/TrainParts';
+import { Departure, HOP_MS, StationClock, StationSign, TRAVEL_MS, TrainWindow } from './train/TrainParts';
+import { StationStamp } from './train/StationStamp';
 import { WEATHER_LABEL, WeatherEvent, rollWeather } from '../lib/trainWeather';
-import { playArrival, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
+import { playArrival, playDeparture, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
 import './lifeQuestions.css';
 import './train/train.css';
 
@@ -37,6 +38,8 @@ const todayIso = () => new Date().toISOString().slice(0, 10);
 
 /** How long the window picture stays at a new station before the view sinks to the question. */
 const ARRIVE_PAUSE_MS = 4000;
+/** How long the departure board shows before the train leaves for the next station. */
+const DEPART_MS = 3800;
 
 export function useInterviewAnswers() {
   const raw = useSyncExternalStore(onAnswers, () => localStorage.getItem('retromind.interview') || '{}');
@@ -68,6 +71,8 @@ export interface InterviewProps {
   startWithOverview?: boolean;
   /** false while the welcome screen still covers it. */
   revealed?: boolean;
+  /** Takes memories out of the book (starting a station over). */
+  onRemoveMemories?: (ids: string[]) => void;
 }
 
 export const Interview: React.FC<InterviewProps> = (props) => {
@@ -96,7 +101,7 @@ export const Interview: React.FC<InterviewProps> = (props) => {
     // chapter) the window picture stays a while before the view sinks, so you
     // can arrive and look around first (Marco, 2026-12-05: "Dieses Bild sollte
     // ein bisschen länger da bleiben … ich will ja erst mal in Ruhe ankommen").
-    const station = screen.kind === 'q' ? (questionByIdIv(screen.id)?.chapter ?? 'q') : screen.kind;
+    const station = screen.kind === 'q' ? (questionByIdIv(screen.id)?.chapter ?? 'q') : screen.kind === 'chapterEnd' ? screen.chapter : screen.kind;
     const first = firstScreen.current;
     const arrived = first || station !== lastChapter.current;
     firstScreen.current = false;
@@ -158,6 +163,23 @@ export const Interview: React.FC<InterviewProps> = (props) => {
   const advance = (from: InterviewQuestion, c: Ctx) => {
     told.current += 1;
     setHistory((h) => [...h, from.id]);
+    // Changing one answer from the station's list: back to the list afterwards.
+    if (editOnly && from.chapter === editOnly) {
+      setEditOnly(null);
+      const after = nextOpen(c);
+      if (editOnly === 'arrive') return setScreen(arriveStop(c, after?.id ?? null));
+      return setScreen({ kind: 'chapterEnd', chapter: editOnly, next: after && after.chapter !== editOnly ? after.id : null });
+    }
+    // Going through a station again: every question of it in order, answered or not.
+    if (replay && from.chapter === replay) {
+      const qs = stationQuestions(replay, c);
+      const nx = qs[qs.findIndex((q) => q.id === from.id) + 1];
+      if (nx) return setScreen({ kind: 'q', id: nx.id });
+      setReplay(null);
+      const after = nextOpen(c);
+      if (replay === 'arrive') return setScreen(arriveStop(c, after?.id ?? null));
+      return setScreen({ kind: 'chapterEnd', chapter: replay, next: after && after.chapter !== replay ? after.id : null });
+    }
     const next = nextOpen(c, from.id);
     if (!next) return setScreen(from.chapter === 'arrive' ? arriveStop(c, null) : { kind: 'chapterEnd', chapter: from.chapter, next: null });
     if (next.chapter !== from.chapter) {
@@ -206,6 +228,8 @@ export const Interview: React.FC<InterviewProps> = (props) => {
   };
 
   const skip = (q: InterviewQuestion) => {
+    // Going through a station again: skipping keeps the answer you gave before.
+    if ((replay || editOnly) && isAnswered(q, ctx)) return advance(q, ctx);
     writeAnswer(q.id, { v: '', skipped: true, at: Date.now() });
     advance(q, { ...ctx, answers: { ...answers, [q.id]: { v: '', skipped: true, at: Date.now() } } });
   };
@@ -215,6 +239,39 @@ export const Interview: React.FC<InterviewProps> = (props) => {
     if (!prev) return;
     setHistory((h) => h.slice(0, -1));
     setScreen({ kind: 'q', id: prev });
+  };
+
+  // Repeat a station (Marco, 2026-12-07: "eine Station auch mal wiederholen
+  // oder neu starten"): "wiederholen" goes through all its questions again with
+  // your answers filled in; "neu starten" first deletes them.
+  const [replay, setReplay] = useState<InterviewChapter | null>(null);
+  // One question picked from the list at the end of a station ("eine ganz
+  // bestimmte Frage neu bearbeiten"): after it, back to that list.
+  const [editOnly, setEditOnly] = useState<InterviewChapter | null>(null);
+  const editQuestion = (id: string) => {
+    const q = questionByIdIv(id);
+    if (!q) return;
+    setReplay(null);
+    setEditOnly(q.chapter);
+    setHistory([]);
+    setScreen({ kind: 'q', id });
+  };
+  const replayStation = (ch: InterviewChapter, c: Ctx = ctx) => {
+    const first = stationQuestions(ch, c)[0];
+    if (!first) return;
+    setReplay(ch);
+    setEditOnly(null);
+    setHistory([]);
+    setScreen({ kind: 'q', id: first.id });
+  };
+  const restartStation = (ch: InterviewChapter) => {
+    const qs = stationQuestions(ch, ctx);
+    qs.forEach((q) => writeAnswer(q.id, null));
+    const ids = qs.flatMap((q) => [ivMemoryId(q.id), ...(q.life ? [`lq-${q.life}`] : [])]);
+    props.onRemoveMemories?.(ids);
+    const rest = { ...answers };
+    qs.forEach((q) => delete rest[q.id]);
+    replayStation(ch, { ...ctx, answers: rest, memories: memories.filter((m) => !ids.includes(m.id)) });
   };
 
   const openStation = (s: TrainStation) => {
@@ -282,7 +339,30 @@ export const Interview: React.FC<InterviewProps> = (props) => {
   const list = chapter ? visibleQuestions(ctx).filter((q) => q.chapter === chapter) : [];
   const pos = current ? list.findIndex((q) => q.id === current.id) + 1 : 0;
   const years = stationYears(station, birthYear);
-  const stopped = screen.kind !== 'q' && !rewinding;
+  // Leaving a told station is a moment of its own (Marco, 2026-12-07: "nicht
+  // direkt die nächste Station einfach anfahren … man soll schon merken, jetzt
+  // geht's ab"): the view rises to the window, a board says "Der Zug fährt ab –
+  // Vorsicht! Nächster Halt: …", whistle and horn, the train starts to roll,
+  // and only then the ride to the next station begins.
+  const [depart, setDepart] = useState<Departure | null>(null);
+  const departTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(departTimer.current), []);
+  const goOn = (nextId: string | null) => {
+    if (depart) return;
+    const target = nextId ? questionByIdIv(nextId) : undefined;
+    const to = target ? stationOf(target.chapter) : null;
+    if (!nextId || !to || to.index === station.index) return setScreen(nextId ? { kind: 'q', id: nextId } : { kind: 'end' });
+    setDepart({ name: to.name(), sub: `${to.phase()} ${stationYears(to, birthYear)}`.trim() });
+    playDeparture();
+    tapFeel(20);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    boxRef.current?.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    departTimer.current = window.setTimeout(() => {
+      setDepart(null);
+      setScreen({ kind: 'q', id: nextId });
+    }, DEPART_MS);
+  };
+  const stopped = screen.kind !== 'q' && !rewinding && !depart;
   // Every "All aboard" sets off: a new question at the same station is a
   // short hop (horn, faster rails, the landscape speeds up); going back
   // a question rolls the other way.
@@ -351,7 +431,7 @@ export const Interview: React.FC<InterviewProps> = (props) => {
           </div>
         </header>
 
-        <TrainWindow station={station.index} stopped={stopped} ding={ding} weather={weather} hop={hop} />
+        <TrainWindow station={station.index} stopped={stopped} ding={ding} weather={weather} hop={hop} depart={depart} />
 
         {screen.kind === 'q' && current && (
           <QuestionScreen
@@ -417,13 +497,20 @@ export const Interview: React.FC<InterviewProps> = (props) => {
                 ? tr(`The train takes you to ${screen.memory.term}.`, `Der Zug bringt dich in ${screen.memory.term}.`)
                 : tr(`Stop in ${screen.memory.year}`, `Halt in ${screen.memory.year}`)}
             </h2>
+            {screen.arrive && (
+              <>
+                <StationStamp station={STATIONS[0].name()} inline />
+                <p className="rmt-congrats rmt-center">{tr(`Congratulations! Station ${STATIONS[0].name()} complete.`, `Herzlichen Glückwunsch! Station ${STATIONS[0].name()} abgeschlossen.`)}</p>
+                <StationRedo name={STATIONS[0].name()} onReplay={() => replayStation('arrive')} onRestart={() => restartStation('arrive')} />
+              </>
+            )}
             <div className="rmt-body">
               <AnswerBack
                 memory={screen.memory}
                 q={screen.memory.id.startsWith('lq-') ? lifeById(screen.memory.id.slice(3)) : undefined}
                 noBrick={screen.arrive}
                 nextLabel={screen.next ? tr('All aboard →', 'Weiterfahren →') : tr('Done for now', 'Fertig für heute')}
-                onNext={() => setScreen(screen.next ? { kind: 'q', id: screen.next } : { kind: 'end' })}
+                onNext={() => goOn(screen.next)}
                 travelLabel={tr(`Get off in the living room of ${screen.memory.year}`, `Aussteigen in die Stube von ${screen.memory.year}`)}
                 onTravel={verified ? (y) => { onClose(); onTravelYear(y); } : undefined}
               />
@@ -435,14 +522,17 @@ export const Interview: React.FC<InterviewProps> = (props) => {
           <ChapterEnd
             chapter={screen.chapter}
             ctx={ctx}
-            onNext={() => setScreen(screen.next ? { kind: 'q', id: screen.next } : { kind: 'end' })}
+            onNext={() => goOn(screen.next)}
+            onEdit={editQuestion}
+            onReplay={() => replayStation(screen.chapter)}
+            onRestart={() => restartStation(screen.chapter)}
             hasNext={!!screen.next}
             onLater={onClose}
           />
         )}
 
         {screen.kind === 'overview' && (
-          <Timetable ctx={ctx} current={station.index} onOpen={(id) => setScreen({ kind: 'q', id })} onLater={onClose} />
+          <Timetable ctx={ctx} current={station.index} onOpen={(id) => { setReplay(null); setEditOnly(null); setScreen({ kind: 'q', id }); }} onReplay={replayStation} onRestart={restartStation} onLater={onClose} />
         )}
 
         {screen.kind === 'end' && (
@@ -711,34 +801,68 @@ const QuestionScreen: React.FC<InterviewProps & {
 
 // --- a station told ------------------------------------------------------------------
 
-const ChapterEnd: React.FC<{ chapter: InterviewChapter; ctx: Ctx; hasNext: boolean; onNext: () => void; onLater: () => void }> = ({ chapter, ctx, hasNext, onNext, onLater }) => {
-  const list = visibleQuestions(ctx).filter((q) => q.chapter === chapter);
-  const lines = list.map((q) => [q, answerOf(ctx, q.id)] as const).filter(([, v]) => !!v);
+const ChapterEnd: React.FC<{ chapter: InterviewChapter; ctx: Ctx; hasNext: boolean; onNext: () => void; onEdit: (id: string) => void; onReplay: () => void; onRestart: () => void; onLater: () => void }> = ({ chapter, ctx, hasNext, onNext, onEdit, onReplay, onRestart, onLater }) => {
+  const lines = stationQuestions(chapter, ctx).map((q) => [q, answerOf(ctx, q.id)] as const);
   const nextChapter = INTERVIEW_CHAPTERS[INTERVIEW_CHAPTERS.indexOf(chapter) + 1];
   const here = stationOf(chapter);
   return (
     <section className="rmt-card">
-      <p className="rmt-kicker-red">{tr(`${here.name()} is told`, `${here.name()} ist erzählt`)}</p>
+      <StationStamp station={here.name()} />
+      <p className="rmt-kicker-red rmt-kicker-stamped">{tr('Congratulations!', 'Herzlichen Glückwunsch!')}</p>
+      <p className="rmt-congrats rmt-kicker-stamped">{tr(`Station ${here.name()} complete ✓`, `Station ${here.name()} abgeschlossen ✓`)}</p>
       <h2 className="rmt-q" tabIndex={-1}>{here.phase()} {stationYears(here, ctx.birthYear)}</h2>
       <ul className="rmt-told">
         {lines.map(([q, v]) => (
-          <li key={q.id}><span>{q.q(ctx)}</span><b>{v}</b></li>
+          <li key={q.id}>
+            <button type="button" className="rmt-told-row" onClick={() => onEdit(q.id)} aria-label={tr(`Change: ${q.q(ctx)}`, `Ändern: ${q.q(ctx)}`)}>
+              <span>{q.q(ctx)}</span>
+              <b className={v ? '' : 'is-open'}>{v || tr('not answered yet', 'noch offen')}</b>
+              <i aria-hidden="true">✎</i>
+            </button>
+          </li>
         ))}
       </ul>
-      <p className="rmt-hint">{tr('All of it is in your memory book now.', 'Das alles steht jetzt in deinem Erinnerungsbuch.')}</p>
+      <p className="rmt-hint">{tr('All of it is in your memory book now. Tap an answer to change it.', 'Das alles steht jetzt in deinem Erinnerungsbuch. Tippe auf eine Antwort, um sie zu ändern.')}</p>
       <div className="rmt-actions">
         <button type="button" className="rmt-go" onClick={onNext}>
           {hasNext && nextChapter ? tr(`On to ${stationOf(nextChapter).name()} →`, `Weiter nach ${stationOf(nextChapter).name()} →`) : tr('All aboard →', 'Weiterfahren →')}
         </button>
         <button type="button" className="rmt-soft" onClick={onLater}>{tr('Take a break in the living room', 'Pause in der Stube')}</button>
       </div>
+      <StationRedo name={here.name()} onReplay={onReplay} onRestart={onRestart} />
     </section>
+  );
+};
+
+/** The questions of a station you can go through again (name and birthday stay). */
+const stationQuestions = (ch: InterviewChapter, c: Ctx) =>
+  visibleQuestions(c).filter((q) => q.chapter === ch && q.kind !== 'name' && q.kind !== 'date');
+
+/** "Station wiederholen" and "Neu starten" (with a question first, it deletes answers). */
+const StationRedo: React.FC<{ name: string; onReplay: () => void; onRestart: () => void; small?: boolean }> = ({ name, onReplay, onRestart, small }) => {
+  const [ask, setAsk] = useState(false);
+  if (ask) {
+    return (
+      <div className="rmt-redo-ask" role="group" aria-label={tr(`Start ${name} over`, `${name} neu starten`)}>
+        <p>{tr(`Start ${name} over? Your answers from this station will be deleted.`, `${name} neu starten? Deine Antworten von dieser Station werden gelöscht.`)}</p>
+        <div className="rmt-redo">
+          <button type="button" className="rmt-redo-btn is-danger" onClick={onRestart}>{tr('Yes, start over', 'Ja, neu starten')}</button>
+          <button type="button" className="rmt-redo-btn" onClick={() => setAsk(false)}>{tr('Cancel', 'Abbrechen')}</button>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className={`rmt-redo ${small ? 'is-small' : ''}`}>
+      <button type="button" className="rmt-redo-btn" onClick={onReplay} aria-label={tr(`Repeat ${name}`, `${name} wiederholen`)}>↻ {tr('Repeat station', 'Station wiederholen')}</button>
+      <button type="button" className="rmt-redo-btn" onClick={() => setAsk(true)} aria-label={tr(`Start ${name} over`, `${name} neu starten`)}>⟲ {tr('Start over', 'Neu starten')}</button>
+    </div>
   );
 };
 
 // --- the timetable --------------------------------------------------------------------
 
-const Timetable: React.FC<{ ctx: Ctx; current: number; onOpen: (id: string) => void; onLater: () => void }> = ({ ctx, current, onOpen, onLater }) => {
+const Timetable: React.FC<{ ctx: Ctx; current: number; onOpen: (id: string) => void; onReplay: (ch: InterviewChapter) => void; onRestart: (ch: InterviewChapter) => void; onLater: () => void }> = ({ ctx, current, onOpen, onReplay, onRestart, onLater }) => {
   const next = nextOpen(ctx);
   return (
     <section className="rmt-card">
@@ -767,10 +891,11 @@ const Timetable: React.FC<{ ctx: Ctx; current: number; onOpen: (id: string) => v
           return (
             <li key={s.index}>
               {ch && open ? (
-                <button type="button" className={cls} onClick={() => onOpen(open.id)}>{body}</button>
+                <button type="button" className={cls} onClick={() => (done ? onReplay(ch) : onOpen(open.id))}>{body}</button>
               ) : (
                 <div className={cls}>{body}</div>
               )}
+              {ch && prog && prog.done > 0 && <StationRedo name={s.name()} small onReplay={() => onReplay(ch)} onRestart={() => onRestart(ch)} />}
             </li>
           );
         })}
