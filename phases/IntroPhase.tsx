@@ -21,7 +21,7 @@ import { DataNotes } from '../components/DataNotes';
 
 // The life interview's card (components/Interview.tsx), a download of its own.
 const InterviewCard = lazyLoad(() => import('../components/Interview').then((m) => m.InterviewCard));
-const AlbumTrainCard = lazyLoad(() => import('../components/Interview').then((m) => m.AlbumTrainCard));
+const AlbumNextStep = lazyLoad(() => import('../components/Interview').then((m) => m.AlbumNextStep));
 
 export const IntroPhase: React.FC<{
   resumeTarget: AppPhase | null;
@@ -44,6 +44,8 @@ export const IntroPhase: React.FC<{
   onOpenLifeLine: () => void;
   /** The life interview: continue it, or its overview of the chapters. */
   onOpenInterview: (where?: 'next' | 'overview') => void;
+  /** Opens today's Advent door (the "Als Nächstes" box in December). */
+  onAdvent?: () => void;
   /** The profile, for where the interview stands. */
   profile: UserProfile;
   /** Photo album look: the year card ("Willkommen im Jahr …" with its video), opened from "Dein Jahr". */
@@ -189,7 +191,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
   const { album = false, yearCard, travelYear,
     resumeTarget, memoriesCount, onStart, onResume, onReset,
     focusDecade, onSelectGalleryItem, diaryWritten, onOpenStage, userName, birthYear,
-    memories, onSaveMemory, onOpenLifeLine, onOpenInterview, profile,
+    memories, onSaveMemory, onOpenLifeLine, onOpenInterview, profile, onAdvent,
   } = props;
   const decades = Object.keys(DECADES_DB);
   const [shownDecade, setShownDecade] = useState(DECADES_DB[focusDecade] ? focusDecade : decades[0]);
@@ -370,14 +372,29 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
       </section>
     </>
   );
-  if (album)
+  if (album) {
+    const dailyAnswered = memories.some((m) => m.id === dailyMemoryId());
+    const toDaily = () => document.getElementById('rm-daily')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // The Stube is where you arrive (Marco, 2026-12-07): first the one next
+    // step in a green frame, then the room itself; everything else below.
     return (
       <div className="max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
         <React.Suspense fallback={null}>
-          <AlbumTrainCard profile={profile} memories={memories} onOpen={() => onOpenInterview('next')} onOverview={() => onOpenInterview('overview')} />
+          <AlbumNextStep
+            profile={profile}
+            memories={memories}
+            dailyAnswered={dailyAnswered}
+            onTrain={() => onOpenInterview('next')}
+            onAdvent={onAdvent}
+            onDaily={toDaily}
+            onBook={onOpenLifeLine}
+          />
         </React.Suspense>
+        <div className="rm-album-room">{roomBlock}</div>
         {resumeBlock}
-        <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
+        <div id="rm-daily" className="scroll-mt-4">
+          <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
+        </div>
         <div className="grid grid-cols-2 gap-3">
           <button type="button" className={`rm-album-stat ${yearOpen ? 'is-open' : ''}`} aria-expanded={yearOpen} onClick={() => setYearOpen((o) => !o)}>
             <span className="rm-album-stat-label">{tr('Your year', 'Dein Jahr')}</span>
@@ -391,11 +408,11 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
           </button>
         </div>
         {yearOpen && yearCard}
-        <WelcomeBackLetter warm userName={userName} dailyAnswered={memories.some((m) => m.id === dailyMemoryId())} />
-        <div className="rm-album-room">{roomBlock}</div>
+        <WelcomeBackLetter warm userName={userName} dailyAnswered={dailyAnswered} />
         {moreBlock}
       </div>
     );
+  }
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-4 animate-fadeIn">

@@ -54,6 +54,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Aufleuchten ([`lib/microFx.ts`](lib/microFx.ts),
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
+- **Stube als Einstieg mit „Als Nächstes“** ([`components/Interview.tsx`](components/Interview.tsx) `AlbumNextStep`,
+  [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx)) – die App öffnet in der
+  Stube, die Zugfahrt startet nur auf Wunsch. Oben steht ein grün umrandeter
+  Kasten mit genau einem nächsten Schritt (offene Zugfahrt-Frage →
+  Adventstür → Frage des Tages → Buch), darunter gleich die Stube.
 - **Heimkehr in die Stube** ([`components/Interview.tsx`](components/Interview.tsx)) –
   wer die Zugfahrt verlässt, sieht eine Holztür aufgehen, warmes Lampenlicht
   füllt den Bildschirm, „Endstation – Willkommen zurück in der Stube“, dann

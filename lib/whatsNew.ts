@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Stube ist der Einstieg, oben steht „Als Nächstes“': {
+    title: 'The living room is where you start, with “Up next” at the top',
+    text: 'Opening the app now always takes you to the living room. The train ride no longer starts by itself, only when you choose it. At the very top a green-framed box “Up next” shows exactly one next step: while questions are open, the train ride with station and question (say “Continue your train ride: Kinderwiese, question 1 of 9”), otherwise in December today’s Advent door, then the question of the day, and finally “Open your book”. Right below it is the living room, and everything else follows further down.',
+  },
   'Heimkehr in die Stube': {
     title: 'Coming home to the living room',
     text: 'Leaving the train ride (“Off to the living room”, “Take a break in the living room”, “Get off”) no longer just drops you back on the start page. The train stops with a toot, the screen dims, a wooden door swings open and warm lamp light floods the screen, with “Last stop – Welcome back to the living room” and a little chime, then everything fades softly into the living room. With “reduce motion” only the greeting shows briefly.',

@@ -759,29 +759,14 @@ const App: React.FC = () => {
       })
       .catch(() => {});
   }, []);
-  // Each visit, once the welcome screen and the arrival are over, the
-  // interview picks up where you left it (once per tab, until it is told).
+  // The app opens in the Stube (Marco, 2026-12-07: "die Stube sollte der
+  // Einstiegspunkt sein … alles andere kommt dann, wenn man das auswählt"):
+  // the train ride no longer starts by itself on each visit; the green
+  // "Als Nächstes" box at the top of the Stube points to it instead.
   useEffect(() => {
-    if (!verified || showSplash || arrivalShow || warping || interviewOpen) return;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem('rm-iv-auto') === '1';
-      sessionStorage.setItem('rm-iv-auto', '1');
-    } catch {
-      /* private mode */
-    }
-    if (seen) return refreshInterviewDone();
-    import('./lib/interview')
-      .then((m) => {
-        const u = userRef.current;
-        const birthYear = /^\d{4}/.test(u.birthDate) ? Number(u.birthDate.slice(0, 4)) : null;
-        const open = m.nextOpen({ profile: u, birthYear, answers: m.readAnswers(), memories: memoriesRef.current });
-        setInterviewDone(!open);
-        if (open) setInterviewOpen('next');
-      })
-      .catch(() => {});
+    if (verified && !showSplash) refreshInterviewDone();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [verified, showSplash, arrivalShow, warping]);
+  }, [verified, showSplash]);
 
   // Once name and birthday are known (saved on this device or from a Drive
   // backup; the name may also come from the signed-in Google account), there's no need to ask
@@ -1200,6 +1185,7 @@ const App: React.FC = () => {
             <IntroPhase
               yearCard={<YearWelcome year={travelYear} travel={travel} onPlayingChange={handleYearVideo} />}
               travelYear={travelYear}
+              onAdvent={openAdvent}
               resumeTarget={resumeTarget}
               memoriesCount={memories.length}
               onStart={() => openInterview()}
