@@ -173,7 +173,8 @@ export const QUESTIONS: InterviewQuestion[] = [
     id: 'petName', chapter: 'child', kind: 'text',
     when: (c) => !isNone(answerOf(c, 'pet')) && !/dream|träum|tamagotchi/i.test(answerOf(c, 'pet') || ''),
     ref: (c) => said(c, 'pet'),
-    q: () => tr('What was its name?', 'Wie hieß es?'),
+    // Several pets ticked (2026-12-07): ask for all their names.
+    q: (c) => ((answerOf(c, 'pet') || '').includes(', ') ? tr('What were their names?', 'Wie hießen sie?') : tr('What was its name?', 'Wie hieß es?')),
   },
   { id: 'collect', chapter: 'child', kind: 'life', life: 'collect', q: () => tr('What did you collect?', 'Was hast du gesammelt?') },
   { id: 'dreamJob', chapter: 'child', kind: 'life', life: 'dreamJob', q: () => tr('What did you want to be when you grew up?', 'Was wolltest du werden, wenn du groß bist?') },

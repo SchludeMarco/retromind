@@ -222,7 +222,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'pet', age: 9,
+    id: 'pet', multi: true, age: 9,
     q: ['Which pet did you have, or wish you had?', 'Welches Haustier hattest du, oder hättest du gern gehabt?'],
     short: ['Pet', 'Haustier'],
     answers: [
@@ -255,7 +255,7 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
-    id: 'dreamJob', age: 8,
+    id: 'dreamJob', multi: true, age: 8,
     q: ['What did you want to be when you grew up?', 'Was wolltest du werden, wenn du groß bist?'],
     short: ['Dream job', 'Traumberuf'],
     answers: [
