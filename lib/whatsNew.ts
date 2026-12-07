@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Zugfahrt im Fotoalbum-Look': {
+    title: 'The train ride in the photo album look',
+    text: 'Step 2 of the new design: the train ride now looks like the rest of the app. Light paper instead of dark wood, the window in a petrol frame like a photo glued into an album, headings in the album typeface. The answer cards lie straight and calm, picked ones turn petrol blue, and “All aboard” is the one orange button. The clock, station sign, landscape, weather, stamp and departure board are all still there. In the Classic and Night Shift designs the train ride stays as it was.',
+  },
   'Station geschafft: Stempel, Funken und eine richtige Abfahrt': {
     title: 'Station done: a stamp, sparks and a proper departure',
     text: 'When you finish a station of the train ride, a round “Told” stamp lands on the card with a soft thump, little sparks fly and your phone buzzes briefly, with “Congratulations! Station … complete” underneath. Moving on is a moment of its own now: the view rises to the window, a board announces “The train is leaving – mind the doors! Next stop: Rainbow Avenue”, the conductor whistles, the horn sounds, and only then does the train roll. At the end of a station you can tap any answer to answer just that question again. “Repeat station” goes through all its questions once more with your answers filled in, and “Start over” clears the station (after asking) and begins it fresh. Both are in the timetable too, for every station you have started.',

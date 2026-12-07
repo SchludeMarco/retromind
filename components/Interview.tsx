@@ -21,6 +21,7 @@ import { WEATHER_LABEL, WeatherEvent, rollWeather } from '../lib/trainWeather';
 import { playArrival, playDeparture, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
 import './lifeQuestions.css';
 import './train/train.css';
+import './train/trainAlbum.css';
 
 // "Das Lebensinterview" as a train ride (Marco, 2026-12-02: "wie eine
 // Zugfahrt. An jeder Station kommt eine neue Frage … andere Uhrzeit, anderes

@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Zugfahrt im Fotoalbum-Look** (2026-12-07, PR #357):
+  Schritt 2 des neuen Designs: Die Zugfahrt sieht jetzt aus wie der Rest der
+  App. Statt dunklem Holz gibt es helles Papier, das Fenster hat einen
+  Petrol-Rahmen wie ein eingeklebtes Foto, Überschriften stehen in der
+  Album-Schrift. Die Antwortkarten liegen gerade und ruhig da, gewählte werden
+  petrolblau, und „Weiterfahren“ ist der eine orangefarbene Knopf. Uhr,
+  Stationsschild, Landschaft, Wetter, Stempel und Abfahrtstafel sind
+  geblieben. In den Designs Klassisch und Nachtschicht bleibt die Zugfahrt
+  wie bisher.
+
 - **Station geschafft: Stempel, Funken und eine richtige Abfahrt** (2026-12-07, PR #356):
   Ist eine Station der Zugfahrt fertig, landet ein runder Stempel „Erzählt“
   mit einem dumpfen Plopp auf der Karte, kleine Funken sprühen und das Handy

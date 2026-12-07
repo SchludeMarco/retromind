@@ -1,0 +1,130 @@
+/* The train ride in the "Fotoalbum" design (step 2 of the new look, design
+   canvas "Zugfahrt"): cream paper, a petrol window frame, Fraunces headings,
+   Atkinson Hyperlegible text, calm answer cards without tilt. Only under
+   html[data-album] (lib/theme.ts); the other designs keep train.css as is. */
+
+html[data-album] .rmt {
+  --rmt-cream: #fffdf8;
+  --rmt-wood: #2b211a;
+  --rmt-wood-deep: #f6eedf;
+  --rmt-wood-light: #6b5646;
+  --rmt-primary: #d9642b;
+  --rmt-pressed: #a8461a;
+  --rmt-enamel: #1f4e5a;
+  --rmt-sun: #e3a72f;
+  --rmt-p1: #eaf1ec; --rmt-p2: #e6eff1; --rmt-p3: #f7e3b5; --rmt-p4: #f6e2dc; --rmt-p5: #eee8f3; --rmt-p6: #f6eedf;
+  --rma-line: #d8c9ae;
+  --rma-muted: #6b5646;
+  --rma-petrol: #1f4e5a;
+  --rma-petrol-dark: #163a43;
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  background: var(--rmt-wood-deep);
+}
+html[data-album] .rmt-inner { background: #f6eedf; }
+html[data-album] .rmt :is(.rmt-title, .rmt-q, .rmt-plan-box b, .rmt-ding-title, .rmt-depart-name, .rmt-congrats, .rmt-display) {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 700;
+}
+
+/* Top bar: ink on paper */
+html[data-album] .rmt-top { color: var(--rmt-wood); }
+html[data-album] .rmt-kicker { color: var(--rma-muted); letter-spacing: 0.06em; }
+html[data-album] .rmt-title { font-size: 1.65rem; }
+html[data-album] .rmt-title small { color: #8a5a12; font-family: 'Atkinson Hyperlegible', sans-serif; }
+html[data-album] .rmt-ghost {
+  border-radius: 12px; border: 1px solid var(--rma-line); background: #fffdf8; color: var(--rmt-wood);
+  font-weight: 700; box-shadow: none;
+}
+html[data-album] .rmt-ghost:active { transform: translateY(1px); box-shadow: none; }
+html[data-album] .rmt-pill { background: #fffdf8; border: 1px solid var(--rma-line); color: var(--rmt-wood); }
+html[data-album] .rmt-pill.is-surprise { background: #f7e3b5; border-color: #e8cf8e; }
+
+/* The route of stations */
+html[data-album] .rmt-route-line { background: rgba(31, 78, 90, 0.16); }
+html[data-album] .rmt-stop span { border-color: #c9b99c; background: #fffdf8; }
+html[data-album] .rmt-stop.is-done span { border-color: var(--rmt-primary); background: var(--rmt-primary); }
+html[data-album] .rmt-stop.is-now span {
+  border-color: #fffdf8; background: var(--rma-petrol);
+  box-shadow: 0 0 0 5px rgba(31, 78, 90, 0.22), 0 4px 10px rgba(31, 78, 90, 0.35);
+}
+html[data-album] .rmt-clock svg { filter: drop-shadow(0 3px 5px rgba(43, 33, 26, 0.25)); }
+html[data-album] .rmt-sign-label { font-family: 'Atkinson Hyperlegible', sans-serif; font-weight: 700; font-size: 0.8rem; hyphens: auto; -webkit-hyphens: auto; }
+html[data-album] .rmt-sign { box-shadow: 0 8px 14px -8px rgba(43, 33, 26, 0.5); }
+
+/* The window: a petrol frame like a photo in the album */
+html[data-album] .rmt-window-wrap { padding: 0.75rem 1rem 0; }
+html[data-album] .rmt-window {
+  border-radius: 22px; padding: 10px; background: var(--rma-petrol);
+  box-shadow: 0 14px 26px -14px rgba(31, 78, 90, 0.7);
+}
+html[data-album] .rmt-glass, html[data-album] .rmt-vignette { border-radius: 14px; }
+html[data-album] .rmt-vignette { box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.22); }
+html[data-album] .rmt-ding { border: 1px solid var(--rma-line); }
+html[data-album] .rmt-ding-title { color: var(--rmt-primary); }
+
+/* The card: white paper sheet */
+html[data-album] .rmt-card {
+  margin: 0.9rem 0 0; border-radius: 26px 26px 0 0; border-top: 1px solid #e8dcc6;
+  background: #fffdf8; padding: 1.25rem 1.25rem 1.5rem; box-shadow: 0 -6px 20px rgba(43, 33, 26, 0.08);
+}
+html[data-album] .rmt-inner { padding-bottom: 0; }
+html[data-album] .rmt-badge { background: #f7e3b5; color: #6b4a0e; font-weight: 700; }
+html[data-album] .rmt-note { color: var(--rma-muted); font-weight: 700; }
+html[data-album] .rmt-q { font-size: clamp(1.55rem, 6.6vw, 1.8rem); line-height: 1.2; color: var(--rmt-wood); }
+html[data-album] .rmt-hint { color: var(--rma-muted); }
+html[data-album] .rmt-kicker-red { color: #b4491c; font-weight: 700; }
+html[data-album] .rmt-ref { background: #f7e3b5; }
+
+/* Answer cards: calm, straight, petrol when picked */
+html[data-album] .rmt-answer,
+html[data-album] .rmt-card .rm-lq-chip {
+  transform: none; border-radius: 14px; border: 2px solid var(--rma-line); background: #fffdf8;
+  box-shadow: none; font-weight: 700; color: var(--rmt-wood);
+}
+html[data-album] .rmt-answer:nth-child(n),
+html[data-album] .rmt-card .rm-lq-chip:nth-child(n) { background: #fffdf8; transform: none; }
+html[data-album] .rmt-answer:active,
+html[data-album] .rmt-card .rm-lq-chip:active { transform: scale(0.98); }
+html[data-album] .rmt-answer.is-on,
+html[data-album] .rmt-card .rm-lq-chip.is-on { background: var(--rma-petrol); border-color: var(--rma-petrol); color: #fff; }
+html[data-album] .rmt-card .rm-lq-chip.is-ghost { background: transparent; border: 2px dashed #b9a685; color: var(--rma-muted); }
+html[data-album] .rmt-check { color: var(--rma-petrol); }
+
+/* Inputs */
+html[data-album] .rmt-input,
+html[data-album] .rmt-card .rm-lq-own input { border-radius: 14px; border: 2px solid var(--rma-line); }
+html[data-album] .rmt-input:focus { border-color: var(--rma-petrol); }
+html[data-album] .rmt-mic { background: var(--rma-petrol); box-shadow: 0 3px 0 var(--rma-petrol-dark); }
+html[data-album] .rmt-mic:active { box-shadow: 0 1px 0 var(--rma-petrol-dark); }
+
+/* Buttons: one clear orange action, the rest quiet */
+html[data-album] .rmt-go,
+html[data-album] .rmt-card .rm-lq-go {
+  min-height: 58px; border-radius: 16px; font-family: 'Atkinson Hyperlegible', sans-serif; font-weight: 700; font-size: 1.2rem;
+  box-shadow: 0 3px 0 var(--rmt-pressed);
+}
+html[data-album] .rmt-go:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--rmt-pressed); }
+html[data-album] .rmt-soft,
+html[data-album] .rmt-card .rm-lq-skip {
+  min-height: 52px; border-radius: 14px; border: 1px solid var(--rma-line); background: #fffdf8; color: var(--rma-petrol);
+  font-weight: 700; box-shadow: none;
+}
+html[data-album] .rmt-soft:active { transform: translateY(1px); box-shadow: none; }
+html[data-album] .rmt-link, html[data-album] .rmt-google { color: var(--rma-petrol); font-weight: 700; }
+html[data-album] .rmt-redo-btn { border: 1px solid var(--rma-line); border-radius: 14px; color: var(--rma-petrol); font-weight: 700; }
+html[data-album] .rmt-redo-btn.is-danger { background: var(--rmt-primary); border-color: var(--rmt-primary); color: #fff; }
+
+/* Told answers and the timetable */
+html[data-album] .rmt-told li, html[data-album] .rmt-told li:nth-child(odd) { background: #f6eedf; border: 1px solid #ebdfc9; border-radius: 14px; }
+html[data-album] .rmt-told-row { border-radius: 14px; }
+html[data-album] .rmt-told span { color: var(--rma-muted); }
+html[data-album] .rmt-told b { font-weight: 700; }
+html[data-album] .rmt-told-row i { color: var(--rma-petrol); }
+html[data-album] .rmt-plan::before { background: rgba(31, 78, 90, 0.15); }
+html[data-album] .rmt-plan-dot { border-color: #d8c9ae; }
+html[data-album] .rmt-plan-row.is-now .rmt-plan-dot { background: var(--rma-petrol); box-shadow: 0 0 0 5px rgba(31, 78, 90, 0.2); }
+html[data-album] .rmt-plan-box, html[data-album] .rmt-plan-row:nth-child(even) .rmt-plan-box { background: #f6eedf; border: 1px solid #ebdfc9; border-radius: 14px; }
+html[data-album] .rmt-plan-row.is-now .rmt-plan-box { background: var(--rma-petrol); border-color: var(--rma-petrol); }
+
+/* The "Erzählt" stamp and the departure board in album colours */
+html[data-album] .rmt-depart { border-radius: 16px; }
+html[data-album] .rmt-stamp { background: #fffdf8; }
