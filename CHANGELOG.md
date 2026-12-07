@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Heimkehr in die Stube** (2026-12-07, PR #360):
+  Wer die Zugfahrt verlässt („Ab in die Stube“, „Pause in der Stube“,
+  „Aussteigen“), landet nicht mehr einfach so wieder auf der Startseite. Der Zug
+  hält mit einem Hupen, der Bildschirm wird dunkel, eine Holztür geht auf, und
+  warmes Lampenlicht flutet den Bildschirm. Dazu erscheint „Endstation –
+  Willkommen zurück in der Stube“ mit einem kleinen Glockenspiel. Dann blendet
+  alles weich in die Stube über. Bei „Bewegung reduzieren“ kommt nur kurz der
+  Gruß.
+
 - **Neues Menü im Fotoalbum-Design** (2026-12-07, PR #359):
   Schritt 4 und damit der letzte Schritt des neuen Designs: Das runde „M“ oben
   rechts öffnet jetzt ein aufgeräumtes Menü statt der langen Seitenleiste. Oben

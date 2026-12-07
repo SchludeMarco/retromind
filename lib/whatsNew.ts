@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Heimkehr in die Stube': {
+    title: 'Coming home to the living room',
+    text: 'Leaving the train ride (“Off to the living room”, “Take a break in the living room”, “Get off”) no longer just drops you back on the start page. The train stops with a toot, the screen dims, a wooden door swings open and warm lamp light floods the screen, with “Last stop – Welcome back to the living room” and a little chime, then everything fades softly into the living room. With “reduce motion” only the greeting shows briefly.',
+  },
   'Neues Menü im Fotoalbum-Design': {
     title: 'A new menu in the photo album look',
     text: 'Step 4, the last step of the new design: the round “M” at the top right now opens a tidy menu instead of the long side panel. At the top you see your name and whether your journey is backed up with Google. Below come clear groups: “Listen and look” (music, sound on/off, text size, look), “On the go” (notifications, language, install as an app), “Your journey” (timetable, life line, chat corner) and “Help” (what’s new, questions about the app, feedback, your data). Sound, text size, language and notifications switch right there. Everything else is under “All settings”. In December the arcade also shows which Advent door is new today.',
