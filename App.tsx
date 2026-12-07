@@ -42,6 +42,7 @@ import { useAlbum, useWarmChrome } from './lib/theme';
 import { WarmTopBar } from './components/WarmChrome';
 import { AlbumHeader, AlbumTabBar, AlbumArcade, type AlbumTab } from './components/album/AlbumChrome';
 import { AlbumMemories } from './components/album/AlbumMemories';
+import { AlbumMenu } from './components/album/AlbumMenu';
 import {
   IntroPhase,
   OnboardingPhase,
@@ -194,6 +195,8 @@ const App: React.FC = () => {
     setIsGuestChatOpen(true);
   });
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  // The photo album's own menu (components/album/AlbumMenu); "Alle Einstellungen" opens the old panel.
+  const [albumMenuOpen, setAlbumMenuOpen] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [isWhatsNewOpen, setIsWhatsNewOpen] = useState(false);
   // What's New (the whole CHANGELOG) is a separate download, fetched after the
@@ -952,7 +955,7 @@ const App: React.FC = () => {
           name={user.name}
           year={travelYear}
           hasNews={unseenNews || chatUnread}
-          onMenu={() => { playSFX('click'); setIsSettingsOpen(true); }}
+          onMenu={() => { playSFX('click'); setAlbumMenuOpen(true); }}
           onAdvent={openAdvent}
         />
       )}
@@ -1002,6 +1005,28 @@ const App: React.FC = () => {
         />
       )}
 
+      {albumMenuOpen && (
+        <AlbumMenu
+          name={user.name}
+          googleStatus={googleAuth.status}
+          googleUser={googleAuth.user}
+          onGoogleSignIn={handleGoogleSignIn}
+          fontScale={fontScale}
+          onFontScale={(n) => { playSFX('click'); setFontScale(n); }}
+          musicPlaying={spotify.isPlaying}
+          onOpenMusic={() => { playSFX('click'); setAlbumMenuOpen(false); openMusicDock(); }}
+          hasNews={unseenNews}
+          onWhatsNew={() => { playSFX('click'); setAlbumMenuOpen(false); setIsWhatsNewOpen(true); setUnseenNews(false); }}
+          onHelp={() => { playSFX('click'); setAlbumMenuOpen(false); setIsChatOpen(false); setIsGuestChatOpen(false); setIsHelpOpen(true); }}
+          onFeedback={() => { playSFX('click'); setAlbumMenuOpen(false); setIsFeedbackOpen(true); }}
+          onTimetable={verified ? () => { setAlbumMenuOpen(false); openInterview('overview'); } : undefined}
+          onLifeLine={verified ? () => { playSFX('click'); setAlbumMenuOpen(false); setLifeLineOpen(true); } : undefined}
+          onGuestChat={verified ? () => { playSFX('click'); setAlbumMenuOpen(false); setIsHelpOpen(false); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
+          chatNews={chatUnread}
+          onAllSettings={() => { playSFX('click'); setAlbumMenuOpen(false); setIsSettingsOpen(true); }}
+          onClose={() => { playSFX('click'); setAlbumMenuOpen(false); }}
+        />
+      )}
       {isSettingsOpen && (
         <SettingsModal
           fontScale={fontScale}

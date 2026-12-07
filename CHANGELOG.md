@@ -7,6 +7,18 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Neues Menü im Fotoalbum-Design** (2026-12-07, PR #359):
+  Schritt 4 und damit der letzte Schritt des neuen Designs: Das runde „M“ oben
+  rechts öffnet jetzt ein aufgeräumtes Menü statt der langen Seitenleiste. Oben
+  stehen dein Name und ob deine Reise mit Google gesichert ist. Darunter folgen
+  klare Gruppen: „Hören und Sehen“ (Musik, Ton an/aus, Schriftgröße, Aussehen),
+  „Unterwegs“ (Benachrichtigungen, Sprache, als App installieren), „Deine Reise“
+  (Fahrplan, Lebensleiste, Plauderecke) und „Hilfe“ (Was ist neu?, Fragen zur
+  App, Feedback, Deine Daten). Ton, Schriftgröße, Sprache und Benachrichtigungen
+  stellst du direkt dort um. Alles Weitere findest du unter „Alle
+  Einstellungen“. In der Spielhalle steht im Dezember dazu, welche Adventstür
+  heute neu ist.
+
 - **Erinnerungen als Polaroid-Buch** (2026-12-07, PR #358):
   Schritt 3 des neuen Designs: Der Bereich „Erinnerungen“ unten in der Leiste
   zeigt jetzt dein Buch. Jede Erinnerung liegt als kleines Polaroid mit deiner

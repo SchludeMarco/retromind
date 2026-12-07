@@ -100,6 +100,13 @@ const Row: React.FC<{ href: string; tint: string; icon: React.ReactNode; label: 
   </a>
 );
 
+/** "Tür 7 heute neu" from Dec 1 to 24, otherwise when it comes back. */
+const adventNote = () => {
+  const d = new Date();
+  if (d.getMonth() === 11 && d.getDate() <= 24) return tr(`Door ${d.getDate()} new today`, `Tür ${d.getDate()} heute neu`);
+  return tr('in December', 'im Dezember');
+};
+
 /** The area "Spielhalle": a calm doorway; inside, RetroMind Gaming stays as it is. */
 export const AlbumArcade: React.FC = () => {
   const href = gamingHref();
@@ -129,7 +136,7 @@ export const AlbumArcade: React.FC = () => {
       <div className="rm-album-card !p-0 overflow-hidden">
         <Row href={href} tint="#f7e3b5" icon={<path d="M13 2L4 14h7l-1 8 9-12h-7z" />} label={tr('Daily challenge', 'Tages-Challenge')} note={tr('new every day', 'jeden Tag neu')} />
         <Row href={href} tint="#f4d5c6" icon={<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" />} label={tr('Boss of the day', 'Endgegner des Tages')} note={tr('3 hearts', '3 Herzen')} />
-        <Row href={href} tint="#dce7e5" icon={<path d="M3 8h18v13H3zM12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1" />} label={tr('Advent calendar', 'Adventskalender')} note={tr('in December', 'im Dezember')} />
+        <Row href={href} tint="#dce7e5" icon={<path d="M3 8h18v13H3zM12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1" />} label={tr('Advent calendar', 'Adventskalender')} note={adventNote()} />
       </div>
     </div>
   );

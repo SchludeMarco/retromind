@@ -495,6 +495,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   alles Erzählte als kleine Fotos mit Zitat und Herkunft, nach Jahrzehnten
   sortiert, filterbar nach Kindheit, Jugend und Später, mit „Teilen“ und
   „Als Buch durchblättern“ (öffnet die Lebensleiste).
+  Das runde „M“ öffnet ein eigenes Menü
+  ([`components/album/AlbumMenu.tsx`](components/album/AlbumMenu.tsx)) mit
+  klaren Gruppen: Profil mit Sicherungsstand, „Hören und Sehen“ (Musik, Ton,
+  Schriftgröße, Aussehen), „Unterwegs“ (Benachrichtigungen, Sprache, als App
+  installieren), „Deine Reise“ (Fahrplan, Lebensleiste, Plauderecke) und
+  „Hilfe“ (Was ist neu?, Fragen zur App, Feedback, Deine Daten); alles Weitere
+  unter „Alle Einstellungen“. Die Spielhalle zeigt im Dezember die Adventstür
+  des Tages.
 - **Aufgeräumte Stube** (Retro Warm, [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx)) –
   oben der nächste Schritt (die Zugfahrt mit „Wieder einsteigen“), darunter
   die Stube zum Antippen und die Frage des Tages. Alles Weitere wartet unter
