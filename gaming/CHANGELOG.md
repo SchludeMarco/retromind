@@ -8,6 +8,18 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Neues Menü im Fotoalbum-Design** (2026-12-07, PR #359):
+  Schritt 4 und damit der letzte Schritt des neuen Designs: Das runde „M“ oben
+  rechts öffnet jetzt ein aufgeräumtes Menü statt der langen Seitenleiste. Oben
+  stehen dein Name und ob deine Reise mit Google gesichert ist. Darunter folgen
+  klare Gruppen: „Hören und Sehen“ (Musik, Ton an/aus, Schriftgröße, Aussehen),
+  „Unterwegs“ (Benachrichtigungen, Sprache, als App installieren), „Deine Reise“
+  (Fahrplan, Lebensleiste, Plauderecke) und „Hilfe“ (Was ist neu?, Fragen zur
+  App, Feedback, Deine Daten). Ton, Schriftgröße, Sprache und Benachrichtigungen
+  stellst du direkt dort um. Alles Weitere findest du unter „Alle
+  Einstellungen“. In der Spielhalle steht im Dezember dazu, welche Adventstür
+  heute neu ist.
+
 - **Neues Design „Fotoalbum“: die App sieht ganz neu aus** (2026-12-06, PR #353):
   RetroMind hat einen neuen Look wie ein Fotoalbum aus dem Wohnzimmerschrank:
   cremefarbenes Papier, Petrol, 70er-Orange und Senfgelb, warme Überschriften

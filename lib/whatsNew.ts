@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Neues Menü im Fotoalbum-Design': {
+    title: 'A new menu in the photo album look',
+    text: 'Step 4, the last step of the new design: the round “M” at the top right now opens a tidy menu instead of the long side panel. At the top you see your name and whether your journey is backed up with Google. Below come clear groups: “Listen and look” (music, sound on/off, text size, look), “On the go” (notifications, language, install as an app), “Your journey” (timetable, life line, chat corner) and “Help” (what’s new, questions about the app, feedback, your data). Sound, text size, language and notifications switch right there. Everything else is under “All settings”. In December the arcade also shows which Advent door is new today.',
+  },
   'Erinnerungen als Polaroid-Buch': {
     title: 'Memories as a polaroid book',
     text: 'Step 3 of the new design: the “Memories” area in the bar at the bottom now shows your book. Every memory is a little polaroid with your answer as a quote and where it came from underneath (say “Train ride · Childhood”); short answers show the question too. Everything is sorted by decade (“The 80s”, “The 90s” …), and at the top you can filter by childhood, youth and later. “Share” sends a small selection to family or friends, and “Leaf through as a book” opens the life line as before. While the book is still empty, a button takes you straight onto the train.',
