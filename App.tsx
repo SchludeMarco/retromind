@@ -41,6 +41,7 @@ import { lazyLoad } from './lib/lazyLoad';
 import { useAlbum, useWarmChrome } from './lib/theme';
 import { WarmTopBar } from './components/WarmChrome';
 import { AlbumHeader, AlbumTabBar, AlbumArcade, type AlbumTab } from './components/album/AlbumChrome';
+import { AlbumMemories } from './components/album/AlbumMemories';
 import {
   IntroPhase,
   OnboardingPhase,
@@ -1162,7 +1163,15 @@ const App: React.FC = () => {
           {phase !== 'intro' && <StationCorner phase={phase} warm={warm} />}
 
           {albumHome && albumTab === 'arcade' && <AlbumArcade />}
-          {phase === 'intro' && !(albumHome && albumTab === 'arcade') && (
+          {albumHome && albumTab === 'memories' && (
+            <AlbumMemories
+              memories={memories}
+              birthYear={birthYear}
+              onOpenBook={() => { playSFX('click'); setLifeLineOpen(true); }}
+              onOpenTrain={() => openInterview('next')}
+            />
+          )}
+          {phase === 'intro' && !(albumHome && (albumTab === 'arcade' || albumTab === 'memories')) && (
             <IntroPhase
               yearCard={<YearWelcome year={travelYear} travel={travel} onPlayingChange={handleYearVideo} />}
               travelYear={travelYear}
@@ -1283,7 +1292,6 @@ const App: React.FC = () => {
               onTab={(t) => {
                 playSFX('click');
                 if (t === 'train') openInterview('next');
-                else if (t === 'memories') setLifeLineOpen(true);
                 else {
                   setAlbumTab(t);
                   window.scrollTo({ top: 0 });

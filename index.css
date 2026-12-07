@@ -4115,3 +4115,34 @@ html[data-album] .rm-album-train-title {
 .rm-album-arcade-name { font: 700 1.5rem 'Fraunces', Georgia, serif; color: #f2c66b; }
 /* The greeting sits in the album header already, not again under the room. */
 html[data-album] .rm-album-room .rm-room-greeting { display: none; }
+
+/* ===== Fotoalbum: "Erinnerungen" as a polaroid book (components/album/AlbumMemories.tsx) ===== */
+.rm-mem-share {
+  min-height: 44px; padding: 0 14px; border-radius: 12px; border: 2px solid #1f4e5a; background: transparent;
+  color: #1f4e5a; font-weight: 700; font-size: 15px; flex-shrink: 0;
+}
+.rm-mem-filter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; background: #ebdfcb; border-radius: 14px; padding: 4px; }
+.rm-mem-filter button { min-height: 44px; border-radius: 10px; font-weight: 700; font-size: 15px; color: #5a4636; }
+.rm-mem-filter button.is-on { background: #fffdf8; color: #2b211a; box-shadow: 0 1px 3px rgba(43, 33, 26, 0.12); }
+.rm-mem-decade { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+.rm-mem-decade h3 { font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 700; color: #8a4a1e; }
+.rm-mem-decade span { flex: 1; height: 2px; background: #e3a72f; }
+.rm-mem-card {
+  display: flex; gap: 14px; align-items: center; width: 100%; padding: 12px;
+  background: #fffdf8; border: 1px solid #e8dcc6; border-radius: 18px; color: #2b211a;
+  transition: transform 0.12s;
+}
+.rm-mem-card:active { transform: scale(0.99); }
+.rm-polaroid {
+  flex-shrink: 0; display: block; width: 74px; height: 82px; background: #fff; border: 1px solid #e8dcc6;
+  padding: 5px 5px 14px; box-shadow: 0 3px 8px rgba(43, 33, 26, 0.14);
+}
+.rm-polaroid img, .rm-polaroid-fill { display: flex; width: 100%; height: 100%; object-fit: cover; }
+.rm-polaroid-fill { align-items: center; justify-content: center; color: #fffdf8; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 17px; }
+.rm-mem-quote { font-family: 'Fraunces', Georgia, serif; font-size: 18px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.rm-mem-source { font-size: 14px; color: #6b5646; }
+.rm-mem-book {
+  width: 100%; min-height: 52px; border-radius: 16px; background: #1f4e5a; color: #fff; font-size: 17px; font-weight: 700;
+}
+.rm-mem-prompt { font-size: 14px; font-weight: 700; color: #6b5646; line-height: 1.3; }

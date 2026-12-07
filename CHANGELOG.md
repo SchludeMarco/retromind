@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Erinnerungen als Polaroid-Buch** (2026-12-07, PR #358):
+  Schritt 3 des neuen Designs: Der Bereich „Erinnerungen“ unten in der Leiste
+  zeigt jetzt dein Buch. Jede Erinnerung liegt als kleines Polaroid mit deiner
+  Antwort als Zitat da, darunter steht, woher sie kommt (etwa „Zugfahrt ·
+  Kindheit“). Bei kurzen Antworten steht die Frage dabei. Alles ist nach
+  Jahrzehnten sortiert („Die 80er“, „Die 90er“ …), oben kannst du nach Kindheit,
+  Jugend und Später filtern. Mit „Teilen“ schickst du eine kleine Auswahl an
+  Familie oder Freunde, „Als Buch durchblättern“ öffnet wie bisher die
+  Lebensleiste. Ist das Buch noch leer, führt ein Knopf direkt in den Zug.
+
 - **Die Zugfahrt im Fotoalbum-Look** (2026-12-07, PR #357):
   Schritt 2 des neuen Designs: Die Zugfahrt sieht jetzt aus wie der Rest der
   App. Statt dunklem Holz gibt es helles Papier, das Fenster hat einen
