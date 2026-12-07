@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Auch bei Haustier und Traumberuf mehrere Antworten': {
+    title: 'Several answers for pets and dream jobs too',
+    text: 'For “Which pet did you have?” and “What did you want to be?” you can now tick several cards as well, say dog and cat, or first firefighter and then pilot. With several pets, the train ride then asks “What were their names?”.',
+  },
   'Mehrere Antworten auf einmal': {
     title: 'Several answers at once',
     text: 'For questions where more than one answer fits, you can now tap several cards, for example “What did you collect?”, toys, sweets, favourite TV show, posters, fashion, hangout, music player, film and the big new gadget at home. Picked cards get a tick, and you can add something of your own. It all goes into your book together. Questions about a first or about exactly one thing keep one answer. Long words like “Kinder Surprise figures” no longer stick out of the card.',

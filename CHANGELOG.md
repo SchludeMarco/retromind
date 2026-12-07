@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Auch bei Haustier und Traumberuf mehrere Antworten** (2026-12-07, PR #355):
+  Bei „Welches Haustier hattest du?“ und „Was wolltest du werden?“ kannst du
+  jetzt ebenfalls mehrere Karten antippen, etwa Hund und Katze oder erst
+  Feuerwehrmann und dann Pilot. Bei mehreren Haustieren fragt die Zugfahrt
+  danach „Wie hießen sie?“.
+
 - **Mehrere Antworten auf einmal** (2026-12-06, PR #354):
   Bei Fragen, auf die mehr als eine Antwort passt, kannst du jetzt mehrere
   Karten antippen, zum Beispiel bei „Was hast du gesammelt?“, Spielzeug,
