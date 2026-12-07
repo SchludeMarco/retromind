@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Stube ist der Einstieg, oben steht „Als Nächstes“** (2026-12-07, PR #361):
+  Beim Öffnen der App landest du jetzt immer in der Stube. Die Zugfahrt startet
+  nicht mehr von selbst, sondern erst, wenn du sie auswählst. Ganz oben steht
+  ein grün umrandeter Kasten „Als Nächstes“ mit genau einem nächsten Schritt.
+  Solange Fragen offen sind, ist das die Zugfahrt mit Station und Frage, etwa
+  „Weiter mit der Zugfahrt: Kinderwiese, Frage 1 von 9“. Sonst ist es im
+  Dezember die Adventstür des Tages, danach die Frage des Tages und zuletzt
+  „Dein Buch öffnen“. Gleich darunter liegt die Stube, alles andere folgt
+  weiter unten.
+
 - **Heimkehr in die Stube** (2026-12-07, PR #360):
   Wer die Zugfahrt verlässt („Ab in die Stube“, „Pause in der Stube“,
   „Aussteigen“), landet nicht mehr einfach so wieder auf der Startseite. Der Zug

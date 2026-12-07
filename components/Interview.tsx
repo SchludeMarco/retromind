@@ -3,6 +3,7 @@ import { CapturedMemory, GoogleUser, UserProfile } from '../types';
 import { GoogleAuthStatus } from '../hooks/useGoogleAuth';
 import { tr, LOCALE } from '../lib/i18n';
 import { playChime } from '../lib/uiSounds';
+import { doorWaiting } from '../lib/advent';
 import { tapFeel } from '../lib/roomSounds';
 import { playRewind, REWIND_SECONDS } from '../lib/clockSounds';
 import { thawLeftMs } from '../lib/thaw';
@@ -991,53 +992,66 @@ export const InterviewCard: React.FC<{
 
 /** The photo album look's "next step" card (components/album): station,
  *  question, progress, "Wieder einsteigen" in one petrol card. */
-export const AlbumTrainCard: React.FC<{
+/**
+ * "Als Nächstes" at the very top of the Stube (Marco, 2026-12-07: "ganz oben
+ * grün umrandet, was als nächstes zu tun ist"): one clear step. The train ride
+ * first while questions are open, then today's Advent door, then the question
+ * of the day, then a look into the book.
+ */
+export const AlbumNextStep: React.FC<{
   profile: UserProfile;
   memories: CapturedMemory[];
-  onOpen: () => void;
-  onOverview: () => void;
-}> = ({ profile, memories, onOpen, onOverview }) => {
+  dailyAnswered: boolean;
+  onTrain: () => void;
+  onAdvent?: () => void;
+  onDaily: () => void;
+  onBook: () => void;
+}> = ({ profile, memories, dailyAnswered, onTrain, onAdvent, onDaily, onBook }) => {
   const answers = useInterviewAnswers();
   const birthYear = /^\d{4}/.test(profile.birthDate) ? Number(profile.birthDate.slice(0, 4)) : null;
   const ctx: Ctx = { profile, birthYear, answers, memories };
   const next = nextOpen(ctx);
-  const list = next ? visibleQuestions(ctx).filter((q) => q.chapter === next.chapter) : [];
-  const pos = next ? list.findIndex((q) => q.id === next.id) + 1 : 0;
-  const st = next ? stationOf(next.chapter) : null;
+  let title: string;
+  let text: string;
+  let cta: string;
+  let go: () => void;
+  if (next) {
+    const st = stationOf(next.chapter);
+    const list = visibleQuestions(ctx).filter((q) => q.chapter === next.chapter);
+    const pos = list.findIndex((q) => q.id === next.id) + 1;
+    title = tr(`Continue your train ride: ${st.name()}`, `Weiter mit der Zugfahrt: ${st.name()}`);
+    text = tr(`Question ${pos} of ${list.length}: “${next.q(ctx)}”`, `Frage ${pos} von ${list.length}: „${next.q(ctx)}“`);
+    cta = tr('Board the train', 'Wieder einsteigen');
+    go = onTrain;
+  } else if (onAdvent && doorWaiting()) {
+    const day = new Date().getDate();
+    title = tr(`Door ${day} of your Advent calendar`, `Tür ${day} im Adventskalender`);
+    text = tr('Today’s little surprise is still waiting behind it.', 'Dahinter wartet noch die kleine Überraschung von heute.');
+    cta = tr(`Open door ${day}`, `Tür ${day} öffnen`);
+    go = onAdvent;
+  } else if (!dailyAnswered) {
+    title = tr('The question of the day', 'Die Frage des Tages');
+    text = tr('One small question about back then, new every day.', 'Eine kleine Frage zu früher, jeden Tag neu.');
+    cta = tr('Answer it', 'Jetzt beantworten');
+    go = onDaily;
+  } else {
+    title = tr('Everything done for today', 'Für heute ist alles erledigt');
+    text = tr('Leaf through what you have told so far.', 'Blättere in dem, was du schon erzählt hast.');
+    cta = tr('Open your book', 'Dein Buch öffnen');
+    go = onBook;
+  }
   return (
-    <section id="rm-life-corner" aria-labelledby="rm-album-train-title" className="rm-album-train">
-      <p className="rm-album-train-kicker">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M7 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 11h14M8 17l-2 4M16 17l2 4" />
-        </svg>
-        {tr('Your train ride', 'Deine Zugfahrt')}
+    <section className="rm-next" aria-labelledby="rm-next-title">
+      <p className="rm-next-kicker">
+        <span aria-hidden="true">➜</span> {tr('Up next', 'Als Nächstes')}
       </p>
-      {next && st ? (
-        <>
-          <h2 id="rm-album-train-title" className="rm-album-train-title">
-            {tr(`${st.name()} · ${st.phase()}`, `${st.name()} · ${st.phase()}`)}
-          </h2>
-          <p className="rm-album-train-q">„{next.q(ctx)}“</p>
-          <div className="flex items-center gap-1.5 flex-wrap" aria-label={tr(`Question ${pos} of ${list.length}`, `Frage ${pos} von ${list.length}`)}>
-            {list.slice(0, 12).map((q, i) => (
-              <span key={q.id} className={`rm-album-pip ${i + 1 < pos ? 'is-done' : i + 1 === pos ? 'is-now' : ''}`} />
-            ))}
-            <span className="text-sm text-[#dce7e5] ml-1">{tr(`Question ${pos} of ${list.length}`, `Frage ${pos} von ${list.length}`)}</span>
-          </div>
-          <button type="button" onClick={onOpen} className="rm-album-cta mt-2">
-            {tr('Board the train', 'Wieder einsteigen')}
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </button>
-        </>
-      ) : (
-        <>
-          <h2 id="rm-album-train-title" className="rm-album-train-title">{tr('Childhood and youth are told', 'Kindheit und Jugend sind erzählt')}</h2>
-          <p className="rm-album-train-q">{tr('The tracks to the next stations are still being laid.', 'Die Gleise zu den nächsten Stationen werden noch verlegt.')}</p>
-        </>
-      )}
-      <button type="button" onClick={onOverview} className="rm-album-train-link rm-tap">
-        {tr('Timetable', 'Fahrplan')}
+      <h2 id="rm-next-title" className="rm-next-title">{title}</h2>
+      <p className="rm-next-text">{text}</p>
+      <button type="button" className="rm-album-cta w-full" onClick={go}>
+        {cta}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </button>
     </section>
   );
 };
+
