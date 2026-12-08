@@ -247,6 +247,8 @@ zeigen dürfen.
   schiebt von rechts ein Fenster herein: oben die Bereiche (Katalog, Kisten,
   Stash, Trophäen, Zocken, Quests), die Musik, Ton an/aus, der Guru,
   Feedback, „Club verlassen“ und „Zurück zu RetroMind“, darunter alle Einstellungen. Wie in der Zeitreise.
+  Ist das Fenster offen, bleibt der Griff an seinem linken Rand sichtbar und
+  schließt es mit einem Tipp; das ✕ oben rechts bleibt beim Scrollen stehen.
 - **Club verlassen** – im Fenster hinter dem Griff; führt zurück auf die
   Straße, die Musik ist dann wieder nur dumpf durch die Wand zu hören.
 - **Kopfleiste** – Coins (ein Tipp öffnet die Quests), Punktestand (SCORE)

@@ -97,10 +97,13 @@ export const Settings: React.FC<Props> = ({ cloud, spotifyAuth, state, set, onCl
         aria-label={tr('Settings', 'Einstellungen')}
         onClick={(e) => e.stopPropagation()}
       >
+        {/* The ✕ stays at the top while the panel scrolls (Marco, 2026-12-08). */}
+        <div className="gm-sticky-close">
+          <button className="px-btn close-x" onClick={onClose} aria-label={tr('Close', 'Schließen')} data-nav>
+            ✕
+          </button>
+        </div>
         <h2 className="pixel-font" onClick={onHeadingTap}>{tr('⚙ SETTINGS', '⚙ EINSTELLUNGEN')}</h2>
-        <button className="px-btn close-x" onClick={onClose} aria-label={tr('Close', 'Schließen')} data-nav>
-          ✕
-        </button>
 
         {controls}
 

@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Menü lässt sich immer schließen** (2026-12-08, PR #366):
+  Im Fenster mit Steuerung und Einstellungen bleibt das ✕ oben rechts stehen,
+  auch wenn du weit nach unten scrollst. Und der Griff am rechten Rand
+  verschwindet beim Öffnen nicht mehr: Er wandert mit an den linken Rand des
+  Fensters, und ein Tipp darauf schließt das Menü wieder. Gilt in allen
+  Designs, auf dem Handy und in der Gaming-Edition.
+
 - **Ein Adventskalender für RetroMind und die Spielhalle** (2026-12-07, PR #362):
   Beide Adventskalender sind jetzt ein gemeinsamer Kalender. Die Türchen
   hängen in RetroMind und in der Spielhalle in derselben Reihenfolge, und

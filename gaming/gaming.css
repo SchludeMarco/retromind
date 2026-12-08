@@ -4528,8 +4528,41 @@ button.pcard {
   align-items: stretch;
   padding: 0;
 }
+/* While the panel is open the handle docks to its left edge and stays on
+   screen, above the dimmed backdrop, so one tap closes it (Marco,
+   2026-12-08). The panel leaves exactly the handle's width free. */
+.gm-control-handle {
+  --gm-side-w: min(460px, calc(100vw - 44px));
+  transition: width 0.15s steps(3), right 0.2s steps(5);
+}
+.gm-control-handle--open {
+  right: var(--gm-side-w);
+  z-index: 650;
+}
+.gm-control-handle--open:hover,
+.gm-control-handle--open:focus-visible {
+  width: 40px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gm-control-handle { transition: none; }
+}
+/* The ✕ stays at the top while the panel scrolls: a sticky row of zero
+   height in the panel's top right corner. */
+.side-panel .gm-sticky-close {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.side-panel .gm-sticky-close .close-x {
+  position: static;
+  margin: -10px -10px 0 0;
+}
 .dialog.side-panel {
-  width: min(460px, 94vw);
+  width: min(460px, calc(100vw - 44px));
   max-height: none;
   height: 100%;
   overscroll-behavior: contain;

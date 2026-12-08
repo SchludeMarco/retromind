@@ -63,7 +63,7 @@ export const Modal: React.FC<{ onClose: () => void; label: string; above?: boole
         onClick={(e) => e.stopPropagation()}
         className={
           side
-            ? 'rm-modal rm-side-panel retro-card max-w-md w-[92vw] h-full p-6 md:p-8 bg-white relative overflow-y-auto overscroll-contain outline-none'
+            ? 'rm-modal rm-side-panel retro-card h-full p-6 md:p-8 bg-white relative overflow-y-auto overscroll-contain outline-none'
             : 'rm-modal retro-card max-w-lg w-full p-6 md:p-8 bg-white relative animate-popIn max-h-[90vh] overflow-y-auto outline-none'
         }
       >
