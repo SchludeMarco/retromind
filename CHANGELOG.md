@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„Next:“-Rahmen blinkt nur, wenn heute noch etwas ansteht** (2026-12-08, PR #365):
+  Solange heute noch etwas zu tun ist (Zugfahrt-Frage, Adventstür, Frage des
+  Tages), blinkt der grüne Rahmen schneller und kräftiger. Ist alles erledigt,
+  steht der Rahmen ruhig da.
+
 - **„Next:“-Kasten: Tür öffnet sich, grüner Rahmen blinkt** (2026-12-08, PR #364):
   „Tür 8 öffnen“ im Kasten „Als Nächstes“ tat nichts, wenn du schon im
   Adventskalender warst. Jetzt geht die Tür von heute auf und die

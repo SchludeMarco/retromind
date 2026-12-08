@@ -4206,5 +4206,11 @@ button.rm-menu-row:active { background: #f6eedf; }
   0%, 100% { border-color: #0a9a3c; box-shadow: 0 0 0 2px #06702a, 0 0 26px rgba(10, 154, 60, 0.75); }
   50% { border-color: #4fd37a; box-shadow: 0 0 0 2px #1fa84f, 0 0 8px rgba(10, 154, 60, 0.2); }
 }
-.rm-nextstep { animation: rm-nextstep-blink 3.2s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .rm-nextstep { animation: none; } }
+.rm-nextstep.is-done { animation: none; }
+/* Still something to do today: faster and more intense (Marco, 2026-12-08). */
+@keyframes rm-nextstep-blink-due {
+  0%, 100% { border-color: #00b33c; box-shadow: 0 0 0 3px #04801f, 0 0 34px 6px rgba(0, 200, 70, 0.9); }
+  50% { border-color: #b8ffcc; box-shadow: 0 0 0 3px #7ee29b, 0 0 4px rgba(0, 200, 70, 0.1); }
+}
+.rm-nextstep.is-due { animation: rm-nextstep-blink-due 1.3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .rm-nextstep, .rm-nextstep.is-due { animation: none; } }

@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  '„Next:“-Rahmen blinkt nur, wenn heute noch etwas ansteht': {
+    title: 'The “Next:” frame only blinks when something is still due today',
+    text: 'As long as something is still to do today (a train ride question, the Advent door, the question of the day), the green frame blinks faster and brighter. Once everything is done, the frame stays still.',
+  },
   '„Next:“-Kasten: Tür öffnet sich, grüner Rahmen blinkt': {
     title: '“Next:” box: the door opens, the green frame blinks',
     text: '“Open door 8” in the “Next:” box did nothing while you were already in the Advent calendar. Now today’s door opens and its surprise shows, wherever you are. The frame is now a bold, thick green, the heading sits on a green label, and the frame blinks very slowly (with “reduce motion” it stays still).',

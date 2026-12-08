@@ -1047,7 +1047,8 @@ export const NextStep: React.FC<{
     go = onBook;
   }
   return (
-    <section className="rm-nextstep" aria-labelledby="rm-nextstep-title">
+    // Something still to do today: the frame blinks faster and brighter; all done: it rests (Marco, 2026-12-08).
+    <section className={`rm-nextstep ${go === onBook ? 'is-done' : 'is-due'}`} aria-labelledby="rm-nextstep-title">
       <p className="rm-nextstep-kicker">
         <span aria-hidden="true">➜</span> {tr('Next:', 'Als Nächstes:')}
       </p>
