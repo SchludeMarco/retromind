@@ -998,7 +998,13 @@ export const InterviewCard: React.FC<{
  * first while questions are open, then today's Advent door, then the question
  * of the day, then a look into the book.
  */
-export const AlbumNextStep: React.FC<{
+// "Next: …" in a green frame (Marco, 2026-12-07/08: "über Willkommen im Jahr
+// … in einem grünen Rahmen ein Next: und dann die Aufgabe, die ansteht, damit
+// es nicht langweilig wird"). One next step, picked in this order: the train
+// ride, today's Advent door, the question of the day, your book. Sits at the
+// top of the photo album's Stube and above "Welcome to the year …" in the
+// other designs and on every stop.
+export const NextStep: React.FC<{
   profile: UserProfile;
   memories: CapturedMemory[];
   dailyAnswered: boolean;
@@ -1041,12 +1047,12 @@ export const AlbumNextStep: React.FC<{
     go = onBook;
   }
   return (
-    <section className="rm-next" aria-labelledby="rm-next-title">
-      <p className="rm-next-kicker">
-        <span aria-hidden="true">➜</span> {tr('Up next', 'Als Nächstes')}
+    <section className="rm-nextstep" aria-labelledby="rm-nextstep-title">
+      <p className="rm-nextstep-kicker">
+        <span aria-hidden="true">➜</span> {tr('Next:', 'Als Nächstes:')}
       </p>
-      <h2 id="rm-next-title" className="rm-next-title">{title}</h2>
-      <p className="rm-next-text">{text}</p>
+      <h2 id="rm-nextstep-title" className="rm-nextstep-title">{title}</h2>
+      <p className="rm-nextstep-text">{text}</p>
       <button type="button" className="rm-album-cta w-full" onClick={go}>
         {cta}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

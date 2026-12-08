@@ -38,6 +38,7 @@ import { playRewind } from './lib/clockSounds';
 import { JourneyBar } from './components/JourneyBar';
 import { IMPRINT_URL, PRIVACY_URL, setConsent } from './lib/privacy';
 import { lazyLoad } from './lib/lazyLoad';
+import { dailyMemoryId } from './lib/dailyQuestion';
 import { useAlbum, useWarmChrome } from './lib/theme';
 import { WarmTopBar } from './components/WarmChrome';
 import { AlbumHeader, AlbumTabBar, AlbumArcade, type AlbumTab } from './components/album/AlbumChrome';
@@ -77,6 +78,7 @@ const WhatsNewModal = lazyLoad(() => import('./components/WhatsNewModal').then((
 // interview (components/Interview), plus the quiz and the life line of
 // "Wie war's damals?" (components/LifeQuestions).
 const Interview = lazyLoad(() => import('./components/Interview').then((m) => m.Interview));
+const NextStep = lazyLoad(() => import('./components/Interview').then((m) => m.NextStep));
 const LifeQuiz = lazyLoad(() => import('./components/LifeQuestions').then((m) => m.LifeQuiz));
 const LifeLine = lazyLoad(() => import('./components/LifeQuestions').then((m) => m.LifeLine));
 
@@ -306,6 +308,16 @@ const App: React.FC = () => {
     openAdvent();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [verified]);
+
+  // The question of the day sits on the start page: go there first, then scroll to it.
+  const openDailyQuestion = () => {
+    playSFX('click');
+    const scroll = () => document.getElementById('rm-daily')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (phase === 'intro') return scroll();
+    setResumeTarget(phase);
+    setPhase('intro');
+    window.setTimeout(scroll, 350);
+  };
 
   const goHome = () => {
     playSFX('click');
@@ -1140,6 +1152,22 @@ const App: React.FC = () => {
               crumb={phase === 'exploration' && exploreSparte ? { label: sparteLabel(exploreSparte), onUp: () => { playSFX('click'); setExploreSparte(null); window.scrollTo({ top: 0, behavior: 'smooth' }); } } : undefined}
               onSelect={(p) => { if (p === 'intro') goHome(); else if (p !== phase) goTo(p); }}
             />
+          )}
+          {/* "Next: …" in a green frame right above "Welcome to the year …" (Marco, 2026-12-08). */}
+          {!albumHome && !showSplash && (
+            <div className="rm-nextstep-slot no-print">
+              <Suspense fallback={null}>
+                <NextStep
+                  profile={user}
+                  memories={memories}
+                  dailyAnswered={memories.some((m) => m.id === dailyMemoryId())}
+                  onTrain={() => openInterview('next')}
+                  onAdvent={openAdvent}
+                  onDaily={openDailyQuestion}
+                  onBook={() => { playSFX('click'); setLifeLineOpen(true); }}
+                />
+              </Suspense>
+            </div>
           )}
           {!albumHome && <YearWelcome year={travelYear} travel={travel} onPlayingChange={handleYearVideo} />}
           {musicDock}
