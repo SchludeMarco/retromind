@@ -21,7 +21,7 @@ import { DataNotes } from '../components/DataNotes';
 
 // The life interview's card (components/Interview.tsx), a download of its own.
 const InterviewCard = lazyLoad(() => import('../components/Interview').then((m) => m.InterviewCard));
-const AlbumNextStep = lazyLoad(() => import('../components/Interview').then((m) => m.AlbumNextStep));
+const AlbumNextStep = lazyLoad(() => import('../components/Interview').then((m) => m.NextStep));
 
 export const IntroPhase: React.FC<{
   resumeTarget: AppPhase | null;
@@ -69,7 +69,9 @@ const DailyCorner: React.FC<IntroProps & { warm: boolean }> = ({ warm, userName,
     <React.Suspense fallback={null}>
       <InterviewCard warm={warm} profile={profile} memories={memories} onOpen={() => onOpenInterview('next')} onOverview={() => onOpenInterview('overview')} onOpenLine={onOpenLifeLine} />
     </React.Suspense>
-    <DailyQuestion warm={warm} focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
+    <div id="rm-daily" className="scroll-mt-4">
+      <DailyQuestion warm={warm} focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
+    </div>
   </>
 );
 
@@ -425,7 +427,9 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
       {roomBlock}
       {/* 3. Something new every day. */}
       <WelcomeBackLetter warm userName={userName} dailyAnswered={memories.some((m) => m.id === dailyMemoryId())} />
-      <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
+      <div id="rm-daily" className="scroll-mt-4">
+        <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
+      </div>
 
       {moreBlock}
     </div>

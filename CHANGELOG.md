@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„Next:“ steht jetzt auch über „Willkommen im Jahr …“** (2026-12-08, PR #363):
+  Der grün umrandete Kasten mit dem nächsten Schritt erscheint jetzt in jedem
+  Design und auf jedem Halt direkt über „Willkommen im Jahr …“, nicht mehr nur
+  oben in der Stube des Fotoalbums. Er beginnt mit „Next:“ (auf Deutsch „Als
+  Nächstes:“) und nennt, was gerade ansteht: die nächste Frage der Zugfahrt,
+  die Adventstür von heute, die Frage des Tages oder dein Buch. Ein Tipp auf
+  den Knopf bringt dich direkt hin. Nebenbei hat der Knopf „Nächster Halt“
+  unten auf den Halten wieder sein altes Aussehen (er hatte versehentlich
+  auch einen grünen Rahmen bekommen).
+
 - **Ein Adventskalender für RetroMind und die Spielhalle** (2026-12-07, PR #362):
   Beide Adventskalender sind jetzt ein gemeinsamer Kalender. Die Türchen
   hängen in RetroMind und in der Spielhalle in derselben Reihenfolge, und

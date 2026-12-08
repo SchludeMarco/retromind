@@ -4185,15 +4185,17 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-menu-all { min-height: 52px; border-radius: 16px; border: 1px solid #d8c9ae; background: #fffdf8; color: #1f4e5a; font-weight: 700; font-size: 17px; }
 
 /* ===== Fotoalbum: "Als Nächstes", the green-framed next step at the top of the Stube ===== */
-.rm-next {
+.rm-nextstep {
   border: 3px solid #3f7a5a; border-radius: 20px; background: #fffdf8; padding: 16px 16px 18px;
   box-shadow: 0 6px 16px -10px rgba(63, 122, 90, 0.6); display: flex; flex-direction: column; gap: 8px;
 }
-.rm-next-kicker { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2f6347; }
-.rm-next-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.2; color: #2b211a; }
-.rm-next-text { font-size: 17px; line-height: 1.4; color: #4a3a2c; }
-.rm-next .rm-album-cta { margin-top: 4px; justify-content: center; }
+.rm-nextstep-kicker { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2f6347; }
+.rm-nextstep-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.2; color: #2b211a; }
+.rm-nextstep-text { font-size: 17px; line-height: 1.4; color: #4a3a2c; }
+.rm-nextstep .rm-album-cta { margin-top: 4px; justify-content: center; }
 
 /* One calendar for both apps: the hall's present under the Zeitreise's surprise (phases/AdventSection.tsx) */
 .advent-hall { margin-top: 14px; padding: 14px; border: 2px dashed #c9b28a; border-radius: 16px; background: rgba(255, 253, 248, 0.7); display: grid; gap: 8px; justify-items: start; }
 .advent-hall-title { font-weight: 700; font-size: 1.05rem; }
+/* The same "Next: …" box above "Welcome to the year …" in the other designs and on every stop. */
+.rm-nextstep-slot { max-width: 42rem; margin: 0 auto 12px; }
