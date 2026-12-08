@@ -930,8 +930,10 @@ const App: React.FC = () => {
       {/* All controls behind one handle at the right edge, halfway down
           (Marco, 2026-10-18); on the welcome screen too, so sound and
           language can be set before the first note. */}
-      {!isSettingsOpen && !isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && !interviewOpen) && (
-        <ControlHandle hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} />
+      {/* While the panel is open the handle stays, docked to its edge, and
+          closes it again with one tap (Marco, 2026-12-08). */}
+      {!isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && !interviewOpen) && (
+        <ControlHandle open={isSettingsOpen} hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} onClose={closeSettingsWithSfx} />
       )}
       {warm && !albumHome && !showSplash && verified && <WarmTopBar phase={phase} onAdvent={openAdvent} />}
       {showSplash && <SplashScreen destinationDate={destinationDate} onDestinationChange={setTravelDate} onLaunch={launchFromSplash} onReveal={() => setMenuRevealed(true)} onStart={() => setShowSplash(false)} />}

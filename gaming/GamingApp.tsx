@@ -1540,12 +1540,19 @@ export const GamingApp: React.FC = () => {
       )}
 
       {/* Every control behind one handle at the right edge (Marco, 2026-10-18). */}
-      {screen === 'hub' && !settingsOpen && !helpOpen && !chatOpen && (
+      {/* Stays while the panel is open, docked to its edge, and closes it
+          with one tap (Marco, 2026-12-08). */}
+      {screen === 'hub' && !helpOpen && !chatOpen && (
         <GamingHandle
+          open={settingsOpen}
           dot={(cloud.status === 'signed_in' && cloud.sync === 'error') || chatUnread}
           onOpen={() => {
             chip.play('select');
             setSettingsOpen(true);
+          }}
+          onClose={() => {
+            chip.play('select');
+            setSettingsOpen(false);
           }}
         />
       )}

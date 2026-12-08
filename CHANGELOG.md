@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Menü lässt sich immer schließen** (2026-12-08, PR #366):
+  Im Fenster mit Steuerung und Einstellungen bleibt das ✕ oben rechts stehen,
+  auch wenn du weit nach unten scrollst. Und der Griff am rechten Rand
+  verschwindet beim Öffnen nicht mehr: Er wandert mit an den linken Rand des
+  Fensters, und ein Tipp darauf schließt das Menü wieder. Gilt in allen
+  Designs, auf dem Handy und in der Gaming-Edition.
+
 - **„Next:“-Rahmen blinkt nur, wenn heute noch etwas ansteht** (2026-12-08, PR #365):
   Solange heute noch etwas zu tun ist (Zugfahrt-Frage, Adventstür, Frage des
   Tages), blinkt der grüne Rahmen schneller und kräftiger. Ist alles erledigt,

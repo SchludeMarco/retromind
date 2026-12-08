@@ -16,12 +16,17 @@ import { gamingHref } from '../lib/gamingLink';
 // music corner, the account pills, the home and companion buttons, the Retro
 // Warm bottom navigation and the journey's floating pill (_removed_content/).
 
-export const ControlHandle: React.FC<{ onOpen: () => void; hasNews: boolean; chatNews?: boolean }> = ({ onOpen, hasNews, chatNews = false }) => (
+// While the panel is open the handle stays on screen, docked to the panel's
+// left edge, and one tap on it closes the panel again (Marco, 2026-12-08).
+export const ControlHandle: React.FC<{ onOpen: () => void; onClose?: () => void; open?: boolean; hasNews: boolean; chatNews?: boolean }> = ({ onOpen, onClose, open = false, hasNews, chatNews = false }) => (
   <button
     type="button"
-    onClick={onOpen}
-    className="rm-control-handle rm-fixed no-print"
-    aria-label={chatNews
+    onClick={open && onClose ? onClose : onOpen}
+    className={`rm-control-handle rm-fixed no-print ${open ? 'rm-control-handle--open' : ''}`}
+    aria-expanded={open}
+    aria-label={open
+      ? tr('Close controls and settings', 'Steuerung und Einstellungen schließen')
+      : chatNews
       ? tr('Open controls and settings (new chat messages)', 'Steuerung und Einstellungen öffnen (neue Chat-Nachrichten)')
       : hasNews
         ? tr('Open controls and settings (new: What’s new)', 'Steuerung und Einstellungen öffnen (neu: Was ist neu)')
@@ -35,7 +40,7 @@ export const ControlHandle: React.FC<{ onOpen: () => void; hasNews: boolean; cha
       <circle cx="15" cy="12" r="2.2" fill="currentColor" />
       <circle cx="7" cy="18" r="2.2" fill="currentColor" />
     </svg>
-    {(hasNews || chatNews) && <span className="rm-control-handle-dot" aria-hidden="true" />}
+    {(hasNews || chatNews) && !open && <span className="rm-control-handle-dot" aria-hidden="true" />}
   </button>
 );
 

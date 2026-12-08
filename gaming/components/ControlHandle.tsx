@@ -9,12 +9,17 @@ import { zeitreiseHref } from '../lib/cameFrom';
 // music, sound, the Guru, feedback, leaving the club and the way back to the
 // Zeitreise (formerly buttons in the top bar; _removed_content/).
 
-export const GamingHandle: React.FC<{ onOpen: () => void; dot?: boolean }> = ({ onOpen, dot = false }) => (
+// While the panel is open the handle stays on screen, docked to the panel's
+// left edge, and one tap on it closes the panel again (Marco, 2026-12-08).
+export const GamingHandle: React.FC<{ onOpen: () => void; onClose?: () => void; open?: boolean; dot?: boolean }> = ({ onOpen, onClose, open = false, dot = false }) => (
   <button
     type="button"
-    className="gm-control-handle"
-    onClick={onOpen}
-    aria-label={tr('Open controls and settings', 'Steuerung und Einstellungen öffnen')}
+    className={`gm-control-handle${open ? ' gm-control-handle--open' : ''}`}
+    onClick={open && onClose ? onClose : onOpen}
+    aria-expanded={open}
+    aria-label={open
+      ? tr('Close controls and settings', 'Steuerung und Einstellungen schließen')
+      : tr('Open controls and settings', 'Steuerung und Einstellungen öffnen')}
     title={tr('Controls and settings', 'Steuerung und Einstellungen')}
     data-nav
   >
@@ -23,7 +28,7 @@ export const GamingHandle: React.FC<{ onOpen: () => void; dot?: boolean }> = ({ 
       <path d="M1 3h14v1H1zM1 8h14v1H1zM1 12h14v1H1z" />
       <path d="M4 1h3v5H4zM9 6h3v5H9zM3 10h3v5H3z" />
     </svg>
-    {dot && <span className="gm-control-dot" aria-hidden="true" />}
+    {dot && !open && <span className="gm-control-dot" aria-hidden="true" />}
   </button>
 );
 

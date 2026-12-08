@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Menü lässt sich immer schließen': {
+    title: 'The menu can always be closed',
+    text: 'In the controls and settings panel the ✕ at the top right now stays in place, even when you scroll far down. And the handle at the right edge no longer disappears when the panel opens: it moves along to the panel’s left edge, and one tap on it closes the menu again. In every design, on phones and in the Gaming edition.',
+  },
   '„Next:“-Rahmen blinkt nur, wenn heute noch etwas ansteht': {
     title: 'The “Next:” frame only blinks when something is still due today',
     text: 'As long as something is still to do today (a train ride question, the Advent door, the question of the day), the green frame blinks faster and brighter. Once everything is done, the frame stays still.',

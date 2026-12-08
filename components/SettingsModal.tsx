@@ -108,9 +108,14 @@ export const SettingsModal: React.FC<{
 
   return (
     <Modal onClose={onDismiss} label={tr('Controls and settings', 'Steuerung und Einstellungen')} above={aboveSplash} side>
-      <button onClick={onCloseClick} aria-label={tr('Close', 'Schließen')} className="absolute top-1 right-1 w-11 h-11 flex items-center justify-center text-2xl leading-none">
-        ✕
-      </button>
+      {/* The ✕ stays at the top while the panel scrolls (Marco, 2026-12-08:
+          "der x button sollte immer da sein, auch wenn man weiter runter
+          scrollt"). A zero-height sticky row, so it takes no room. */}
+      <div className="rm-sticky-close">
+        <button onClick={onCloseClick} aria-label={tr('Close', 'Schließen')} className="w-11 h-11 flex items-center justify-center text-2xl leading-none bg-white rounded-full border-2 border-retro-ink/20 shadow">
+          ✕
+        </button>
+      </div>
       <span className="text-xs uppercase font-bold text-retro-amber-dark block">{tr('Everything in one place', 'Alles an einem Ort')}</span>
       <h3 className="text-3xl font-bold mb-5" onClick={onHeadingTap}>{tr('Settings', 'Einstellungen')}</h3>
 

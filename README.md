@@ -491,7 +491,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   In der Stube (Retro Warm) sitzt derselbe Zugang als „Menü“ rechts im
   Laufband statt am Rand, damit nichts über den Karten liegt. „Nach oben“
   gibt es nur noch auf großen Bildschirmen. Ein roter Punkt am Griff bzw.
-  am Menü meldet Neues unter „Was ist neu?“.
+  am Menü meldet Neues unter „Was ist neu?“. Ist das Fenster offen, bleibt
+  der Griff an seinem linken Rand sichtbar und schließt es mit einem Tipp;
+  das ✕ oben rechts bleibt beim Scrollen stehen.
 - **Neues Design „Fotoalbum“** (Standard, [`components/album/`](components/album/AlbumChrome.tsx),
   [`lib/theme.ts`](lib/theme.ts)) – ein durchgehender Look wie ein Fotoalbum
   aus dem Wohnzimmerschrank: cremefarbenes Papier, Petrol, 70er-Orange und

@@ -3497,8 +3497,49 @@ html[data-theme="nachtschicht"] .rm-control-handle {
   }
 }
 
+/* While the panel is open the handle docks to its left edge and stays on
+   screen, above the panel's dimmed backdrop (also over the welcome screen,
+   z 1100), so one tap closes the panel again (Marco, 2026-12-08). The
+   panel leaves exactly the handle's width free on narrow phones. */
+:root {
+  --rm-handle-w: 2.5rem;
+  --rm-side-w: min(28rem, calc(100vw - var(--rm-handle-w) - 0.25rem));
+}
+.rm-control-handle {
+  transition: width 0.2s ease, background-color 0.2s ease, right 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rm-control-handle--open {
+  right: var(--rm-side-w);
+  z-index: 1150;
+}
+.rm-control-handle.rm-control-handle--open:hover,
+.rm-control-handle.rm-control-handle--open:focus-visible {
+  width: var(--rm-handle-w);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-control-handle { transition: none; }
+}
+/* The ✕ in the panel stays at the top while scrolling: a sticky row of zero
+   height, so the heading keeps its place. */
+.rm-sticky-close {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  margin-right: -0.75rem;
+  margin-top: -0.75rem;
+}
+@media (min-width: 768px) {
+  .rm-sticky-close { margin-right: -1.25rem; margin-top: -1.25rem; }
+}
+
 /* The panel behind the handle: full height at the right edge. */
 .rm-side-panel {
+  width: var(--rm-side-w);
+  max-width: none;
   border-radius: 1rem 0 0 1rem !important;
   animation: rm-side-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   padding-bottom: calc(2rem + env(safe-area-inset-bottom));
@@ -3807,6 +3848,7 @@ html.rm-frozen body *:not(.rm-thaw):not(.rm-thaw *):not(.rm-arrival-show):not(.r
    settings handle is slimmer, so it covers less of the cards at the edge;
    small text links get a finger-sized touch area without looking bigger. */
 @media (max-width: 480px) {
+  :root { --rm-handle-w: 2rem; }
   .rm-control-handle { width: 2rem; height: 3.75rem; }
   .rm-control-handle:hover,
   .rm-control-handle:focus-visible { width: 2.3rem; }
