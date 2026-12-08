@@ -61,7 +61,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   (offene Zugfahrt-Frage → Adventstür → Frage des Tages → Buch) mit einem
   Knopf, der direkt hinführt. Im Fotoalbum steht er ganz oben über der Stube,
   in den anderen Designs und auf jedem Halt direkt über „Willkommen im Jahr …“.
-  Der dicke grüne Rahmen blinkt ganz langsam; „Tür öffnen“ öffnet die Tür von
+  Der dicke grüne Rahmen blinkt schnell und kräftig, solange heute noch etwas
+  ansteht, und ruht, wenn alles erledigt ist; „Tür öffnen“ öffnet die Tür von
   heute direkt, auch wenn der Kalender schon offen ist.
 - **Heimkehr in die Stube** ([`components/Interview.tsx`](components/Interview.tsx)) –
   wer die Zugfahrt verlässt, sieht eine Holztür aufgehen, warmes Lampenlicht
