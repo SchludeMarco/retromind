@@ -240,6 +240,17 @@ export function takeDoorToShow(): number | null {
   }
 }
 
+/** Fired to show a door in a calendar that is already on screen (the "Next:" box, Marco 2026-12-08). */
+export const ADVENT_SHOW_EVENT = 'retromind-advent-show';
+/** Open today's door: shown right away whether the calendar is about to open or already open. */
+export function showTodaysDoor() {
+  const now = new Date();
+  if (now.getMonth() !== 11 || now.getDate() > 24) return;
+  rememberDoorToShow(now.getDate());
+  // The calendar may already be open (then nothing re-mounts): tell it directly.
+  window.setTimeout(() => window.dispatchEvent(new Event(ADVENT_SHOW_EVENT)), 60);
+}
+
 /** Fired when a door opens, so the tree at the top right stops glowing. */
 export const ADVENT_EVENT = 'retromind-advent';
 

@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„Next:“-Kasten: Tür öffnet sich, grüner Rahmen blinkt** (2026-12-08, PR #364):
+  „Tür 8 öffnen“ im Kasten „Als Nächstes“ tat nichts, wenn du schon im
+  Adventskalender warst. Jetzt geht die Tür von heute auf und die
+  Überraschung wird gezeigt, egal wo du gerade bist. Der Rahmen ist jetzt
+  kräftig grün und dick, die Überschrift steht auf einem grünen Schild, und der
+  Rahmen blinkt ganz langsam (bei „Bewegung reduzieren“ bleibt er ruhig).
+
 - **„Next:“ steht jetzt auch über „Willkommen im Jahr …“** (2026-12-08, PR #363):
   Der grün umrandete Kasten mit dem nächsten Schritt erscheint jetzt in jedem
   Design und auf jedem Halt direkt über „Willkommen im Jahr …“, nicht mehr nur

@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  '„Next:“-Kasten: Tür öffnet sich, grüner Rahmen blinkt': {
+    title: '“Next:” box: the door opens, the green frame blinks',
+    text: '“Open door 8” in the “Next:” box did nothing while you were already in the Advent calendar. Now today’s door opens and its surprise shows, wherever you are. The frame is now a bold, thick green, the heading sits on a green label, and the frame blinks very slowly (with “reduce motion” it stays still).',
+  },
   '„Next:“ steht jetzt auch über „Willkommen im Jahr …“': {
     title: '“Next:” now also stands above “Welcome to the year …”',
     text: 'The green-framed box with your next step now shows in every design and on every stop, right above “Welcome to the year …”, not only at the top of the photo album’s living room. It starts with “Next:” and names what is due: the next question of the train ride, today’s Advent door, the question of the day or your book. One tap on its button takes you straight there. Along the way, the “Next stop” button at the bottom of the stops has its old look back (it had accidentally picked up a green frame too).',

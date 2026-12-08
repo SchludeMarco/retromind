@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ADVENT_DOORS, AdventDoor, canOpen, daysUntilDoor, DOOR_ORDER, isPreview, readOpened, saveOpened, takeDoorToShow, ADVENT_EVENT } from '../lib/advent';
+import { ADVENT_DOORS, AdventDoor, canOpen, daysUntilDoor, DOOR_ORDER, isPreview, readOpened, saveOpened, takeDoorToShow, ADVENT_EVENT, ADVENT_SHOW_EVENT } from '../lib/advent';
 import { ADVENT_GIFTS } from '../gaming/lib/advent';
 import { gamingHref } from '../lib/gamingLink';
 import { t, XMAS_RECIPES } from '../lib/recipes';
@@ -158,6 +158,20 @@ export const AdventSection: React.FC<{
     }
     setShown(day);
   };
+
+  // "Next: Open door 8" while the calendar is already on screen: open and show it here.
+  const tapRef = useRef(tap);
+  tapRef.current = tap;
+  useEffect(() => {
+    const show = () => {
+      const d = takeDoorToShow();
+      if (d === null) return;
+      tapRef.current(d);
+      window.setTimeout(() => surpriseRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+    };
+    window.addEventListener(ADVENT_SHOW_EVENT, show);
+    return () => window.removeEventListener(ADVENT_SHOW_EVENT, show);
+  }, []);
 
   return (
     <div className="space-y-8">
