@@ -4186,10 +4186,12 @@ button.rm-menu-row:active { background: #f6eedf; }
 
 /* ===== Fotoalbum: "Als Nächstes", the green-framed next step at the top of the Stube ===== */
 .rm-nextstep {
-  border: 3px solid #3f7a5a; border-radius: 20px; background: #fffdf8; padding: 16px 16px 18px;
-  box-shadow: 0 6px 16px -10px rgba(63, 122, 90, 0.6); display: flex; flex-direction: column; gap: 8px;
+  /* A bold, clearly green frame in every design (Marco, 2026-12-08: "es gibt keinen grünen Rahmen"). */
+  border: 7px solid #0a9a3c; border-radius: 20px; background: #f3fff5; padding: 14px 16px 18px;
+  box-shadow: 0 0 0 2px #06702a, 0 0 26px rgba(10, 154, 60, 0.7);
+  display: flex; flex-direction: column; gap: 8px;
 }
-.rm-nextstep-kicker { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2f6347; }
+.rm-nextstep-kicker { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: #0a9a3c; color: #fff !important; font-size: 15px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
 .rm-nextstep-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.2; color: #2b211a; }
 .rm-nextstep-text { font-size: 17px; line-height: 1.4; color: #4a3a2c; }
 .rm-nextstep .rm-album-cta { margin-top: 4px; justify-content: center; }
@@ -4199,3 +4201,10 @@ button.rm-menu-row:active { background: #f6eedf; }
 .advent-hall-title { font-weight: 700; font-size: 1.05rem; }
 /* The same "Next: …" box above "Welcome to the year …" in the other designs and on every stop. */
 .rm-nextstep-slot { max-width: 42rem; margin: 0 auto 12px; }
+/* The green frame blinks very slowly (Marco, 2026-12-08: "ganz langsam blinken"). */
+@keyframes rm-nextstep-blink {
+  0%, 100% { border-color: #0a9a3c; box-shadow: 0 0 0 2px #06702a, 0 0 26px rgba(10, 154, 60, 0.75); }
+  50% { border-color: #4fd37a; box-shadow: 0 0 0 2px #1fa84f, 0 0 8px rgba(10, 154, 60, 0.2); }
+}
+.rm-nextstep { animation: rm-nextstep-blink 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .rm-nextstep { animation: none; } }

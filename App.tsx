@@ -1162,7 +1162,7 @@ const App: React.FC = () => {
                   memories={memories}
                   dailyAnswered={memories.some((m) => m.id === dailyMemoryId())}
                   onTrain={() => openInterview('next')}
-                  onAdvent={openAdvent}
+                  onAdvent={() => { playSFX('click'); void import('./lib/advent').then((m) => { m.showTodaysDoor(); openAdvent(); }); }}
                   onDaily={openDailyQuestion}
                   onBook={() => { playSFX('click'); setLifeLineOpen(true); }}
                 />
