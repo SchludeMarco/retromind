@@ -54,6 +54,7 @@
   position: absolute;
   top: 1.75rem;
   right: 1rem;
+  width: 4.6rem; /* same column as the Advent tree underneath */
   z-index: 520; /* above the CRT overlay (510), under dialogs (650), like the logo */
 }
 @media (min-width: 768px) {

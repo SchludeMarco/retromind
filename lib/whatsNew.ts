@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Advent steht unter Gaming': {
+    title: 'Advent now sits under Gaming',
+    text: 'The “Advent” Christmas tree at the top right now sits right under the Gaming joystick instead of to its left, the two neatly stacked. That keeps it clear of the RetroMind logo. This applies to the designs without a top bar (Classic and Night shift).',
+  },
   '„Als Nächstes“ klappt ein, wenn alles erledigt ist': {
     title: '“Next” folds up when everything is done',
     text: 'Once everything for today is done, the green “Next” box shrinks to a single slim line. Tap it to open it and get the button to your book again; tap again to fold it back. While something is still due it stays open as before.',

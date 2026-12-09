@@ -1,4 +1,4 @@
-/* The Christmas tree at the top right, left of the Gaming joystick
+/* The Christmas tree at the top right, under the Gaming joystick on the page
    (components/AdventCorner.tsx). */
 .rm-advent-corner {
   position: relative;
@@ -63,16 +63,25 @@
   outline-offset: 3px;
   border-radius: 0.5rem;
 }
-/* Classic and Night shift: left of the joystick, scrolling with the page. */
+/* Classic and Night shift: right under the Gaming joystick, scrolling with
+   the page (Marco, 2026-12-09: "Advent sollte unter Gaming sein"). Same right
+   edge and the same column width as Gaming, so both sit centred one above
+   the other. */
 .rm-advent-corner.is-on-page {
   position: absolute;
-  top: 1.75rem;
-  right: 5.6rem;
+  top: 5.8rem;
+  right: 1rem;
+  width: 4.6rem;
   z-index: 520;
+}
+/* The wider column would push the day badge away from the tree. */
+.rm-advent-corner.is-on-page .rm-advent-dot {
+  right: calc(50% - 1.9rem);
 }
 @media (min-width: 768px) {
   .rm-advent-corner.is-on-page {
-    right: 7rem;
+    top: 6.3rem;
+    right: 2rem;
   }
   .rm-advent-tree {
     font-size: 2.2rem;

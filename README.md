@@ -278,8 +278,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Automatisch, jetzt an oder aus
   ([`lib/season.ts`](lib/season.ts),
   [`components/ChristmasDeco.tsx`](components/ChristmasDeco.tsx)).
-- **Adventskalender** – ab dem 1. Dezember ein Tannenbaum oben rechts neben
-  dem Gaming-Joystick (in allen Designs, auf jeder Seite; er leuchtet mit der
+- **Adventskalender** – ab dem 1. Dezember ein Tannenbaum oben rechts beim
+  Gaming-Joystick (in Klassik und Nachtschicht direkt darunter, in den
+  Designs mit Kopfleiste daneben; in allen Designs, auf jeder Seite; er leuchtet mit der
   Tageszahl, solange das heutige Türchen zu ist, und öffnet den Kalender
   direkt, [`components/AdventCorner.tsx`](components/AdventCorner.tsx)) und
   eine Kachel beim Erkunden. **Ein Kalender für beide Apps** (seit
