@@ -63,7 +63,7 @@ export const PlayZone: React.FC<{
   reducedMotion: boolean;
   /** Today's daily challenge card, first in the Lightning Challenges. */
   challenge: React.ReactNode;
-  /** The boss of the day, right under the challenge (components/BossFight.tsx). */
+  /** The boss of the week, right under the challenge (components/BossFight.tsx). */
   boss?: React.ReactNode;
   onPlay: (launch: EmuLaunch, id?: string) => void;
   onPickMini: (id: MiniGameId) => void;

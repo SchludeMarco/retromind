@@ -1,7 +1,7 @@
 import { createContext } from 'react';
 
 /**
- * Set around a Blitz game while it is a round against the boss of the day
+ * Set around a Blitz game while it is a round against the boss of the week
  * (components/BossFight.tsx, lib/boss.ts): its own random round, a goal shown
  * on the clock, and the score handed to the fight instead of the usual end
  * screen, high score and daily challenge.

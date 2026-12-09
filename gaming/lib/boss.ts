@@ -1,13 +1,15 @@
 import { tr } from '../../lib/i18n';
-import { seeded, today } from './quests';
+import { seeded, today, weekOf } from './quests';
 
-// The boss of the day (Marco, 2026-11-28: "Ein Thema Endgegner … man sollte
+// The boss of the week (Marco, 2026-11-28: "Ein Thema Endgegner … man sollte
 // natürlich mehr Coins bekommen, wenn man gegen einen starken Gegner gewonnen
-// hat"; "Jeden Tag gerne!"). Every day another boss waits in the hall. He is
-// beaten in three rounds, each one a Blitz game (components/minigames/Blitz.tsx)
-// with a hard goal, and the player has three hearts. Out of hearts, a continue
-// costs Coins. On Sundays the Arcade Overlord comes: four rounds, higher goals,
-// double the Coins. The fight lives in components/BossFight.tsx.
+// hat"; 2026-12-09: "Es sollte nicht der Endgegner des Tages sein, sondern der
+// Endgegner der Woche"). Every Monday another boss moves into the hall and stays
+// the whole week. He is beaten in three rounds, each one a Blitz game
+// (components/minigames/Blitz.tsx) with a hard goal; the player has three
+// hearts, which come back full every day until he falls. Out of hearts, a
+// continue costs Coins. Every fifth week the Arcade Overlord comes: four rounds,
+// higher goals, double the Coins. The fight lives in components/BossFight.tsx.
 
 export type BossGame = 'blitzbuttons' | 'blitzconsole' | 'blitzyear' | 'blitzpixel' | 'blitzcolor' | 'blitzcombo';
 
@@ -57,8 +59,8 @@ export const GAME_NAME: Record<BossGame, () => string> = {
 
 export const HEARTS = 3;
 export const CONTINUE_COST = 10;
-/** Coins: each round won, the boss beaten, no heart lost, first in the hall today. Doubled on Sundays. */
-export const BOSS_COINS = { round: 5, defeat: 50, perfect: 25, first: 15 };
+/** Coins: each round won, the boss beaten, no heart lost, first in the hall this week. Doubled in an Overlord week. A weekly boss pays more than the daily one did. */
+export const BOSS_COINS = { round: 10, defeat: 120, perfect: 50, first: 30 };
 
 const BOSSES: Omit<Boss, 'name' | 'title' | 'taunt' | 'hurt' | 'gloat' | 'defeat'>[] = [
   {
@@ -210,7 +212,7 @@ function words(id: string): Pick<Boss, 'name' | 'title' | 'taunt' | 'hurt' | 'gl
     default:
       return {
         name: tr('THE ARCADE OVERLORD', 'DER ARCADE-OVERLORD'),
-        title: tr('Sunday’s final boss: four rounds, double Coins', 'Sonntags-Endboss: vier Runden, doppelte Coins'),
+        title: tr('The big one: four rounds, double Coins', 'Der ganz große Boss: vier Runden, doppelte Coins'),
         taunt: tr('Nobody leaves my arcade undefeated!', 'Niemand verlässt meine Spielhalle unbesiegt!'),
         hurt: [tr('You dare?!', 'Du wagst es?!'), tr('My throne is shaking!', 'Mein Thron wackelt!'), tr('Not my coins!', 'Nicht meine Münzen!'), tr('NOOO!', 'NEEEIN!')],
         gloat: [tr('Insert another coin!', 'Wirf noch eine Münze ein!'), tr('The arcade always wins!', 'Die Spielhalle gewinnt immer!')],
@@ -219,13 +221,15 @@ function words(id: string): Pick<Boss, 'name' | 'title' | 'taunt' | 'hurt' | 'gl
   }
 }
 
-const dayNumber = (day: string) => Math.floor(Date.parse(`${day}T12:00:00Z`) / 86_400_000);
+const weekNumber = (week: string) => Math.floor(Date.parse(`${week}T12:00:00Z`) / (7 * 86_400_000));
 
-/** Today's boss, the same for everyone: the four take turns, on Sundays the Overlord. */
-export function bossOfDay(day = today()): Boss & { day: string; fight: BossGame[]; goals: number[]; super: boolean } {
-  const sunday = new Date(`${day}T12:00:00Z`).getUTCDay() === 0;
-  const base = sunday ? OVERLORD : BOSSES[dayNumber(day) % BOSSES.length];
-  const rnd = seeded(`boss:${day}`);
+/** This week's boss, the same for everyone: the four take turns, every fifth week the Overlord. `day` is the Monday the week starts on. */
+export function bossOfWeek(week = weekOf()): Boss & { day: string; fight: BossGame[]; goals: number[]; super: boolean } {
+  const turn = weekNumber(week) % (BOSSES.length + 1);
+  const overlord = turn === BOSSES.length;
+  const base = overlord ? OVERLORD : BOSSES[turn];
+  const day = week;
+  const rnd = seeded(`boss:${week}`);
   // The rounds: the boss's games in a shuffled order (each once, if there are enough).
   const pool = [...base.games];
   const fight: BossGame[] = [];
@@ -234,12 +238,17 @@ export function bossOfDay(day = today()): Boss & { day: string; fight: BossGame[
     fight.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
   }
   const goals = fight.map((g, i) => Math.max(1, Math.round(GOAL[g] * ROUND_FACTOR[i] * base.power)));
-  return { ...base, ...words(base.id), day, fight, goals, super: sunday };
+  return { ...base, ...words(base.id), day, fight, goals, super: overlord };
 }
 
-/** What the player did against today's boss (kept in the arcade state, so it syncs). */
+/** What the player did against this week's boss (kept in the arcade state, so it syncs). */
 export interface BossLog {
+  /** The Monday of the boss's week. */
   day: string;
+  /** The day the hearts were last filled up: they come back full every day of the week. */
+  heartsDay?: string;
+  /** A goal was missed this week (no "flawless" bonus then, even with the hearts back). */
+  missed?: boolean;
   /** The next round to play (0-based); equals the number of rounds won. */
   round: number;
   hearts: number;
@@ -250,33 +259,36 @@ export interface BossLog {
   /** The first-in-the-hall check is done (paid or not). */
   firstChecked?: boolean;
   first?: boolean;
-  /** On today's table of boss slayers. */
+  /** On this week's table of boss slayers. */
   entered?: boolean;
-  /** Coins paid today. */
+  /** Coins paid this week. */
   coins: number;
   /** Bosses beaten in total, and without losing a heart. */
   wins: number;
   perfects: number;
 }
 
-/** Today's log: yesterday's fight is over, the totals stay. */
-export function todaysBoss(log: BossLog | undefined, day = today()): BossLog {
-  if (log && log.day === day) return log;
-  return { day, round: 0, hearts: HEARTS, continues: 0, scores: [], coins: 0, wins: log?.wins ?? 0, perfects: log?.perfects ?? 0 };
+/** This week's log: last week's fight is over, the totals stay; a new day brings the hearts back. */
+export function thisWeeksBoss(log: BossLog | undefined, week = weekOf(), day = today()): BossLog {
+  if (log && log.day === week) {
+    if (log.won || log.heartsDay === day) return log;
+    return { ...log, hearts: HEARTS, heartsDay: day };
+  }
+  return { day: week, heartsDay: day, round: 0, hearts: HEARTS, continues: 0, scores: [], coins: 0, wins: log?.wins ?? 0, perfects: log?.perfects ?? 0 };
 }
 
 export const coinsFor = (boss: { super: boolean }, n: number) => (boss.super ? n * 2 : n);
 
 /** The result of a round: the new log and the Coins it pays. */
-export function playRound(log: BossLog, boss: ReturnType<typeof bossOfDay>, score: number): { log: BossLog; coins: number; hit: boolean } {
+export function playRound(log: BossLog, boss: ReturnType<typeof bossOfWeek>, score: number): { log: BossLog; coins: number; hit: boolean } {
   const i = log.round;
   const scores = [...log.scores];
   scores[i] = Math.max(scores[i] ?? 0, score);
-  if (score < boss.goals[i]) return { log: { ...log, scores, hearts: Math.max(0, log.hearts - 1) }, coins: 0, hit: false };
+  if (score < boss.goals[i]) return { log: { ...log, scores, missed: true, hearts: Math.max(0, log.hearts - 1) }, coins: 0, hit: false };
   let coins = coinsFor(boss, BOSS_COINS.round);
   const round = i + 1;
   const won = round >= boss.fight.length;
-  const perfect = won && log.hearts === HEARTS && log.continues === 0;
+  const perfect = won && !log.missed && log.hearts === HEARTS && log.continues === 0;
   if (won) coins += coinsFor(boss, BOSS_COINS.defeat) + (perfect ? coinsFor(boss, BOSS_COINS.perfect) : 0);
   return {
     log: {
@@ -296,8 +308,8 @@ export function playRound(log: BossLog, boss: ReturnType<typeof bossOfDay>, scor
 /** A continue: all hearts back, for Coins. */
 export const continued = (log: BossLog): BossLog => ({ ...log, hearts: HEARTS, continues: log.continues + 1 });
 
-/** Points on the day's "boss slayers" table: how far above the goals, hearts left, continues cost. */
-export function bossScore(log: BossLog, boss: ReturnType<typeof bossOfDay>): number {
+/** Points on the week's "boss slayers" table: how far above the goals, hearts left, continues cost. */
+export function bossScore(log: BossLog, boss: ReturnType<typeof bossOfWeek>): number {
   const margin = boss.goals.reduce((n, g, i) => n + Math.round((100 * (log.scores[i] ?? 0)) / g), 0);
   return Math.max(1, Math.min(9999, margin + 100 * log.hearts - 150 * log.continues));
 }

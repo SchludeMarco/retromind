@@ -21,7 +21,7 @@ import { HelpBot } from '../components/HelpBot';
 import { AreaGuide, GuideButton, useAreaGuide } from './components/AreaGuide';
 import { PosterGallery, PosterView, usePosters } from './components/GuidePosters';
 import { BossFight, BossSprite, bossMaxCoins, Hearts } from './components/BossFight';
-import { bossOfDay, CONTINUE_COST, todaysBoss } from './lib/boss';
+import { bossOfWeek, CONTINUE_COST, thisWeeksBoss } from './lib/boss';
 import { GuestChat } from '../components/GuestChat';
 import { useChatOpenRequest, useChatUnread } from '../lib/chat';
 import { getInitials } from '../lib/initials';
@@ -281,7 +281,7 @@ export const GamingApp: React.FC = () => {
   });
   const [pickerOpen, setPickerOpen] = useState(false);
   const [miniGame, setMiniGame] = useState<MiniGameId | null>(null);
-  // The fight against the boss of the day (components/BossFight.tsx).
+  // The fight against the boss of the week (components/BossFight.tsx).
   const [bossOpen, setBossOpen] = useState(false);
   // The advent calendar (Marco, 2026-11-28; lib/advent.ts): December 1 to January 6.
   const [adventOpen, setAdventOpen] = useState(false);
@@ -862,9 +862,9 @@ export const GamingApp: React.FC = () => {
       </span>
     </button>
   );
-  // The boss of the day (Marco, 2026-11-28): under the daily challenge in "Selbst zocken".
-  const boss = useMemo(() => bossOfDay(), []);
-  const bossLog = todaysBoss(state.boss);
+  // The boss of the week (Marco, 2026-11-28 / 2026-12-09): under the daily challenge in "Selbst zocken".
+  const boss = useMemo(() => bossOfWeek(), []);
+  const bossLog = thisWeeksBoss(state.boss);
   const bossCard = (
     <button
       className={`boss-card${bossLog.won ? ' won' : ''}${boss.super ? ' super' : ''}`}
@@ -881,14 +881,14 @@ export const GamingApp: React.FC = () => {
       </span>
       <span className="boss-card-text">
         <span className="pixel-font boss-card-kicker">
-          {boss.super ? tr('☠ SUNDAY FINAL BOSS', '☠ SONNTAGS-ENDBOSS') : tr('☠ BOSS OF THE DAY', '☠ ENDGEGNER DES TAGES')}
+          {boss.super ? tr('☠ OVERLORD WEEK · DOUBLE COINS', '☠ OVERLORD-WOCHE · DOPPELTE COINS') : tr('☠ BOSS OF THE WEEK', '☠ ENDGEGNER DER WOCHE')}
         </span>
         <span className="pixel-font boss-card-name">{boss.name}</span>
         <span className="boss-card-line">
           {bossLog.won
-            ? tr('DEFEATED! A new boss comes tomorrow.', 'BESIEGT! Morgen kommt ein neuer Boss.')
+            ? tr('DEFEATED! A new boss comes on Monday.', 'BESIEGT! Am Montag kommt ein neuer Boss.')
             : bossLog.hearts <= 0
-              ? tr(`Out of hearts. Continue for ${CONTINUE_COST} coins?`, `Keine Herzen mehr. Continue für ${CONTINUE_COST} Coins?`)
+              ? tr(`Out of hearts. Fresh ones tomorrow, or continue for ${CONTINUE_COST} coins.`, `Keine Herzen mehr. Morgen gibt’s neue, oder Continue für ${CONTINUE_COST} Coins.`)
               : bossLog.round > 0
                 ? tr(`Round ${bossLog.round + 1} of ${boss.fight.length}. Finish him!`, `Runde ${bossLog.round + 1} von ${boss.fight.length}. Gib ihm den Rest!`)
                 : tr(`${boss.fight.length} rounds · up to +${bossMaxCoins(boss)} coins`, `${boss.fight.length} Runden · bis zu +${bossMaxCoins(boss)} Coins`)}{' '}

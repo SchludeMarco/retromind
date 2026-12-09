@@ -34,7 +34,7 @@ export type BoardGame =
   | 'blitzpixel'
   | 'blitzcolor'
   | 'blitzcombo'
-  // The boss of the day (lib/boss.ts): only the day's table matters.
+  // The boss of the week (lib/boss.ts): only the week's table matters.
   | 'boss';
 /** The tables of the mini games (everything but the boss). */
 export type MiniBoardGame = Exclude<BoardGame, 'boss'>;
@@ -201,8 +201,8 @@ export async function submitScore(game: BoardGame, name: string, score: number):
     const res = await fetch('/api/highscores', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      // This week's duel game also goes on the weekly table, today's challenge game on the day's.
-      body: JSON.stringify({ game, name, score, week: isDuelGame(game) ? weekOf() : undefined, day: isChallengeGame(game) || game === 'boss' ? today() : undefined }),
+      // This week's duel game and the boss of the week also go on the weekly table, today's challenge game on the day's.
+      body: JSON.stringify({ game, name, score, week: isDuelGame(game) || game === 'boss' ? weekOf() : undefined, day: isChallengeGame(game) ? today() : undefined }),
     });
     const data = await res.json();
     if (data.ready) board = data.scores;

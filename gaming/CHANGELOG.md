@@ -8,6 +8,16 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Endgegner der Woche statt des Tages** (2026-12-09, PR #367):
+  In der Spielhalle wartet jetzt ein Endgegner pro Woche statt jeden Tag ein
+  neuer. Jeden Montag zieht ein neuer Boss ein und bleibt bis Sonntag, du
+  kannst ihn also über mehrere Tage besiegen. Er behält seine Wunden, und
+  deine drei Herzen sind jeden Tag wieder voll. Weil er seltener kommt, zahlt
+  er mehr: +10 Coins pro Runde, +120 für den Sieg, +50 ohne verfehltes Ziel und
+  +30 als Erste:r der Woche, also bis zu 230 Coins. Jede fünfte Woche kommt
+  der Arcade-Overlord mit vier Runden und doppelten Coins. Die Bestenliste der
+  Boss-Bezwinger gilt jetzt für die ganze Woche.
+
 - **Menü lässt sich immer schließen** (2026-12-08, PR #366):
   Im Fenster mit Steuerung und Einstellungen bleibt das ✕ oben rechts stehen,
   auch wenn du weit nach unten scrollst. Und der Griff am rechten Rand

@@ -115,13 +115,15 @@ zeigen dürfen.
   RetroMind geöffnete Türchen sind hier auch offen (rotes „!“, bis das
   Geschenk abgeholt ist), und im Geschenk steht, was in RetroMind hinter
   demselben Türchen steckt, mit Link dorthin.
-- **Endgegner des Tages** – unter der Tages-Challenge in „Zocken“ jeden Tag
-  ein Boss (Glitch-König, Mecha-Kong, Pixel-Hexe, Dr. Bit im Wechsel,
-  sonntags der Arcade-Overlord mit 4 Runden, höheren Zielen und doppelten
-  Coins). Jede Runde ist ein Blitz-Spiel mit eigener Zufallsrunde und Ziel
-  (steigt von Runde zu Runde), 3 Herzen, Continue für 10 Coins; wer eine
-  laufende Runde abbricht, verliert ein Herz. Coins: +5/Runde, +50 Sieg,
-  +25 makellos, +15 Erste:r in der Halle (Tagestabelle `boss` in
+- **Endgegner der Woche** (bis 2026-12-09: des Tages) – unter der
+  Tages-Challenge in „Zocken“ zieht jeden Montag ein Boss ein und bleibt die
+  ganze Woche (Glitch-König, Mecha-Kong, Pixel-Hexe, Dr. Bit im Wechsel,
+  jede fünfte Woche der Arcade-Overlord mit 4 Runden, höheren Zielen und
+  doppelten Coins). Jede Runde ist ein Blitz-Spiel mit eigener Zufallsrunde
+  und Ziel (steigt von Runde zu Runde), 3 Herzen, die sich jeden Tag wieder
+  auffüllen, Continue für 10 Coins; wer eine laufende Runde abbricht,
+  verliert ein Herz. Coins: +10/Runde, +120 Sieg, +50 makellos (nie ein Ziel
+  verfehlt), +30 Erste:r in der Halle (Wochentabelle `boss` in
   `api/highscores.js`, ohne „Überholt“-Nachrichten). Trophäen Bossbezwinger,
   Makellos, Gestürzt, Boss-Jäger. Logik in [`lib/boss.ts`](lib/boss.ts),
   Kampf in [`components/BossFight.tsx`](components/BossFight.tsx), Runden
