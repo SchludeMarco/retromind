@@ -1050,6 +1050,7 @@ export const NextStep: React.FC<{
   // All done for today: the box folds shut to one line and opens on a tap
   // (Marco, 2026-12-09: "eingeklappt sein und wieder aufklappen wenn man darauf klickt").
   const [open, setOpen] = useState(false);
+  const lastTouchToggle = useRef(0);
   useEffect(() => { if (!done) setOpen(false); }, [done]);
   const collapsed = done && !open;
   return (
@@ -1061,7 +1062,18 @@ export const NextStep: React.FC<{
           className="rm-nextstep-toggle"
           aria-expanded={open}
           aria-controls="rm-nextstep-body"
-          onClick={() => setOpen((o) => !o)}
+          // On phones the box answers on finger lift already: the first tap
+          // starts the music (useSpotifyBackground), and the click after it
+          // sometimes got lost, so it needed a second tap (Marco, 2026-12-09).
+          onPointerUp={(e) => {
+            if (e.pointerType === 'mouse') return;
+            lastTouchToggle.current = Date.now();
+            setOpen((o) => !o);
+          }}
+          onClick={() => {
+            if (Date.now() - lastTouchToggle.current < 800) return;
+            setOpen((o) => !o);
+          }}
         >
           <span className="rm-nextstep-kicker">
             <span aria-hidden="true">➜</span> {tr('Next:', 'Als Nächstes:')}
