@@ -1046,18 +1046,46 @@ export const NextStep: React.FC<{
     cta = tr('Open your book', 'Dein Buch öffnen');
     go = onBook;
   }
+  const done = go === onBook;
+  // All done for today: the box folds shut to one line and opens on a tap
+  // (Marco, 2026-12-09: "eingeklappt sein und wieder aufklappen wenn man darauf klickt").
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (!done) setOpen(false); }, [done]);
+  const collapsed = done && !open;
   return (
     // Something still to do today: the frame blinks faster and brighter; all done: it rests (Marco, 2026-12-08).
-    <section className={`rm-nextstep ${go === onBook ? 'is-done' : 'is-due'}`} aria-labelledby="rm-nextstep-title">
-      <p className="rm-nextstep-kicker">
-        <span aria-hidden="true">➜</span> {tr('Next:', 'Als Nächstes:')}
-      </p>
-      <h2 id="rm-nextstep-title" className="rm-nextstep-title">{title}</h2>
-      <p className="rm-nextstep-text">{text}</p>
-      <button type="button" className="rm-album-cta w-full" onClick={go}>
-        {cta}
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-      </button>
+    <section className={`rm-nextstep ${done ? 'is-done' : 'is-due'}${collapsed ? ' is-collapsed' : ''}`} aria-labelledby="rm-nextstep-title">
+      {done ? (
+        <button
+          type="button"
+          className="rm-nextstep-toggle"
+          aria-expanded={open}
+          aria-controls="rm-nextstep-body"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className="rm-nextstep-kicker">
+            <span aria-hidden="true">➜</span> {tr('Next:', 'Als Nächstes:')}
+          </span>
+          <span id="rm-nextstep-title" className="rm-nextstep-title">{title}</span>
+          <svg className="rm-nextstep-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+      ) : (
+        <>
+          <p className="rm-nextstep-kicker">
+            <span aria-hidden="true">➜</span> {tr('Next:', 'Als Nächstes:')}
+          </p>
+          <h2 id="rm-nextstep-title" className="rm-nextstep-title">{title}</h2>
+        </>
+      )}
+      {!collapsed && (
+        <div id="rm-nextstep-body" className="rm-nextstep-body">
+          <p className="rm-nextstep-text">{text}</p>
+          <button type="button" className="rm-album-cta w-full" onClick={go}>
+            {cta}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      )}
     </section>
   );
 };
