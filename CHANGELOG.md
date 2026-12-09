@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„Als Nächstes“ verrät, was morgen kommt** (2026-12-09, PR #PRNUM):
+  Ist für heute alles erledigt, steht unter „Für heute ist alles erledigt.“
+  jetzt auch, was dich morgen erwartet, zum Beispiel „Morgen: Tür 10 im
+  Adventskalender und eine neue Frage des Tages.“ Nach dem 24. Dezember steht
+  dort nur noch die neue Frage des Tages.
+
 - **„Als Nächstes“ klappt beim ersten Tippen auf** (2026-12-09, PR #370):
   Auf dem Handy musste man den eingeklappten Kasten „Als Nächstes“ manchmal
   zweimal antippen, bis er aufging. Jetzt reagiert er schon, wenn der Finger

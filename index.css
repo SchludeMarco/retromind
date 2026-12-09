@@ -4240,7 +4240,9 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-nextstep-body { display: flex; flex-direction: column; gap: 8px; }
 /* All done for today: folded to one line, opens on a tap (Marco, 2026-12-09). */
 .rm-nextstep-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; width: 100%; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: #2b211a; }
-.rm-nextstep-toggle .rm-nextstep-title { flex: 1 1 12rem; font-size: 19px; }
+.rm-nextstep-head { flex: 1 1 12rem; display: flex; flex-direction: column; gap: 4px; }
+.rm-nextstep-toggle .rm-nextstep-title { font-size: 19px; }
+.rm-nextstep-tomorrow { font-size: 16px; line-height: 1.35; font-weight: 600; color: #06702a; }
 .rm-nextstep-chevron { flex: none; margin-left: auto; color: #0a9a3c; transition: transform 0.2s ease; transform: rotate(180deg); }
 .rm-nextstep.is-collapsed { padding: 10px 14px; border-width: 5px; }
 .rm-nextstep.is-collapsed .rm-nextstep-chevron { transform: none; }

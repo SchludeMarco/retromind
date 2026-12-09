@@ -1021,6 +1021,7 @@ export const NextStep: React.FC<{
   let text: string;
   let cta: string;
   let go: () => void;
+  let tomorrow: string | null = null;
   if (next) {
     const st = stationOf(next.chapter);
     const list = visibleQuestions(ctx).filter((q) => q.chapter === next.chapter);
@@ -1041,7 +1042,14 @@ export const NextStep: React.FC<{
     cta = tr('Answer it', 'Jetzt beantworten');
     go = onDaily;
   } else {
-    title = tr('Everything done for today', 'Für heute ist alles erledigt');
+    title = tr('Everything done for today.', 'Für heute ist alles erledigt.');
+    // What tomorrow brings (Marco, 2026-12-09: "Für heute ist alles erledigt. Morgen: …").
+    const t = new Date();
+    t.setDate(t.getDate() + 1);
+    const door = onAdvent && t.getMonth() === 11 && t.getDate() <= 24 ? t.getDate() : null;
+    tomorrow = door
+      ? tr(`Tomorrow: door ${door} of your Advent calendar and a new question of the day.`, `Morgen: Tür ${door} im Adventskalender und eine neue Frage des Tages.`)
+      : tr('Tomorrow: a new question of the day.', 'Morgen: eine neue Frage des Tages.');
     text = tr('Leaf through what you have told so far.', 'Blättere in dem, was du schon erzählt hast.');
     cta = tr('Open your book', 'Dein Buch öffnen');
     go = onBook;
@@ -1078,7 +1086,10 @@ export const NextStep: React.FC<{
           <span className="rm-nextstep-kicker">
             <span aria-hidden="true">➜</span> {tr('Next:', 'Als Nächstes:')}
           </span>
-          <span id="rm-nextstep-title" className="rm-nextstep-title">{title}</span>
+          <span className="rm-nextstep-head">
+            <span id="rm-nextstep-title" className="rm-nextstep-title">{title}</span>
+            {tomorrow && <span className="rm-nextstep-tomorrow">{tomorrow}</span>}
+          </span>
           <svg className="rm-nextstep-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         </button>
       ) : (
