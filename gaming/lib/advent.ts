@@ -26,7 +26,7 @@ export type AdventGift = {
   /** Things fall from the sky for 15 seconds: tap to catch. */
   | { kind: 'rain'; item: string; value: number }
   | { kind: 'quiz'; question: () => string; options: () => string[]; answer: number; fact: () => string; coins: number }
-  /** One free continue against the boss of the day. */
+  /** One free continue against the boss of the week. */
   | { kind: 'joker' }
   /** A Christmas card with the player's initials. */
   | { kind: 'card' }
@@ -41,7 +41,7 @@ export const ADVENT_PRIZES: Prize[] = [
   { id: 'deck', kind: 'track', label: 'DECK THE HALLS', text: tr('Hall music: Deck the Halls on the sound chip.', 'Hallenmusik: Deck the Halls auf dem Soundchip.'), price: 0 },
   { id: 'gingerbread', kind: 'palette', label: tr('GINGERBREAD', 'LEBKUCHEN'), text: tr('A design in gingerbread brown with white icing.', 'Design in Lebkuchenbraun mit weißem Zuckerguss.'), price: 0 },
   { id: 'xmas', kind: 'track', label: 'JINGLE BELLS', text: tr('Hall music: Jingle Bells on the sound chip.', 'Hallenmusik: Jingle Bells auf dem Soundchip.'), price: 0 },
-  { id: 'bosshat', kind: 'effect', label: tr('BOSS IN A SANTA HAT', 'BOSS MIT MÜTZE'), text: tr('Every boss of the day wears a Santa hat.', 'Jeder Endgegner des Tages trägt eine Weihnachtsmütze.'), price: 0 },
+  { id: 'bosshat', kind: 'effect', label: tr('BOSS IN A SANTA HAT', 'BOSS MIT MÜTZE'), text: tr('Every boss of the week wears a Santa hat.', 'Jeder Endgegner der Woche trägt eine Weihnachtsmütze.'), price: 0 },
   { id: 'bells', kind: 'effect', label: tr('SLEIGH BELL COINS', 'GLÖCKCHEN-COINS'), text: tr('Every coin rings like a sleigh bell.', 'Jeder Coin klingelt wie ein Schlittenglöckchen.'), price: 0 },
   { id: 'xmasdesign', kind: 'palette', label: tr('CHRISTMAS', 'WEIHNACHTEN'), text: tr('A design in pine green, Christmas red and gold.', 'Design in Tannengrün, Weihnachtsrot und Gold.'), price: 0 },
   { id: 'sleigh', kind: 'effect', label: tr('SANTA’S SLEIGH', 'RENTIERSCHLITTEN'), text: tr('Now and then Santa’s sleigh flies across the hall.', 'Ab und zu fliegt der Rentierschlitten durch die Halle.'), price: 0 },
@@ -82,7 +82,7 @@ const joker: AdventGift = {
   title: () => tr('A JOKER AGAINST THE BOSS', 'EIN JOKER GEGEN DEN BOSS'),
   text: () =>
     tr(
-      'Out of hearts against the boss of the day? Your joker gives you all hearts back for free, once. It waits until you need it.',
+      'Out of hearts against the boss of the week? Your joker gives you all hearts back for free, once. It waits until you need it.',
       'Keine Herzen mehr gegen den Endgegner? Dein Joker gibt dir einmal alle Herzen gratis zurück. Er wartet, bis du ihn brauchst.'
     ),
 };
@@ -126,7 +126,7 @@ export const ADVENT_GIFTS: AdventGift[] = [
     fact: () => tr('Sony’s PlayStation came out in Japan on December 3, 1994, and in Europe in September 1995.', 'Sonys PlayStation erschien am 3. Dezember 1994 in Japan, in Europa im September 1995.'),
   },
   /* 13 */ prize('xmas', '🔔', ['JINGLE BELLS', 'New hall music: Jingle Bells on the sound chip. Jingle all the way!'], ['JINGLE BELLS', 'Neue Hallenmusik: Jingle Bells auf dem Soundchip. Jingle all the way!']),
-  /* 14 */ prize('bosshat', '🎅', ['THE BOSS GETS FESTIVE', 'From now on every boss of the day fights in a Santa hat. Doesn’t make him nicer, though.'], ['DER BOSS WIRD FESTLICH', 'Ab jetzt kämpft jeder Endgegner des Tages mit Weihnachtsmütze. Netter macht ihn das aber nicht.']),
+  /* 14 */ prize('bosshat', '🎅', ['THE BOSS GETS FESTIVE', 'From now on every boss of the week fights in a Santa hat. Doesn’t make him nicer, though.'], ['DER BOSS WIRD FESTLICH', 'Ab jetzt kämpft jeder Endgegner der Woche mit Weihnachtsmütze. Netter macht ihn das aber nicht.']),
   /* 15 */ hunt('quests', 40, ['at the quests and the prize counter', 'bei den Quests und am Preis-Tresen']),
   /* 16 */ rain('❄️', 1, ['CATCH THE SNOWFLAKES!', 'Snowflakes for 15 seconds: each one you catch melts into a coin.'], ['FANG DIE SCHNEEFLOCKEN!', '15 Sekunden Schneeflocken: Jede, die du fängst, schmilzt zu einem Coin.']),
   /* 17 */ {

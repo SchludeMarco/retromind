@@ -33,8 +33,8 @@ export const POSTERS: Poster[] = [
     title: () => tr('HOW IT WORKS', 'SO GEHT’S'),
     alt: () =>
       tr(
-        'RetroMind Gaming – how it works: 1 Catalog, 2 Search, 3 Play, 4 Boss of the Day, 5 Quests & Coins, 6 Prize Counter, 7 Stash, 8 Trophies, 9 Legends, 10 Hall of Fame. Controller top right = play, ticket coin = prize counter, menu = all sections.',
-        'RetroMind Gaming – so geht’s: 1 Katalog, 2 Suche, 3 Zocken, 4 Endgegner des Tages, 5 Quests & Coins, 6 Preis-Tresen, 7 Stash, 8 Trophäen, 9 Legenden, 10 Bestenliste. Controller oben rechts = Zocken, Ticket-Münze = Preis-Tresen, Menü = alle Bereiche.'
+        'RetroMind Gaming – how it works: 1 Catalog, 2 Search, 3 Play, 4 Boss of the Week, 5 Quests & Coins, 6 Prize Counter, 7 Stash, 8 Trophies, 9 Legends, 10 Hall of Fame. Controller top right = play, ticket coin = prize counter, menu = all sections.',
+        'RetroMind Gaming – so geht’s: 1 Katalog, 2 Suche, 3 Zocken, 4 Endgegner der Woche, 5 Quests & Coins, 6 Preis-Tresen, 7 Stash, 8 Trophäen, 9 Legenden, 10 Bestenliste. Controller oben rechts = Zocken, Ticket-Münze = Preis-Tresen, Menü = alle Bereiche.'
       ),
   },
   {
@@ -60,17 +60,17 @@ export const POSTERS: Poster[] = [
     title: () => tr('PLAY', 'ZOCKEN'),
     alt: () =>
       tr(
-        'Play games yourself: daily challenge with +25 coins, the bell sets a reminder, boss of the day, Lightning Challenges with six 30-second games, retro console, load your own ROM, quick games like Snake, pinball, poker and solitaire, random game.',
-        'Selbst zocken: Tages-Challenge mit +25 Coins, die Glocke stellt eine Erinnerung ein, Endgegner des Tages, Blitz-Challenges mit sechs 30-Sekunden-Spielen, Retro-Konsole, eigene ROM laden, Schnellspiele wie Snake, Flipper, Poker und Solitär, Zufallsspiel.'
+        'Play games yourself: daily challenge with +25 coins, the bell sets a reminder, boss of the week, Lightning Challenges with six 30-second games, retro console, load your own ROM, quick games like Snake, pinball, poker and solitaire, random game.',
+        'Selbst zocken: Tages-Challenge mit +25 Coins, die Glocke stellt eine Erinnerung ein, Endgegner der Woche, Blitz-Challenges mit sechs 30-Sekunden-Spielen, Retro-Konsole, eigene ROM laden, Schnellspiele wie Snake, Flipper, Poker und Solitär, Zufallsspiel.'
       ),
   },
   {
     id: 'boss',
-    title: () => tr('BOSS OF THE DAY', 'ENDGEGNER'),
+    title: () => tr('BOSS OF THE WEEK', 'ENDGEGNER'),
     alt: () =>
       tr(
-        'Boss of the day: a new boss every day, three rounds of 30 seconds, reach the goal to take a third of his life, miss it and you lose a heart, all hearts lost: continue for 10 coins, on Sundays the Overlord with double coins. Rewards: round +5, boss defeated +50, no heart lost +25, first today +15.',
-        'Endgegner des Tages: jeden Tag ein neuer Boss, drei Runden à 30 Sekunden, Ziel geschafft nimmt ihm ein Drittel Leben, daneben kostet ein Herz, alle Herzen weg: Continue für 10 Coins, sonntags der Overlord mit doppelten Coins. Belohnung: Runde +5, Sieg +50, kein Herz verloren +25, Erste:r heute +15.'
+        'Boss of the week: a new boss every Monday who stays all week, three rounds of 30 seconds, reach the goal to take a third of his life, miss it and you lose a heart, your hearts fill up again every day, or continue for 10 coins; every fifth week the Overlord with double coins. Rewards: round +10, boss defeated +120, no heart lost +50, first this week +30.',
+        'Endgegner der Woche: jeden Montag ein neuer Boss, der die ganze Woche bleibt, drei Runden à 30 Sekunden, Ziel geschafft nimmt ihm ein Drittel Leben, daneben kostet ein Herz, die Herzen füllen sich jeden Tag wieder auf, oder Continue für 10 Coins; jede fünfte Woche der Overlord mit doppelten Coins. Belohnung: Runde +10, Sieg +120, kein Herz verloren +50, Erste:r der Woche +30.'
       ),
   },
   {
@@ -78,7 +78,7 @@ export const POSTERS: Poster[] = [
     title: () => tr('QUESTS & PRIZES', 'QUESTS & TRESEN'),
     alt: () =>
       tr(
-        'Quests and prize counter. Earn coins: 3 daily quests, a weekly quest, your streak, Easter eggs, challenges, the boss of the day. Spend coins: 14 prizes – designs, music, effects like the CRT look and the pixel cursor, and the VIP crown for 200 coins.',
+        'Quests and prize counter. Earn coins: 3 daily quests, a weekly quest, your streak, Easter eggs, challenges, the boss of the week. Spend coins: 14 prizes – designs, music, effects like the CRT look and the pixel cursor, and the VIP crown for 200 coins.',
         'Quests und Preis-Tresen. Coins verdienen: 3 Tages-Quests, eine Wochen-Quest, deine Serie, Easter Eggs, Challenges, der Endgegner. Coins ausgeben: 14 Preise – Designs, Musik, Effekte wie Röhrenbild und Pixel-Zeiger, und die VIP-Krone für 200 Coins.'
       ),
   },

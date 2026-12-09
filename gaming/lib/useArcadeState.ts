@@ -7,7 +7,7 @@ import { Egg, EGGS } from './eggs';
 import { CHALLENGE_REWARD, ChallengeLog, recordChallenge } from './challenge';
 import { ADVENT_GIFTS, ADVENT_PRIZES, AdventLog, adventLog, adventSeason } from './advent';
 import { markOpened } from '../../lib/advent';
-import { bossOfDay, BossLog, continued, CONTINUE_COST, coinsFor, BOSS_COINS, playRound, todaysBoss } from './boss';
+import { bossOfWeek, BossLog, continued, CONTINUE_COST, coinsFor, BOSS_COINS, playRound, thisWeeksBoss } from './boss';
 import { BoardGame } from './highscores';
 import { tr } from '../../lib/i18n';
 
@@ -58,7 +58,7 @@ export interface ArcadeState {
   advent?: AdventLog;
   /** Free continues against the boss, from the advent calendar. */
   bossJokers?: number;
-  /** Today's fight against the boss of the day (boss.ts), and the bosses beaten in total. */
+  /** This week's fight against the boss of the week (boss.ts), and the bosses beaten in total. */
   boss?: BossLog;
   /** "Selbst zocken": last played first, "emu:<id>" or "mini:<id>" (components/PlayZone.tsx). */
   recentPlays?: string[];
@@ -126,9 +126,9 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'digger', title: tr('Bargain Bin', 'Grabbelkiste'), text: tr('Dug around beyond the catalog. A true crate digger.', 'Abseits des Katalogs gewühlt. Echter Digger.') },
   { id: 'chill', title: tr('Game On', 'Selbst gezockt'), text: tr('Beat a minigame in the Play Zone. Nice!', 'Ein Minispiel in der Zock-Ecke geschafft. Stark!') },
   { id: 'legends', title: tr('Mythbuster', 'Mythenjäger'), text: tr('Uncovered 8 gaming legends. Nobody fools you anymore!', '8 Gaming-Legenden aufgedeckt. Dir macht keiner mehr was vor!') },
-  { id: 'boss-1', title: tr('Boss Slayer', 'Bossbezwinger'), text: tr('Beat your first boss of the day. The hall trembles!', 'Den ersten Endgegner des Tages besiegt. Die Halle bebt!') },
+  { id: 'boss-1', title: tr('Boss Slayer', 'Bossbezwinger'), text: tr('Beat your first boss of the week. The hall trembles!', 'Den ersten Endgegner der Woche besiegt. Die Halle bebt!') },
   { id: 'boss-perfect', title: tr('Flawless', 'Makellos'), text: tr('Beat a boss without losing a single heart.', 'Einen Endgegner besiegt, ohne ein einziges Herz zu verlieren.') },
-  { id: 'boss-overlord', title: tr('Overthrown', 'Gestürzt'), text: tr('Beat the Arcade Overlord on a Sunday. The hall is yours!', 'Den Arcade-Overlord an einem Sonntag besiegt. Die Halle gehört dir!') },
+  { id: 'boss-overlord', title: tr('Overthrown', 'Gestürzt'), text: tr('Beat the Arcade Overlord in his week. The hall is yours!', 'Den Arcade-Overlord in seiner Woche besiegt. Die Halle gehört dir!') },
   { id: 'boss-7', title: tr('Boss Hunter', 'Boss-Jäger'), text: tr('Beat 7 bosses. They fear you now.', '7 Endgegner besiegt. Jetzt fürchten sie dich.') },
   { id: 'advent-24', title: tr('Merry Christmas!', 'Frohe Weihnachten!'), text: tr('Opened the big door 24 of the advent calendar.', 'Das große Türchen 24 im Adventskalender geöffnet.') },
   { id: 'advent-all', title: tr('Advent Champion', 'Adventsprofi'), text: tr('Opened all 24 doors of the advent calendar.', 'Alle 24 Türchen im Adventskalender geöffnet.') },
@@ -255,11 +255,11 @@ export function useArcadeState(
     return next.paid;
   }, []);
 
-  /** A finished round against the boss of the day: pays its Coins; tells whether the goal was hit. */
+  /** A finished round against the boss of the week: pays its Coins; tells whether the goal was hit. */
   const bossRound = useCallback(
     (score: number) => {
-      const boss = bossOfDay();
-      const log = todaysBoss(stateRef.current.boss);
+      const boss = bossOfWeek();
+      const log = thisWeeksBoss(stateRef.current.boss);
       if (log.won || log.hearts <= 0) return { hit: false, coins: 0, log };
       const next = playRound(log, boss, score);
       stateRef.current = { ...stateRef.current, boss: next.log, tokens: stateRef.current.tokens + next.coins };
@@ -273,7 +273,7 @@ export function useArcadeState(
   /** A continue against the boss: all hearts back for Coins, or for an advent joker; false when neither is there. */
   const bossContinue = useCallback((joker = false) => {
     const s = stateRef.current;
-    const log = todaysBoss(s.boss);
+    const log = thisWeeksBoss(s.boss);
     if (log.won) return false;
     if (joker ? (s.bossJokers ?? 0) < 1 : s.tokens < CONTINUE_COST) return false;
     const next = continued(log);
@@ -284,11 +284,11 @@ export function useArcadeState(
     return true;
   }, []);
 
-  /** First boss slayer in the hall today: checked once after the win, paid once. */
+  /** First boss slayer in the hall this week: checked once after the win, paid once. */
   const bossFirst = useCallback((first: boolean) => {
-    const log = todaysBoss(stateRef.current.boss);
+    const log = thisWeeksBoss(stateRef.current.boss);
     if (!log.won || log.firstChecked) return 0;
-    const coins = first ? coinsFor(bossOfDay(), BOSS_COINS.first) : 0;
+    const coins = first ? coinsFor(bossOfWeek(), BOSS_COINS.first) : 0;
     const next = { ...log, firstChecked: true, first, coins: log.coins + coins };
     stateRef.current = { ...stateRef.current, boss: next, tokens: stateRef.current.tokens + coins };
     setState((s) => ({ ...s, boss: next, tokens: s.tokens + coins }));
@@ -338,11 +338,11 @@ export function useArcadeState(
     return paid;
   }, []);
 
-  /** Entered on today's table of boss slayers. */
+  /** Entered on this week's table of boss slayers. */
   const bossEntered = useCallback(() => {
-    const next = { ...todaysBoss(stateRef.current.boss), entered: true };
+    const next = { ...thisWeeksBoss(stateRef.current.boss), entered: true };
     stateRef.current = { ...stateRef.current, boss: next };
-    setState((s) => ({ ...s, boss: { ...todaysBoss(s.boss), entered: true } }));
+    setState((s) => ({ ...s, boss: { ...thisWeeksBoss(s.boss), entered: true } }));
   }, []);
 
   const discover = useCallback((game: Game) => {

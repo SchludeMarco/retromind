@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Endgegner der Woche statt des Tages': {
+    title: 'Boss of the week instead of the day',
+    text: 'The arcade now has one boss per week instead of a new one every day. Every Monday a new boss moves in and stays until Sunday, so you can wear him down over several days: he keeps his wounds, and your three hearts are full again every day. Because he comes less often he pays more: +10 coins per round, +120 for the win, +50 without missing a goal and +30 as the first in the hall that week, up to 230 coins. Every fifth week the Arcade Overlord comes with four rounds and double coins. The table of boss slayers now covers the whole week.',
+  },
   'Menü lässt sich immer schließen': {
     title: 'The menu can always be closed',
     text: 'In the controls and settings panel the ✕ at the top right now stays in place, even when you scroll far down. And the handle at the right edge no longer disappears when the panel opens: it moves along to the panel’s left edge, and one tap on it closes the menu again. In every design, on phones and in the Gaming edition.',

@@ -1,15 +1,15 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { chip } from '../lib/chiptune';
 import { tr } from '../../lib/i18n';
-import { Boss, BOSS_COINS, bossLife, bossOfDay, BossLog, bossScore, coinsFor, CONTINUE_COST, GAME_NAME, HEARTS } from '../lib/boss';
-import { Entry, fetchDayBoard, lastInitials, submitScore } from '../lib/highscores';
+import { Boss, BOSS_COINS, bossLife, bossOfWeek, BossLog, bossScore, coinsFor, CONTINUE_COST, GAME_NAME, HEARTS } from '../lib/boss';
+import { Entry, fetchWeekBoard, lastInitials, submitScore } from '../lib/highscores';
 import { InitialsPicker } from '../../components/InitialsPicker';
 import { ScoreTable } from './minigames/HighscoreBoard';
 import { BlitzBossContext } from './minigames/bossContext';
 import { SantaHat } from './AdventCalendar';
-import { today } from '../lib/quests';
+import { weekOf } from '../lib/quests';
 
-// The fight against the boss of the day (lib/boss.ts, Marco 2026-11-28).
+// The fight against the boss of the week (lib/boss.ts, Marco 2026-11-28 / 2026-12-09).
 // Between the rounds the boss stands on screen with his life bar, the
 // player's hearts and what he has to say; a round is one of the Blitz games
 // with the boss's goal (components/minigames/Blitz.tsx via bossContext).
@@ -50,7 +50,7 @@ export const Hearts: React.FC<{ left: number }> = ({ left }) => (
 );
 
 /** The most a boss pays: every round, the win, no heart lost, first in the hall. */
-export const bossMaxCoins = (boss: ReturnType<typeof bossOfDay>) =>
+export const bossMaxCoins = (boss: ReturnType<typeof bossOfWeek>) =>
   coinsFor(boss, BOSS_COINS.round * boss.fight.length + BOSS_COINS.defeat + BOSS_COINS.perfect + BOSS_COINS.first);
 
 type Result = { hit: boolean; coins: number; log: BossLog };
@@ -69,7 +69,7 @@ export const BossFight: React.FC<{
   onEntered: () => void;
   onClose: () => void;
 }> = ({ log, tokens, reducedMotion, onRound, onContinue, onFirst, onEntered, onClose, jokers = 0, hat = false }) => {
-  const boss = useMemo(() => bossOfDay(), []);
+  const boss = useMemo(() => bossOfWeek(), []);
   const [phase, setPhase] = useState<'lobby' | 'round'>('lobby');
   const [line, setLine] = useState(() => (log.won ? boss.defeat : boss.taunt));
   const [fx, setFx] = useState<'' | 'hit' | 'miss' | 'down'>('');
@@ -121,11 +121,11 @@ export const BossFight: React.FC<{
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  // First boss slayer in the hall today: nobody on the day's table yet.
+  // First boss slayer in the hall this week: nobody on the week's table yet.
   const checkFirst = async () => {
     let first = false;
     try {
-      const res = await fetch(`/api/highscores?game=boss&day=${today()}`);
+      const res = await fetch(`/api/highscores?game=boss&week=${weekOf()}`);
       const data = await res.json();
       first = !!data.ready && Array.isArray(data.scores) && data.scores.length === 0;
     } catch {
@@ -172,7 +172,7 @@ export const BossFight: React.FC<{
         <button className="px-btn close-x" onClick={close} aria-label={tr('Close', 'Schließen')} data-nav>
           ✕
         </button>
-        <p className="pixel-font boss-kicker">{boss.super ? tr('☠ SUNDAY FINAL BOSS ☠', '☠ SONNTAGS-ENDBOSS ☠') : tr('☠ BOSS OF THE DAY ☠', '☠ ENDGEGNER DES TAGES ☠')}</p>
+        <p className="pixel-font boss-kicker">{boss.super ? tr('☠ OVERLORD WEEK ☠', '☠ OVERLORD-WOCHE ☠') : tr('☠ BOSS OF THE WEEK ☠', '☠ ENDGEGNER DER WOCHE ☠')}</p>
         <h2 className="pixel-font boss-name">{boss.name}</h2>
 
         <div className="boss-status">
@@ -224,8 +224,8 @@ export const BossFight: React.FC<{
                 </button>
                 <p className="dim">
                   {tokens < CONTINUE_COST
-                    ? tr(`You have ${tokens} coins. Tomorrow a new boss comes, with fresh hearts.`, `Du hast ${tokens} Coins. Morgen kommt ein neuer Boss, mit frischen Herzen.`)
-                    : tr('All three hearts back, the boss keeps his wounds. Or try the next boss tomorrow.', 'Alle drei Herzen zurück, der Boss behält seine Wunden. Oder morgen gegen den nächsten Boss.')}
+                    ? tr(`You have ${tokens} coins. Tomorrow your hearts are full again, and he keeps his wounds.`, `Du hast ${tokens} Coins. Morgen sind deine Herzen wieder voll, und er behält seine Wunden.`)
+                    : tr('All three hearts back, the boss keeps his wounds. Or wait until tomorrow: then your hearts are full again for free.', 'Alle drei Herzen zurück, der Boss behält seine Wunden. Oder bis morgen warten: Dann sind deine Herzen gratis wieder voll.')}
                 </p>
               </div>
             ) : (
@@ -235,8 +235,8 @@ export const BossFight: React.FC<{
                 </button>
                 <p className="dim boss-rules">
                   {tr(
-                    `Reach the goal in each 30-second round. A miss costs a heart. +${coinsFor(boss, BOSS_COINS.round)} per round, +${coinsFor(boss, BOSS_COINS.defeat)} for the win, +${coinsFor(boss, BOSS_COINS.perfect)} without losing a heart, +${coinsFor(boss, BOSS_COINS.first)} if you’re the first in the hall today.`,
-                    `Schaff in jeder 30-Sekunden-Runde das Ziel. Daneben kostet ein Herz. +${coinsFor(boss, BOSS_COINS.round)} pro Runde, +${coinsFor(boss, BOSS_COINS.defeat)} für den Sieg, +${coinsFor(boss, BOSS_COINS.perfect)} ohne Herz zu verlieren, +${coinsFor(boss, BOSS_COINS.first)} als Erste:r in der Halle heute.`
+                    `Reach the goal in each 30-second round. A miss costs a heart. +${coinsFor(boss, BOSS_COINS.round)} per round, +${coinsFor(boss, BOSS_COINS.defeat)} for the win, +${coinsFor(boss, BOSS_COINS.perfect)} without losing a heart, +${coinsFor(boss, BOSS_COINS.first)} if you’re the first in the hall this week. He stays all week, and your hearts fill up again every day.`,
+                    `Schaff in jeder 30-Sekunden-Runde das Ziel. Daneben kostet ein Herz. +${coinsFor(boss, BOSS_COINS.round)} pro Runde, +${coinsFor(boss, BOSS_COINS.defeat)} für den Sieg, +${coinsFor(boss, BOSS_COINS.perfect)} ohne Herz zu verlieren, +${coinsFor(boss, BOSS_COINS.first)} als Erste:r in der Halle diese Woche. Er bleibt die ganze Woche, und deine Herzen füllen sich jeden Tag wieder auf.`
                   )}
                 </p>
               </div>
@@ -268,15 +268,15 @@ export const BossFight: React.FC<{
   );
 };
 
-/** After the win: the Coins, and the day's table of boss slayers. */
-const Victory: React.FC<{ log: BossLog; boss: ReturnType<typeof bossOfDay>; onEntered: () => void }> = ({ log, boss, onEntered }) => {
+/** After the win: the Coins, and the week's table of boss slayers. */
+const Victory: React.FC<{ log: BossLog; boss: ReturnType<typeof bossOfWeek>; onEntered: () => void }> = ({ log, boss, onEntered }) => {
   const [day, setDay] = useState<Entry[] | null>(null);
   const [name, setName] = useState(lastInitials);
   const [busy, setBusy] = useState(false);
   const score = bossScore(log, boss);
   useEffect(() => {
     let alive = true;
-    fetchDayBoard('boss').then((d) => alive && setDay(d));
+    fetchWeekBoard('boss').then((d) => alive && setDay(d));
     return () => {
       alive = false;
     };
@@ -289,7 +289,7 @@ const Victory: React.FC<{ log: BossLog; boss: ReturnType<typeof bossOfDay>; onEn
     chip.play('powerup');
     await submitScore('boss', name, score);
     onEntered();
-    setDay(await fetchDayBoard('boss'));
+    setDay(await fetchWeekBoard('boss'));
     setBusy(false);
   };
 
@@ -298,8 +298,8 @@ const Victory: React.FC<{ log: BossLog; boss: ReturnType<typeof bossOfDay>; onEn
       <p className="pixel-font boss-win">{tr('★ BOSS DEFEATED! ★', '★ BOSS BESIEGT! ★')}</p>
       <p>
         {tr(
-          `${log.coins} coins today${log.first ? ', first in the hall!' : '.'} ${log.hearts === HEARTS && !log.continues ? 'Flawless: not a single heart lost!' : ''} Tomorrow a new boss is waiting.`,
-          `${log.coins} Coins heute${log.first ? ', als Erste:r in der Halle!' : '.'} ${log.hearts === HEARTS && !log.continues ? 'Makellos: kein einziges Herz verloren!' : ''} Morgen wartet ein neuer Boss.`
+          `${log.coins} coins this week${log.first ? ', first in the hall!' : '.'} ${!log.missed && log.hearts === HEARTS && !log.continues ? 'Flawless: not a single heart lost!' : ''} On Monday a new boss moves in.`,
+          `${log.coins} Coins diese Woche${log.first ? ', als Erste:r in der Halle!' : '.'} ${!log.missed && log.hearts === HEARTS && !log.continues ? 'Makellos: kein einziges Herz verloren!' : ''} Am Montag zieht ein neuer Boss ein.`
         )}
       </p>
       {!log.entered ? (
@@ -313,7 +313,7 @@ const Victory: React.FC<{ log: BossLog; boss: ReturnType<typeof bossOfDay>; onEn
       ) : null}
       {day && day.length > 0 && (
         <>
-          <p className="pixel-font hs-week-title">{tr('TODAY’S BOSS SLAYERS', 'BOSS-BEZWINGER HEUTE')}</p>
+          <p className="pixel-font hs-week-title">{tr('THIS WEEK’S BOSS SLAYERS', 'BOSS-BEZWINGER DIESER WOCHE')}</p>
           <ScoreTable game="boss" entries={day.slice(0, 10)} />
         </>
       )}
