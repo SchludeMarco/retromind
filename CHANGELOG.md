@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„Als Nächstes“ klappt ein, wenn alles erledigt ist** (2026-12-09, PR #PRNUM):
+  Ist für heute alles geschafft, ist der grüne Kasten „Als Nächstes“ nur noch
+  eine schmale Zeile. Tippst du darauf, klappt er auf und zeigt wieder den
+  Knopf zu deinem Buch; ein zweites Tippen klappt ihn wieder zu. Steht noch
+  etwas an, bleibt er wie gewohnt offen.
+
 - **Endgegner der Woche statt des Tages** (2026-12-09, PR #367):
   In der Spielhalle wartet jetzt ein Endgegner pro Woche statt jeden Tag ein
   neuer. Jeden Montag zieht ein neuer Boss ein und bleibt bis Sonntag, du

@@ -4237,6 +4237,13 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-nextstep-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.2; color: #2b211a; }
 .rm-nextstep-text { font-size: 17px; line-height: 1.4; color: #4a3a2c; }
 .rm-nextstep .rm-album-cta { margin-top: 4px; justify-content: center; }
+.rm-nextstep-body { display: flex; flex-direction: column; gap: 8px; }
+/* All done for today: folded to one line, opens on a tap (Marco, 2026-12-09). */
+.rm-nextstep-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; width: 100%; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: #2b211a; }
+.rm-nextstep-toggle .rm-nextstep-title { flex: 1 1 12rem; font-size: 19px; }
+.rm-nextstep-chevron { flex: none; margin-left: auto; color: #0a9a3c; transition: transform 0.2s ease; transform: rotate(180deg); }
+.rm-nextstep.is-collapsed { padding: 10px 14px; border-width: 5px; }
+.rm-nextstep.is-collapsed .rm-nextstep-chevron { transform: none; }
 
 /* One calendar for both apps: the hall's present under the Zeitreise's surprise (phases/AdventSection.tsx) */
 .advent-hall { margin-top: 14px; padding: 14px; border: 2px dashed #c9b28a; border-radius: 16px; background: rgba(255, 253, 248, 0.7); display: grid; gap: 8px; justify-items: start; }
