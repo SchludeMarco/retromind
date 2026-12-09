@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Advent steht unter Gaming** (2026-12-09, PR #PRNUM):
+- **Advent steht unter Gaming** (2026-12-09, PR #369):
   Der Tannenbaum „Advent“ oben rechts steht jetzt direkt unter dem
   Gaming-Joystick statt links daneben, beide sauber übereinander. So rückt er
   nicht mehr an das RetroMind-Logo heran. Gilt für die Designs ohne
