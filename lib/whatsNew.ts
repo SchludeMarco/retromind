@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  '„Als Nächstes“ verrät, was morgen kommt': {
+    title: '“Next” tells you what tomorrow brings',
+    text: 'Once everything for today is done, the line under “Everything done for today.” now also says what is waiting tomorrow, for example “Tomorrow: door 10 of your Advent calendar and a new question of the day.” After December 24 it only mentions the new question of the day.',
+  },
   '„Als Nächstes“ klappt beim ersten Tippen auf': {
     title: '“Next” opens on the first tap',
     text: 'On phones the folded “Next” box sometimes needed two taps before it opened. Now it reacts as soon as your finger leaves the screen, so the first tap is enough.',
