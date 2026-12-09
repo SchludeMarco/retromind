@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„Als Nächstes“ klappt beim ersten Tippen auf** (2026-12-09, PR #PRNUM):
+  Auf dem Handy musste man den eingeklappten Kasten „Als Nächstes“ manchmal
+  zweimal antippen, bis er aufging. Jetzt reagiert er schon, wenn der Finger
+  den Bildschirm loslässt, also gleich beim ersten Tippen.
+
 - **Advent steht unter Gaming** (2026-12-09, PR #369):
   Der Tannenbaum „Advent“ oben rechts steht jetzt direkt unter dem
   Gaming-Joystick statt links daneben, beide sauber übereinander. So rückt er
