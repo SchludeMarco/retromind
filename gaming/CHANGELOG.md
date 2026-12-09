@@ -8,6 +8,12 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Advent steht unter Gaming** (2026-12-09, PR #369):
+  Der Tannenbaum „Advent“ oben rechts steht jetzt direkt unter dem
+  Gaming-Joystick statt links daneben, beide sauber übereinander. So rückt er
+  nicht mehr an das RetroMind-Logo heran. Gilt für die Designs ohne
+  Kopfleiste (Klassik und Nachtschicht).
+
 - **Endgegner der Woche statt des Tages** (2026-12-09, PR #367):
   In der Spielhalle wartet jetzt ein Endgegner pro Woche statt jeden Tag ein
   neuer. Jeden Montag zieht ein neuer Boss ein und bleibt bis Sonntag, du
