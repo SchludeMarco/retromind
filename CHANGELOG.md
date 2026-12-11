@@ -7,6 +7,21 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zeitachse: Musik läuft weiter, und die App erklärt sich** (2026-12-11, PR #PRNUM):
+  Die Zeitachse öffnet sich jetzt direkt über der Stube statt als eigene
+  Seite, deshalb bricht die Musik nicht mehr ab; „Zurück zu RetroMind“ oder
+  die Zurück-Taste des Handys bringen dich wieder genau dorthin. Du findest
+  sie auf der Startseite als dunkle Karte „Zeitachse: Was ist gerade
+  passiert, was kommt?“ und im Menü (dein Buchstabe oben rechts) unter
+  „Deine Reise“, beides mit „Neu“ markiert, bis du sie einmal geöffnet hast.
+  Beim ersten Besuch erklärt eine kurze Einführung die vier Bereiche (später
+  wieder hinter dem ? oben). Jeder Bereich hat einen Kasten „So geht’s hier“,
+  der Startbereich zeigt „Dein nächster Schritt“ mit deinem Stand (Tipps,
+  Kapseln, Punkte), neue Meldungen sind mit „Neu“ markiert, und nach jedem
+  Knopf sagt eine kurze Meldung, was passiert ist. Hat die KI ihr Kontingent
+  aufgebraucht, steht das jetzt so da, mit dem Hinweis, dass „Damals“ und die
+  Zeitkapsel trotzdem gehen.
+
 - **Neu: die Zeitachse – zurück, jetzt, nach vorn** (2026-12-11, PR #372):
   Unter „Zeitachse: was kommt“ in den Steuerelementen (oder direkt unter
   /zeitachse) öffnet sich ein neuer Bereich im dunklen Retro-Zukunfts-Look.

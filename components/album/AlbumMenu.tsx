@@ -6,6 +6,7 @@ import { useNotifySettings } from '../../lib/push';
 import { installSteps, promptInstall, useInstall } from '../../lib/install';
 import { playPop } from '../../lib/uiSounds';
 import { DataNotes } from '../DataNotes';
+import { zeitachseVisited } from '../../zeitachse/store';
 import { GoogleUser } from '../../types';
 import { GoogleAuthStatus } from '../../hooks/useGoogleAuth';
 
@@ -29,6 +30,8 @@ export interface AlbumMenuProps {
   onFeedback: () => void;
   onTimetable?: () => void;
   onLifeLine?: () => void;
+  /** The Zeitachse (zeitachse/), as a layer over the Stube. */
+  onZeitachse?: () => void;
   onGuestChat?: () => void;
   chatNews?: boolean;
   onAllSettings: () => void;
@@ -164,10 +167,11 @@ export const AlbumMenu: React.FC<AlbumMenuProps> = (p) => {
           )}
         </Group>
 
-        {(p.onTimetable || p.onLifeLine || p.onGuestChat) && (
+        {(p.onTimetable || p.onLifeLine || p.onGuestChat || p.onZeitachse) && (
           <Group title={tr('Your journey', 'Deine Reise')}>
             {p.onTimetable && <Row icon="🚂" label={tr('Train timetable', 'Fahrplan der Zugfahrt')} onClick={p.onTimetable} />}
             {p.onLifeLine && <Row icon="📖" label={tr('Life line', 'Lebensleiste')} onClick={p.onLifeLine} />}
+            {p.onZeitachse && <Row icon="🔭" label={tr('Time line: what’s coming', 'Zeitachse: was kommt')} dot={!zeitachseVisited()} onClick={p.onZeitachse} />}
             {p.onGuestChat && <Row icon="💬" label={tr('Chat corner', 'Plauderecke')} dot={p.chatNews} onClick={p.onGuestChat} />}
           </Group>
         )}

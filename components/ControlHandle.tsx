@@ -5,6 +5,7 @@ import { STATION_NAME } from '../lib/stations';
 import { toggleMuted, useMuted } from '../lib/mute';
 import { tr } from '../lib/i18n';
 import { gamingHref } from '../lib/gamingLink';
+import { zeitachseVisited } from '../zeitachse/store';
 
 // All of the app's controls behind one small handle at the right edge,
 // halfway down the screen (Marco, 2026-10-18: "die ganze Steuerung der App
@@ -71,11 +72,13 @@ export const ControlCenter: React.FC<{
   guestChatNews?: boolean;
   /** "Wie war's damals?": the building blocks of your life (components/LifeQuestions). */
   onOpenLifeLine?: () => void;
+  /** Opens the Zeitachse as a layer (App.tsx); without it the button links to /zeitachse. */
+  onOpenZeitachse?: () => void;
   /** The life interview's overview (components/Interview). */
   onOpenInterview?: () => void;
   /** The AI help (components/HelpBot), now here instead of the round "?". */
   onOpenHelp?: () => void;
-}> = ({ phase, onSelectStop, music, onOpenMusic, onOpenCompanion, companionOpen = false, onFeedback, onOpenGuestChat, guestChatNews = false, onOpenLifeLine, onOpenInterview, onOpenHelp }) => {
+}> = ({ phase, onSelectStop, music, onOpenMusic, onOpenCompanion, companionOpen = false, onFeedback, onOpenGuestChat, guestChatNews = false, onOpenLifeLine, onOpenZeitachse, onOpenInterview, onOpenHelp }) => {
   const muted = useMuted();
   const index = phase ? PHASES.indexOf(phase) : -1;
   return (
@@ -153,10 +156,21 @@ export const ControlCenter: React.FC<{
           >
             🕹️ {tr('Gaming zone', 'Spielhalle')}
           </a>
-          {/* The Zeitachse (Marco, 2026-12-11): back, now, forward on one line. */}
-          <a href="/zeitachse" className={`${btn} no-underline`}>
-            🔭 {tr('Time line: what’s coming', 'Zeitachse: was kommt')}
-          </a>
+          {/* The Zeitachse (Marco, 2026-12-11): back, now, forward on one line.
+              It opens as a layer over the Zeitreise, so the music keeps playing;
+              "New" until it has been opened once. */}
+          {onOpenZeitachse ? (
+            <button type="button" onClick={onOpenZeitachse} className={`${btn} relative`}>
+              🔭 {tr('Time line: what’s coming', 'Zeitachse: was kommt')}
+              {!zeitachseVisited() && (
+                <span className="ml-2 rounded-full bg-[#0e7c6b] px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-white">{tr('New', 'Neu')}</span>
+              )}
+            </button>
+          ) : (
+            <a href="/zeitachse" className={`${btn} no-underline`}>
+              🔭 {tr('Time line: what’s coming', 'Zeitachse: was kommt')}
+            </a>
+          )}
           {onOpenHelp && (
             <button type="button" onClick={onOpenHelp} className={btn}>
               ❓ {tr('Questions about the app', 'Fragen zur App')}

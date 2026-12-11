@@ -1,6 +1,8 @@
 /* RetroMind Zeitachse – design tokens from the Google Stitch design system
-   (dark midnight surfaces, amber = past, cyan = future, violet = speculative). */
-:root {
+   (dark midnight surfaces, amber = past, cyan = future, violet = speculative).
+   Everything is scoped to .za-app: the Zeitachse also opens inside the
+   Zeitreise (as a layer, so the music keeps playing) and must not restyle it. */
+.za-app {
   --za-bg: #0e0f1a;
   --za-surface: #181a2b;
   --za-elevated: #202338;
@@ -17,17 +19,23 @@
   --za-miss: #ff8794;
   --za-miss-c: #2f1924;
   color-scheme: dark;
+  background: var(--za-bg);
+  color: var(--za-text);
+  font: 400 14px/21px Inter, system-ui, sans-serif;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
 }
+.za-app *, .za-app *::before, .za-app *::after { box-sizing: border-box; }
+.za-app :where(button) { font: inherit; color: inherit; cursor: pointer; letter-spacing: normal; text-transform: none; }
+.za-app :where(button:disabled) { cursor: default; }
+.za-app :focus-visible { outline: 2px solid var(--za-future); outline-offset: 2px; }
+.za-app :where(h1, h2, h3, p) { margin: 0; }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--za-bg); }
-body { color: var(--za-text); font: 400 14px/21px Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-button { font: inherit; color: inherit; cursor: pointer; }
-button:disabled { cursor: default; }
-:focus-visible { outline: 2px solid var(--za-future); outline-offset: 2px; }
-h1, h2, h3, p { margin: 0; }
+/* Inside the Zeitreise: a full-screen layer under the control handle (z 1000). */
+.za-layer { position: fixed; inset: 0; z-index: 990; overflow-y: auto; overscroll-behavior: contain; background: #0e0f1a; -webkit-overflow-scrolling: touch; }
 
 .za-app { min-height: 100dvh; max-width: 560px; margin: 0 auto; }
+.za-layer .za-app { min-height: 100%; }
 .za-main { display: flex; flex-direction: column; gap: 20px; padding: 16px 16px calc(104px + env(safe-area-inset-bottom)); }
 
 .za-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -156,3 +164,66 @@ h1, h2, h3, p { margin: 0; }
 .za-nav button.is-active.is-past { color: var(--za-past); }
 
 @media (prefers-reduced-motion: reduce) { .za-skeleton { animation: none; } }
+
+/* Inside the Zeitreise its themes give headings a glow; not here. */
+html body .za-app h1, html body .za-app h2, html body .za-app h3 { text-shadow: none; }
+
+/* ---------- red thread: help, hints, new marks, next step ---------- */
+.za-header-main { min-width: 0; }
+.za-header-side { flex: none; display: flex; align-items: center; gap: 6px; margin-top: 18px; }
+.za-header-side .za-chip { margin-top: 0; }
+.za-back { background: none; border: 0; padding: 0; }
+.za-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -6px -8px -6px 0; border: 0; border-radius: 22px; background: none; color: var(--za-muted); }
+.za-icon-btn:hover { color: var(--za-text); background: var(--za-surface); }
+
+.za-hint { border: 1px solid var(--za-outline); border-radius: 12px; background: var(--za-surface); font-size: 13px; line-height: 19px; }
+.za-hint summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; cursor: pointer; color: var(--za-future); font-weight: 600; list-style: none; }
+.za-hint summary::-webkit-details-marker { display: none; }
+.za-hint summary::after { content: '▾'; margin-left: auto; color: var(--za-muted); transition: transform 0.15s; }
+.za-hint[open] summary::after { transform: rotate(180deg); }
+.za-hint-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.za-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.za-legend li { display: flex; align-items: center; gap: 10px; }
+
+.za-new { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--za-future); color: var(--za-on-future); font-size: 10px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; }
+.za-news-left { display: inline-flex; align-items: center; gap: 8px; }
+
+.za-line-labels { display: flex; justify-content: space-between; margin-top: 6px; }
+.za-line-go { min-height: 36px; padding: 0 4px; border: 0; background: none; font-size: 13px; font-weight: 600; }
+.za-line-go.is-past { color: var(--za-past); }
+.za-line-go.is-future { color: var(--za-future); }
+
+.za-next { border-color: var(--za-future); background: var(--za-future-c); display: flex; flex-direction: column; gap: 8px; }
+.za-next-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; padding: 0; border: 0; background: none; text-align: left; font-size: 15px; font-weight: 600; line-height: 21px; }
+.za-next-go { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 10px; background: var(--za-future); color: var(--za-on-future); font-size: 13px; font-weight: 700; }
+.za-progress { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-top: 8px; border-top: 1px solid rgba(94, 230, 208, 0.25); color: var(--za-muted); }
+
+.za-tile { min-width: 0; }
+.za-tile-sub { overflow-wrap: anywhere; display: block; margin-top: 2px; font-size: 11px; color: var(--za-muted); font-weight: 400; }
+.za-segment button { position: relative; }
+.za-seg-dot, .za-nav-dot { position: absolute; width: 8px; height: 8px; border-radius: 4px; background: var(--za-future); }
+.za-seg-dot { top: 6px; right: 6px; }
+.za-nav-icon { position: relative; display: inline-flex; }
+.za-nav-dot { top: -2px; right: -5px; box-shadow: 0 0 0 2px var(--za-bg); }
+.za-ask { margin-top: 10px !important; font-size: 13px; font-weight: 600; color: var(--za-past); }
+.za-field-label { font-size: 12px; color: var(--za-muted); margin-bottom: -4px; }
+.za-btn.is-done { color: var(--za-future); border-color: rgba(94, 230, 208, 0.4); }
+.za-toast { width: calc(100vw - 32px); max-width: 440px; white-space: normal; line-height: 19px; }
+.za-toast > span { flex: 1; min-width: 0; }
+.za-toast > svg { flex: none; color: var(--za-future); }
+.za-toast-action { flex: none; margin-left: 4px; min-height: 32px; padding: 0 10px; border: 1px solid var(--za-future); border-radius: 8px; background: none; color: var(--za-future); font-size: 13px; font-weight: 600; }
+
+/* first-visit introduction */
+.za-sheet-back { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; background: rgba(5, 6, 14, 0.72); }
+.za-sheet { width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 22px 18px calc(18px + env(safe-area-inset-bottom)); background: var(--za-surface); border: 1px solid var(--za-outline); border-bottom: 0; border-radius: 20px 20px 0 0; }
+.za-sheet-head { display: flex; flex-direction: column; gap: 6px; }
+.za-sheet-head h2 { font: 700 22px/28px 'Space Grotesk', sans-serif; }
+.za-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.za-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.za-steps li > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.za-step-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid; }
+.za-step-icon.is-future { color: var(--za-future); border-color: rgba(94, 230, 208, 0.5); background: var(--za-future-c); }
+.za-step-icon.is-past { color: var(--za-past); border-color: rgba(255, 179, 71, 0.5); background: var(--za-past-c); }
+/* … and their serif headings (index.css, album look) neither. */
+html body .za-app h1, html body .za-app h2, html body .za-app label { font-family: 'Space Grotesk', sans-serif; }
+html body .za-app h3 { font-family: Inter, system-ui, sans-serif; }

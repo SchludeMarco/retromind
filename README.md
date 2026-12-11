@@ -700,10 +700,23 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 ### Zeitachse (`/zeitachse/`)
 
 Ein eigener Bereich im dunklen Retro-Zukunfts-Look (Entwurf aus Google
-Stitch, [`docs/stitch/zeitachse/`](docs/stitch/zeitachse/)), erreichbar über
-„Zeitachse: was kommt“ in den Steuerelementen
-([`zeitachse/ZeitachseApp.tsx`](zeitachse/ZeitachseApp.tsx)). Vier Bereiche
-unten in der Leiste:
+Stitch, [`docs/stitch/zeitachse/`](docs/stitch/zeitachse/),
+[`zeitachse/ZeitachseApp.tsx`](zeitachse/ZeitachseApp.tsx)). Er öffnet sich
+als Ebene über der Stube, damit die Musik weiterläuft; „Zurück zu RetroMind“
+oder die Zurück-Taste schließen sie. Erreichbar über die dunkle Karte auf der
+Startseite ([`components/ZeitachseTeaser.tsx`](components/ZeitachseTeaser.tsx)),
+das Menü unter „Deine Reise“ und „Zeitachse: was kommt“ in den
+Steuerelementen, jeweils mit „Neu“, bis sie einmal offen war; `/zeitachse`
+zeigt dasselbe als eigene Seite.
+
+**Roter Faden:** Beim ersten Besuch eine kurze Einführung in die vier
+Bereiche (danach hinter dem ? oben), in jedem Bereich ein Kasten „So geht’s
+hier“ (beim ersten Mal offen), auf „Jetzt“ der Kasten „Dein nächster Schritt“
+mit dem Stand (Tipps, Kapseln, Punkte), „Neu“ an Meldungen, die man noch
+nicht gesehen hat (Punkt an „Zukunft“ in der Leiste), und nach jedem Knopf
+eine kurze Meldung, was passiert ist.
+
+Vier Bereiche unten in der Leiste:
 
 - **Jetzt:** Eine Linie von 1985 bis 2050, die Vergangenheit durchgezogen in
   Bernstein, die Zukunft gestrichelt in Türkis. Darunter „Gerade passiert“

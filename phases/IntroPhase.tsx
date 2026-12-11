@@ -8,6 +8,7 @@ import { tr } from '../lib/i18n';
 import { EraSpotlight } from '../components/EraSpotlight';
 import { BookProgress } from '../components/BookProgress';
 import { LivingRoom, type TravelProps } from '../components/LivingRoom';
+import { ZeitachseTeaser } from '../components/ZeitachseTeaser';
 import { DailyQuestion } from '../components/DailyQuestion';
 import { WelcomeBackLetter } from '../components/WelcomeBackLetter';
 import { YouthToday } from '../components/YouthToday';
@@ -42,6 +43,8 @@ export const IntroPhase: React.FC<{
   /** "Wie war's damals?": travel to the year of a building block, open the life line. */
   onTravelYear: (year: number) => void;
   onOpenLifeLine: () => void;
+  /** Opens the Zeitachse (zeitachse/) as a layer; the card for it shows only when given. */
+  onOpenZeitachse?: () => void;
   /** The life interview: continue it, or its overview of the chapters. */
   onOpenInterview: (where?: 'next' | 'overview') => void;
   /** Opens today's Advent door (the "Als Nächstes" box in December). */
@@ -392,6 +395,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
             onBook={onOpenLifeLine}
           />
         </React.Suspense>
+        {props.onOpenZeitachse && <ZeitachseTeaser onOpen={props.onOpenZeitachse} />}
         <div className="rm-album-room">{roomBlock}</div>
         {resumeBlock}
         <div id="rm-daily" className="scroll-mt-4">
@@ -422,6 +426,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
       <React.Suspense fallback={null}>
         <InterviewCard warm profile={profile} memories={memories} onOpen={() => onOpenInterview('next')} onOverview={() => onOpenInterview('overview')} onOpenLine={onOpenLifeLine} />
       </React.Suspense>
+      {props.onOpenZeitachse && <ZeitachseTeaser onOpen={props.onOpenZeitachse} />}
 
       {resumeBlock}
       {roomBlock}
