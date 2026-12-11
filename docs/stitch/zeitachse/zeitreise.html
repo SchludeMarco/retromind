@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeitreise — RetroMind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0E0F1A',
+        'on-background': '#F2F0EA',
+        'surface': '#181A2B',
+        'on-surface': '#F2F0EA',
+        'surface-elevated': '#202338',
+        'on-surface-elevated': '#F2F0EA',
+        'outline': '#2A2D45',
+        'muted': '#A3A6BF',
+        'primary': '#5EE6D0',
+        'on-primary': '#00201B',
+        'primary-container': '#122C2D',
+        'on-primary-container': '#B5FFF0',
+        'past': '#FFB347',
+        'on-past': '#2A1800',
+        'past-container': '#2B2118',
+        'on-past-container': '#FFDDB6',
+        'future': '#5EE6D0',
+        'on-future': '#00201B',
+        'future-container': '#122C2D',
+        'on-future-container': '#B5FFF0',
+        'speculative': '#B79CFF',
+        'on-speculative': '#22005D',
+        'speculative-container': '#221E3B',
+        'on-speculative-container': '#E9DDFF',
+        'verdict-miss': '#FF8794',
+        'on-verdict-miss': '#40000F',
+        'verdict-miss-container': '#2F1924',
+        'on-verdict-miss-container': '#FFDADB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 400; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- App Shell Header -->
+  <header class="sticky top-0 z-20 bg-background border-b border-outline px-page-margin py-gutter-md">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted">RetroMind</span>
+        <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-background">Zeitreise</h1>
+      </div>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline">11.12.2026</span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-md mx-auto px-page-margin pt-gutter-lg pb-32 flex flex-col gap-section">
+
+    <!-- Horizontal Timeline 1985 - JETZT - 2050 -->
+    <section aria-label="Zeitstrahl 1985 bis 2050" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted">Zurück · Jetzt · Vorwärts</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-future tabular-nums">JETZT</span>
+      </div>
+
+      <div class="flex items-center w-full py-gutter-xs">
+        <!-- Past segment: solid amber -->
+        <div class="flex-1 flex items-center">
+          <span class="w-2 h-2 rounded-full bg-past shrink-0" aria-hidden="true"></span>
+          <div class="w-full border-t-2 border-solid border-past"></div>
+        </div>
+
+        <!-- Center JETZT glowing dot -->
+        <div class="relative flex items-center justify-center px-gutter-xs shrink-0">
+          <span class="w-3.5 h-3.5 rounded-full bg-future block" style="box-shadow: 0 0 12px #5EE6D0;" aria-label="Gegenwart"></span>
+        </div>
+
+        <!-- Future segment: dashed cyan -->
+        <div class="flex-1 flex items-center">
+          <div class="w-full border-t-2 border-dashed border-future"></div>
+          <span class="w-2 h-2 rounded-full border border-future bg-background shrink-0" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-past tabular-nums">1985</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-future tabular-nums">2026</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums">2050</span>
+      </div>
+    </section>
+
+    <!-- Section: Gerade passiert -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Gerade passiert</h2>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums">News-Feed · Live</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-surface-elevated border border-outline">vor 2 T</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-future">ESA · Raumfahrt</span>
+          </header>
+          <div>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface text-pretty">BepiColombo teilt sich am Merkur in zwei eigenständige Sonden</h3>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-surface-elevated border border-outline">vor 1 T</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-future">NASA · Astronomie</span>
+          </header>
+          <div>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface text-pretty">Roman-Weltraumteleskop veröffentlicht erste Deep-Space-Aufnahmen</h3>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-surface-elevated border border-outline">vor 1 T</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-future">UC San Diego · Medizin</span>
+          </header>
+          <div>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface text-pretty">Bluttest erkennt Demenz-Risiko bis zu 25 Jahre vor Symptomen</h3>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section: Was kommt -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Was kommt</h2>
+        <a href="../was-kommt/WasKommt.html" data-design-text-token="label-sm" class="font-label text-label-sm text-future hover:underline">Alle ansehen</a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <a href="../was-kommt/WasKommt.html" class="bg-surface border border-solid border-outline rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-future transition-colors duration-state-change">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-future tabular-nums">12</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Steht fest</span>
+        </a>
+
+        <a href="../was-kommt/WasKommt.html" class="bg-surface border border-dashed border-future rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md hover:bg-surface-elevated transition-colors duration-state-change">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-future tabular-nums">18</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Zeichnet sich ab</span>
+        </a>
+
+        <a href="../was-kommt/WasKommt.html" class="bg-surface border border-dotted border-speculative rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md hover:bg-surface-elevated transition-colors duration-state-change">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-speculative tabular-nums">9</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Was wäre wenn</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Amber Teaser Card -->
+    <section aria-label="Rückblick-Hinweis">
+      <!-- COMPONENT: card-interactive -->
+      <a href="../damals-dachte-man/DamalsDachteMan.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-past-container border border-past rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-surface-elevated">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-past tabular-nums">1993</span>
+          <span class="material-symbols-outlined text-[18px] text-past" aria-hidden="true">arrow_forward</span>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-past-container text-pretty">1993: Bald spielen alle mit VR-Helm. Lag man richtig?</p>
+        </div>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <nav aria-label="Hauptnavigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline">
+    <div class="max-w-md mx-auto grid grid-cols-4 py-gutter-sm">
+      <a href="../damals-dachte-man/DamalsDachteMan.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Damals</span>
+      </a>
+      <a href="../zeitreise/Zeitreise.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-future">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Jetzt</span>
+      </a>
+      <a href="../was-kommt/WasKommt.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Zukunft</span>
+      </a>
+      <a href="../zeitkapsel/Zeitkapsel.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Zeitkapsel</span>
+      </a>
+    </div>
+  </nav>
+
+
+
+</body></html>

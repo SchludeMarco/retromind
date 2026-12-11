@@ -153,6 +153,10 @@ export const ControlCenter: React.FC<{
           >
             🕹️ {tr('Gaming zone', 'Spielhalle')}
           </a>
+          {/* The Zeitachse (Marco, 2026-12-11): back, now, forward on one line. */}
+          <a href="/zeitachse" className={`${btn} no-underline`}>
+            🔭 {tr('Time line: what’s coming', 'Zeitachse: was kommt')}
+          </a>
           {onOpenHelp && (
             <button type="button" onClick={onOpenHelp} className={btn}>
               ❓ {tr('Questions about the app', 'Fragen zur App')}

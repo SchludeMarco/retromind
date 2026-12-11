@@ -697,6 +697,33 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`lib/theme.ts`](lib/theme.ts)); Farben stehen in [`index.css`](index.css).
   Das gedruckte Erinnerungs-Buch bleibt immer im klassischen Papier-Look.
 
+### Zeitachse (`/zeitachse/`)
+
+Ein eigener Bereich im dunklen Retro-Zukunfts-Look (Entwurf aus Google
+Stitch, [`docs/stitch/zeitachse/`](docs/stitch/zeitachse/)), erreichbar über
+„Zeitachse: was kommt“ in den Steuerelementen
+([`zeitachse/ZeitachseApp.tsx`](zeitachse/ZeitachseApp.tsx)). Vier Bereiche
+unten in der Leiste:
+
+- **Jetzt:** Eine Linie von 1985 bis 2050, die Vergangenheit durchgezogen in
+  Bernstein, die Zukunft gestrichelt in Türkis. Darunter „Gerade passiert“
+  (die letzten 30 Tage) und wie viele Einträge es bei „Was kommt“ gibt.
+- **Zukunft („Was kommt“):** sortiert nach Sicherheit – „Steht fest“
+  (bestätigte Termine nach heute, mit Kalender-Erinnerung als .ics),
+  „Zeichnet sich ab“ und „Was wäre wenn“ (deutlich als Gedankenspiel
+  markiert). Jede Karte lässt sich in die Zeitkapsel legen. Die Meldungen
+  holt die KI mit der Google-Suche (`api/gemini.js`, Aktion `timeline`); der
+  Server wirft alles heraus, dessen Datum nicht passt, die Quellen stehen
+  darunter. Zwischengespeichert für 6 Stunden, nur auf dem Gerät.
+- **Damals („Damals dachte man…“):** belegte Zukunftserwartungen von damals
+  (Atomauto 1958, Bildtelefon 1964, papierloses Büro 1975, Hoverboard 1989,
+  VR-Helm 1995, Musik aus dem Netz 1999). Erst tippen, dann zeigt die App,
+  wie es heute aussieht ([`zeitachse/data.ts`](zeitachse/data.ts)).
+- **Zeitkapsel:** eigene Prognosen für 1, 5 oder 10 Jahre verschließen; der
+  Inhalt bleibt bis zum Stichtag verborgen. Danach sagst du, ob sie
+  eingetroffen ist. Richtige Tipps und Kapseln geben Hellseher-Punkte.
+  Kapseln und Tipps reisen mit den Zeitreise-Daten (Google-Drive-Sicherung).
+
 ### Edition „RetroMind – Gaming“ (`/gaming/`)
 
 Die Gaming-Edition (https://retromind-gaming.vercel.app) hat eine eigene
@@ -1157,6 +1184,11 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
+- **Zeitachse mit Gästen teilen:** Zeitkapseln der eingeladenen Gäste
+  (verborgen bis zum Stichtag) und eine gemeinsame Hellseher-Bestenliste;
+  bisher bleibt beides bei jeder Person selbst.
+- **Zeitachse in die neu gestaltete Startseite holen:** die Linie „zurück,
+  jetzt, nach vorn“ als zentrales Element der Zeitreise statt eigener Seite.
 - **„Wie war’s damals?“ weiter ausbauen:** mehr Fragen (besonders für
   „Später“: Hochzeit, Kinder, Umzüge), Fotos zu einem Baustein, die
   Lebensleiste als Seite im ausgedruckten Erinnerungsbuch, und „Vergleiche

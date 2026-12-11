@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Damals dachte man… — RetroMind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0E0F1A',
+        'on-background': '#F2F0EA',
+        'surface': '#181A2B',
+        'on-surface': '#F2F0EA',
+        'surface-elevated': '#202338',
+        'on-surface-elevated': '#F2F0EA',
+        'outline': '#2A2D45',
+        'muted': '#A3A6BF',
+        'primary': '#5EE6D0',
+        'on-primary': '#00201B',
+        'primary-container': '#122C2D',
+        'on-primary-container': '#B5FFF0',
+        'past': '#FFB347',
+        'on-past': '#2A1800',
+        'past-container': '#2B2118',
+        'on-past-container': '#FFDDB6',
+        'future': '#5EE6D0',
+        'on-future': '#00201B',
+        'future-container': '#122C2D',
+        'on-future-container': '#B5FFF0',
+        'speculative': '#B79CFF',
+        'on-speculative': '#22005D',
+        'speculative-container': '#221E3B',
+        'on-speculative-container': '#E9DDFF',
+        'verdict-miss': '#FF8794',
+        'on-verdict-miss': '#40000F',
+        'verdict-miss-container': '#2F1924',
+        'on-verdict-miss-container': '#FFDADB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 400; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- App Shell Header -->
+  <header class="sticky top-0 z-20 bg-background border-b border-outline px-page-margin py-gutter-md">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted">RetroMind</span>
+        <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-background">Damals dachte man…</h1>
+      </div>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-past tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-past-container border border-past">1985 – 2005</span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-md mx-auto px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+    <!-- Score Box -->
+    <section aria-label="Auflösungsstand" class="bg-surface border border-outline rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px] text-past" aria-hidden="true">fact_check</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-muted">Prognosen-Check</span>
+      </div>
+      <span id="score-counter" data-design-text-token="mono-md" class="font-mono text-mono-md text-past tabular-nums">1/3 aufgelöst</span>
+    </section>
+
+    <!-- Prediction Cards -->
+    <section class="flex flex-col gap-gutter-md">
+
+      <!-- Card 1: Revealed -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-past tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-past-container border border-past">1993</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-past-container px-gutter-sm py-gutter-xs rounded-full bg-past-container border border-past">Halb</span>
+        </header>
+
+        <blockquote data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+          „Bald spielen alle Kinder und Erwachsenen täglich mit VR-Helm im Wohnzimmer.“
+        </blockquote>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" disabled class="px-gutter-xs py-gutter-sm rounded-DEFAULT bg-background border border-outline text-muted font-label text-label-sm cursor-default">
+            <span data-design-text-token="label-sm">Eingetroffen</span>
+          </button>
+          <button type="button" disabled class="px-gutter-xs py-gutter-sm rounded-DEFAULT bg-past-container border border-past text-on-past-container font-label text-label-sm cursor-default">
+            <span data-design-text-token="label-sm">Halb</span>
+          </button>
+          <button type="button" disabled class="px-gutter-xs py-gutter-sm rounded-DEFAULT bg-background border border-outline text-muted font-label text-label-sm cursor-default">
+            <span data-design-text-token="label-sm">Daneben</span>
+          </button>
+        </div>
+
+        <footer class="pt-gutter-sm border-t border-outline flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-past">HEUTE:</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted text-pretty">
+            VR-Brillen blieben eine Nische für Enthusiasten – stattdessen wurden Smartphones zur größten Spieleplattform.
+          </p>
+        </footer>
+      </article>
+
+      <!-- Card 2: Unresolved -->
+      <article data-prediction-card data-verdict="Halb" data-verdict-tone="past" data-verdict-text="HEUTE: Homeoffice ist in Wissensberufen fest verankert, doch rund 60 % arbeiten weiterhin regelmäßig im Büro." data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-past tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-past-container border border-past">2001</span>
+          <span data-verdict-badge data-design-text-token="label-sm" class="hidden font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full"></span>
+        </header>
+
+        <blockquote data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+          „Bis 2025 arbeitet niemand mehr im Büro – jeder erledigt alles vom heimischen Terminal.“
+        </blockquote>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-guess="Eingetroffen" class="px-gutter-xs py-gutter-sm rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm hover:border-future hover:text-future transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Eingetroffen</span>
+          </button>
+          <button type="button" data-guess="Halb" class="px-gutter-xs py-gutter-sm rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm hover:border-past hover:text-past transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Halb</span>
+          </button>
+          <button type="button" data-guess="Daneben" class="px-gutter-xs py-gutter-sm rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm hover:border-verdict-miss hover:text-verdict-miss transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Daneben</span>
+          </button>
+        </div>
+
+        <footer data-reveal-footer class="hidden pt-gutter-sm border-t border-outline flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-past">HEUTE:</span>
+          <p data-reveal-copy data-design-text-token="body-sm" class="font-body text-body-sm text-muted text-pretty"></p>
+        </footer>
+      </article>
+
+      <!-- Card 3: Unresolved -->
+      <article data-prediction-card data-verdict="Daneben" data-verdict-tone="miss" data-verdict-text="HEUTE: E-Paper und Apps haben zwar viele Abos übernommen, gedruckte Zeitungen erscheinen aber weiterhin täglich." data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-past tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-past-container border border-past">1988</span>
+          <span data-verdict-badge data-design-text-token="label-sm" class="hidden font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full"></span>
+        </header>
+
+        <blockquote data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+          „In dreißig Jahren ersetzt elektronisches Papier jede gedruckte Tageszeitung.“
+        </blockquote>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-guess="Eingetroffen" class="px-gutter-xs py-gutter-sm rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm hover:border-future hover:text-future transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Eingetroffen</span>
+          </button>
+          <button type="button" data-guess="Halb" class="px-gutter-xs py-gutter-sm rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm hover:border-past hover:text-past transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Halb</span>
+          </button>
+          <button type="button" data-guess="Daneben" class="px-gutter-xs py-gutter-sm rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm hover:border-verdict-miss hover:text-verdict-miss transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Daneben</span>
+          </button>
+        </div>
+
+        <footer data-reveal-footer class="hidden pt-gutter-sm border-t border-outline flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-verdict-miss">HEUTE:</span>
+          <p data-reveal-copy data-design-text-token="body-sm" class="font-body text-body-sm text-muted text-pretty"></p>
+        </footer>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <nav aria-label="Hauptnavigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline">
+    <div class="max-w-md mx-auto grid grid-cols-4 py-gutter-sm">
+      <a href="../damals-dachte-man/DamalsDachteMan.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-past">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Damals</span>
+      </a>
+      <a href="../zeitreise/Zeitreise.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Jetzt</span>
+      </a>
+      <a href="../was-kommt/WasKommt.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Zukunft</span>
+      </a>
+      <a href="../zeitkapsel/Zeitkapsel.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Zeitkapsel</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      let resolvedCount = 1;
+      const scoreEl = document.getElementById('score-counter');
+      document.querySelectorAll('[data-prediction-card]').forEach((card) => {
+        const buttons = card.querySelectorAll('[data-guess]');
+        const badge = card.querySelector('[data-verdict-badge]');
+        const footer = card.querySelector('[data-reveal-footer]');
+        const copyEl = card.querySelector('[data-reveal-copy]');
+        const verdict = card.getAttribute('data-verdict');
+        const tone = card.getAttribute('data-verdict-tone');
+        const text = card.getAttribute('data-verdict-text');
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (card.getAttribute('data-resolved') === 'true') return;
+            card.setAttribute('data-resolved', 'true');
+            resolvedCount += 1;
+            scoreEl.textContent = resolvedCount + '/3 aufgelöst';
+
+            badge.textContent = verdict;
+            badge.classList.remove('hidden');
+            if (tone === 'past') {
+              badge.classList.add('bg-past-container', 'border', 'border-past', 'text-on-past-container');
+            } else if (tone === 'miss') {
+              badge.classList.add('bg-verdict-miss-container', 'border', 'border-verdict-miss', 'text-on-verdict-miss-container');
+            } else {
+              badge.classList.add('bg-future-container', 'border', 'border-future', 'text-on-future-container');
+            }
+
+            copyEl.textContent = text.replace(/^HEUTE:\s*/, '');
+            footer.classList.remove('hidden');
+            footer.classList.add('flex');
+
+            buttons.forEach((b) => {
+              b.disabled = true;
+              if (b === btn) {
+                b.classList.add('border-future', 'text-future');
+              } else {
+                b.classList.add('opacity-50');
+              }
+            });
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
