@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Neu: die Zeitachse – zurück, jetzt, nach vorn** (2026-12-11, PR #PRNUM):
+- **Neu: die Zeitachse – zurück, jetzt, nach vorn** (2026-12-11, PR #372):
   Unter „Zeitachse: was kommt“ in den Steuerelementen (oder direkt unter
   /zeitachse) öffnet sich ein neuer Bereich im dunklen Retro-Zukunfts-Look.
   Eine Linie zeigt die Vergangenheit durchgezogen und die Zukunft gestrichelt,
