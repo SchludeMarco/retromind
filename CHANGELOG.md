@@ -8,7 +8,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 ## Unreleased
 
 - **Die Zeitachse ist jetzt eine eigene App: RetroMind Timetravel**
-  (2026-12-11, PR #PRNUM): Wie RetroMind Gaming hat sie jetzt ihre eigene
+  (2026-12-11, PR #374): Wie RetroMind Gaming hat sie jetzt ihre eigene
   Adresse (retromind-timetravel.vercel.app) und öffnet sich in einem neuen
   Tab, so läuft die Musik hier weiter. Im Fotoalbum-Look hat sie unten einen
   eigenen Bereich „Timetravel“ zwischen „Erinnerungen“ und „Spielhalle“, mit
