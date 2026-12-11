@@ -182,3 +182,10 @@ gebaut oder ausgeliefert.
 - `VerifyGate-fahrkarte.tsx.txt`: die Papier-Fahrkarte mit Name und Geburtstag im dunklen Uhrenzimmer (entfernt am 2026-12-02, Marco: die Zeitreise soll eine durchgehend geführte Eingabe sein; Name und Geburtstag sind jetzt die ersten Fragen des Lebensinterviews, `components/Interview.tsx`, mit derselben Uhr, die zurückdreht). Die CSS-Klassen `.rm-ticket*` in `index.css` stammen von ihr.
 - `LifeQuestions-drei-fragen-und-stubenkarte.tsx.txt`, `lifeWarmup.ts.txt`: die drei Fragen von „Wie war’s damals?“ nach der Fahrkarte und die Fragekarte unter der Stube (gebaut und entfernt am 2026-12-02, PR #339; ersetzt durch das Lebensinterview und seine Karte „Dein Lebensinterview“).
 - `AlbumTrainCard.tsx.txt`: die petrolfarbene Zugfahrt-Karte oben auf der Fotoalbum-Startseite (2026-12-07, PR #361), ersetzt durch den grünen Kasten „Als Nächstes“.
+- `zeitachse/` (`ZeitachseApp.tsx.txt`, `store.ts.txt`, `data.ts.txt`,
+  `zeitachse.css.txt`, `start.tsx.txt`, `main.tsx.txt`, `index.html.txt`):
+  die Zeitachse, die als Ebene über der Stube und unter `/zeitachse` lief
+  (entfernt am 2026-12-11; sie ist jetzt die eigene App RetroMind Timetravel,
+  Repo `SchludeMarco/retromind---timetravel`, dort weiterentwickelt). Die
+  KI-Abfrage dazu (`api/gemini.js` Aktion `timeline`) steht vor PR #374 in der
+  Git-Historie.

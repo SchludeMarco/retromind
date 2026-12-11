@@ -697,45 +697,30 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`lib/theme.ts`](lib/theme.ts)); Farben stehen in [`index.css`](index.css).
   Das gedruckte Erinnerungs-Buch bleibt immer im klassischen Papier-Look.
 
-### Zeitachse (`/zeitachse/`)
+### RetroMind Timetravel (eigene App)
 
-Ein eigener Bereich im dunklen Retro-Zukunfts-Look (Entwurf aus Google
-Stitch, [`docs/stitch/zeitachse/`](docs/stitch/zeitachse/),
-[`zeitachse/ZeitachseApp.tsx`](zeitachse/ZeitachseApp.tsx)). Er öffnet sich
-als Ebene über der Stube, damit die Musik weiterläuft; „Zurück zu RetroMind“
-oder die Zurück-Taste schließen sie. Erreichbar über die dunkle Karte auf der
-Startseite ([`components/ZeitachseTeaser.tsx`](components/ZeitachseTeaser.tsx)),
-das Menü unter „Deine Reise“ und „Zeitachse: was kommt“ in den
-Steuerelementen, jeweils mit „Neu“, bis sie einmal offen war; `/zeitachse`
-zeigt dasselbe als eigene Seite.
+Die Zeitachse „zurück, jetzt, nach vorn“ ist seit 2026-12-11 ein eigenes
+Modul wie die Gaming-Edition, mit eigenem Repo
+([`SchludeMarco/retromind---timetravel`](https://github.com/SchludeMarco/retromind---timetravel))
+und eigener Adresse (https://retromind-timetravel.vercel.app): Gerade
+passiert, Was kommt (steht fest / zeichnet sich ab / was wäre wenn), Damals
+dachte man… und die Zeitkapsel. RetroMind verlinkt sie
+([`lib/timetravelLink.ts`](lib/timetravelLink.ts)) über die eigene Tür
+(`/api/admin?view=pass`), die den Gast mit einem Einmal-Code hinüberreicht;
+die Sprache reist als `?lang=` mit, ein Bereich als `#zukunft` usw. Sie
+öffnet sich in einem neuen Tab, damit hier die Musik weiterläuft.
 
-**Roter Faden:** Beim ersten Besuch eine kurze Einführung in die vier
-Bereiche (danach hinter dem ? oben), in jedem Bereich ein Kasten „So geht’s
-hier“ (beim ersten Mal offen), auf „Jetzt“ der Kasten „Dein nächster Schritt“
-mit dem Stand (Tipps, Kapseln, Punkte), „Neu“ an Meldungen, die man noch
-nicht gesehen hat (Punkt an „Zukunft“ in der Leiste), und nach jedem Knopf
-eine kurze Meldung, was passiert ist.
-
-Vier Bereiche unten in der Leiste:
-
-- **Jetzt:** Eine Linie von 1985 bis 2050, die Vergangenheit durchgezogen in
-  Bernstein, die Zukunft gestrichelt in Türkis. Darunter „Gerade passiert“
-  (die letzten 30 Tage) und wie viele Einträge es bei „Was kommt“ gibt.
-- **Zukunft („Was kommt“):** sortiert nach Sicherheit – „Steht fest“
-  (bestätigte Termine nach heute, mit Kalender-Erinnerung als .ics),
-  „Zeichnet sich ab“ und „Was wäre wenn“ (deutlich als Gedankenspiel
-  markiert). Jede Karte lässt sich in die Zeitkapsel legen. Die Meldungen
-  holt die KI mit der Google-Suche (`api/gemini.js`, Aktion `timeline`); der
-  Server wirft alles heraus, dessen Datum nicht passt, die Quellen stehen
-  darunter. Zwischengespeichert für 6 Stunden, nur auf dem Gerät.
-- **Damals („Damals dachte man…“):** belegte Zukunftserwartungen von damals
-  (Atomauto 1958, Bildtelefon 1964, papierloses Büro 1975, Hoverboard 1989,
-  VR-Helm 1995, Musik aus dem Netz 1999). Erst tippen, dann zeigt die App,
-  wie es heute aussieht ([`zeitachse/data.ts`](zeitachse/data.ts)).
-- **Zeitkapsel:** eigene Prognosen für 1, 5 oder 10 Jahre verschließen; der
-  Inhalt bleibt bis zum Stichtag verborgen. Danach sagst du, ob sie
-  eingetroffen ist. Richtige Tipps und Kapseln geben Hellseher-Punkte.
-  Kapseln und Tipps reisen mit den Zeitreise-Daten (Google-Drive-Sicherung).
+- **Fotoalbum-Look:** eigener Bereich „Timetravel“ in der Leiste unten
+  (zwischen Erinnerungen und Spielhalle, `AlbumTimetravel` in
+  [`components/album/AlbumChrome.tsx`](components/album/AlbumChrome.tsx)) mit
+  Karte und Sprüngen in die vier Bereiche; ein Punkt, bis sie einmal offen
+  war; dazu ein Eintrag im Menü unter „Deine Reise“.
+- **Andere Looks:** die dunkle Karte auf der Startseite
+  ([`components/TimetravelTeaser.tsx`](components/TimetravelTeaser.tsx)) und
+  „RetroMind Timetravel“ in den Steuerelementen, jeweils mit „Neu“.
+- **Gästeliste:** `retromind-timetravel` steht in `APP_IDS`, `APP_ORIGINS`
+  und den App-Namen ([`api/_guests.js`](api/_guests.js)), also in Omni Admin
+  einzeln freigebbar. Die Tür der App braucht dort `APPS_GUEST_SECRET`.
 
 ### Edition „RetroMind – Gaming“ (`/gaming/`)
 
@@ -1197,11 +1182,6 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
-- **Zeitachse mit Gästen teilen:** Zeitkapseln der eingeladenen Gäste
-  (verborgen bis zum Stichtag) und eine gemeinsame Hellseher-Bestenliste;
-  bisher bleibt beides bei jeder Person selbst.
-- **Zeitachse in die neu gestaltete Startseite holen:** die Linie „zurück,
-  jetzt, nach vorn“ als zentrales Element der Zeitreise statt eigener Seite.
 - **„Wie war’s damals?“ weiter ausbauen:** mehr Fragen (besonders für
   „Später“: Hochzeit, Kinder, Umzüge), Fotos zu einem Baustein, die
   Lebensleiste als Seite im ausgedruckten Erinnerungsbuch, und „Vergleiche
