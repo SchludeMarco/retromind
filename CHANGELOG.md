@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Zeitachse: Musik läuft weiter, und die App erklärt sich** (2026-12-11, PR #PRNUM):
+- **Zeitachse: Musik läuft weiter, und die App erklärt sich** (2026-12-11, PR #373):
   Die Zeitachse öffnet sich jetzt direkt über der Stube statt als eigene
   Seite, deshalb bricht die Musik nicht mehr ab; „Zurück zu RetroMind“ oder
   die Zurück-Taste des Handys bringen dich wieder genau dorthin. Du findest
