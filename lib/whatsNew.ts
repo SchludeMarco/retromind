@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Neu: die Zeitachse – zurück, jetzt, nach vorn': {
+    title: 'New: the time line – back, now, forward',
+    text: 'Under “Time line: what’s coming” in the controls (or straight at /zeitachse) a new area opens in a dark retro-future look. One line shows the past solid and the future dashed, because it is still open. “Just happened” shows what really went on in the last 30 days, and “What’s coming” sorts the future by how certain it is: “Confirmed” (confirmed dates, as a calendar reminder if you like), “Emerging” and “What if”. The AI finds the news with Google Search, and the sources are listed below. In “Back then they thought…” you guess whether old predictions such as the picture phone or the nuclear car came true. In the time capsule you seal your own predictions for 1, 5 or 10 years; only then can they be opened again. Right guesses earn fortune-teller points.',
+  },
   '„Als Nächstes“ verrät, was morgen kommt': {
     title: '“Next” tells you what tomorrow brings',
     text: 'Once everything for today is done, the line under “Everything done for today.” now also says what is waiting tomorrow, for example “Tomorrow: door 10 of your Advent calendar and a new question of the day.” After December 24 it only mentions the new question of the day.',

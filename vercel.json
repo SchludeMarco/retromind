@@ -9,6 +9,10 @@
       "destination": "/gaming/index.html"
     },
     {
+      "source": "/zeitachse",
+      "destination": "/zeitachse/index.html"
+    },
+    {
       "source": "/admin",
       "destination": "/admin/index.html"
     },

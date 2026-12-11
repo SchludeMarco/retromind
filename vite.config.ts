@@ -79,12 +79,14 @@ export default defineConfig({
     },
   },
   build: {
-    // Three pages: the RetroMind journey at /, the Gaming edition at /gaming/
-    // and the admin area (usage numbers, only for Marco) at /admin/.
+    // Four pages: the RetroMind journey at /, the Gaming edition at /gaming/,
+    // the Zeitachse (back, now, forward) at /zeitachse/ and the admin area
+    // (usage numbers, only for Marco) at /admin/.
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
         gaming: path.resolve(__dirname, 'gaming/index.html'),
+        zeitachse: path.resolve(__dirname, 'zeitachse/index.html'),
         admin: path.resolve(__dirname, 'admin/index.html'),
       },
     },

@@ -7,6 +7,20 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Neu: die Zeitachse – zurück, jetzt, nach vorn** (2026-12-11, PR #372):
+  Unter „Zeitachse: was kommt“ in den Steuerelementen (oder direkt unter
+  /zeitachse) öffnet sich ein neuer Bereich im dunklen Retro-Zukunfts-Look.
+  Eine Linie zeigt die Vergangenheit durchgezogen und die Zukunft gestrichelt,
+  weil sie noch offen ist. „Gerade passiert“ zeigt, was in den letzten 30
+  Tagen wirklich los war, und „Was kommt“ sortiert die Zukunft danach, wie
+  sicher sie ist: „Steht fest“ (bestätigte Termine, auf Wunsch als
+  Kalender-Erinnerung), „Zeichnet sich ab“ und „Was wäre wenn“. Die Meldungen
+  sucht die KI mit der Google-Suche, die Quellen stehen darunter. Bei
+  „Damals dachte man…“ tippst du, ob alte Vorhersagen wie das Bildtelefon
+  oder das Atomauto eingetroffen sind. In der Zeitkapsel verschließt du eigene
+  Prognosen für 1, 5 oder 10 Jahre; erst dann lassen sie sich wieder öffnen.
+  Für richtige Tipps gibt es Hellseher-Punkte.
+
 - **„Als Nächstes“ verrät, was morgen kommt** (2026-12-09, PR #371):
   Ist für heute alles erledigt, steht unter „Für heute ist alles erledigt.“
   jetzt auch, was dich morgen erwartet, zum Beispiel „Morgen: Tür 10 im

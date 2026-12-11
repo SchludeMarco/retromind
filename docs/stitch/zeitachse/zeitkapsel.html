@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeitkapsel — RetroMind</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0E0F1A',
+        'on-background': '#F2F0EA',
+        'surface': '#181A2B',
+        'on-surface': '#F2F0EA',
+        'surface-elevated': '#202338',
+        'on-surface-elevated': '#F2F0EA',
+        'outline': '#2A2D45',
+        'muted': '#A3A6BF',
+        'primary': '#5EE6D0',
+        'on-primary': '#00201B',
+        'primary-container': '#122C2D',
+        'on-primary-container': '#B5FFF0',
+        'past': '#FFB347',
+        'on-past': '#2A1800',
+        'past-container': '#2B2118',
+        'on-past-container': '#FFDDB6',
+        'future': '#5EE6D0',
+        'on-future': '#00201B',
+        'future-container': '#122C2D',
+        'on-future-container': '#B5FFF0',
+        'speculative': '#B79CFF',
+        'on-speculative': '#22005D',
+        'speculative-container': '#221E3B',
+        'on-speculative-container': '#E9DDFF',
+        'verdict-miss': '#FF8794',
+        'on-verdict-miss': '#40000F',
+        'verdict-miss-container': '#2F1924',
+        'on-verdict-miss-container': '#FFDADB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 400; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- App Shell Header -->
+  <header class="sticky top-0 z-20 bg-background border-b border-outline px-page-margin py-gutter-md">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted">RetroMind</span>
+        <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-background">Zeitkapsel</h1>
+      </div>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline">1 aktiv</span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-md mx-auto px-page-margin pt-gutter-lg pb-32 flex flex-col gap-section">
+
+    <!-- Input Card -->
+    <section aria-label="Neue Vorhersage verschließen" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Ich sage voraus, dass …</span>
+        <textarea id="capsule-input" rows="3" placeholder="z. B. niemand mehr ein separates Ladekabel besitzt" class="w-full px-gutter-md py-gutter-md rounded-DEFAULT bg-background border border-outline text-on-surface placeholder:text-muted font-body text-body-md focus:border-future focus:ring-1 focus:ring-future focus:outline-none resize-none"></textarea>
+      </label>
+
+      <!-- Horizon Pills -->
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Öffnungszeitpunkt">
+        <button type="button" data-horizon-pill aria-pressed="false" class="px-gutter-md py-gutter-sm rounded-full bg-surface-elevated border border-outline text-on-surface font-mono text-mono-sm tabular-nums hover:border-future transition-colors duration-state-change">
+          <span data-design-text-token="mono-sm">in 1 Jahr</span>
+        </button>
+        <button type="button" data-horizon-pill aria-pressed="true" class="px-gutter-md py-gutter-sm rounded-full bg-future-container border border-future text-on-future-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change">
+          <span data-design-text-token="mono-sm">in 5 Jahren</span>
+        </button>
+        <button type="button" data-horizon-pill aria-pressed="false" class="px-gutter-md py-gutter-sm rounded-full bg-surface-elevated border border-outline text-on-surface font-mono text-mono-sm tabular-nums hover:border-future transition-colors duration-state-change">
+          <span data-design-text-token="mono-sm">in 10 Jahren</span>
+        </button>
+      </div>
+
+      <!-- Big Cyan CTA -->
+      <!-- COMPONENT: button-primary -->
+      <button id="seal-button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-lg">Kapsel verschließen</span>
+      </button>
+    </section>
+
+    <!-- List: Verschlossene Kapseln -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Verschlossene Kapseln</h2>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted">Versiegelt</span>
+      </div>
+
+      <div id="capsule-list" class="flex flex-col gap-gutter-sm">
+        <article class="bg-surface border border-outline rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-DEFAULT bg-surface-elevated border border-outline flex items-center justify-center shrink-0 text-muted">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Du</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted tabular-nums">Inhalt verborgen bis 11.12.2031</span>
+            </div>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-future tabular-nums shrink-0">noch 5 J</span>
+        </article>
+
+        <button type="button" class="w-full text-left bg-surface border border-dashed border-outline rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-future transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-DEFAULT bg-surface-elevated border border-outline flex items-center justify-center shrink-0 text-future">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Gäste einladen</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted text-pretty">Eingeladene Gäste und ihre Kapseln erscheinen hier</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-muted shrink-0" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Amber Card: Hellseher-Bestenliste -->
+    <section aria-label="Hellseher-Bestenliste" class="bg-past-container border border-past rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-past" aria-hidden="true">leaderboard</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-past-container">Hellseher-Bestenliste</h2>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-past tabular-nums">Offen</span>
+      </header>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-past-container text-pretty">
+        Noch keine aufgelösten Kapseln. Sobald du und deine eingeladenen Gäste erste Kapseln öffnen, zählen hier eure echten Punkte.
+      </p>
+
+      <div class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-past-container">Du (Gastgeber)</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-past tabular-nums">0 Pkt</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <nav aria-label="Hauptnavigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline">
+    <div class="max-w-md mx-auto grid grid-cols-4 py-gutter-sm">
+      <a href="../damals-dachte-man/DamalsDachteMan.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Damals</span>
+      </a>
+      <a href="../zeitreise/Zeitreise.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Jetzt</span>
+      </a>
+      <a href="../was-kommt/WasKommt.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Zukunft</span>
+      </a>
+      <a href="../zeitkapsel/Zeitkapsel.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-future">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Zeitkapsel</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const pills = document.querySelectorAll('[data-horizon-pill]');
+      let selectedHorizon = 'in 5 Jahren';
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          selectedHorizon = pill.textContent.trim();
+          pills.forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+            p.classList.toggle('bg-future-container', active);
+            p.classList.toggle('border-future', active);
+            p.classList.toggle('text-on-future-container', active);
+            p.classList.toggle('bg-surface-elevated', !active);
+            p.classList.toggle('border-outline', !active);
+            p.classList.toggle('text-on-surface', !active);
+          });
+        });
+      });
+
+      const sealBtn = document.getElementById('seal-button');
+      const input = document.getElementById('capsule-input');
+      const list = document.getElementById('capsule-list');
+      sealBtn.addEventListener('click', () => {
+        if (!input.value.trim()) {
+          input.focus();
+          return;
+        }
+        const yearsMap = { 'in 1 Jahr': 1, 'in 5 Jahren': 5, 'in 10 Jahren': 10 };
+        const addYears = yearsMap[selectedHorizon] || 5;
+        const targetYear = 2026 + addYears;
+        const card = document.createElement('article');
+        card.className = 'bg-surface border border-future rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md';
+        card.innerHTML =
+          '<div class="flex items-center gap-gutter-md min-w-0">' +
+          '<div class="w-10 h-10 rounded-DEFAULT bg-future-container border border-future flex items-center justify-center shrink-0 text-future">' +
+          '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>' +
+          '</div>' +
+          '<div class="flex flex-col gap-gutter-xs min-w-0">' +
+          '<h3 class="font-title text-title-sm text-on-surface">Du</h3>' +
+          '<span class="font-mono text-mono-sm text-muted tabular-nums">Inhalt verborgen bis 11.12.' + targetYear + '</span>' +
+          '</div>' +
+          '</div>' +
+          '<span class="font-mono text-mono-sm text-future tabular-nums shrink-0">noch ' + addYears + ' J</span>';
+        list.prepend(card);
+        input.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>

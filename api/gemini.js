@@ -481,6 +481,67 @@ export default async function handler(req, res) {
         return res.status(200).json({ items });
       }
 
+      case "timeline": {
+        // The Zeitachse (zeitachse/, Marco 2026-12-11: "mit einem Auge immer
+        // sehen kann: was könnte kommen, was ist vor kurzem gekommen").
+        // Grounded in Google Search so "just happened" and "confirmed" are
+        // real; the server drops anything whose date doesn't fit, so nothing
+        // that already happened shows up under "what's coming".
+        const today = new Date().toISOString().slice(0, 10);
+        const prompt = de
+          ? `Heute ist der ${today}. Recherchiere im Web und stelle eine Zeitachse für eine Zeitreise-App zusammen, ` +
+          `bunt gemischt aus Technik, Raumfahrt, Wissenschaft, Kultur, Videospielen und Alltag. Antworte NUR mit JSON in genau dieser Form:\n` +
+          `{"recent":[{"date":"JJJJ-MM-TT","topic":"…","title":"…","note":"…"}],"upcoming":[{"stage":"fixed|trend|whatif","when":"…","date":"JJJJ-MM-TT oder leer","topic":"…","title":"…","note":"…"}]}\n` +
+          `"recent": 4 Dinge, die in den letzten 30 Tagen wirklich passiert sind, mit echtem Datum. ` +
+          `"upcoming": 4 mit stage "fixed" (offiziell bestätigte Termine NACH heute, mit Datum), ` +
+          `4 mit stage "trend" (Entwicklungen, die sich klar abzeichnen, "when" grob wie "ab 2027" oder "nächste Jahre", date leer) und ` +
+          `3 mit stage "whatif" (deutlich als Gedankenspiel erkennbare Zukunftsszenarien, "when" wie "in 20 Jahren?", date leer). ` +
+          `Bei "fixed" ist "when" das Datum lesbar (z. B. "02.08.2027"). title höchstens 70 Zeichen, note ein Satz bis 140 Zeichen, topic ein Wort. ` +
+          `Für recent, fixed und trend nur Belegtes aus deinen Quellen, nichts erfinden.`
+          : `Today is ${today}. Research the web and put together a timeline for a time-travel app, ` +
+          `mixed across technology, space, science, culture, video games and everyday life. Reply ONLY with JSON in exactly this shape:\n` +
+          `{"recent":[{"date":"YYYY-MM-DD","topic":"…","title":"…","note":"…"}],"upcoming":[{"stage":"fixed|trend|whatif","when":"…","date":"YYYY-MM-DD or empty","topic":"…","title":"…","note":"…"}]}\n` +
+          `"recent": 4 things that really happened in the last 30 days, with their real date. ` +
+          `"upcoming": 4 with stage "fixed" (officially confirmed dates AFTER today, with date), ` +
+          `4 with stage "trend" (developments that are clearly emerging, "when" rough like "from 2027" or "next few years", date empty) and ` +
+          `3 with stage "whatif" (future scenarios clearly recognizable as thought experiments, "when" like "in 20 years?", date empty). ` +
+          `For "fixed", "when" is the date in readable form (e.g. "Aug 2, 2027"). title at most 70 characters, note one sentence up to 140 characters, topic one word. ` +
+          `In American English. For recent, fixed and trend only what your sources back up; make nothing up.`;
+        const r = await generate(ai, {
+          model: MODELS.chat,
+          contents: prompt,
+          config: { tools: [{ googleSearch: {} }] },
+        });
+        const { text, sources } = grounded(r);
+        let data = {};
+        try {
+          const raw = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+          data = JSON.parse(raw);
+        } catch {
+          data = {};
+        }
+        const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d || ""));
+        const monthAgo = new Date(Date.now() - 31 * 86400000).toISOString().slice(0, 10);
+        const item = (i) => ({
+          date: isDate(i.date) ? i.date : "",
+          when: clip(i.when, 40),
+          topic: clip(i.topic, 24),
+          title: clip(i.title, 90),
+          note: clip(i.note, 180),
+        });
+        const recent = (Array.isArray(data.recent) ? data.recent : [])
+          .filter((i) => i?.title && isDate(i.date) && i.date >= monthAgo && i.date <= today)
+          .map(item)
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, 6);
+        const upcoming = (Array.isArray(data.upcoming) ? data.upcoming : [])
+          .filter((i) => i?.title && ["fixed", "trend", "whatif"].includes(i.stage))
+          .filter((i) => i.stage !== "fixed" || (isDate(i.date) && i.date > today))
+          .map((i) => ({ ...item(i), stage: i.stage }))
+          .slice(0, 15);
+        return res.status(200).json({ today, recent, upcoming, sources });
+      }
+
       case "veoStart": {
         const { prompt, imageBase64, mimeType } = payload;
         const operation = await ai.models.generateVideos({
