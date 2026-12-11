@@ -170,13 +170,15 @@ export const AlbumTimetravel: React.FC = () => {
         <h2 className="rm-album-title">Timetravel</h2>
       </div>
       <a {...link()} className="rm-album-tt-card">
-        <span className="rm-album-tt-line" aria-hidden="true">
-          <span className="rm-album-tt-past" />
-          <span className="rm-album-tt-dot" />
-          <span className="rm-album-tt-future" />
+        <span className="flex items-center gap-4">
+          <img src="/timetravel-logo.webp" alt="RetroMind Timetravel" width={240} height={284} className="rm-album-tt-logo" />
+          <span className="rm-album-tt-line flex-1" aria-hidden="true">
+            <span className="rm-album-tt-past" />
+            <span className="rm-album-tt-dot" />
+            <span className="rm-album-tt-future" />
+          </span>
         </span>
         <span className="flex flex-col gap-2">
-          <span className="rm-album-tt-name">RetroMind Timetravel</span>
           <span className="text-base leading-snug text-[#c9cbe0]">
             {tr(
               'What just happened, what’s coming, and were the predictions of back then right? Your own predictions go into a time capsule.',

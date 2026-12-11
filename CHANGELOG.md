@@ -18,7 +18,9 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
   der Eintrag im Menü und in den Steuerelementen. Hinein kommen dieselben
   Gäste wie hier, ohne neue Anmeldung; in Omni Admin lässt sich die App für
   einzelne Gäste freigeben. Was du in der eingebauten Zeitachse getippt oder
-  in Kapseln gelegt hast, bleibt dort nicht erhalten.
+  in Kapseln gelegt hast, bleibt dort nicht erhalten. Timetravel hat ein
+  eigenes Pixel-Logo im RetroMind-Stil: die Glühbirne mit Gehirn auf einer
+  Sanduhr.
 
 - **Zeitachse: Musik läuft weiter, und die App erklärt sich** (2026-12-11, PR #373):
   Die Zeitachse öffnet sich jetzt direkt über der Stube statt als eigene

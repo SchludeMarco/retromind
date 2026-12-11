@@ -10,11 +10,7 @@ import { markTimetravelOpened, timetravelHref, timetravelOpened } from '../lib/t
 
 export const TimetravelTeaser: React.FC = () => (
   <a href={timetravelHref()} target="_blank" rel="noopener" className="rm-za-teaser no-underline" onClick={markTimetravelOpened}>
-    <span className="rm-za-teaser-line" aria-hidden="true">
-      <span className="rm-za-teaser-past" />
-      <span className="rm-za-teaser-dot" />
-      <span className="rm-za-teaser-future" />
-    </span>
+    <img src="/timetravel-icon.webp" alt="" width={48} height={48} className="rm-za-teaser-icon" />
     <span className="rm-za-teaser-text">
       <span className="rm-za-teaser-kicker">
         {!timetravelOpened() && <span className="rm-za-teaser-new">{tr('New', 'Neu')}</span>}

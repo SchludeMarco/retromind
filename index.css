@@ -4309,3 +4309,5 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-album-tt-dot { position: absolute; left: calc(62% - 9px); top: 1px; width: 18px; height: 18px; border-radius: 50%; background: #5ee6d0; box-shadow: 0 0 0 5px rgba(94, 230, 208, 0.18); }
 .rm-album-tt-name { font: 700 1.5rem 'Space Grotesk', 'Fraunces', sans-serif; color: #5ee6d0; }
 .rm-album-tt-cta { align-self: flex-start; padding: 0.7rem 1.1rem; border-radius: 0.75rem; background: #5ee6d0; color: #00201b; font-weight: 700; }
+.rm-album-tt-logo { width: 96px; height: auto; flex: none; }
+.rm-za-teaser-icon { flex: none; width: 48px; height: 48px; border-radius: 12px; }
