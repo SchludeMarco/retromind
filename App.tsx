@@ -41,7 +41,8 @@ import { lazyLoad } from './lib/lazyLoad';
 import { dailyMemoryId } from './lib/dailyQuestion';
 import { useAlbum, useWarmChrome } from './lib/theme';
 import { WarmTopBar } from './components/WarmChrome';
-import { AlbumHeader, AlbumTabBar, AlbumArcade, type AlbumTab } from './components/album/AlbumChrome';
+import { AlbumHeader, AlbumTabBar, AlbumArcade, AlbumTimetravel, type AlbumTab } from './components/album/AlbumChrome';
+import { openTimetravel } from './lib/timetravelLink';
 import { AlbumMemories } from './components/album/AlbumMemories';
 import { AlbumMenu } from './components/album/AlbumMenu';
 import {
@@ -81,8 +82,6 @@ const Interview = lazyLoad(() => import('./components/Interview').then((m) => m.
 const NextStep = lazyLoad(() => import('./components/Interview').then((m) => m.NextStep));
 const LifeQuiz = lazyLoad(() => import('./components/LifeQuestions').then((m) => m.LifeQuiz));
 const LifeLine = lazyLoad(() => import('./components/LifeQuestions').then((m) => m.LifeLine));
-// The Zeitachse (zeitachse/, 2026-12-11) opens as a layer, so the music keeps playing.
-const ZeitachseApp = lazyLoad(() => import('./zeitachse/ZeitachseApp').then((m) => m.ZeitachseApp));
 
 const PAGE_KEY = 'retromind.page';
 type OpenPage = { phase: AppPhase; splashDone: boolean };
@@ -182,7 +181,6 @@ const App: React.FC = () => {
   const freshArrivalRef = useRef(false);
   const [lifeQuiz, setLifeQuiz] = useState<string | true | null>(null);
   const [lifeLineOpen, setLifeLineOpen] = useState(false);
-  const [zeitachseOpen, setZeitachseOpen] = useState(false);
   // The open "Sparte" on the Explore stop, lifted here so the journey bar
   // can show it as a breadcrumb ("Explore › Music").
   const [exploreSparte, setExploreSparte] = useState<Sparte | null>(null);
@@ -1027,7 +1025,7 @@ const App: React.FC = () => {
           onFeedback={() => { playSFX('click'); setAlbumMenuOpen(false); setIsFeedbackOpen(true); }}
           onTimetable={verified ? () => { setAlbumMenuOpen(false); openInterview('overview'); } : undefined}
           onLifeLine={verified ? () => { playSFX('click'); setAlbumMenuOpen(false); setLifeLineOpen(true); } : undefined}
-          onZeitachse={verified ? () => { playSFX('click'); setAlbumMenuOpen(false); setZeitachseOpen(true); } : undefined}
+          onTimetravel={verified ? () => { playSFX('click'); setAlbumMenuOpen(false); openTimetravel(); } : undefined}
           onGuestChat={verified ? () => { playSFX('click'); setAlbumMenuOpen(false); setIsHelpOpen(false); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
           chatNews={chatUnread}
           onAllSettings={() => { playSFX('click'); setAlbumMenuOpen(false); setIsSettingsOpen(true); }}
@@ -1081,7 +1079,6 @@ const App: React.FC = () => {
               onFeedback={() => { playSFX('click'); setIsSettingsOpen(false); setIsFeedbackOpen(true); }}
               onOpenGuestChat={verified ? () => { playSFX('click'); setIsSettingsOpen(false); setIsHelpOpen(false); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
               onOpenLifeLine={verified && !showSplash ? () => { playSFX('click'); setIsSettingsOpen(false); setLifeLineOpen(true); } : undefined}
-              onOpenZeitachse={verified && !showSplash ? () => { playSFX('click'); setIsSettingsOpen(false); setZeitachseOpen(true); } : undefined}
               onOpenInterview={verified && !showSplash ? () => openInterview('overview') : undefined}
               onOpenHelp={() => { playSFX('click'); setIsSettingsOpen(false); setIsChatOpen(false); setIsGuestChatOpen(false); setIsHelpOpen(true); }}
               guestChatNews={chatUnread}
@@ -1114,13 +1111,6 @@ const App: React.FC = () => {
             onTravel={(y) => travelToYear(y)}
             onOpenLine={() => setLifeLineOpen(true)}
           />
-        </Suspense>
-      )}
-      {verified && zeitachseOpen && (
-        <Suspense fallback={null}>
-          <div className="za-layer">
-            <ZeitachseApp embedded onClose={() => { playSFX('click'); setZeitachseOpen(false); }} />
-          </div>
         </Suspense>
       )}
       {verified && lifeLineOpen && (
@@ -1219,6 +1209,7 @@ const App: React.FC = () => {
           {phase !== 'intro' && <StationCorner phase={phase} warm={warm} />}
 
           {albumHome && albumTab === 'arcade' && <AlbumArcade />}
+          {albumHome && albumTab === 'timetravel' && <AlbumTimetravel />}
           {albumHome && albumTab === 'memories' && (
             <AlbumMemories
               memories={memories}
@@ -1227,7 +1218,7 @@ const App: React.FC = () => {
               onOpenTrain={() => openInterview('next')}
             />
           )}
-          {phase === 'intro' && !(albumHome && (albumTab === 'arcade' || albumTab === 'memories')) && (
+          {phase === 'intro' && !(albumHome && (albumTab === 'arcade' || albumTab === 'memories' || albumTab === 'timetravel')) && (
             <IntroPhase
               yearCard={<YearWelcome year={travelYear} travel={travel} onPlayingChange={handleYearVideo} />}
               travelYear={travelYear}
@@ -1249,7 +1240,7 @@ const App: React.FC = () => {
               onSaveMemory={upsertMemory}
               onTravelYear={(y) => { playSFX('click'); travelToYear(y); }}
               onOpenLifeLine={() => { playSFX('click'); setLifeLineOpen(true); }}
-              onOpenZeitachse={verified && !showSplash ? () => { playSFX('click'); setZeitachseOpen(true); } : undefined}
+              showTimetravel={verified && !showSplash}
               travel={{
                 value: destinationDate,
                 chosen: isTravelDate(travelDate),

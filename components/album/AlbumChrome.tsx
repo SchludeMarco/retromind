@@ -2,13 +2,15 @@ import React from 'react';
 import { tr, getLang } from '../../lib/i18n';
 import { AdventCorner } from '../AdventCorner';
 import { gamingHref } from '../../lib/gamingLink';
+import { markTimetravelOpened, timetravelHref, timetravelOpened, type TimetravelArea } from '../../lib/timetravelLink';
 
 // The photo album look's frame (Marco, 2026-12-06, the new surface he chose
 // from the design canvas): a greeting with the menu "M" on top, four areas in
-// a bar at the bottom (Zuhause, Zugfahrt, Erinnerungen, Spielhalle). Shown on
+// a bar at the bottom (Zuhause, Zugfahrt, Erinnerungen, Timetravel,
+// Spielhalle; Timetravel since 2026-12-11). Shown on
 // the home page of the design "Fotoalbum" (lib/theme.ts useAlbum).
 
-export type AlbumTab = 'home' | 'train' | 'memories' | 'arcade';
+export type AlbumTab = 'home' | 'train' | 'memories' | 'timetravel' | 'arcade';
 
 const greeting = () => {
   const h = new Date().getHours();
@@ -58,6 +60,7 @@ const ICONS: Record<AlbumTab, React.ReactNode> = {
   home: <path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" />,
   train: <path d="M7 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 11h14M8 17l-2 4M16 17l2 4" />,
   memories: <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 7h6" />,
+  timetravel: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
   arcade: <path d="M8 8h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 8zM8 11v4M6 13h4M15.5 12h.01M17.5 14h.01" />,
 };
 
@@ -66,6 +69,7 @@ export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => v
     { id: 'home', label: tr('Home', 'Zuhause') },
     { id: 'train', label: tr('Train ride', 'Zugfahrt') },
     { id: 'memories', label: tr('Memories', 'Erinnerungen') },
+    { id: 'timetravel', label: 'Timetravel' },
     { id: 'arcade', label: tr('Arcade', 'Spielhalle') },
   ];
   return (
@@ -82,6 +86,7 @@ export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => v
             {ICONS[t.id]}
           </svg>
           {t.label}
+          {t.id === 'timetravel' && !timetravelOpened() && <span className="rm-album-tab-dot" aria-label={tr('new', 'neu')} />}
         </button>
       ))}
     </nav>
@@ -137,6 +142,66 @@ export const AlbumArcade: React.FC = () => {
         <Row href={href} tint="#f7e3b5" icon={<path d="M13 2L4 14h7l-1 8 9-12h-7z" />} label={tr('Daily challenge', 'Tages-Challenge')} note={tr('new every day', 'jeden Tag neu')} />
         <Row href={href} tint="#f4d5c6" icon={<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" />} label={tr('Boss of the week', 'Endgegner der Woche')} note={tr('new every Monday', 'jeden Montag neu')} />
         <Row href={href} tint="#dce7e5" icon={<path d="M3 8h18v13H3zM12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1" />} label={tr('Advent calendar', 'Adventskalender')} note={adventNote()} />
+      </div>
+    </div>
+  );
+};
+
+/** The area "Timetravel" (Marco, 2026-12-11): the doorway to RetroMind
+ *  Timetravel, its own app like Gaming. It opens in a new tab, so the music
+ *  here keeps playing; the four rows jump straight into its areas. */
+export const AlbumTimetravel: React.FC = () => {
+  const link = (area?: TimetravelArea) => ({
+    href: timetravelHref(area),
+    target: '_blank',
+    rel: 'noopener',
+    onClick: markTimetravelOpened,
+  });
+  const rows: { area: TimetravelArea; tint: string; icon: React.ReactNode; label: string; note: string }[] = [
+    { area: 'zukunft', tint: '#cdeee8', icon: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />, label: tr('What’s coming', 'Was kommt'), note: tr('confirmed, emerging, what if', 'steht fest, zeichnet sich ab, was wäre wenn') },
+    { area: 'jetzt', tint: '#dce7e5', icon: <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2" />, label: tr('Just happened', 'Gerade passiert'), note: tr('the last 30 days', 'die letzten 30 Tage') },
+    { area: 'damals', tint: '#f7e3b5', icon: <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 8v4l3 2" />, label: tr('Back then they thought…', 'Damals dachte man…'), note: tr('guess and earn points', 'raten und Punkte sammeln') },
+    { area: 'kapsel', tint: '#e5dcf5', icon: <path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3" />, label: tr('Time capsule', 'Zeitkapsel'), note: tr('your own predictions', 'deine eigenen Prognosen') },
+  ];
+  return (
+    <div className="space-y-4 animate-fadeIn">
+      <div>
+        <p className="rm-album-kicker">{tr('Back, now, forward', 'Zurück, jetzt, nach vorn')}</p>
+        <h2 className="rm-album-title">Timetravel</h2>
+      </div>
+      <a {...link()} className="rm-album-tt-card">
+        <span className="rm-album-tt-line" aria-hidden="true">
+          <span className="rm-album-tt-past" />
+          <span className="rm-album-tt-dot" />
+          <span className="rm-album-tt-future" />
+        </span>
+        <span className="flex flex-col gap-2">
+          <span className="rm-album-tt-name">RetroMind Timetravel</span>
+          <span className="text-base leading-snug text-[#c9cbe0]">
+            {tr(
+              'What just happened, what’s coming, and were the predictions of back then right? Your own predictions go into a time capsule.',
+              'Was ist gerade passiert, was kommt, und lagen die Vorhersagen von damals richtig? Deine eigenen Prognosen kommen in eine Zeitkapsel.'
+            )}
+          </span>
+        </span>
+        <span className="rm-album-tt-cta">{tr('Open Timetravel', 'Timetravel öffnen')} ›</span>
+        <span className="text-sm text-[#a3a6bf]">{tr('Opens in a new tab; the music here keeps playing.', 'Öffnet sich in einem neuen Tab, die Musik hier läuft weiter.')}</span>
+      </a>
+      <div className="rm-album-card !p-0 overflow-hidden">
+        {rows.map((r) => (
+          <a key={r.area} {...link(r.area)} className="rm-album-row">
+            <span className="rm-album-row-icon" style={{ background: r.tint }} aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                {r.icon}
+              </svg>
+            </span>
+            <span className="flex-1 min-w-0 flex flex-col">
+              <span className="font-bold">{r.label}</span>
+              <span className="text-sm text-retro-brown">{r.note}</span>
+            </span>
+            <span className="text-retro-brown" aria-hidden="true">›</span>
+          </a>
+        ))}
       </div>
     </div>
   );

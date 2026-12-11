@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Zeitachse ist jetzt eine eigene App: RetroMind Timetravel': {
+    title: 'The time line is now an app of its own: RetroMind Timetravel',
+    text: 'Like RetroMind Gaming it now has its own address (retromind-timetravel.vercel.app) and opens in a new tab, so the music here keeps playing. In the photo album look it has its own area “Timetravel” at the bottom, between “Memories” and “Arcade”, with a dot until you have opened it once; from there you jump straight to “What’s coming”, “Just happened”, “Back then they thought…” or the time capsule. In the other looks the card is on the start page, plus the entry in the menu and in the controls. The same guests as here get in, without signing in again; in Omni Admin the app can be enabled for single guests. What you guessed or put in capsules in the built-in time line does not carry over.',
+  },
   'Zeitachse: Musik läuft weiter, und die App erklärt sich': {
     title: 'Time line: the music keeps playing, and it explains itself',
     text: 'The time line now opens right over the living room instead of as a page of its own, so the music no longer stops; “Back to RetroMind” or your phone’s back button take you straight back. You find it on the start page as a dark card “Time line: what just happened, what’s coming?” and in the menu (your initial at the top right) under “Your journey”, both marked “New” until you have opened it once. On your first visit a short introduction explains the four areas (later again behind the ? at the top). Every area has a “How it works here” box, the start area shows “Your next step” with where you stand (guesses, capsules, points), new news are marked “New”, and after every button a short note says what happened. When the AI has used up its quota, it now says so, and that “Back then” and the time capsule still work.',

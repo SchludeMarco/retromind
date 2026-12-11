@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Zeitachse ist jetzt eine eigene App: RetroMind Timetravel**
+  (2026-12-11, PR #PRNUM): Wie RetroMind Gaming hat sie jetzt ihre eigene
+  Adresse (retromind-timetravel.vercel.app) und öffnet sich in einem neuen
+  Tab, so läuft die Musik hier weiter. Im Fotoalbum-Look hat sie unten einen
+  eigenen Bereich „Timetravel“ zwischen „Erinnerungen“ und „Spielhalle“, mit
+  einem Punkt, bis du sie einmal geöffnet hast; von dort springst du direkt
+  zu „Was kommt“, „Gerade passiert“, „Damals dachte man…“ oder zur
+  Zeitkapsel. In den anderen Looks steht die Karte auf der Startseite, dazu
+  der Eintrag im Menü und in den Steuerelementen. Hinein kommen dieselben
+  Gäste wie hier, ohne neue Anmeldung; in Omni Admin lässt sich die App für
+  einzelne Gäste freigeben. Was du in der eingebauten Zeitachse getippt oder
+  in Kapseln gelegt hast, bleibt dort nicht erhalten.
+
 - **Zeitachse: Musik läuft weiter, und die App erklärt sich** (2026-12-11, PR #373):
   Die Zeitachse öffnet sich jetzt direkt über der Stube statt als eigene
   Seite, deshalb bricht die Musik nicht mehr ab; „Zurück zu RetroMind“ oder

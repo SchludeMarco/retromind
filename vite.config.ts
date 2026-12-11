@@ -79,14 +79,13 @@ export default defineConfig({
     },
   },
   build: {
-    // Four pages: the RetroMind journey at /, the Gaming edition at /gaming/,
-    // the Zeitachse (back, now, forward) at /zeitachse/ and the admin area
-    // (usage numbers, only for Marco) at /admin/.
+    // Three pages: the RetroMind journey at /, the Gaming edition at /gaming/
+    // and the admin area (usage numbers, only for Marco) at /admin/.
+    // (The Zeitachse is its own app since 2026-12-11: RetroMind Timetravel.)
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
         gaming: path.resolve(__dirname, 'gaming/index.html'),
-        zeitachse: path.resolve(__dirname, 'zeitachse/index.html'),
         admin: path.resolve(__dirname, 'admin/index.html'),
       },
     },
