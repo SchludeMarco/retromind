@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zeitachse: Musik läuft weiter, und die App erklärt sich': {
+    title: 'Time line: the music keeps playing, and it explains itself',
+    text: 'The time line now opens right over the living room instead of as a page of its own, so the music no longer stops; “Back to RetroMind” or your phone’s back button take you straight back. You find it on the start page as a dark card “Time line: what just happened, what’s coming?” and in the menu (your initial at the top right) under “Your journey”, both marked “New” until you have opened it once. On your first visit a short introduction explains the four areas (later again behind the ? at the top). Every area has a “How it works here” box, the start area shows “Your next step” with where you stand (guesses, capsules, points), new news are marked “New”, and after every button a short note says what happened. When the AI has used up its quota, it now says so, and that “Back then” and the time capsule still work.',
+  },
   'Neu: die Zeitachse – zurück, jetzt, nach vorn': {
     title: 'New: the time line – back, now, forward',
     text: 'Under “Time line: what’s coming” in the controls (or straight at /zeitachse) a new area opens in a dark retro-future look. One line shows the past solid and the future dashed, because it is still open. “Just happened” shows what really went on in the last 30 days, and “What’s coming” sorts the future by how certain it is: “Confirmed” (confirmed dates, as a calendar reminder if you like), “Emerging” and “What if”. The AI finds the news with Google Search, and the sources are listed below. In “Back then they thought…” you guess whether old predictions such as the picture phone or the nuclear car came true. In the time capsule you seal your own predictions for 1, 5 or 10 years; only then can they be opened again. Right guesses earn fortune-teller points.',

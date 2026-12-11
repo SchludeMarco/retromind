@@ -570,6 +570,16 @@ export default async function handler(req, res) {
     }
   } catch (e) {
     console.error("gemini api error:", action, e?.message || e);
+    // The key's quota is used up (Google answers 429 RESOURCE_EXHAUSTED): say
+    // so, so the app can tell "try later" apart from a broken request.
+    if (e?.status === 429 || /\b429\b|RESOURCE_EXHAUSTED/.test(String(e?.message || e))) {
+      return res.status(429).json({
+        error: "quota",
+        message: de
+          ? "Die KI hat ihr Kontingent gerade aufgebraucht. Versuch es später noch einmal."
+          : "The AI has used up its quota for now. Please try again later.",
+      });
+    }
     return res
       .status(502)
       .json({
