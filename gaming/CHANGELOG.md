@@ -8,6 +8,21 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Die Zeitachse ist jetzt eine eigene App: RetroMind Timetravel**
+  (2026-12-11, PR #374): Wie RetroMind Gaming hat sie jetzt ihre eigene
+  Adresse (retromind-timetravel.vercel.app) und öffnet sich in einem neuen
+  Tab, so läuft die Musik hier weiter. Im Fotoalbum-Look hat sie unten einen
+  eigenen Bereich „Timetravel“ zwischen „Erinnerungen“ und „Spielhalle“, mit
+  einem Punkt, bis du sie einmal geöffnet hast; von dort springst du direkt
+  zu „Was kommt“, „Gerade passiert“, „Damals dachte man…“ oder zur
+  Zeitkapsel. In den anderen Looks steht die Karte auf der Startseite, dazu
+  der Eintrag im Menü und in den Steuerelementen. Hinein kommen dieselben
+  Gäste wie hier, ohne neue Anmeldung; in Omni Admin lässt sich die App für
+  einzelne Gäste freigeben. Was du in der eingebauten Zeitachse getippt oder
+  in Kapseln gelegt hast, bleibt dort nicht erhalten. Timetravel hat ein
+  eigenes Pixel-Logo im RetroMind-Stil: die Glühbirne mit Gehirn auf einer
+  Sanduhr.
+
 - **Advent steht unter Gaming** (2026-12-09, PR #369):
   Der Tannenbaum „Advent“ oben rechts steht jetzt direkt unter dem
   Gaming-Joystick statt links daneben, beide sauber übereinander. So rückt er
