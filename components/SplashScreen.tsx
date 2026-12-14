@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MantelClock } from './MantelClock';
+import { DecadeGhosts } from './DecadeGhosts';
 import { startTicking, playWarp, playThunder, WARP_SECONDS } from '../lib/clockSounds';
 import { useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
@@ -338,7 +339,10 @@ export const SplashScreen: React.FC<{
       <>
       <div className="grainy-bg" />
       {stage === 'warp' && !reduceMotion && (
-        <WarpVortex ms={WARP_MS} />
+        <>
+          <WarpVortex ms={WARP_MS} />
+          <DecadeGhosts year={destination?.year ?? null} ms={WARP_MS} />
+        </>
       )}
       <Storm thunder={!struck && !reduceMotion} />
       <div className="splash-content relative h-full flex flex-col items-center justify-center text-center px-6">

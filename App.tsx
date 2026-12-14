@@ -983,7 +983,7 @@ const App: React.FC = () => {
         />
       )}
 
-      {warping > 0 && <TimeWarp key={warping} onFlash={arriveFromWarp} onDone={() => setWarping(0)} />}
+      {warping > 0 && <TimeWarp key={warping} year={travelYear} onFlash={arriveFromWarp} onDone={() => setWarping(0)} />}
       {arrivalShow && (
         <ArrivalShow
           key={arrivalKey}
