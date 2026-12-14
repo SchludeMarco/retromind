@@ -30,7 +30,7 @@ export interface AlbumMenuProps {
   onFeedback: () => void;
   onTimetable?: () => void;
   onLifeLine?: () => void;
-  /** RetroMind Timetravel (lib/timetravelLink.ts), in a new tab. */
+  /** RetroMind Timetravel (lib/timetravelLink.ts), over this page. */
   onTimetravel?: () => void;
   onGuestChat?: () => void;
   chatNews?: boolean;
