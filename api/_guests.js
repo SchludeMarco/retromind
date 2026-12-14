@@ -246,12 +246,24 @@ export function noAccessPage(appId) {
   return html;
 }
 
-/** Constant-time check of the shared secret the apps send along. */
-export function appSecretOk(given) {
-  const want = process.env.APPS_GUEST_SECRET || "";
+function sameSecret(want, given) {
   const got = String(given || "");
   if (!want || got.length !== want.length) return false;
   let diff = 0;
   for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ got.charCodeAt(i);
   return diff === 0;
+}
+
+/** The env name of an app's own secret: "retromind-timetravel" → APP_SECRET_RETROMIND_TIMETRAVEL. */
+const ownSecretName = (app) => `APP_SECRET_${String(app).toUpperCase().replace(/[^A-Z0-9]/g, "_")}`;
+
+/** Constant-time check of the secret an app sends along: the shared
+ *  APPS_GUEST_SECRET, or, for an app that has one, its own secret (env
+ *  APP_SECRET_<APP_ID>, e.g. APP_SECRET_RETROMIND_TIMETRAVEL). Its own secret
+ *  only counts for questions about that app. (2026-12-14: Vercel never shows
+ *  the shared secret again, so a new app gets its own instead of a copy.) */
+export function appSecretOk(given, app) {
+  if (sameSecret(process.env.APPS_GUEST_SECRET || "", given)) return true;
+  if (typeof app !== "string" || !APP_IDS.includes(app)) return false;
+  return sameSecret(process.env[ownSecretName(app)] || "", given);
 }

@@ -720,7 +720,10 @@ die Sprache reist als `?lang=` mit, ein Bereich als `#zukunft` usw. Sie
   „RetroMind Timetravel“ in den Steuerelementen, jeweils mit „Neu“.
 - **Gästeliste:** `retromind-timetravel` steht in `APP_IDS`, `APP_ORIGINS`
   und den App-Namen ([`api/_guests.js`](api/_guests.js)), also in Omni Admin
-  einzeln freigebbar. Die Tür der App braucht dort `APPS_GUEST_SECRET`.
+  einzeln freigebbar. Timetravel fragt mit einem eigenen Schlüssel nach:
+  `APP_SECRET_RETROMIND_TIMETRAVEL` hier gleich `APPS_GUEST_SECRET` dort
+  (`appSecretOk` nimmt neben dem gemeinsamen Schlüssel den eigenen einer App,
+  aber nur für Fragen zu dieser App).
 
 ### Edition „RetroMind – Gaming“ (`/gaming/`)
 
