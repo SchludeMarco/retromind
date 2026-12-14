@@ -4026,7 +4026,7 @@ body:has(:is(input:not([type='checkbox']):not([type='radio']):not([type='range']
   bottom: 0;
   z-index: 600;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
   background: #fffdf8;
@@ -4041,7 +4041,11 @@ body:has(:is(input:not([type='checkbox']):not([type='radio']):not([type='range']
   gap: 3px;
   border-radius: 14px;
   color: #5f4c3d;
-  font: 700 14px 'Atkinson Hyperlegible', system-ui, sans-serif;
+  position: relative;
+  min-width: 0;
+  font: 700 clamp(11px, 3vw, 14px) 'Atkinson Hyperlegible', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 .rm-album-tab.is-active {
   background: #f7e3b5;
@@ -4266,8 +4270,8 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-nextstep.is-due { animation: rm-nextstep-blink-due 1.3s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .rm-nextstep, .rm-nextstep.is-due { animation: none; } }
 
-/* The way into the Zeitachse from the Stube (components/ZeitachseTeaser.tsx),
-   in the Zeitachse's own dark look (zeitachse/zeitachse.css). */
+/* The way into RetroMind Timetravel from the Stube (components/TimetravelTeaser.tsx),
+   in its own dark look (repo retromind---timetravel). */
 .rm-za-teaser {
   display: flex;
   align-items: center;
@@ -4292,3 +4296,18 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-za-teaser strong { font-size: 0.85rem; line-height: 1.3; }
 .rm-za-teaser-note { font-size: 0.72rem; line-height: 1.35; color: #a3a6bf; }
 .rm-za-teaser-go { flex: none; font-size: 1.4rem; color: #5ee6d0; }
+
+/* The photo album's tab "Timetravel" (components/album/AlbumChrome.tsx): a
+   dot until RetroMind Timetravel has been opened once, and its doorway card
+   in Timetravel's own dark look. */
+.rm-album-tab-dot { position: absolute; top: 8px; right: calc(50% - 18px); width: 9px; height: 9px; border-radius: 50%; background: #0e7c6b; box-shadow: 0 0 0 2px #fffaf0; }
+.rm-album-tt-card { display: flex; flex-direction: column; gap: 14px; padding: 1.25rem; border-radius: 1.25rem; background: #0e0f1a; border: 1px solid #2a2d45; color: #f2f0ea; text-decoration: none; }
+.rm-album-tt-card:hover { border-color: #5ee6d0; color: #f2f0ea; }
+.rm-album-tt-line { position: relative; display: block; height: 20px; }
+.rm-album-tt-past { position: absolute; left: 0; width: 62%; top: 9px; height: 2px; background: #ffb347; }
+.rm-album-tt-future { position: absolute; right: 0; width: 38%; top: 9px; border-top: 2px dashed #5ee6d0; }
+.rm-album-tt-dot { position: absolute; left: calc(62% - 9px); top: 1px; width: 18px; height: 18px; border-radius: 50%; background: #5ee6d0; box-shadow: 0 0 0 5px rgba(94, 230, 208, 0.18); }
+.rm-album-tt-name { font: 700 1.5rem 'Space Grotesk', 'Fraunces', sans-serif; color: #5ee6d0; }
+.rm-album-tt-cta { align-self: flex-start; padding: 0.7rem 1.1rem; border-radius: 0.75rem; background: #5ee6d0; color: #00201b; font-weight: 700; }
+.rm-album-tt-logo { width: 96px; height: auto; flex: none; }
+.rm-za-teaser-icon { flex: none; width: 48px; height: 48px; border-radius: 12px; }

@@ -52,7 +52,7 @@ export async function removeGuest(email) {
 // genannten. Marco (ADMIN_EMAIL) darf immer alles.
 
 const ACCESS_KEY = "rm:guest-apps";
-export const APP_IDS = ["retromind", "retromind-gaming", "toolpulse", "smartcraft", "rumble", "ai-investment", "abocheck", "ms-akku"];
+export const APP_IDS = ["retromind", "retromind-gaming", "retromind-timetravel", "toolpulse", "smartcraft", "rumble", "ai-investment", "abocheck", "ms-akku"];
 
 const parseApps = (raw) => {
   try {
@@ -201,6 +201,7 @@ export const APP_ORIGINS = [
   "https://ai-investment-manager-one.vercel.app",
   "https://ms-akku.vercel.app",
   "https://abocheck-frontend.vercel.app",
+  "https://retromind-timetravel.vercel.app",
 ];
 export const APP_PASS_PATH = "/_gate/pass";
 
@@ -211,6 +212,7 @@ const ORIGIN_APP = {
   "https://ai-investment-manager-one.vercel.app": "ai-investment",
   "https://ms-akku.vercel.app": "ms-akku",
   "https://abocheck-frontend.vercel.app": "abocheck",
+  "https://retromind-timetravel.vercel.app": "retromind-timetravel",
 };
 /** Which edition a page belongs to: Gaming (own domain or /gaming/ on the main
  *  domain) has its own app id, so its own access. */
@@ -225,6 +227,7 @@ export const appIdForOrigin = (origin) => ORIGIN_APP[origin] || null;
 const APP_NAMES = {
   retromind: "RetroMind",
   "retromind-gaming": "RetroMind Gaming",
+  "retromind-timetravel": "RetroMind Timetravel",
   toolpulse: "ToolPulse",
   smartcraft: "Sm@rtCraft 3.0",
   rumble: "Rumble",
