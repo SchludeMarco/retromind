@@ -242,7 +242,7 @@ async function appPass(req, res) {
 }
 
 async function appApi(req, body, res) {
-  if (!appSecretOk(req.headers["x-apps-secret"])) return res.status(403).json({ error: "forbidden" });
+  if (!appSecretOk(req.headers["x-apps-secret"], body.app)) return res.status(403).json({ error: "forbidden" });
   try {
     const email =
       body.action === "appRedeem" ? await redeemHandoff(body.code) : normalizeEmail(body.email);

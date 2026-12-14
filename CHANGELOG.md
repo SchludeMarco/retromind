@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der Weg in RetroMind Timetravel klappt** (2026-12-14, PR #PRNUM): Beim
+  Öffnen von Timetravel kam bisher „Kein gültiger Gästepass“. Timetravel hat
+  jetzt einen eigenen Schlüssel für die Gästeliste, damit lässt die Tür deine
+  Gäste wieder durch. Die anderen Apps bleiben dabei unverändert.
+
 - **Die Zeitachse ist jetzt eine eigene App: RetroMind Timetravel**
   (2026-12-11, PR #374): Wie RetroMind Gaming hat sie jetzt ihre eigene
   Adresse (retromind-timetravel.vercel.app) und öffnet sich in einem neuen

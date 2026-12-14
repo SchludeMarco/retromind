@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Der Weg in RetroMind Timetravel klappt': {
+    title: 'The way into RetroMind Timetravel works',
+    text: 'Opening Timetravel used to show “No valid guest pass”. Timetravel now has its own key for the guest list, so the door lets your guests through again. The other apps stay as they are.',
+  },
   'Die Zeitachse ist jetzt eine eigene App: RetroMind Timetravel': {
     title: 'The time line is now an app of its own: RetroMind Timetravel',
     text: 'Like RetroMind Gaming it now has its own address (retromind-timetravel.vercel.app) and opens in a new tab, so the music here keeps playing. In the photo album look it has its own area “Timetravel” at the bottom, between “Memories” and “Arcade”, with a dot until you have opened it once; from there you jump straight to “What’s coming”, “Just happened”, “Back then they thought…” or the time capsule. In the other looks the card is on the start page, plus the entry in the menu and in the controls. The same guests as here get in, without signing in again; in Omni Admin the app can be enabled for single guests. What you guessed or put in capsules in the built-in time line does not carry over. Timetravel has its own pixel logo in the RetroMind style: the light bulb with a brain on an hourglass.',
