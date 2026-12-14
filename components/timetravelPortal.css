@@ -1,0 +1,269 @@
+/* RetroMind Timetravel inside RetroMind (components/TimetravelPortal.tsx):
+   the time tunnel between the two. Dark midnight with amber (past) and
+   turquoise (future), Timetravel's own colours, in every design: the moment
+   of travelling. --tt-x / --tt-y is where the tap was. */
+
+html.rm-tt-lock,
+html.rm-tt-lock body {
+  overflow: hidden;
+}
+
+.rm-tt-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 1300; /* over the app's bars, the garland (1200) and the handle (1150) */
+}
+.rm-tt-portal.is-closed {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* RetroMind dims a little as the tunnel opens. */
+.rm-tt-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 15, 26, 0.35);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.rm-tt-portal.is-opening .rm-tt-veil,
+.rm-tt-portal.is-open .rm-tt-veil {
+  opacity: 1;
+}
+.rm-tt-portal.is-closing .rm-tt-veil {
+  opacity: 0;
+  transition: opacity 0.3s ease 0.5s;
+}
+
+/* The circle that grows from the tapped spot to the whole screen. */
+.rm-tt-iris {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(94, 230, 208, 0.16), transparent 55%),
+    radial-gradient(circle at 50% 46%, #1b1d33 0%, #0e0f1a 70%);
+  clip-path: circle(0 at var(--tt-x) var(--tt-y));
+  transition: clip-path 0.55s cubic-bezier(0.55, 0, 0.75, 0.2) 0.22s;
+}
+.rm-tt-portal.is-opening .rm-tt-iris,
+.rm-tt-portal.is-open .rm-tt-iris {
+  clip-path: circle(150vmax at var(--tt-x) var(--tt-y));
+  transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+/* Rings of past and future rushing outward, plus streaks of light turning. */
+.rm-tt-tunnel {
+  position: absolute;
+  inset: -40%;
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0 34px,
+    rgba(255, 179, 71, 0.5) 35px 36px,
+    transparent 37px 70px,
+    rgba(94, 230, 208, 0.55) 71px 72px,
+    transparent 73px 104px
+  );
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 9%, #000 26%, #000 46%, transparent 64%);
+  mask: radial-gradient(circle at 50% 50%, transparent 0 9%, #000 26%, #000 46%, transparent 64%);
+  animation: rm-tt-warp 0.9s linear infinite;
+  animation-play-state: paused;
+}
+.rm-tt-tunnel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(242, 240, 234, 0.13) 0deg 1.2deg, transparent 1.2deg 14deg);
+  animation: rm-tt-spin 6s linear infinite;
+  animation-play-state: paused;
+}
+.rm-tt-portal:is(.is-opening, .is-closing) .rm-tt-tunnel,
+.rm-tt-portal:is(.is-opening, .is-closing) .rm-tt-tunnel::after {
+  animation-play-state: running;
+}
+.rm-tt-portal.is-closing .rm-tt-tunnel {
+  animation-direction: reverse;
+}
+@keyframes rm-tt-warp {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.34);
+  }
+}
+@keyframes rm-tt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The hourglass in the middle turns over, the years count up to today. */
+.rm-tt-core {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: #f2f0ea;
+  text-align: center;
+}
+.rm-tt-core-icon {
+  width: 92px;
+  height: 92px;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 1px rgba(94, 230, 208, 0.35),
+    0 0 42px rgba(94, 230, 208, 0.35),
+    0 0 90px rgba(255, 179, 71, 0.18);
+  transform: scale(0.6) rotate(-180deg);
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.34, 1.4, 0.5, 1) 0.15s,
+    opacity 0.3s ease 0.15s;
+}
+.rm-tt-portal:is(.is-opening, .is-open) .rm-tt-core-icon {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+.rm-tt-portal.is-closing .rm-tt-core-icon {
+  transform: scale(0.6) rotate(-180deg);
+  opacity: 0;
+  transition:
+    transform 0.6s cubic-bezier(0.5, 0, 0.75, 0),
+    opacity 0.3s ease 0.35s;
+}
+.rm-tt-core-year {
+  font: 700 34px/1 'JetBrains Mono', 'Space Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+  color: #ffb347;
+  text-shadow: 0 0 18px rgba(255, 179, 71, 0.45);
+}
+.rm-tt-core-label {
+  font: 600 12px/1 'JetBrains Mono', 'Space Mono', ui-monospace, monospace;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #5ee6d0;
+}
+.rm-tt-core-year,
+.rm-tt-core-label {
+  opacity: 0;
+  transition: opacity 0.3s ease 0.3s;
+}
+.rm-tt-portal:is(.is-opening, .is-open) :is(.rm-tt-core-year, .rm-tt-core-label) {
+  opacity: 1;
+}
+.rm-tt-portal.is-closing :is(.rm-tt-core-year, .rm-tt-core-label) {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+/* Timetravel itself fades in out of the tunnel (and back into it). */
+.rm-tt-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  transform: scale(0.94);
+  filter: blur(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.26s ease,
+    transform 0.3s ease,
+    filter 0.26s ease;
+}
+.rm-tt-frame.is-shown {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+  transition:
+    opacity 0.42s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.42s ease;
+}
+
+/* The way back while Timetravel is not (yet) showing its own. */
+.rm-tt-close {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px 0 10px;
+  border: 1px solid rgba(242, 240, 234, 0.25);
+  border-radius: 999px;
+  background: rgba(14, 15, 26, 0.75);
+  color: #f2f0ea;
+  font: 600 14px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.rm-tt-close span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.rm-tt-fail {
+  max-width: 300px;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font: 400 15px/1.45 system-ui, sans-serif;
+}
+.rm-tt-fail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.rm-tt-fail-actions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #5ee6d0;
+  background: none;
+  color: #5ee6d0;
+  font: 600 14px/1 system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rm-tt-fail-actions button {
+  background: #5ee6d0;
+  color: #00201b;
+}
+
+/* Less motion asked for: a calm cross-fade instead of the tunnel. */
+.rm-tt-portal.is-calm .rm-tt-iris {
+  clip-path: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.rm-tt-portal.is-calm:is(.is-opening, .is-open) .rm-tt-iris {
+  clip-path: none;
+  opacity: 1;
+}
+.rm-tt-portal.is-calm .rm-tt-tunnel,
+.rm-tt-portal.is-calm .rm-tt-tunnel::after {
+  animation: none;
+}
+.rm-tt-portal.is-calm .rm-tt-core-icon {
+  transform: none;
+  transition: opacity 0.2s ease;
+}
+.rm-tt-portal.is-calm .rm-tt-frame {
+  transform: none;
+  filter: none;
+}

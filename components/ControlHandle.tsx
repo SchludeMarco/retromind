@@ -5,7 +5,7 @@ import { STATION_NAME } from '../lib/stations';
 import { toggleMuted, useMuted } from '../lib/mute';
 import { tr } from '../lib/i18n';
 import { gamingHref } from '../lib/gamingLink';
-import { markTimetravelOpened as openedTimetravel, timetravelHref, timetravelOpened } from '../lib/timetravelLink';
+import { timetravelLinkProps, timetravelOpened } from '../lib/timetravelLink';
 
 // All of the app's controls behind one small handle at the right edge,
 // halfway down the screen (Marco, 2026-10-18: "die ganze Steuerung der App
@@ -155,8 +155,8 @@ export const ControlCenter: React.FC<{
             🕹️ {tr('Gaming zone', 'Spielhalle')}
           </a>
           {/* RetroMind Timetravel (Marco, 2026-12-11): the Zeitachse as its own
-              app, like Gaming. A new tab, so the music here keeps playing. */}
-          <a href={timetravelHref()} target="_blank" rel="noopener" className={`${btn} no-underline`} onClick={() => openedTimetravel()}>
+              app, like Gaming. Opens over this page (TimetravelPortal), music keeps playing. */}
+          <a {...timetravelLinkProps()} className={`${btn} no-underline`}>
             🔭 RetroMind Timetravel
             {!timetravelOpened() && (
               <span className="ml-2 rounded-full bg-[#0e7c6b] px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-white">{tr('New', 'Neu')}</span>

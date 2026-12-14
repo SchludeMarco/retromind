@@ -707,8 +707,32 @@ passiert, Was kommt (steht fest / zeichnet sich ab / was wäre wenn), Damals
 dachte man… und die Zeitkapsel. RetroMind verlinkt sie
 ([`lib/timetravelLink.ts`](lib/timetravelLink.ts)) über die eigene Tür
 (`/api/admin?view=pass`), die den Gast mit einem Einmal-Code hinüberreicht;
-die Sprache reist als `?lang=` mit, ein Bereich als `#zukunft` usw. Sie
-öffnet sich in einem neuen Tab, damit hier die Musik weiterläuft.
+die Sprache reist als `?lang=` mit, ein Bereich als `area=`.
+
+**Wie eine App** (seit 2026-12-14,
+[`components/TimetravelPortal.tsx`](components/TimetravelPortal.tsx)):
+Timetravel öffnet sich nicht mehr in einem neuen Tab, sondern über dieser
+Seite (Iframe), mit einer Zeitreise als Übergang: die Seite wird leicht
+unscharf, ein Kreis öffnet sich von der angetippten Stelle zum Zeittunnel
+(Ringe in Bernstein und Türkis, die Sanduhr dreht sich, die Jahre zählen
+von 1985 bis heute, ein leises Rauschen, still bei ausgeschaltetem Ton),
+dann blendet Timetravel ein. Zurück geht es über „RetroMind“ oben in
+Timetravel, die Zurück-Taste des Handys oder Esc: alles läuft rückwärts, der
+Kreis schließt sich auf die Stelle, von der er kam. Die Musik läuft weiter,
+weil diese Seite bleibt. Timetravel trägt dabei den aktuellen Look
+(`?theme=`: Papier und Schriften von Klassisch, Nachtschicht, Retro Warm
+oder Fotoalbum, im Timetravel-Repo `src/embed.ts`) und wechselt mit, wenn
+hier der Look wechselt. Nach dem Schließen bleibt es geladen, beim nächsten
+Öffnen ist es sofort da (kürzerer Tunnel) und steht, wo man war. Weil
+Browser eingebetteten Seiten fremde Cookies sperren, gibt die
+Timetravel-Tür bei `embed=1` ein Gäste-Token für 12 Stunden aus; läuft es
+ab, holt diese Seite still einen neuen Pass. Antwortet statt Timetravel
+etwas anderes (ein Hinweis der Tür), wird es mit „‹ RetroMind“ gezeigt;
+antwortet nichts, bietet die Ebene „Nochmal versuchen“ und „In neuem Tab
+öffnen“. Mittelklick oder Strg/Cmd-Klick auf einen Timetravel-Link öffnet
+weiter einen Tab. Bei „Bewegung reduzieren“ gibt es statt des Tunnels ein
+ruhiges Überblenden. Nachrichten zwischen beiden gehen nur an die jeweils
+andere, feste Adresse.
 
 - **Fotoalbum-Look:** eigener Bereich „Timetravel“ in der Leiste unten
   (zwischen Erinnerungen und Spielhalle, `AlbumTimetravel` in

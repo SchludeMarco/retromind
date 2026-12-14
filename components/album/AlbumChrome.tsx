@@ -2,7 +2,7 @@ import React from 'react';
 import { tr, getLang } from '../../lib/i18n';
 import { AdventCorner } from '../AdventCorner';
 import { gamingHref } from '../../lib/gamingLink';
-import { markTimetravelOpened, timetravelHref, timetravelOpened, type TimetravelArea } from '../../lib/timetravelLink';
+import { timetravelLinkProps, timetravelOpened, type TimetravelArea } from '../../lib/timetravelLink';
 
 // The photo album look's frame (Marco, 2026-12-06, the new surface he chose
 // from the design canvas): a greeting with the menu "M" on top, four areas in
@@ -148,15 +148,11 @@ export const AlbumArcade: React.FC = () => {
 };
 
 /** The area "Timetravel" (Marco, 2026-12-11): the doorway to RetroMind
- *  Timetravel, its own app like Gaming. It opens in a new tab, so the music
- *  here keeps playing; the four rows jump straight into its areas. */
+ *  Timetravel, its own app like Gaming. It opens over this page with the time
+ *  tunnel (TimetravelPortal), so the music keeps playing; the four rows jump
+ *  straight into its areas. */
 export const AlbumTimetravel: React.FC = () => {
-  const link = (area?: TimetravelArea) => ({
-    href: timetravelHref(area),
-    target: '_blank',
-    rel: 'noopener',
-    onClick: markTimetravelOpened,
-  });
+  const link = (area?: TimetravelArea) => timetravelLinkProps(area);
   const rows: { area: TimetravelArea; tint: string; icon: React.ReactNode; label: string; note: string }[] = [
     { area: 'zukunft', tint: '#cdeee8', icon: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />, label: tr('What’s coming', 'Was kommt'), note: tr('confirmed, emerging, what if', 'steht fest, zeichnet sich ab, was wäre wenn') },
     { area: 'jetzt', tint: '#dce7e5', icon: <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2" />, label: tr('Just happened', 'Gerade passiert'), note: tr('the last 30 days', 'die letzten 30 Tage') },
@@ -187,7 +183,7 @@ export const AlbumTimetravel: React.FC = () => {
           </span>
         </span>
         <span className="rm-album-tt-cta">{tr('Open Timetravel', 'Timetravel öffnen')} ›</span>
-        <span className="text-sm text-[#a3a6bf]">{tr('Opens in a new tab; the music here keeps playing.', 'Öffnet sich in einem neuen Tab, die Musik hier läuft weiter.')}</span>
+        <span className="text-sm text-[#a3a6bf]">{tr('Opens right here; your music keeps playing.', 'Öffnet sich gleich hier, deine Musik läuft weiter.')}</span>
       </a>
       <div className="rm-album-card !p-0 overflow-hidden">
         {rows.map((r) => (

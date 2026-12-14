@@ -44,6 +44,7 @@ import { useAlbum, useWarmChrome } from './lib/theme';
 import { WarmTopBar } from './components/WarmChrome';
 import { AlbumHeader, AlbumTabBar, AlbumArcade, AlbumTimetravel, type AlbumTab } from './components/album/AlbumChrome';
 import { openTimetravel } from './lib/timetravelLink';
+import { TimetravelPortal } from './components/TimetravelPortal';
 import { AlbumMemories } from './components/album/AlbumMemories';
 import { AlbumMenu } from './components/album/AlbumMenu';
 import {
@@ -969,6 +970,8 @@ const App: React.FC = () => {
       {verified && !showSplash && !warm && <GamingCorner left={!albumHome} />}
       {verified && !showSplash && !warm && !albumHome && <TimetravelCorner />}
       {verified && !showSplash && !warm && <AdventCorner onOpen={openAdvent} />}
+      {/* RetroMind Timetravel over this page, with the time tunnel (2026-12-14). */}
+      {verified && <TimetravelPortal />}
       {/* Coming out of the time machine: the dark clock room opens from the
           middle onto the app (after "Set the clock" on the ticket). */}
       {arrival && (

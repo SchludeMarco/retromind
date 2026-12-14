@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Timetravel und RetroMind werden eins': {
+    title: 'Timetravel and RetroMind become one',
+    text: 'Timetravel no longer opens in a new tab but right here, with a little time journey in between: a time tunnel opens from the spot you tap, the hourglass turns, the years count up to today, and then you are in Timetravel. “RetroMind” at the top takes you back (so does the back button), and the tunnel closes again. Your music keeps playing all the time. Timetravel now wears your look: the paper and fonts of Classic, Night shift, Retro Warm or Photo album. The second time it opens faster, and Timetravel is where you left it.',
+  },
   'Timetravel und Gaming tauschen die Plätze': {
     title: 'Timetravel and Gaming swap places',
     text: 'In the classic look and in Night shift Timetravel now sits at the top right and Gaming at the top left. In Retro Warm Timetravel is at the far right of the top strip, with the joystick just left of it.',

@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Timetravel und RetroMind werden eins** (2026-12-14, PR #378):
+  Timetravel öffnet sich nicht mehr in einem neuen Tab, sondern direkt hier,
+  mit einer kleinen Zeitreise dazwischen: Von der Stelle, die du antippst,
+  öffnet sich ein Zeittunnel, die Sanduhr dreht sich, die Jahre zählen bis
+  heute, dann bist du in Timetravel. Oben bringt dich „RetroMind“ zurück
+  (auch die Zurück-Taste), und der Tunnel schließt sich wieder. Deine Musik
+  läuft die ganze Zeit weiter. Timetravel trägt jetzt deinen Look: Papier
+  und Schriften von Klassisch, Nachtschicht, Retro Warm oder Fotoalbum. Beim
+  zweiten Öffnen geht es schneller, und Timetravel steht da, wo du warst.
+
 - **Timetravel und Gaming tauschen die Plätze** (2026-12-14, PR #377): Im
   klassischen Look und in der Nachtschicht steht Timetravel jetzt oben
   rechts und Gaming oben links. In Retro Warm sitzt Timetravel ganz rechts
