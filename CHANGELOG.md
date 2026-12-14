@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Symbole des Ziel-Jahrzehnts im Zeitstrudel** (2026-12-14, PR #PRNR):
+  Wenn die Zeitreise startet, beim Start wie bei jeder neuen Zielzeit,
+  blitzen im Strudel kurz ein paar Symbole des Jahrzehnts auf, in das du
+  reist: nur verwaschene, warm leuchtende Umrisse, jedes für einen
+  Augenblick, dann zieht der Strudel sie mit. Für die 80er etwa Walkman,
+  Zauberwürfel und Videokassette, für die 90er Tamagotchi, CD und Diskette.
+  Bei „weniger Bewegung“ bleiben sie weg.
+
 - **Timetravel und RetroMind werden eins** (2026-12-14, PR #378):
   Timetravel öffnet sich nicht mehr in einem neuen Tab, sondern direkt hier,
   mit einer kleinen Zeitreise dazwischen: Von der Stelle, die du antippst,

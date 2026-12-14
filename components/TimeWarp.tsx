@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { WarpVortex } from './SplashScreen';
+import { DecadeGhosts } from './DecadeGhosts';
 import { playThunder, playWarp, WARP_SECONDS } from '../lib/clockSounds';
 
 // The time machine pulls you in again when you pick a new destination
@@ -14,7 +15,7 @@ const WARP_MS = WARP_SECONDS * 1000;
 const FLASH_MS = 320;
 const FADE_MS = 700;
 
-export const TimeWarp: React.FC<{ onFlash: () => void; onDone: () => void }> = ({ onFlash, onDone }) => {
+export const TimeWarp: React.FC<{ onFlash: () => void; onDone: () => void; year?: number | null }> = ({ onFlash, onDone, year = null }) => {
   const [stage, setStage] = useState<'warp' | 'flash' | 'fade'>('warp');
   const cb = useRef({ onFlash, onDone });
   cb.current = { onFlash, onDone };
@@ -39,6 +40,7 @@ export const TimeWarp: React.FC<{ onFlash: () => void; onDone: () => void }> = (
         <>
           <div className="rm-timewarp-dark" />
           <WarpVortex ms={WARP_MS} />
+          <DecadeGhosts year={year} ms={WARP_MS} />
         </>
       )}
       {stage !== 'warp' && (

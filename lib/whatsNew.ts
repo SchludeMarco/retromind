@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Symbole des Ziel-Jahrzehnts im Zeitstrudel': {
+    title: 'Symbols of the destination decade in the time vortex',
+    text: 'When the time journey starts, at the beginning and with every new destination, a few symbols of the decade you are travelling to flash up in the vortex: just washed-out, warmly glowing outlines, each for a moment, then the vortex pulls them along. For the 80s a Walkman, a puzzle cube and a video tape, for example; for the 90s a Tamagotchi, a CD and a floppy disk. With reduced motion they stay away.',
+  },
   'Timetravel und RetroMind werden eins': {
     title: 'Timetravel and RetroMind become one',
     text: 'Timetravel no longer opens in a new tab but right here, with a little time journey in between: a time tunnel opens from the spot you tap, the hourglass turns, the years count up to today, and then you are in Timetravel. “RetroMind” at the top takes you back (so does the back button), and the tunnel closes again. Your music keeps playing all the time. Timetravel now wears your look: the paper and fonts of Classic, Night shift, Retro Warm or Photo album. The second time it opens faster, and Timetravel is where you left it.',

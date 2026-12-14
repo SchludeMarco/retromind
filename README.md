@@ -216,7 +216,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`lib/childhoodMusic.ts`](lib/childhoodMusic.ts)). Eine neue Zielzeit
   ist eine **neue Zeitreise**: Die Zeitmaschine zieht dich mit Strudel,
   Uhrenrasen, Donner und weißem Blitz hinein wie beim Start
-  ([`components/TimeWarp.tsx`](components/TimeWarp.tsx)), die
+  ([`components/TimeWarp.tsx`](components/TimeWarp.tsx)). Im Strudel
+  blitzen beim Start und bei jeder neuen Zeitreise kurz ein paar Symbole des
+  Ziel-Jahrzehnts auf, nur als verwaschene, leuchtende Umrisse (z. B.
+  Walkman und Zauberwürfel für die 80er, Tamagotchi und Diskette für die
+  90er; [`components/DecadeGhosts.tsx`](components/DecadeGhosts.tsx)). Die
   Zeit-Tafel kommt aus dem Blitz und rattert zum neuen Datum, die Roboterstimme nennt das Jahr,
   dann ist die Stube neu eingerichtet; die Musik wechselt in diese Zeit, in
   der Weihnachtszeit auch statt der Weihnachtsmusik.
