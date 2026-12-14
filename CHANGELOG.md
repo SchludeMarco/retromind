@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Timetravel-Knopf oben links** (2026-12-14, PR #PRNUM): Im klassischen
+  Look und in der Nachtschicht steht oben links, gegenüber von „Gaming“, das
+  Timetravel-Symbol mit „Timetravel“ darunter; in Retro Warm sitzt es oben in
+  der Leiste neben dem Joystick. Ein Tipp öffnet RetroMind Timetravel in
+  einem neuen Tab, ein Punkt zeigt, dass es neu ist, bis du es einmal
+  geöffnet hast.
+
 - **Der Weg in RetroMind Timetravel klappt** (2026-12-14, PR #375): Beim
   Öffnen von Timetravel kam bisher „Kein gültiger Gästepass“. Timetravel hat
   jetzt einen eigenen Schlüssel für die Gästeliste, damit lässt die Tür deine

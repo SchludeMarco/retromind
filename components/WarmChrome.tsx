@@ -2,6 +2,7 @@ import React from 'react';
 import { AppPhase } from '../types';
 import { STATION_NAME } from '../lib/stations';
 import { GamingCorner } from './GamingCorner';
+import { TimetravelCorner } from './TimetravelCorner';
 import { AdventCorner } from './AdventCorner';
 
 // The top strip of the "Retro Warm" design (lib/theme.ts), after the Google
@@ -20,6 +21,7 @@ export const WarmTopBar: React.FC<{ phase: AppPhase; onAdvent: () => void }> = (
         <span className="block text-xs text-retro-brown truncate">{STATION_NAME[phase]}</span>
       </div>
       <AdventCorner inBar onOpen={onAdvent} />
+      <TimetravelCorner inBar />
       <GamingCorner inBar />
     </div>
     <div aria-hidden="true" className="rm-wood-rail" />

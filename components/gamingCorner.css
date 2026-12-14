@@ -72,3 +72,23 @@
     animation: none;
   }
 }
+
+/* RetroMind Timetravel (components/TimetravelCorner.tsx): the same small
+   symbol + title, at the top left of the page opposite Gaming. */
+.rm-tt-corner { position: relative; }
+.rm-tt-corner img { border-radius: 0.5rem; animation-delay: 1.5s; }
+.rm-tt-corner span { border-color: #ffb347; letter-spacing: 0.04em; }
+.rm-tt-corner.is-on-page { right: auto; left: 1rem; }
+.rm-tt-corner-dot {
+  position: absolute;
+  top: -2px;
+  right: 0.9rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #5ee6d0;
+  box-shadow: 0 0 0 2px #1b1033;
+}
+@media (min-width: 768px) {
+  .rm-tt-corner.is-on-page { left: 2rem; right: auto; }
+}

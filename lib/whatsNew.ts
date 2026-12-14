@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Timetravel-Knopf oben links': {
+    title: 'Timetravel button at the top left',
+    text: 'In the classic look and in Night shift the Timetravel symbol with “Timetravel” underneath now sits at the top left, opposite “Gaming”; in Retro Warm it sits in the top strip next to the joystick. A tap opens RetroMind Timetravel in a new tab, and a dot shows it is new until you have opened it once.',
+  },
   'Der Weg in RetroMind Timetravel klappt': {
     title: 'The way into RetroMind Timetravel works',
     text: 'Opening Timetravel used to show “No valid guest pass”. Timetravel now has its own key for the guest list, so the door lets your guests through again. The other apps stay as they are.',
