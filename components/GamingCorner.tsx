@@ -12,13 +12,13 @@ import './gamingCorner.css';
 // (WarmChrome), in the other designs at the top right of the page.
 // The href is rebuilt at click time (lib/gamingLink.ts).
 
-export const GamingCorner: React.FC<{ inBar?: boolean }> = ({ inBar = false }) => (
+export const GamingCorner: React.FC<{ inBar?: boolean; left?: boolean }> = ({ inBar = false, left = false }) => (
   <a
     href={gamingHref()}
     onClick={(e) => {
       e.currentTarget.href = gamingHref();
     }}
-    className={`rm-gaming-corner no-print ${inBar ? 'is-in-bar' : 'is-on-page'}`}
+    className={`rm-gaming-corner no-print ${inBar ? 'is-in-bar' : 'is-on-page'}${left ? ' is-left' : ''}`}
     aria-label={tr('Open RetroMind – Gaming', 'RetroMind – Gaming öffnen')}
     title={tr('RetroMind – Gaming: the arcade next door', 'RetroMind – Gaming: die Spielhalle nebenan')}
   >

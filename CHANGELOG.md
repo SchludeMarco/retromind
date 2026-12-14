@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Timetravel und Gaming tauschen die Plätze** (2026-12-14, PR #377): Im
+  klassischen Look und in der Nachtschicht steht Timetravel jetzt oben
+  rechts und Gaming oben links. In Retro Warm sitzt Timetravel ganz rechts
+  in der Leiste, der Joystick links daneben.
+
 - **Timetravel-Knopf oben links** (2026-12-14, PR #376): Im klassischen
   Look und in der Nachtschicht steht oben links, gegenüber von „Gaming“, das
   Timetravel-Symbol mit „Timetravel“ darunter; in Retro Warm sitzt es oben in
