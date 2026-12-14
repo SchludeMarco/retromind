@@ -20,6 +20,7 @@ import { ChristmasDeco } from './components/ChristmasDeco';
 import { Header, SettingsModal, FeedbackModal, ChatBot, BootOverlay, CrtOverlay, SplashScreen, MusicConsentBanner, BackToTop, MusicDock } from './components';
 import { ControlCenter, ControlHandle } from './components/ControlHandle';
 import { GamingCorner } from './components/GamingCorner';
+import { TimetravelCorner } from './components/TimetravelCorner';
 import { AdventCorner } from './components/AdventCorner';
 import { HelpBot } from './components/HelpBot';
 import { GuestChat } from './components/GuestChat';
@@ -965,6 +966,7 @@ const App: React.FC = () => {
       )}
       {/* The way into Gaming at the very top right (Retro Warm has it in its top strip). */}
       {verified && !showSplash && !warm && <GamingCorner />}
+      {verified && !showSplash && !warm && !albumHome && <TimetravelCorner />}
       {verified && !showSplash && !warm && <AdventCorner onOpen={openAdvent} />}
       {/* Coming out of the time machine: the dark clock room opens from the
           middle onto the app (after "Set the clock" on the ticket). */}

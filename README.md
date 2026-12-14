@@ -715,6 +715,9 @@ die Sprache reist als `?lang=` mit, ein Bereich als `#zukunft` usw. Sie
   [`components/album/AlbumChrome.tsx`](components/album/AlbumChrome.tsx)) mit
   Karte und Sprüngen in die vier Bereiche; ein Punkt, bis sie einmal offen
   war; dazu ein Eintrag im Menü unter „Deine Reise“.
+- **Klassisch und Nachtschicht:** das Timetravel-Symbol mit Titel oben
+  links, gegenüber von Gaming; in Retro Warm oben in der Leiste daneben
+  ([`components/TimetravelCorner.tsx`](components/TimetravelCorner.tsx)).
 - **Andere Looks:** die dunkle Karte auf der Startseite
   ([`components/TimetravelTeaser.tsx`](components/TimetravelTeaser.tsx)) und
   „RetroMind Timetravel“ in den Steuerelementen, jeweils mit „Neu“.
