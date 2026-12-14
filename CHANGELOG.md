@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Timetravel-Knopf oben links** (2026-12-14, PR #PRNUM): Im klassischen
+- **Timetravel-Knopf oben links** (2026-12-14, PR #376): Im klassischen
   Look und in der Nachtschicht steht oben links, gegenüber von „Gaming“, das
   Timetravel-Symbol mit „Timetravel“ darunter; in Retro Warm sitzt es oben in
   der Leiste neben dem Joystick. Ein Tipp öffnet RetroMind Timetravel in
