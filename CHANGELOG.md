@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Symbole des Ziel-Jahrzehnts im Zeitstrudel** (2026-12-14, PR #PRNR):
+- **Symbole des Ziel-Jahrzehnts im Zeitstrudel** (2026-12-14, PR #379):
   Wenn die Zeitreise startet, beim Start wie bei jeder neuen Zielzeit,
   blitzen im Strudel kurz ein paar Symbole des Jahrzehnts auf, in das du
   reist: nur verwaschene, warm leuchtende Umrisse, jedes für einen
