@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Timetravel-Knopf oben links** (2026-12-14, PR #376): Im klassischen
+  Look und in der Nachtschicht steht oben links, gegenüber von „Gaming“, das
+  Timetravel-Symbol mit „Timetravel“ darunter; in Retro Warm sitzt es oben in
+  der Leiste neben dem Joystick. Ein Tipp öffnet RetroMind Timetravel in
+  einem neuen Tab, ein Punkt zeigt, dass es neu ist, bis du es einmal
+  geöffnet hast.
+
 - **Die Zeitachse ist jetzt eine eigene App: RetroMind Timetravel**
   (2026-12-11, PR #374): Wie RetroMind Gaming hat sie jetzt ihre eigene
   Adresse (retromind-timetravel.vercel.app) und öffnet sich in einem neuen
