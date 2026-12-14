@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Timetravel und Gaming tauschen die Plätze': {
+    title: 'Timetravel and Gaming swap places',
+    text: 'In the classic look and in Night shift Timetravel now sits at the top right and Gaming at the top left. In Retro Warm Timetravel is at the far right of the top strip, with the joystick just left of it.',
+  },
   'Timetravel-Knopf oben links': {
     title: 'Timetravel button at the top left',
     text: 'In the classic look and in Night shift the Timetravel symbol with “Timetravel” underneath now sits at the top left, opposite “Gaming”; in Retro Warm it sits in the top strip next to the joystick. A tap opens RetroMind Timetravel in a new tab, and a dot shows it is new until you have opened it once.',

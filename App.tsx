@@ -964,8 +964,9 @@ const App: React.FC = () => {
           onAdvent={openAdvent}
         />
       )}
-      {/* The way into Gaming at the very top right (Retro Warm has it in its top strip). */}
-      {verified && !showSplash && !warm && <GamingCorner />}
+      {/* Gaming at the top left, Timetravel at the top right (on the album
+          home Gaming stays right; Retro Warm has both in its top strip). */}
+      {verified && !showSplash && !warm && <GamingCorner left={!albumHome} />}
       {verified && !showSplash && !warm && !albumHome && <TimetravelCorner />}
       {verified && !showSplash && !warm && <AdventCorner onOpen={openAdvent} />}
       {/* Coming out of the time machine: the dark clock room opens from the

@@ -21,8 +21,8 @@ export const WarmTopBar: React.FC<{ phase: AppPhase; onAdvent: () => void }> = (
         <span className="block text-xs text-retro-brown truncate">{STATION_NAME[phase]}</span>
       </div>
       <AdventCorner inBar onOpen={onAdvent} />
-      <TimetravelCorner inBar />
       <GamingCorner inBar />
+      <TimetravelCorner inBar />
     </div>
     <div aria-hidden="true" className="rm-wood-rail" />
   </header>
