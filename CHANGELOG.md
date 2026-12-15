@@ -8,7 +8,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 ## Unreleased
 
 - **Schalter „Ganze Songs“ gut sichtbar, Spotify-Knopf immer da** (2026-12-15,
-  PR #PRNR): Der Schalter „Ganze Songs (Spotify Premium)“ auf dem Startbildschirm ist jetzt so groß
+  PR #384): Der Schalter „Ganze Songs (Spotify Premium)“ auf dem Startbildschirm ist jetzt so groß
   wie der Musik-Schalter darüber, leuchtet Spotify-grün, wenn er an ist, und
   lässt sich mit dem Finger gut treffen. Außerdem bleibt der grüne Knopf nicht
   mehr weg, wenn RetroMind nicht sofort herausfindet, ob ganze Songs laufen:
