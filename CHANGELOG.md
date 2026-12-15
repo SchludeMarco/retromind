@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Premium wird wieder erkannt** (2026-12-15, PR #PRNR): Spotify verrät Apps
+  seit seinen Änderungen vom Februar 2026 nicht mehr, ob ein Konto Premium
+  hat. RetroMind hielt darum jedes Konto für Spotify Free, auch Premium-Konten,
+  und spielte nur 30-Sekunden-Ausschnitte. Jetzt gilt nur noch ein Konto als
+  Free, das Spotify ausdrücklich so meldet; bei allen anderen versucht
+  RetroMind ganze Songs, und lehnt Spotify das ab, übernimmt wie bisher von
+  selbst der normale Player.
+
 - **Startbildschirm lässt sich scrollen, Premium-Konto wählbar** (2026-12-15,
   PR #385): Passt auf dem Handy nicht alles auf den Startbildschirm (kleines
   Display oder große Schrift), kannst du ihn jetzt nach unten scrollen; der

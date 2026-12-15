@@ -11,6 +11,7 @@ import { deleteMyData, downloadMyData } from '../../lib/myData';
 import { warmUpGoogle } from '../../lib/googleAuth';
 import { useSecretAdminTaps } from '../../lib/admin';
 import { SpotifyAuth } from '../../hooks/useSpotifyAuth';
+import { isSpotifyPremium } from '../../lib/spotifyAuth';
 import { LANG, LANGUAGES, setLang, tr } from '../../lib/i18n';
 import { setInitials, useInitials } from '../../lib/initials';
 import { InitialsPicker } from '../../components/InitialsPicker';
@@ -264,7 +265,7 @@ export const Settings: React.FC<Props> = ({ cloud, spotifyAuth, state, set, onCl
                 )}
               </div>
               <p className="dim">
-                {spotifyAuth.status === 'signed_in' && spotifyAuth.user?.product === 'premium'
+                {spotifyAuth.status === 'signed_in' && isSpotifyPremium(spotifyAuth.user?.product)
                   ? tr('Premium detected: full songs, and the music fades in at the start (not on iPhone/iPad).', 'Premium erkannt: ganze Songs, die Musik wird beim Start langsam lauter (nicht auf iPhone/iPad).')
                   : spotifyAuth.status === 'signed_in'
                     ? tr('Without Premium, you get the regular Spotify player.', 'Ohne Premium bleibt es beim normalen Spotify-Player.')

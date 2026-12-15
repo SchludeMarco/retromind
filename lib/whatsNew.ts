@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Premium wird wieder erkannt': {
+    title: 'Premium is recognized again',
+    text: 'Since its changes in February 2026, Spotify no longer tells apps whether an account has Premium. RetroMind therefore took every account for Spotify Free, Premium accounts included, and only played 30-second previews. Now an account only counts as Free if Spotify explicitly says so; for all others RetroMind tries full songs, and if Spotify refuses, the regular player takes over by itself as before.',
+  },
   'Startbildschirm lässt sich scrollen, Premium-Konto wählbar': {
     title: 'Start screen scrolls, Premium account selectable',
     text: 'If the start screen doesn’t fit on your phone (small display or large text), you can now scroll it down, so the “Full songs” switch is no longer cut off. If Spotify reports an account without Premium, there is now the button “Sign in with your Premium account” next to the note: Spotify then asks which account you want to use.',

@@ -35,6 +35,7 @@ const SPOTIFY_PRODUCT_LABEL: Record<string, string> = {
   premium: 'Spotify Premium',
   free: 'Spotify Free',
   open: 'Spotify Free',
+  unknown: 'Spotify',
 };
 
 function formatBirthDate(iso: string): string {

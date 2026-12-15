@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { isSpotifyPremium } from './spotifyAuth';
 import { checkSpotifyApp, useConnectPlayback, useLoginLost, useNoDrm, usePremiumPlayback } from './spotifyPremium';
 
 // "Ganze Songs" on the welcome screen (Marco, 2026-12-15: "wenn man die App
@@ -122,7 +123,7 @@ export function useFullSongsCheck(active: boolean): FullSongsState {
   if (lost) return 'login';
   if (!acc.booted && !waited) return null;
   if (!acc.signedIn) return 'login';
-  if (acc.product && acc.product !== 'premium') return 'free';
+  if (acc.product && !isSpotifyPremium(acc.product)) return 'free';
   if (connect) return app === 'login' ? 'login' : app === 'ready' ? 'ready' : app === 'missing' || waited ? 'app' : null;
   if (noDrm) return 'browser';
   if (premium) return 'ready';
