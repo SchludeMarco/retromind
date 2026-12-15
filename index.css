@@ -2251,6 +2251,97 @@ html[data-theme="nachtschicht"] .splash-start:active {
   color: var(--color-retro-brown);
 }
 
+/* "Was seitdem geschah": the sensations from the destination date up to
+   today, a timeline under the year (components/YearWelcome, lib/sinceThen). */
+.rm-year-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.rm-since {
+  margin-top: 0.75rem;
+  animation: fadeIn 0.35s ease-out both;
+}
+.rm-since-lead {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  color: var(--color-retro-ink);
+}
+.rm-since-line {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.25rem;
+  border-left: 3px solid var(--rm-accent, var(--color-retro-ink));
+}
+.rm-since-year {
+  position: relative;
+  padding: 0 0 0.85rem 1.1rem;
+}
+.rm-since-year::before {
+  content: '';
+  position: absolute;
+  left: calc(-0.25rem - 8px);
+  top: 0.3rem;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--color-retro-paper-white);
+  border: 3px solid var(--rm-accent, var(--color-retro-ink));
+}
+.rm-since-year.is-today::before {
+  background: var(--rm-accent, var(--color-retro-ink));
+}
+.rm-since-yearnum {
+  display: block;
+  font-family: var(--font-serif, serif);
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  color: var(--color-retro-ink);
+}
+.rm-since-year ul {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.rm-since-item {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--color-retro-ink);
+}
+.rm-since-emoji {
+  flex-shrink: 0;
+  width: 1.6rem;
+  text-align: center;
+  font-size: 1.15rem;
+}
+.rm-since-text small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-retro-brown);
+}
+.rm-since-next {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-weight: 700;
+  color: var(--rm-accent, var(--color-retro-ink));
+  text-decoration: underline;
+}
+.rm-since-more {
+  margin-top: 0.25rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-since { animation: none; }
+}
+
 /* The hidden Spotify player (hooks/useSpotifyBackground). Spotify replaces
    the inner element with its iframe, so this wrapper does the hiding. */
 .spotify-host {

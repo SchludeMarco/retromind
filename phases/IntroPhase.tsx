@@ -404,7 +404,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
           <button type="button" className={`rm-album-stat ${yearOpen ? 'is-open' : ''}`} aria-expanded={yearOpen} onClick={() => setYearOpen((o) => !o)}>
             <span className="rm-album-stat-label">{tr('Your year', 'Dein Jahr')}</span>
             <span className="rm-album-stat-num">{travelYear ?? ''}</span>
-            <span className="rm-album-stat-note">{tr('Tap for the year’s film', 'Antippen für den Film zum Jahr')}</span>
+            <span className="rm-album-stat-note">{tr('Tap for its film and what happened since', 'Antippen für Film und was seitdem geschah')}</span>
           </button>
           <button type="button" className="rm-album-stat" onClick={onOpenLifeLine}>
             <span className="rm-album-stat-label">{tr('Your book', 'Dein Buch')}</span>

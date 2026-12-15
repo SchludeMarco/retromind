@@ -93,6 +93,8 @@ const YEAR_OF: Record<number, [en: string, de: string]> = {
   2022: ['the year of ChatGPT', 'das Jahr von ChatGPT'],
   2023: ['the year of "Barbenheimer"', 'das Jahr von „Barbenheimer“'],
   2024: ['the year of the Eras Tour', 'das Jahr der Heim-EM'],
+  2025: ['the year of the first pope from the US', 'das Jahr des ersten Papstes aus den USA'],
+  2026: ['the year of the first World Cup with 48 teams', 'das Jahr der ersten WM mit 48 Mannschaften'],
 };
 
 /** "the year of the fall of the Berlin Wall", or null for a year without a line. */
