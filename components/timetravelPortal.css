@@ -267,3 +267,44 @@ html.rm-tt-lock body {
   transform: none;
   filter: none;
 }
+
+/* The music bar under Horizon (Marco, 2026-12-15): the same bar as at
+   RetroMind's bottom edge, in a strip below Horizon in Horizon's colour. */
+.rm-tt-portal.has-music .rm-tt-frame {
+  bottom: auto;
+  height: calc(100% - 4rem - env(safe-area-inset-bottom));
+}
+.rm-tt-music {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(4rem + env(safe-area-inset-bottom));
+  padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.26s ease, visibility 0s linear 0.26s;
+}
+.rm-tt-music.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.42s ease;
+}
+.rm-tt-music .rm-music-mini {
+  width: 100%;
+  max-width: 24rem;
+  height: 3rem;
+  box-sizing: border-box;
+}
+@media (max-width: 359px) {
+  .rm-tt-music .rm-music-mini > button:first-child { display: none; }
+}
+/* The music panel and the favourite card open over Horizon, not under it. */
+html.rm-tt-lock .music-dock-backdrop { z-index: 1400; }
+html.rm-tt-lock .music-ticker { z-index: 1401; }
+html.rm-tt-lock .music-full-hint { z-index: 1402; }
+html.rm-tt-lock .rm-fav-card-wrap { z-index: 1500; }

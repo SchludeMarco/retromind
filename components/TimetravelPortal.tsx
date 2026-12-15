@@ -92,7 +92,11 @@ function whoosh(back: boolean) {
   }
 }
 
-export const TimetravelPortal: React.FC = () => {
+export const TimetravelPortal: React.FC<{
+  /** The music bar of the bottom edge (components/MusicMini), shown under
+   *  Horizon too (Marco, 2026-12-15); null while there is no music. */
+  music?: React.ReactNode;
+}> = ({ music = null }) => {
   const req = useTimetravelRequest();
   const theme = useTheme();
   const [phase, setPhase] = useState<Phase>('closed');
@@ -298,10 +302,12 @@ export const TimetravelPortal: React.FC = () => {
   const x = from ? `${from.x}px` : '50%';
   const y = from ? `${from.y}px` : '50%';
   const shown = phase === 'open';
+  const hasMusic = !!music && !foreign;
+  const frameBg = foreign ? '#fff' : FRAME_BG[theme] || '#0e0f1a';
 
   return (
     <div
-      className={`rm-tt-portal is-${phase}${calm ? ' is-calm' : ''} no-print`}
+      className={`rm-tt-portal is-${phase}${calm ? ' is-calm' : ''}${hasMusic ? ' has-music' : ''} no-print`}
       style={{ ['--tt-x' as string]: x, ['--tt-y' as string]: y }}
       role={phase === 'closed' ? undefined : 'dialog'}
       aria-modal={phase === 'closed' ? undefined : true}
@@ -346,11 +352,19 @@ export const TimetravelPortal: React.FC = () => {
           src={src}
           title="RetroMind Horizon"
           className={`rm-tt-frame${shown ? ' is-shown' : ''}`}
-          style={{ background: foreign ? '#fff' : FRAME_BG[theme] || '#0e0f1a' }}
+          style={{ background: frameBg }}
           tabIndex={shown ? 0 : -1}
           onLoad={onFrameLoad}
           allow="clipboard-write"
         />
+      )}
+      {/* The music bar at the bottom edge, as in RetroMind: Horizon ends above
+          it, so nothing of Horizon (its tab bar) lies under it. The music
+          itself keeps playing in RetroMind below. */}
+      {hasMusic && (
+        <div className={`rm-tt-music${shown ? ' is-shown' : ''}`} style={{ background: frameBg }} aria-hidden={shown ? undefined : true}>
+          {music}
+        </div>
       )}
       {phase !== 'closed' && phase !== 'closing' && (!shown || foreign) && (
         <button type="button" className="rm-tt-close" onClick={requestClose}>

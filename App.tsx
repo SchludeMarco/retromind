@@ -971,7 +971,7 @@ const App: React.FC = () => {
       {verified && !showSplash && !warm && !albumHome && <TimetravelCorner />}
       {verified && !showSplash && !warm && <AdventCorner onOpen={openAdvent} />}
       {/* RetroMind Timetravel over this page, with the time tunnel (2026-12-14). */}
-      {verified && <TimetravelPortal />}
+      {verified && <TimetravelPortal music={musicMini?.('float')} />}
       {/* Coming out of the time machine: the dark clock room opens from the
           middle onto the app (after "Set the clock" on the ticket). */}
       {arrival && (

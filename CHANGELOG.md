@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Musik auch in Horizon** (2026-12-15, PR #387): Bist du in RetroMind
+  Horizon, siehst du jetzt am unteren Rand dieselbe Musikleiste wie in
+  RetroMind: zurück, Pause/Abspielen, weiter, der laufende Song und das Herz
+  zum Merken. Ein Tipp auf den Song öffnet die ganze Musiksteuerung, direkt
+  über Horizon. Horizon endet über der Leiste, nichts wird verdeckt.
+
 - **Premium wird wieder erkannt** (2026-12-15, PR #386): Spotify verrät Apps
   seit seinen Änderungen vom Februar 2026 nicht mehr, ob ein Konto Premium
   hat. RetroMind hielt darum jedes Konto für Spotify Free, auch Premium-Konten,

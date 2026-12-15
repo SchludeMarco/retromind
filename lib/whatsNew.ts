@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Musik auch in Horizon': {
+    title: 'Music in Horizon too',
+    text: 'When you are in RetroMind Horizon, the same music bar as in RetroMind now shows at the bottom edge: back, pause/play, next, the song playing and the heart to save it. Tapping the song opens the full music controls, right over Horizon. Horizon ends above the bar, so nothing is covered.',
+  },
   'Premium wird wieder erkannt': {
     title: 'Premium is recognized again',
     text: 'Since its changes in February 2026, Spotify no longer tells apps whether an account has Premium. RetroMind therefore took every account for Spotify Free, Premium accounts included, and only played 30-second previews. Now an account only counts as Free if Spotify explicitly says so; for all others RetroMind tries full songs, and if Spotify refuses, the regular player takes over by itself as before.',
