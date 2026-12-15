@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Symbole im Zeitstrudel jetzt gut zu sehen': {
+    title: 'Symbols in the time vortex now easy to see',
+    text: 'The symbols of the destination decade were hiding behind the clock and the time display and were too faint. Now they float in front, bigger, brighter and a little longer, but still washed-out, glowing outlines.',
+  },
   'Symbole des Ziel-Jahrzehnts im Zeitstrudel': {
     title: 'Symbols of the destination decade in the time vortex',
     text: 'When the time journey starts, at the beginning and with every new destination, a few symbols of the decade you are travelling to flash up in the vortex: just washed-out, warmly glowing outlines, each for a moment, then the vortex pulls them along. For the 80s a Walkman, a puzzle cube and a video tape, for example; for the 90s a Tamagotchi, a CD and a floppy disk. With reduced motion they stay away.',

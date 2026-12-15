@@ -3724,8 +3724,9 @@ html[data-ticker] .rm-bottom-music {
 
 /* Shapes of the destination's decade in the pull (components/DecadeGhosts):
    washed-out outlines only, a soft glow, each for a moment, drifting a
-   little towards the centre as they fade. */
-.rm-decade-ghosts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+   little towards the centre as they fade. In front of the whirling clock
+   and panels (z-index), else they hide behind them. */
+.rm-decade-ghosts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
 .rm-decade-ghost {
   position: absolute;
   left: calc(50% + var(--gx) - var(--gs) / 2);
@@ -3733,21 +3734,21 @@ html[data-ticker] .rm-bottom-music {
   width: var(--gs);
   height: var(--gs);
   fill: none;
-  stroke: #f3d49a;
-  stroke-width: 1.6;
+  stroke: #fff1cf;
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0;
-  filter: blur(1.6px) drop-shadow(0 0 6px rgb(232 168 56 / 0.7));
+  filter: blur(0.9px) drop-shadow(0 0 5px rgb(255 196 90 / 0.95)) drop-shadow(0 0 14px rgb(232 168 56 / 0.7));
   animation-name: rmDecadeGhost;
   animation-timing-function: ease-in-out;
   animation-fill-mode: both;
 }
 @keyframes rmDecadeGhost {
-  0% { opacity: 0; transform: rotate(var(--gr)) scale(0.85); filter: blur(4px) drop-shadow(0 0 6px rgb(232 168 56 / 0.7)); }
-  35% { opacity: 0.55; transform: rotate(var(--gr)) scale(1); filter: blur(1.6px) drop-shadow(0 0 6px rgb(232 168 56 / 0.7)); }
-  65% { opacity: 0.45; }
-  100% { opacity: 0; transform: translate(calc(var(--gx) * -0.35), calc(var(--gy) * -0.35)) rotate(calc(var(--gr) * -1)) scale(0.6); filter: blur(5px) drop-shadow(0 0 6px rgb(232 168 56 / 0.7)); }
+  0% { opacity: 0; transform: rotate(var(--gr)) scale(0.8); filter: blur(4px) drop-shadow(0 0 5px rgb(255 196 90 / 0.95)) drop-shadow(0 0 14px rgb(232 168 56 / 0.7)); }
+  30% { opacity: 0.9; transform: rotate(var(--gr)) scale(1); filter: blur(0.9px) drop-shadow(0 0 5px rgb(255 196 90 / 0.95)) drop-shadow(0 0 14px rgb(232 168 56 / 0.7)); }
+  70% { opacity: 0.8; transform: rotate(var(--gr)) scale(1.02); }
+  100% { opacity: 0; transform: translate(calc(var(--gx) * -0.4), calc(var(--gy) * -0.4)) rotate(calc(var(--gr) * -1)) scale(0.55); filter: blur(5px) drop-shadow(0 0 5px rgb(255 196 90 / 0.95)) drop-shadow(0 0 14px rgb(232 168 56 / 0.7)); }
 }
 @media (prefers-reduced-motion: reduce) { .rm-decade-ghosts { display: none; } }
 
