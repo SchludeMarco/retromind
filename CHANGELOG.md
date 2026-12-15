@@ -8,7 +8,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 ## Unreleased
 
 - **Startbildschirm lässt sich scrollen, Premium-Konto wählbar** (2026-12-15,
-  PR #PRNR): Passt auf dem Handy nicht alles auf den Startbildschirm (kleines
+  PR #385): Passt auf dem Handy nicht alles auf den Startbildschirm (kleines
   Display oder große Schrift), kannst du ihn jetzt nach unten scrollen; der
   Schalter „Ganze Songs“ wird nicht mehr abgeschnitten. Meldet Spotify ein
   Konto ohne Premium, gibt es neben dem Hinweis jetzt den Knopf „Mit
