@@ -232,7 +232,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   von 1950 bis 2026, jedes mit Monat, damit nur zählt, was nach dem
   gewählten Datum geschah. Einige gibt es nur auf Deutsch oder nur auf
   Englisch (Wunder von Bern, Mustang). Erst acht, dann „Alle … bis heute
-  zeigen“; am Ende „Heute“ mit dem Weg in RetroMind Timetravel. Keine KI,
+  zeigen“; am Ende „Heute“ mit dem Weg in RetroMind Horizon. Keine KI,
   kein Server. Neue Sensationen kommen als Zeile in `lib/sinceThen.ts` dazu.
 - **Stuben-Ecke in jeder Station** – über jeder Station der Reise steht eine
   eigene Ecke der Stube (Sessel, Fernseher, Plattenspieler, Schreibtisch,
@@ -718,7 +718,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`lib/theme.ts`](lib/theme.ts)); Farben stehen in [`index.css`](index.css).
   Das gedruckte Erinnerungs-Buch bleibt immer im klassischen Papier-Look.
 
-### RetroMind Timetravel (eigene App)
+### RetroMind Horizon (eigene App)
+
+Bis 2026-12-15 hieß das Modul „RetroMind Timetravel“; Repo, Adresse,
+App-Kennung `retromind-timetravel` und die Code-Namen (`Timetravel…`) sind
+geblieben, damit Links und Gästeliste weiter funktionieren.
 
 Die Zeitachse „zurück, jetzt, nach vorn“ ist seit 2026-12-11 ein eigenes
 Modul wie die Gaming-Edition, mit eigenem Repo
@@ -732,44 +736,44 @@ die Sprache reist als `?lang=` mit, ein Bereich als `area=`.
 
 **Wie eine App** (seit 2026-12-14,
 [`components/TimetravelPortal.tsx`](components/TimetravelPortal.tsx)):
-Timetravel öffnet sich nicht mehr in einem neuen Tab, sondern über dieser
+Horizon öffnet sich nicht mehr in einem neuen Tab, sondern über dieser
 Seite (Iframe), mit einer Zeitreise als Übergang: die Seite wird leicht
 unscharf, ein Kreis öffnet sich von der angetippten Stelle zum Zeittunnel
 (Ringe in Bernstein und Türkis, die Sanduhr dreht sich, die Jahre zählen
 von 1985 bis heute, ein leises Rauschen, still bei ausgeschaltetem Ton),
-dann blendet Timetravel ein. Zurück geht es über „RetroMind“ oben in
-Timetravel, die Zurück-Taste des Handys oder Esc: alles läuft rückwärts, der
+dann blendet Horizon ein. Zurück geht es über „RetroMind“ oben in
+Horizon, die Zurück-Taste des Handys oder Esc: alles läuft rückwärts, der
 Kreis schließt sich auf die Stelle, von der er kam. Die Musik läuft weiter,
-weil diese Seite bleibt. Timetravel trägt dabei den aktuellen Look
+weil diese Seite bleibt. Horizon trägt dabei den aktuellen Look
 (`?theme=`: Papier und Schriften von Klassisch, Nachtschicht, Retro Warm
-oder Fotoalbum, im Timetravel-Repo `src/embed.ts`) und wechselt mit, wenn
+oder Fotoalbum, im Horizon-Repo `src/embed.ts`) und wechselt mit, wenn
 hier der Look wechselt. Nach dem Schließen bleibt es geladen, beim nächsten
 Öffnen ist es sofort da (kürzerer Tunnel) und steht, wo man war. Weil
 Browser eingebetteten Seiten fremde Cookies sperren, gibt die
-Timetravel-Tür bei `embed=1` ein Gäste-Token für 12 Stunden aus; läuft es
-ab, holt diese Seite still einen neuen Pass. Antwortet statt Timetravel
+Horizon-Tür bei `embed=1` ein Gäste-Token für 12 Stunden aus; läuft es
+ab, holt diese Seite still einen neuen Pass. Antwortet statt Horizon
 etwas anderes (ein Hinweis der Tür), wird es mit „‹ RetroMind“ gezeigt;
 antwortet nichts, bietet die Ebene „Nochmal versuchen“ und „In neuem Tab
-öffnen“. Mittelklick oder Strg/Cmd-Klick auf einen Timetravel-Link öffnet
+öffnen“. Mittelklick oder Strg/Cmd-Klick auf einen Horizon-Link öffnet
 weiter einen Tab. Bei „Bewegung reduzieren“ gibt es statt des Tunnels ein
 ruhiges Überblenden. Nachrichten zwischen beiden gehen nur an die jeweils
 andere, feste Adresse.
 
-- **Fotoalbum-Look:** eigener Bereich „Timetravel“ in der Leiste unten
+- **Fotoalbum-Look:** eigener Bereich „Horizon“ in der Leiste unten
   (zwischen Erinnerungen und Spielhalle, `AlbumTimetravel` in
   [`components/album/AlbumChrome.tsx`](components/album/AlbumChrome.tsx)) mit
   Karte und Sprüngen in die vier Bereiche; ein Punkt, bis sie einmal offen
   war; dazu ein Eintrag im Menü unter „Deine Reise“.
-- **Klassisch und Nachtschicht:** das Timetravel-Symbol mit Titel oben
+- **Klassisch und Nachtschicht:** das Horizon-Symbol mit Titel oben
   rechts, Gaming gegenüber oben links; in Retro Warm oben in der Leiste
   ganz rechts, der Joystick links daneben
   ([`components/TimetravelCorner.tsx`](components/TimetravelCorner.tsx)).
 - **Andere Looks:** die dunkle Karte auf der Startseite
   ([`components/TimetravelTeaser.tsx`](components/TimetravelTeaser.tsx)) und
-  „RetroMind Timetravel“ in den Steuerelementen, jeweils mit „Neu“.
+  „RetroMind Horizon“ in den Steuerelementen, jeweils mit „Neu“.
 - **Gästeliste:** `retromind-timetravel` steht in `APP_IDS`, `APP_ORIGINS`
   und den App-Namen ([`api/_guests.js`](api/_guests.js)), also in Omni Admin
-  einzeln freigebbar. Timetravel fragt mit einem eigenen Schlüssel nach:
+  einzeln freigebbar. Horizon fragt mit einem eigenen Schlüssel nach:
   `APP_SECRET_RETROMIND_TIMETRAVEL` hier gleich `APPS_GUEST_SECRET` dort
   (`appSecretOk` nimmt neben dem gemeinsamen Schlüssel den eigenen einer App,
   aber nur für Fragen zu dieser App).

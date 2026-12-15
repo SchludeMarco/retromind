@@ -15,7 +15,7 @@ export const TimetravelTeaser: React.FC = () => (
     <span className="rm-za-teaser-text">
       <span className="rm-za-teaser-kicker">
         {!timetravelOpened() && <span className="rm-za-teaser-new">{tr('New', 'Neu')}</span>}
-        RetroMind Timetravel
+        RetroMind Horizon
       </span>
       <strong>{tr('What just happened, what’s coming?', 'Was ist gerade passiert, was kommt?')}</strong>
       <span className="rm-za-teaser-note">

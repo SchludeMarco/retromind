@@ -15,11 +15,11 @@ export const TimetravelCorner: React.FC<{ inBar?: boolean }> = ({ inBar = false 
   <a
     {...timetravelLinkProps()}
     className={`rm-gaming-corner rm-tt-corner no-print ${inBar ? 'is-in-bar' : 'is-on-page'}`}
-    aria-label={tr('Open RetroMind Timetravel', 'RetroMind Timetravel öffnen')}
-    title={tr('RetroMind Timetravel: what just happened, what’s coming', 'RetroMind Timetravel: was gerade passiert ist, was kommt')}
+    aria-label={tr('Open RetroMind Horizon', 'RetroMind Horizon öffnen')}
+    title={tr('RetroMind Horizon: what just happened, what’s coming', 'RetroMind Horizon: was gerade passiert ist, was kommt')}
   >
     <img src="/timetravel-icon.webp" alt="" width={96} height={96} decoding="async" />
-    <span>Timetravel</span>
+    <span>Horizon</span>
     {!timetravelOpened() && <i className="rm-tt-corner-dot" aria-label={tr('new', 'neu')} />}
   </a>
 );

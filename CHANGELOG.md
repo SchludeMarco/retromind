@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Timetravel heißt jetzt RetroMind Horizon** (2026-12-15, PR #383): RetroMind
+  selbst ist schon die Zeitreise, darum war „Timetravel“ doppelt gemoppelt.
+  Das Modul für das, was gerade passiert und was kommt, heißt jetzt
+  „Horizon“: der Blick nach vorn. Neu sind der Name oben in der Ecke, im
+  Fotoalbum-Tab, auf der Startkarte, im Menü und in den Steuerelementen,
+  dazu der Schriftzug im Logo. Die Adresse bleibt gleich.
+
 - **Was seitdem geschah** (2026-12-15, PR #382): Unter „Willkommen im Jahr
   …“ steht jetzt neben dem Video der Knopf „✨ Was seitdem geschah“. Er
   zeigt als Zeitleiste alle großen Sensationen von deiner Zielzeit bis

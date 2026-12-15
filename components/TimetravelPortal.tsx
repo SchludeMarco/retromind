@@ -305,7 +305,7 @@ export const TimetravelPortal: React.FC = () => {
       style={{ ['--tt-x' as string]: x, ['--tt-y' as string]: y }}
       role={phase === 'closed' ? undefined : 'dialog'}
       aria-modal={phase === 'closed' ? undefined : true}
-      aria-label="RetroMind Timetravel"
+      aria-label="RetroMind Horizon"
       aria-hidden={phase === 'closed' ? true : undefined}
     >
       <div className="rm-tt-veil" aria-hidden="true" />
@@ -316,11 +316,11 @@ export const TimetravelPortal: React.FC = () => {
           <span className="rm-tt-core-year" aria-hidden="true">
             {year}
           </span>
-          <span className="rm-tt-core-label">Timetravel</span>
-          {phase === 'opening' && !failed && <span className="sr-only">{tr('Opening Timetravel…', 'Timetravel öffnet sich…')}</span>}
+          <span className="rm-tt-core-label">Horizon</span>
+          {phase === 'opening' && !failed && <span className="sr-only">{tr('Opening Horizon…', 'Horizon öffnet sich…')}</span>}
           {failed && (
             <div className="rm-tt-fail" role="alert">
-              <p>{tr('Timetravel is not answering right now.', 'Timetravel antwortet gerade nicht.')}</p>
+              <p>{tr('Horizon is not answering right now.', 'Horizon antwortet gerade nicht.')}</p>
               <div className="rm-tt-fail-actions">
                 <button
                   type="button"
@@ -344,7 +344,7 @@ export const TimetravelPortal: React.FC = () => {
           key={frameKey}
           ref={frame}
           src={src}
-          title="RetroMind Timetravel"
+          title="RetroMind Horizon"
           className={`rm-tt-frame${shown ? ' is-shown' : ''}`}
           style={{ background: foreign ? '#fff' : FRAME_BG[theme] || '#0e0f1a' }}
           tabIndex={shown ? 0 : -1}

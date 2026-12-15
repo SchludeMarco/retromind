@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Timetravel heißt jetzt RetroMind Horizon': {
+    title: 'Timetravel is now called RetroMind Horizon',
+    text: 'RetroMind itself is already the time journey, so “Timetravel” said the same thing twice. The module for what just happened and what is coming is now called “Horizon”: the look ahead. The new name shows in the corner at the top, in the photo album tab, on the start card, in the menu and in the controls, and the logo has the new lettering. The address stays the same.',
+  },
   'Was seitdem geschah': {
     title: 'What happened since',
     text: 'Under “Welcome to the year …” there is now, next to the video, the button “✨ What happened since”. It shows a timeline of the big sensations from your destination date up to today, year by year with the month: from the Moon landing and the fall of the Berlin Wall to the first iPhone and the 2026 World Cup. Only what happened after your date counts. The first eight come first, “Show all … up to today” opens the rest. At the end stands “Today”, with the way into RetroMind Timetravel, where it goes on with what’s coming. In the photo album look you find it under “Your year”.',
