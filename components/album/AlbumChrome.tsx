@@ -69,7 +69,7 @@ export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => v
     { id: 'home', label: tr('Home', 'Zuhause') },
     { id: 'train', label: tr('Train ride', 'Zugfahrt') },
     { id: 'memories', label: tr('Memories', 'Erinnerungen') },
-    { id: 'timetravel', label: 'Timetravel' },
+    { id: 'timetravel', label: 'Horizon' },
     { id: 'arcade', label: tr('Arcade', 'Spielhalle') },
   ];
   return (
@@ -163,11 +163,11 @@ export const AlbumTimetravel: React.FC = () => {
     <div className="space-y-4 animate-fadeIn">
       <div>
         <p className="rm-album-kicker">{tr('Back, now, forward', 'Zurück, jetzt, nach vorn')}</p>
-        <h2 className="rm-album-title">Timetravel</h2>
+        <h2 className="rm-album-title">Horizon</h2>
       </div>
       <a {...link()} className="rm-album-tt-card">
         <span className="flex items-center gap-4">
-          <img src="/timetravel-logo.webp" alt="RetroMind Timetravel" width={240} height={284} className="rm-album-tt-logo" />
+          <img src="/timetravel-logo.webp" alt="RetroMind Horizon" width={240} height={284} className="rm-album-tt-logo" />
           <span className="rm-album-tt-line flex-1" aria-hidden="true">
             <span className="rm-album-tt-past" />
             <span className="rm-album-tt-dot" />
@@ -182,7 +182,7 @@ export const AlbumTimetravel: React.FC = () => {
             )}
           </span>
         </span>
-        <span className="rm-album-tt-cta">{tr('Open Timetravel', 'Timetravel öffnen')} ›</span>
+        <span className="rm-album-tt-cta">{tr('Open Horizon', 'Horizon öffnen')} ›</span>
         <span className="text-sm text-[#a3a6bf]">{tr('Opens right here; your music keeps playing.', 'Öffnet sich gleich hier, deine Musik läuft weiter.')}</span>
       </a>
       <div className="rm-album-card !p-0 overflow-hidden">

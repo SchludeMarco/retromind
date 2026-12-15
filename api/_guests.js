@@ -227,7 +227,7 @@ export const appIdForOrigin = (origin) => ORIGIN_APP[origin] || null;
 const APP_NAMES = {
   retromind: "RetroMind",
   "retromind-gaming": "RetroMind Gaming",
-  "retromind-timetravel": "RetroMind Timetravel",
+  "retromind-timetravel": "RetroMind Horizon",
   toolpulse: "ToolPulse",
   smartcraft: "Sm@rtCraft 3.0",
   rumble: "Rumble",
