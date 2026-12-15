@@ -189,6 +189,17 @@ function parseTokenResponse(data: any, fallbackRefreshToken: string | null = nul
   };
 }
 
+// Spotify no longer tells apps whether an account is Premium: since its
+// February 2026 Web API changes, GET /me has no "product" field, so every
+// login came back as 'unknown' and RetroMind treated even Premium accounts
+// as Free (Marco, 2026-12-15: "Dieses Spotify-Konto hat kein Premium", with
+// Premium). Only an explicit Free answer counts as Free now; for everyone
+// else the Premium player is tried, and if Spotify refuses to play, the
+// regular player takes over by itself (lib/spotifyPremium).
+export function isSpotifyPremium(product: string | null | undefined): boolean {
+  return !!product && product !== 'free' && product !== 'open';
+}
+
 export async function fetchSpotifyProfile(accessToken: string): Promise<SpotifyUser> {
   const res = await fetch('https://api.spotify.com/v1/me', {
     headers: { Authorization: `Bearer ${accessToken}` },

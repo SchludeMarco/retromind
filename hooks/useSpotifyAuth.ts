@@ -11,6 +11,7 @@ import {
   SpotifyToken,
   SpotifyLoginExpired,
   rememberPremiumLogin,
+  isSpotifyPremium,
   hadPremiumLogin,
 } from '../lib/spotifyAuth';
 import { setLoginLost, setPremiumTokenSource } from '../lib/spotifyPremium';
@@ -36,7 +37,7 @@ export function useSpotifyAuth() {
     const profile = await fetchSpotifyProfile(token.accessToken);
     setUser(profile);
     setStatus('signed_in');
-    if (profile.product === 'premium') rememberPremiumLogin(true);
+    if (isSpotifyPremium(profile.product)) rememberPremiumLogin(true);
     setLoginLost(false);
   }, []);
 
@@ -151,7 +152,7 @@ export function useSpotifyAuth() {
   useEffect(() => {
     const streaming = /\bstreaming\b/.test(tokenRef.current?.scope ?? '');
     setPremiumTokenSource(
-      status === 'signed_in' && user?.product === 'premium' && streaming ? getFreshAccessToken : null,
+      status === 'signed_in' && isSpotifyPremium(user?.product) && streaming ? getFreshAccessToken : null,
       tokenRef.current?.scope ?? ''
     );
     // Search and music to the topic work with any login (lib/spotifyApi).

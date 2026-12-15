@@ -594,6 +594,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Startbildschirm nicht aufs Display, lässt er sich scrollen. Ist er aus, wird nichts geprüft
   ([`lib/fullSongs.ts`](lib/fullSongs.ts)); die Gaming-Tür prüft weiter mit
   [`hooks/useSpotifyAppCheck.ts`](hooks/useSpotifyAppCheck.ts).
+  Ob ein Konto Premium hat, verrät Spotify seit Februar 2026 nicht mehr
+  (`product` fehlt in `/v1/me`); RetroMind behandelt darum nur ein
+  ausdrücklich als Free gemeldetes Konto als Free
+  (`isSpotifyPremium` in [`lib/spotifyAuth.ts`](lib/spotifyAuth.ts)).
   Ohne Premium, ohne Anmeldung oder wenn Spotifys Player nicht startet,
   bleibt es beim eingebetteten Player. Kommt über Spotifys Player nach dem Start kein Song (Spotify lehnt
   das Abspielen ab oder es bleibt still), übernimmt nach spätestens etwa
