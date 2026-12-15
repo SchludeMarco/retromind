@@ -3855,6 +3855,16 @@ html.rm-frozen body *:not(.rm-thaw):not(.rm-thaw *):not(.rm-arrival-show):not(.r
   transform: translateY(2px);
   box-shadow: 0 2px 0 #0f6b30, 0 4px 12px rgb(0 0 0 / 0.5);
 }
+.rm-splash-spotify.is-note {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1dfb8;
+  background: rgb(0 0 0 / 0.55);
+  border: 1px solid #c9ab78;
+  box-shadow: none;
+  animation: none;
+}
 .rm-splash-spotify.is-ready {
   padding: 6px 14px;
   font-size: 13px;
