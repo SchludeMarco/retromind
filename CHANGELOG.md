@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Schalter „Ganze Songs“ gut sichtbar, Spotify-Knopf immer da** (2026-12-15,
+  PR #PRNR): Der Schalter „Ganze Songs (Spotify Premium)“ auf dem Startbildschirm ist jetzt so groß
+  wie der Musik-Schalter darüber, leuchtet Spotify-grün, wenn er an ist, und
+  lässt sich mit dem Finger gut treffen. Außerdem bleibt der grüne Knopf nicht
+  mehr weg, wenn RetroMind nicht sofort herausfindet, ob ganze Songs laufen:
+  Nach spätestens drei Sekunden bietet er an, dich bei Spotify anzumelden oder
+  (auf dem Handy) die Spotify-App zu öffnen.
+
 - **Timetravel heißt jetzt RetroMind Horizon** (2026-12-15, PR #383): RetroMind
   selbst ist schon die Zeitreise, darum war „Timetravel“ doppelt gemoppelt.
   Das Modul für das, was gerade passiert und was kommt, heißt jetzt

@@ -436,20 +436,25 @@ export const SplashScreen: React.FC<{
           </span>
         </button>
         {musicAllowed && (
+          // As big and clear as the music switch above, with a finger-sized
+          // tap area (Marco, 2026-12-15: "kaum sichtbar und nicht wirklich
+          // anwählbar").
           <button
             type="button"
             role="switch"
             aria-checked={fullSongs}
             disabled={struck}
             onClick={() => setFullSongsWanted(!fullSongs)}
-            className="flex items-center gap-3 rounded-full border border-[#c9ab78]/40 bg-black/25 pl-4 pr-2 py-1.5 text-xs font-semibold text-[#f1dfb8] hover:bg-black/40"
+            className={`rm-fullsongs-switch flex items-center gap-3 rounded-full border-2 pl-4 pr-2 py-2 text-sm font-semibold text-[#f1dfb8] ${
+              fullSongs ? 'border-[#1db954] bg-[#1db954]/15' : 'border-[#c9ab78]/60 bg-black/40'
+            }`}
           >
-            <span>{tr('Full songs (Spotify Premium)', 'Ganze Songs (Spotify Premium)')}</span>
+            <span>🎧 {tr('Full songs (Spotify Premium)', 'Ganze Songs (Spotify Premium)')}</span>
             <span
               aria-hidden="true"
-              className={`relative w-9 h-5 rounded-full transition-colors ${fullSongs ? 'bg-[#1db954]' : 'bg-[#5a4630]'}`}
+              className={`relative w-11 h-6 rounded-full transition-colors ${fullSongs ? 'bg-[#1db954]' : 'bg-[#5a4630]'}`}
             >
-              <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-[#f7ecd6] transition-transform ${fullSongs ? 'translate-x-4' : ''}`} />
+              <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-[#f7ecd6] transition-transform ${fullSongs ? 'translate-x-5' : ''}`} />
             </span>
           </button>
         )}

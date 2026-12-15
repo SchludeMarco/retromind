@@ -88,6 +88,15 @@ export function useFullSongsCheck(active: boolean): FullSongsState {
   const lost = useLoginLost();
   const [app, setApp] = useState<'ready' | 'missing' | 'login' | null>(null);
   const checking = active && on && connect;
+  // Never leave the screen without an answer (Marco, 2026-12-15: "keine
+  // Möglichkeit Spotify zu öffnen"): if the silent sign-in or the app check
+  // hasn't answered after a few seconds, offer the step that helps anyway.
+  const [waited, setWaited] = useState(false);
+  useEffect(() => {
+    if (!active || !on) return setWaited(false);
+    const t = window.setTimeout(() => setWaited(true), 3000);
+    return () => window.clearTimeout(t);
+  }, [active, on]);
 
   // Phones: is the Spotify app there? Again on coming back to the page and every few seconds.
   useEffect(() => {
@@ -111,10 +120,10 @@ export function useFullSongsCheck(active: boolean): FullSongsState {
 
   if (!active || !on || !acc.configured) return null;
   if (lost) return 'login';
-  if (!acc.booted) return null;
+  if (!acc.booted && !waited) return null;
   if (!acc.signedIn) return 'login';
   if (acc.product && acc.product !== 'premium') return 'free';
-  if (connect) return app === 'missing' ? 'app' : app === 'login' ? 'login' : app === 'ready' ? 'ready' : null;
+  if (connect) return app === 'login' ? 'login' : app === 'ready' ? 'ready' : app === 'missing' || waited ? 'app' : null;
   if (noDrm) return 'browser';
   if (premium) return 'ready';
   // Premium, but the login is from before the "streaming" permission: sign in once more.
