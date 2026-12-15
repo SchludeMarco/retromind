@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Schalter „Ganze Songs“ beim Start** (2026-12-15, PR #PRNR): Unter „Echte
+- **Schalter „Ganze Songs“ beim Start** (2026-12-15, PR #381): Unter „Echte
   Hits deines Jahrzehnts“ gibt es jetzt den Schalter „Ganze Songs (Spotify
   Premium)“. Ist er an, prüft RetroMind vor der Zeitreise auf Handy und
   Computer, ob die Songs in voller Länge laufen werden. Wenn nicht, bietet
