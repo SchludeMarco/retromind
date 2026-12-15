@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Was seitdem geschah** (2026-12-15, PR #382): Unter „Willkommen im Jahr
+  …“ steht jetzt neben dem Video der Knopf „✨ Was seitdem geschah“. Er
+  zeigt als Zeitleiste alle großen Sensationen von deiner Zielzeit bis
+  heute, Jahr für Jahr mit Monat: von der Mondlandung über den Mauerfall und
+  das erste iPhone bis zur WM 2026. Es zählt nur, was nach deinem Datum
+  passiert ist. Zuerst kommen die ersten acht, „Alle … bis heute zeigen“
+  klappt den Rest auf. Am Ende steht „Heute“ mit dem Weg in RetroMind
+  Timetravel, wo es weitergeht mit dem, was kommt. Im Fotoalbum findest du
+  es unter „Dein Jahr“.
+
 - **Schalter „Ganze Songs“ beim Start** (2026-12-15, PR #381): Unter „Echte
   Hits deines Jahrzehnts“ gibt es jetzt den Schalter „Ganze Songs (Spotify
   Premium)“. Ist er an, prüft RetroMind vor der Zeitreise auf Handy und

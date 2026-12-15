@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useMuted } from '../lib/mute';
 import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
-import { isGerman, tr } from '../lib/i18n';
+import { isGerman, LOCALE, tr } from '../lib/i18n';
 import { yearPhrase } from '../lib/robotVoice';
 import { yearOf } from '../lib/yearFacts';
+import { monthLabel, sensationsSince, type Sensation } from '../lib/sinceThen';
+import { timetravelLinkProps } from '../lib/timetravelLink';
 
 // "Welcome to the year 1975" above every stop, so you always know where the
 // time machine has put you (Marco, 2026-10-14: "der entsprechende Text
@@ -75,15 +77,85 @@ const Player: React.FC<{ video: Video; onPlayingChange?: (playing: boolean) => v
   );
 };
 
+// "Was seitdem geschah" (Marco, 2026-12-15): the sensations from the
+// destination date of the time machine up to today, oldest first, grouped by
+// year (lib/sinceThen.ts). Folded away until tapped; long lists show the
+// first stretch and "Show all". At the end stands today, with the way on into
+// RetroMind Timetravel (what's coming).
+const FIRST = 8;
+
+const SinceThen: React.FC<{ date: string }> = ({ date }) => {
+  const items = React.useMemo(() => sensationsSince(date), [date]);
+  const [all, setAll] = useState(false);
+  useEffect(() => setAll(false), [date]);
+  const now = new Date();
+  const years = now.getFullYear() - Number(date.slice(0, 4));
+  const from = new Date(`${date}T12:00:00`).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
+  const shown = all ? items : items.slice(0, FIRST);
+  const groups: { year: number; rows: Sensation[] }[] = [];
+  for (const s of shown) {
+    const last = groups[groups.length - 1];
+    if (last && last.year === s.year) last.rows.push(s);
+    else groups.push({ year: s.year, rows: [s] });
+  }
+  return (
+    <div className="rm-since">
+      <p className="rm-since-lead">
+        {items.length === 0
+          ? tr(`Since ${from} nothing on our list has happened yet. Pick an earlier date to see more.`, `Seit dem ${from} ist auf unserer Liste noch nichts passiert. Wähle ein früheres Datum, dann siehst du mehr.`)
+          : years > 0
+            ? tr(`Since ${from}: ${years} ${years === 1 ? 'year' : 'years'}, ${items.length} sensations.`, `Seit dem ${from}: ${years} ${years === 1 ? 'Jahr' : 'Jahre'}, ${items.length} Sensationen.`)
+            : tr(`Since ${from}: ${items.length} sensations.`, `Seit dem ${from}: ${items.length} Sensationen.`)}
+      </p>
+      {groups.length > 0 && (
+        <ol className="rm-since-line">
+          {groups.map((g) => (
+            <li key={g.year} className="rm-since-year">
+              <span className="rm-since-yearnum">{g.year}</span>
+              <ul>
+                {g.rows.map((s) => (
+                  <li key={`${s.year}-${s.month}-${s.text}`} className="rm-since-item">
+                    <span className="rm-since-emoji" aria-hidden="true">{s.emoji}</span>
+                    <span className="rm-since-text">
+                      {s.text}
+                      <small>{monthLabel(s)}</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+          {(all || items.length <= FIRST) && (
+            <li className="rm-since-year is-today">
+              <span className="rm-since-yearnum">{tr('Today', 'Heute')}</span>
+              <a {...timetravelLinkProps('zukunft')} className="rm-since-next">
+                {tr('And what’s coming next? Into RetroMind Timetravel ›', 'Und was kommt als Nächstes? Ab in RetroMind Timetravel ›')}
+              </a>
+            </li>
+          )}
+        </ol>
+      )}
+      {!all && items.length > FIRST && (
+        <button type="button" className="rm-btn rm-btn-secondary rm-since-more" onClick={() => setAll(true)}>
+          {tr(`Show all ${items.length} up to today`, `Alle ${items.length} bis heute zeigen`)}
+        </button>
+      )}
+    </div>
+  );
+};
+
 export const YearWelcome: React.FC<{
   year: number;
+  /** The destination date ("YYYY-MM-DD"): "Was seitdem geschah" counts from here. */
+  date: string;
   /** Changes on every journey: a video still open from before folds away. */
   travel: number;
   /** A video is on screen (App pauses the Spotify music meanwhile). */
   onPlayingChange?: (playing: boolean) => void;
-}> = ({ year, travel, onPlayingChange }) => {
+}> = ({ year, date, travel, onPlayingChange }) => {
   const allowed = useConsent('youtube') === true;
   const [open, setOpen] = useState(false);
+  const [since, setSince] = useState(false);
   const [video, setVideo] = useState<Video | null | undefined>(undefined);
 
   const change = (next: boolean) => setOpen(next);
@@ -111,10 +183,16 @@ export const YearWelcome: React.FC<{
           <h2 className="rm-year-title">{yearPhrase(year)}</h2>
           {yearOf(year) && <p className="rm-year-of">… {yearOf(year)}</p>}
         </div>
-        <button type="button" className="rm-btn rm-btn-secondary rm-year-toggle" onClick={() => change(!open)} aria-expanded={open}>
-          {open ? tr('Hide video', 'Video ausblenden') : tr(`▶ Video from ${year}`, `▶ Video aus ${year}`)}
-        </button>
+        <div className="rm-year-buttons">
+          <button type="button" className="rm-btn rm-btn-secondary rm-year-toggle" onClick={() => change(!open)} aria-expanded={open}>
+            {open ? tr('Hide video', 'Video ausblenden') : tr(`▶ Video from ${year}`, `▶ Video aus ${year}`)}
+          </button>
+          <button type="button" className="rm-btn rm-btn-secondary rm-year-toggle" onClick={() => setSince((o) => !o)} aria-expanded={since}>
+            {since ? tr('Hide what happened', 'Ausblenden, was geschah') : tr('✨ What happened since', '✨ Was seitdem geschah')}
+          </button>
+        </div>
       </div>
+      {since && <SinceThen date={date} />}
       {open &&
         (!allowed ? (
           <div className="rm-year-ask">

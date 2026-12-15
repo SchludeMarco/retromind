@@ -224,6 +224,16 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Zeit-Tafel kommt aus dem Blitz und rattert zum neuen Datum, die Roboterstimme nennt das Jahr,
   dann ist die Stube neu eingerichtet; die Musik wechselt in diese Zeit, in
   der Weihnachtszeit auch statt der Weihnachtsmusik.
+- **Was seitdem geschah** ([`lib/sinceThen.ts`](lib/sinceThen.ts),
+  [`components/YearWelcome.tsx`](components/YearWelcome.tsx)) – in der
+  Karte „Willkommen im Jahr …“ (über jedem Halt, im Fotoalbum unter „Dein
+  Jahr“) öffnet „✨ Was seitdem geschah“ eine Zeitleiste mit den großen
+  Sensationen von der Zielzeit bis heute: rund 140 handverlesene Ereignisse
+  von 1950 bis 2026, jedes mit Monat, damit nur zählt, was nach dem
+  gewählten Datum geschah. Einige gibt es nur auf Deutsch oder nur auf
+  Englisch (Wunder von Bern, Mustang). Erst acht, dann „Alle … bis heute
+  zeigen“; am Ende „Heute“ mit dem Weg in RetroMind Timetravel. Keine KI,
+  kein Server. Neue Sensationen kommen als Zeile in `lib/sinceThen.ts` dazu.
 - **Stuben-Ecke in jeder Station** – über jeder Station der Reise steht eine
   eigene Ecke der Stube (Sessel, Fernseher, Plattenspieler, Schreibtisch,
   Bücherregal, Kuchen), mit der schlafenden Katze und je einem Ding zum
@@ -1224,6 +1234,10 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
+- **„Was seitdem geschah“ ausbauen:** die Liste jedes Jahr um die neuen
+  Sensationen ergänzen, ein Tipp auf ein Ereignis als Erinnerungsfrage
+  („Wo warst du, als …?“) fürs Erinnerungsbuch, und Ereignisse aus dem
+  eigenen Leben (Lebensleiste) in die Zeitleiste einreihen.
 - **„Wie war’s damals?“ weiter ausbauen:** mehr Fragen (besonders für
   „Später“: Hochzeit, Kinder, Umzüge), Fotos zu einem Baustein, die
   Lebensleiste als Seite im ausgedruckten Erinnerungsbuch, und „Vergleiche

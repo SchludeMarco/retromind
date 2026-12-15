@@ -1179,7 +1179,7 @@ const App: React.FC = () => {
               </Suspense>
             </div>
           )}
-          {!albumHome && <YearWelcome year={travelYear} travel={travel} onPlayingChange={handleYearVideo} />}
+          {!albumHome && <YearWelcome year={travelYear} date={destinationDate} travel={travel} onPlayingChange={handleYearVideo} />}
           {musicDock}
           {!albumHome && <BackToTop warm={warm} hidden={isChatOpen} onClick={() => playSFX('click')} />}
           {/* What's playing, between "Nach oben" and the "?" help (Marco, 2026-10-18). */}
@@ -1226,7 +1226,7 @@ const App: React.FC = () => {
           )}
           {phase === 'intro' && !(albumHome && (albumTab === 'arcade' || albumTab === 'memories' || albumTab === 'timetravel')) && (
             <IntroPhase
-              yearCard={<YearWelcome year={travelYear} travel={travel} onPlayingChange={handleYearVideo} />}
+              yearCard={<YearWelcome year={travelYear} date={destinationDate} travel={travel} onPlayingChange={handleYearVideo} />}
               travelYear={travelYear}
               onAdvent={openAdvent}
               resumeTarget={resumeTarget}
