@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Premium wird wieder erkannt** (2026-12-15, PR #PRNR): Spotify verrät Apps
+- **Premium wird wieder erkannt** (2026-12-15, PR #386): Spotify verrät Apps
   seit seinen Änderungen vom Februar 2026 nicht mehr, ob ein Konto Premium
   hat. RetroMind hielt darum jedes Konto für Spotify Free, auch Premium-Konten,
   und spielte nur 30-Sekunden-Ausschnitte. Jetzt gilt nur noch ein Konto als
