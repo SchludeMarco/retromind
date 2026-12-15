@@ -752,7 +752,10 @@ von 1985 bis heute, ein leises Rauschen, still bei ausgeschaltetem Ton),
 dann blendet Horizon ein. Zurück geht es über „RetroMind“ oben in
 Horizon, die Zurück-Taste des Handys oder Esc: alles läuft rückwärts, der
 Kreis schließt sich auf die Stelle, von der er kam. Die Musik läuft weiter,
-weil diese Seite bleibt. Horizon trägt dabei den aktuellen Look
+weil diese Seite bleibt, und ihre Leiste vom unteren Rand (zurück,
+Pause/Abspielen, weiter, Song, Herz) steht auch unter Horizon, in einem
+Streifen in Horizons Farbe; Horizon endet darüber, das Musik-Panel öffnet
+sich über Horizon (seit 2026-12-15). Horizon trägt dabei den aktuellen Look
 (`?theme=`: Papier und Schriften von Klassisch, Nachtschicht, Retro Warm
 oder Fotoalbum, im Horizon-Repo `src/embed.ts`) und wechselt mit, wenn
 hier der Look wechselt. Nach dem Schließen bleibt es geladen, beim nächsten
