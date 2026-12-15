@@ -1404,7 +1404,11 @@ button:not(:disabled):active {
    above and below); the dial (x 135 of 320, 116 units wide) is centred on
    it. The content column is its own stacking context, so the clock stays
    behind the panels. */
-.splash-content { isolation: isolate; justify-content: safe center; padding-block: max(14px, env(safe-area-inset-top)) 8px; }
+.splash-content { isolation: isolate; justify-content: safe center; padding-block: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom)); }
+/* When everything doesn't fit (small phones, large system font), the column
+   scrolls instead of cutting off the switches at the bottom (Marco,
+   2026-12-15: "Weiter runter geht's nicht"). */
+.splash-content { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .splash-content > *:not(.splash-clock-slot) { flex-shrink: 0; }
 .splash-clock-slot {
   --clock-h: clamp(110px, 24vh, 280px);

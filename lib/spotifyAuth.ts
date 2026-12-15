@@ -55,7 +55,10 @@ async function codeChallengeFor(verifier: string): Promise<string> {
 
 // Kicks off sign-in by navigating the whole page to Spotify's consent
 // screen. Never resolves — the browser leaves this page.
-export async function beginSpotifyLogin(): Promise<void> {
+// `switchAccount` makes Spotify ask which account to use instead of silently
+// reusing the one already signed in there (e.g. a Free account when the
+// Premium one is wanted).
+export async function beginSpotifyLogin(options: { switchAccount?: boolean } = {}): Promise<void> {
   const clientId = getSpotifyClientId();
   if (!clientId) throw new Error('not_configured');
   const verifier = randomString(64);
@@ -71,6 +74,7 @@ export async function beginSpotifyLogin(): Promise<void> {
     scope: SCOPES,
     state,
   });
+  if (options.switchAccount) params.set('show_dialog', 'true');
   window.location.assign(`${AUTH_ENDPOINT}?${params.toString()}`);
 }
 

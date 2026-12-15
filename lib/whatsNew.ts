@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Startbildschirm lässt sich scrollen, Premium-Konto wählbar': {
+    title: 'Start screen scrolls, Premium account selectable',
+    text: 'If the start screen doesn’t fit on your phone (small display or large text), you can now scroll it down, so the “Full songs” switch is no longer cut off. If Spotify reports an account without Premium, there is now the button “Sign in with your Premium account” next to the note: Spotify then asks which account you want to use.',
+  },
   'Schalter „Ganze Songs“ gut sichtbar, Spotify-Knopf immer da': {
     title: '“Full songs” switch easy to see, Spotify button always there',
     text: 'The “Full songs (Spotify Premium)” switch on the start screen is now as big as the music switch above it, glows Spotify green when it is on and is easy to hit with a finger. And the green button no longer stays away when RetroMind can’t tell right away whether full songs will play: after three seconds at most it offers to sign you in to Spotify or (on a phone) to open the Spotify app.',

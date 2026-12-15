@@ -61,12 +61,28 @@ const SpotifyAppCheck: React.FC<{ active: boolean }> = ({ active }) => {
         {tr('♪ Spotify ready: full songs on your journey', '♪ Spotify bereit: auf der Reise ganze Songs')}
       </p>
     );
-  if (state === 'free' || state === 'browser')
+  // Spotify Free: say so, and offer to sign in with another (Premium)
+  // account, in case Spotify picked the wrong one (Marco, 2026-12-15).
+  if (state === 'free')
+    return (
+      <div className="relative flex flex-col items-center gap-2">
+        <p className="rm-splash-spotify is-note" aria-live="polite">
+          {tr('♪ This Spotify account is not Premium, so you hear 30-second previews.', '♪ Dieses Spotify-Konto hat kein Premium, darum hörst du 30-Sekunden-Ausschnitte.')}
+        </p>
+        <button
+          type="button"
+          className="rm-splash-spotify"
+          style={{ marginTop: 0 }}
+          onClick={() => beginSpotifyLogin({ switchAccount: true }).catch(() => undefined)}
+        >
+          {tr('♪ Sign in with your Premium account', '♪ Mit Premium-Konto anmelden')}
+        </button>
+      </div>
+    );
+  if (state === 'browser')
     return (
       <p className="rm-splash-spotify is-note relative" aria-live="polite">
-        {state === 'free'
-          ? tr('♪ Full songs need Spotify Premium, so you hear 30-second previews.', '♪ Ganze Songs gibt es nur mit Spotify Premium, darum hörst du 30-Sekunden-Ausschnitte.')
-          : tr('♪ This browser only plays 30-second previews. Chrome, Edge or Firefox play full songs.', '♪ Dieser Browser spielt nur 30-Sekunden-Ausschnitte. Chrome, Edge oder Firefox spielen ganze Songs.')}
+        {tr('♪ This browser only plays 30-second previews. Chrome, Edge or Firefox play full songs.', '♪ Dieser Browser spielt nur 30-Sekunden-Ausschnitte. Chrome, Edge oder Firefox spielen ganze Songs.')}
       </p>
     );
   return (

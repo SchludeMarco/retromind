@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Startbildschirm lässt sich scrollen, Premium-Konto wählbar** (2026-12-15,
+  PR #385): Passt auf dem Handy nicht alles auf den Startbildschirm (kleines
+  Display oder große Schrift), kannst du ihn jetzt nach unten scrollen; der
+  Schalter „Ganze Songs“ wird nicht mehr abgeschnitten. Meldet Spotify ein
+  Konto ohne Premium, gibt es neben dem Hinweis jetzt den Knopf „Mit
+  Premium-Konto anmelden“: Spotify fragt dann, welches Konto du nehmen willst.
+
 - **Schalter „Ganze Songs“ gut sichtbar, Spotify-Knopf immer da** (2026-12-15,
   PR #384): Der Schalter „Ganze Songs (Spotify Premium)“ auf dem Startbildschirm ist jetzt so groß
   wie der Musik-Schalter darüber, leuchtet Spotify-grün, wenn er an ist, und

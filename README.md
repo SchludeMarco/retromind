@@ -589,7 +589,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   bietet sonst an, was hilft (antwortet die Prüfung nicht binnen drei
   Sekunden, erscheint der Knopf trotzdem): bei Spotify anmelden, die Spotify-App öffnen,
   oder er sagt, dass Spotify Free bzw. dieser Browser nur 30-Sekunden-
-  Ausschnitte spielt. Ist er aus, wird nichts geprüft
+  Ausschnitte spielt (bei Spotify Free mit dem Knopf „Mit Premium-Konto
+  anmelden“, der Spotify nach dem Konto fragen lässt). Passt der
+  Startbildschirm nicht aufs Display, lässt er sich scrollen. Ist er aus, wird nichts geprüft
   ([`lib/fullSongs.ts`](lib/fullSongs.ts)); die Gaming-Tür prüft weiter mit
   [`hooks/useSpotifyAppCheck.ts`](hooks/useSpotifyAppCheck.ts).
   Ohne Premium, ohne Anmeldung oder wenn Spotifys Player nicht startet,
