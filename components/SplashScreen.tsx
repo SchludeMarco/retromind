@@ -8,7 +8,7 @@ import { tr } from '../lib/i18n';
 import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
 import { TimeCircuitRow, type Stamp } from './ArrivalShow';
 import { TravelDatePicker } from './TravelDatePicker';
-import { useSpotifyAppCheck } from '../hooks/useSpotifyAppCheck';
+import { setFullSongsWanted, useFullSongsCheck, useFullSongsWanted } from '../lib/fullSongs';
 import { openSpotifyApp } from '../lib/spotifyConnect';
 import { beginSpotifyLogin } from '../lib/spotifyAuth';
 
@@ -46,19 +46,27 @@ const BOLTS = {
 } as const;
 
 /**
- * Phones with a Spotify Premium login play the decade's hits as full songs in
- * the visitor's own Spotify app. Like at the gaming door (Marco, 2026-11-29:
- * "Die Open Spotify Meldung … sollte im Hauptspiel auch so sein"), the welcome
- * screen checks first: no app found, a green button opens it; back here it
- * says the journey starts with full songs.
+ * "Full songs" (lib/fullSongs): with the switch on, the welcome screen checks
+ * before the journey whether the decade's hits will play in full and offers
+ * what helps if not: sign in to Spotify, open the Spotify app first (phones,
+ * like at the gaming door: Marco, 2026-11-29), or says that Spotify Free and
+ * some browsers only get 30-second previews. Marco, 2026-12-15.
  */
 const SpotifyAppCheck: React.FC<{ active: boolean }> = ({ active }) => {
-  const state = useSpotifyAppCheck(active);
+  const state = useFullSongsCheck(active);
   if (!state) return null;
   if (state === 'ready')
     return (
       <p className="rm-splash-spotify is-ready relative" aria-live="polite">
         {tr('♪ Spotify ready: full songs on your journey', '♪ Spotify bereit: auf der Reise ganze Songs')}
+      </p>
+    );
+  if (state === 'free' || state === 'browser')
+    return (
+      <p className="rm-splash-spotify is-note relative" aria-live="polite">
+        {state === 'free'
+          ? tr('♪ Full songs need Spotify Premium, so you hear 30-second previews.', '♪ Ganze Songs gibt es nur mit Spotify Premium, darum hörst du 30-Sekunden-Ausschnitte.')
+          : tr('♪ This browser only plays 30-second previews. Chrome, Edge or Firefox play full songs.', '♪ Dieser Browser spielt nur 30-Sekunden-Ausschnitte. Chrome, Edge oder Firefox spielen ganze Songs.')}
       </p>
     );
   return (
@@ -71,7 +79,7 @@ const SpotifyAppCheck: React.FC<{ active: boolean }> = ({ active }) => {
       }}
     >
       {state === 'login'
-        ? tr('♪ Sign in to Spotify again for full songs', '♪ Für ganze Songs neu bei Spotify anmelden')
+        ? tr('♪ Sign in to Spotify for full songs', '♪ Für ganze Songs bei Spotify anmelden')
         : tr('♪ Open your Spotify app first for full songs, then come back', '♪ Für ganze Songs erst die Spotify-App öffnen, dann zurückkommen')}
     </button>
   );
@@ -263,6 +271,7 @@ export const SplashScreen: React.FC<{
   // popping up later in the middle of the form (MusicConsentBanner stays as
   // the fallback for anyone who leaves the switch alone).
   const musicAllowed = useConsent('spotify') === true;
+  const fullSongs = useFullSongsWanted();
   // The speedometer is written straight into the page on every frame, so the
   // whole screen doesn't redraw 60 times a second; only reaching 88 re-renders.
   const speedRef = useRef<HTMLElement>(null);
@@ -426,6 +435,24 @@ export const SplashScreen: React.FC<{
             <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-[#f7ecd6] transition-transform ${musicAllowed ? 'translate-x-5' : ''}`} />
           </span>
         </button>
+        {musicAllowed && (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={fullSongs}
+            disabled={struck}
+            onClick={() => setFullSongsWanted(!fullSongs)}
+            className="flex items-center gap-3 rounded-full border border-[#c9ab78]/40 bg-black/25 pl-4 pr-2 py-1.5 text-xs font-semibold text-[#f1dfb8] hover:bg-black/40"
+          >
+            <span>{tr('Full songs (Spotify Premium)', 'Ganze Songs (Spotify Premium)')}</span>
+            <span
+              aria-hidden="true"
+              className={`relative w-9 h-5 rounded-full transition-colors ${fullSongs ? 'bg-[#1db954]' : 'bg-[#5a4630]'}`}
+            >
+              <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-[#f7ecd6] transition-transform ${fullSongs ? 'translate-x-4' : ''}`} />
+            </span>
+          </button>
+        )}
         <p className="text-xs leading-snug text-[#c9ab78]/80">
           {tr(
             'The music comes from Spotify. Only once you switch it on does Spotify get your IP address and may set cookies.',

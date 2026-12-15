@@ -15,6 +15,7 @@ import {
 } from '../lib/spotifyAuth';
 import { setLoginLost, setPremiumTokenSource } from '../lib/spotifyPremium';
 import { setSpotifyApiToken } from '../lib/spotifyApi';
+import { setSpotifyAccount } from '../lib/fullSongs';
 
 export type SpotifyAuthStatus = 'not_configured' | 'signed_out' | 'signing_in' | 'signed_in' | 'error';
 
@@ -41,6 +42,11 @@ export function useSpotifyAuth() {
 
   // On mount: either finish a redirect we just came back from, or try a
   // silent sign-in using a refresh token from a previous visit.
+  // What the welcome screen's "full songs" check needs (lib/fullSongs).
+  useEffect(() => {
+    setSpotifyAccount({ configured, signedIn: status === 'signed_in', product: user?.product ?? null });
+  }, [configured, status, user]);
+
   useEffect(() => {
     if (!configured || bootAttempted.current) return;
     bootAttempted.current = true;
@@ -79,7 +85,7 @@ export function useSpotifyAuth() {
         }
         if (hadPremiumLogin()) setLoginLost(true);
       }
-    })();
+    })().finally(() => setSpotifyAccount({ booted: true }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [configured]);
 

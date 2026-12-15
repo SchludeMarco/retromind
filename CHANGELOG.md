@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Schalter „Ganze Songs“ beim Start** (2026-12-15, PR #PRNR): Unter „Echte
+  Hits deines Jahrzehnts“ gibt es jetzt den Schalter „Ganze Songs (Spotify
+  Premium)“. Ist er an, prüft RetroMind vor der Zeitreise auf Handy und
+  Computer, ob die Songs in voller Länge laufen werden. Wenn nicht, bietet
+  ein grüner Knopf an, dich bei Spotify anzumelden oder die Spotify-App zu
+  öffnen; mit Spotify Free oder einem Browser ohne Vollversion sagt
+  RetroMind, dass es nur 30-Sekunden-Ausschnitte gibt. Ist der Schalter aus,
+  startet die Reise ohne Prüfung mit den Ausschnitten.
+
 - **Symbole im Zeitstrudel jetzt gut zu sehen** (2026-12-15, PR #380): Die
   Symbole des Ziel-Jahrzehnts lagen hinter Uhr und Zeitanzeige und waren zu
   blass. Jetzt schweben sie vorn, größer, heller und etwas länger, bleiben

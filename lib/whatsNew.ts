@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Schalter „Ganze Songs“ beim Start': {
+    title: '“Full songs” switch at the start',
+    text: 'Under “Real hits of your decade” there is now the switch “Full songs (Spotify Premium)”. When it is on, RetroMind checks before the time journey, on phone and computer, whether the songs will play in full. If not, a green button offers to sign you in to Spotify or to open the Spotify app; with Spotify Free or a browser without full playback, RetroMind says there are only 30-second previews. With the switch off, the journey starts without a check, with the previews.',
+  },
   'Symbole im Zeitstrudel jetzt gut zu sehen': {
     title: 'Symbols in the time vortex now easy to see',
     text: 'The symbols of the destination decade were hiding behind the clock and the time display and were too faint. Now they float in front, bigger, brighter and a little longer, but still washed-out, glowing outlines.',

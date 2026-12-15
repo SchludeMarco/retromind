@@ -571,8 +571,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   der Gaming-Halle): Wenn nicht, öffnet ein grüner, pulsierender Knopf sie;
   zurück in RetroMind steht dort „Spotify bereit: auf der Reise ganze
   Songs“, und die Reise startet gleich mit vollen Titeln. Ist die Anmeldung
-  abgelaufen, bietet der Knopf die neue Anmeldung an
-  ([`hooks/useSpotifyAppCheck.ts`](hooks/useSpotifyAppCheck.ts)).
+  abgelaufen, bietet der Knopf die neue Anmeldung an. Unter „Echte Hits
+  deines Jahrzehnts“ steht dazu der Schalter **„Ganze Songs (Spotify
+  Premium)“** (gemerkt, anfangs an): Ist er an, prüft der
+  Willkommensbildschirm auf jedem Gerät, ob ganze Songs laufen werden, und
+  bietet sonst an, was hilft: bei Spotify anmelden, die Spotify-App öffnen,
+  oder er sagt, dass Spotify Free bzw. dieser Browser nur 30-Sekunden-
+  Ausschnitte spielt. Ist er aus, wird nichts geprüft
+  ([`lib/fullSongs.ts`](lib/fullSongs.ts)); die Gaming-Tür prüft weiter mit
+  [`hooks/useSpotifyAppCheck.ts`](hooks/useSpotifyAppCheck.ts).
   Ohne Premium, ohne Anmeldung oder wenn Spotifys Player nicht startet,
   bleibt es beim eingebetteten Player. Kommt über Spotifys Player nach dem Start kein Song (Spotify lehnt
   das Abspielen ab oder es bleibt still), übernimmt nach spätestens etwa
