@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Schalter „Ganze Songs“ gut sichtbar, Spotify-Knopf immer da': {
+    title: '“Full songs” switch easy to see, Spotify button always there',
+    text: 'The “Full songs (Spotify Premium)” switch on the start screen is now as big as the music switch above it, glows Spotify green when it is on and is easy to hit with a finger. And the green button no longer stays away when RetroMind can’t tell right away whether full songs will play: after three seconds at most it offers to sign you in to Spotify or (on a phone) to open the Spotify app.',
+  },
   'Timetravel heißt jetzt RetroMind Horizon': {
     title: 'Timetravel is now called RetroMind Horizon',
     text: 'RetroMind itself is already the time journey, so “Timetravel” said the same thing twice. The module for what just happened and what is coming is now called “Horizon”: the look ahead. The new name shows in the corner at the top, in the photo album tab, on the start card, in the menu and in the controls, and the logo has the new lettering. The address stays the same.',

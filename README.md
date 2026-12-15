@@ -583,9 +583,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Songs“, und die Reise startet gleich mit vollen Titeln. Ist die Anmeldung
   abgelaufen, bietet der Knopf die neue Anmeldung an. Unter „Echte Hits
   deines Jahrzehnts“ steht dazu der Schalter **„Ganze Songs (Spotify
-  Premium)“** (gemerkt, anfangs an): Ist er an, prüft der
+  Premium)“** (gemerkt, anfangs an, so groß wie der Musik-Schalter und
+  Spotify-grün, wenn an): Ist er an, prüft der
   Willkommensbildschirm auf jedem Gerät, ob ganze Songs laufen werden, und
-  bietet sonst an, was hilft: bei Spotify anmelden, die Spotify-App öffnen,
+  bietet sonst an, was hilft (antwortet die Prüfung nicht binnen drei
+  Sekunden, erscheint der Knopf trotzdem): bei Spotify anmelden, die Spotify-App öffnen,
   oder er sagt, dass Spotify Free bzw. dieser Browser nur 30-Sekunden-
   Ausschnitte spielt. Ist er aus, wird nichts geprüft
   ([`lib/fullSongs.ts`](lib/fullSongs.ts)); die Gaming-Tür prüft weiter mit

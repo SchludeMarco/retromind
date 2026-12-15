@@ -3965,6 +3965,14 @@ html.rm-frozen body *:not(.rm-thaw):not(.rm-thaw *):not(.rm-arrival-show):not(.r
   box-shadow: none;
   animation: none;
 }
+/* "Ganze Songs" switch on the welcome screen: same size as the music switch,
+   Spotify green when on, at least 44px to tap (Marco, 2026-12-15). */
+.rm-fullsongs-switch {
+  min-height: 44px;
+  touch-action: manipulation;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.rm-fullsongs-switch:hover { filter: brightness(1.12); }
 @keyframes rm-splash-spotify-pulse {
   50% { box-shadow: 0 4px 0 #0f6b30, 0 0 22px rgb(29 185 84 / 0.85); }
 }
