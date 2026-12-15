@@ -75,7 +75,7 @@ const decadeOf = (year: number) => Math.min(2020, Math.max(1940, Math.floor(year
 
 /** How many show up, and how long each stays. */
 const COUNT = 5;
-const STAY_MS = 750;
+const STAY_MS = 1000;
 
 const shuffle = <T,>(list: T[]) => {
   const a = [...list];
@@ -93,17 +93,17 @@ export const DecadeGhosts: React.FC<{ year: number | null; ms: number }> = ({ ye
     // Spread round the centre (never on it, the core of the warp is there),
     // one after another while the pull runs, the last gone before the flash.
     const start = ms * 0.08;
-    const gap = Math.max(120, (ms * 0.82 - start - STAY_MS) / (COUNT - 1));
+    const gap = Math.max(150, (ms * 0.9 - start - STAY_MS) / (COUNT - 1));
     const turn = Math.random() * 360;
     return Array.from({ length: COUNT }, (_, i) => {
       const angle = ((turn + i * (360 / COUNT) + (Math.random() * 30 - 15)) * Math.PI) / 180;
-      const r = 26 + Math.random() * 12; // vmin from the centre
+      const r = 24 + Math.random() * 10; // vmin from the centre
       return {
         key: i,
         glyph: G[names[i % names.length]],
         x: Math.cos(angle) * r,
         y: Math.sin(angle) * r,
-        size: 15 + Math.random() * 7, // vmin
+        size: 22 + Math.random() * 8, // vmin
         tilt: Math.random() * 24 - 12,
         delay: Math.round(start + i * gap),
       };
