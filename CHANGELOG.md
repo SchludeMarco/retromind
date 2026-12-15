@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Symbole im Zeitstrudel jetzt gut zu sehen** (2026-12-15, PR #PRNR): Die
+- **Symbole im Zeitstrudel jetzt gut zu sehen** (2026-12-15, PR #380): Die
   Symbole des Ziel-Jahrzehnts lagen hinter Uhr und Zeitanzeige und waren zu
   blass. Jetzt schweben sie vorn, größer, heller und etwas länger, bleiben
   aber verwaschene, leuchtende Umrisse.
