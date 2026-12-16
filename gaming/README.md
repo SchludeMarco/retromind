@@ -222,7 +222,8 @@ zeigen dürfen.
   Laufschrift durch; ein Tipp darauf öffnet die ganze Steuerung); „Mehr Musik“ öffnet die ganze Steuerung
   (Songdauer mit Balken zum Springen, Ton an/aus, Lautstärke-Regler; mit Spotify-Login auch Suche und „Musik zum
   Thema“, also der Soundtrack des offenen Spiels). Oben links steht klein,
-  welcher Song spielt. Die Musik pausiert bei
+  welcher Song spielt. Wischen nach links in der Musikleiste oder der
+  Musiksteuerung spielt den nächsten Song, nach rechts den davor. Die Musik pausiert bei
   YouTube-Videos und wenn die App im Hintergrund liegt.
 - **Lieblingssongs merken** – ein Herz ♡ neben dem Song (unten, hinter dem
   Griff und in der Musiksteuerung) merkt einen geilen Song, auf Wunsch mit

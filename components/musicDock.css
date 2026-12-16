@@ -758,3 +758,51 @@ p.music-full-hint-go {
   color: #fff;
   background: linear-gradient(135deg, #4b2bd6, #8fd6c4);
 }
+
+/* Swipe sideways to change the song (hooks/useSwipe, Marco 2026-12-16).
+   Up and down still scroll; the song line slides in from the side it came. */
+.rm-swipe {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.music-dock-swipe,
+.music-dock-swipe-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.music-dock-swipe {
+  cursor: grab;
+}
+.music-dock-swipe-hint {
+  margin: -4px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #6f86b3;
+}
+.rm-swipe-text {
+  display: block;
+  min-width: 0;
+}
+.rm-swipe-text.is-next {
+  animation: rm-swipe-next 260ms ease-out;
+}
+.rm-swipe-text.is-prev {
+  animation: rm-swipe-prev 260ms ease-out;
+}
+@keyframes rm-swipe-next {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rm-swipe-prev {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-swipe-text.is-next,
+  .rm-swipe-text.is-prev { animation: none; }
+}

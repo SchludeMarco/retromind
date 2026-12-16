@@ -2167,6 +2167,9 @@ html[data-theme="nachtschicht"] .splash-start:active {
   cursor: pointer;
   line-height: 1.2;
 }
+.rm-music-mini-title .rm-swipe-text {
+  width: 100%;
+}
 .rm-music-mini-title .fit-marquee {
   width: 100%;
   font-weight: 700;
