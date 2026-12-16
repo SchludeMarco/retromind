@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Songs aus dem Radio direkt in deine Spotify-Playlist': {
+    title: 'Songs from the radio straight into your Spotify playlist',
+    text: 'The music controls (also in Back to the Future and the arcade) have two new buttons under the song. “Open in Spotify” shows the song on Spotify; on a phone the Spotify app opens, where one tap adds it to a playlist. Signed in with Spotify, you don’t even have to leave RetroMind: “Add to playlist” shows your own playlists and your Liked Songs, and one tap puts the song in. The first time, sign in with Spotify once more, because RetroMind needs permission for your playlists.',
+  },
   'Zeitreise: die Stube taut beim Start schneller auf': {
     title: 'Time travel: the living room thaws faster at the start',
     text: 'Warming up after the arrival now takes about 2½ seconds instead of more than 6. The living room is only frozen briefly, the ice melts more quickly and the drops run down faster. So the first question comes sooner, too.',

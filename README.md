@@ -468,7 +468,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`components/MusicDock.tsx`](components/MusicDock.tsx)) über die halbe
   Seite: welche Musik und welcher Song gerade läuft, wie weit er ist und wie
   lang er dauert (Balken zum Springen, auch ohne Spotify-Login), Lautstärke,
-  Suche und ein Knopf für Ton an/aus. Weiter spielt den nächsten Zufallssong, Zurück
+  Suche und ein Knopf für Ton an/aus. Unter dem Song führt **„In Spotify
+  öffnen“** zum Song bei Spotify (auf dem Handy in die Spotify-App, wo er
+  sich einer Playlist hinzufügen lässt), und mit Spotify-Login legt **„Zur
+  Playlist hinzufügen“** ihn direkt in eine eigene Playlist oder die
+  Lieblingssongs ([`components/SpotifySongActions.tsx`](components/SpotifySongActions.tsx));
+  das gilt auch in Back to the Future, das RetroMinds Musikleiste zeigt.
+  Weiter spielt den nächsten Zufallssong, Zurück
   den Song davor. Lange Songtitel werden kleiner geschrieben und laufen, wenn
   das nicht reicht, als Laufschrift durch. In der Gaming-Halle steht oben
   links in kleiner Schrift, welcher Song gerade spielt; ein Tipp darauf
@@ -1059,7 +1065,13 @@ Popup-/Silent-Renewal-API anbietet). Der Access-Token bleibt im Speicher; nur
 der Refresh-Token landet in `localStorage` (und gleicht sich zwischen den Apps
 und über das eigene Drive ab, siehe „Eine App, immer synchron“), sonst könnte man nach einem Reload
 nicht ohne erneuten Consent-Screen angemeldet bleiben. Abgefragt werden nur
-Name, E-Mail und Premium-/Free-Status (`GET /v1/me`), keine Playlists. Nur
+Name, E-Mail und Premium-/Free-Status (`GET /v1/me`). Die eigenen Playlists
+liest RetroMind nur, wenn man in der Musiksteuerung „Zur Playlist hinzufügen“
+öffnet (`GET /v1/me/playlists`), und schreibt nur den gewählten Song hinein
+(`POST /v1/playlists/{id}/items`, Lieblingssongs über `PUT /v1/me/library`;
+Rechte `playlist-read-private`, `playlist-read-collaborative`,
+`playlist-modify-public`, `playlist-modify-private`, `user-library-modify`).
+Ältere Logins ohne diese Rechte werden gebeten, sich einmal neu anzumelden. Nur
 mit Premium auf dem Handy fragen Zeitreise und Gaming-Halle zusätzlich ab,
 welche Spotify-Geräte es gibt und was gerade läuft (`user-read-playback-state`),
 um die Musik über die Spotify-App zu spielen. Gemerkt wird davon nur das

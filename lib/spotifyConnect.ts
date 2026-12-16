@@ -280,6 +280,7 @@ export async function createConnectController(source: TokenSource, scope: string
         ? {
             name: item.name as string,
             artists: (item.artists ?? []).map((a: any) => a.name).join(', ') as string,
+            uri: ((item.linked_from?.uri || item.uri) as string | undefined) ?? null,
             image: (images.find((i) => (i.width || 0) >= 200) ?? images[0])?.url ?? null,
           }
         : null,

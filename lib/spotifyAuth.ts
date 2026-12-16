@@ -15,7 +15,11 @@ const TOKEN_ENDPOINT = 'https://accounts.spotify.com/api/token';
 // Premium accounts (lib/spotifyPremium), which fades the music in.
 // user-read-playback-state: on phones the Zeitreise plays through the
 // visitor's own Spotify app and has to see what it plays (lib/spotifyConnect).
-const SCOPES = 'user-read-private user-read-email streaming user-modify-playback-state user-read-playback-state';
+// user-library-modify + playlist-*: the song that plays goes into the
+// visitor's own playlists or Liked Songs (lib/spotifyApi, Marco 2026-12-16).
+const SCOPES =
+  'user-read-private user-read-email streaming user-modify-playback-state user-read-playback-state ' +
+  'user-library-modify playlist-read-private playlist-read-collaborative playlist-modify-public playlist-modify-private';
 const VERIFIER_KEY = 'retromind.spotify.verifier';
 const STATE_KEY = 'retromind.spotify.state';
 const REFRESH_TOKEN_KEY = 'retromind.spotify.refresh_token';

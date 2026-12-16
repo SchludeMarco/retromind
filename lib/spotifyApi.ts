@@ -11,11 +11,17 @@ const API = 'https://api.spotify.com/v1';
 
 type TokenSource = () => Promise<string | null>;
 let tokenSource: TokenSource | null = null;
+/** Permissions the login granted (space separated). */
+let grantedScope = '';
+/** The visitor's Spotify user id (for telling own playlists apart). */
+let myId: string | null = null;
 const listeners = new Set<() => void>();
 
-export function setSpotifyApiToken(source: TokenSource | null) {
-  if (source === tokenSource) return;
+export function setSpotifyApiToken(source: TokenSource | null, scope = '') {
+  if (source === tokenSource && scope === grantedScope) return;
   tokenSource = source;
+  grantedScope = source ? scope : '';
+  myId = null;
   listeners.forEach((l) => l());
 }
 
@@ -182,4 +188,76 @@ export function useAutoTheme(): boolean {
     },
     () => autoTheme
   );
+}
+
+// ---------------------------------------------------------------------------
+// The song that plays into the visitor's own Spotify (Marco, 2026-12-16:
+// "über den Radio-Button zu Spotify kommen, um den Song meiner Playlist
+// hinzuzufügen"). Needs the playlist and library permissions of the login;
+// logins from before them are asked to sign in once more. Endpoints as of
+// Spotify's February 2026 Web API: POST /playlists/{id}/items and
+// PUT /me/library (the old /tracks ones are gone).
+
+const LIBRARY_SCOPES = ['user-library-modify', 'playlist-read-private', 'playlist-modify-public', 'playlist-modify-private'];
+
+/** true when the login may add songs to playlists and Liked Songs. */
+export function canAddToPlaylists(): boolean {
+  const granted = grantedScope.split(/\s+/);
+  return LIBRARY_SCOPES.every((s) => granted.includes(s));
+}
+
+/** https://open.spotify.com/track/… for a spotify:track:… (opens the Spotify app on phones). */
+export function spotifyWebUrl(uri: string): string | null {
+  const m = /^spotify:(track|album|artist|playlist):([A-Za-z0-9]+)$/.exec(uri);
+  return m ? `https://open.spotify.com/${m[1]}/${m[2]}` : null;
+}
+
+
+async function send(method: 'POST' | 'PUT', path: string, body?: unknown): Promise<boolean> {
+  const token = await tokenSource?.();
+  if (!token) return false;
+  try {
+    const res = await fetch(`${API}${path}`, {
+      method,
+      headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export interface MyPlaylist {
+  id: string;
+  name: string;
+  image: string | null;
+}
+
+/** The visitor's playlists a song can go into (own ones and collaborative ones). */
+export async function myPlaylists(): Promise<MyPlaylist[] | null> {
+  if (!myId) myId = (await get('/me'))?.id ?? null;
+  const out: MyPlaylist[] = [];
+  let path: string | null = '/me/playlists?limit=50';
+  for (let page = 0; path && page < 4; page++) {
+    const data = await get(path);
+    if (!data) return page ? out : null;
+    for (const p of data.items ?? []) {
+      if (!p || typeof p.id !== 'string') continue;
+      if (myId && p.owner?.id !== myId && !p.collaborative) continue;
+      out.push({ id: p.id, name: p.name || tr('Untitled playlist', 'Playlist ohne Namen'), image: smallestImage(p.images) });
+    }
+    path = typeof data.next === 'string' ? data.next.replace(API, '') : null;
+  }
+  return out;
+}
+
+/** Adds a song to one of the visitor's playlists. */
+export function addToPlaylist(playlistId: string, uri: string): Promise<boolean> {
+  return send('POST', `/playlists/${encodeURIComponent(playlistId)}/items`, { uris: [uri] });
+}
+
+/** Saves a song to the visitor's Liked Songs. */
+export function saveToLikedSongs(uri: string): Promise<boolean> {
+  return send('PUT', `/me/library?uris=${encodeURIComponent(uri)}`);
 }

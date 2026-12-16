@@ -9,6 +9,8 @@ export interface NowPlaying {
   name: string;
   artists: string;
   image: string | null;
+  /** spotify:track:… of what really plays, when Spotify says it. */
+  uri?: string | null;
 }
 
 export interface MusicStatusState {
@@ -38,6 +40,7 @@ export function createMusicStatus(): MusicStatus {
         next.duration === state.duration &&
         next.track?.name === state.track?.name &&
         next.track?.image === state.track?.image &&
+        next.track?.uri === state.track?.uri &&
         next.volume === state.volume
       )
         return;
