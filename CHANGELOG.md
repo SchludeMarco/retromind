@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Playlist-Liste lässt sich wieder zuklappen** (2026-12-16, PR #PRNUM): Ist die Liste deiner
+- **Playlist-Liste lässt sich wieder zuklappen** (2026-12-16, PR #397): Ist die Liste deiner
   Playlists in der Musiksteuerung offen, heißt der Knopf jetzt gelb
   hervorgehoben „− Playlists zuklappen“, ein Tipp schließt sie wieder. Außerdem
   steht das Cover des laufenden Songs wieder mittig statt am linken Rand.
