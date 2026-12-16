@@ -742,6 +742,11 @@ p.music-full-hint-go {
 .music-dock-spotify-chip svg {
   color: #1ed760;
 }
+.music-dock-spotify-chip.is-open {
+  color: #1a1203;
+  border-color: #ffd34d;
+  background: #ffd34d;
+}
 .music-dock-playlists {
   max-height: 14rem;
   overflow-y: auto;
@@ -787,6 +792,10 @@ p.music-full-hint-go {
 .rm-swipe-text {
   display: block;
   min-width: 0;
+}
+/* The song area of the panel stays a centred column (cover, label, title). */
+.music-dock-swipe-inner.rm-swipe-text {
+  display: flex;
 }
 .rm-swipe-text.is-next {
   animation: rm-swipe-next 260ms ease-out;

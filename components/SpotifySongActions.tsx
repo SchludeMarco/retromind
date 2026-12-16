@@ -81,14 +81,14 @@ export const SpotifySongActions: React.FC<{
         {signedIn && (
           <button
             type="button"
-            className="music-dock-chip music-dock-spotify-chip"
+            className={`music-dock-chip music-dock-spotify-chip${open ? ' is-open' : ''}`}
             aria-expanded={open}
             onClick={() => {
               setOpen(!open);
               setResult(null);
             }}
           >
-            ＋ {tr('Add to playlist', 'Zur Playlist hinzufügen')}
+            {open ? `− ${tr('Close playlists', 'Playlists zuklappen')}` : `＋ ${tr('Add to playlist', 'Zur Playlist hinzufügen')}`}
           </button>
         )}
       </div>

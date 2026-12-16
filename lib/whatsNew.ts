@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Playlist-Liste lässt sich wieder zuklappen': {
+    title: 'The playlist list folds up again',
+    text: 'When the list of your playlists in the music controls is open, the button now reads “− Close playlists”, highlighted in yellow, and one tap closes it again. The cover of the song that plays is centred again instead of sitting at the left edge.',
+  },
   'Songs wechseln mit einem Wisch': {
     title: 'Change songs with a swipe',
     text: 'In the music bar and the big music controls (time travel, arcade and Back to the Future) you can now just swipe sideways: left plays the next song, right the one before. The song title slides in from that side. Up and down still scroll the page, and the sliders for the song position and volume still move without changing the song.',
