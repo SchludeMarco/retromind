@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der Sprung zu Future kracht jetzt richtig** (2026-12-16, PR #390): Beim
+  Wechsel zu Back to the Future lädt sich die Zeitmaschine hörbar auf (ein
+  steigendes Summen und Rauschen), Blitze zucken um das Symbol, Sterne
+  schießen aus der Mitte, der Bildschirm bebt, wenn die Energie am höchsten
+  ist, und bei der Ankunft gibt es einen Knall mit hellem Klang, einen weißen
+  Blitz, eine Druckwelle und zwei Feuerspuren. Zurück zu RetroMind landet es
+  mit einem dumpfen Aufsetzen. Ist der Ton in RetroMind aus, bleibt es still.
+
 - **Back to the Future statt Horizon** (2026-12-16, PR #389): Horizon ist
   raus. An seiner Stelle öffnet sich jetzt „Back to the Future“, eine eigene
   App, in der es nur noch um die Zukunft geht: ein Zeitsprung 1 bis 50 Jahre

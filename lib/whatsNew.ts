@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Der Sprung zu Future kracht jetzt richtig': {
+    title: 'The jump to Future really bangs now',
+    text: 'When you switch to Back to the Future, the time machine audibly charges up (a rising hum and rush), lightning flickers around the symbol, stars shoot out of the middle, the screen shakes when the energy peaks, and on arrival there is a boom with a bright chime, a white flash, a shockwave and two fire trails. Going back to RetroMind lands with a soft thud. With the sound in RetroMind turned off, it stays silent.',
+  },
   'Back to the Future statt Horizon': {
     title: 'Back to the Future instead of Horizon',
     text: 'Horizon is gone. In its place “Back to the Future” opens now, an app of its own that is only about the future: a time jump 1 to 50 years ahead, confirmed dates and trends, guesses and “what if”, where you tap “I believe it” or “Never”, and the time capsule. Getting there is a time jump now: a neon grid, streaks of light, the year counter racing ahead, a flash – and you are in. The music keeps playing. In the photo album look the area at the bottom is now called “Future”.',
