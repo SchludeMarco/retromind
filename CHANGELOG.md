@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Songs aus dem Radio direkt in deine Spotify-Playlist** (2026-12-16, PR #PRNUM):
+- **Songs aus dem Radio direkt in deine Spotify-Playlist** (2026-12-16, PR #395):
   In der Musiksteuerung (auch in Back to the Future und in der Spielhalle)
   stehen unter dem Song zwei neue Knöpfe. „In Spotify öffnen“ zeigt den Song
   bei Spotify, auf dem Handy öffnet sich die Spotify-App, wo du ihn mit einem
