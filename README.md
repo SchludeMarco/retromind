@@ -472,7 +472,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   öffnen“** zum Song bei Spotify (auf dem Handy in die Spotify-App, wo er
   sich einer Playlist hinzufügen lässt), und mit Spotify-Login legt **„Zur
   Playlist hinzufügen“** ihn direkt in eine eigene Playlist oder die
-  Lieblingssongs ([`components/SpotifySongActions.tsx`](components/SpotifySongActions.tsx));
+  Lieblingssongs, „− Playlists zuklappen“ schließt die Liste wieder
+  ([`components/SpotifySongActions.tsx`](components/SpotifySongActions.tsx));
   das gilt auch in Back to the Future, das RetroMinds Musikleiste zeigt.
   Wischen nach links in der Musikleiste oder der Musiksteuerung spielt den
   nächsten Song, nach rechts den davor ([`hooks/useSwipe.ts`](hooks/useSwipe.ts)).

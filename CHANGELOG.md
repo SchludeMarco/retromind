@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Playlist-Liste lässt sich wieder zuklappen** (2026-12-16, PR #PRNUM): Ist die Liste deiner
+  Playlists in der Musiksteuerung offen, heißt der Knopf jetzt gelb
+  hervorgehoben „− Playlists zuklappen“, ein Tipp schließt sie wieder. Außerdem
+  steht das Cover des laufenden Songs wieder mittig statt am linken Rand.
+
 - **Songs wechseln mit einem Wisch** (2026-12-16, PR #396): In der Musikleiste und in der
   großen Musiksteuerung (Zeitreise, Spielhalle und Back to the Future) wischst
   du jetzt einfach zur Seite: nach links kommt der nächste Song, nach rechts
