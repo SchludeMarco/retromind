@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Einheitliche Verknüpfungen zu den Modulen': {
+    title: 'Consistent links to the modules',
+    text: 'In quick access the ways out are now called “Go to module: Gaming” (before: “Arcade”) and “Go to module: Future” (before: “Back to the Future”). Settings also says “Go to module: Gaming”.',
+  },
   'Auch der Rückweg zu RetroMind ist ein Zeitsprung': {
     title: 'The way back to RetroMind is a time jump too',
     text: 'When you tap “RetroMind” in Back to the Future, the time machine audibly powers down (a falling hum while the rush swells), the tunnel, lightning and stars run backwards, and the year counter races from the future back to today with the RetroMind symbol in the middle. On landing there is a boom with a falling chime, a flash and a shockwave, then the circle closes onto the spot you started from. With the sound in RetroMind turned off, it stays silent.',

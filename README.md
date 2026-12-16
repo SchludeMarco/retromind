@@ -364,7 +364,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   kurz aufflackert (in Retro Warm in der
   oberen Leiste, sonst oben rechts auf der Seite). Ein Tipp führt zu
   RetroMind – Gaming, genauso wie der Spielautomat in der Stube und der Knopf
-  „Spielhalle“ im Schnellzugriff; alle nehmen Ton- und Google-Einstellung mit
+  „Zum Modul: Gaming“ im Schnellzugriff; alle nehmen Ton- und Google-Einstellung mit
   ([`components/GamingCorner.tsx`](components/GamingCorner.tsx),
   [`lib/gamingLink.ts`](lib/gamingLink.ts)).
 - **Etappen frei wählen** – sobald eine Reise begonnen ist, zeigt die Startseite

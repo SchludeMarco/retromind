@@ -458,7 +458,7 @@ export const SettingsModal: React.FC<{
           href="/gaming/?from=zeitreise"
           className="retro-button inline-block px-4 py-2 border-2 border-retro-ink bg-white font-bold text-sm no-underline"
         >
-          {tr('🕹️ Open RetroMind – Gaming', '🕹️ RetroMind – Gaming öffnen')}
+          {tr('🕹️ Go to module: Gaming', '🕹️ Zum Modul: Gaming')}
         </a>
       </div>
 

@@ -152,12 +152,12 @@ export const ControlCenter: React.FC<{
             }}
             className={`${btn} no-underline`}
           >
-            🕹️ {tr('Gaming zone', 'Spielhalle')}
+            🕹️ {tr('Go to module: Gaming', 'Zum Modul: Gaming')}
           </a>
           {/* RetroMind Timetravel (Marco, 2026-12-11): the Zeitachse as its own
               app, like Gaming. Opens over this page (TimetravelPortal), music keeps playing. */}
           <a {...timetravelLinkProps()} className={`${btn} no-underline`}>
-            ⚡ Back to the Future
+            ⚡ {tr('Go to module: Future', 'Zum Modul: Future')}
             {!timetravelOpened() && (
               <span className="ml-2 rounded-full bg-[#0e7c6b] px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-white">{tr('New', 'Neu')}</span>
             )}
