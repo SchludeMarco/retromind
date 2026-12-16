@@ -474,6 +474,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Playlist hinzufügen“** ihn direkt in eine eigene Playlist oder die
   Lieblingssongs ([`components/SpotifySongActions.tsx`](components/SpotifySongActions.tsx));
   das gilt auch in Back to the Future, das RetroMinds Musikleiste zeigt.
+  Wischen nach links in der Musikleiste oder der Musiksteuerung spielt den
+  nächsten Song, nach rechts den davor ([`hooks/useSwipe.ts`](hooks/useSwipe.ts)).
   Weiter spielt den nächsten Zufallssong, Zurück
   den Song davor. Lange Songtitel werden kleiner geschrieben und laufen, wenn
   das nicht reicht, als Laufschrift durch. In der Gaming-Halle steht oben

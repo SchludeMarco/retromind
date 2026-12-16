@@ -11,6 +11,7 @@ import { beginSpotifyLogin } from '../lib/spotifyAuth';
 import { FavoriteCard, FavoriteHeart, FavoriteSongsList, HeartIcon } from './FavoriteSongs';
 import { useFavoriteSongs } from '../lib/favoriteSongs';
 import { SpotifySongActions } from './SpotifySongActions';
+import { useSwipe } from '../hooks/useSwipe';
 import './musicDock.css';
 
 // The music controls (Marco, 2026-10-06): tucked away behind a small
@@ -406,6 +407,8 @@ export const MusicDock: React.FC<MusicDockProps> = ({
   const favUri = live && title !== shownTitle ? null : songUri;
   // The song for "Open in Spotify" / "Add to playlist": what really plays.
   const spotifyUri = live?.uri ?? favUri;
+  // Swipe left for the next song, right for the one before (hooks/useSwipe).
+  const { handlers: swipe, swiped } = useSwipe(onNext, onPrev, ready && canSkip);
   const toggle = (next: boolean) => {
     setOpen(next);
     onOpenChange?.(next);
@@ -475,6 +478,8 @@ export const MusicDock: React.FC<MusicDockProps> = ({
             <p className="music-dock-source">
               {extras?.special ? (extras.special.auto ? tr('Theme music', 'Musik zum Thema') : tr('Your pick', 'Deine Auswahl')) : source}
             </p>
+            <div className="music-dock-swipe rm-swipe" {...swipe}>
+            <div key={swiped?.n ?? 0} className={`music-dock-swipe-inner rm-swipe-text${swiped ? ` is-${swiped.dir}` : ''}`}>
             {live?.image ? (
               <img className="music-dock-cover" src={live.image} alt="" />
             ) : (
@@ -488,6 +493,13 @@ export const MusicDock: React.FC<MusicDockProps> = ({
                 <FitMarquee text={ready ? shownTitle ?? 'Spotify' : tr('Spotify is loading …', 'Spotify lädt …')} maxSize={22} minSize={14} />
               </p>
               <FavoriteHeart title={ready ? shownTitle : null} uri={favUri} image={live?.image ?? null} where={source} className="music-dock-heart" size={22} />
+            </div>
+            </div>
+            {ready && canSkip && (
+              <p className="music-dock-swipe-hint" aria-hidden="true">
+                {tr('‹ Swipe to change the song ›', '‹ Wischen wechselt den Song ›')}
+              </p>
+            )}
             </div>
             {extras && <Progress extras={extras} />}
             <SpotifySongActions uri={ready ? spotifyUri : null} signedIn={!!extras?.signedIn} />

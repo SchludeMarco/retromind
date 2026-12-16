@@ -4,6 +4,7 @@ import { MusicStatus, useMusicStatus } from '../lib/musicStatus';
 import { tr } from '../lib/i18n';
 import { openMusicDock } from './MusicDock';
 import { FavoriteHeart } from './FavoriteSongs';
+import { useSwipe } from '../hooks/useSwipe';
 
 // The music always at hand, top left (Marco, 2026-10-14: "oben links dafür
 // die Musiksteuerung, dass man eben play pause back forth machen kann und da
@@ -45,8 +46,16 @@ export const MusicMini: React.FC<{
   const shown = live ? `${live.name} · ${live.artists}` : title;
   // Inside an album the Premium player names another song than the one loaded.
   const favUri = live && title !== shown ? null : songUri;
+  // Swipe left for the next song, right for the one before (hooks/useSwipe).
+  const { handlers, swiped } = useSwipe(onNext, onPrev, ready && canSkip);
   return (
-    <div className={`rm-music-mini is-${variant} no-print`} role="group" aria-label={tr('Music', 'Musik')}>
+    <div
+      className={`rm-music-mini rm-swipe is-${variant} no-print`}
+      role="group"
+      aria-label={tr('Music', 'Musik')}
+      title={ready && canSkip ? tr('Swipe for the next or previous song', 'Wischen für nächsten oder vorherigen Song') : undefined}
+      {...handlers}
+    >
       <button type="button" onClick={onPrev} disabled={!ready || !canSkip} aria-label={tr('Previous song', 'Vorheriger Song')} title={tr('Previous song', 'Vorheriger Song')}>
         <Svg d={PREV} size={16} />
       </button>
@@ -70,7 +79,9 @@ export const MusicMini: React.FC<{
         aria-label={tr(`${shown ?? source}. Open music controls`, `${shown ?? source}. Musiksteuerung öffnen`)}
       >
         <span className="rm-music-mini-label">{!ready ? tr('Loading …', 'Lädt …') : playing ? tr('Now playing', 'Läuft gerade') : tr('Paused', 'Pausiert')}</span>
-        <FitMarquee text={shown ?? source} maxSize={14} minSize={12} />
+        <span key={swiped?.n ?? 0} className={`rm-swipe-text${swiped ? ` is-${swiped.dir}` : ''}`}>
+          <FitMarquee text={shown ?? source} maxSize={14} minSize={12} />
+        </span>
       </button>
       {/* A great song? Save it, a comment optional (Marco, 2026-10-19). */}
       <FavoriteHeart title={ready ? shown : null} uri={favUri} image={live?.image ?? null} where={source} />
