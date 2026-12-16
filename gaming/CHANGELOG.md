@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Songs wechseln mit einem Wisch** (2026-12-16, PR #396): In der Musikleiste und in der
+  großen Musiksteuerung (Zeitreise, Spielhalle und Back to the Future) wischst
+  du jetzt einfach zur Seite: nach links kommt der nächste Song, nach rechts
+  der davor. Der Songtitel gleitet dabei aus der passenden Richtung herein.
+  Hoch und runter scrollt die Seite wie gewohnt, und die Regler für Stelle im
+  Song und Lautstärke lassen sich weiter schieben, ohne dass der Song wechselt.
+
 - **Songs aus dem Radio direkt in deine Spotify-Playlist** (2026-12-16, PR #395):
   In der Musiksteuerung (auch in Back to the Future und in der Spielhalle)
   stehen unter dem Song zwei neue Knöpfe. „In Spotify öffnen“ zeigt den Song
