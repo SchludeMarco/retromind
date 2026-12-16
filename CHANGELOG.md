@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Einheitliche Verknüpfungen zu den Modulen** (2026-12-16, PR #392): Im
+  Schnellzugriff heißen die Wege jetzt „Zum Modul: Gaming“ (vorher
+  „Spielhalle“) und „Zum Modul: Future“ (vorher „Back to the Future“). Auch in
+  den Einstellungen steht „Zum Modul: Gaming“.
+
 - **Auch der Rückweg zu RetroMind ist ein Zeitsprung** (2026-12-16, PR #391):
   Tippst du in Back to the Future auf „RetroMind“, fährt die Zeitmaschine
   hörbar herunter (ein fallendes Summen, das Rauschen schwillt an), Tunnel,
