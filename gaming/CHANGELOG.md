@@ -8,6 +8,16 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Songs aus dem Radio direkt in deine Spotify-Playlist** (2026-12-16, PR #395):
+  In der Musiksteuerung (auch in Back to the Future und in der Spielhalle)
+  stehen unter dem Song zwei neue Knöpfe. „In Spotify öffnen“ zeigt den Song
+  bei Spotify, auf dem Handy öffnet sich die Spotify-App, wo du ihn mit einem
+  Tipp einer Playlist hinzufügst. Bist du bei Spotify angemeldet, geht es auch
+  ohne RetroMind zu verlassen: „Zur Playlist hinzufügen“ zeigt deine eigenen
+  Playlists und deine Lieblingssongs, ein Tipp legt den Song hinein. Beim
+  ersten Mal meldest du dich dafür einmal neu bei Spotify an, weil RetroMind
+  die Erlaubnis für deine Playlists braucht.
+
 - **Einheitliche Verknüpfungen zu den Modulen** (2026-12-16, PR #392): Im
   Schnellzugriff heißen die Wege jetzt „Zum Modul: Gaming“ (vorher
   „Spielhalle“) und „Zum Modul: Future“ (vorher „Back to the Future“). Auch in
