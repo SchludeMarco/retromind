@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Das nächste große Ereignis unter „Als Nächstes“** (2026-12-16, PR #PRNUM):
+- **Das nächste große Ereignis unter „Als Nächstes“** (2026-12-16, PR #388):
   Im grünen Kasten „Als Nächstes“ steht jetzt unter dem nächsten Schritt das
   nächste große Ereignis nach dem Datum, zu dem du in die Zeit gereist bist,
   mit Bild und Monat, zum Beispiel „Nov. 1989 · Die Mauer fällt“. Ein Tipp
