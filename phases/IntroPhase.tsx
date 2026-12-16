@@ -393,6 +393,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
             onAdvent={onAdvent}
             onDaily={toDaily}
             onBook={onOpenLifeLine}
+            date={props.travel?.value}
           />
         </React.Suspense>
         <div className="rm-album-room">{roomBlock}</div>

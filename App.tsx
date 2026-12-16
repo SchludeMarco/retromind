@@ -1175,6 +1175,7 @@ const App: React.FC = () => {
                   onAdvent={() => { playSFX('click'); void import('./lib/advent').then((m) => { m.showTodaysDoor(); openAdvent(); }); }}
                   onDaily={openDailyQuestion}
                   onBook={() => { playSFX('click'); setLifeLineOpen(true); }}
+                  date={destinationDate}
                 />
               </Suspense>
             </div>
