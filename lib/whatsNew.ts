@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zeitreise: die Stube taut beim Start schneller auf': {
+    title: 'Time travel: the living room thaws faster at the start',
+    text: 'Warming up after the arrival now takes about 2½ seconds instead of more than 6. The living room is only frozen briefly, the ice melts more quickly and the drops run down faster. So the first question comes sooner, too.',
+  },
   'Einheitliche Verknüpfungen zu den Modulen': {
     title: 'Consistent links to the modules',
     text: 'In quick access the ways out are now called “Go to module: Gaming” (before: “Arcade”) and “Go to module: Future” (before: “Back to the Future”). Settings also says “Go to module: Gaming”.',

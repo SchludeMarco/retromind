@@ -3869,10 +3869,10 @@ html.rm-frozen body *:not(.rm-thaw):not(.rm-thaw *):not(.rm-arrival-show):not(.r
   --thaw: -25%;
   -webkit-mask-image: radial-gradient(circle farthest-corner at 50% 50%, transparent var(--thaw), #000 calc(var(--thaw) + 25%));
   mask-image: radial-gradient(circle farthest-corner at 50% 50%, transparent var(--thaw), #000 calc(var(--thaw) + 25%));
-  animation: rmFreezeIn 500ms ease-out both;
+  animation: rmFreezeIn 250ms ease-out both;
 }
 .rm-thaw.is-thaw {
-  animation: rmThaw var(--thaw-ms, 5000ms) cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+  animation: rmThaw var(--thaw-ms, 2000ms) cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
 }
 @keyframes rmFreezeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rmThaw {
@@ -3916,7 +3916,7 @@ html.rm-frozen body *:not(.rm-thaw):not(.rm-thaw *):not(.rm-arrival-show):not(.r
   border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
   background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 0.95), rgb(170 210 255 / 0.55) 60%, rgb(120 170 230 / 0.35));
   box-shadow: 0 -14px 0 -2px rgb(200 230 255 / 0.35);
-  animation: rmDrop 2.2s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+  animation: rmDrop 1.2s cubic-bezier(0.5, 0, 0.9, 0.6) both;
 }
 @keyframes rmDrop {
   from { transform: translateY(8vh); opacity: 0; }

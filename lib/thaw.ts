@@ -12,17 +12,19 @@ import { sharedAudioContext } from './clockSounds';
 // Built straight into the page instead of as a React component, so it runs
 // exactly once per arrival whatever the app re-renders meanwhile.
 
-const FROZEN_MS = 1500;
-const THAW_MS = 5000;
+// Shortened on 2026-12-16 (Marco: "Das Aufwärmen am App Start sollte
+// schneller gehen"): was 1.5 s frozen + 5 s thawing.
+const FROZEN_MS = 600;
+const THAW_MS = 2000;
 
 // Where the drops run down, in % from the left, with their delays and length.
 const DROPS = [
-  { x: 7, d: 0.2, h: 38 },
-  { x: 18, d: 1.1, h: 26 },
-  { x: 81, d: 0.5, h: 34 },
-  { x: 93, d: 1.6, h: 22 },
-  { x: 64, d: 2.1, h: 18 },
-  { x: 33, d: 2.5, h: 16 },
+  { x: 7, d: 0.05, h: 38 },
+  { x: 18, d: 0.35, h: 26 },
+  { x: 81, d: 0.15, h: 34 },
+  { x: 93, d: 0.5, h: 22 },
+  { x: 64, d: 0.65, h: 18 },
+  { x: 33, d: 0.8, h: 16 },
 ];
 
 /** A quiet crackle of ice breaking up: short bursts of filtered noise. */
@@ -45,7 +47,7 @@ function crackle() {
     const g = c.createGain();
     g.gain.value = 0.05 + Math.random() * 0.07;
     src.connect(f).connect(g).connect(c.destination);
-    src.start(t0 + i * 0.09 + Math.random() * 0.12);
+    src.start(t0 + i * 0.06 + Math.random() * 0.08);
   }
 }
 
