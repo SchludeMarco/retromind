@@ -12,27 +12,28 @@ import {
 } from '../lib/timetravelLink';
 import './timetravelPortal.css';
 
-// RetroMind Timetravel as part of RetroMind (Marco, 2026-12-14: "besser
-// verschmelzen … wie eine einzige App, auch mit entsprechender Animation beim
-// Wechsel"). Timetravel stays its own app (repo retromind---timetravel), but
-// it opens here, over this page, in an iframe:
+// Back to the Future as part of RetroMind (Marco, 2026-12-16; before that the
+// same layer opened RetroMind Horizon, since 2026-12-14: "wie eine einzige App,
+// auch mit entsprechender Animation beim Wechsel"). Back to the Future is its
+// own app (repo retromind-back-to-the-future), but it opens here, over this
+// page, in an iframe:
 //
-//  1. A tap on a Timetravel link: the page dims and a time tunnel opens from
-//     the spot that was tapped (a circle growing to full screen, rings of
-//     amber = past and turquoise = future rushing outward, the hourglass
-//     turning over, the years counting up to today, a soft whoosh).
-//  2. Behind it Timetravel loads through this domain's guest door (one-time
-//     pass), in the current design (?theme=). When it says "ready" the tunnel
-//     fades into Timetravel.
-//  3. "RetroMind" at the top of Timetravel, the phone's back button or Esc
-//     run it backwards: Timetravel fades into the tunnel, the hourglass turns
-//     back and the circle closes onto the spot it came from.
+//  1. A tap on a link: the page dims and a time jump opens from the spot that
+//     was tapped (a circle growing to full screen, a neon grid racing towards
+//     the horizon, rings and light streaks rushing past, the year counter
+//     racing from today into the future, a whoosh and a white flash).
+//  2. Behind it the app loads through this domain's guest door (one-time
+//     pass). When it says "ready" the flash fades into it. It keeps its own
+//     neon look in every design.
+//  3. "RetroMind" at the top of the app, the phone's back button or Esc run
+//     it backwards: the app fades into the tunnel and the circle closes onto
+//     the spot it came from.
 //
 // The music keeps playing because this page never goes away. The layer stays
-// loaded after closing, so opening it again is quick and Timetravel is where
-// you left it. If something else than Timetravel answers (a note from the
-// guest door, the sign-in), it is shown with a way back; if nothing answers
-// it offers to try again or open a new tab.
+// loaded after closing, so opening it again is quick and the app is where you
+// left it. If something else answers (a note from the guest door, the
+// sign-in), it is shown with a way back; if nothing answers it offers to try
+// again or open a new tab. (Internal names still say "Timetravel".)
 
 type Phase = 'closed' | 'opening' | 'open' | 'closing';
 
@@ -44,15 +45,11 @@ const CLOSE_MS = 900;
 const CALM_CLOSE_MS = 260;
 const GIVE_UP_MS = 15000;
 const FOREIGN_AFTER_LOAD_MS = 3000;
-const FIRST_YEAR = 1985;
+/** How far the counter races ahead while the jump runs (Back to the Future, 2026-12-16). */
+const JUMP_YEARS = 30;
 
-/** Timetravel's background per design, so nothing flashes while it appears. */
-const FRAME_BG: Record<string, string> = {
-  klassisch: '#f4e4bc',
-  nachtschicht: '#17100b',
-  'retro-warm': '#f7f3e9',
-  fotoalbum: '#f6eedf',
-};
+/** Back to the Future keeps its own neon night look in every design. */
+const FRAME_BG = '#07040f';
 
 const prefersCalm = () => {
   try {
@@ -94,7 +91,7 @@ function whoosh(back: boolean) {
 
 export const TimetravelPortal: React.FC<{
   /** The music bar of the bottom edge (components/MusicMini), shown under
-   *  Horizon too (Marco, 2026-12-15); null while there is no music. */
+   *  the app too (Marco, 2026-12-15); null while there is no music. */
   music?: React.ReactNode;
 }> = ({ music = null }) => {
   const req = useTimetravelRequest();
@@ -192,7 +189,7 @@ export const TimetravelPortal: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [req.open, req.seq]);
 
-  // The years count up to today while the tunnel runs.
+  // The years race from today into the future while the jump runs.
   useEffect(() => {
     if (phase !== 'opening' || calm) {
       setYear(thisYear);
@@ -200,12 +197,12 @@ export const TimetravelPortal: React.FC<{
     }
     const start = Date.now() + 200; // once the circle has opened a little
     const span = tunnelMs.current - 350;
-    setYear(FIRST_YEAR);
+    setYear(thisYear);
     let raf = 0;
     const tick = () => {
       const k = Math.min(1, Math.max(0, (Date.now() - start) / span));
-      const eased = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      setYear(Math.round(FIRST_YEAR + (thisYear - FIRST_YEAR) * eased));
+      const eased = k * k * k; // slow start, then it races
+      setYear(Math.round(thisYear + JUMP_YEARS * eased));
       if (k < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -303,7 +300,7 @@ export const TimetravelPortal: React.FC<{
   const y = from ? `${from.y}px` : '50%';
   const shown = phase === 'open';
   const hasMusic = !!music && !foreign;
-  const frameBg = foreign ? '#fff' : FRAME_BG[theme] || '#0e0f1a';
+  const frameBg = foreign ? '#fff' : FRAME_BG;
 
   return (
     <div
@@ -311,22 +308,28 @@ export const TimetravelPortal: React.FC<{
       style={{ ['--tt-x' as string]: x, ['--tt-y' as string]: y }}
       role={phase === 'closed' ? undefined : 'dialog'}
       aria-modal={phase === 'closed' ? undefined : true}
-      aria-label="RetroMind Horizon"
+      aria-label="Back to the Future"
       aria-hidden={phase === 'closed' ? true : undefined}
     >
       <div className="rm-tt-veil" aria-hidden="true" />
       <div className="rm-tt-iris" aria-hidden={shown ? true : undefined}>
+        <div className="rm-tt-grid" aria-hidden="true" />
         <div className="rm-tt-tunnel" aria-hidden="true" />
+        <div className="rm-tt-streaks" aria-hidden="true">
+          {Array.from({ length: 16 }, (_, i) => (
+            <span key={i} style={{ ['--i' as string]: i }} />
+          ))}
+        </div>
         <div className="rm-tt-core">
-          <img className="rm-tt-core-icon" src="/timetravel-icon.webp" alt="" width={96} height={96} />
+          <img className="rm-tt-core-icon" src="/bttf-icon.webp" alt="" width={96} height={96} />
           <span className="rm-tt-core-year" aria-hidden="true">
             {year}
           </span>
-          <span className="rm-tt-core-label">Horizon</span>
-          {phase === 'opening' && !failed && <span className="sr-only">{tr('Opening Horizon…', 'Horizon öffnet sich…')}</span>}
+          <span className="rm-tt-core-label">Back to the Future</span>
+          {phase === 'opening' && !failed && <span className="sr-only">{tr('Jumping to Back to the Future…', 'Sprung zu Back to the Future…')}</span>}
           {failed && (
             <div className="rm-tt-fail" role="alert">
-              <p>{tr('Horizon is not answering right now.', 'Horizon antwortet gerade nicht.')}</p>
+              <p>{tr('Back to the Future is not answering right now.', 'Back to the Future antwortet gerade nicht.')}</p>
               <div className="rm-tt-fail-actions">
                 <button
                   type="button"
@@ -345,12 +348,13 @@ export const TimetravelPortal: React.FC<{
           )}
         </div>
       </div>
+      <div className="rm-tt-flash" aria-hidden="true" />
       {src && (
         <iframe
           key={frameKey}
           ref={frame}
           src={src}
-          title="RetroMind Horizon"
+          title="Back to the Future"
           className={`rm-tt-frame${shown ? ' is-shown' : ''}`}
           style={{ background: frameBg }}
           tabIndex={shown ? 0 : -1}
@@ -358,8 +362,8 @@ export const TimetravelPortal: React.FC<{
           allow="clipboard-write"
         />
       )}
-      {/* The music bar at the bottom edge, as in RetroMind: Horizon ends above
-          it, so nothing of Horizon (its tab bar) lies under it. The music
+      {/* The music bar at the bottom edge, as in RetroMind: the app ends above
+          it, so nothing of it (its tab bar) lies under it. The music
           itself keeps playing in RetroMind below. */}
       {hasMusic && (
         <div className={`rm-tt-music${shown ? ' is-shown' : ''}`} style={{ background: frameBg }} aria-hidden={shown ? undefined : true}>

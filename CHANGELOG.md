@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Back to the Future statt Horizon** (2026-12-16, PR #389): Horizon ist
+  raus. An seiner Stelle öffnet sich jetzt „Back to the Future“, eine eigene
+  App, in der es nur noch um die Zukunft geht: ein Zeitsprung 1 bis 50 Jahre
+  nach vorn, feste Termine und Trends, Vermutungen und „Was wäre wenn“, bei
+  denen du „Glaub ich“ oder „Niemals“ tippst, und die Zeitkapsel. Der Wechsel
+  dorthin ist jetzt ein Zeitsprung: Neon-Gitter, Lichtstreifen, der
+  Jahreszähler rast nach vorn, ein Blitz – und du bist drin. Die Musik läuft
+  weiter. Im Fotoalbum heißt der Bereich unten jetzt „Future“.
+
 - **Das nächste große Ereignis unter „Als Nächstes“** (2026-12-16, PR #388):
   Im grünen Kasten „Als Nächstes“ steht jetzt unter dem nächsten Schritt das
   nächste große Ereignis nach dem Datum, zu dem du in die Zeit gereist bist,

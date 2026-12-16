@@ -128,8 +128,8 @@ const SinceThen: React.FC<{ date: string }> = ({ date }) => {
           {(all || items.length <= FIRST) && (
             <li className="rm-since-year is-today">
               <span className="rm-since-yearnum">{tr('Today', 'Heute')}</span>
-              <a {...timetravelLinkProps('zukunft')} className="rm-since-next">
-                {tr('And what’s coming next? Into RetroMind Horizon ›', 'Und was kommt als Nächstes? Ab in RetroMind Horizon ›')}
+              <a {...timetravelLinkProps('sprung')} className="rm-since-next">
+                {tr('And what’s coming next? Jump into Back to the Future ›', 'Und was kommt als Nächstes? Ab in Back to the Future ›')}
               </a>
             </li>
           )}

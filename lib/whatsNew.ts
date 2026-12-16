@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Back to the Future statt Horizon': {
+    title: 'Back to the Future instead of Horizon',
+    text: 'Horizon is gone. In its place “Back to the Future” opens now, an app of its own that is only about the future: a time jump 1 to 50 years ahead, confirmed dates and trends, guesses and “what if”, where you tap “I believe it” or “Never”, and the time capsule. Getting there is a time jump now: a neon grid, streaks of light, the year counter racing ahead, a flash – and you are in. The music keeps playing. In the photo album look the area at the bottom is now called “Future”.',
+  },
   'Das nächste große Ereignis unter „Als Nächstes“': {
     title: 'The next big event under “Next”',
     text: 'Below the next step, the green “Next” box now shows the next big event after the date you travelled to, with a picture and the month, for example “Nov 1989 · The Berlin Wall falls”. Tap it for a window with a bigger picture, a few sentences about it and a link to Wikipedia. Pick another travel date and the event changes with it. It stays visible even when the box is folded up.',

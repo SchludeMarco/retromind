@@ -4422,8 +4422,8 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-nextstep.is-due { animation: rm-nextstep-blink-due 1.3s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .rm-nextstep, .rm-nextstep.is-due { animation: none; } }
 
-/* The way into RetroMind Timetravel from the Stube (components/TimetravelTeaser.tsx),
-   in its own dark look (repo retromind---timetravel). */
+/* The way into Back to the Future from the Stube (components/TimetravelTeaser.tsx),
+   in its own neon look (repo retromind-back-to-the-future; until 2026-12-16 Horizon). */
 .rm-za-teaser {
   display: flex;
   align-items: center;
@@ -4431,35 +4431,35 @@ button.rm-menu-row:active { background: #f6eedf; }
   width: 100%;
   padding: 0.9rem 1rem;
   border-radius: 1rem;
-  border: 1px solid #2a2d45;
-  background: #0e0f1a;
+  border: 1px solid #2e2150;
+  background: #07040f;
   color: #f2f0ea;
   text-align: left;
   font-family: Inter, system-ui, sans-serif;
 }
-.rm-za-teaser:hover { border-color: #5ee6d0; }
+.rm-za-teaser:hover { border-color: #ff7a1a; }
 .rm-za-teaser-line { position: relative; flex: none; width: 3.2rem; height: 1rem; }
-.rm-za-teaser-past { position: absolute; left: 0; width: 50%; top: 0.45rem; height: 2px; background: #ffb347; }
-.rm-za-teaser-future { position: absolute; right: 0; width: 50%; top: 0.45rem; border-top: 2px dashed #5ee6d0; }
-.rm-za-teaser-dot { position: absolute; left: calc(50% - 0.35rem); top: 0.15rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #5ee6d0; box-shadow: 0 0 0 3px rgba(94, 230, 208, 0.2); }
+.rm-za-teaser-past { position: absolute; left: 0; width: 50%; top: 0.45rem; height: 2px; background: #ff3ea5; }
+.rm-za-teaser-future { position: absolute; right: 0; width: 50%; top: 0.45rem; border-top: 2px dashed #ff7a1a; }
+.rm-za-teaser-dot { position: absolute; left: calc(50% - 0.35rem); top: 0.15rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #ff7a1a; box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.25); }
 .rm-za-teaser-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
-.rm-za-teaser-kicker { display: flex; align-items: center; gap: 0.45rem; font: 600 0.65rem/1.2 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #5ee6d0; }
-.rm-za-teaser-new { padding: 0.05rem 0.4rem; border-radius: 999px; background: #5ee6d0; color: #00201b; font-family: Inter, system-ui, sans-serif; letter-spacing: 0.04em; }
+.rm-za-teaser-kicker { display: flex; align-items: center; gap: 0.45rem; font: 600 0.65rem/1.2 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #ff7a1a; }
+.rm-za-teaser-new { padding: 0.05rem 0.4rem; border-radius: 999px; background: #ff7a1a; color: #1a0510; font-family: Inter, system-ui, sans-serif; letter-spacing: 0.04em; }
 .rm-za-teaser strong { font-size: 0.85rem; line-height: 1.3; }
 .rm-za-teaser-note { font-size: 0.72rem; line-height: 1.35; color: #a3a6bf; }
-.rm-za-teaser-go { flex: none; font-size: 1.4rem; color: #5ee6d0; }
+.rm-za-teaser-go { flex: none; font-size: 1.4rem; color: #ff7a1a; }
 
 /* The photo album's tab "Timetravel" (components/album/AlbumChrome.tsx): a
-   dot until RetroMind Timetravel has been opened once, and its doorway card
-   in Timetravel's own dark look. */
+   dot until Back to the Future has been opened once, and its doorway card
+   in the app's own neon look. */
 .rm-album-tab-dot { position: absolute; top: 8px; right: calc(50% - 18px); width: 9px; height: 9px; border-radius: 50%; background: #0e7c6b; box-shadow: 0 0 0 2px #fffaf0; }
-.rm-album-tt-card { display: flex; flex-direction: column; gap: 14px; padding: 1.25rem; border-radius: 1.25rem; background: #0e0f1a; border: 1px solid #2a2d45; color: #f2f0ea; text-decoration: none; }
-.rm-album-tt-card:hover { border-color: #5ee6d0; color: #f2f0ea; }
+.rm-album-tt-card { display: flex; flex-direction: column; gap: 14px; padding: 1.25rem; border-radius: 1.25rem; background: linear-gradient(180deg, #120b22, #2a0b24); border: 1px solid #2e2150; color: #f2f0ea; text-decoration: none; }
+.rm-album-tt-card:hover { border-color: #ff3ea5; color: #f2f0ea; }
 .rm-album-tt-line { position: relative; display: block; height: 20px; }
 .rm-album-tt-past { position: absolute; left: 0; width: 62%; top: 9px; height: 2px; background: #ffb347; }
-.rm-album-tt-future { position: absolute; right: 0; width: 38%; top: 9px; border-top: 2px dashed #5ee6d0; }
-.rm-album-tt-dot { position: absolute; left: calc(62% - 9px); top: 1px; width: 18px; height: 18px; border-radius: 50%; background: #5ee6d0; box-shadow: 0 0 0 5px rgba(94, 230, 208, 0.18); }
+.rm-album-tt-future { position: absolute; left: 0; right: 0; top: 9px; border-top: 2px dashed #ff3ea5; }
+.rm-album-tt-dot { position: absolute; left: -2px; top: 1px; z-index: 1; width: 18px; height: 18px; border-radius: 50%; background: #2ff3e0; box-shadow: 0 0 0 5px rgba(47, 243, 224, 0.18), 0 0 14px #2ff3e0; }
 .rm-album-tt-name { font: 700 1.5rem 'Space Grotesk', 'Fraunces', sans-serif; color: #5ee6d0; }
-.rm-album-tt-cta { align-self: flex-start; padding: 0.7rem 1.1rem; border-radius: 0.75rem; background: #5ee6d0; color: #00201b; font-weight: 700; }
-.rm-album-tt-logo { width: 96px; height: auto; flex: none; }
+.rm-album-tt-cta { align-self: flex-start; padding: 0.7rem 1.1rem; border-radius: 0.75rem; background: linear-gradient(90deg, #ff7a1a, #ff3ea5); color: #1a0510; font-weight: 700; }
+.rm-album-tt-logo { width: 96px; height: auto; flex: none; border-radius: 22px; box-shadow: 0 0 24px rgba(255, 62, 165, 0.4); }
 .rm-za-teaser-icon { flex: none; width: 48px; height: 48px; border-radius: 12px; }

@@ -52,7 +52,7 @@ export async function removeGuest(email) {
 // genannten. Marco (ADMIN_EMAIL) darf immer alles.
 
 const ACCESS_KEY = "rm:guest-apps";
-export const APP_IDS = ["retromind", "retromind-gaming", "retromind-timetravel", "toolpulse", "smartcraft", "rumble", "ai-investment", "abocheck", "ms-akku"];
+export const APP_IDS = ["retromind", "retromind-gaming", "back-to-the-future", "toolpulse", "smartcraft", "rumble", "ai-investment", "abocheck", "ms-akku"];
 
 const parseApps = (raw) => {
   try {
@@ -201,7 +201,7 @@ export const APP_ORIGINS = [
   "https://ai-investment-manager-one.vercel.app",
   "https://ms-akku.vercel.app",
   "https://abocheck-frontend.vercel.app",
-  "https://retromind-timetravel.vercel.app",
+  "https://retromind-back-to-the-future.vercel.app",
 ];
 export const APP_PASS_PATH = "/_gate/pass";
 
@@ -212,7 +212,7 @@ const ORIGIN_APP = {
   "https://ai-investment-manager-one.vercel.app": "ai-investment",
   "https://ms-akku.vercel.app": "ms-akku",
   "https://abocheck-frontend.vercel.app": "abocheck",
-  "https://retromind-timetravel.vercel.app": "retromind-timetravel",
+  "https://retromind-back-to-the-future.vercel.app": "back-to-the-future",
 };
 /** Which edition a page belongs to: Gaming (own domain or /gaming/ on the main
  *  domain) has its own app id, so its own access. */
@@ -227,7 +227,7 @@ export const appIdForOrigin = (origin) => ORIGIN_APP[origin] || null;
 const APP_NAMES = {
   retromind: "RetroMind",
   "retromind-gaming": "RetroMind Gaming",
-  "retromind-timetravel": "RetroMind Horizon",
+  "back-to-the-future": "Back to the Future",
   toolpulse: "ToolPulse",
   smartcraft: "Sm@rtCraft 3.0",
   rumble: "Rumble",
@@ -254,12 +254,12 @@ function sameSecret(want, given) {
   return diff === 0;
 }
 
-/** The env name of an app's own secret: "retromind-timetravel" → APP_SECRET_RETROMIND_TIMETRAVEL. */
+/** The env name of an app's own secret: "back-to-the-future" → APP_SECRET_BACK_TO_THE_FUTURE. */
 const ownSecretName = (app) => `APP_SECRET_${String(app).toUpperCase().replace(/[^A-Z0-9]/g, "_")}`;
 
 /** Constant-time check of the secret an app sends along: the shared
  *  APPS_GUEST_SECRET, or, for an app that has one, its own secret (env
- *  APP_SECRET_<APP_ID>, e.g. APP_SECRET_RETROMIND_TIMETRAVEL). Its own secret
+ *  APP_SECRET_<APP_ID>, e.g. APP_SECRET_BACK_TO_THE_FUTURE). Its own secret
  *  only counts for questions about that app. (2026-12-14: Vercel never shows
  *  the shared secret again, so a new app gets its own instead of a copy.) */
 export function appSecretOk(given, app) {

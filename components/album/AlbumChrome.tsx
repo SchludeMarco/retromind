@@ -60,7 +60,7 @@ const ICONS: Record<AlbumTab, React.ReactNode> = {
   home: <path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" />,
   train: <path d="M7 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 11h14M8 17l-2 4M16 17l2 4" />,
   memories: <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 7h6" />,
-  timetravel: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
+  timetravel: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
   arcade: <path d="M8 8h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 8zM8 11v4M6 13h4M15.5 12h.01M17.5 14h.01" />,
 };
 
@@ -69,7 +69,7 @@ export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => v
     { id: 'home', label: tr('Home', 'Zuhause') },
     { id: 'train', label: tr('Train ride', 'Zugfahrt') },
     { id: 'memories', label: tr('Memories', 'Erinnerungen') },
-    { id: 'timetravel', label: 'Horizon' },
+    { id: 'timetravel', label: 'Future' },
     { id: 'arcade', label: tr('Arcade', 'Spielhalle') },
   ];
   return (
@@ -147,29 +147,28 @@ export const AlbumArcade: React.FC = () => {
   );
 };
 
-/** The area "Timetravel" (Marco, 2026-12-11): the doorway to RetroMind
- *  Timetravel, its own app like Gaming. It opens over this page with the time
- *  tunnel (TimetravelPortal), so the music keeps playing; the four rows jump
- *  straight into its areas. */
+/** The area "Timetravel" (Marco, 2026-12-11), since 2026-12-16 the doorway
+ *  to Back to the Future (before: RetroMind Horizon), its own app like Gaming.
+ *  It opens over this page with the time jump (TimetravelPortal), so the music
+ *  keeps playing; the four rows jump straight into its areas. */
 export const AlbumTimetravel: React.FC = () => {
   const link = (area?: TimetravelArea) => timetravelLinkProps(area);
   const rows: { area: TimetravelArea; tint: string; icon: React.ReactNode; label: string; note: string }[] = [
-    { area: 'zukunft', tint: '#cdeee8', icon: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />, label: tr('What’s coming', 'Was kommt'), note: tr('confirmed, emerging, what if', 'steht fest, zeichnet sich ab, was wäre wenn') },
-    { area: 'jetzt', tint: '#dce7e5', icon: <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2" />, label: tr('Just happened', 'Gerade passiert'), note: tr('the last 30 days', 'die letzten 30 Tage') },
-    { area: 'damals', tint: '#f7e3b5', icon: <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 8v4l3 2" />, label: tr('Back then they thought…', 'Damals dachte man…'), note: tr('guess and earn points', 'raten und Punkte sammeln') },
+    { area: 'sprung', tint: '#f7d9c4', icon: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />, label: tr('Time jump', 'Zeitsprung'), note: tr('+1 to +50 years: what waits there?', '+1 bis +50 Jahre: was wartet dort?') },
+    { area: 'fest', tint: '#cdeee8', icon: <path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" />, label: tr('Already set', 'Steht fest'), note: tr('confirmed dates and clear trends', 'feste Termine und klare Trends') },
+    { area: 'vermutung', tint: '#f5d3e6', icon: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" />, label: tr('Guesses & what if', 'Vermutungen & Was wäre wenn'), note: tr('believe it or never?', 'glaubst du dran oder niemals?') },
     { area: 'kapsel', tint: '#e5dcf5', icon: <path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3" />, label: tr('Time capsule', 'Zeitkapsel'), note: tr('your own predictions', 'deine eigenen Prognosen') },
   ];
   return (
     <div className="space-y-4 animate-fadeIn">
       <div>
-        <p className="rm-album-kicker">{tr('Back, now, forward', 'Zurück, jetzt, nach vorn')}</p>
-        <h2 className="rm-album-title">Horizon</h2>
+        <p className="rm-album-kicker">{tr('Only forward', 'Nur noch nach vorn')}</p>
+        <h2 className="rm-album-title">Back to the Future</h2>
       </div>
       <a {...link()} className="rm-album-tt-card">
         <span className="flex items-center gap-4">
-          <img src="/timetravel-logo.webp" alt="RetroMind Horizon" width={240} height={284} className="rm-album-tt-logo" />
+          <img src="/bttf-logo.webp" alt="Back to the Future" width={240} height={240} className="rm-album-tt-logo" />
           <span className="rm-album-tt-line flex-1" aria-hidden="true">
-            <span className="rm-album-tt-past" />
             <span className="rm-album-tt-dot" />
             <span className="rm-album-tt-future" />
           </span>
@@ -177,12 +176,12 @@ export const AlbumTimetravel: React.FC = () => {
         <span className="flex flex-col gap-2">
           <span className="text-base leading-snug text-[#c9cbe0]">
             {tr(
-              'What just happened, what’s coming, and were the predictions of back then right? Your own predictions go into a time capsule.',
-              'Was ist gerade passiert, was kommt, und lagen die Vorhersagen von damals richtig? Deine eigenen Prognosen kommen in eine Zeitkapsel.'
+              'Jump 1 to 50 years ahead and see what probably waits there: confirmed dates, trends, bold guesses and what-ifs. Your own predictions go into a time capsule.',
+              'Spring 1 bis 50 Jahre nach vorn und sieh, was dort wahrscheinlich wartet: feste Termine, Trends, mutige Vermutungen und Was-wäre-wenn. Deine eigenen Prognosen kommen in eine Zeitkapsel.'
             )}
           </span>
         </span>
-        <span className="rm-album-tt-cta">{tr('Open Horizon', 'Horizon öffnen')} ›</span>
+        <span className="rm-album-tt-cta">{tr('Jump in', 'Losspringen')} ›</span>
         <span className="text-sm text-[#a3a6bf]">{tr('Opens right here; your music keeps playing.', 'Öffnet sich gleich hier, deine Musik läuft weiter.')}</span>
       </a>
       <div className="rm-album-card !p-0 overflow-hidden">

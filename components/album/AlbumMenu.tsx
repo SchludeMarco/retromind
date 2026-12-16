@@ -171,7 +171,7 @@ export const AlbumMenu: React.FC<AlbumMenuProps> = (p) => {
           <Group title={tr('Your journey', 'Deine Reise')}>
             {p.onTimetable && <Row icon="🚂" label={tr('Train timetable', 'Fahrplan der Zugfahrt')} onClick={p.onTimetable} />}
             {p.onLifeLine && <Row icon="📖" label={tr('Life line', 'Lebensleiste')} onClick={p.onLifeLine} />}
-            {p.onTimetravel && <Row icon="🔭" label="RetroMind Horizon" dot={!timetravelOpened()} onClick={p.onTimetravel} />}
+            {p.onTimetravel && <Row icon="⚡" label="Back to the Future" dot={!timetravelOpened()} onClick={p.onTimetravel} />}
             {p.onGuestChat && <Row icon="💬" label={tr('Chat corner', 'Plauderecke')} dot={p.chatNews} onClick={p.onGuestChat} />}
           </Group>
         )}
