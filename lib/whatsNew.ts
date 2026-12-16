@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Auch der Rückweg zu RetroMind ist ein Zeitsprung': {
+    title: 'The way back to RetroMind is a time jump too',
+    text: 'When you tap “RetroMind” in Back to the Future, the time machine audibly powers down (a falling hum while the rush swells), the tunnel, lightning and stars run backwards, and the year counter races from the future back to today with the RetroMind symbol in the middle. On landing there is a boom with a falling chime, a flash and a shockwave, then the circle closes onto the spot you started from. With the sound in RetroMind turned off, it stays silent.',
+  },
   'Der Sprung zu Future kracht jetzt richtig': {
     title: 'The jump to Future really bangs now',
     text: 'When you switch to Back to the Future, the time machine audibly charges up (a rising hum and rush), lightning flickers around the symbol, stars shoot out of the middle, the screen shakes when the energy peaks, and on arrival there is a boom with a bright chime, a white flash, a shockwave and two fire trails. Going back to RetroMind lands with a soft thud. With the sound in RetroMind turned off, it stays silent.',

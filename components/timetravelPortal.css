@@ -604,3 +604,73 @@ html.rm-tt-lock .rm-fav-card-wrap { z-index: 1500; }
 .rm-tt-portal.is-calm .rm-tt-bolts {
   opacity: 0;
 }
+
+/* The jump back to RetroMind (2026-12-16): the iris stays open while the
+   tunnel, lightning and stars run backwards and the years race back to today
+   around the RetroMind symbol; on landing a flash and a shockwave at the
+   tapped spot, then the circle closes onto it. */
+.rm-tt-portal.is-closing:not(.is-calm) .rm-tt-veil {
+  opacity: 1;
+}
+.rm-tt-portal.is-closing.is-landing:not(.is-calm) .rm-tt-veil {
+  opacity: 0;
+  transition: opacity 0.4s ease 0.3s;
+}
+.rm-tt-portal.is-closing:not(.is-calm) .rm-tt-iris {
+  /* just big enough to cover the screen from any spot, so the closing circle shows from the start */
+  clip-path: circle(115vmax at var(--tt-x) var(--tt-y));
+  transition: clip-path 0.3s ease;
+}
+.rm-tt-portal.is-closing.is-landing:not(.is-calm) .rm-tt-iris {
+  clip-path: circle(0 at var(--tt-x) var(--tt-y));
+  transition: clip-path 0.62s cubic-bezier(0.45, 0, 0.25, 1) 0.05s;
+}
+.rm-tt-portal.is-closing:not(.is-calm) .rm-tt-core-icon {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.5, 1), opacity 0.2s ease;
+  animation: rm-tt-hum 0.12s linear infinite;
+}
+.rm-tt-portal.is-closing.is-landing:not(.is-calm) .rm-tt-core-icon {
+  transform: scale(0.6) rotate(180deg);
+  opacity: 0;
+  animation: none;
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.3s ease 0.15s;
+}
+.rm-tt-portal.is-closing:not(.is-calm) :is(.rm-tt-core-year, .rm-tt-core-label) {
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+.rm-tt-portal.is-closing.is-landing:not(.is-calm) :is(.rm-tt-core-year, .rm-tt-core-label) {
+  opacity: 0;
+  transition: opacity 0.3s ease 0.15s;
+}
+.rm-tt-portal.is-closing:not(.is-calm) .rm-tt-core-label {
+  color: #2ff3e0;
+}
+.rm-tt-portal.is-closing:not(.is-calm) .rm-tt-bolts {
+  opacity: 1;
+  animation: rm-tt-bolt-spin 1.6s linear infinite reverse;
+}
+.rm-tt-portal.is-closing:not(.is-calm) .rm-tt-bolts polyline {
+  animation: rm-tt-zap 0.33s steps(1) infinite;
+}
+.rm-tt-portal.is-closing:not(.is-calm) .rm-tt-bolts polyline:nth-child(2n) {
+  animation-delay: -0.14s;
+}
+.rm-tt-portal.is-closing.is-surge .rm-tt-iris {
+  animation: rm-tt-quake 0.09s linear infinite;
+}
+.rm-tt-portal.is-closing.is-surge .rm-tt-core-year {
+  color: #fff;
+  text-shadow: 0 0 6px #fff, 0 0 18px #2ff3e0, 0 0 40px #ff3ea5;
+}
+.rm-tt-portal.is-closing.is-landing :is(.rm-tt-bolts, .rm-tt-iris) {
+  animation: none;
+}
+.rm-tt-portal.is-closing.is-landing:not(.is-calm) .rm-tt-flash {
+  animation: rm-tt-flash 0.7s ease-out;
+}
+.rm-tt-portal.is-closing.is-landing:not(.is-calm) .rm-tt-shock {
+  animation: rm-tt-shock 0.7s cubic-bezier(0.1, 0.7, 0.3, 1);
+}

@@ -756,8 +756,11 @@ Lichtstreifen und Ringe in Orange und Pink, der Jahreszähler rast von heute
 Summen und Rauschen), Blitze zucken um das Symbol, Sterne schießen aus der
 Mitte, auf dem Höhepunkt bebt der Bildschirm; bei der Ankunft Knall mit
 hellem Klang, weißer Blitz, Druckwelle und zwei Feuerspuren, aus denen die
-App auftaucht (seit 2026-12-16). Zurück landet es mit einem dumpfen
-Aufsetzen. Alles still bei ausgeschaltetem Ton. Zurück geht es über „RetroMind“
+App auftaucht (seit 2026-12-16). Der Rückweg ist ein eigener Sprung: die
+Maschine fährt hörbar herunter, Tunnel, Blitze und Sterne laufen rückwärts,
+der Jahreszähler rast mit dem RetroMind-Symbol zurück ins Heute, bei der
+Landung Knall mit fallendem Klang, Blitz und Druckwelle, dann schließt sich
+der Kreis an der angetippten Stelle. Alles still bei ausgeschaltetem Ton. Zurück geht es über „RetroMind“
 oben in der App, die Zurück-Taste des Handys oder Esc: alles läuft
 rückwärts. Die Musik läuft weiter, ihre Leiste steht auch unter der App. Die
 App behält in jedem Look ihren eigenen Neon-Nachtlook. Nach dem Schließen
