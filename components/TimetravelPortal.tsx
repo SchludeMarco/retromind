@@ -49,13 +49,13 @@ import './timetravelPortal.css';
 
 type Phase = 'closed' | 'opening' | 'open' | 'closing';
 
-const TUNNEL_MS = 2000;
+const TUNNEL_MS = 3400;
 /** Shorter when Timetravel is already loaded from before. */
-const TUNNEL_AGAIN_MS = 1400;
+const TUNNEL_AGAIN_MS = 2600;
 const CALM_MS = 250;
 /** The jump back: the tunnel runs backwards until the landing, then the circle closes. */
-const CLOSE_LAND_MS = 1300;
-const CLOSE_MS = 2000;
+const CLOSE_LAND_MS = 2800;
+const CLOSE_MS = 3500;
 const CALM_CLOSE_MS = 260;
 const GIVE_UP_MS = 15000;
 const FOREIGN_AFTER_LOAD_MS = 3000;
@@ -436,7 +436,8 @@ export const TimetravelPortal: React.FC<{
       let raf = 0;
       const tick = () => {
         const k = Math.min(1, Math.max(0, (Date.now() - start) / span));
-        const eased = 1 - Math.pow(1 - k, 3); // races first, then settles on today
+        // slow start, races in the middle, settles on today (every year visible)
+        const eased = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
         setYear(Math.round(thisYear + JUMP_YEARS * (1 - eased)));
         if (k < 1) raf = requestAnimationFrame(tick);
       };
@@ -453,7 +454,8 @@ export const TimetravelPortal: React.FC<{
     let raf = 0;
     const tick = () => {
       const k = Math.min(1, Math.max(0, (Date.now() - start) / span));
-      const eased = k * k * k; // slow start, then it races
+      // slow start, races in the middle, brakes before the target
+      const eased = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       setYear(Math.round(thisYear + JUMP_YEARS * eased));
       if (k < 1) raf = requestAnimationFrame(tick);
     };

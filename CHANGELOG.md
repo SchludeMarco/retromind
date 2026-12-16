@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zeitsprung zu Back to the Future: langsamer, hin und zurück** (2026-12-16, PR #394):
+  Der Übergang beim Öffnen von Back to the Future dauert jetzt gut 3
+  Sekunden statt 2, der Rücksprung zu RetroMind knapp 3 statt gut 1. Der
+  Jahreszähler startet langsam, rast in der Mitte und bremst vor dem Ziel,
+  so dass man die Jahre vorbeiziehen sieht – auch auf dem Weg zurück ins
+  Heute.
+
 - **Zeitreise: die Stube taut beim Start schneller auf** (2026-12-16, PR #393):
   Das Aufwärmen nach der Ankunft dauert jetzt gut 2½ Sekunden statt über 6.
   Die Stube ist nur noch kurz eingefroren, das Eis schmilzt zügiger, und die
