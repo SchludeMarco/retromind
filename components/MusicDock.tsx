@@ -10,6 +10,7 @@ import { useLoginLost, useNoDrm } from '../lib/spotifyPremium';
 import { beginSpotifyLogin } from '../lib/spotifyAuth';
 import { FavoriteCard, FavoriteHeart, FavoriteSongsList, HeartIcon } from './FavoriteSongs';
 import { useFavoriteSongs } from '../lib/favoriteSongs';
+import { SpotifySongActions } from './SpotifySongActions';
 import './musicDock.css';
 
 // The music controls (Marco, 2026-10-06): tucked away behind a small
@@ -403,6 +404,8 @@ export const MusicDock: React.FC<MusicDockProps> = ({
   const favCount = useFavoriteSongs().length;
   // Inside an album the Premium player names another song than the one loaded.
   const favUri = live && title !== shownTitle ? null : songUri;
+  // The song for "Open in Spotify" / "Add to playlist": what really plays.
+  const spotifyUri = live?.uri ?? favUri;
   const toggle = (next: boolean) => {
     setOpen(next);
     onOpenChange?.(next);
@@ -487,6 +490,7 @@ export const MusicDock: React.FC<MusicDockProps> = ({
               <FavoriteHeart title={ready ? shownTitle : null} uri={favUri} image={live?.image ?? null} where={source} className="music-dock-heart" size={22} />
             </div>
             {extras && <Progress extras={extras} />}
+            <SpotifySongActions uri={ready ? spotifyUri : null} signedIn={!!extras?.signedIn} />
             <div className="music-dock-buttons">
               <button type="button" onClick={onPrev} disabled={!ready || !canSkip} aria-label={tr('Previous song', 'Vorheriger Song')} title={tr('Previous song', 'Vorheriger Song')}>
                 <Svg d={PREV} />

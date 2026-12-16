@@ -156,7 +156,7 @@ export function useSpotifyAuth() {
       tokenRef.current?.scope ?? ''
     );
     // Search and music to the topic work with any login (lib/spotifyApi).
-    setSpotifyApiToken(status === 'signed_in' ? getFreshAccessToken : null);
+    setSpotifyApiToken(status === 'signed_in' ? getFreshAccessToken : null, tokenRef.current?.scope ?? '');
   }, [status, user, getFreshAccessToken]);
 
   return { status, user, signIn, signOut, getFreshAccessToken };

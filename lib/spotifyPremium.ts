@@ -320,6 +320,7 @@ async function createPremiumController(source: TokenSource, initialUri: string):
         ? {
             name: t.name as string,
             artists: (t.artists ?? []).map((a: any) => a.name).join(', ') as string,
+            uri: ((t.linked_from?.uri || t.uri) as string | undefined) ?? null,
             image: (images.find((i) => (i.width || 0) >= 200) ?? images[0])?.url ?? null,
           }
         : null,

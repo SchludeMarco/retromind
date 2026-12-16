@@ -724,3 +724,37 @@
 p.music-full-hint-go {
   margin: 0;
 }
+
+/* From the panel to Spotify (components/SpotifySongActions, Marco 2026-12-16):
+   open the song in Spotify, or put it into one of your playlists. */
+.music-dock-spotify {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.music-dock-spotify-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.music-dock-spotify-chip svg {
+  color: #1ed760;
+}
+.music-dock-playlists {
+  max-height: 14rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.music-dock-playlists button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.music-dock-liked {
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #4b2bd6, #8fd6c4);
+}
