@@ -22,6 +22,11 @@ import './timetravelPortal.css';
 //     was tapped (a circle growing to full screen, a neon grid racing towards
 //     the horizon, rings and light streaks rushing past, the year counter
 //     racing from today into the future, a whoosh and a white flash).
+//     Since 2026-12-16 (Marco: "ein audielles Signal … die Animation ist mir
+//     zu dürftig, das sollte spektakulärer sein"): a rising charge-up sound,
+//     lightning arcs around the core, star streaks from the middle, the screen
+//     shaking as the energy peaks, and on arrival a thunder boom with a
+//     chime, a white flash, a shockwave ring and two fire trails.
 //  2. Behind it the app loads through this domain's guest door (one-time
 //     pass). When it says "ready" the flash fades into it. It keeps its own
 //     neon look in every design.
@@ -37,9 +42,9 @@ import './timetravelPortal.css';
 
 type Phase = 'closed' | 'opening' | 'open' | 'closing';
 
-const TUNNEL_MS = 1150;
+const TUNNEL_MS = 2000;
 /** Shorter when Timetravel is already loaded from before. */
-const TUNNEL_AGAIN_MS = 750;
+const TUNNEL_AGAIN_MS = 1400;
 const CALM_MS = 250;
 const CLOSE_MS = 900;
 const CALM_CLOSE_MS = 260;
@@ -59,31 +64,141 @@ const prefersCalm = () => {
   }
 };
 
-/** A soft whoosh through time (Web Audio, quiet, silent when sound is off). */
-function whoosh(back: boolean) {
-  if (isMuted()) return;
+/** The audio context, woken up if the browser paused it (a tap allows that). */
+function audio(): AudioContext | null {
+  if (isMuted()) return null;
   const c = sharedAudioContext();
-  if (!c || c.state !== 'running') return;
+  if (!c) return null;
+  if (c.state === 'suspended') void c.resume().catch(() => {});
+  return c.state === 'closed' ? null : c;
+}
+
+function noise(c: AudioContext, seconds: number) {
+  const len = Math.floor(c.sampleRate * seconds);
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  return src;
+}
+
+/** The time machine charging up (forward) or powering down (back): a rising
+ *  buzzing tone with a growing whoosh. Silent when sound is off. */
+function chargeSound(back: boolean, seconds: number) {
+  const c = audio();
+  if (!c) return;
   try {
-    const len = Math.floor(c.sampleRate * 0.95);
-    const buf = c.createBuffer(1, len, c.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-    const src = c.createBufferSource();
-    src.buffer = buf;
+    const t = c.currentTime + 0.02;
+    const end = t + seconds;
+    const out = c.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.exponentialRampToValueAtTime(back ? 0.16 : 0.05, t + 0.15);
+    out.gain.exponentialRampToValueAtTime(back ? 0.0001 : 0.2, end);
+    out.connect(c.destination);
+
+    // The buzzing engine: sawtooth sweeping up, wobbling faster and faster.
+    const osc = c.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(back ? 700 : 70, t);
+    osc.frequency.exponentialRampToValueAtTime(back ? 60 : 880, end);
+    const wob = c.createOscillator();
+    wob.frequency.setValueAtTime(8, t);
+    wob.frequency.linearRampToValueAtTime(back ? 6 : 34, end);
+    const wobDepth = c.createGain();
+    wobDepth.gain.value = 0.45;
+    const trem = c.createGain();
+    trem.gain.value = 0.55;
+    wob.connect(wobDepth).connect(trem.gain);
+    const low = c.createBiquadFilter();
+    low.type = 'lowpass';
+    low.frequency.setValueAtTime(back ? 2400 : 500, t);
+    low.frequency.exponentialRampToValueAtTime(back ? 300 : 4200, end);
+    osc.connect(trem).connect(low).connect(out);
+
+    // The rushing air.
+    const air = noise(c, seconds + 0.1);
     const band = c.createBiquadFilter();
     band.type = 'bandpass';
-    band.Q.value = 0.9;
-    const t = c.currentTime;
-    band.frequency.setValueAtTime(back ? 2600 : 260, t);
-    band.frequency.exponentialRampToValueAtTime(back ? 260 : 2600, t + 0.85);
-    const gain = c.createGain();
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.13, t + 0.25);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.92);
-    src.connect(band).connect(gain).connect(c.destination);
-    src.start(t);
-    src.stop(t + 0.95);
+    band.Q.value = 0.8;
+    band.frequency.setValueAtTime(back ? 3200 : 250, t);
+    band.frequency.exponentialRampToValueAtTime(back ? 250 : 3800, end);
+    const airGain = c.createGain();
+    airGain.gain.value = 0.9;
+    air.connect(band).connect(airGain).connect(out);
+
+    for (const n of [osc, wob, air]) {
+      n.start(t);
+      n.stop(end + 0.05);
+    }
+  } catch {
+    /* no sound then */
+  }
+}
+
+/** Arrival: a deep boom, a crack of thunder and a bright chime. */
+function arrivalSound() {
+  const c = audio();
+  if (!c) return;
+  try {
+    const t = c.currentTime + 0.01;
+    // Boom.
+    const boom = c.createOscillator();
+    boom.type = 'sine';
+    boom.frequency.setValueAtTime(140, t);
+    boom.frequency.exponentialRampToValueAtTime(38, t + 0.6);
+    const boomGain = c.createGain();
+    boomGain.gain.setValueAtTime(0.5, t);
+    boomGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+    boom.connect(boomGain).connect(c.destination);
+    boom.start(t);
+    boom.stop(t + 0.95);
+    // Crack.
+    const crack = noise(c, 0.5);
+    const high = c.createBiquadFilter();
+    high.type = 'highpass';
+    high.frequency.value = 1400;
+    const crackGain = c.createGain();
+    crackGain.gain.setValueAtTime(0.32, t);
+    crackGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+    crack.connect(high).connect(crackGain).connect(c.destination);
+    crack.start(t);
+    crack.stop(t + 0.5);
+    // Chime: a bright rising triad.
+    [1318.5, 1760, 2637].forEach((f, i) => {
+      const o = c.createOscillator();
+      o.type = 'triangle';
+      o.frequency.value = f;
+      const g = c.createGain();
+      const s0 = t + 0.12 + i * 0.07;
+      g.gain.setValueAtTime(0.0001, s0);
+      g.gain.exponentialRampToValueAtTime(0.09, s0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, s0 + 0.7);
+      o.connect(g).connect(c.destination);
+      o.start(s0);
+      o.stop(s0 + 0.75);
+    });
+  } catch {
+    /* no sound then */
+  }
+}
+
+/** Back in RetroMind: a soft thud. */
+function landSound() {
+  const c = audio();
+  if (!c) return;
+  try {
+    const t = c.currentTime + 0.01;
+    const o = c.createOscillator();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(220, t);
+    o.frequency.exponentialRampToValueAtTime(70, t + 0.3);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.25, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    o.connect(g).connect(c.destination);
+    o.start(t);
+    o.stop(t + 0.45);
   } catch {
     /* no sound then */
   }
@@ -163,7 +278,7 @@ export const TimetravelPortal: React.FC<{
       const fresh = !src || !ready || srcLang.current !== getLang();
       tunnelMs.current = fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS;
       setPhase('opening');
-      whoosh(false);
+      chargeSound(false, (fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS) / 1000);
       if (fresh) reload(req.area);
       else if (req.area) post({ type: 'rm-tt:go', area: req.area });
       try {
@@ -174,9 +289,10 @@ export const TimetravelPortal: React.FC<{
       }
     } else if (!req.open && (phaseRef.current === 'open' || phaseRef.current === 'opening')) {
       setPhase('closing');
-      whoosh(true);
+      chargeSound(true, (calm ? CALM_CLOSE_MS : CLOSE_MS) / 1000);
       const t = window.setTimeout(() => {
         setPhase('closed');
+        landSound();
         try {
           opener.current?.focus({ preventScroll: true });
         } catch {
@@ -188,6 +304,24 @@ export const TimetravelPortal: React.FC<{
     // Only the request itself decides.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [req.open, req.seq]);
+
+  // The energy peaks: the screen shakes and the lightning gets wild.
+  const [surge, setSurge] = useState(false);
+  useEffect(() => {
+    if (phase !== 'opening' || calm) {
+      setSurge(false);
+      return;
+    }
+    const t = window.setTimeout(() => setSurge(true), tunnelMs.current * 0.55);
+    return () => window.clearTimeout(t);
+  }, [phase, calm]);
+
+  // Arrival: boom, crack, chime (with the flash and the shockwave in CSS).
+  const prevPhase = useRef<Phase>('closed');
+  useEffect(() => {
+    if (phase === 'open' && prevPhase.current === 'opening') arrivalSound();
+    prevPhase.current = phase;
+  }, [phase]);
 
   // The years race from today into the future while the jump runs.
   useEffect(() => {
@@ -304,7 +438,7 @@ export const TimetravelPortal: React.FC<{
 
   return (
     <div
-      className={`rm-tt-portal is-${phase}${calm ? ' is-calm' : ''}${hasMusic ? ' has-music' : ''} no-print`}
+      className={`rm-tt-portal is-${phase}${calm ? ' is-calm' : ''}${surge ? ' is-surge' : ''}${hasMusic ? ' has-music' : ''} no-print`}
       style={{ ['--tt-x' as string]: x, ['--tt-y' as string]: y }}
       role={phase === 'closed' ? undefined : 'dialog'}
       aria-modal={phase === 'closed' ? undefined : true}
@@ -315,6 +449,18 @@ export const TimetravelPortal: React.FC<{
       <div className="rm-tt-iris" aria-hidden={shown ? true : undefined}>
         <div className="rm-tt-grid" aria-hidden="true" />
         <div className="rm-tt-tunnel" aria-hidden="true" />
+        <div className="rm-tt-stars" aria-hidden="true">
+          {Array.from({ length: 28 }, (_, i) => (
+            <span key={i} style={{ ['--a' as string]: `${(i * 137.5) % 360}deg`, ['--d' as string]: `${(i % 7) * -0.09}s` }} />
+          ))}
+        </div>
+        <svg className="rm-tt-bolts" viewBox="-100 -100 200 200" aria-hidden="true">
+          <polyline points="0,-30 8,-45 -4,-55 10,-72 2,-95" />
+          <polyline points="28,10 44,4 52,18 70,12 94,22" />
+          <polyline points="-24,20 -40,32 -36,48 -58,58 -80,82" />
+          <polyline points="-28,-14 -46,-8 -52,-26 -72,-24 -96,-40" />
+          <polyline points="14,30 10,48 26,58 22,76 34,96" />
+        </svg>
         <div className="rm-tt-streaks" aria-hidden="true">
           {Array.from({ length: 16 }, (_, i) => (
             <span key={i} style={{ ['--i' as string]: i }} />
@@ -349,6 +495,11 @@ export const TimetravelPortal: React.FC<{
         </div>
       </div>
       <div className="rm-tt-flash" aria-hidden="true" />
+      <div className="rm-tt-shock" aria-hidden="true" />
+      <div className="rm-tt-trails" aria-hidden="true">
+        <span />
+        <span />
+      </div>
       {src && (
         <iframe
           key={frameKey}

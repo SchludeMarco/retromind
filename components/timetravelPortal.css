@@ -277,8 +277,8 @@ html.rm-tt-lock body {
   height: 100%;
   border: 0;
   opacity: 0;
-  transform: scale(0.94);
-  filter: blur(6px);
+  transform: scale(1.18);
+  filter: blur(10px) brightness(2);
   pointer-events: none;
   transition:
     opacity 0.26s ease,
@@ -291,9 +291,9 @@ html.rm-tt-lock body {
   filter: none;
   pointer-events: auto;
   transition:
-    opacity 0.42s ease,
-    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 0.42s ease;
+    opacity 0.35s ease 0.08s,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
+    filter 0.6s ease 0.08s;
 }
 
 /* The way back while Timetravel is not (yet) showing its own. */
@@ -413,3 +413,194 @@ html.rm-tt-lock .music-dock-backdrop { z-index: 1400; }
 html.rm-tt-lock .music-ticker { z-index: 1401; }
 html.rm-tt-lock .music-full-hint { z-index: 1402; }
 html.rm-tt-lock .rm-fav-card-wrap { z-index: 1500; }
+
+/* ---------- the bigger show (2026-12-16, Marco: "spektakulärer") ---------- */
+
+/* Star streaks shooting out of the middle, faster and faster. */
+.rm-tt-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rm-tt-stars span {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 3px;
+  height: 22vmax;
+  margin-left: -1.5px;
+  transform-origin: 50% 0;
+  transform: rotate(var(--a)) translateY(6vmax) scaleY(0.1);
+  border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.95), rgba(47, 243, 224, 0.6), transparent);
+  opacity: 0;
+}
+.rm-tt-stars span:nth-child(3n) {
+  background: linear-gradient(to bottom, transparent, #fff, rgba(255, 122, 26, 0.7), transparent);
+}
+.rm-tt-stars span:nth-child(4n) {
+  background: linear-gradient(to bottom, transparent, #fff, rgba(255, 62, 165, 0.7), transparent);
+}
+.rm-tt-portal.is-opening .rm-tt-stars span {
+  animation: rm-tt-star 0.7s cubic-bezier(0.6, 0, 1, 1) infinite;
+  animation-delay: var(--d);
+}
+.rm-tt-portal.is-opening.is-surge .rm-tt-stars span {
+  animation-duration: 0.28s;
+}
+.rm-tt-portal.is-closing .rm-tt-stars span {
+  animation: rm-tt-star 0.4s linear infinite reverse;
+  animation-delay: var(--d);
+}
+@keyframes rm-tt-star {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(4vmax) scaleY(0.05);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(70vmax) scaleY(1.4);
+  }
+}
+
+/* Lightning arcs around the core: flickering, wilder at the peak. */
+.rm-tt-bolts {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(120vmin, 640px);
+  height: min(120vmin, 640px);
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: #e9fdff;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px #2ff3e0) drop-shadow(0 0 8px #2ff3e0) drop-shadow(0 0 16px #ff3ea5);
+  opacity: 0;
+}
+.rm-tt-portal.is-opening .rm-tt-bolts {
+  opacity: 1;
+  animation: rm-tt-bolt-spin 1.6s linear infinite;
+}
+.rm-tt-bolts polyline {
+  opacity: 0;
+}
+.rm-tt-portal.is-opening .rm-tt-bolts polyline {
+  animation: rm-tt-zap 0.36s steps(1) infinite;
+}
+.rm-tt-portal.is-opening .rm-tt-bolts polyline:nth-child(2) { animation-delay: -0.08s; animation-duration: 0.29s; }
+.rm-tt-portal.is-opening .rm-tt-bolts polyline:nth-child(3) { animation-delay: -0.17s; animation-duration: 0.41s; }
+.rm-tt-portal.is-opening .rm-tt-bolts polyline:nth-child(4) { animation-delay: -0.23s; animation-duration: 0.33s; }
+.rm-tt-portal.is-opening .rm-tt-bolts polyline:nth-child(5) { animation-delay: -0.3s; animation-duration: 0.27s; }
+.rm-tt-portal.is-opening.is-surge .rm-tt-bolts {
+  stroke-width: 2.4;
+  animation-duration: 0.6s;
+}
+@keyframes rm-tt-zap {
+  0% { opacity: 1; }
+  30% { opacity: 0; }
+  55% { opacity: 0.85; }
+  70% { opacity: 0; }
+}
+@keyframes rm-tt-bolt-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* The core glows and trembles as the energy rises. */
+.rm-tt-portal.is-opening .rm-tt-core-icon {
+  animation: rm-tt-hum 0.12s linear infinite;
+}
+.rm-tt-portal.is-opening.is-surge .rm-tt-core-icon {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 40px #2ff3e0,
+    0 0 90px #ff3ea5,
+    0 0 160px #ff7a1a;
+}
+@keyframes rm-tt-hum {
+  25% { translate: 1px -1px; }
+  75% { translate: -1px 1px; }
+}
+
+/* At the peak the whole screen shakes. */
+.rm-tt-portal.is-opening.is-surge .rm-tt-iris {
+  animation: rm-tt-quake 0.09s linear infinite;
+}
+@keyframes rm-tt-quake {
+  0% { translate: 0 0; }
+  25% { translate: -4px 2px; }
+  50% { translate: 3px -3px; }
+  75% { translate: -2px -2px; }
+  100% { translate: 2px 3px; }
+}
+.rm-tt-portal.is-opening.is-surge .rm-tt-core-year {
+  color: #fff;
+  text-shadow: 0 0 6px #fff, 0 0 18px #ff7a1a, 0 0 40px #ff3ea5;
+}
+
+/* Arrival: a stronger flash, a shockwave ring and two fire trails. */
+.rm-tt-portal.is-open .rm-tt-flash {
+  animation: rm-tt-flash 0.9s ease-out;
+}
+.rm-tt-shock {
+  position: absolute;
+  left: var(--tt-x);
+  top: var(--tt-y);
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 30px #2ff3e0, inset 0 0 30px #ff3ea5;
+  opacity: 0;
+  pointer-events: none;
+}
+.rm-tt-portal.is-open .rm-tt-shock {
+  animation: rm-tt-shock 0.8s cubic-bezier(0.1, 0.7, 0.3, 1);
+}
+@keyframes rm-tt-shock {
+  0% { opacity: 1; transform: scale(0.2); }
+  100% { opacity: 0; transform: scale(60); border-width: 1px; }
+}
+.rm-tt-trails {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22%;
+  z-index: 3;
+  height: 40px;
+  pointer-events: none;
+}
+.rm-tt-trails span {
+  position: absolute;
+  left: 0;
+  height: 4px;
+  width: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 60, 0, 0), #ff7a1a 30%, #ffe0a0);
+  box-shadow: 0 0 10px #ff7a1a, 0 0 24px #ff3c00;
+  opacity: 0;
+}
+.rm-tt-trails span:first-child { top: 6px; }
+.rm-tt-trails span:last-child { top: 28px; }
+.rm-tt-portal.is-open .rm-tt-trails span {
+  animation: rm-tt-burn 1.6s ease-out;
+}
+@keyframes rm-tt-burn {
+  0% { opacity: 1; width: 0; }
+  25% { opacity: 1; width: 100%; }
+  100% { opacity: 0; width: 100%; }
+}
+
+.rm-tt-portal.is-calm :is(.rm-tt-stars span, .rm-tt-bolts, .rm-tt-bolts polyline, .rm-tt-core-icon, .rm-tt-iris, .rm-tt-shock, .rm-tt-trails span) {
+  animation: none !important;
+}
+.rm-tt-portal.is-calm .rm-tt-bolts {
+  opacity: 0;
+}
