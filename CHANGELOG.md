@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zeitreise: die Stube taut beim Start schneller auf** (2026-12-16, PR #393):
+  Das Aufwärmen nach der Ankunft dauert jetzt gut 2½ Sekunden statt über 6.
+  Die Stube ist nur noch kurz eingefroren, das Eis schmilzt zügiger, und die
+  Tropfen laufen schneller herunter. Danach geht es entsprechend früher mit
+  der ersten Frage weiter.
+
 - **Einheitliche Verknüpfungen zu den Modulen** (2026-12-16, PR #392): Im
   Schnellzugriff heißen die Wege jetzt „Zum Modul: Gaming“ (vorher
   „Spielhalle“) und „Zum Modul: Future“ (vorher „Back to the Future“). Auch in
