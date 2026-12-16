@@ -66,7 +66,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Kasten eingeklappt, zeigt aber schon, was morgen kommt („Morgen: Tür 10
   im Adventskalender und eine neue Frage des Tages.“), und klappt per
   Tippen auf; „Tür öffnen“ öffnet die Tür von
-  heute direkt, auch wenn der Kalender schon offen ist.
+  heute direkt, auch wenn der Kalender schon offen ist. Darunter steht immer
+  das nächste große Ereignis nach dem Reisedatum mit Bild
+  ([`components/NextEvent.tsx`](components/NextEvent.tsx), `nextBigEvent` in
+  [`lib/sinceThen.ts`](lib/sinceThen.ts)); ein Tipp öffnet Bild, Text und
+  Wikipedia-Link dazu.
 - **Heimkehr in die Stube** ([`components/Interview.tsx`](components/Interview.tsx)) –
   wer die Zugfahrt verlässt, sieht eine Holztür aufgehen, warmes Lampenlicht
   füllt den Bildschirm, „Endstation – Willkommen zurück in der Stube“, dann

@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Das nächste große Ereignis unter „Als Nächstes“** (2026-12-16, PR #388):
+  Im grünen Kasten „Als Nächstes“ steht jetzt unter dem nächsten Schritt das
+  nächste große Ereignis nach dem Datum, zu dem du in die Zeit gereist bist,
+  mit Bild und Monat, zum Beispiel „Nov. 1989 · Die Mauer fällt“. Ein Tipp
+  darauf öffnet ein Fenster mit größerem Bild, ein paar Sätzen dazu und einem
+  Link zu Wikipedia. Stellst du ein anderes Reisedatum ein, wechselt das
+  Ereignis mit. Auch wenn der Kasten eingeklappt ist, bleibt es sichtbar.
+
 - **Musik auch in Horizon** (2026-12-15, PR #387): Bist du in RetroMind
   Horizon, siehst du jetzt am unteren Rand dieselbe Musikleiste wie in
   RetroMind: zurück, Pause/Abspielen, weiter, der laufende Song und das Herz

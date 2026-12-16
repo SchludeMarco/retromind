@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Das nächste große Ereignis unter „Als Nächstes“': {
+    title: 'The next big event under “Next”',
+    text: 'Below the next step, the green “Next” box now shows the next big event after the date you travelled to, with a picture and the month, for example “Nov 1989 · The Berlin Wall falls”. Tap it for a window with a bigger picture, a few sentences about it and a link to Wikipedia. Pick another travel date and the event changes with it. It stays visible even when the box is folded up.',
+  },
   'Musik auch in Horizon': {
     title: 'Music in Horizon too',
     text: 'When you are in RetroMind Horizon, the same music bar as in RetroMind now shows at the bottom edge: back, pause/play, next, the song playing and the heart to save it. Tapping the song opens the full music controls, right over Horizon. Horizon ends above the bar, so nothing is covered.',

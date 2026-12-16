@@ -20,6 +20,7 @@ import { Departure, HOP_MS, StationClock, StationSign, TRAVEL_MS, TrainWindow } 
 import { StationStamp } from './train/StationStamp';
 import { WEATHER_LABEL, WeatherEvent, rollWeather } from '../lib/trainWeather';
 import { playArrival, playDeparture, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
+import { NextEvent } from './NextEvent';
 import './lifeQuestions.css';
 import './train/train.css';
 import './train/trainAlbum.css';
@@ -1012,7 +1013,9 @@ export const NextStep: React.FC<{
   onAdvent?: () => void;
   onDaily: () => void;
   onBook: () => void;
-}> = ({ profile, memories, dailyAnswered, onTrain, onAdvent, onDaily, onBook }) => {
+  /** The destination date of the time machine: the next big event after it shows below the step. */
+  date?: string;
+}> = ({ profile, memories, dailyAnswered, onTrain, onAdvent, onDaily, onBook, date }) => {
   const answers = useInterviewAnswers();
   const birthYear = /^\d{4}/.test(profile.birthDate) ? Number(profile.birthDate.slice(0, 4)) : null;
   const ctx: Ctx = { profile, birthYear, answers, memories };
@@ -1109,6 +1112,8 @@ export const NextStep: React.FC<{
           </button>
         </div>
       )}
+      {/* The next big event after the date you travelled to (Marco, 2026-12-16). */}
+      <NextEvent date={date} />
     </section>
   );
 };

@@ -185,6 +185,110 @@ export function sensationsSince(date: string, today: Date = new Date()): Sensati
   }).map(([year, month, emoji, en, de]) => ({ year, month, emoji, text: isGerman ? de : en }));
 }
 
+// The big ones get a Wikipedia article (English title): they can stand in the
+// green "Als Nächstes" box as the next big event after the destination date,
+// with a picture and more about them on a tap (Marco, 2026-12-16: "unter
+// ‚als nächstes' sollte das nächst größere Event (mit Bild) ab dem Datum
+// stehen, zu dem man in der Zeit eingestiegen ist").
+const BIG: Record<string, string> = {
+  'Elizabeth II becomes Queen': 'Elizabeth II',
+  'Hillary and Tenzing are the first on top of Everest': '1953 British Mount Everest expedition',
+  'West Germany wins the World Cup: the "Miracle of Bern"': 'Miracle of Bern',
+  'Disneyland opens in California': 'Disneyland',
+  'Sputnik, the first satellite, circles the Earth': 'Sputnik 1',
+  'NASA is founded': 'NASA',
+  'Yuri Gagarin is the first person in space': 'Vostok 1',
+  'The Berlin Wall is built': 'Berlin Wall',
+  'Martin Luther King: "I have a dream"': 'I Have a Dream',
+  'The first walk in space': 'Voskhod 2',
+  'The Wembley goal in the World Cup final': '1966 FIFA World Cup final',
+  '"Earthrise": the photo of the Earth from the Moon': 'Earthrise',
+  'Humans walk on the Moon': 'Apollo 11',
+  'Woodstock': 'Woodstock',
+  'The Olympic Games in Munich': '1972 Summer Olympics',
+  'Pong, the first video game hit': 'Pong',
+  'ABBA win Eurovision with "Waterloo"': 'Eurovision Song Contest 1974',
+  'West Germany wins the World Cup in Munich': '1974 FIFA World Cup',
+  'Microsoft is founded': 'Microsoft',
+  'Concorde flies its first passengers': 'Concorde',
+  'Apple is founded in a garage': 'Apple Inc.',
+  'Elvis Presley dies': 'Elvis Presley',
+  'The Sony Walkman goes on sale': 'Walkman',
+  'MTV goes on air': 'MTV',
+  'The IBM PC comes out': 'IBM Personal Computer',
+  'The first CDs go on sale': 'Compact disc',
+  'Apple presents the Macintosh': 'Macintosh 128K',
+  'Live Aid': 'Live Aid',
+  'Halley’s Comet comes closest to the Earth': 'Halley\'s Comet',
+  'The Game Boy comes out': 'Game Boy',
+  'The Berlin Wall falls': 'Fall of the Berlin Wall',
+  'The Hubble Space Telescope is launched': 'Hubble Space Telescope',
+  'Germany wins the World Cup in Rome': '1990 FIFA World Cup',
+  'Germany is reunited': 'German reunification',
+  'The World Wide Web goes online for everyone': 'World Wide Web',
+  'Ötzi, the iceman, is found in the Alps': 'Ötzi',
+  'The Channel Tunnel opens': 'Channel Tunnel',
+  'The PlayStation comes out': 'PlayStation (console)',
+  'Windows 95 and its Start button': 'Windows 95',
+  'Dolly, the first cloned sheep': 'Dolly (sheep)',
+  'The computer Deep Blue beats chess champion Kasparov': 'Deep Blue versus Garry Kasparov',
+  'Google is founded': 'Google',
+  'The first part of the International Space Station goes up': 'International Space Station',
+  'The euro starts (still without coins)': 'Euro',
+  'A total solar eclipse over southern Germany': 'Solar eclipse of August 11, 1999',
+  'Wikipedia starts': 'Wikipedia',
+  'Apple presents the iPod': 'iPod',
+  'Euro coins and notes in your wallet': 'Euro banknotes',
+  'Facebook starts': 'Facebook',
+  'The first video on YouTube': 'YouTube',
+  'The World Cup "summer fairy tale" in Germany': '2006 FIFA World Cup',
+  'Pluto is no longer a planet': 'Pluto',
+  'Steve Jobs presents the iPhone': 'iPhone (1st generation)',
+  'The Large Hadron Collider at CERN starts': 'Large Hadron Collider',
+  'The rover Curiosity lands on Mars': 'Curiosity (rover)',
+  'Felix Baumgartner jumps from the edge of space': 'Red Bull Stratos',
+  'Germany wins the World Cup in Rio': '2014 FIFA World Cup',
+  'The lander Philae touches down on a comet': 'Philae (spacecraft)',
+  'The first close-up pictures of Pluto': 'New Horizons',
+  'Gravitational waves are detected': 'First observation of gravitational waves',
+  'The Nintendo Switch comes out': 'Nintendo Switch',
+  'The first photo of a black hole': 'Event Horizon Telescope',
+  'The pandemic: lockdown, home office, video calls': 'COVID-19 pandemic',
+  'The James Webb Space Telescope is launched': 'James Webb Space Telescope',
+  'Queen Elizabeth II dies after 70 years on the throne': 'Death and state funeral of Elizabeth II',
+  'ChatGPT starts and everyone talks to an AI': 'ChatGPT',
+  'The Euros at home in Germany': 'UEFA Euro 2024',
+  'Leo XIV, the first pope from the US': 'Pope Leo XIV',
+  'The Winter Olympics in Milan and Cortina': '2026 Winter Olympics',
+  'The first World Cup with 48 teams, in the US, Canada and Mexico': '2026 FIFA World Cup',
+};
+
+export interface BigEvent extends Sensation {
+  /** English Wikipedia article title, for the picture and the details. */
+  wiki: string;
+}
+
+/**
+ * The next big event after the destination date ("YYYY-MM-DD"), up to today:
+ * the first entry with an article on the list, by the same month rule as
+ * sensationsSince. Null when nothing big comes after the date any more.
+ */
+export function nextBigEvent(date: string, today: Date = new Date()): BigEvent | null {
+  const y = Number(date.slice(0, 4));
+  const m = Number(date.slice(5, 7));
+  if (!y || !m) return null;
+  const from = monthIndex(y, m);
+  const to = monthIndex(today.getFullYear(), today.getMonth() + 1);
+  const lang = isGerman ? 'de' : 'en';
+  const row = ROWS.find(([ry, rm, , en, , only]) => {
+    const at = monthIndex(ry, rm);
+    return at > from && at <= to && (!only || only === lang) && !!BIG[en];
+  });
+  if (!row) return null;
+  const [year, month, emoji, en, de] = row;
+  return { year, month, emoji, text: isGerman ? de : en, wiki: BIG[en] };
+}
+
 /** "Nov 1989" / "Nov. 1989" */
 export function monthLabel(s: Sensation): string {
   return new Date(s.year, s.month - 1, 15).toLocaleDateString(LOCALE, { month: 'short', year: 'numeric' });
