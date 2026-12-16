@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Der Sprung zu Future kracht jetzt richtig** (2026-12-16, PR #PRNUM): Beim
+- **Der Sprung zu Future kracht jetzt richtig** (2026-12-16, PR #390): Beim
   Wechsel zu Back to the Future lädt sich die Zeitmaschine hörbar auf (ein
   steigendes Summen und Rauschen), Blitze zucken um das Symbol, Sterne
   schießen aus der Mitte, der Bildschirm bebt, wenn die Energie am höchsten
