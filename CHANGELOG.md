@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Songs wechseln mit einem Wisch** (2026-12-16, PR #PRNUM): In der Musikleiste und in der
+- **Songs wechseln mit einem Wisch** (2026-12-16, PR #396): In der Musikleiste und in der
   großen Musiksteuerung (Zeitreise, Spielhalle und Back to the Future) wischst
   du jetzt einfach zur Seite: nach links kommt der nächste Song, nach rechts
   der davor. Der Songtitel gleitet dabei aus der passenden Richtung herein.
