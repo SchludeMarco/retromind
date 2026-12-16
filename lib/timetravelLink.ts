@@ -3,23 +3,24 @@ import type React from 'react';
 import { getLang } from './i18n';
 import { getTheme } from './theme';
 
-// RetroMind Timetravel (repo SchludeMarco/retromind---timetravel, 2026-12-11):
-// the Zeitachse as its own app next to RetroMind Gaming (Marco: "ein eigenes
-// Modul … so ähnlich wie RetroMind Gaming"). It uses the shared guest list, so
-// the way in goes through this domain's door (api/admin.js "?view=pass"),
-// which hands the guest over with a one-time code.
+// Back to the Future (repo SchludeMarco/retromind-back-to-the-future,
+// Marco 2026-12-16): the future-only app that replaced RetroMind Horizon
+// ("Horizon einfach aus der App kriegen … der App-Teil sollte Back to the
+// Future heißen … nur noch um die Zukunft"). Like Horizon before it (repo
+// retromind---timetravel, 2026-12-11 to 2026-12-16) it uses the shared guest
+// list, so the way in goes through this domain's door (api/admin.js
+// "?view=pass"), which hands the guest over with a one-time code.
 //
-// Since 2026-12-14 (Marco: "RetroMind mit dem Zusatz Timetravel soll besser
-// verschmelzen … sich anfühlen wie eine einzige App, auch mit Animation beim
-// Wechsel") it no longer opens in a new tab: components/TimetravelPortal.tsx
-// lays it over this page with a time-travel animation, dressed in the current
-// design (?theme=), and the music here keeps playing. It stays its own app
-// and repo. A middle click or Ctrl/Cmd click on a link still opens a tab.
+// It opens over this page (components/TimetravelPortal.tsx) with a time-jump
+// animation, and the music here keeps playing. It stays its own app and repo.
+// A middle click or Ctrl/Cmd click on a link still opens a tab. (The names in
+// the code still say "Timetravel", the module's first name.)
 
-export const TIMETRAVEL_URL = 'https://retromind-timetravel.vercel.app/';
+export const TIMETRAVEL_URL = 'https://retromind-back-to-the-future.vercel.app/';
 export const TIMETRAVEL_ORIGIN = new URL(TIMETRAVEL_URL).origin;
 
-export type TimetravelArea = 'jetzt' | 'zukunft' | 'damals' | 'kapsel';
+/** The app's areas: time jump, confirmed, guesses & what if, time capsule. */
+export type TimetravelArea = 'sprung' | 'fest' | 'vermutung' | 'kapsel';
 
 /** The door for a new tab (fallback, middle click). */
 export function timetravelHref(area?: TimetravelArea): string {
@@ -37,7 +38,7 @@ export function timetravelEmbedSrc(area?: TimetravelArea): string {
   return `/api/admin?view=pass&to=${encodeURIComponent(to.toString())}`;
 }
 
-const OPENED_KEY = 'retromind.timetravel.opened';
+const OPENED_KEY = 'retromind.bttf.opened';
 
 /** Whether it has been opened from here before (the "New" marks). */
 export function timetravelOpened(): boolean {

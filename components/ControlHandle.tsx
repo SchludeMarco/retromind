@@ -157,7 +157,7 @@ export const ControlCenter: React.FC<{
           {/* RetroMind Timetravel (Marco, 2026-12-11): the Zeitachse as its own
               app, like Gaming. Opens over this page (TimetravelPortal), music keeps playing. */}
           <a {...timetravelLinkProps()} className={`${btn} no-underline`}>
-            🔭 RetroMind Horizon
+            ⚡ Back to the Future
             {!timetravelOpened() && (
               <span className="ml-2 rounded-full bg-[#0e7c6b] px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-white">{tr('New', 'Neu')}</span>
             )}

@@ -3,7 +3,8 @@ import { tr } from '../lib/i18n';
 import { timetravelLinkProps, timetravelOpened } from '../lib/timetravelLink';
 import './gamingCorner.css';
 
-// The way into RetroMind Timetravel as a small symbol with its title, like the
+// The way into Back to the Future (before 2026-12-16: RetroMind Horizon) as a
+// small symbol with its title, like the
 // Gaming joystick (Marco, 2026-12-14: "ich dachte, es sollte ein Timetravel-
 // Button da sein"). Classic and Night shift: at the top left of the page,
 // opposite Gaming; Retro Warm: in the top strip next to it; the photo album
@@ -15,11 +16,11 @@ export const TimetravelCorner: React.FC<{ inBar?: boolean }> = ({ inBar = false 
   <a
     {...timetravelLinkProps()}
     className={`rm-gaming-corner rm-tt-corner no-print ${inBar ? 'is-in-bar' : 'is-on-page'}`}
-    aria-label={tr('Open RetroMind Horizon', 'RetroMind Horizon öffnen')}
-    title={tr('RetroMind Horizon: what just happened, what’s coming', 'RetroMind Horizon: was gerade passiert ist, was kommt')}
+    aria-label={tr('Open Back to the Future', 'Back to the Future öffnen')}
+    title={tr('Back to the Future: only forward – what’s coming, guesses, what if', 'Back to the Future: nur nach vorn – was kommt, Vermutungen, was wäre wenn')}
   >
-    <img src="/timetravel-icon.webp" alt="" width={96} height={96} decoding="async" />
-    <span>Horizon</span>
+    <img src="/bttf-icon.webp" alt="" width={96} height={96} decoding="async" />
+    <span>Future</span>
     {!timetravelOpened() && <i className="rm-tt-corner-dot" aria-label={tr('new', 'neu')} />}
   </a>
 );

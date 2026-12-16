@@ -73,13 +73,13 @@
   }
 }
 
-/* RetroMind Timetravel (components/TimetravelCorner.tsx): the same small
+/* Back to the Future, before RetroMind Horizon (components/TimetravelCorner.tsx): the same small
    symbol + title. Since 2026-12-14 (Marco: "Tausche die Buttons") Timetravel
    sits at the top right and Gaming at the top left (.is-left); on the album
    home, where Timetravel has its own tab, Gaming stays at the right. */
 .rm-tt-corner { position: relative; }
 .rm-tt-corner img { border-radius: 0.5rem; animation-delay: 1.5s; }
-.rm-tt-corner span { border-color: #ffb347; letter-spacing: 0.04em; }
+.rm-tt-corner span { border-color: #ff7a1a; letter-spacing: 0.04em; }
 .rm-gaming-corner.is-on-page.is-left { right: auto; left: 1rem; }
 .rm-tt-corner-dot {
   position: absolute;

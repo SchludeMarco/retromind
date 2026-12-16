@@ -1,7 +1,7 @@
-/* RetroMind Timetravel inside RetroMind (components/TimetravelPortal.tsx):
-   the time tunnel between the two. Dark midnight with amber (past) and
-   turquoise (future), Timetravel's own colours, in every design: the moment
-   of travelling. --tt-x / --tt-y is where the tap was. */
+/* Back to the Future inside RetroMind (components/TimetravelPortal.tsx):
+   the time jump between the two (2026-12-16, before that RetroMind Horizon's
+   tunnel). Neon night in the app's own colours – hot orange, pink, cyan – in
+   every design: the moment of jumping. --tt-x / --tt-y is where the tap was. */
 
 html.rm-tt-lock,
 html.rm-tt-lock body {
@@ -43,8 +43,9 @@ html.rm-tt-lock body {
   inset: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 46%, rgba(94, 230, 208, 0.16), transparent 55%),
-    radial-gradient(circle at 50% 46%, #1b1d33 0%, #0e0f1a 70%);
+    radial-gradient(120% 55% at 50% 100%, rgba(255, 62, 165, 0.32), transparent 60%),
+    radial-gradient(circle at 50% 46%, rgba(47, 243, 224, 0.12), transparent 55%),
+    linear-gradient(180deg, #0c0620 0%, #1a0a2c 60%, #2a0b24 100%);
   clip-path: circle(0 at var(--tt-x) var(--tt-y));
   transition: clip-path 0.55s cubic-bezier(0.55, 0, 0.75, 0.2) 0.22s;
 }
@@ -61,14 +62,14 @@ html.rm-tt-lock body {
   background: repeating-radial-gradient(
     circle at 50% 50%,
     transparent 0 34px,
-    rgba(255, 179, 71, 0.5) 35px 36px,
+    rgba(255, 122, 26, 0.55) 35px 36px,
     transparent 37px 70px,
-    rgba(94, 230, 208, 0.55) 71px 72px,
+    rgba(255, 62, 165, 0.55) 71px 72px,
     transparent 73px 104px
   );
   -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 9%, #000 26%, #000 46%, transparent 64%);
   mask: radial-gradient(circle at 50% 50%, transparent 0 9%, #000 26%, #000 46%, transparent 64%);
-  animation: rm-tt-warp 0.9s linear infinite;
+  animation: rm-tt-warp 0.5s linear infinite;
   animation-play-state: paused;
 }
 .rm-tt-tunnel::after {
@@ -118,9 +119,9 @@ html.rm-tt-lock body {
   height: 92px;
   border-radius: 22px;
   box-shadow:
-    0 0 0 1px rgba(94, 230, 208, 0.35),
-    0 0 42px rgba(94, 230, 208, 0.35),
-    0 0 90px rgba(255, 179, 71, 0.18);
+    0 0 0 1px rgba(255, 122, 26, 0.45),
+    0 0 42px rgba(255, 62, 165, 0.45),
+    0 0 90px rgba(255, 122, 26, 0.25);
   transform: scale(0.6) rotate(-180deg);
   opacity: 0;
   transition:
@@ -139,17 +140,22 @@ html.rm-tt-lock body {
     opacity 0.3s ease 0.35s;
 }
 .rm-tt-core-year {
-  font: 700 34px/1 'JetBrains Mono', 'Space Mono', ui-monospace, monospace;
+  font: 700 40px/1 'JetBrains Mono', 'Space Mono', ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 2px;
-  color: #ffb347;
-  text-shadow: 0 0 18px rgba(255, 179, 71, 0.45);
+  letter-spacing: 4px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid #3b2a5e;
+  background: rgba(5, 2, 12, 0.8);
+  color: #ff7a1a;
+  text-shadow: 0 0 8px rgba(255, 122, 26, 0.8), 0 0 24px rgba(255, 122, 26, 0.4);
 }
 .rm-tt-core-label {
   font: 600 12px/1 'JetBrains Mono', 'Space Mono', ui-monospace, monospace;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: #5ee6d0;
+  color: #2ff3e0;
+  text-shadow: 0 0 10px rgba(47, 243, 224, 0.6);
 }
 .rm-tt-core-year,
 .rm-tt-core-label {
@@ -164,7 +170,106 @@ html.rm-tt-lock body {
   transition-delay: 0s;
 }
 
-/* Timetravel itself fades in out of the tunnel (and back into it). */
+/* The neon grid racing towards the horizon. */
+.rm-tt-grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 48%;
+  transform: perspective(260px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  background-image:
+    linear-gradient(rgba(255, 62, 165, 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 62, 165, 0.45) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent);
+  mask-image: linear-gradient(to top, #000 30%, transparent);
+  animation: rm-tt-grid 0.22s linear infinite;
+  animation-play-state: paused;
+}
+.rm-tt-portal:is(.is-opening, .is-closing) .rm-tt-grid {
+  animation-play-state: running;
+}
+.rm-tt-portal.is-closing .rm-tt-grid {
+  animation-direction: reverse;
+}
+@keyframes rm-tt-grid {
+  to {
+    background-position: 0 40px, 0 0;
+  }
+}
+
+/* Light streaks rushing past. */
+.rm-tt-streaks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rm-tt-streaks span {
+  position: absolute;
+  left: -40%;
+  top: calc(6% + var(--i) * 5.6%);
+  width: 34%;
+  height: 2px;
+  border-radius: 2px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #2ff3e0, #fff);
+}
+.rm-tt-streaks span:nth-child(3n) {
+  background: linear-gradient(90deg, transparent, #ff7a1a, #fff);
+}
+.rm-tt-streaks span:nth-child(3n + 1) {
+  background: linear-gradient(90deg, transparent, #ff3ea5, #fff);
+}
+.rm-tt-portal:is(.is-opening, .is-closing) .rm-tt-streaks span {
+  animation: rm-tt-streak 0.32s linear infinite;
+  animation-delay: calc(var(--i) * -0.04s);
+}
+.rm-tt-portal.is-closing .rm-tt-streaks span {
+  animation-direction: reverse;
+}
+@keyframes rm-tt-streak {
+  0% {
+    left: -40%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+/* The white flash the moment the app appears. */
+.rm-tt-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--tt-x) var(--tt-y), #fff, rgba(255, 214, 170, 0.85) 30%, rgba(255, 62, 165, 0.3) 60%, transparent 80%);
+  opacity: 0;
+}
+.rm-tt-portal.is-open .rm-tt-flash {
+  animation: rm-tt-flash 0.6s ease-out;
+}
+@keyframes rm-tt-flash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.rm-tt-portal.is-calm .rm-tt-flash,
+.rm-tt-portal.is-calm .rm-tt-streaks span,
+.rm-tt-portal.is-calm .rm-tt-grid {
+  animation: none;
+}
+
+/* The app itself appears out of the jump (and fades back into it). */
 .rm-tt-frame {
   position: absolute;
   inset: 0;
@@ -268,8 +373,8 @@ html.rm-tt-lock body {
   filter: none;
 }
 
-/* The music bar under Horizon (Marco, 2026-12-15): the same bar as at
-   RetroMind's bottom edge, in a strip below Horizon in Horizon's colour. */
+/* The music bar under the app (Marco, 2026-12-15): the same bar as at
+   RetroMind's bottom edge, in a strip below the app in its colour. */
 .rm-tt-portal.has-music .rm-tt-frame {
   bottom: auto;
   height: calc(100% - 4rem - env(safe-area-inset-bottom));
@@ -303,7 +408,7 @@ html.rm-tt-lock body {
 @media (max-width: 359px) {
   .rm-tt-music .rm-music-mini > button:first-child { display: none; }
 }
-/* The music panel and the favourite card open over Horizon, not under it. */
+/* The music panel and the favourite card open over the app, not under it. */
 html.rm-tt-lock .music-dock-backdrop { z-index: 1400; }
 html.rm-tt-lock .music-ticker { z-index: 1401; }
 html.rm-tt-lock .music-full-hint { z-index: 1402; }

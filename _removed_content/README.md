@@ -189,3 +189,10 @@ gebaut oder ausgeliefert.
   Repo `SchludeMarco/retromind---timetravel`, dort weiterentwickelt). Die
   KI-Abfrage dazu (`api/gemini.js` Aktion `timeline`) steht vor PR #374 in der
   Git-Historie.
+- `horizon-icon.webp`, `horizon-logo.webp` – Symbol und Pixel-Logo von
+  RetroMind Horizon (früher `public/timetravel-icon.webp` und
+  `public/timetravel-logo.webp`, entfernt am 2026-12-16). Horizon ist aus
+  RetroMind raus; an seiner Stelle öffnet sich jetzt die eigene App „Back to
+  the Future“ (Repo `SchludeMarco/retromind-back-to-the-future`), nur noch mit
+  der Zukunft. Das alte Horizon-Repo `retromind---timetravel` bleibt als
+  Archiv bestehen.
