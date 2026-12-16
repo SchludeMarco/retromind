@@ -8,6 +8,11 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Einheitliche Verknüpfungen zu den Modulen** (2026-12-16, PR #392): Im
+  Schnellzugriff heißen die Wege jetzt „Zum Modul: Gaming“ (vorher
+  „Spielhalle“) und „Zum Modul: Future“ (vorher „Back to the Future“). Auch in
+  den Einstellungen steht „Zum Modul: Gaming“.
+
 - **Timetravel und Gaming tauschen die Plätze** (2026-12-14, PR #377): Im
   klassischen Look und in der Nachtschicht steht Timetravel jetzt oben
   rechts und Gaming oben links. In Retro Warm sitzt Timetravel ganz rechts
