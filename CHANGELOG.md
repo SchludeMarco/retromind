@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Auch der Rückweg zu RetroMind ist ein Zeitsprung** (2026-12-16, PR #391):
+  Tippst du in Back to the Future auf „RetroMind“, fährt die Zeitmaschine
+  hörbar herunter (ein fallendes Summen, das Rauschen schwillt an), Tunnel,
+  Blitze und Sterne laufen rückwärts, und der Jahreszähler rast mit dem
+  RetroMind-Symbol in der Mitte aus der Zukunft zurück ins Heute. Bei der
+  Landung gibt es einen Knall mit fallendem Klang, einen Blitz und eine
+  Druckwelle, dann schließt sich der Kreis an der Stelle, von der du
+  gestartet bist. Ist der Ton in RetroMind aus, bleibt es still.
+
 - **Der Sprung zu Future kracht jetzt richtig** (2026-12-16, PR #390): Beim
   Wechsel zu Back to the Future lädt sich die Zeitmaschine hörbar auf (ein
   steigendes Summen und Rauschen), Blitze zucken um das Symbol, Sterne

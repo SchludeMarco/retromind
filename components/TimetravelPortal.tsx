@@ -33,6 +33,13 @@ import './timetravelPortal.css';
 //  3. "RetroMind" at the top of the app, the phone's back button or Esc run
 //     it backwards: the app fades into the tunnel and the circle closes onto
 //     the spot it came from.
+//     Since 2026-12-16 (Marco: "wenn man wieder zurück zu RetroMind geht,
+//     sollte ebenfalls ein Audiosignal und eine entsprechende Animation
+//     kommen") the way back is a jump of its own: the machine powers down
+//     with a falling hum, the tunnel, lightning and stars run backwards, the
+//     year counter races from the future back to today with the RetroMind
+//     symbol in the middle, and on landing a boom with a falling chime, a
+//     flash and a shockwave as the circle closes onto the tapped spot.
 //
 // The music keeps playing because this page never goes away. The layer stays
 // loaded after closing, so opening it again is quick and the app is where you
@@ -46,7 +53,9 @@ const TUNNEL_MS = 2000;
 /** Shorter when Timetravel is already loaded from before. */
 const TUNNEL_AGAIN_MS = 1400;
 const CALM_MS = 250;
-const CLOSE_MS = 900;
+/** The jump back: the tunnel runs backwards until the landing, then the circle closes. */
+const CLOSE_LAND_MS = 1300;
+const CLOSE_MS = 2000;
 const CALM_CLOSE_MS = 260;
 const GIVE_UP_MS = 15000;
 const FOREIGN_AFTER_LOAD_MS = 3000;
@@ -183,22 +192,104 @@ function arrivalSound() {
   }
 }
 
-/** Back in RetroMind: a soft thud. */
+/** The machine on the way back: a hum falling from high to low under a
+ *  rush that swells towards the landing. Silent when sound is off. */
+function returnSound(seconds: number) {
+  const c = audio();
+  if (!c) return;
+  try {
+    const t = c.currentTime + 0.02;
+    const end = t + seconds;
+    const out = c.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.exponentialRampToValueAtTime(0.2, t + 0.12);
+    out.gain.setValueAtTime(0.2, end - 0.25);
+    out.gain.exponentialRampToValueAtTime(0.0001, end + 0.05);
+    out.connect(c.destination);
+
+    const low = c.createBiquadFilter();
+    low.type = 'lowpass';
+    low.frequency.setValueAtTime(4200, t);
+    low.frequency.exponentialRampToValueAtTime(500, end);
+    const trem = c.createGain();
+    trem.gain.value = 0.55;
+    const wob = c.createOscillator();
+    wob.frequency.setValueAtTime(34, t);
+    wob.frequency.linearRampToValueAtTime(7, end);
+    const wobDepth = c.createGain();
+    wobDepth.gain.value = 0.45;
+    wob.connect(wobDepth).connect(trem.gain);
+    const oscs = [-9, 8].map((det) => {
+      const o = c.createOscillator();
+      o.type = 'sawtooth';
+      o.detune.value = det;
+      o.frequency.setValueAtTime(900, t);
+      o.frequency.exponentialRampToValueAtTime(65, end);
+      o.connect(trem);
+      return o;
+    });
+    trem.connect(low).connect(out);
+
+    const air = noise(c, seconds + 0.1);
+    const band = c.createBiquadFilter();
+    band.type = 'bandpass';
+    band.Q.value = 0.9;
+    band.frequency.setValueAtTime(3600, t);
+    band.frequency.exponentialRampToValueAtTime(220, end);
+    const airGain = c.createGain();
+    airGain.gain.setValueAtTime(0.3, t);
+    airGain.gain.exponentialRampToValueAtTime(1.1, end);
+    air.connect(band).connect(airGain).connect(out);
+
+    for (const n of [...oscs, wob, air]) {
+      n.start(t);
+      n.stop(end + 0.1);
+    }
+  } catch {
+    /* no sound then */
+  }
+}
+
+/** Back in RetroMind: a deep boom, a short crack and a falling chime. */
 function landSound() {
   const c = audio();
   if (!c) return;
   try {
     const t = c.currentTime + 0.01;
-    const o = c.createOscillator();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(220, t);
-    o.frequency.exponentialRampToValueAtTime(70, t + 0.3);
-    const g = c.createGain();
-    g.gain.setValueAtTime(0.25, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
-    o.connect(g).connect(c.destination);
-    o.start(t);
-    o.stop(t + 0.45);
+    const boom = c.createOscillator();
+    boom.type = 'sine';
+    boom.frequency.setValueAtTime(160, t);
+    boom.frequency.exponentialRampToValueAtTime(40, t + 0.55);
+    const boomGain = c.createGain();
+    boomGain.gain.setValueAtTime(0.5, t);
+    boomGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+    boom.connect(boomGain).connect(c.destination);
+    boom.start(t);
+    boom.stop(t + 0.9);
+    const crack = noise(c, 0.35);
+    const high = c.createBiquadFilter();
+    high.type = 'highpass';
+    high.frequency.value = 1200;
+    const crackGain = c.createGain();
+    crackGain.gain.setValueAtTime(0.26, t);
+    crackGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    crack.connect(high).connect(crackGain).connect(c.destination);
+    crack.start(t);
+    crack.stop(t + 0.35);
+    // The chime falls this time: back home.
+    [2637, 1760, 1318.5].forEach((f, i) => {
+      const o = c.createOscillator();
+      o.type = 'triangle';
+      o.frequency.value = f;
+      const g = c.createGain();
+      const s0 = t + 0.1 + i * 0.08;
+      g.gain.setValueAtTime(0.0001, s0);
+      g.gain.exponentialRampToValueAtTime(0.085, s0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, s0 + 0.8);
+      o.connect(g).connect(c.destination);
+      o.start(s0);
+      o.stop(s0 + 0.85);
+    });
   } catch {
     /* no sound then */
   }
@@ -221,6 +312,8 @@ export const TimetravelPortal: React.FC<{
   const thisYear = new Date().getFullYear();
   const [year, setYear] = useState(thisYear);
   const [from, setFrom] = useState<{ x: number; y: number } | null>(null);
+  // The moment of landing back in RetroMind (flash, shockwave, the circle closes).
+  const [landing, setLanding] = useState(false);
 
   const frame = useRef<HTMLIFrameElement>(null);
   const srcLang = useRef('');
@@ -289,17 +382,26 @@ export const TimetravelPortal: React.FC<{
       }
     } else if (!req.open && (phaseRef.current === 'open' || phaseRef.current === 'opening')) {
       setPhase('closing');
-      chargeSound(true, (calm ? CALM_CLOSE_MS : CLOSE_MS) / 1000);
+      setLanding(false);
+      if (calm) chargeSound(true, CALM_CLOSE_MS / 1000);
+      else returnSound(CLOSE_LAND_MS / 1000);
+      const land = window.setTimeout(() => {
+        setLanding(true);
+        landSound();
+      }, calm ? CALM_CLOSE_MS : CLOSE_LAND_MS);
       const t = window.setTimeout(() => {
         setPhase('closed');
-        landSound();
+        setLanding(false);
         try {
           opener.current?.focus({ preventScroll: true });
         } catch {
           /* gone */
         }
       }, calm ? CALM_CLOSE_MS : CLOSE_MS);
-      return () => window.clearTimeout(t);
+      return () => {
+        window.clearTimeout(land);
+        window.clearTimeout(t);
+      };
     }
     // Only the request itself decides.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -308,11 +410,12 @@ export const TimetravelPortal: React.FC<{
   // The energy peaks: the screen shakes and the lightning gets wild.
   const [surge, setSurge] = useState(false);
   useEffect(() => {
-    if (phase !== 'opening' || calm) {
+    if ((phase !== 'opening' && phase !== 'closing') || calm) {
       setSurge(false);
       return;
     }
-    const t = window.setTimeout(() => setSurge(true), tunnelMs.current * 0.55);
+    setSurge(false);
+    const t = window.setTimeout(() => setSurge(true), phase === 'closing' ? CLOSE_LAND_MS * 0.6 : tunnelMs.current * 0.55);
     return () => window.clearTimeout(t);
   }, [phase, calm]);
 
@@ -323,8 +426,23 @@ export const TimetravelPortal: React.FC<{
     prevPhase.current = phase;
   }, [phase]);
 
-  // The years race from today into the future while the jump runs.
+  // The years race from today into the future while the jump runs, and on
+  // the way back from the future to today.
   useEffect(() => {
+    if (phase === 'closing' && !calm) {
+      const start = Date.now() + 150;
+      const span = CLOSE_LAND_MS - 300;
+      setYear(thisYear + JUMP_YEARS);
+      let raf = 0;
+      const tick = () => {
+        const k = Math.min(1, Math.max(0, (Date.now() - start) / span));
+        const eased = 1 - Math.pow(1 - k, 3); // races first, then settles on today
+        setYear(Math.round(thisYear + JUMP_YEARS * (1 - eased)));
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(raf);
+    }
     if (phase !== 'opening' || calm) {
       setYear(thisYear);
       return;
@@ -438,7 +556,7 @@ export const TimetravelPortal: React.FC<{
 
   return (
     <div
-      className={`rm-tt-portal is-${phase}${calm ? ' is-calm' : ''}${surge ? ' is-surge' : ''}${hasMusic ? ' has-music' : ''} no-print`}
+      className={`rm-tt-portal is-${phase}${calm ? ' is-calm' : ''}${surge ? ' is-surge' : ''}${landing ? ' is-landing' : ''}${hasMusic ? ' has-music' : ''} no-print`}
       style={{ ['--tt-x' as string]: x, ['--tt-y' as string]: y }}
       role={phase === 'closed' ? undefined : 'dialog'}
       aria-modal={phase === 'closed' ? undefined : true}
@@ -467,11 +585,12 @@ export const TimetravelPortal: React.FC<{
           ))}
         </div>
         <div className="rm-tt-core">
-          <img className="rm-tt-core-icon" src="/bttf-icon.webp" alt="" width={96} height={96} />
+          <img className="rm-tt-core-icon" src={phase === 'closing' ? '/icon-192.png' : '/bttf-icon.webp'} alt="" width={96} height={96} />
           <span className="rm-tt-core-year" aria-hidden="true">
             {year}
           </span>
-          <span className="rm-tt-core-label">Back to the Future</span>
+          <span className="rm-tt-core-label">{phase === 'closing' ? 'RetroMind' : 'Back to the Future'}</span>
+          {phase === 'closing' && <span className="sr-only">{tr('Jumping back to RetroMind…', 'Sprung zurück zu RetroMind…')}</span>}
           {phase === 'opening' && !failed && <span className="sr-only">{tr('Jumping to Back to the Future…', 'Sprung zu Back to the Future…')}</span>}
           {failed && (
             <div className="rm-tt-fail" role="alert">
