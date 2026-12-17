@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zeitsprung-Klänge deutlich lauter, Musik tritt zurück** (2026-12-17, PR #PRNUM):
+  Beim Wechsel zu Back to the Future und wieder zurück gingen Aufladen, Knall
+  und Klang bisher in der Musik unter. Die Effekte sind jetzt gut doppelt so
+  laut, und die Musik wird während des Sprungs leiser (beim eingebetteten
+  Spotify-Player, der keine Lautstärke kennt, hält sie kurz an) und kommt
+  nach dem Ankunftsklang von selbst wieder.
+
 - **Neu: das Jahresrätsel „Welches Jahr ist das?“ und „Heute“ auf einen Blick** (2026-12-17, PR #398):
   Unter der Stube leuchtet jetzt jeden Tag ein neues Rätsel, für alle Gäste
   dasselbe. Du bekommst Hinweise auf ein Jahr (was damals passierte, der
