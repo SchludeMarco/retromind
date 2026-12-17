@@ -3,6 +3,7 @@ import { getLang, tr } from '../lib/i18n';
 import { useTheme } from '../lib/theme';
 import { isMuted } from '../lib/mute';
 import { sharedAudioContext } from '../lib/clockSounds';
+import { duckMusic } from '../lib/musicDuck';
 import {
   TIMETRAVEL_ORIGIN,
   closeTimetravel,
@@ -82,6 +83,34 @@ function audio(): AudioContext | null {
   return c.state === 'closed' ? null : c;
 }
 
+// The jump's sounds were drowned out by the music (Marco, 2026-12-17: "die
+// Soundeffekte gehen ziemlich unter wegen der Musik. Diese sollten lauter sein
+// und die Musik während dem Wechsel leiser", both ways). So they all go
+// through one louder output, with a limiter so the boom does not distort, and
+// the music steps back (lib/musicDuck) while the jump runs.
+const SFX_BOOST = 2.4;
+const sfxOuts = new WeakMap<AudioContext, AudioNode>();
+
+/** The jump sounds' shared output: boosted, then limited. */
+function sfxOut(c: AudioContext): AudioNode {
+  const known = sfxOuts.get(c);
+  if (known) return known;
+  const boost = c.createGain();
+  boost.gain.value = SFX_BOOST;
+  const limit = c.createDynamicsCompressor();
+  limit.threshold.value = -6;
+  limit.knee.value = 4;
+  limit.ratio.value = 12;
+  limit.attack.value = 0.002;
+  limit.release.value = 0.2;
+  boost.connect(limit).connect(c.destination);
+  sfxOuts.set(c, boost);
+  return boost;
+}
+
+/** How long the music stays turned down after the last jump sound. */
+const DUCK_TAIL_MS = 1200;
+
 function noise(c: AudioContext, seconds: number) {
   const len = Math.floor(c.sampleRate * seconds);
   const buf = c.createBuffer(1, len, c.sampleRate);
@@ -104,7 +133,7 @@ function chargeSound(back: boolean, seconds: number) {
     out.gain.setValueAtTime(0.0001, t);
     out.gain.exponentialRampToValueAtTime(back ? 0.16 : 0.05, t + 0.15);
     out.gain.exponentialRampToValueAtTime(back ? 0.0001 : 0.2, end);
-    out.connect(c.destination);
+    out.connect(sfxOut(c));
 
     // The buzzing engine: sawtooth sweeping up, wobbling faster and faster.
     const osc = c.createOscillator();
@@ -159,7 +188,7 @@ function arrivalSound() {
     const boomGain = c.createGain();
     boomGain.gain.setValueAtTime(0.5, t);
     boomGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
-    boom.connect(boomGain).connect(c.destination);
+    boom.connect(boomGain).connect(sfxOut(c));
     boom.start(t);
     boom.stop(t + 0.95);
     // Crack.
@@ -170,7 +199,7 @@ function arrivalSound() {
     const crackGain = c.createGain();
     crackGain.gain.setValueAtTime(0.32, t);
     crackGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
-    crack.connect(high).connect(crackGain).connect(c.destination);
+    crack.connect(high).connect(crackGain).connect(sfxOut(c));
     crack.start(t);
     crack.stop(t + 0.5);
     // Chime: a bright rising triad.
@@ -183,7 +212,7 @@ function arrivalSound() {
       g.gain.setValueAtTime(0.0001, s0);
       g.gain.exponentialRampToValueAtTime(0.09, s0 + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, s0 + 0.7);
-      o.connect(g).connect(c.destination);
+      o.connect(g).connect(sfxOut(c));
       o.start(s0);
       o.stop(s0 + 0.75);
     });
@@ -205,7 +234,7 @@ function returnSound(seconds: number) {
     out.gain.exponentialRampToValueAtTime(0.2, t + 0.12);
     out.gain.setValueAtTime(0.2, end - 0.25);
     out.gain.exponentialRampToValueAtTime(0.0001, end + 0.05);
-    out.connect(c.destination);
+    out.connect(sfxOut(c));
 
     const low = c.createBiquadFilter();
     low.type = 'lowpass';
@@ -263,7 +292,7 @@ function landSound() {
     const boomGain = c.createGain();
     boomGain.gain.setValueAtTime(0.5, t);
     boomGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
-    boom.connect(boomGain).connect(c.destination);
+    boom.connect(boomGain).connect(sfxOut(c));
     boom.start(t);
     boom.stop(t + 0.9);
     const crack = noise(c, 0.35);
@@ -273,7 +302,7 @@ function landSound() {
     const crackGain = c.createGain();
     crackGain.gain.setValueAtTime(0.26, t);
     crackGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
-    crack.connect(high).connect(crackGain).connect(c.destination);
+    crack.connect(high).connect(crackGain).connect(sfxOut(c));
     crack.start(t);
     crack.stop(t + 0.35);
     // The chime falls this time: back home.
@@ -286,7 +315,7 @@ function landSound() {
       g.gain.setValueAtTime(0.0001, s0);
       g.gain.exponentialRampToValueAtTime(0.085, s0 + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, s0 + 0.8);
-      o.connect(g).connect(c.destination);
+      o.connect(g).connect(sfxOut(c));
       o.start(s0);
       o.stop(s0 + 0.85);
     });
@@ -371,6 +400,9 @@ export const TimetravelPortal: React.FC<{
       const fresh = !src || !ready || srcLang.current !== getLang();
       tunnelMs.current = fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS;
       setPhase('opening');
+      // Music down for the whole jump (it may wait for loading); the arrival
+      // shortens it to the arrival sound's tail.
+      duckMusic(GIVE_UP_MS);
       chargeSound(false, (fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS) / 1000);
       if (fresh) reload(req.area);
       else if (req.area) post({ type: 'rm-tt:go', area: req.area });
@@ -383,6 +415,7 @@ export const TimetravelPortal: React.FC<{
     } else if (!req.open && (phaseRef.current === 'open' || phaseRef.current === 'opening')) {
       setPhase('closing');
       setLanding(false);
+      duckMusic((calm ? CALM_CLOSE_MS : CLOSE_MS) + DUCK_TAIL_MS);
       if (calm) chargeSound(true, CALM_CLOSE_MS / 1000);
       else returnSound(CLOSE_LAND_MS / 1000);
       const land = window.setTimeout(() => {
@@ -422,7 +455,10 @@ export const TimetravelPortal: React.FC<{
   // Arrival: boom, crack, chime (with the flash and the shockwave in CSS).
   const prevPhase = useRef<Phase>('closed');
   useEffect(() => {
-    if (phase === 'open' && prevPhase.current === 'opening') arrivalSound();
+    if (phase === 'open' && prevPhase.current === 'opening') {
+      arrivalSound();
+      duckMusic(DUCK_TAIL_MS);
+    }
     prevPhase.current = phase;
   }, [phase]);
 

@@ -790,7 +790,7 @@ App auftaucht (seit 2026-12-16). Der Rückweg ist ein eigener Sprung: die
 Maschine fährt hörbar herunter, Tunnel, Blitze und Sterne laufen rückwärts,
 der Jahreszähler rast mit dem RetroMind-Symbol zurück ins Heute, bei der
 Landung Knall mit fallendem Klang, Blitz und Druckwelle, dann schließt sich
-der Kreis an der angetippten Stelle. Alles still bei ausgeschaltetem Ton. Zurück geht es über „RetroMind“
+der Kreis an der angetippten Stelle. Die Sprung-Klänge laufen über einen verstärkten Ausgang mit Limiter, und die Musik tritt währenddessen in beide Richtungen zurück (Premium-Player leiser, eingebetteter Player kurz pausiert, [`lib/musicDuck.ts`](lib/musicDuck.ts)), bis der Ankunfts- bzw. Landeklang verklungen ist (seit 2026-12-17). Alles still bei ausgeschaltetem Ton. Zurück geht es über „RetroMind“
 oben in der App, die Zurück-Taste des Handys oder Esc: alles läuft
 rückwärts. Die Musik läuft weiter, ihre Leiste steht auch unter der App. Die
 App behält in jedem Look ihren eigenen Neon-Nachtlook. Nach dem Schließen
