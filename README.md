@@ -58,7 +58,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx), [`App.tsx`](App.tsx)) – die App öffnet in der
   Stube, die Zugfahrt startet nur auf Wunsch. Ein grün umrandeter Kasten
   „Next:“ (deutsch „Als Nächstes:“) zeigt genau einen nächsten Schritt
-  (offene Zugfahrt-Frage → Adventstür → Frage des Tages → Buch) mit einem
+  (Jahresrätsel → offene Zugfahrt-Frage → Adventstür → Frage des Tages → Buch, darüber die Liste „Heute“) mit einem
   Knopf, der direkt hinführt. Im Fotoalbum steht er ganz oben über der Stube,
   in den anderen Designs und auf jedem Halt direkt über „Willkommen im Jahr …“.
   Der dicke grüne Rahmen blinkt schnell und kräftig, solange heute noch etwas
@@ -152,6 +152,27 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Beistelltisch zum Antippen), die Lebensleiste öffnet sich auch über den
   Griff am rechten Rand. Keine KI und keine eigene Server-Funktion: alles
   aus vorhandenen Listen, synchronisiert mit der Reise.
+- **Jahresrätsel „Welches Jahr ist das?“** ([`lib/yearRiddle.ts`](lib/yearRiddle.ts),
+  [`components/YearRiddle.tsx`](components/YearRiddle.tsx)) – jeden Tag ein
+  Jahr zum Raten, für alle Gäste dasselbe, als leuchtendes Zeitmaschinen-Display
+  über der Frage des Tages. Hinweise kommen aus den vorhandenen Listen
+  (Ereignisse aus „Was seitdem geschah“, Nr.-1-Hit, Jahrzehnt, „das Jahr
+  von …“), Jahreszahlen darin sind abgedeckt. Fünf Versuche mit Jahresrad
+  (−10, −1, +1, +10, Schieber), jeder Fehlversuch sagt „später“ oder „früher“,
+  grenzt den Bereich ein und deckt den nächsten Hinweis auf. Punkte 100, 80,
+  60, 40, 20; mit Kürzel landet man in der **Tabelle von heute**
+  ([`api/highscores.js`](api/highscores.js), Spiel `jahr` mit Tagestabelle,
+  ohne „Überholt“-Mitteilungen). **Serie** (🔥 Tage in Folge) und
+  **„Freunde herausfordern“** teilen das Ergebnis Wordle-artig als Quadrate
+  ohne Lösung (Teilen-Menü, sonst WhatsApp und Zwischenablage). Der Spielstand
+  liegt unter `retromind.riddle` und wird synchronisiert; „Neu“-Schild, bis
+  das erste Rätsel gespielt ist.
+- **„Heute“ im grünen „Als Nächstes“-Kasten** ([`components/Interview.tsx`](components/Interview.tsx)
+  `NextStep`) – über dem nächsten Schritt stehen alle täglichen Aufgaben zum
+  Abhaken (Jahresrätsel, Adventstür bis zum 24., Frage des Tages) mit „Heute:
+  x von y erledigt“, Fortschrittsbalken und Serie; jede führt mit einem Tipp
+  hin. Das offene Jahresrätsel ist der erste Schritt, danach wie bisher
+  Zugfahrt, Adventstür, Frage des Tages, Buch.
 - **Jeden Tag etwas Neues** – unter der Stube: die **Frage des Tages**
   ([`lib/dailyQuestion.ts`](lib/dailyQuestion.ts),
   [`components/DailyQuestion.tsx`](components/DailyQuestion.tsx)), jeden Tag
@@ -1262,6 +1283,15 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
+
+- **Jahresrätsel ausbauen:** abends eine Erinnerung per Mitteilung, wenn das
+  Rätsel noch offen ist (wie bei der Tages-Challenge der Spielhalle), eine
+  Wochen- oder Monatswertung mit Pokal im Profil, und ein Hörhinweis mit dem
+  Nr.-1-Hit als Ausschnitt.
+- **Gemeinsame Zeitleiste der Freunde:** Gäste hängen eigene Fotos oder kurze
+  Geschichten an ein Jahr („1998, unser erster Urlaub“), alle sehen sie.
+- **Zeitkapsel:** eine Nachricht an sich selbst oder die anderen, die sich erst
+  an einem gewählten Datum öffnet (passt zu Back to the Future).
 
 - **„Was seitdem geschah“ ausbauen:** die Liste jedes Jahr um die neuen
   Sensationen ergänzen, ein Tipp auf ein Ereignis als Erinnerungsfrage

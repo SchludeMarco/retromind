@@ -4466,3 +4466,93 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-album-tt-cta { align-self: flex-start; padding: 0.7rem 1.1rem; border-radius: 0.75rem; background: linear-gradient(90deg, #ff7a1a, #ff3ea5); color: #1a0510; font-weight: 700; }
 .rm-album-tt-logo { width: 96px; height: auto; flex: none; border-radius: 22px; box-shadow: 0 0 24px rgba(255, 62, 165, 0.4); }
 .rm-za-teaser-icon { flex: none; width: 48px; height: 48px; border-radius: 12px; }
+
+/* ===== Jahresrätsel: "Which year is this?" (components/YearRiddle.tsx) ===== */
+/* A glowing time-machine display, so it stands out from the paper cards around it (Marco, 2026-12-17). */
+.rm-riddle {
+  position: relative; text-align: left; color: #f6f1ff;
+  border-radius: 22px; padding: 18px 18px 14px;
+  background: radial-gradient(120% 90% at 0% 0%, #3b2a7a 0%, #1d1640 55%, #120e2a 100%);
+  border: 3px solid #ffcf3f;
+  box-shadow: 0 0 0 2px #1d1640, 0 0 28px rgba(255, 190, 40, 0.55), inset 0 0 40px rgba(120, 90, 255, 0.25);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.rm-riddle.is-open { animation: rm-riddle-glow 2.4s ease-in-out infinite; }
+@keyframes rm-riddle-glow {
+  0%, 100% { box-shadow: 0 0 0 2px #1d1640, 0 0 18px rgba(255, 190, 40, 0.4), inset 0 0 40px rgba(120, 90, 255, 0.25); }
+  50% { box-shadow: 0 0 0 2px #1d1640, 0 0 38px rgba(255, 190, 40, 0.85), inset 0 0 40px rgba(120, 90, 255, 0.35); }
+}
+@media (prefers-reduced-motion: reduce) { .rm-riddle.is-open { animation: none; } }
+.rm-riddle-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rm-riddle-kicker { font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ffcf3f; }
+.rm-riddle-new {
+  font-size: 13px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 999px; background: #ff3d7f; color: #fff;
+  animation: rm-riddle-pulse 1.2s ease-in-out infinite;
+}
+@keyframes rm-riddle-pulse { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .rm-riddle-new { animation: none; } }
+.rm-riddle-streak { margin-left: auto; font-weight: 800; font-size: 15px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 120, 40, 0.2); color: #ffb26b; }
+.rm-riddle-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.15; color: #fff; }
+.rm-riddle-year { font-family: 'VT323', 'Space Mono', monospace; font-size: 44px; color: #7dffb0; text-shadow: 0 0 12px rgba(125, 255, 176, 0.8); }
+.rm-riddle-sub, .rm-riddle-line, .rm-riddle-tomorrow { font-size: 16px; line-height: 1.4; color: #d9d2f5; }
+.rm-riddle-hints { display: flex; flex-direction: column; gap: 8px; }
+.rm-riddle-hints li {
+  display: flex; gap: 10px; align-items: flex-start; font-size: 17px; line-height: 1.35;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 10px 12px;
+}
+.rm-riddle-hints li.is-fresh { border-color: #ffcf3f; background: rgba(255, 207, 63, 0.14); animation: rm-riddle-in 0.5s ease-out; }
+.rm-riddle-hints li.is-locked { color: #a79fd0; font-size: 15px; border-style: dashed; }
+@keyframes rm-riddle-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.rm-riddle-guesses { display: flex; flex-wrap: wrap; gap: 6px; }
+.rm-riddle-guess { font-family: 'Space Mono', monospace; font-size: 15px; padding: 4px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.3); }
+.rm-riddle-guess small { color: #ffcf3f; font-family: inherit; }
+.rm-riddle-dial { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+.rm-riddle-dial.is-shake { animation: rm-riddle-shake 0.4s ease; }
+@keyframes rm-riddle-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.rm-riddle-hint-line { font-size: 17px; font-weight: 700; color: #ffcf3f; }
+.rm-riddle-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.rm-riddle-row button {
+  min-width: 48px; min-height: 48px; border-radius: 12px; font-weight: 800; font-size: 17px;
+  background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.rm-riddle-pick {
+  min-width: 112px; text-align: center; font-family: 'VT323', 'Space Mono', monospace; font-size: 52px; line-height: 1;
+  padding: 6px 10px; border-radius: 12px; background: #06110b; color: #7dffb0; text-shadow: 0 0 12px rgba(125, 255, 176, 0.85);
+  border: 2px solid #2d6b47;
+}
+.rm-riddle-range { width: 100%; accent-color: #ffcf3f; height: 32px; }
+.rm-riddle-go, .rm-riddle-share {
+  min-height: 56px; border-radius: 16px; font-weight: 800; font-size: 19px; color: #1d1640;
+  background: linear-gradient(180deg, #ffe07a, #ffb72b); box-shadow: 0 4px 0 #b9790a;
+}
+.rm-riddle-go:active, .rm-riddle-share:active { transform: translateY(3px); box-shadow: 0 1px 0 #b9790a; }
+.rm-riddle-share { background: linear-gradient(180deg, #5cf08f, #1fbf5a); box-shadow: 0 4px 0 #11823b; color: #06260f; }
+.rm-riddle-table { background: rgba(0, 0, 0, 0.28); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.rm-riddle-table-title { font-weight: 800; color: #ffcf3f; }
+.rm-riddle-table ol { display: flex; flex-direction: column; gap: 2px; }
+.rm-riddle-table li { display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 8px; font-family: 'Space Mono', monospace; font-size: 16px; padding: 3px 6px; border-radius: 8px; }
+.rm-riddle-table li.is-me { background: rgba(125, 255, 176, 0.18); color: #7dffb0; }
+.rm-riddle-empty { font-size: 15px; color: #d9d2f5; }
+.rm-riddle-initials { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; }
+.rm-riddle-initials input { width: 5rem; text-align: center; font-family: 'Space Mono', monospace; font-size: 20px; text-transform: uppercase; border-radius: 10px; padding: 4px; color: #1d1640; background: #fff; }
+.rm-riddle-initials button { padding: 6px 14px; border-radius: 10px; font-weight: 800; background: #ffcf3f; color: #1d1640; }
+.rm-riddle-initials button:disabled { opacity: 0.5; }
+.rm-riddle-range-note { font-size: 13px; color: #8f87b8; }
+
+/* ===== "Heute" checklist inside the green "Als Nächstes" box (components/Interview.tsx NextStep) ===== */
+.rm-today { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #ffffff; border: 2px solid #bfe8cb; }
+.rm-today-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 17px; color: #06702a; }
+.rm-today-fire { font-size: 16px; padding: 2px 10px; border-radius: 999px; background: #fff1e5; color: #c2410c; }
+.rm-today-bar { height: 8px; border-radius: 999px; background: #dff3e5; overflow: hidden; }
+.rm-today-bar span { display: block; height: 100%; background: #0a9a3c; border-radius: inherit; transition: width 0.4s ease; }
+.rm-today-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.rm-today-list button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px 6px 8px;
+  border-radius: 999px; font-size: 16px; font-weight: 700; border: 2px solid #0a9a3c; background: #fff; color: #2b211a;
+}
+.rm-today-list button.is-done { background: #e6f7ec; color: #06702a; border-color: #8fd3a5; }
+.rm-today-list button.is-done > span:nth-child(2) { text-decoration: line-through; text-decoration-thickness: 2px; }
+.rm-today-check { width: 24px; height: 24px; border-radius: 999px; border: 2px solid #0a9a3c; display: inline-grid; place-items: center; font-size: 15px; font-weight: 900; color: #fff; }
+.rm-today-list button.is-done .rm-today-check { background: #0a9a3c; }
+.rm-today-new { font-size: 12px; font-weight: 900; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; background: #ff3d7f; color: #fff; }

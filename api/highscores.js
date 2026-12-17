@@ -9,6 +9,7 @@
 // POST /api/highscores {game, name, score, week?, day?} → the new table; with week
 //      the score also goes on that week's table (kept 30 days), with day on that
 //      day's table (kept 3 days)
+// The Zeitreise's year riddle uses game "jahr" with day (lib/yearRiddle.ts).
 // GET  /api/highscores?tops=1          → { tops: {game: {name, score, me?}} }: each game's record and its holder
 // GET  /api/highscores?news=1           → { news: [{game, name, score, at}] }: who overtook me
 // GET  /api/highscores?vapid=1          → { key } public key for push subscriptions
@@ -70,6 +71,8 @@ const GAMES = {
   blitzcombo: { max: 600 },
   // The boss of the week (gaming/lib/boss.ts): rounds above goal, hearts, continues.
   boss: { max: 9_999 },
+  // The Zeitreise's year riddle of the day (lib/yearRiddle.ts): 100, 80, 60, 40 or 20 points.
+  jahr: { max: 100, min: 20 },
 };
 const KEEP = 50;
 const SHOW = 10;
@@ -173,6 +176,7 @@ const GAME_NAMES = {
   blitzcolor: ["Color Blitz", "Farb-Blitz"],
   blitzcombo: ["Combo Blitz", "Combo-Blitz"],
   boss: ["the boss of the week", "Endgegner der Woche"],
+  jahr: ["the year riddle", "Jahresrätsel"],
 };
 
 function sendAlerts(pid, game, name) {
@@ -359,7 +363,8 @@ export default async function handler(req, res) {
     await redis(commands);
     try {
       // The boss table is a week's list of slayers, not a duel: nobody gets "beaten" news for it.
-      if (game !== "boss") await notifyBeaten(parse(beforeFlat || []), game, name, score, me);
+      // The year riddle is a daily table where many tie at 100: no "beaten" news either.
+      if (game !== "boss" && game !== "jahr") await notifyBeaten(parse(beforeFlat || []), game, name, score, me);
     } catch (e) {
       console.error("highscores notify:", e?.message || e);
     }

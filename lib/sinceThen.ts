@@ -293,3 +293,17 @@ export function nextBigEvent(date: string, today: Date = new Date()): BigEvent |
 export function monthLabel(s: Sensation): string {
   return new Date(s.year, s.month - 1, 15).toLocaleDateString(LOCALE, { month: 'short', year: 'numeric' });
 }
+
+/**
+ * Everything on the list from one year, in list order, for the given
+ * language (default: the app's). The year riddle (lib/yearRiddle.ts) takes
+ * its hints from here.
+ */
+export function sensationsOfYear(year: number, lang: 'en' | 'de' = isGerman ? 'de' : 'en'): Sensation[] {
+  return ROWS.filter(([ry, , , , , only]) => ry === year && (!only || only === lang)).map(([y, month, emoji, en, de]) => ({
+    year: y,
+    month,
+    emoji,
+    text: lang === 'de' ? de : en,
+  }));
+}
