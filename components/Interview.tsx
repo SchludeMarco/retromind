@@ -21,6 +21,7 @@ import { StationStamp } from './train/StationStamp';
 import { WEATHER_LABEL, WeatherEvent, rollWeather } from '../lib/trainWeather';
 import { playArrival, playDeparture, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
 import { NextEvent } from './NextEvent';
+import { everPlayed, streak, useRiddleDone } from '../lib/yearRiddle';
 import './lifeQuestions.css';
 import './train/train.css';
 import './train/trainAlbum.css';
@@ -1013,10 +1014,13 @@ export const NextStep: React.FC<{
   onAdvent?: () => void;
   onDaily: () => void;
   onBook: () => void;
+  /** Scrolls to the year riddle of the day (components/YearRiddle). */
+  onRiddle?: () => void;
   /** The destination date of the time machine: the next big event after it shows below the step. */
   date?: string;
-}> = ({ profile, memories, dailyAnswered, onTrain, onAdvent, onDaily, onBook, date }) => {
+}> = ({ profile, memories, dailyAnswered, onTrain, onAdvent, onDaily, onBook, onRiddle, date }) => {
   const answers = useInterviewAnswers();
+  const riddleDone = useRiddleDone();
   const birthYear = /^\d{4}/.test(profile.birthDate) ? Number(profile.birthDate.slice(0, 4)) : null;
   const ctx: Ctx = { profile, birthYear, answers, memories };
   const next = nextOpen(ctx);
@@ -1025,7 +1029,14 @@ export const NextStep: React.FC<{
   let cta: string;
   let go: () => void;
   let tomorrow: string | null = null;
-  if (next) {
+  // The year riddle comes first: quick, new every day and the same for
+  // everyone (Marco, 2026-12-17: "dass man sieht, was wirklich zu tun ist").
+  if (onRiddle && !riddleDone) {
+    title = tr('Which year is this? Today’s year riddle', 'Welches Jahr ist das? Das Jahresrätsel von heute');
+    text = tr('Five tries, a new hint after every miss. Beat your friends on today’s table.', 'Fünf Versuche, nach jedem Fehlversuch ein neuer Hinweis. Schlag deine Freunde in der Tabelle von heute.');
+    cta = tr('Start guessing', 'Jetzt raten');
+    go = onRiddle;
+  } else if (next) {
     const st = stationOf(next.chapter);
     const list = visibleQuestions(ctx).filter((q) => q.chapter === next.chapter);
     const pos = list.findIndex((q) => q.id === next.id) + 1;
@@ -1051,13 +1062,21 @@ export const NextStep: React.FC<{
     t.setDate(t.getDate() + 1);
     const door = onAdvent && t.getMonth() === 11 && t.getDate() <= 24 ? t.getDate() : null;
     tomorrow = door
-      ? tr(`Tomorrow: door ${door} of your Advent calendar and a new question of the day.`, `Morgen: Tür ${door} im Adventskalender und eine neue Frage des Tages.`)
-      : tr('Tomorrow: a new question of the day.', 'Morgen: eine neue Frage des Tages.');
+      ? tr(`Tomorrow: door ${door} of your Advent calendar, a new year riddle and a new question of the day.`, `Morgen: Tür ${door} im Adventskalender, ein neues Jahresrätsel und eine neue Frage des Tages.`)
+      : tr('Tomorrow: a new year riddle and a new question of the day.', 'Morgen: ein neues Jahresrätsel und eine neue Frage des Tages.');
     text = tr('Leaf through what you have told so far.', 'Blättere in dem, was du schon erzählt hast.');
     cta = tr('Open your book', 'Dein Buch öffnen');
     go = onBook;
   }
   const done = go === onBook;
+  // "Today" at a glance: everything that is new each day, ticked off or still open.
+  const now = new Date();
+  const todo: { label: string; done: boolean; go?: () => void; fresh?: boolean }[] = [];
+  if (onRiddle) todo.push({ label: tr('Year riddle', 'Jahresrätsel'), done: riddleDone, go: onRiddle, fresh: !everPlayed() });
+  if (onAdvent && now.getMonth() === 11 && now.getDate() <= 24) todo.push({ label: tr(`Door ${now.getDate()}`, `Tür ${now.getDate()}`), done: !doorWaiting(), go: onAdvent });
+  todo.push({ label: tr('Question of the day', 'Frage des Tages'), done: dailyAnswered, go: onDaily });
+  const todoDone = todo.filter((t) => t.done).length;
+  const fire = streak();
   // All done for today: the box folds shut to one line and opens on a tap
   // (Marco, 2026-12-09: "eingeklappt sein und wieder aufklappen wenn man darauf klickt").
   const [open, setOpen] = useState(false);
@@ -1102,6 +1121,27 @@ export const NextStep: React.FC<{
           </p>
           <h2 id="rm-nextstep-title" className="rm-nextstep-title">{title}</h2>
         </>
+      )}
+      {!collapsed && (
+        <div className="rm-today" aria-label={tr('Today', 'Heute')}>
+          <p className="rm-today-head">
+            <span>{tr(`Today: ${todoDone} of ${todo.length} done`, `Heute: ${todoDone} von ${todo.length} erledigt`)}</span>
+            {fire > 0 && <span className="rm-today-fire">🔥 {fire}</span>}
+          </p>
+          <div className="rm-today-bar" aria-hidden="true"><span style={{ width: `${(todoDone / todo.length) * 100}%` }} /></div>
+          <ul className="rm-today-list">
+            {todo.map((t) => (
+              <li key={t.label}>
+                <button type="button" className={t.done ? 'is-done' : 'is-open'} onClick={t.go}>
+                  <span className="rm-today-check" aria-hidden="true">{t.done ? '✓' : ''}</span>
+                  <span>{t.label}</span>
+                  {t.fresh && <span className="rm-today-new">{tr('New', 'Neu')}</span>}
+                  <span className="sr-only">{t.done ? tr('(done)', '(erledigt)') : tr('(open)', '(offen)')}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {!collapsed && (
         <div id="rm-nextstep-body" className="rm-nextstep-body">

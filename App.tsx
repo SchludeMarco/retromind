@@ -313,6 +313,16 @@ const App: React.FC = () => {
   }, [verified]);
 
   // The question of the day sits on the start page: go there first, then scroll to it.
+  // The year riddle of the day sits right above the question of the day (components/YearRiddle).
+  const openRiddle = () => {
+    playSFX('click');
+    const scroll = () => document.getElementById('rm-riddle')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (phase === 'intro') return scroll();
+    setResumeTarget(phase);
+    setPhase('intro');
+    window.setTimeout(scroll, 350);
+  };
+
   const openDailyQuestion = () => {
     playSFX('click');
     const scroll = () => document.getElementById('rm-daily')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1174,6 +1184,7 @@ const App: React.FC = () => {
                   onTrain={() => openInterview('next')}
                   onAdvent={() => { playSFX('click'); void import('./lib/advent').then((m) => { m.showTodaysDoor(); openAdvent(); }); }}
                   onDaily={openDailyQuestion}
+                  onRiddle={openRiddle}
                   onBook={() => { playSFX('click'); setLifeLineOpen(true); }}
                   date={destinationDate}
                 />

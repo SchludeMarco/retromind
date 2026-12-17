@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Neu: das Jahresrätsel „Welches Jahr ist das?“ und „Heute“ auf einen Blick': {
+    title: 'New: the year riddle “Which year is this?” and “Today” at a glance',
+    text: 'Under the living room there is a new riddle every day, the same for all guests. You get hints about a year (what happened then, the No. 1 hit, the decade) and five tries. Every miss tells you “later” or “earlier” and reveals one more hint. The quicker you get it, the more points. With your initials you land on today’s table next to the other guests, the flame counts your days in a row, and “Challenge your friends” sends your result without the answer via WhatsApp and the like. At the top of the green “Next” box you now see what is due today: year riddle, Advent door and question of the day to tick off, with “Today: 1 of 3 done”, a progress bar and a red “New” until you have played your first riddle.',
+  },
   'Playlist-Liste lässt sich wieder zuklappen': {
     title: 'The playlist list folds up again',
     text: 'When the list of your playlists in the music controls is open, the button now reads “− Close playlists”, highlighted in yellow, and one tap closes it again. The cover of the song that plays is centred again instead of sitting at the left edge.',

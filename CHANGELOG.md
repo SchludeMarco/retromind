@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Neu: das Jahresrätsel „Welches Jahr ist das?“ und „Heute“ auf einen Blick** (2026-12-17, PR #398):
+  Unter der Stube leuchtet jetzt jeden Tag ein neues Rätsel, für alle Gäste
+  dasselbe. Du bekommst Hinweise auf ein Jahr (was damals passierte, der
+  Nr.-1-Hit, das Jahrzehnt) und hast fünf Versuche. Jeder Fehlversuch sagt
+  „später“ oder „früher“ und deckt einen neuen Hinweis auf. Je schneller du es
+  hast, desto mehr Punkte. Mit deinem Kürzel landest du in der Tabelle von
+  heute neben den anderen Gästen, die Flamme zählt deine Tage in Folge, und
+  „Freunde herausfordern“ schickt dein Ergebnis ohne Lösung per WhatsApp &
+  Co. Im grünen „Als Nächstes“-Kasten steht ganz oben, was heute ansteht:
+  Jahresrätsel, Adventstür und Frage des Tages zum Abhaken, mit „Heute: 1 von 3
+  erledigt“, Fortschrittsbalken und einem roten „Neu“, bis du das erste Rätsel
+  gespielt hast.
+
 - **Playlist-Liste lässt sich wieder zuklappen** (2026-12-16, PR #397): Ist die Liste deiner
   Playlists in der Musiksteuerung offen, heißt der Knopf jetzt gelb
   hervorgehoben „− Playlists zuklappen“, ein Tipp schließt sie wieder. Außerdem

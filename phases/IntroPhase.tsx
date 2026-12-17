@@ -10,6 +10,7 @@ import { BookProgress } from '../components/BookProgress';
 import { LivingRoom, type TravelProps } from '../components/LivingRoom';
 import { TimetravelTeaser } from '../components/TimetravelTeaser';
 import { DailyQuestion } from '../components/DailyQuestion';
+import { YearRiddle } from '../components/YearRiddle';
 import { WelcomeBackLetter } from '../components/WelcomeBackLetter';
 import { YouthToday } from '../components/YouthToday';
 import { FamilyBook } from '../components/FamilyBook';
@@ -72,6 +73,9 @@ const DailyCorner: React.FC<IntroProps & { warm: boolean }> = ({ warm, userName,
     <React.Suspense fallback={null}>
       <InterviewCard warm={warm} profile={profile} memories={memories} onOpen={() => onOpenInterview('next')} onOverview={() => onOpenInterview('overview')} onOpenLine={onOpenLifeLine} />
     </React.Suspense>
+    <div id="rm-riddle" className="scroll-mt-4">
+      <YearRiddle />
+    </div>
     <div id="rm-daily" className="scroll-mt-4">
       <DailyQuestion warm={warm} focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
     </div>
@@ -380,6 +384,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
   if (album) {
     const dailyAnswered = memories.some((m) => m.id === dailyMemoryId());
     const toDaily = () => document.getElementById('rm-daily')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const toRiddle = () => document.getElementById('rm-riddle')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     // The Stube is where you arrive (Marco, 2026-12-07): first the one next
     // step in a green frame, then the room itself; everything else below.
     return (
@@ -392,12 +397,16 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
             onTrain={() => onOpenInterview('next')}
             onAdvent={onAdvent}
             onDaily={toDaily}
+            onRiddle={toRiddle}
             onBook={onOpenLifeLine}
             date={props.travel?.value}
           />
         </React.Suspense>
         <div className="rm-album-room">{roomBlock}</div>
         {resumeBlock}
+        <div id="rm-riddle" className="scroll-mt-4">
+          <YearRiddle />
+        </div>
         <div id="rm-daily" className="scroll-mt-4">
           <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
         </div>
@@ -432,6 +441,9 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
       {roomBlock}
       {/* 3. Something new every day. */}
       <WelcomeBackLetter warm userName={userName} dailyAnswered={memories.some((m) => m.id === dailyMemoryId())} />
+      <div id="rm-riddle" className="scroll-mt-4">
+        <YearRiddle />
+      </div>
       <div id="rm-daily" className="scroll-mt-4">
         <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
       </div>
