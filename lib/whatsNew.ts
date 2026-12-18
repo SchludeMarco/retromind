@@ -34,7 +34,7 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 const EN: Record<string, { title: string; text: string }> = {
   'Gast-Link ohne E-Mail': {
     title: 'Guest link without e-mail',
-    text: 'In the admin area under “Guests” there is now a “Guest link without e-mail” button. It makes a link that lets someone without a Google account straight into RetroMind and RetroMind Gaming, no sign-in needed. The guest shows up on the guest list as “gast-…@gast.retromind”; “Link” shows the link again later, “Remove” switches it off.',
+    text: 'In the admin area under “Guests” there is now a “Guest link without e-mail” button. It makes links that let someone without a Google account straight into RetroMind, RetroMind Gaming and Back to the Future, no sign-in needed. The guest shows up on the guest list as “gast-…@gast.retromind”; “Link” shows the link again later, “Remove” switches it off.',
   },
   'Neu: das Jahresrätsel „Welches Jahr ist das?“ und „Heute“ auf einen Blick': {
     title: 'New: the year riddle “Which year is this?” and “Today” at a glance',

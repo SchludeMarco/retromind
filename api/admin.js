@@ -288,6 +288,11 @@ async function passLinks(email) {
     email,
     retromind: `${HANDOFF_ORIGINS[0]}/api/admin?view=guestpass&code=${code}`,
     gaming: `${HANDOFF_ORIGINS[1]}/api/admin?view=guestpass&code=${code}`,
+    // Back to the Future is its own app: the link sets the guest cookie here
+    // and goes on through the normal pass for Marco's other apps (appPass).
+    future: `${HANDOFF_ORIGINS[0]}/api/admin?view=guestpass&code=${code}&next=${encodeURIComponent(
+      `/api/admin?view=pass&to=${encodeURIComponent("https://retromind-back-to-the-future.vercel.app/")}`,
+    )}`,
   };
 }
 

@@ -277,7 +277,7 @@ export function appSecretOk(given, app) {
 // guest in the admin area switches the link off (within a day for open devices).
 
 export const PASS_DOMAIN = "gast.retromind";
-export const PASS_APPS = ["retromind", "retromind-gaming"];
+export const PASS_APPS = ["retromind", "retromind-gaming", "back-to-the-future"];
 export const isPassGuest = (email) => normalizeEmail(email).endsWith(`@${PASS_DOMAIN}`);
 
 /** Puts a new guest without e-mail on the list and returns its made-up address. */

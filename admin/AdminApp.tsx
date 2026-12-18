@@ -569,7 +569,7 @@ const GuestsTab: React.FC<{ api: Api }> = ({ api }) => {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   // Gast-Link ohne E-Mail (api/_guests.js): the links shown after making one.
-  type PassLinks = { email: string; retromind: string; gaming: string };
+  type PassLinks = { email: string; retromind: string; gaming: string; future: string };
   const [pass, setPass] = useState<PassLinks | null>(null);
   const [copied, setCopied] = useState('');
 
@@ -665,8 +665,8 @@ const GuestsTab: React.FC<{ api: Api }> = ({ api }) => {
         </div>
         <p className="note">
           {tr(
-            'For guests without a Google account: a link that lets them into RetroMind and RetroMind Gaming right away. Anyone with the link gets in, so only send it to the person it is for. Removing the guest below switches the link off.',
-            'Für Gäste ohne Google-Konto: ein Link, mit dem sie sofort in RetroMind und RetroMind Gaming kommen. Wer den Link hat, kommt rein – schick ihn also nur der Person, für die er gedacht ist. Nimmst du den Gast unten von der Liste, ist der Link abgeschaltet.'
+            'For guests without a Google account: links that let them into RetroMind, RetroMind Gaming and Back to the Future right away. Anyone with the link gets in, so only send it to the person it is for. Removing the guest below switches the link off.',
+            'Für Gäste ohne Google-Konto: Links, mit denen sie sofort in RetroMind, RetroMind Gaming und Back to the Future kommen. Wer den Link hat, kommt rein – schick ihn also nur der Person, für die er gedacht ist. Nimmst du den Gast unten von der Liste, ist der Link abgeschaltet.'
           )}
         </p>
         {pass && (
@@ -675,6 +675,7 @@ const GuestsTab: React.FC<{ api: Api }> = ({ api }) => {
             {([
               ['RetroMind', pass.retromind],
               ['RetroMind Gaming', pass.gaming],
+              ['Back to the Future', pass.future],
             ] as const).map(([label, link]) => (
               <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0' }}>
                 <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere', fontSize: 13 }}>
