@@ -393,9 +393,10 @@ export const SplashScreen: React.FC<{
         </span>
         <span aria-hidden="true" className="rm-tm-streak" />
       </h1>
-      <p className="rm-tm-sub relative">
-        {tr('The ticket to your past', 'Die Fahrkarte in deine Vergangenheit')}
-      </p>
+      {/* RetroMind's slogan, the same words the singer shouts in the intro
+          jingle; English in both languages, like the jingle (Marco,
+          2026-12-18). */}
+      <p className="rm-tm-sub relative">The power of your past</p>
       {onDestinationChange && destinationDate ? (
         <TravelDatePicker mini value={destinationDate} onChange={onDestinationChange} className="relative">
           <TimeCircuitRow label={tr('Present time', 'Gegenwart')} stamp={present} tone="green" />
