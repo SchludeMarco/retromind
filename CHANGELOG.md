@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Slogan „The power of your past“** (2026-12-18, PR #408):
+  Unter „RetroMind“ steht jetzt der Slogan aus dem Intro-Jingle, „The power of
+  your past“: auf dem Willkommens-Bildschirm (statt „Die Fahrkarte in deine
+  Vergangenheit“) und unter dem großen Logo auf der Startseite (statt „…
+  willkommen zurück in der Vergangenheit“). Er bleibt auch auf Deutsch
+  englisch, wie im Jingle.
+
 - **„The power of your past!“ beim Start** (2026-12-18, PR #407):
   Wer die Zeitreise startet, hört jetzt den Metal-Sänger aus dem Intro
   „The power of your past!“ rufen, genau so lange, wie der Sog in die

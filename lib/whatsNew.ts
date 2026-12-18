@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Slogan „The power of your past“': {
+    title: 'Slogan "The power of your past"',
+    text: "Under \"RetroMind\" you now find the slogan from the intro jingle, \"The power of your past\": on the welcome screen (instead of \"The ticket to your past\") and under the big logo on the start page (instead of \"… welcome back to the past\").",
+  },
   '„The power of your past!“ beim Start': {
     title: '"The power of your past!" at the start',
     text: "When you start the time travel, the metal singer from the intro now shouts \"The power of your past!\", exactly as long as the pull into the time machine lasts, until the gong strikes.",

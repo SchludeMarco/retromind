@@ -1,5 +1,4 @@
 import React from 'react';
-import { tr } from '../lib/i18n';
 
 // The logo is the most colourful thing on the page and shines like polished
 // metal (Marco, 2026-10-19: "viel farbiger als der Rest … ohne Effekte die
@@ -31,7 +30,8 @@ export const Header: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
     <h1 className="m-0">
       <MetalLogo className="mx-auto w-32 sm:w-44 md:w-56" />
     </h1>
-    <p className="text-lg italic text-retro-brown mt-3">{tr('… welcome back to the past', '… willkommen zurück in der Vergangenheit')}</p>
+    {/* RetroMind's slogan, as in the intro jingle (Marco, 2026-12-18). */}
+    <p className="text-lg italic text-retro-brown mt-3">The power of your past</p>
     <div className="rm-header-rule w-32 h-1 bg-retro-ink mx-auto mt-4" />
   </header>
 );

@@ -703,6 +703,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   einmal pro Besuch, sobald der Browser Ton erlaubt (sonst ab dem ersten
   Tippen), und ist still, wenn der Ton aus ist; lädt die Aufnahme nicht,
   startet die Uhr einfach so.
+  Der Spruch ist auch RetroMinds Slogan und steht als Untertitel auf dem
+  Willkommens-Bildschirm und unter dem Logo der Startseite.
   Beim Druck auf Start ruft derselbe Sänger „The power of your past!“
   (`public/audio/retromind-power.mp3`, 2,3 Sekunden, so lang wie der Sog in
   die Zeitmaschine bis zum Gong).
@@ -754,7 +756,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ganzen App liegt (außer in Retro Warm) ein Röhrenbildschirm-Look mit
   Streifen und gelegentlichem Flackern, Fotos wirken wie verblasste Abzüge.
 - **Kopfbereich mit Logo** – Marcos 8-Bit-Logo mit durchsichtigem Hintergrund
-  und dem Untertitel „… willkommen zurück in der Vergangenheit“. Das Logo ist
+  und dem Slogan „The power of your past“ als Untertitel. Das Logo ist
   das Farbigste auf der Seite: kräftige Neonfarben ohne Scanlines oder
   Schleier darüber, Chrom-Glanz wie poliertes Metall und ab und zu ein
   Lichtschimmer, der darüberzieht (bei weniger Bewegung nur der ruhige Glanz;
