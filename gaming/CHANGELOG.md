@@ -8,6 +8,14 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Gast-Link ohne E-Mail** (2026-12-18, PR #400):
+  Im Admin-Bereich unter „Gäste“ gibt es jetzt den Knopf „Gast-Link ohne
+  E-Mail“. Er macht Links, mit denen jemand ohne Google-Konto sofort in
+  RetroMind, RetroMind Gaming und Back to the Future kommt, ganz ohne
+  Anmeldung. Der Gast steht als
+  „gast-…@gast.retromind“ auf der Gästeliste; „Link“ zeigt die Links später noch
+  einmal, „Entfernen“ schaltet sie ab.
+
 - **Songs wechseln mit einem Wisch** (2026-12-16, PR #396): In der Musikleiste und in der
   großen Musiksteuerung (Zeitreise, Spielhalle und Back to the Future) wischst
   du jetzt einfach zur Seite: nach links kommt der nächste Song, nach rechts
