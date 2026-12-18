@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Intro so laut wie die Musik danach** (2026-12-18, PR #417):
+  Der Metal-Jingle beim Start und der Ruf „The power of your past!“ sind
+  etwas lauter (rund 3,5 dB), damit die Musik nach dem Start nicht mehr
+  deutlich lauter einsetzt als das Intro.
+
 - **Slogan leuchtet genau beim Gesang** (2026-12-18, PR #416):
   „The power of your past“ leuchtet im Intro-Song nicht mehr eine Sekunde zu
   früh auf, sondern erst, wenn der Sänger die Zeile wirklich singt.

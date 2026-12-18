@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Intro so laut wie die Musik danach': {
+    title: 'Intro as loud as the music after it',
+    text: 'The metal jingle at the start and the shout "The power of your past!" are a bit louder (about 3.5 dB), so the music after the start no longer kicks in clearly louder than the intro.',
+  },
   'Slogan leuchtet genau beim Gesang': {
     title: 'Slogan lights up right with the singing',
     text: "In the intro song, \"The power of your past\" no longer lights up a second early, but only when the singer really sings the line.",
