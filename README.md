@@ -384,7 +384,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   zur Mitte, ein heller Kern wächst, bis alles Licht ist, und dann öffnet
   sich das Licht von der Mitte her wie eine Blende. Dazu rasen die Ticks der
   Uhr immer schneller zu einem Surren, ein Brummen steigt auf und eiert immer
-  schneller, ein Luftsog schwillt an, und bei der Ankunft schlägt der Gong.
+  schneller, ein Luftsog schwillt an, und bei der Ankunft schlägt der Gong (beim
+  Jahrzehntwechsel; beim Start vom Willkommens-Bildschirm ohne Gong).
   Alles beginnt leise und wird lauter, nie ein Knall, und bleibt still, wenn
   der Ton aus ist ([`lib/clockSounds.ts`](lib/clockSounds.ts) `playWarp`).
 - **Gaming-Joystick oben rechts** – ganz oben rechts steht in allen Designs
@@ -441,7 +442,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 - **Echte Hits dieser Dekade** – Ära-Wahl und Spotifys offizielle „All Out …“-
   Playlist der gewählten Dekade als Embed, plus UI-Sounds. Sobald man einmal
   irgendwo klickt/tippt (Browser verlangen diese Interaktion, bevor Ton laufen
-  darf) und die Startseite nach dem Gong erscheint, spielt sofort die Playlist
+  darf) und die Startseite nach dem Start erscheint, spielt sofort die Playlist
   automatisch im Hintergrund, Lied für Lied in zufälliger Reihenfolge (der
   Spotify-Player kann kein Shuffle, deshalb liest
   [`api/spotify-tracks.js`](api/spotify-tracks.js) die Titelliste der
@@ -710,7 +711,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Willkommens-Bildschirm und unter dem Logo der Startseite.
   Beim Druck auf Start ruft derselbe Sänger „The power of your past!“
   (`public/audio/retromind-power.mp3`, 4 Sekunden); währenddessen ist der Sog
-  der Zeitmaschine leiser, und der Gong schlägt erst danach.
+  der Zeitmaschine leiser; einen Gong gibt es beim Start nicht mehr, es geht
+  direkt in die Musik der Stube.
 - **Willkommens-Bildschirm im Zeitreisefilm-Look** – vor einer alten Kaminuhr,
   die laut und zweimal pro Sekunde tickt, zucken ab und zu Blitze über den
   Himmel (einer schlägt in die Uhr) und erhellen kurz den Raum, auf der Uhr
@@ -729,8 +731,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   damit auch ältere Handys nicht ins Ruckeln kommen. Der Flux-Knopf „Go back in time“ / „Ab
   in die Vergangenheit“ hat ein leuchtendes Emblem und einen Tacho: Beim Drücken
   rast er auf 88 MPH, die Blitze schlagen ohne Pause ein, zwei Feuerspuren
-  ziehen über den Boden, und die Zeitmaschine startet (siehe oben); bei der
-  Ankunft schlägt ein großer Gong. Gleicher Look in allen Designs; mit
+  ziehen über den Boden, und die Zeitmaschine startet (siehe oben); der Sänger
+  ruft „The power of your past!“, und es geht ohne Gong direkt in die Stube. Gleicher Look in allen Designs; mit
   „Bewegung reduzieren“ stehen die Blitze still und blass am Himmel. Nur die
   Stimmung ist vom Film geliehen, kein Logo, keine Schrift, kein Filmbild
   ([`components/SplashScreen.tsx`](components/SplashScreen.tsx)). Alles synthetisiert

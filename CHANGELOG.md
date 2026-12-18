@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Kein Gong mehr beim Start** (2026-12-18, PR #411):
+  Nach „Ab in die Vergangenheit“ geht es jetzt direkt vom Metal-Ruf in die
+  Musik der Stube, ohne den Gong dazwischen. Beim Wechsel des Jahrzehnts
+  schlägt er weiter.
+
 - **Metal statt Tick-Tack** (2026-12-18, PR #410):
   Nach dem Intro läuft auf dem Willkommens-Bildschirm jetzt das Metal weiter
   statt des Tickens der Kaminuhr: die Gitarren aus Marcos Jingle (ab dem Ende

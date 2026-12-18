@@ -186,9 +186,8 @@ const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 // startet"): the singer's second shout from the same Flow Music jingle
 // (12.96 s to 17.00 s of the original, the whole line; the first cut ended
 // after "The power"), played when the welcome screen's start button is
-// pressed. While he shouts, the time machine's pull is turned well down and
-// the gong waits until he is done, so every word comes through ("vor
-// lauter hört man nur the power").
+// pressed. While he shouts, the time machine's pull is turned well down, so
+// every word comes through ("vor lauter hört man nur the power"); no gong.
 // After the intro the metal simply keeps playing instead of the clock's
 // tick-tock (Marco, 2026-12-18: "das Metal-Geschrubbe sollte einfach bleiben
 // und nicht das Tick-Tack"): the guitars from second 17 to the end of the
@@ -245,8 +244,6 @@ function playMetalLoop(c: AudioContext, buffer: AudioBuffer): () => void {
 
 export const POWER_URL = '/audio/retromind-power.mp3';
 const POWER_GAIN = 1;
-/** How long the shout lasts; the gong strikes after it. */
-export const POWER_SECONDS = 4.05;
 // How loud the pull stays under the shout.
 const WARP_UNDER_SHOUT = 0.3;
 
@@ -629,7 +626,7 @@ export function buildWarp(c: BaseAudioContext, dest: AudioNode): GainNode {
  * The time machine's sound: it pulls you in, and the gong strikes as you
  * arrive (after WARP_SECONDS). With `shout` (the welcome screen's start
  * button) the singer shouts "The power of your past!" over a quieter pull,
- * and the gong strikes once he is done (POWER_SECONDS). The welcome screen's bus may
+ * and there is no gong. The welcome screen's bus may
  * still be rising from silence (lib/startupFade) when someone presses start
  * early; the pull lifts it to at least a gentle level, since this sound is
  * one the visitor asked for, and it still swells up from quiet.
@@ -666,7 +663,10 @@ export function playWarp({ shout = false }: { shout?: boolean } = {}) {
     unsubscribe();
     master.disconnect();
   }, (WARP_SECONDS + 1) * 1000);
-  window.setTimeout(playGong, (shout ? POWER_SECONDS : WARP_SECONDS) * 1000);
+  // From the welcome screen it goes straight from the metal into the Stube's
+  // music, without the gong (Marco, 2026-12-18: "der Gong stört, der kann
+  // weg"); the decade switch keeps it.
+  if (!shout) window.setTimeout(playGong, WARP_SECONDS * 1000);
 }
 
 /**
