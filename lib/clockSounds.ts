@@ -175,6 +175,28 @@ const INTRO_LOOP_FROM = 14.44;
 /** How long the jingle plays before the clock starts. */
 export const INTRO_SECONDS = 6.3;
 const INTRO_GAIN = 0.9;
+// The music after the start (Spotify, the songs of the visitor's decade)
+// was clearly louder than the jingle (Marco, 2026-12-18: "die Musik nach dem
+// App-Start ist ziemlich lauter wie das Intro"). The recording sits at about
+// -15 LUFS with peaks just under full scale, so it is lifted by RECORDING_LIFT
+// (about +3.5 dB, to roughly -11.5 LUFS) through a limiter that catches the
+// peaks; the embedded Spotify player can't be turned down from a web page, so
+// the jingle comes up to meet it instead.
+const RECORDING_LIFT = 1.5;
+
+/** Lifts a recording and limits its peaks; returns the node to connect the source to. */
+function liftedInput(c: AudioContext, out: AudioNode): AudioNode {
+  const lift = c.createGain();
+  lift.gain.value = RECORDING_LIFT;
+  const limiter = c.createDynamicsCompressor();
+  limiter.threshold.value = -1.5;
+  limiter.knee.value = 0;
+  limiter.ratio.value = 20;
+  limiter.attack.value = 0.003;
+  limiter.release.value = 0.1;
+  lift.connect(limiter).connect(out);
+  return lift;
+}
 // Takes the edge off the first hit.
 const INTRO_RISE_SECONDS = 0.6;
 // The recording is only waited for this long; if it is not there by then,
@@ -223,7 +245,7 @@ function playPowerShout(c: AudioContext) {
     master.connect(c.destination);
     const src = c.createBufferSource();
     src.buffer = buffer;
-    src.connect(master);
+    src.connect(liftedInput(c, master));
     src.start();
     const unsubscribe = subscribeMuted(() => {
       if (!isMuted()) return;
@@ -270,7 +292,7 @@ function playMusic(c: AudioContext, buffer: AudioBuffer, fromStart: boolean): ()
   src.loop = true;
   src.loopStart = Math.min(INTRO_LOOP_FROM, buffer.duration - 1);
   src.loopEnd = (last + 1) / buffer.sampleRate;
-  src.connect(master);
+  src.connect(liftedInput(c, master));
   src.start(at, fromStart ? 0 : src.loopStart);
   const ramp = (to: number, secs: number) => {
     const t = c.currentTime;
