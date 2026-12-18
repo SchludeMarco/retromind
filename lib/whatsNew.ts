@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Startton beim Öffnen von Back to the Future': {
+    title: 'Start sound when Back to the Future opens',
+    text: 'When Back to the Future appears after the time-jump flash, the app now starts with sound and light: a ring of twelve lights switches on with rising beeps, then it ignites with a flash, a shockwave, a bright chord and a chime, and the logo and name appear. The music stays down meanwhile so you can hear the start sound. A tap skips the animation.',
+  },
   'Gast-Link ohne E-Mail': {
     title: 'Guest link without e-mail',
     text: 'In the admin area under “Guests” there is now a “Guest link without e-mail” button. It makes links that let someone without a Google account straight into RetroMind, RetroMind Gaming and Back to the Future, no sign-in needed. The guest shows up on the guest list as “gast-…@gast.retromind”; “Link” shows the link again later, “Remove” switches it off.',
