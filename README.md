@@ -862,7 +862,10 @@ Back to the Future über dieser Seite, in derselben Ebene
 Joystick-Ecke, Spielautomat in der Stube, Spielhalle im Fotoalbum und
 „Zum Modul: Gaming“ starten einen Sprung in Pink und Gelb zurück in die
 Spielhallen-Jahre (Zähler bis 1982), mit denselben Klängen; der Rückweg rast
-ins Heute. Geladen wird `/gaming/?embed=1` von dieser Adresse, also ohne
+ins Heute. Die RetroMind-Musik blendet beim Sprung in die Halle über
+2,5 Sekunden aus und hält an, nach der Landung zurück blendet sie wieder ein
+(`holdMusic` in [`lib/musicDuck.ts`](lib/musicDuck.ts)); unter Gaming steht
+keine Musikleiste. Geladen wird `/gaming/?embed=1` von dieser Adresse, also ohne
 Gästepass (Cookie, Sprache und Ton sind schon geteilt). Die Edition meldet
 sich mit `rm-tt:ready`, „Zurück zu RetroMind“ schickt dort `rm-tt:close`
 ([`gaming/lib/embedded.ts`](gaming/lib/embedded.ts)), ein Adventstürchen für

@@ -36,3 +36,30 @@ export function onMusicDuck(listener: Listener): () => void {
     listeners.delete(listener);
   };
 }
+
+// Music off while RetroMind Gaming is open (Marco, 2026-12-19: "Wenn man zu
+// Gaming wechselt, sollte die Musik langsam leise werden und ausgehen"). The
+// hall has its own sound. holdMusic(true) fades the music out and pauses it;
+// holdMusic(false) brings it back softly, if it was playing before.
+type HoldListener = (held: boolean) => void;
+
+const holdListeners = new Set<HoldListener>();
+let held = false;
+
+export function holdMusic(on: boolean) {
+  if (on === held) return;
+  held = on;
+  holdListeners.forEach((l) => l(on));
+}
+
+export function isMusicHeld(): boolean {
+  return held;
+}
+
+/** Calls `listener` when the music should fade out and stop (true) or come back (false). */
+export function onMusicHold(listener: HoldListener): () => void {
+  holdListeners.add(listener);
+  return () => {
+    holdListeners.delete(listener);
+  };
+}
