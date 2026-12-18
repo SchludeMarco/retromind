@@ -694,6 +694,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [CHANGELOG.md](CHANGELOG.md) direkt in der App ([`lib/whatsNew.ts`](lib/whatsNew.ts)),
   ein kleiner roter Punkt am Griff am rechten Rand meldet Neues seit dem
   letzten Blick.
+- **Intro-Jingle** ([`lib/clockSounds.ts`](lib/clockSounds.ts) `buildIntro`) –
+  der Willkommens-Bildschirm beginnt mit einem fünf Sekunden langen
+  80er-Synth-Jingle im Takt der Uhr (120 Schläge pro Minute): Synth-Bläser mit
+  einem Ohrwurm-Motiv, pumpende Akkorde, Beat, Echo, ein Riser ins Finale und
+  ein Becken auf dem hohen D. Wo er endet, fängt die Kaminuhr an zu ticken und
+  ihre Zeiger laufen los; bis dahin stehen sie still. Spielt einmal pro Besuch,
+  sobald der Browser Ton erlaubt (sonst ab dem ersten Tippen), schwillt in der
+  ersten Sekunde an statt loszudröhnen und ist still, wenn der Ton aus ist.
 - **Willkommens-Bildschirm im Zeitreisefilm-Look** – vor einer alten Kaminuhr,
   die laut und zweimal pro Sekunde tickt, zucken ab und zu Blitze über den
   Himmel (einer schlägt in die Uhr) und erhellen kurz den Raum, auf der Uhr
@@ -718,8 +726,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Stimmung ist vom Film geliehen, kein Logo, keine Schrift, kein Filmbild
   ([`components/SplashScreen.tsx`](components/SplashScreen.tsx)). Alles synthetisiert
   ([`lib/clockSounds.ts`](lib/clockSounds.ts)) und still, wenn der Ton aus
-  ist. Lässt der Browser noch keinen Ton zu, tickt die Uhr ab dem ersten
-  Antippen (auch auf dem Handy, auch mit dem Stumm-Schalter des iPhones);
+  ist. Lässt der Browser noch keinen Ton zu, steht die Uhr bis zum ersten
+  Antippen, dann spielt der Intro-Jingle und sie tickt los (auch auf dem Handy, auch mit dem Stumm-Schalter des iPhones);
   danach zeigt ein kurz hüpfender Lautsprecher „die Uhr läuft“, damit man
   auch ohne Ton sieht, dass der Tipp angekommen ist. In
   den Einstellungen führt „Zurück zum Willkommensbildschirm“ jederzeit wieder
