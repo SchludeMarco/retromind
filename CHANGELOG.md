@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Slogan leuchtet genau beim Gesang** (2026-12-18, PR #PR):
+- **Slogan leuchtet genau beim Gesang** (2026-12-18, PR #416):
   „The power of your past“ leuchtet im Intro-Song nicht mehr eine Sekunde zu
   früh auf, sondern erst, wenn der Sänger die Zeile wirklich singt.
 
