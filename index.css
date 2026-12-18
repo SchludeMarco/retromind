@@ -1076,6 +1076,8 @@ html[data-theme="nachtschicht"] .rm-jc-pin { fill: #f3e3c3; }
 html {
   font-size: 18px;
 }
+/* Nothing may push the page wider than the phone screen (Marco, 2026-12-18). */
+html, body { overflow-x: clip; }
 body {
   font-family: var(--font-mono);
   background-color: var(--color-retro-paper);
@@ -4476,6 +4478,17 @@ button.rm-menu-row:active { background: #f6eedf; }
   border: 3px solid #ffcf3f;
   box-shadow: 0 0 0 2px #1d1640, 0 0 28px rgba(255, 190, 40, 0.55), inset 0 0 40px rgba(120, 90, 255, 0.25);
   display: flex; flex-direction: column; gap: 10px;
+  min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+}
+/* Small phones: a bit tighter, so the whole card fits the screen (Marco, 2026-12-18). */
+@media (max-width: 420px) {
+  .rm-riddle { padding: 14px 12px 12px; border-radius: 18px; }
+  .rm-riddle-title { font-size: 22px; }
+  .rm-riddle-sub, .rm-riddle-line, .rm-riddle-tomorrow { font-size: 15px; }
+  .rm-riddle-hints li { font-size: 16px; padding: 8px 10px; }
+  .rm-riddle-row { gap: 4px; }
+  .rm-riddle-row button { font-size: 15px; }
+  .rm-riddle-go, .rm-riddle-share { font-size: 17px; min-height: 52px; }
 }
 .rm-riddle.is-open { animation: rm-riddle-glow 2.4s ease-in-out infinite; }
 @keyframes rm-riddle-glow {
@@ -4511,14 +4524,14 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-riddle-dial.is-shake { animation: rm-riddle-shake 0.4s ease; }
 @keyframes rm-riddle-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .rm-riddle-hint-line { font-size: 17px; font-weight: 700; color: #ffcf3f; }
-.rm-riddle-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.rm-riddle-row { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; }
 .rm-riddle-row button {
-  min-width: 48px; min-height: 48px; border-radius: 12px; font-weight: 800; font-size: 17px;
+  flex: 1 1 0; min-width: 0; max-width: 64px; min-height: 48px; padding: 0; border-radius: 12px; font-weight: 800; font-size: 17px;
   background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
 }
 .rm-riddle-pick {
-  min-width: 112px; text-align: center; font-family: 'VT323', 'Space Mono', monospace; font-size: 52px; line-height: 1;
-  padding: 6px 10px; border-radius: 12px; background: #06110b; color: #7dffb0; text-shadow: 0 0 12px rgba(125, 255, 176, 0.85);
+  flex: 0 1 auto; min-width: 0; text-align: center; font-family: 'VT323', 'Space Mono', monospace; font-size: clamp(34px, 11vw, 52px); line-height: 1;
+  padding: 6px clamp(6px, 2vw, 10px); border-radius: 12px; background: #06110b; color: #7dffb0; text-shadow: 0 0 12px rgba(125, 255, 176, 0.85);
   border: 2px solid #2d6b47;
 }
 .rm-riddle-range { width: 100%; accent-color: #ffcf3f; height: 32px; }

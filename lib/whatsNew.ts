@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Jahresrätsel passt wieder aufs Handy': {
+    title: 'Year riddle fits on your phone again',
+    text: 'On narrow phones the year riddle was wider than the screen, so jumping to it made the page look too big and cut off on the left. The year display and the −10/−1/+1/+10 buttons now shrink to fit, text and spacing are a bit more compact on small screens, and the page no longer slides sideways.',
+  },
   'Startton beim Öffnen von Back to the Future': {
     title: 'Start sound when Back to the Future opens',
     text: 'When Back to the Future appears after the time-jump flash, the app now starts with sound and light: a ring of twelve lights switches on with rising beeps, then it ignites with a flash, a shockwave, a bright chord and a chime, and the logo and name appear. The music stays down meanwhile so you can hear the start sound. A tap skips the animation.',
