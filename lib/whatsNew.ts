@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Das Metal läuft am Stück weiter': {
+    title: 'The metal plays on in one piece',
+    text: "After the intro the music no longer starts over more quietly: Marco's song simply plays on, without a break or a jump in volume. Only at the end of the song does it loop back seamlessly to the guitar part.",
+  },
   'Name und Slogan leuchten beim Ruf': {
     title: 'Name and slogan light up with the shout',
     text: "When the singer shouts \"Retro Mind\" in the intro, the big \"RetroMind\" lettering on the welcome screen lights up bright yellow for that moment. And when he shouts \"The power of your past!\" after you press start, the line \"The power of your past\" lights up yellow.",

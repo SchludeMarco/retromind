@@ -703,10 +703,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   der große Schriftzug hellgelb auf (`INTRO_NAME_AT`/`INTRO_NAME_END`), und
   während des Rufs nach dem Start leuchtet die Unterzeile „The power of your
   past“ gelb. Danach laufen die Zeiger der
-  Kaminuhr los (bis dahin stehen sie still), und statt ihres Tickens spielen
-  die Gitarren aus dem Jingle als nahtlose Schleife weiter
-  (`public/audio/retromind-metal-loop.mp3`, Sekunde 17 bis Ende, gut 33
-  Sekunden; lädt sie nicht, tickt die Uhr wie früher). Spielt
+  Kaminuhr los (bis dahin stehen sie still), und statt ihres Tickens läuft der Song
+  einfach am Stück weiter, ohne Pause oder Lautstärkesprung; am Songende
+  springt er nahtlos zurück auf den Gitarrenteil (eine Aufnahme ab dem
+  Band-Einsatz bis zum Ende, Schleife ab `INTRO_LOOP_FROM`; lädt sie nicht,
+  tickt die Uhr wie früher). Spielt
   einmal pro Besuch, sobald der Browser Ton erlaubt (sonst ab dem ersten
   Tippen), und ist still, wenn der Ton aus ist; lädt die Aufnahme nicht,
   startet die Uhr einfach so.
