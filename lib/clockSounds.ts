@@ -203,7 +203,7 @@ const INTRO_RISE_SECONDS = 0.6;
 // the clock simply starts.
 const INTRO_WAIT_MS = 4000;
 
-// Recordings fetched once and kept decoded (the intro, the start shout).
+// Recordings fetched once and kept decoded (the intro, the start whisper).
 const recordings = new Map<string, Promise<AudioBuffer | null>>();
 function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer | null> {
   let load = recordings.get(url);
@@ -225,17 +225,19 @@ function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer | null
 }
 const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 
-// "The power of your past!" (Marco, 2026-12-18: "bei 13 bis 15 Sekunden kommt
-// the power of your past und das sollte kommen, wenn man die Zeitreise
-// startet"): the singer's second shout from the same Flow Music jingle
-// (12.96 s to 17.00 s of the original, the whole line; the first cut ended
-// after "The power"), played when the welcome screen's start button is
-// pressed. While he shouts, the time machine's pull is turned well down, so
-// every word comes through ("vor lauter hört man nur the power"); no gong.
-export const POWER_URL = '/audio/retromind-power.mp3';
+// "The power of your past", whispered (Marco, 2026-12-19: "Wenn man ab in
+// die Vergangenheit drückt sollte 'the power of your past' geflüstert
+// kommen"): Marco's own whisper made with Google Flow Music ("Past
+// Whispers", the voice from 3.6 s to 8.0 s), with a light echo and a soft
+// fade, played when the welcome screen's start button is pressed. It
+// replaces the metal singer's shout (in _removed_content). While it
+// whispers, the time machine's pull is turned well down, so every word comes
+// through; no gong.
+export const POWER_URL = '/audio/retromind-whisper.mp3';
 const POWER_GAIN = 1;
-// How loud the pull stays under the shout.
-const WARP_UNDER_SHOUT = 0.3;
+// How loud the pull stays under the whisper (a whisper needs more room than
+// the shout did).
+const WARP_UNDER_SHOUT = 0.2;
 
 function playPowerShout(c: AudioContext) {
   loadRecording(c, POWER_URL).then((buffer) => {
@@ -630,7 +632,7 @@ export function buildWarp(c: BaseAudioContext, dest: AudioNode): GainNode {
 /**
  * The time machine's sound: it pulls you in, and the gong strikes as you
  * arrive (after WARP_SECONDS). With `shout` (the welcome screen's start
- * button) the singer shouts "The power of your past!" over a quieter pull,
+ * button) a voice whispers "The power of your past" over a quieter pull,
  * and there is no gong. The welcome screen's bus may
  * still be rising from silence (lib/startupFade) when someone presses start
  * early; the pull lifts it to at least a gentle level, since this sound is

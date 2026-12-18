@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„The power of your past“ geflüstert beim Start** (2026-12-19, PR #418):
+  Wenn du „Ab in die Vergangenheit“ drückst, ruft nicht mehr der
+  Metal-Sänger, sondern eine Stimme flüstert geheimnisvoll mit leichtem Echo
+  „The power of your past“. Der Sog der Zeitmaschine ist dabei noch etwas
+  leiser, damit man jedes Wort hört.
+
 - **Intro so laut wie die Musik danach** (2026-12-18, PR #417):
   Der Metal-Jingle beim Start und der Ruf „The power of your past!“ sind
   etwas lauter (rund 3,5 dB), damit die Musik nach dem Start nicht mehr
