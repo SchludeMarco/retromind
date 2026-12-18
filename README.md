@@ -694,19 +694,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [CHANGELOG.md](CHANGELOG.md) direkt in der App ([`lib/whatsNew.ts`](lib/whatsNew.ts)),
   ein kleiner roter Punkt am Griff am rechten Rand meldet Neues seit dem
   letzten Blick.
-- **Metal-Intro** ([`lib/introJingleStudio.ts`](lib/introJingleStudio.ts),
-  [`lib/clockSounds.ts`](lib/clockSounds.ts)) – der Willkommens-Bildschirm
-  beginnt mit fünf Sekunden 80er-Metal im Takt der Uhr (120 Schläge pro
-  Minute): Becken, galoppierendes Riff auf zwei verzerrten Gitarren mit
-  Double-Bass, eine Leadgitarre spielt das Ohrwurm-Motiv, Snare-Wirbel ins
-  Finale, Schlussakkord mit hohem Gitarrenschrei. Eigene Komposition, gespielt
-  von derselben Studio-Band wie das Hallen-Metal in Gaming und vorab
-  aufgenommen (`public/audio/retromind-intro.mp3`,
-  `node scripts/render-intro-jingle.mjs`). Danach fängt die Kaminuhr an zu
-  ticken und ihre Zeiger laufen los; bis dahin stehen sie still. Spielt einmal
-  pro Besuch, sobald der Browser Ton erlaubt (sonst ab dem ersten Tippen),
-  setzt mit halber Lautstärke ein und ist still, wenn der Ton aus ist; lädt
-  die Aufnahme nicht, startet die Uhr einfach so.
+- **Metal-Intro mit Sänger** ([`lib/clockSounds.ts`](lib/clockSounds.ts),
+  `public/audio/retromind-intro.mp3`) – der Willkommens-Bildschirm beginnt mit
+  Marcos eigenem Metal-Jingle (erstellt mit Google Flow Music): leiser Anfang,
+  dann die Band und ein Metal-Sänger, der „RetroMind – The power of your
+  past!“ ruft, auf gut acht Sekunden geschnitten. Danach fängt die Kaminuhr an
+  zu ticken und ihre Zeiger laufen los; bis dahin stehen sie still. Spielt
+  einmal pro Besuch, sobald der Browser Ton erlaubt (sonst ab dem ersten
+  Tippen), und ist still, wenn der Ton aus ist; lädt die Aufnahme nicht,
+  startet die Uhr einfach so.
 - **Willkommens-Bildschirm im Zeitreisefilm-Look** – vor einer alten Kaminuhr,
   die laut und zweimal pro Sekunde tickt, zucken ab und zu Blitze über den
   Himmel (einer schlägt in die Uhr) und erhellen kurz den Raum, auf der Uhr

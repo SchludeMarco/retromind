@@ -104,8 +104,7 @@ export function normalize(buf: AudioBuffer): AudioBuffer {
 
 /**
  * The instruments and the mixing desk inside an offline render. `step` is
- * the length of a 16th note (the hall's 160 BPM by default; the Zeitreise's
- * intro jingle plays it at the clock's 120).
+ * the length of a 16th note (the hall's 160 BPM by default).
  */
 export class Band {
   private mix: GainNode;

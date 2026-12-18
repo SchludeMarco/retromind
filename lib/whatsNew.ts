@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Neues Intro mit Sänger': {
+    title: 'New intro with a singer',
+    text: "The welcome screen's intro is now Marco's own metal jingle: it starts softly, then the band kicks in and a metal singer shouts \"RetroMind – The power of your past!\". After about eight seconds it ends and the mantel clock starts ticking.",
+  },
   'Metal-Intro, dann läuft die Uhr': {
     title: 'Metal intro, then the clock starts',
     text: "The time travel welcome screen now opens with its own five-second 80s metal intro: a crash, a galloping guitar riff with double kicks, a screaming lead guitar playing the hook, a snare roll into the finale and a big final chord with a high guitar scream. Then the mantel clock starts ticking, and only then do its hands start to move. The intro plays once per visit as soon as the browser allows sound (otherwise after the first tap) and stays silent with sound off.",

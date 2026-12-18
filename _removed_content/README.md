@@ -196,3 +196,8 @@ gebaut oder ausgeliefert.
   the Future“ (Repo `SchludeMarco/retromind-back-to-the-future`), nur noch mit
   der Zukunft. Das alte Horizon-Repo `retromind---timetravel` bleibt als
   Archiv bestehen.
+- `introJingleStudio-metal-intro.ts.txt`, `render-intro-jingle.mjs.txt`,
+  `retromind-intro-studio-metal.mp3`: das erste Metal-Intro des
+  Willkommens-Bildschirms, fünf Sekunden ohne Gesang, gespielt von der
+  Studio-Band aus `gaming/lib/metalBand.ts` (entfernt am 2026-12-18, ersetzt
+  durch Marcos eigenen Jingle mit Sänger aus Google Flow Music).

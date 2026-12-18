@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Neues Intro mit Sänger** (2026-12-18, PR #405):
+  Das Intro des Willkommens-Bildschirms ist jetzt Marcos eigener Metal-Jingle:
+  erst leise, dann setzt die Band ein, und ein Metal-Sänger ruft „RetroMind –
+  The power of your past!“. Nach gut acht Sekunden ist Schluss, und die
+  Kaminuhr fängt an zu ticken.
+
 - **Metal-Intro, dann läuft die Uhr** (2026-12-18, PR #404):
   Der Willkommens-Bildschirm der Zeitreise startet jetzt mit einem eigenen,
   fünf Sekunden langen 80er-Metal-Intro: Becken, galoppierendes
