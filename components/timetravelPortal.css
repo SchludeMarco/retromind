@@ -411,7 +411,6 @@ html.rm-tt-lock body {
 /* The music panel and the favourite card open over the app, not under it. */
 html.rm-tt-lock .music-dock-backdrop { z-index: 1400; }
 html.rm-tt-lock .music-ticker { z-index: 1401; }
-html.rm-tt-lock .music-full-hint { z-index: 1402; }
 html.rm-tt-lock .rm-fav-card-wrap { z-index: 1500; }
 
 /* ---------- the bigger show (2026-12-16, Marco: "spektakulärer") ---------- */

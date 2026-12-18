@@ -32,6 +32,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Slogan leuchtet auch im Intro-Song': {
+    title: 'Slogan lights up in the intro song too',
+    text: "When the singer shouts \"The power of your past\" as the intro song plays on, the line under the name on the welcome screen lights up yellow, not only after you press start.",
+  },
+  'Kein Spotify-Hinweis mehr über dem Logo': {
+    title: 'No more Spotify hint over the logo',
+    text: "The hint \"Only previews: open your Spotify app for full songs\" no longer sits at the top over the RetroMind logo. The way to full songs stays at the bottom of the welcome screen and in the music panel.",
+  },
   'Das Metal läuft am Stück weiter': {
     title: 'The metal plays on in one piece',
     text: "After the intro the music no longer starts over more quietly: Marco's song simply plays on, without a break or a jump in volume. Only at the end of the song does it loop back seamlessly to the guitar part.",
