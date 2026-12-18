@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„The power of your past!“ beim Start** (2026-12-18, PR #407):
+  Wer die Zeitreise startet, hört jetzt den Metal-Sänger aus dem Intro
+  „The power of your past!“ rufen, genau so lange, wie der Sog in die
+  Zeitmaschine dauert, bis der Gong schlägt.
+
 - **Intro kürzer, Spruch ganz** (2026-12-18, PR #406):
   Das Intro mit dem Sänger startet jetzt direkt mit dem Band-Einsatz (der
   leise Anfang ist weg) und hört erst nach dem ganzen Spruch „RetroMind – The

@@ -159,22 +159,59 @@ const INTRO_RISE_SECONDS = 0.6;
 // the clock simply starts.
 const INTRO_WAIT_MS = 4000;
 
-let introLoad: Promise<AudioBuffer | null> | null = null;
-function loadIntro(c: AudioContext): Promise<AudioBuffer | null> {
-  if (!introLoad) {
-    introLoad = fetch(INTRO_URL)
+// Recordings fetched once and kept decoded (the intro, the start shout).
+const recordings = new Map<string, Promise<AudioBuffer | null>>();
+function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer | null> {
+  let load = recordings.get(url);
+  if (!load) {
+    load = fetch(url)
       .then((res) => {
         if (!res.ok) throw new Error(`${res.status}`);
         return res.arrayBuffer();
       })
       .then((data) => new Promise<AudioBuffer>((resolve, reject) => c.decodeAudioData(data, resolve, reject)))
       .catch((e) => {
-        console.warn('[RetroMind] Intro-Jingle konnte nicht geladen werden', e);
-        introLoad = null;
+        console.warn('[RetroMind] Aufnahme konnte nicht geladen werden', url, e);
+        recordings.delete(url);
         return null;
       });
+    recordings.set(url, load);
   }
-  return introLoad;
+  return load;
+}
+const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
+
+// "The power of your past!" (Marco, 2026-12-18: "bei 13 bis 15 Sekunden kommt
+// the power of your past und das sollte kommen, wenn man die Zeitreise
+// startet"): the singer's second shout from the same Flow Music jingle
+// (12.96 s to 15.22 s of the original), played when the start button is
+// pressed. At 2.3 seconds it lasts exactly as long as the pull into the time
+// machine (WARP_SECONDS), so it ends as the gong strikes.
+export const POWER_URL = '/audio/retromind-power.mp3';
+const POWER_GAIN = 0.9;
+
+function playPowerShout(c: AudioContext) {
+  loadRecording(c, POWER_URL).then((buffer) => {
+    if (!buffer || isMuted()) return;
+    const master = c.createGain();
+    master.gain.value = POWER_GAIN;
+    master.connect(c.destination);
+    const src = c.createBufferSource();
+    src.buffer = buffer;
+    src.connect(master);
+    src.start();
+    const unsubscribe = subscribeMuted(() => {
+      if (!isMuted()) return;
+      const t = c.currentTime;
+      master.gain.cancelScheduledValues(t);
+      master.gain.setValueAtTime(master.gain.value, t);
+      master.gain.linearRampToValueAtTime(0, t + 0.15);
+    });
+    src.onended = () => {
+      unsubscribe();
+      master.disconnect();
+    };
+  });
 }
 
 // The jingle plays once per page load (the welcome screen comes back from
@@ -274,8 +311,9 @@ export function startTicking(
       introTimer = window.setTimeout(startClock, INTRO_SECONDS * 1000);
     });
   };
-  // Fetch the recording right away, so it is ready by the first tap.
+  // Fetch the recordings right away, so they are ready by the first tap.
   if (!introPlayed) loadIntro(c);
+  loadRecording(c, POWER_URL);
   // With sound off there is nothing to wait for: the clock runs (silently).
   if (isMuted()) startClock();
 
@@ -517,8 +555,9 @@ export function buildWarp(c: BaseAudioContext, dest: AudioNode): GainNode {
 }
 
 /**
- * The start button's sound: the time machine pulls you in, and the gong
- * strikes as you arrive (after WARP_SECONDS). The welcome screen's bus may
+ * The start button's sound: the singer shouts "The power of your past!"
+ * while the time machine pulls you in, and the gong strikes as you arrive
+ * (after WARP_SECONDS). The welcome screen's bus may
  * still be rising from silence (lib/startupFade) when someone presses start
  * early; the pull lifts it to at least a gentle level, since this sound is
  * one the visitor asked for, and it still swells up from quiet.
@@ -541,6 +580,7 @@ export function playWarp() {
       bus.gain.linearRampToValueAtTime(1, now + 6);
     }
   }
+  playPowerShout(c);
   const master = buildWarp(c, bus ?? c.destination);
   const unsubscribe = subscribeMuted(() => {
     if (!isMuted()) return;

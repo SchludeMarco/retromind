@@ -703,6 +703,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   einmal pro Besuch, sobald der Browser Ton erlaubt (sonst ab dem ersten
   Tippen), und ist still, wenn der Ton aus ist; lädt die Aufnahme nicht,
   startet die Uhr einfach so.
+  Beim Druck auf Start ruft derselbe Sänger „The power of your past!“
+  (`public/audio/retromind-power.mp3`, 2,3 Sekunden, so lang wie der Sog in
+  die Zeitmaschine bis zum Gong).
 - **Willkommens-Bildschirm im Zeitreisefilm-Look** – vor einer alten Kaminuhr,
   die laut und zweimal pro Sekunde tickt, zucken ab und zu Blitze über den
   Himmel (einer schlägt in die Uhr) und erhellen kurz den Raum, auf der Uhr

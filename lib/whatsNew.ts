@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  '„The power of your past!“ beim Start': {
+    title: '"The power of your past!" at the start',
+    text: "When you start the time travel, the metal singer from the intro now shouts \"The power of your past!\", exactly as long as the pull into the time machine lasts, until the gong strikes.",
+  },
   'Intro kürzer, Spruch ganz': {
     title: 'Shorter intro, the whole shout',
     text: "The intro with the singer now starts right with the band (the soft opening is gone) and only ends after the whole shout \"RetroMind – The power of your past!\"; before, it broke off after \"Retro\". After about six seconds the mantel clock starts ticking.",
