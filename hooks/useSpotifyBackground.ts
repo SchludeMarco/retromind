@@ -21,7 +21,7 @@ import { SpotifyHit, useSpotifyApi } from '../lib/spotifyApi';
 import { youthPool } from '../lib/youthMusic';
 import { useChristmas } from '../lib/season';
 import { tr } from '../lib/i18n';
-import { onMusicDuck } from '../lib/musicDuck';
+import { isMusicHeld, onMusicDuck, onMusicHold } from '../lib/musicDuck';
 
 // In the Christmas season (lib/season.ts, Marco 2026-10-14: "im Radio soll
 // automatisch Weihnachtsmusik laufen") the radio plays Spotify's editorial
@@ -54,6 +54,11 @@ const playlistOf = (key: string): string | undefined => (key === XMAS_MUSIC ? XM
 // Signed in with Spotify, the songs come from "hits of <year>" playlists of
 // the years the visitor grew up in (lib/youthMusic), not only from the
 // decade's one playlist; `youthLabel` then names those years.
+
+/** Music fading out when Gaming opens, and back in afterwards (ms). */
+const HOLD_FADE_MS = 2500;
+const HOLD_RETURN_MS = 2500;
+
 export function useSpotifyBackground(decade: string, enabled = true, birthYear: number | null = null, decadeOverXmas = false) {
   // `decadeOverXmas`: a destination was picked, so its decade plays even in the Christmas season.
   const christmas = useChristmas() && !decadeOverXmas;
@@ -334,6 +339,8 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
       onMusicDuck((on) => {
         const controller = controllerRef.current;
         if (!controller) return;
+        // Faded out for Gaming: the end of a duck must not bring it back.
+        if (isMusicHeld()) return;
         if (controller.setLevel) {
           controller.setLevel(on ? 0.2 : 1, on ? 350 : 1500);
           return;
@@ -350,6 +357,49 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
       }),
     []
   );
+
+  // Gaming opens (components/TimetravelPortal, kind "gaming"): the music
+  // fades out over a few seconds and stops; back in RetroMind it fades in
+  // again, if it was playing and nobody paused it meanwhile.
+  const holdPausedRef = useRef(false);
+  useEffect(() => {
+    let stopTimer: number | null = null;
+    const unsub = onMusicHold((on) => {
+      const controller = controllerRef.current;
+      if (stopTimer !== null) {
+        window.clearTimeout(stopTimer);
+        stopTimer = null;
+      }
+      if (!controller) return;
+      if (on) {
+        if (!playingRef.current && !duckPausedRef.current) return;
+        holdPausedRef.current = true;
+        duckPausedRef.current = false;
+        if (controller.setLevel) {
+          controller.setLevel(0, HOLD_FADE_MS);
+          stopTimer = window.setTimeout(() => {
+            stopTimer = null;
+            if (isMusicHeld()) controller.pause();
+          }, HOLD_FADE_MS + 100);
+        } else {
+          controller.pause();
+        }
+        return;
+      }
+      if (!holdPausedRef.current) return;
+      holdPausedRef.current = false;
+      if (userPausedRef.current || !enabledRef.current || isMuted()) {
+        controller.setLevel?.(1, 0);
+        return;
+      }
+      controller.resume();
+      controller.setLevel?.(1, HOLD_RETURN_MS);
+    });
+    return () => {
+      if (stopTimer !== null) window.clearTimeout(stopTimer);
+      unsub();
+    };
+  }, []);
 
   const togglePlay = useCallback(() => {
     const controller = controllerRef.current;

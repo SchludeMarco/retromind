@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Musik blendet aus, wenn du zu Gaming wechselst': {
+    title: 'Music fades out when you switch to Gaming',
+    text: 'When you jump into the arcade, RetroMind\'s music slowly gets quieter and then stops, so it doesn\'t play into the hall. When you jump back to RetroMind it gently fades back in after the landing (if it was playing before). The music bar no longer shows under Gaming.',
+  },
   'Gaming gehört jetzt richtig zu RetroMind': {
     title: 'Gaming is now truly part of RetroMind',
     text: 'RetroMind Gaming now opens right over RetroMind, just like Back to the Future, without leaving the page: tap "Gaming", the arcade machine in the living room, the arcade in the photo album or "Go to module: Gaming" and a time jump with sound starts – this time in pink and yellow back into the arcade years, the counter racing to 1982. "Back to RetroMind" in the hall, the back button or Esc jump you back to today. The music keeps playing, and next time you are right where you left off. A middle click still opens Gaming in its own tab.',

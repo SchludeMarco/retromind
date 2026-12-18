@@ -3,7 +3,7 @@ import { getLang, tr } from '../lib/i18n';
 import { useTheme } from '../lib/theme';
 import { isMuted } from '../lib/mute';
 import { sharedAudioContext } from '../lib/clockSounds';
-import { duckMusic } from '../lib/musicDuck';
+import { duckMusic, holdMusic } from '../lib/musicDuck';
 import {
   TIMETRAVEL_ORIGIN,
   closeTimetravel,
@@ -463,6 +463,9 @@ export const TimetravelPortal: React.FC<{
       // Music down for the whole jump (it may wait for loading); the arrival
       // shortens it to the arrival sound's tail.
       duckMusic(GIVE_UP_MS);
+      // Gaming has its own sound: RetroMind's music fades out and stops
+      // (Marco, 2026-12-19), and comes back once the jump has landed.
+      if (kind === 'gaming') holdMusic(true);
       chargeSound(false, (fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS) / 1000);
       if (fresh) reload(req.area);
       else if (req.area) post({ type: 'rm-tt:go', area: req.area });
@@ -485,6 +488,7 @@ export const TimetravelPortal: React.FC<{
       const t = window.setTimeout(() => {
         setPhase('closed');
         setLanding(false);
+        if (kind === 'gaming') holdMusic(false);
         try {
           opener.current?.focus({ preventScroll: true });
         } catch {
