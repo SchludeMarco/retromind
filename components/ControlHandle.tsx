@@ -4,7 +4,7 @@ import { PHASES } from '../lib/session';
 import { STATION_NAME } from '../lib/stations';
 import { toggleMuted, useMuted } from '../lib/mute';
 import { tr } from '../lib/i18n';
-import { gamingHref } from '../lib/gamingLink';
+import { gamingLinkProps } from '../lib/gamingLink';
 import { timetravelLinkProps, timetravelOpened } from '../lib/timetravelLink';
 
 // All of the app's controls behind one small handle at the right edge,
@@ -146,10 +146,7 @@ export const ControlCenter: React.FC<{
               2026-10-19: "Im Schnellzugriff sollte Gaming zusätzlich vorhanden
               sein"). The href is rebuilt at click time (lib/gamingLink.ts). */}
           <a
-            href={gamingHref()}
-            onClick={(e) => {
-              e.currentTarget.href = gamingHref();
-            }}
+            {...gamingLinkProps()}
             className={`${btn} no-underline`}
           >
             🕹️ {tr('Go to module: Gaming', 'Zum Modul: Gaming')}

@@ -673,3 +673,31 @@ html.rm-tt-lock .rm-fav-card-wrap { z-index: 1500; }
 .rm-tt-portal.is-closing.is-landing:not(.is-calm) .rm-tt-shock {
   animation: rm-tt-shock 0.7s cubic-bezier(0.1, 0.7, 0.3, 1);
 }
+
+/* RetroMind Gaming through the same layer (2026-12-19): the jump goes back
+   into the arcade years, so the night turns arcade: magenta and yellow
+   instead of turquoise and orange, and the year glows like a high score. */
+.rm-tt-portal.is-gaming .rm-tt-iris {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 62, 165, 0.35), transparent 60%),
+    linear-gradient(180deg, #120624 0%, #2a0a33 60%, #3a0d1e 100%);
+}
+.rm-tt-portal.is-gaming .rm-tt-core-year {
+  color: #ffe14a;
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: clamp(1.4rem, 6vw, 2.4rem);
+}
+.rm-tt-portal.is-gaming.is-opening.is-surge .rm-tt-core-year {
+  color: #fff;
+  text-shadow: 0 0 6px #fff, 0 0 18px #ffe14a, 0 0 40px #ff3ea5;
+}
+.rm-tt-portal.is-gaming.is-opening.is-surge .rm-tt-core-icon {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 40px #ffe14a,
+    0 0 90px #ff3ea5,
+    0 0 160px #7a3cff;
+}
+.rm-tt-portal.is-gaming .rm-tt-bolts {
+  filter: drop-shadow(0 0 3px #ffe14a) drop-shadow(0 0 8px #ff3ea5) drop-shadow(0 0 16px #7a3cff);
+}

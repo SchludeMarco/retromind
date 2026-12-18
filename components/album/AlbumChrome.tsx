@@ -1,7 +1,7 @@
 import React from 'react';
 import { tr, getLang } from '../../lib/i18n';
 import { AdventCorner } from '../AdventCorner';
-import { gamingHref } from '../../lib/gamingLink';
+import { gamingLinkProps } from '../../lib/gamingLink';
 import { timetravelLinkProps, timetravelOpened, type TimetravelArea } from '../../lib/timetravelLink';
 
 // The photo album look's frame (Marco, 2026-12-06, the new surface he chose
@@ -93,8 +93,8 @@ export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => v
   );
 };
 
-const Row: React.FC<{ href: string; tint: string; icon: React.ReactNode; label: string; note: string }> = ({ href, tint, icon, label, note }) => (
-  <a href={href} className="rm-album-row">
+const Row: React.FC<{ tint: string; icon: React.ReactNode; label: string; note: string }> = ({ tint, icon, label, note }) => (
+  <a {...gamingLinkProps()} className="rm-album-row">
     <span className="rm-album-row-icon" style={{ background: tint }} aria-hidden="true">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {icon}
@@ -114,14 +114,13 @@ const adventNote = () => {
 
 /** The area "Spielhalle": a calm doorway; inside, RetroMind Gaming stays as it is. */
 export const AlbumArcade: React.FC = () => {
-  const href = gamingHref();
   return (
     <div className="space-y-4 animate-fadeIn">
       <div>
         <p className="rm-album-kicker">{tr('Play, collect, win', 'Spielen, sammeln, gewinnen')}</p>
         <h2 className="rm-album-title">{tr('Arcade', 'Spielhalle')}</h2>
       </div>
-      <a href={href} className="rm-album-arcade-card">
+      <a {...gamingLinkProps()} className="rm-album-arcade-card">
         <span className="flex items-start justify-between gap-3">
           <span className="flex flex-col gap-2">
             <span className="rm-album-arcade-name">RetroMind Gaming</span>
@@ -139,9 +138,9 @@ export const AlbumArcade: React.FC = () => {
         <span className="rm-album-cta mt-4">{tr('Enter the hall', 'Halle betreten')}</span>
       </a>
       <div className="rm-album-card !p-0 overflow-hidden">
-        <Row href={href} tint="#f7e3b5" icon={<path d="M13 2L4 14h7l-1 8 9-12h-7z" />} label={tr('Daily challenge', 'Tages-Challenge')} note={tr('new every day', 'jeden Tag neu')} />
-        <Row href={href} tint="#f4d5c6" icon={<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" />} label={tr('Boss of the week', 'Endgegner der Woche')} note={tr('new every Monday', 'jeden Montag neu')} />
-        <Row href={href} tint="#dce7e5" icon={<path d="M3 8h18v13H3zM12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1" />} label={tr('Advent calendar', 'Adventskalender')} note={adventNote()} />
+        <Row tint="#f7e3b5" icon={<path d="M13 2L4 14h7l-1 8 9-12h-7z" />} label={tr('Daily challenge', 'Tages-Challenge')} note={tr('new every day', 'jeden Tag neu')} />
+        <Row tint="#f4d5c6" icon={<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" />} label={tr('Boss of the week', 'Endgegner der Woche')} note={tr('new every Monday', 'jeden Montag neu')} />
+        <Row tint="#dce7e5" icon={<path d="M3 8h18v13H3zM12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1" />} label={tr('Advent calendar', 'Adventskalender')} note={adventNote()} />
       </div>
     </div>
   );

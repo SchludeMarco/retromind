@@ -855,6 +855,20 @@ ruhiges Überblenden.
 
 ### Edition „RetroMind – Gaming“ (`/gaming/`)
 
+**Wie eine App mit RetroMind** (seit 2026-12-19): Gaming öffnet sich wie
+Back to the Future über dieser Seite, in derselben Ebene
+([`components/TimetravelPortal.tsx`](components/TimetravelPortal.tsx) mit
+`kind="gaming"`, Anfragen über [`lib/gamingLink.ts`](lib/gamingLink.ts)):
+Joystick-Ecke, Spielautomat in der Stube, Spielhalle im Fotoalbum und
+„Zum Modul: Gaming“ starten einen Sprung in Pink und Gelb zurück in die
+Spielhallen-Jahre (Zähler bis 1982), mit denselben Klängen; der Rückweg rast
+ins Heute. Geladen wird `/gaming/?embed=1` von dieser Adresse, also ohne
+Gästepass (Cookie, Sprache und Ton sind schon geteilt). Die Edition meldet
+sich mit `rm-tt:ready`, „Zurück zu RetroMind“ schickt dort `rm-tt:close`
+([`gaming/lib/embedded.ts`](gaming/lib/embedded.ts)), ein Adventstürchen für
+RetroMind öffnet die ganze Seite. Mittelklick oder Strg/Cmd-Klick öffnet
+weiter die eigene Adresse in einem Tab.
+
 Die Gaming-Edition (https://retromind-gaming.vercel.app) hat eine eigene
 **[README](gaming/README.md)** mit allen Funktionen und offenen Ideen und eine
 eigene **[CHANGELOG](gaming/CHANGELOG.md)**. Kurz: eine verranzte Spielhalle im

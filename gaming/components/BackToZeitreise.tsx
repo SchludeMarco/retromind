@@ -1,6 +1,7 @@
 import React from 'react';
 import { tr } from '../../lib/i18n';
 import { zeitreiseHref } from '../lib/cameFrom';
+import { onBackClick } from '../lib/embedded';
 
 // Visible way back to the Zeitreise (Marco, 2026-10-13). Since 2026-11-25
 // shown for everyone: at the door and right above the RetroMind Gaming logo
@@ -11,9 +12,7 @@ export const BackToZeitreise: React.FC<{ className?: string }> = ({ className = 
     <a
       className={`px-btn back-zeitreise ${className}`}
       href={zeitreiseHref()}
-      onClick={(e) => {
-        e.currentTarget.href = zeitreiseHref();
-      }}
+      onClick={(e) => onBackClick(e, zeitreiseHref)}
       data-nav
       aria-label={tr('Back to RetroMind, the time travel', 'Zurück zu RetroMind, zur Zeitreise')}
     >

@@ -1,6 +1,6 @@
 import React from 'react';
 import { tr } from '../lib/i18n';
-import { gamingHref } from '../lib/gamingLink';
+import { gamingLinkProps } from '../lib/gamingLink';
 import './gamingCorner.css';
 
 // The way into RetroMind – Gaming at the very top right (Marco, 2026-11-25:
@@ -10,14 +10,11 @@ import './gamingCorner.css';
 // gaming card with the signpost under "Start the time travel"
 // (_removed_content/). In Retro Warm it sits in the fixed top strip
 // (WarmChrome), in the other designs at the top right of the page.
-// The href is rebuilt at click time (lib/gamingLink.ts).
+// Since 2026-12-19 Gaming opens over this page with a jump (lib/gamingLink.ts).
 
 export const GamingCorner: React.FC<{ inBar?: boolean; left?: boolean }> = ({ inBar = false, left = false }) => (
   <a
-    href={gamingHref()}
-    onClick={(e) => {
-      e.currentTarget.href = gamingHref();
-    }}
+    {...gamingLinkProps()}
     className={`rm-gaming-corner no-print ${inBar ? 'is-in-bar' : 'is-on-page'}${left ? ' is-left' : ''}`}
     aria-label={tr('Open RetroMind – Gaming', 'RetroMind – Gaming öffnen')}
     title={tr('RetroMind – Gaming: the arcade next door', 'RetroMind – Gaming: die Spielhalle nebenan')}

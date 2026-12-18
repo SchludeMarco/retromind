@@ -1,6 +1,7 @@
 import React from 'react';
 import { tr } from '../../lib/i18n';
 import { zeitreiseHref } from '../lib/cameFrom';
+import { onBackClick } from '../lib/embedded';
 
 // All of the hall's controls behind one small handle at the right edge,
 // halfway down the screen, like in the Zeitreise (Marco, 2026-10-18). The
@@ -125,9 +126,7 @@ export function GamingControls<V extends string>({
           <a
             className="px-btn"
             href={zeitreiseHref()}
-            onClick={(e) => {
-              e.currentTarget.href = zeitreiseHref();
-            }}
+            onClick={(e) => onBackClick(e, zeitreiseHref)}
             data-nav
           >
             {tr('◄ BACK TO RETROMIND', '◄ ZURÜCK ZU RETROMIND')}

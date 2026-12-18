@@ -10,7 +10,9 @@ import {
   timetravelEmbedSrc,
   timetravelHref,
   useTimetravelRequest,
+  type TimetravelArea,
 } from '../lib/timetravelLink';
+import { GAMING_ORIGIN, closeGaming, gamingEmbedSrc, gamingHref, useGamingRequest } from '../lib/gamingLink';
 import './timetravelPortal.css';
 
 // Back to the Future as part of RetroMind (Marco, 2026-12-16; before that the
@@ -50,6 +52,60 @@ import './timetravelPortal.css';
 
 type Phase = 'closed' | 'opening' | 'open' | 'closing';
 
+// The same layer also carries RetroMind Gaming (Marco, 2026-12-19: "RetroMind
+// Gaming sollte gleich mit RetroMind verbunden sein wie zurück in die
+// Zukunft"). Gaming jumps the other way: the counter races back into the
+// golden arcade years, with the joystick in the middle; the way back races
+// forward to today. Gaming loads from this origin's /gaming/.
+type PortalKind = 'future' | 'gaming';
+
+type PortalConfig = {
+  name: string;
+  origin: string;
+  useRequest: () => { open: boolean; area?: TimetravelArea; from: { x: number; y: number } | null; seq: number };
+  close: () => void;
+  embedSrc: (area?: TimetravelArea) => string;
+  href: (area?: TimetravelArea) => string;
+  historyKey: string;
+  icon: string;
+  /** Years the counter races (negative: into the past). */
+  jumpYears: number;
+  frameBg: string;
+  /** Whether the app follows RetroMind's design (Back to the Future does). */
+  followsTheme: boolean;
+};
+
+const ARCADE_YEAR = 1982;
+
+const CONFIGS: Record<PortalKind, PortalConfig> = {
+  future: {
+    name: 'Back to the Future',
+    origin: TIMETRAVEL_ORIGIN,
+    useRequest: useTimetravelRequest,
+    close: closeTimetravel,
+    embedSrc: timetravelEmbedSrc,
+    href: timetravelHref,
+    historyKey: 'rmTimetravel',
+    icon: '/bttf-icon.webp',
+    jumpYears: 30,
+    frameBg: '#07040f',
+    followsTheme: true,
+  },
+  gaming: {
+    name: 'RetroMind Gaming',
+    origin: GAMING_ORIGIN,
+    useRequest: useGamingRequest,
+    close: closeGaming,
+    embedSrc: () => gamingEmbedSrc(),
+    href: () => gamingHref(),
+    historyKey: 'rmGaming',
+    icon: '/gaming-icon.webp',
+    jumpYears: ARCADE_YEAR - new Date().getFullYear(),
+    frameBg: '#0b0716',
+    followsTheme: false,
+  },
+};
+
 const TUNNEL_MS = 2000;
 /** Shorter when Timetravel is already loaded from before. */
 const TUNNEL_AGAIN_MS = 1400;
@@ -60,11 +116,6 @@ const CLOSE_MS = 2000;
 const CALM_CLOSE_MS = 260;
 const GIVE_UP_MS = 15000;
 const FOREIGN_AFTER_LOAD_MS = 3000;
-/** How far the counter races ahead while the jump runs (Back to the Future, 2026-12-16). */
-const JUMP_YEARS = 30;
-
-/** Back to the Future keeps its own neon night look in every design. */
-const FRAME_BG = '#07040f';
 
 const prefersCalm = () => {
   try {
@@ -330,8 +381,12 @@ export const TimetravelPortal: React.FC<{
   /** The music bar of the bottom edge (components/MusicMini), shown under
    *  the app too (Marco, 2026-12-15); null while there is no music. */
   music?: React.ReactNode;
-}> = ({ music = null }) => {
-  const req = useTimetravelRequest();
+  /** Which app this layer carries (default: Back to the Future). */
+  kind?: PortalKind;
+}> = ({ music = null, kind = 'future' }) => {
+  const cfg = CONFIGS[kind];
+  const JUMP_YEARS = cfg.jumpYears;
+  const req = cfg.useRequest();
   const theme = useTheme();
   const [phase, setPhase] = useState<Phase>('closed');
   const [src, setSrc] = useState('');
@@ -362,29 +417,32 @@ export const TimetravelPortal: React.FC<{
 
   const post = useCallback((msg: object) => {
     try {
-      frame.current?.contentWindow?.postMessage(msg, TIMETRAVEL_ORIGIN);
+      frame.current?.contentWindow?.postMessage(msg, cfg.origin);
     } catch {
       /* frame gone */
     }
+    // cfg is fixed per layer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /** Loads Timetravel afresh through the guest door. */
-  const reload = useCallback((area?: Parameters<typeof timetravelEmbedSrc>[0]) => {
+  const reload = useCallback((area?: TimetravelArea) => {
     setReady(false);
     setForeign(false);
     setFailed(false);
     srcLang.current = getLang();
-    setSrc(timetravelEmbedSrc(area));
+    setSrc(cfg.embedSrc(area));
     setFrameKey((k) => k + 1);
   }, []);
 
   /** Back into RetroMind; also takes back the history step of opening. */
   const requestClose = useCallback(() => {
-    if (pushed.current && window.history.state?.rmTimetravel) {
+    if (pushed.current && window.history.state?.[cfg.historyKey]) {
       pushed.current = false;
       window.history.back();
     }
-    closeTimetravel();
+    cfg.close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Open and close requests from the links (lib/timetravelLink.ts).
@@ -409,7 +467,7 @@ export const TimetravelPortal: React.FC<{
       if (fresh) reload(req.area);
       else if (req.area) post({ type: 'rm-tt:go', area: req.area });
       try {
-        window.history.pushState({ ...(window.history.state || {}), rmTimetravel: true }, '');
+        window.history.pushState({ ...(window.history.state || {}), [cfg.historyKey]: true }, '');
         pushed.current = true;
       } catch {
         pushed.current = false;
@@ -521,7 +579,7 @@ export const TimetravelPortal: React.FC<{
   // Messages from Timetravel (only from its own address and this frame).
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
-      if (e.origin !== TIMETRAVEL_ORIGIN || e.source !== frame.current?.contentWindow) return;
+      if (e.origin !== cfg.origin || e.source !== frame.current?.contentWindow) return;
       const type = e.data && typeof e.data === 'object' ? e.data.type : '';
       if (type === 'rm-tt:ready') {
         setReady(true);
@@ -546,9 +604,9 @@ export const TimetravelPortal: React.FC<{
   // The phone's back button closes it, like a page of the app.
   useEffect(() => {
     const onPop = () => {
-      if (!window.history.state?.rmTimetravel) {
+      if (!window.history.state?.[cfg.historyKey]) {
         pushed.current = false;
-        closeTimetravel();
+        cfg.close();
       }
     };
     window.addEventListener('popstate', onPop);
@@ -577,7 +635,7 @@ export const TimetravelPortal: React.FC<{
 
   // A new design here: Timetravel changes with it.
   useEffect(() => {
-    if (ready) post({ type: 'rm-tt:theme', theme });
+    if (ready && cfg.followsTheme) post({ type: 'rm-tt:theme', theme });
   }, [theme, ready, post]);
 
   const onFrameLoad = () => {
@@ -594,15 +652,15 @@ export const TimetravelPortal: React.FC<{
   const y = from ? `${from.y}px` : '50%';
   const shown = phase === 'open';
   const hasMusic = !!music && !foreign;
-  const frameBg = foreign ? '#fff' : FRAME_BG;
+  const frameBg = foreign ? '#fff' : cfg.frameBg;
 
   return (
     <div
-      className={`rm-tt-portal is-${phase}${calm ? ' is-calm' : ''}${surge ? ' is-surge' : ''}${landing ? ' is-landing' : ''}${hasMusic ? ' has-music' : ''} no-print`}
+      className={`rm-tt-portal is-${kind} is-${phase}${calm ? ' is-calm' : ''}${surge ? ' is-surge' : ''}${landing ? ' is-landing' : ''}${hasMusic ? ' has-music' : ''} no-print`}
       style={{ ['--tt-x' as string]: x, ['--tt-y' as string]: y }}
       role={phase === 'closed' ? undefined : 'dialog'}
       aria-modal={phase === 'closed' ? undefined : true}
-      aria-label="Back to the Future"
+      aria-label={cfg.name}
       aria-hidden={phase === 'closed' ? true : undefined}
     >
       <div className="rm-tt-veil" aria-hidden="true" />
@@ -627,16 +685,16 @@ export const TimetravelPortal: React.FC<{
           ))}
         </div>
         <div className="rm-tt-core">
-          <img className="rm-tt-core-icon" src={phase === 'closing' ? '/icon-192.png' : '/bttf-icon.webp'} alt="" width={96} height={96} />
+          <img className="rm-tt-core-icon" src={phase === 'closing' ? '/icon-192.png' : cfg.icon} alt="" width={96} height={96} />
           <span className="rm-tt-core-year" aria-hidden="true">
             {year}
           </span>
-          <span className="rm-tt-core-label">{phase === 'closing' ? 'RetroMind' : 'Back to the Future'}</span>
+          <span className="rm-tt-core-label">{phase === 'closing' ? 'RetroMind' : kind === 'gaming' ? 'Gaming' : cfg.name}</span>
           {phase === 'closing' && <span className="sr-only">{tr('Jumping back to RetroMind…', 'Sprung zurück zu RetroMind…')}</span>}
-          {phase === 'opening' && !failed && <span className="sr-only">{tr('Jumping to Back to the Future…', 'Sprung zu Back to the Future…')}</span>}
+          {phase === 'opening' && !failed && <span className="sr-only">{tr(`Jumping to ${cfg.name}…`, `Sprung zu ${cfg.name}…`)}</span>}
           {failed && (
             <div className="rm-tt-fail" role="alert">
-              <p>{tr('Back to the Future is not answering right now.', 'Back to the Future antwortet gerade nicht.')}</p>
+              <p>{tr(`${cfg.name} is not answering right now.`, `${cfg.name} antwortet gerade nicht.`)}</p>
               <div className="rm-tt-fail-actions">
                 <button
                   type="button"
@@ -647,7 +705,7 @@ export const TimetravelPortal: React.FC<{
                 >
                   {tr('Try again', 'Nochmal versuchen')}
                 </button>
-                <a href={timetravelHref(req.area)} target="_blank" rel="noopener" onClick={requestClose}>
+                <a href={cfg.href(req.area)} target="_blank" rel="noopener" onClick={requestClose}>
                   {tr('Open in a new tab', 'In neuem Tab öffnen')}
                 </a>
               </div>
@@ -666,7 +724,7 @@ export const TimetravelPortal: React.FC<{
           key={frameKey}
           ref={frame}
           src={src}
-          title="Back to the Future"
+          title={cfg.name}
           className={`rm-tt-frame${shown ? ' is-shown' : ''}`}
           style={{ background: frameBg }}
           tabIndex={shown ? 0 : -1}
