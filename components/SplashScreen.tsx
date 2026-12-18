@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MantelClock } from './MantelClock';
 import { DecadeGhosts } from './DecadeGhosts';
-import { startTicking, playWarp, playThunder, WARP_SECONDS } from '../lib/clockSounds';
+import { startTicking, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END } from '../lib/clockSounds';
 import { useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
 import { tr } from '../lib/i18n';
@@ -279,6 +279,10 @@ export const SplashScreen: React.FC<{
   // After the tap that unlocks sound, a short note pulses with every tick, so
   // the tap gets a visible answer even on a phone set to silent.
   const [heard, setHeard] = useState(false);
+  // The name lights up yellow while the singer shouts it in the intro.
+  const [nameShouted, setNameShouted] = useState(false);
+  // The slogan lights up while the singer shouts it after the start button.
+  const [sloganShouted, setSloganShouted] = useState(false);
   // The intro jingle plays first, then the clock starts (Marco, 2026-12-18):
   // 'waiting' until sound may play, 'intro' while the jingle plays.
   const [clock, setClock] = useState<'waiting' | 'intro' | 'running'>('waiting');
@@ -314,7 +318,8 @@ export const SplashScreen: React.FC<{
   useEffect(() => {
     if (struck) return;
     let introPlayed = false;
-    return startTicking(
+    const nameTimers: number[] = [];
+    const stop = startTicking(
       (waiting) => {
         if (wasWaiting.current && !waiting && !introPlayed) {
           heardRef.current = true;
@@ -326,7 +331,13 @@ export const SplashScreen: React.FC<{
       () => { if (heardRef.current) setBeat((b) => b + 1); },
       (state) => {
         setClock(state);
-        if (state === 'intro') introPlayed = true;
+        if (state === 'intro') {
+          introPlayed = true;
+          nameTimers.push(
+            window.setTimeout(() => setNameShouted(true), INTRO_NAME_AT * 1000),
+            window.setTimeout(() => setNameShouted(false), INTRO_NAME_END * 1000),
+          );
+        }
         // The jingle is over and the clock starts: say so with the ticks.
         else if (introPlayed) {
           heardRef.current = true;
@@ -334,6 +345,11 @@ export const SplashScreen: React.FC<{
         }
       },
     );
+    return () => {
+      stop();
+      nameTimers.forEach((t) => window.clearTimeout(t));
+      setNameShouted(false);
+    };
   }, [struck]);
 
   useEffect(() => {
@@ -347,6 +363,7 @@ export const SplashScreen: React.FC<{
     setStruck(true);
     setStage('warp');
     playWarp({ shout: true });
+    setSloganShouted(true);
     const warp = reduceMotion ? CALM_WARP_MS : WARP_MS;
     // The speedometer: slow off the line, then faster and faster up to 88.
     const t0 = performance.now();
@@ -386,17 +403,18 @@ export const SplashScreen: React.FC<{
       <div className="splash-content relative h-full flex flex-col items-center justify-center text-center px-6">
       <h1 className="rm-tm-title relative">
         <span className="rm-tm-welcome">{tr('Welcome to', 'Willkommen bei')}</span>
-        <span className="rm-tm-logo">
+        <span className={`rm-tm-logo ${nameShouted ? 'is-shouted' : ''}`}>
           <span className="rm-tm-logo-rim">RetroMind</span>
           <span aria-hidden="true" className="rm-tm-logo-edge">RetroMind</span>
           <span aria-hidden="true" className="rm-tm-logo-fill">RetroMind</span>
+          <span aria-hidden="true" className="rm-tm-logo-flash">RetroMind</span>
         </span>
         <span aria-hidden="true" className="rm-tm-streak" />
       </h1>
       {/* RetroMind's slogan, the same words the singer shouts in the intro
           jingle; English in both languages, like the jingle (Marco,
           2026-12-18). */}
-      <p className="rm-tm-sub relative">The power of your past</p>
+      <p className={`rm-tm-sub relative ${sloganShouted ? 'is-shouted' : ''}`}>The power of your past</p>
       {onDestinationChange && destinationDate ? (
         <TravelDatePicker mini value={destinationDate} onChange={onDestinationChange} className="relative">
           <TimeCircuitRow label={tr('Present time', 'Gegenwart')} stamp={present} tone="green" />

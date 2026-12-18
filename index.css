@@ -1595,6 +1595,48 @@ html[data-theme="nachtschicht"] .splash-start:active {
   color: #4a0c04;
   -webkit-text-stroke: 0.05em #4a0c04;
 }
+/* While the singer shouts "Retro Mind" in the intro the name lights up
+   yellow (Marco, 2026-12-18): a bright yellow copy of the letters fades in
+   over the fire, and the whole name glows. */
+.rm-tm-logo {
+  transition: filter 0.25s ease-out;
+}
+.rm-tm-logo.is-shouted {
+  filter: drop-shadow(0 0 0.18em rgb(255 230 70 / 0.95)) drop-shadow(0 0 0.55em rgb(255 210 40 / 0.75)) brightness(1.15);
+}
+.rm-tm-logo-flash {
+  position: absolute;
+  inset: 0;
+  padding: 0 0.12em;
+  color: transparent;
+  background: linear-gradient(180deg, #fffef0 0%, #fff27a 40%, #ffe02e 75%, #ffc400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  pointer-events: none;
+}
+.rm-tm-logo.is-shouted .rm-tm-logo-flash {
+  opacity: 1;
+  transition-duration: 0.08s;
+}
+/* The slogan lights up the same way while the singer shouts it after the
+   start button. */
+.rm-tm-sub {
+  transition: color 0.15s ease-out, text-shadow 0.15s ease-out, transform 0.15s ease-out;
+}
+.rm-tm-sub.is-shouted {
+  color: #fff6a8;
+  text-shadow: 0 0 6px rgb(255 240 120 / 0.95), 0 0 16px rgb(255 214 40 / 0.9), 0 0 32px rgb(255 190 20 / 0.6);
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-tm-logo,
+  .rm-tm-logo-flash,
+  .rm-tm-sub {
+    transition: none;
+  }
+}
 /* A trail of fire under the name, flickering as if it had just driven past. */
 .rm-tm-streak {
   display: block;
