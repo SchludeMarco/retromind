@@ -793,7 +793,7 @@ Lichtstreifen und Ringe in Orange und Pink, der Jahreszähler rast von heute
 Summen und Rauschen), Blitze zucken um das Symbol, Sterne schießen aus der
 Mitte, auf dem Höhepunkt bebt der Bildschirm; bei der Ankunft Knall mit
 hellem Klang, weißer Blitz, Druckwelle und zwei Feuerspuren, aus denen die
-App auftaucht (seit 2026-12-16). Der Rückweg ist ein eigener Sprung: die
+App auftaucht (seit 2026-12-16). Danach spielt Back to the Future seine eigene Start-Animation mit Startton (RetroMind schickt ihm dafür `rm-tt:shown`, das Iframe darf Ton abspielen, die Musik bleibt so lange leiser; seit 2026-12-18). Der Rückweg ist ein eigener Sprung: die
 Maschine fährt hörbar herunter, Tunnel, Blitze und Sterne laufen rückwärts,
 der Jahreszähler rast mit dem RetroMind-Symbol zurück ins Heute, bei der
 Landung Knall mit fallendem Klang, Blitz und Druckwelle, dann schließt sich

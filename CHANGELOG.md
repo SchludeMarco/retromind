@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Startton beim Öffnen von Back to the Future** (2026-12-18, PR #402):
+  Wenn Back to the Future nach dem Zeitsprung-Blitz auftaucht, startet die
+  App jetzt hörbar und sichtbar: Ein Ring aus zwölf Lichtern geht mit
+  steigenden Pieptönen an, dann zündet sie mit Blitz, Druckwelle, hellem
+  Akkord und Glockenspiel, Logo und Schriftzug erscheinen. Die Musik bleibt
+  so lange leiser, damit der Startton gut zu hören ist. Ein Tipp überspringt
+  die Animation.
+
 - **Gast-Link ohne E-Mail** (2026-12-18, PR #400):
   Im Admin-Bereich unter „Gäste“ gibt es jetzt den Knopf „Gast-Link ohne
   E-Mail“. Er macht Links, mit denen jemand ohne Google-Konto sofort in

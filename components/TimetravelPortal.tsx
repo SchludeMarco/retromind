@@ -110,6 +110,8 @@ function sfxOut(c: AudioContext): AudioNode {
 
 /** How long the music stays turned down after the last jump sound. */
 const DUCK_TAIL_MS = 1200;
+/** Music stays down through Back to the Future's start sound (about 3 s after the flash). */
+const BOOT_DUCK_MS = 3600;
 
 function noise(c: AudioContext, seconds: number) {
   const len = Math.floor(c.sampleRate * seconds);
@@ -457,7 +459,11 @@ export const TimetravelPortal: React.FC<{
   useEffect(() => {
     if (phase === 'open' && prevPhase.current === 'opening') {
       arrivalSound();
-      duckMusic(DUCK_TAIL_MS);
+      // Back to the Future now plays its own start (animation and start
+      // sound, Marco 2026-12-18: "ein klares Audiosignal … ein Startton")
+      // right after the flash: tell it, and keep the music down until it is over.
+      if (readyRef.current) post({ type: 'rm-tt:shown' });
+      duckMusic(readyRef.current ? BOOT_DUCK_MS : DUCK_TAIL_MS);
     }
     prevPhase.current = phase;
   }, [phase]);
@@ -665,7 +671,7 @@ export const TimetravelPortal: React.FC<{
           style={{ background: frameBg }}
           tabIndex={shown ? 0 : -1}
           onLoad={onFrameLoad}
-          allow="clipboard-write"
+          allow="clipboard-write; autoplay"
         />
       )}
       {/* The music bar at the bottom edge, as in RetroMind: the app ends above
