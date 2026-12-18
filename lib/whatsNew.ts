@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Musikplayer unten jetzt über die ganze Breite': {
+    title: 'Music player at the bottom now spans the full width',
+    text: 'On phones the player still kept room on the right for the round "?", which no longer exists (the help sits in the side menu). Now it reaches from edge to edge, and the song title has even more room.',
+  },
   'Mehr Platz für den Musikplayer unten': {
     title: 'More room for the music player at the bottom',
     text: 'On phones the player at the bottom was indented on both sides, although there is no button on the left any more. Now it uses the full width up to the "?", and the song title gets more than twice the room and is easy to read.',
