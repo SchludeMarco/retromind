@@ -26,6 +26,9 @@
 //                              only some apps, for Omni Admin)
 // POST {action:"guestAdd"|"guestRemove", email, apps?} → change the guest list
 // POST {action:"guestApps", email, apps} → apps a guest may use (null = all)
+// POST {action:"guestPassCreate"}  → new guest without e-mail + its links
+// POST {action:"guestPassLink", email} → the links of such a guest again
+// GET  ?view=guestpass&code=…&next=/… → public: opens a guest link (cookie)
 
 import {
   FEEDBACK_PATH,
@@ -53,6 +56,10 @@ import {
   noAccessPage,
   setGuestApps,
   appSecretOk,
+  addPassGuest,
+  isPassGuest,
+  makePassCode,
+  readPassCode,
   redeemHandoff,
   clearCookie,
   createHandoff,
@@ -256,6 +263,39 @@ async function appApi(req, body, res) {
   }
 }
 
+// Gast-Link ohne E-Mail (api/_guests.js): the link sets the guest cookie.
+async function guestPass(req, res) {
+  const next = String(req.query?.next || "/");
+  const target = /^\/(?!\/)/.test(next) ? next : "/";
+  try {
+    const email = guestsConfigured() ? await readPassCode(req.query?.code) : null;
+    if (email && (await isGuest(email))) {
+      res.setHeader("Set-Cookie", await makeCookie(email));
+      res.setHeader("Location", target);
+      return res.status(302).end();
+    }
+  } catch (err) {
+    console.error("guest pass failed", err);
+  }
+  // Unknown or switched-off link: the normal door.
+  res.setHeader("Location", `/gate.html?next=${encodeURIComponent(target)}`);
+  return res.status(302).end();
+}
+
+async function passLinks(email) {
+  const code = encodeURIComponent(await makePassCode(email));
+  return {
+    email,
+    retromind: `${HANDOFF_ORIGINS[0]}/api/admin?view=guestpass&code=${code}`,
+    gaming: `${HANDOFF_ORIGINS[1]}/api/admin?view=guestpass&code=${code}`,
+    // Back to the Future is its own app: the link sets the guest cookie here
+    // and goes on through the normal pass for Marco's other apps (appPass).
+    future: `${HANDOFF_ORIGINS[0]}/api/admin?view=guestpass&code=${code}&next=${encodeURIComponent(
+      `/api/admin?view=pass&to=${encodeURIComponent("https://retromind-back-to-the-future.vercel.app/")}`,
+    )}`,
+  };
+}
+
 async function liveCheck(res) {
   const master = await github(`commits/${BRANCH}`);
   const domains = await Promise.all(
@@ -309,6 +349,7 @@ export default async function handler(req, res) {
   }
   if (req.method === "GET" && view === "handoff") return handoff(req, res);
   if (req.method === "GET" && view === "pass") return appPass(req, res);
+  if (req.method === "GET" && view === "guestpass") return guestPass(req, res);
   if (req.method === "GET" && view === "google") return res.status(200).json({ keep: keepConfigured() });
   const body = req.method === "POST" ? await readJsonBody(req) : {};
   if (req.method === "POST" && String(body.action || "").startsWith("google")) return googleKeep(req, body, res);
@@ -325,6 +366,17 @@ export default async function handler(req, res) {
       if (!guestsConfigured()) return res.status(200).json({ configured: false, guests: [], admin: ADMIN_EMAIL });
       const [guests, access] = await Promise.all([listGuests(), listAccess()]);
       return res.status(200).json({ configured: true, guests, access, admin: ADMIN_EMAIL });
+    }
+    if (req.method === "POST" && body.action === "guestPassCreate") {
+      if (!guestsConfigured()) return res.status(503).json({ error: "not_configured" });
+      const links = await passLinks(await addPassGuest());
+      const [guests, access] = await Promise.all([listGuests(), listAccess()]);
+      return res.status(200).json({ guests, access, links });
+    }
+    if (req.method === "POST" && body.action === "guestPassLink") {
+      const email = normalizeEmail(body.email);
+      if (!isPassGuest(email) || !(await isGuest(email))) return res.status(404).json({ error: "not_found" });
+      return res.status(200).json({ links: await passLinks(email) });
     }
     if (req.method === "POST" && ["guestAdd", "guestRemove", "guestApps"].includes(body.action)) {
       const email = normalizeEmail(body.email);

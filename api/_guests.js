@@ -267,3 +267,44 @@ export function appSecretOk(given, app) {
   if (typeof app !== "string" || !APP_IDS.includes(app)) return false;
   return sameSecret(process.env[ownSecretName(app)] || "", given);
 }
+
+// ---- Gast-Link ohne E-Mail (Marco, 2026-12-18: "Gastzugang ohne Mail")
+// For a guest without a Google account Marco makes a link in the admin area.
+// The guest gets a made-up address (gast-xxxxxx@gast.retromind) on the guest
+// list, limited to RetroMind and RetroMind Gaming. The link carries that
+// address signed with the server secret; opening it sets the normal guest
+// cookie. It works as long as the address is on the list, so removing the
+// guest in the admin area switches the link off (within a day for open devices).
+
+export const PASS_DOMAIN = "gast.retromind";
+export const PASS_APPS = ["retromind", "retromind-gaming", "back-to-the-future"];
+export const isPassGuest = (email) => normalizeEmail(email).endsWith(`@${PASS_DOMAIN}`);
+
+/** Puts a new guest without e-mail on the list and returns its made-up address. */
+export async function addPassGuest() {
+  const bytes = crypto.getRandomValues(new Uint8Array(3));
+  const email = `gast-${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}@${PASS_DOMAIN}`;
+  await addGuest(email);
+  await setGuestApps(email, PASS_APPS);
+  return email;
+}
+
+/** The code inside a guest link: base64url(address).hmac. */
+export async function makePassCode(email) {
+  const e = normalizeEmail(email);
+  return `${b64url(e)}.${await hmac(`pass.${e}`)}`;
+}
+
+/** The address behind a valid guest-link code, else null. */
+export async function readPassCode(code) {
+  const [e64, sig] = String(code || "").split(".");
+  if (!e64 || !sig || !secret()) return null;
+  let email;
+  try {
+    email = unb64url(e64);
+  } catch {
+    return null;
+  }
+  if (!isPassGuest(email)) return null;
+  return sameSecret(await hmac(`pass.${email}`), sig) ? email : null;
+}

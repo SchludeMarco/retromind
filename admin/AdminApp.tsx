@@ -568,6 +568,10 @@ const GuestsTab: React.FC<{ api: Api }> = ({ api }) => {
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Gast-Link ohne E-Mail (api/_guests.js): the links shown after making one.
+  type PassLinks = { email: string; retromind: string; gaming: string; future: string };
+  const [pass, setPass] = useState<PassLinks | null>(null);
+  const [copied, setCopied] = useState('');
 
   const fetchGuests = useCallback(async () => {
     setLoad({ state: 'loading' });
@@ -586,6 +590,30 @@ const GuestsTab: React.FC<{ api: Api }> = ({ api }) => {
     if (result.state !== 'ready') return setFailed(true);
     if (action === 'guestAdd') setEmail('');
     setLoad((prev) => (prev.state === 'ready' ? { state: 'ready', data: { ...prev.data, guests: result.data.guests } } : prev));
+  };
+
+  const passAction = async (action: 'guestPassCreate' | 'guestPassLink', who?: string) => {
+    setBusy(true);
+    setFailed(false);
+    setCopied('');
+    const result = await api<{ guests?: string[]; links: PassLinks }>('/api/admin', {
+      method: 'POST',
+      body: JSON.stringify(who ? { action, email: who } : { action }),
+    });
+    setBusy(false);
+    if (result.state !== 'ready') return setFailed(true);
+    setPass(result.data.links);
+    const guests = result.data.guests;
+    if (guests) setLoad((prev) => (prev.state === 'ready' ? { state: 'ready', data: { ...prev.data, guests } } : prev));
+  };
+
+  const copy = async (link: string) => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(link);
+    } catch {
+      window.prompt(tr('Copy the link:', 'Link kopieren:'), link);
+    }
   };
 
   if (load.state !== 'ready') return <Problem load={load} onRetry={fetchGuests} />;
@@ -630,6 +658,36 @@ const GuestsTab: React.FC<{ api: Api }> = ({ api }) => {
             {tr('Invite', 'Einladen')}
           </button>
         </form>
+        <div className="actions" style={{ marginTop: 12 }}>
+          <button className="btn small" type="button" disabled={busy} onClick={() => passAction('guestPassCreate')}>
+            {tr('Guest link without e-mail', 'Gast-Link ohne E-Mail')}
+          </button>
+        </div>
+        <p className="note">
+          {tr(
+            'For guests without a Google account: links that let them into RetroMind, RetroMind Gaming and Back to the Future right away. Anyone with the link gets in, so only send it to the person it is for. Removing the guest below switches the link off.',
+            'Für Gäste ohne Google-Konto: Links, mit denen sie sofort in RetroMind, RetroMind Gaming und Back to the Future kommen. Wer den Link hat, kommt rein – schick ihn also nur der Person, für die er gedacht ist. Nimmst du den Gast unten von der Liste, ist der Link abgeschaltet.'
+          )}
+        </p>
+        {pass && (
+          <div style={{ marginTop: 8 }}>
+            <p className="eyebrow">{pass.email}</p>
+            {([
+              ['RetroMind', pass.retromind],
+              ['RetroMind Gaming', pass.gaming],
+              ['Back to the Future', pass.future],
+            ] as const).map(([label, link]) => (
+              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0' }}>
+                <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere', fontSize: 13 }}>
+                  <strong>{label}</strong>: {link}
+                </span>
+                <button className="btn small" type="button" onClick={() => copy(link)}>
+                  {copied === link ? tr('Copied', 'Kopiert') : tr('Copy', 'Kopieren')}
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
         {failed && <p className="note">{tr('That didn’t work. Please check the address and try again.', 'Hat nicht geklappt. Bitte Adresse prüfen und noch einmal versuchen.')}</p>}
       </section>
       <section className="card">
@@ -643,9 +701,16 @@ const GuestsTab: React.FC<{ api: Api }> = ({ api }) => {
             .map((g) => (
               <li key={g} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '6px 0' }}>
                 <span style={{ overflowWrap: 'anywhere' }}>{g}</span>
-                <button className="btn small" disabled={busy} onClick={() => change('guestRemove', g)}>
-                  {tr('Remove', 'Entfernen')}
-                </button>
+                <span style={{ display: 'flex', gap: 6 }}>
+                  {g.endsWith('@gast.retromind') && (
+                    <button className="btn small" disabled={busy} onClick={() => passAction('guestPassLink', g)}>
+                      {tr('Link', 'Link')}
+                    </button>
+                  )}
+                  <button className="btn small" disabled={busy} onClick={() => change('guestRemove', g)}>
+                    {tr('Remove', 'Entfernen')}
+                  </button>
+                </span>
               </li>
             ))}
         </ul>
