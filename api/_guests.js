@@ -281,30 +281,31 @@ export const PASS_APPS = ["retromind", "retromind-gaming", "back-to-the-future"]
 export const isPassGuest = (email) => normalizeEmail(email).endsWith(`@${PASS_DOMAIN}`);
 
 /** Puts a new guest without e-mail on the list and returns its made-up address. */
+const PASS_CODE_TTL = 7 * 24 * 3600; // one-time guest links expire after seven days
+
 export async function addPassGuest() {
-  const bytes = crypto.getRandomValues(new Uint8Array(3));
+  // 128 bits of randomness; the previous 24-bit identifier space was too small.
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
   const email = `gast-${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}@${PASS_DOMAIN}`;
   await addGuest(email);
   await setGuestApps(email, PASS_APPS);
   return email;
 }
 
-/** The code inside a guest link: base64url(address).hmac. */
+/** Create a random, single-use guest link code with a seven-day Redis TTL. */
 export async function makePassCode(email) {
   const e = normalizeEmail(email);
-  return `${b64url(e)}.${await hmac(`pass.${e}`)}`;
+  if (!isPassGuest(e) || !(await isGuest(e))) throw new Error("not_a_pass_guest");
+  const bytes = crypto.getRandomValues(new Uint8Array(24));
+  const code = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  await redis(["SET", `rm:guest-pass:${code}`, e, "EX", PASS_CODE_TTL]);
+  return code;
 }
 
-/** The address behind a valid guest-link code, else null. */
+/** Atomically consume a valid one-time guest-link code, else null. */
 export async function readPassCode(code) {
-  const [e64, sig] = String(code || "").split(".");
-  if (!e64 || !sig || !secret()) return null;
-  let email;
-  try {
-    email = unb64url(e64);
-  } catch {
-    return null;
-  }
-  if (!isPassGuest(email)) return null;
-  return sameSecret(await hmac(`pass.${email}`), sig) ? email : null;
+  const token = String(code || "");
+  if (!/^[0-9a-f]{48}$/.test(token)) return null;
+  const email = await redis(["GETDEL", `rm:guest-pass:${token}`]);
+  return email && isPassGuest(email) ? email : null;
 }
