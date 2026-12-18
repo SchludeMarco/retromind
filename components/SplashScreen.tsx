@@ -406,7 +406,8 @@ export const SplashScreen: React.FC<{
       <Storm thunder={!struck && !reduceMotion} />
       <div className="splash-content relative h-full flex flex-col items-center justify-center text-center px-6">
       <h1 className="rm-tm-title relative">
-        <span className="rm-tm-welcome">{tr('Welcome to', 'Willkommen bei')}</span>
+        {/* English in both languages, like the slogan (Marco, 2026-12-18). */}
+        <span className="rm-tm-welcome">Welcome to</span>
         <span className={`rm-tm-logo ${nameShouted ? 'is-shouted' : ''}`}>
           <span className="rm-tm-logo-rim">RetroMind</span>
           <span aria-hidden="true" className="rm-tm-logo-edge">RetroMind</span>
