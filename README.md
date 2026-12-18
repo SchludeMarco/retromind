@@ -706,8 +706,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Der Spruch ist auch RetroMinds Slogan und steht als Untertitel auf dem
   Willkommens-Bildschirm und unter dem Logo der Startseite.
   Beim Druck auf Start ruft derselbe Sänger „The power of your past!“
-  (`public/audio/retromind-power.mp3`, 2,3 Sekunden, so lang wie der Sog in
-  die Zeitmaschine bis zum Gong).
+  (`public/audio/retromind-power.mp3`, 4 Sekunden); währenddessen ist der Sog
+  der Zeitmaschine leiser, und der Gong schlägt erst danach.
 - **Willkommens-Bildschirm im Zeitreisefilm-Look** – vor einer alten Kaminuhr,
   die laut und zweimal pro Sekunde tickt, zucken ab und zu Blitze über den
   Himmel (einer schlägt in die Uhr) und erhellen kurz den Raum, auf der Uhr

@@ -346,7 +346,7 @@ export const SplashScreen: React.FC<{
     if (struck) return;
     setStruck(true);
     setStage('warp');
-    playWarp();
+    playWarp({ shout: true });
     const warp = reduceMotion ? CALM_WARP_MS : WARP_MS;
     // The speedometer: slow off the line, then faster and faster up to 88.
     const t0 = performance.now();

@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Der ganze Ruf beim Start': {
+    title: 'The whole shout at the start',
+    text: "When you press \"Go back in time\", the singer now shouts the whole line \"The power of your past!\" (before, it stopped after \"The power\"). While he shouts, the time machine's pull is much quieter, and the gong only strikes once he is done. Switching the decade doesn't bring the shout, only the start does.",
+  },
   'Slogan „The power of your past“': {
     title: 'Slogan "The power of your past"',
     text: "Under \"RetroMind\" you now find the slogan from the intro jingle, \"The power of your past\": on the welcome screen (instead of \"The ticket to your past\") and under the big logo on the start page (instead of \"… welcome back to the past\").",

@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der ganze Ruf beim Start** (2026-12-18, PR #409):
+  Beim Druck auf „Ab in die Vergangenheit“ ruft der Sänger jetzt den ganzen
+  Satz „The power of your past!“ (vorher war nach „The power“ Schluss).
+  Während er ruft, ist der Sog der Zeitmaschine deutlich leiser, und der Gong
+  schlägt erst, wenn er fertig ist. Beim Wechsel des Jahrzehnts kommt der Ruf
+  nicht, nur beim Start.
+
 - **Slogan „The power of your past“** (2026-12-18, PR #408):
   Unter „RetroMind“ steht jetzt der Slogan aus dem Intro-Jingle, „The power of
   your past“: auf dem Willkommens-Bildschirm (statt „Die Fahrkarte in deine
