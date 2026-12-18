@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Musikplayer unten jetzt über die ganze Breite** (2026-12-19, PR #420):
+  Rechts hielt der Player auf dem Handy noch Platz für das runde „?“ frei,
+  das es gar nicht mehr gibt (die Hilfe steckt im Seitenmenü). Jetzt reicht
+  er von Rand zu Rand, und der Songtitel hat noch mehr Platz.
+
 - **Mehr Platz für den Musikplayer unten** (2026-12-19, PR #419):
   Auf dem Handy war der Player unten links und rechts eingerückt, obwohl
   links gar kein Knopf mehr sitzt. Jetzt nutzt er die ganze Breite bis zum
