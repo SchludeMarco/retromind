@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Gast-Link ohne E-Mail** (2026-12-18, PR #PRNUM):
+- **Gast-Link ohne E-Mail** (2026-12-18, PR #400):
   Im Admin-Bereich unter „Gäste“ gibt es jetzt den Knopf „Gast-Link ohne
   E-Mail“. Er macht einen Link, mit dem jemand ohne Google-Konto sofort in
   RetroMind und RetroMind Gaming kommt, ganz ohne Anmeldung. Der Gast steht als
