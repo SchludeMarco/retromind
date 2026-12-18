@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **„Welcome to“ statt „Willkommen bei“** (2026-12-18, PR #NNN):
+- **„Welcome to“ statt „Willkommen bei“** (2026-12-18, PR #415):
   Über dem RetroMind-Logo steht jetzt immer „Welcome to“, auch wenn die App
   auf Deutsch eingestellt ist, passend zum englischen Slogan.
 
