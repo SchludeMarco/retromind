@@ -202,6 +202,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Symbole liegen vor der Gästetür, weil Android sie ohne Cookie abruft.
   „In meinen Kalender“ lädt eine `.ics`-Datei mit einer Erinnerung jeden
   Sonntag um 10 Uhr, „Google Kalender“ öffnet dieselbe als Vorlage.
+- **Gast-Link ohne E-Mail** ([`api/_guests.js`](api/_guests.js),
+  [`admin/AdminApp.tsx`](admin/AdminApp.tsx)) – im Admin-Bereich unter „Gäste“
+  macht „Gast-Link ohne E-Mail“ einen Gast ohne Google-Konto
+  (`gast-xxxxxx@gast.retromind`, nur RetroMind und RetroMind Gaming) und zeigt
+  je einen Link für beide Domains. Der Link trägt die signierte Adresse und
+  setzt beim Öffnen das normale Gast-Cookie (`/api/admin?view=guestpass`). Er
+  gilt, solange der Gast auf der Liste steht; „Entfernen“ schaltet ihn ab.
 - **Gemütliche Stube zum Anfassen** – oben auf der Startseite, in allen
   Designs, eine gezeichnete Stube (Couch mit Häkeldecke, Stehlampe,
   dampfender Tee, Holzofen, schlafende Katze, Röhrenfernseher und in der

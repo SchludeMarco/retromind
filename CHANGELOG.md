@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Gast-Link ohne E-Mail** (2026-12-18, PR #PRNUM):
+  Im Admin-Bereich unter „Gäste“ gibt es jetzt den Knopf „Gast-Link ohne
+  E-Mail“. Er macht einen Link, mit dem jemand ohne Google-Konto sofort in
+  RetroMind und RetroMind Gaming kommt, ganz ohne Anmeldung. Der Gast steht als
+  „gast-…@gast.retromind“ auf der Gästeliste; „Link“ zeigt den Link später noch
+  einmal, „Entfernen“ schaltet ihn ab.
+
 - **Zeitsprung-Klänge deutlich lauter, Musik tritt zurück** (2026-12-17, PR #399):
   Beim Wechsel zu Back to the Future und wieder zurück gingen Aufladen, Knall
   und Klang bisher in der Musik unter. Die Effekte sind jetzt gut doppelt so

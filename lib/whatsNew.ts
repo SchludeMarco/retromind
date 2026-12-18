@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Gast-Link ohne E-Mail': {
+    title: 'Guest link without e-mail',
+    text: 'In the admin area under “Guests” there is now a “Guest link without e-mail” button. It makes a link that lets someone without a Google account straight into RetroMind and RetroMind Gaming, no sign-in needed. The guest shows up on the guest list as “gast-…@gast.retromind”; “Link” shows the link again later, “Remove” switches it off.',
+  },
   'Neu: das Jahresrätsel „Welches Jahr ist das?“ und „Heute“ auf einen Blick': {
     title: 'New: the year riddle “Which year is this?” and “Today” at a glance',
     text: 'Under the living room there is a new riddle every day, the same for all guests. You get hints about a year (what happened then, the No. 1 hit, the decade) and five tries. Every miss tells you “later” or “earlier” and reveals one more hint. The quicker you get it, the more points. With your initials you land on today’s table next to the other guests, the flame counts your days in a row, and “Challenge your friends” sends your result without the answer via WhatsApp and the like. At the top of the green “Next” box you now see what is due today: year riddle, Advent door and question of the day to tick off, with “Today: 1 of 3 done”, a progress bar and a red “New” until you have played your first riddle.',
