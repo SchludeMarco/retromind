@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Mehr Platz für den Musikplayer unten': {
+    title: 'More room for the music player at the bottom',
+    text: 'On phones the player at the bottom was indented on both sides, although there is no button on the left any more. Now it uses the full width up to the "?", and the song title gets more than twice the room and is easy to read.',
+  },
   '„The power of your past“ geflüstert beim Start': {
     title: '"The power of your past" whispered at the start',
     text: 'When you press "Go back in time", the metal singer no longer shouts: instead a voice mysteriously whispers "The power of your past" with a light echo. The time machine\'s pull is a little quieter while it does, so you hear every word.',

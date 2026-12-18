@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Mehr Platz für den Musikplayer unten** (2026-12-19, PR #419):
+  Auf dem Handy war der Player unten links und rechts eingerückt, obwohl
+  links gar kein Knopf mehr sitzt. Jetzt nutzt er die ganze Breite bis zum
+  „?“, und der Songtitel ist mehr als doppelt so breit und gut lesbar.
+
 - **„The power of your past“ geflüstert beim Start** (2026-12-19, PR #418):
   Wenn du „Ab in die Vergangenheit“ drückst, ruft nicht mehr der
   Metal-Sänger, sondern eine Stimme flüstert geheimnisvoll mit leichtem Echo

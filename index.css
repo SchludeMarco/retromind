@@ -3763,7 +3763,19 @@ html[data-ticker] .rm-bottom-music {
   height: 3rem;
   box-sizing: border-box;
 }
-@media (max-width: 359px) {
+/* Phones have no floating "Nach oben" (see .rm-back-to-top below), so the
+   music takes the free space on the left and only keeps clear of the "?"
+   on the right (Marco, 2026-12-19: "so eng zusammengedrückt"). */
+@media (max-width: 767px) {
+  .rm-bottom-music {
+    left: 1rem;
+    right: 4.5rem;
+  }
+  .rm-bottom-music .rm-music-mini {
+    max-width: none;
+  }
+}
+@media (max-width: 319px) {
   .rm-bottom-music .rm-music-mini > button:first-child { display: none; }
 }
 
