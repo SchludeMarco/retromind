@@ -205,3 +205,7 @@ gebaut oder ausgeliefert.
   geschnittene Intro und die getrennte Gitarren-Schleife danach (entfernt am
   2026-12-18, ersetzt durch eine einzige Aufnahme, die vom Intro am Stück
   weiterläuft, weil die Schleife wie extra drangehängt wirkte).
+- `FullSongsHint.tsx`: der Spotify-Hinweis „Nur Ausschnitte: für ganze Songs
+  Spotify-App öffnen“ oben in der Mitte (entfernt am 2026-12-18, weil er das
+  RetroMind-Logo verdeckte; der Hinweis steht weiter unten auf dem
+  Willkommens-Bildschirm und im Musik-Panel).

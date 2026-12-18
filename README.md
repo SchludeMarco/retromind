@@ -603,9 +603,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`lib/spotifyConnect.ts`](lib/spotifyConnect.ts)): ganze Songs, die App
   spielt sie, RetroMind steuert Song, Pause, Weiter und Zurück und fragt alle
   2 Sekunden ab, was läuft. Findet sie keine Spotify-App (sie muss offen
-  oder kurz vorher offen gewesen sein), steht oben in der Mitte „Nur
-  Ausschnitte: für ganze Songs Spotify-App öffnen“; ein Tipp öffnet die App,
-  und zurück in RetroMind (oder spätestens nach 15 Sekunden) findet sie
+  oder kurz vorher offen gewesen sein), sagt das der Hinweis unten auf dem
+  Willkommens-Bildschirm und das Musik-Panel („Spotify-App öffnen“; das Logo
+  oben bleibt frei); ein Tipp öffnet die App, und zurück in RetroMind (oder spätestens nach 15 Sekunden) findet sie
   RetroMind von selbst und spielt ganze Songs (ein einmal gefundenes Handy
   merkt sich RetroMind und bittet Spotify bei geschlossener App zuerst, die
   Musik dorthin zu übergeben; auf Android steht dazu der
@@ -712,7 +712,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Tippen), und ist still, wenn der Ton aus ist; lädt die Aufnahme nicht,
   startet die Uhr einfach so.
   Der Spruch ist auch RetroMinds Slogan und steht als Untertitel auf dem
-  Willkommens-Bildschirm und unter dem Logo der Startseite.
+  Willkommens-Bildschirm und unter dem Logo der Startseite. Wenn der Sänger
+  ihn im weiterlaufenden Song ruft, leuchtet der Untertitel gelb auf
+  (`INTRO_SLOGAN_AT`), genau wie der Name beim Ruf „Retro Mind“.
   Beim Druck auf Start ruft derselbe Sänger „The power of your past!“
   (`public/audio/retromind-power.mp3`, 4 Sekunden); währenddessen ist der Sog
   der Zeitmaschine leiser; einen Gong gibt es beim Start nicht mehr, es geht
