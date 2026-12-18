@@ -14,6 +14,7 @@ import './gaming.css';
 // The color tint from blue to orange, shared with the Zeitreise (settings).
 import '../lib/colorTint';
 import { countAppStart } from '../lib/usage';
+import { sayReady } from './lib/embedded';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Could not find root element to mount to');
@@ -25,6 +26,9 @@ ReactDOM.createRoot(root).render(
     <GamingApp />
   </React.StrictMode>
 );
+
+// Inside RetroMind's layer: the jump can land now.
+requestAnimationFrame(() => sayReady());
 
 // Installable as its own app (see public/gaming/manifest.webmanifest). On its
 // own domain the Gaming edition lives at the root, so the root worker

@@ -5,6 +5,7 @@ import { ADVENT_GIFTS, ADVENT_PRIZES, AdventGift, AdventLog, DOOR_ORDER, doorDay
 import { adventDoorOpened, adventHello, useNotifySettings } from '../../lib/push';
 import { ADVENT_DOORS } from '../../lib/advent';
 import { zeitreiseHref } from '../lib/cameFrom';
+import { isEmbedded } from '../lib/embedded';
 
 // The advent calendar (lib/advent.ts, Marco 2026-11-28): 24 doors on a
 // winter night, today's glows, later ones are locked. Behind each door a
@@ -201,6 +202,8 @@ const ZeitreiseDoor: React.FC<{ door: number }> = ({ door }) => {
       <a
         className="px-btn advent-zeitreise-go"
         href={href()}
+        // Inside RetroMind's layer the door opens in RetroMind itself.
+        target={isEmbedded() ? '_top' : undefined}
         onClick={(e) => {
           e.currentTarget.href = href();
         }}

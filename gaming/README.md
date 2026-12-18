@@ -40,6 +40,11 @@ zeigen dürfen.
 
 ### Vor der Tür
 
+- **Teil von RetroMind** – aus RetroMind heraus öffnet sich die Halle wie
+  Back to the Future direkt über RetroMind, mit einem Zeitsprung zurück in
+  die Spielhallen-Jahre; „Zurück zu RetroMind“ springt wieder hinaus, ohne
+  RetroMind neu zu laden (2026-12-19). Allein geöffnet bleibt alles wie
+  bisher.
 - **Eigene Freigabe** – in Omni Admin ist RetroMind Gaming eine eigene App:
   Marco kann Gäste nur für Gaming, nur für die Zeitreise oder für beides
   freischalten (2026-11-27). Wer nicht für Gaming freigeschaltet ist, sieht

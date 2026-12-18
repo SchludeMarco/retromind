@@ -5,7 +5,7 @@ import { CozyRoom, DayTime, dayTime } from './CozyRoom';
 import { WeatherSwitch } from './WeatherSwitch';
 import { useWindowWeather } from '../lib/weather';
 import { eraShort, useRoomEra } from '../lib/roomEra';
-import { gamingHref } from '../lib/gamingLink';
+import { openGaming } from '../lib/gamingLink';
 import { TravelDatePicker } from './TravelDatePicker';
 import { ChildhoodMusicSwitch } from './ChildhoodMusicSwitch';
 
@@ -73,7 +73,7 @@ export const LivingRoom: React.FC<{
             // The stations exist once a journey has begun.
             onPicture: resuming ? () => onOpenStage('exploration') : undefined,
             onBooks: resuming ? () => onOpenStage('book') : undefined,
-            onArcade: () => window.location.assign(gamingHref()),
+            onArcade: () => openGaming(),
             onQuestion,
           }}
         />
