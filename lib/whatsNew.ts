@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Slogan leuchtet genau beim Gesang': {
+    title: 'Slogan lights up right with the singing',
+    text: "In the intro song, \"The power of your past\" no longer lights up a second early, but only when the singer really sings the line.",
+  },
   '„Welcome to“ statt „Willkommen bei“': {
     title: '"Welcome to" in every language',
     text: 'Above the RetroMind logo it now always says "Welcome to", even with the app set to German, to match the English slogan.',

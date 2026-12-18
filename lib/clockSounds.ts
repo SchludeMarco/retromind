@@ -161,12 +161,15 @@ export const INTRO_URL = '/audio/retromind-intro.mp3';
 export const INTRO_NAME_AT = 2.9;
 export const INTRO_NAME_END = 5.0;
 /**
- * When the singer shouts "The power of your past!" as the song plays on after
- * the intro (12.96 s to 17.00 s of the original): the slogan under the name
- * lights up yellow for that moment (Marco, 2026-12-18).
+ * When the singer actually sings "The power of your past!" as the song plays
+ * on after the intro (measured in the recording: voice from about 9.8 s, the
+ * "-st" of "past" ends about 11.9 s; the 12.96 s cut of the original starts
+ * with a bar of guitar before the voice): the slogan under the name lights up
+ * yellow for that moment (Marco, 2026-12-18: "erst, wenn tatsächlich der Text
+ * ausgesprochen wird").
  */
-export const INTRO_SLOGAN_AT = 8.9;
-export const INTRO_SLOGAN_END = 12.9;
+export const INTRO_SLOGAN_AT = 9.8;
+export const INTRO_SLOGAN_END = 11.9;
 /** Where in the recording the loop starts again (18.5 s of the original). */
 const INTRO_LOOP_FROM = 14.44;
 /** How long the jingle plays before the clock starts. */

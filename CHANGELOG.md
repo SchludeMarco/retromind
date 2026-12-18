@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Slogan leuchtet genau beim Gesang** (2026-12-18, PR #PR):
+  „The power of your past“ leuchtet im Intro-Song nicht mehr eine Sekunde zu
+  früh auf, sondern erst, wenn der Sänger die Zeile wirklich singt.
+
 - **„Welcome to“ statt „Willkommen bei“** (2026-12-18, PR #415):
   Über dem RetroMind-Logo steht jetzt immer „Welcome to“, auch wenn die App
   auf Deutsch eingestellt ist, passend zum englischen Slogan.
