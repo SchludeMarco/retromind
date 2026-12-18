@@ -68,6 +68,40 @@ function deny(request, url) {
   });
 }
 
+// A missing or unreachable guest database must never turn a protected app open.
+function serviceUnavailable(request, url) {
+  const headers = { "Cache-Control": "no-store", "Retry-After": "30" };
+  if (url.pathname.startsWith("/api/") || !isPage(request)) {
+    return new Response(JSON.stringify({ error: "guest_access_temporarily_unavailable" }), {
+      status: 503,
+      headers: { ...headers, "Content-Type": "application/json" },
+    });
+  }
+  return new Response(
+    "<!doctype html><html lang=\"de\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Kurzzeitig nicht erreichbar</title><body style=\"font:16px system-ui;max-width:38rem;margin:12vh auto;padding:1.5rem;background:#081525;color:#e8eef8\"><h1>RetroMind ist kurzzeitig nicht erreichbar.</h1><p>Die Zugangsdatenbank kann gerade nicht geprüft werden. Bitte versuche es in wenigen Minuten erneut.</p></body></html>",
+    { status: 503, headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } },
+  );
+}
+
+function denyApp(request, url, edition) {
+  if (url.pathname.startsWith("/api/")) {
+    return new Response(JSON.stringify({ error: "app_access_denied" }), {
+      status: 403,
+      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
+  if (isPage(request)) {
+    return new Response(noAccessPage(edition), {
+      status: 403,
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
+  return new Response("app_access_denied", {
+    status: 403,
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
 // Coming from the other edition with a one-time code (api/admin.js ?view=handoff):
 // the guest gets this domain's cookie and the same address without the code.
 async function takeHandoff(url) {
@@ -91,41 +125,35 @@ async function takeHandoff(url) {
 
 export default async function middleware(request) {
   if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") return next();
-  // Without the database the gate can't work; rather stay open than lock everyone out.
-  if (!guestsConfigured()) return next();
+
   const url = new URL(request.url);
   if (url.searchParams.has(HANDOFF_PARAM)) return takeHandoff(url);
   if (OPEN.some((re) => re.test(url.pathname))) return next();
 
+  // Fail closed: without a configured guest store, protected routes return 503.
+  if (!guestsConfigured()) return serviceUnavailable(request, url);
+
   const guest = await readCookie(request.headers.get("cookie"));
   if (!guest) return deny(request, url);
-  // Invited to some of Marco's apps, but not to this edition (Omni Admin;
-  // RetroMind and RetroMind Gaming are separate apps there): the cookie
-  // stays, so the door can still hand out passes for the other apps.
+
+  // Check membership and app entitlement for pages AND API requests. This also
+  // makes removals and changed app permissions effective on the next request.
   const edition = editionAppId(url.hostname, url.pathname);
-  if (isPage(request)) {
-    let allowed = true;
-    try {
-      allowed = await mayUseApp(guest.email, edition);
-    } catch {
-      // Database hiccup: let the guest in, the next page view checks again.
-    }
-    if (!allowed) {
-      return new Response(noAccessPage(edition), {
-        status: 403,
-        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
-      });
-    }
+  let active;
+  let allowed;
+  try {
+    active = await isGuest(guest.email);
+    if (!active) return deny(request, url);
+    allowed = await mayUseApp(guest.email, edition);
+  } catch {
+    // A Redis/network error is not proof of authorization: fail closed.
+    return serviceUnavailable(request, url);
   }
-  if (guest.age > RECHECK_AFTER && isPage(request)) {
-    let still = true;
-    try {
-      still = await isGuest(guest.email);
-    } catch {
-      // Database hiccup: let the guest in, the next page view checks again.
-      return next();
-    }
-    if (!still) return deny(request, url);
+
+  if (!allowed) return denyApp(request, url, edition);
+
+  // Refresh the signed cookie only after a successful live authorization check.
+  if (guest.age > RECHECK_AFTER) {
     return next({ headers: { "Set-Cookie": await makeCookie(guest.email) } });
   }
   return next();

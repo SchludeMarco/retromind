@@ -283,14 +283,19 @@ async function guestPass(req, res) {
 }
 
 async function passLinks(email) {
-  const code = encodeURIComponent(await makePassCode(email));
+  // Each destination gets its own code because every guest link is single-use.
+  const [mainCode, gamingCode, futureCode] = await Promise.all([
+    makePassCode(email),
+    makePassCode(email),
+    makePassCode(email),
+  ]);
   return {
     email,
-    retromind: `${HANDOFF_ORIGINS[0]}/api/admin?view=guestpass&code=${code}`,
-    gaming: `${HANDOFF_ORIGINS[1]}/api/admin?view=guestpass&code=${code}`,
+    retromind: `${HANDOFF_ORIGINS[0]}/api/admin?view=guestpass&code=${encodeURIComponent(mainCode)}`,
+    gaming: `${HANDOFF_ORIGINS[1]}/api/admin?view=guestpass&code=${encodeURIComponent(gamingCode)}`,
     // Back to the Future is its own app: the link sets the guest cookie here
     // and goes on through the normal pass for Marco's other apps (appPass).
-    future: `${HANDOFF_ORIGINS[0]}/api/admin?view=guestpass&code=${code}&next=${encodeURIComponent(
+    future: `${HANDOFF_ORIGINS[0]}/api/admin?view=guestpass&code=${encodeURIComponent(futureCode)}&next=${encodeURIComponent(
       `/api/admin?view=pass&to=${encodeURIComponent("https://retromind-back-to-the-future.vercel.app/")}`,
     )}`,
   };
