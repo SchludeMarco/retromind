@@ -270,11 +270,11 @@ export function appSecretOk(given, app) {
 
 // ---- Gast-Link ohne E-Mail (Marco, 2026-12-18: "Gastzugang ohne Mail")
 // For a guest without a Google account Marco makes a link in the admin area.
-// The guest gets a made-up address (gast-xxxxxx@gast.retromind) on the guest
-// list, limited to RetroMind and RetroMind Gaming. The link carries that
-// address signed with the server secret; opening it sets the normal guest
-// cookie. It works as long as the address is on the list, so removing the
-// guest in the admin area switches the link off (within a day for open devices).
+// The guest gets a made-up address (gast-<random>@gast.retromind) on the guest
+// list, limited to the configured apps. Each generated link has a separate
+// random, single-use Redis code with a seven-day expiry. Opening it consumes
+// the code and sets the normal guest cookie; removing the guest also blocks
+// later protected requests through the middleware's live membership check.
 
 export const PASS_DOMAIN = "gast.retromind";
 export const PASS_APPS = ["retromind", "retromind-gaming", "back-to-the-future"];
