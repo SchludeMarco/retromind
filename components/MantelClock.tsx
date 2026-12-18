@@ -35,6 +35,8 @@ const ticks = Array.from({ length: 60 }, (_, i) => {
 // hand jumps on every second, so anyone can see it running (Marco,
 // 2026-10-19: "die Uhr läuft noch immer nicht"; the slow drift it had before
 // read as standing still).
+// `running` false holds the hands still (the welcome screen's intro jingle
+// plays first, then the clock starts: Marco, 2026-12-18).
 // `rewinding` makes the hands race backwards (the time machine at work, see
 // .mc-rewinding in index.css).
 // `lightning` adds the reflections of the welcome screen's lightning (Marco,
@@ -62,16 +64,28 @@ function handAngles(d: Date): [number, number, number] {
 }
 
 export const MantelClock = React.memo(
-  ({ className, rewinding = false, lightning = false }: { className?: string; rewinding?: boolean; lightning?: boolean }) => {
+  ({
+    className,
+    rewinding = false,
+    lightning = false,
+    running = true,
+  }: {
+    className?: string;
+    rewinding?: boolean;
+    lightning?: boolean;
+    running?: boolean;
+  }) => {
     const hands = useRef<(SVGLineElement | null)[]>([]);
     const [h0, m0, s0] = handAngles(new Date());
 
     // Move the hands on every full second.
     useEffect(() => {
+      if (!running) return;
       let interval = 0;
       const set = () => {
         handAngles(new Date()).forEach((deg, i) => hands.current[i]?.setAttribute('transform', `rotate(${deg})`));
       };
+      set();
       const timeout = window.setTimeout(() => {
         set();
         interval = window.setInterval(set, 1000);
@@ -80,7 +94,7 @@ export const MantelClock = React.memo(
         clearTimeout(timeout);
         clearInterval(interval);
       };
-    }, []);
+    }, [running]);
 
     return (
       <div aria-hidden="true" className={`mc-clock ${className ?? ''}${rewinding ? ' mc-rewinding' : ''}`}>

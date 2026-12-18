@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Metal-Intro, dann läuft die Uhr': {
+    title: 'Metal intro, then the clock starts',
+    text: "The time travel welcome screen now opens with its own five-second 80s metal intro: a crash, a galloping guitar riff with double kicks, a screaming lead guitar playing the hook, a snare roll into the finale and a big final chord with a high guitar scream. Then the mantel clock starts ticking, and only then do its hands start to move. The intro plays once per visit as soon as the browser allows sound (otherwise after the first tap) and stays silent with sound off.",
+  },
   'Jahresrätsel passt wieder aufs Handy': {
     title: 'Year riddle fits on your phone again',
     text: 'On narrow phones the year riddle was wider than the screen, so jumping to it made the page look too big and cut off on the left. The year display and the −10/−1/+1/+10 buttons now shrink to fit, text and spacing are a bit more compact on small screens, and the page no longer slides sideways.',

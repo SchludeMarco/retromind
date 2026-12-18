@@ -86,7 +86,7 @@ function foldTail(ctx: Offline, buf: AudioBuffer, loopLength: number): AudioBuff
   return normalize(looped);
 }
 
-function normalize(buf: AudioBuffer): AudioBuffer {
+export function normalize(buf: AudioBuffer): AudioBuffer {
   let peak = 0;
   for (let ch = 0; ch < buf.numberOfChannels; ch++) {
     const d = buf.getChannelData(ch);
@@ -102,8 +102,12 @@ function normalize(buf: AudioBuffer): AudioBuffer {
   return buf;
 }
 
-/** The instruments and the mixing desk inside an offline render. */
-class Band {
+/**
+ * The instruments and the mixing desk inside an offline render. `step` is
+ * the length of a 16th note (the hall's 160 BPM by default; the Zeitreise's
+ * intro jingle plays it at the clock's 120).
+ */
+export class Band {
   private mix: GainNode;
   private reverb: GainNode;
   private amps: { input: GainNode; detune: number; delay: number }[];
@@ -112,7 +116,10 @@ class Band {
   private drums: GainNode;
   private noise: AudioBuffer;
 
-  constructor(private ctx: Offline) {
+  constructor(
+    private ctx: Offline,
+    private step = STEP
+  ) {
     // Mix bus: a little low cut (phone speakers play nothing down there and
     // it would only push the limiter), then a compressor that glues the band.
     this.mix = ctx.createGain();
@@ -207,7 +214,7 @@ class Band {
     if (lead) {
       // A slap-back echo behind the solo.
       const echo = ctx.createDelay(1);
-      echo.delayTime.value = STEP * 3;
+      echo.delayTime.value = this.step * 3;
       const feedback = ctx.createGain();
       feedback.gain.value = 0.3;
       const echoLevel = ctx.createGain();
@@ -255,10 +262,10 @@ class Band {
   rhythm(pattern: string[], i: number, t: number) {
     const n = pattern[i];
     if (n === '-' || n === '=') return;
-    if (n === 'm') return this.chord('E2', t, STEP * 0.85, true);
+    if (n === 'm') return this.chord('E2', t, this.step * 0.85, true);
     let len = 1;
     while (pattern[i + len] === '=') len++;
-    this.chord(n, t, STEP * len - 0.012, false);
+    this.chord(n, t, this.step * len - 0.012, false);
   }
 
   /** A power chord (root, fifth, octave) on both guitars, plus the bass note. */
@@ -322,7 +329,7 @@ class Band {
     if (n === '-' || n === '=') return;
     let len = 1;
     while (pattern[i + len] === '=') len++;
-    const dur = STEP * len - 0.01;
+    const dur = this.step * len - 0.01;
     const f = noteFreq(n);
     const ctx = this.ctx;
     const env = ctx.createGain();

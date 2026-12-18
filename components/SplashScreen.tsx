@@ -279,6 +279,9 @@ export const SplashScreen: React.FC<{
   // After the tap that unlocks sound, a short note pulses with every tick, so
   // the tap gets a visible answer even on a phone set to silent.
   const [heard, setHeard] = useState(false);
+  // The intro jingle plays first, then the clock starts (Marco, 2026-12-18):
+  // 'waiting' until sound may play, 'intro' while the jingle plays.
+  const [clock, setClock] = useState<'waiting' | 'intro' | 'running'>('waiting');
   const [beat, setBeat] = useState(0);
   const wasWaiting = useRef(false);
   const heardRef = useRef(false);
@@ -310,9 +313,10 @@ export const SplashScreen: React.FC<{
 
   useEffect(() => {
     if (struck) return;
+    let introPlayed = false;
     return startTicking(
       (waiting) => {
-        if (wasWaiting.current && !waiting) {
+        if (wasWaiting.current && !waiting && !introPlayed) {
           heardRef.current = true;
           setHeard(true);
         }
@@ -320,6 +324,15 @@ export const SplashScreen: React.FC<{
         setWaitingForTouch(waiting);
       },
       () => { if (heardRef.current) setBeat((b) => b + 1); },
+      (state) => {
+        setClock(state);
+        if (state === 'intro') introPlayed = true;
+        // The jingle is over and the clock starts: say so with the ticks.
+        else if (introPlayed) {
+          heardRef.current = true;
+          setHeard(true);
+        }
+      },
     );
   }, [struck]);
 
@@ -398,7 +411,7 @@ export const SplashScreen: React.FC<{
           sollte die Uhr nicht verdecken!"). */}
       <div className="splash-clock-slot" aria-hidden="true">
         <div className="mantel-clock-wrapper pointer-events-none">
-          <MantelClock className="w-full h-full" rewinding={stage === 'warp'} lightning />
+          <MantelClock className="w-full h-full" rewinding={stage === 'warp'} running={clock === 'running' || struck} lightning />
         </div>
       </div>
       <div className="splash-start-row relative">
@@ -422,16 +435,18 @@ export const SplashScreen: React.FC<{
       <p
         aria-live="polite"
         className={`relative mt-3 text-sm text-[#c9ab78]/80 transition-opacity duration-500 ${
-          (waitingForTouch || heard) && !muted && !struck ? 'opacity-100' : 'opacity-0'
+          (waitingForTouch || heard || clock === 'intro') && !muted && !struck ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        {heard ? (
+        {clock === 'intro' ? (
+          tr('♪ RetroMind … the clock starts in a moment.', '♪ RetroMind … gleich läuft die Uhr.')
+        ) : heard ? (
           <>
             <span key={beat} aria-hidden="true" className="inline-block animate-[tickPulse_0.3s_ease-out]">🔊</span>{' '}
             {tr('Tick, tock … the clock is running. No sound? Turn your volume up.', 'Tick, tack … die Uhr läuft. Nichts zu hören? Stell den Ton lauter.')}
           </>
         ) : (
-          tr('🔊 Tap anywhere on the screen to hear the clock tick.', '🔊 Tippe irgendwo auf den Bildschirm, um die Uhr ticken zu hören.')
+          tr('🔊 Tap anywhere on the screen to start the clock.', '🔊 Tippe irgendwo auf den Bildschirm, um die Uhr zu starten.')
         )}
       </p>
       <div className="relative mt-2 flex flex-col items-center gap-1 max-w-xs">

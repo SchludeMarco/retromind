@@ -136,15 +136,104 @@ export function playBeat(c: BaseAudioContext, high: boolean, dest: AudioNode = c
   });
 }
 
+// --- The intro jingle (Marco, 2026-12-18: "Bei RetroMind fehlt noch eine
+// Intro Melodie, die hängen bleibt! Und danach fängt die Uhr an!", then "der
+// soll schon reinhauen, so ein bisschen metalmäßig") ---
+//
+// Five seconds of 80s heavy metal at the clock's pace, played once per visit
+// as soon as the page may sound; the clock starts ticking where it ends,
+// while its last chord still rings. It is a recording
+// (public/audio/retromind-intro.mp3, made by lib/introJingleStudio.ts with
+// the Gaming hall's band), because a phone cannot synthesize distorted
+// guitars that sound like anything. It starts at half its level and swells
+// up over the first moment instead of hitting at full blast
+// (lib/startupFade's idea, but quick: the jingle is short).
+
+export const INTRO_URL = '/audio/retromind-intro.mp3';
+/** How long the jingle plays before the clock starts. */
+export const INTRO_SECONDS = 5;
+const INTRO_GAIN = 0.9;
+const INTRO_RISE_SECONDS = 0.6;
+// The recording is only waited for this long; if it is not there by then,
+// the clock simply starts.
+const INTRO_WAIT_MS = 4000;
+
+let introLoad: Promise<AudioBuffer | null> | null = null;
+function loadIntro(c: AudioContext): Promise<AudioBuffer | null> {
+  if (!introLoad) {
+    introLoad = fetch(INTRO_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error(`${res.status}`);
+        return res.arrayBuffer();
+      })
+      .then((data) => new Promise<AudioBuffer>((resolve, reject) => c.decodeAudioData(data, resolve, reject)))
+      .catch((e) => {
+        console.warn('[RetroMind] Intro-Jingle konnte nicht geladen werden', e);
+        introLoad = null;
+        return null;
+      });
+  }
+  return introLoad;
+}
+
+// The jingle plays once per page load (the welcome screen comes back from
+// the settings, then the clock simply ticks again).
+let introPlayed = false;
+
+function playIntro(c: AudioContext, buffer: AudioBuffer): () => void {
+  const at = c.currentTime + 0.03;
+  const master = c.createGain();
+  master.gain.setValueAtTime(INTRO_GAIN * 0.5, at);
+  master.gain.linearRampToValueAtTime(INTRO_GAIN, at + INTRO_RISE_SECONDS);
+  master.connect(c.destination);
+  const src = c.createBufferSource();
+  src.buffer = buffer;
+  src.connect(master);
+  src.start(at);
+  const fade = () => {
+    const t = c.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value, t);
+    master.gain.linearRampToValueAtTime(0, t + 0.15);
+  };
+  const unsubscribe = subscribeMuted(() => isMuted() && fade());
+  src.onended = () => {
+    unsubscribe();
+    master.disconnect();
+  };
+  return () => {
+    fade();
+    unsubscribe();
+    window.setTimeout(() => {
+      try {
+        src.stop();
+      } catch {
+        /* already over */
+      }
+    }, 200);
+  };
+}
+
 /**
- * Starts the clock's tick-tock. onWaiting(true) means the browser still
- * holds sound back until the first touch; onWaiting(false) once it plays.
- * onBeat fires with every audible tick, so the screen can show it too.
- * Returns the function that stops the clock.
+ * Starts the clock. As soon as the page may sound, the intro jingle plays
+ * first (once per visit) and the clock starts ticking where it ends; with
+ * sound off, or without Web Audio, the clock starts at once.
+ * onWaiting(true) means the browser still holds sound back until the first
+ * touch; onWaiting(false) once it plays. onBeat fires with every audible
+ * tick, so the screen can show it too. onClock reports 'intro' while the
+ * jingle plays and 'running' once the clock runs, so the screen can start
+ * its hands. Returns the function that stops the clock (and the jingle).
  */
-export function startTicking(onWaiting: (waiting: boolean) => void, onBeat?: () => void): () => void {
+export function startTicking(
+  onWaiting: (waiting: boolean) => void,
+  onBeat?: () => void,
+  onClock?: (state: 'intro' | 'running') => void,
+): () => void {
   const c = audioContext();
-  if (!c) return () => {};
+  if (!c) {
+    onClock?.('running');
+    return () => {};
+  }
 
   let high = true;
   const beat = () => {
@@ -153,19 +242,54 @@ export function startTicking(onWaiting: (waiting: boolean) => void, onBeat?: () 
     high = !high;
     onBeat?.();
   };
-  const timer = window.setInterval(beat, BEAT_MS);
+
+  let timer = 0;
+  let introTimer = 0;
+  let stopIntro: (() => void) | null = null;
+  let clockOn = false;
+  const startClock = () => {
+    if (clockOn) return;
+    clockOn = true;
+    stopIntro = null;
+    onClock?.('running');
+    beat();
+    timer = window.setInterval(beat, BEAT_MS);
+  };
+  // The page sounds now: the jingle first, then the clock.
+  let stopped = false;
+  let beginning = false;
+  const begin = () => {
+    if (clockOn || beginning) return;
+    if (introPlayed || isMuted()) return startClock();
+    beginning = true;
+    const giveUp = window.setTimeout(startClock, INTRO_WAIT_MS);
+    loadIntro(c).then((buffer) => {
+      window.clearTimeout(giveUp);
+      if (stopped || clockOn) return;
+      if (!buffer || isMuted() || introPlayed) return startClock();
+      introPlayed = true;
+      onClock?.('intro');
+      stopIntro = playIntro(c, buffer);
+      introTimer = window.setTimeout(startClock, INTRO_SECONDS * 1000);
+    });
+  };
+  // Fetch the recording right away, so it is ready by the first tap.
+  if (!introPlayed) loadIntro(c);
+  // With sound off there is nothing to wait for: the clock runs (silently).
+  if (isMuted()) startClock();
 
   let wasRunning = c.state === 'running';
   const report = () => {
     const running = c.state === 'running';
-    // Unlocked just now by a tap: tick at once so the tap gets an answer.
-    if (running && !wasRunning) beat();
+    // Unlocked just now by a tap: the jingle (or the clock) answers at once.
+    if (running && !wasRunning) begin();
     wasRunning = running;
     onWaiting(!running);
   };
   c.addEventListener('statechange', report);
   c.resume().catch(() => {}).finally(report);
   report();
+  if (c.state === 'running') begin();
 
   const unlock = () => {
     c.resume().catch(() => {});
@@ -174,7 +298,10 @@ export function startTicking(onWaiting: (waiting: boolean) => void, onBeat?: () 
   events.forEach((e) => window.addEventListener(e, unlock, { capture: true }));
 
   return () => {
+    stopped = true;
     window.clearInterval(timer);
+    window.clearTimeout(introTimer);
+    stopIntro?.();
     c.removeEventListener('statechange', report);
     events.forEach((e) => window.removeEventListener(e, unlock, { capture: true }));
   };
