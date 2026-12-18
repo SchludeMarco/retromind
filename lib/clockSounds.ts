@@ -140,19 +140,20 @@ export function playBeat(c: BaseAudioContext, high: boolean, dest: AudioNode = c
 // Intro Melodie, die hängen bleibt! Und danach fängt die Uhr an!", then "der
 // soll schon reinhauen, so ein bisschen metalmäßig") ---
 //
-// Marco's own metal jingle (made with Google Flow Music, 2026-12-18): a soft
-// opening, then the band kicks in and a male metal singer shouts "Retro
-// Mind – The power of your past!"; cut down to its first eight seconds,
-// right before the guitars start the next part. Played once per visit as
-// soon as the page may sound; the clock starts ticking where it ends.
+// Marco's own metal jingle (made with Google Flow Music, 2026-12-18): the
+// band kicks in at once and a male metal singer shouts "Retro Mind – The
+// power of your past!"; cut to 6.2 seconds of the original (4.06 s to
+// 10.30 s, from the band's first hit to the pause after the shout), so the
+// call comes right away. Played once per visit as soon as the page may
+// sound; the clock starts ticking where it ends.
 // (The first version, five seconds played by the Gaming hall's studio band,
 // is in _removed_content.)
 
 export const INTRO_URL = '/audio/retromind-intro.mp3';
 /** How long the jingle plays before the clock starts. */
-export const INTRO_SECONDS = 8.1;
+export const INTRO_SECONDS = 6.3;
 const INTRO_GAIN = 0.9;
-// The recording opens softly on its own; this only takes the edge off.
+// Takes the edge off the first hit.
 const INTRO_RISE_SECONDS = 0.6;
 // The recording is only waited for this long; if it is not there by then,
 // the clock simply starts.

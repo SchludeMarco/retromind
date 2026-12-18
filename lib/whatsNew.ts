@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Intro kürzer, Spruch ganz': {
+    title: 'Shorter intro, the whole shout',
+    text: "The intro with the singer now starts right with the band (the soft opening is gone) and only ends after the whole shout \"RetroMind – The power of your past!\"; before, it broke off after \"Retro\". After about six seconds the mantel clock starts ticking.",
+  },
   'Neues Intro mit Sänger': {
     title: 'New intro with a singer',
     text: "The welcome screen's intro is now Marco's own metal jingle: it starts softly, then the band kicks in and a metal singer shouts \"RetroMind – The power of your past!\". After about eight seconds it ends and the mantel clock starts ticking.",
