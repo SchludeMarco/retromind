@@ -184,11 +184,17 @@ const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 // "The power of your past!" (Marco, 2026-12-18: "bei 13 bis 15 Sekunden kommt
 // the power of your past und das sollte kommen, wenn man die Zeitreise
 // startet"): the singer's second shout from the same Flow Music jingle
-// (12.96 s to 15.22 s of the original), played when the start button is
-// pressed. At 2.3 seconds it lasts exactly as long as the pull into the time
-// machine (WARP_SECONDS), so it ends as the gong strikes.
+// (12.96 s to 17.00 s of the original, the whole line; the first cut ended
+// after "The power"), played when the welcome screen's start button is
+// pressed. While he shouts, the time machine's pull is turned well down and
+// the gong waits until he is done, so every word comes through ("vor
+// lauter hört man nur the power").
 export const POWER_URL = '/audio/retromind-power.mp3';
-const POWER_GAIN = 0.9;
+const POWER_GAIN = 1;
+/** How long the shout lasts; the gong strikes after it. */
+export const POWER_SECONDS = 4.05;
+// How loud the pull stays under the shout.
+const WARP_UNDER_SHOUT = 0.3;
 
 function playPowerShout(c: AudioContext) {
   loadRecording(c, POWER_URL).then((buffer) => {
@@ -555,14 +561,15 @@ export function buildWarp(c: BaseAudioContext, dest: AudioNode): GainNode {
 }
 
 /**
- * The start button's sound: the singer shouts "The power of your past!"
- * while the time machine pulls you in, and the gong strikes as you arrive
- * (after WARP_SECONDS). The welcome screen's bus may
+ * The time machine's sound: it pulls you in, and the gong strikes as you
+ * arrive (after WARP_SECONDS). With `shout` (the welcome screen's start
+ * button) the singer shouts "The power of your past!" over a quieter pull,
+ * and the gong strikes once he is done (POWER_SECONDS). The welcome screen's bus may
  * still be rising from silence (lib/startupFade) when someone presses start
  * early; the pull lifts it to at least a gentle level, since this sound is
  * one the visitor asked for, and it still swells up from quiet.
  */
-export function playWarp() {
+export function playWarp({ shout = false }: { shout?: boolean } = {}) {
   // The robot voice announces the year after the journey (lib/robotVoice);
   // phones only let it speak if speech was started inside this press.
   unlockSpeech();
@@ -580,8 +587,9 @@ export function playWarp() {
       bus.gain.linearRampToValueAtTime(1, now + 6);
     }
   }
-  playPowerShout(c);
+  if (shout) playPowerShout(c);
   const master = buildWarp(c, bus ?? c.destination);
+  if (shout) master.gain.value = WARP_UNDER_SHOUT;
   const unsubscribe = subscribeMuted(() => {
     if (!isMuted()) return;
     const t = c.currentTime;
@@ -593,7 +601,7 @@ export function playWarp() {
     unsubscribe();
     master.disconnect();
   }, (WARP_SECONDS + 1) * 1000);
-  window.setTimeout(playGong, WARP_SECONDS * 1000);
+  window.setTimeout(playGong, (shout ? POWER_SECONDS : WARP_SECONDS) * 1000);
 }
 
 /**
