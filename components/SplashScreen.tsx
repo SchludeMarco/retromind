@@ -14,7 +14,7 @@ import { beginSpotifyLogin } from '../lib/spotifyAuth';
 
 // After the start button the time machine pulls you in (Marco, 2026-10-14):
 // everything spirals into the clock's face while rings rush towards its
-// centre (WARP_MS), a bright light swallows the screen as the gong strikes
+// centre (WARP_MS), a bright light swallows the screen
 // (FLASH_MS), and the light opens from the middle like an iris onto what
 // lies on the other side, the time machine's ticket or the living room
 // (IRIS_MS). The sound to it is lib/clockSounds playWarp.

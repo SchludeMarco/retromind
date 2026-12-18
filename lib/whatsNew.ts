@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Kein Gong mehr beim Start': {
+    title: 'No more gong at the start',
+    text: "After \"Go back in time\" it now goes straight from the metal shout into the Stube's music, without the gong in between. Switching the decade still strikes it.",
+  },
   'Metal statt Tick-Tack': {
     title: 'Metal instead of tick-tock',
     text: "After the intro, the welcome screen now keeps the metal playing instead of the mantel clock's ticking: the guitars from Marco's jingle (after the singing), as a seamless loop of about half a minute. The clock's hands keep running, only the ticking is gone. When you press start, the music stops and the singer shouts \"The power of your past!\".",
