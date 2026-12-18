@@ -444,7 +444,7 @@ export const SplashScreen: React.FC<{
         ) : heard ? (
           <>
             <span key={beat} aria-hidden="true" className="inline-block animate-[tickPulse_0.3s_ease-out]">🔊</span>{' '}
-            {tr('Tick, tock … the clock is running. No sound? Turn your volume up.', 'Tick, tack … die Uhr läuft. Nichts zu hören? Stell den Ton lauter.')}
+            {tr('🤘 RetroMind is rocking … the clock is running. No sound? Turn your volume up.', '🤘 RetroMind rockt … die Uhr läuft. Nichts zu hören? Stell den Ton lauter.')}
           </>
         ) : (
           tr('🔊 Tap anywhere on the screen to start the clock.', '🔊 Tippe irgendwo auf den Bildschirm, um die Uhr zu starten.')

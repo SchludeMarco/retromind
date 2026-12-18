@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Metal statt Tick-Tack** (2026-12-18, PR #410):
+  Nach dem Intro läuft auf dem Willkommens-Bildschirm jetzt das Metal weiter
+  statt des Tickens der Kaminuhr: die Gitarren aus Marcos Jingle (ab dem Ende
+  des Gesangs), als nahtlose Schleife von gut einer halben Minute. Die Zeiger
+  der Uhr laufen weiter, nur ihr Ticken ist weg. Beim Druck auf Start
+  verstummt die Musik, und der Sänger ruft „The power of your past!“.
+
 - **Der ganze Ruf beim Start** (2026-12-18, PR #409):
   Beim Druck auf „Ab in die Vergangenheit“ ruft der Sänger jetzt den ganzen
   Satz „The power of your past!“ (vorher war nach „The power“ Schluss).

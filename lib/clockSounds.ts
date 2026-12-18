@@ -189,6 +189,60 @@ const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 // pressed. While he shouts, the time machine's pull is turned well down and
 // the gong waits until he is done, so every word comes through ("vor
 // lauter hört man nur the power").
+// After the intro the metal simply keeps playing instead of the clock's
+// tick-tock (Marco, 2026-12-18: "das Metal-Geschrubbe sollte einfach bleiben
+// und nicht das Tick-Tack"): the guitars from second 17 to the end of the
+// same Flow Music track (after the singer is done), about 33 seconds, looped
+// with a 1.5-second crossfade baked into the file. The clock's hands still
+// run; only its sound is gone. Falls back to the ticking if the recording
+// cannot load.
+export const LOOP_URL = '/audio/retromind-metal-loop.mp3';
+const LOOP_GAIN = 0.7;
+
+/** Starts the metal loop; returns the function that fades it out and stops it. */
+function playMetalLoop(c: AudioContext, buffer: AudioBuffer): () => void {
+  // An MP3 starts and ends with a few milliseconds of encoder silence, which
+  // would click at every turn of the loop: loop only the part with sound.
+  const data = buffer.getChannelData(0);
+  const quiet = (i: number) => Math.abs(data[i]) < 1e-4;
+  let first = 0;
+  while (first < Math.min(data.length, 8192) && quiet(first)) first++;
+  let last = data.length - 1;
+  while (last > data.length - 8192 && quiet(last)) last--;
+  const master = c.createGain();
+  const at = c.currentTime + 0.02;
+  const target = isMuted() ? 0 : LOOP_GAIN;
+  master.gain.setValueAtTime(0, at);
+  master.gain.linearRampToValueAtTime(target, at + 0.3);
+  master.connect(c.destination);
+  const src = c.createBufferSource();
+  src.buffer = buffer;
+  src.loop = true;
+  src.loopStart = first / buffer.sampleRate;
+  src.loopEnd = (last + 1) / buffer.sampleRate;
+  src.connect(master);
+  src.start(at, src.loopStart);
+  const ramp = (to: number, secs: number) => {
+    const t = c.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value, t);
+    master.gain.linearRampToValueAtTime(to, t + secs);
+  };
+  const unsubscribe = subscribeMuted(() => ramp(isMuted() ? 0 : LOOP_GAIN, isMuted() ? 0.15 : 0.5));
+  return () => {
+    unsubscribe();
+    ramp(0, 0.3);
+    window.setTimeout(() => {
+      try {
+        src.stop();
+      } catch {
+        /* already over */
+      }
+      master.disconnect();
+    }, 400);
+  };
+}
+
 export const POWER_URL = '/audio/retromind-power.mp3';
 const POWER_GAIN = 1;
 /** How long the shout lasts; the gong strikes after it. */
@@ -291,13 +345,22 @@ export function startTicking(
   let introTimer = 0;
   let stopIntro: (() => void) | null = null;
   let clockOn = false;
+  let stopLoop: (() => void) | null = null;
   const startClock = () => {
     if (clockOn) return;
     clockOn = true;
     stopIntro = null;
     onClock?.('running');
-    beat();
-    timer = window.setInterval(beat, BEAT_MS);
+    // The metal keeps playing; the ticking only if it cannot.
+    loadRecording(c, LOOP_URL).then((buffer) => {
+      if (stopped) return;
+      if (buffer) {
+        stopLoop = playMetalLoop(c, buffer);
+        return;
+      }
+      beat();
+      timer = window.setInterval(beat, BEAT_MS);
+    });
   };
   // The page sounds now: the jingle first, then the clock.
   let stopped = false;
@@ -320,6 +383,7 @@ export function startTicking(
   // Fetch the recordings right away, so they are ready by the first tap.
   if (!introPlayed) loadIntro(c);
   loadRecording(c, POWER_URL);
+  loadRecording(c, LOOP_URL);
   // With sound off there is nothing to wait for: the clock runs (silently).
   if (isMuted()) startClock();
 
@@ -347,6 +411,7 @@ export function startTicking(
     window.clearInterval(timer);
     window.clearTimeout(introTimer);
     stopIntro?.();
+    stopLoop?.();
     c.removeEventListener('statechange', report);
     events.forEach((e) => window.removeEventListener(e, unlock, { capture: true }));
   };
