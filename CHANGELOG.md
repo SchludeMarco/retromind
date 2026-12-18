@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Jahresrätsel passt wieder aufs Handy** (2026-12-18, PR #PRNR):
+- **Jahresrätsel passt wieder aufs Handy** (2026-12-18, PR #403):
   Auf schmalen Handys war das Jahresrätsel breiter als der Bildschirm, beim
   Hineinspringen wirkte die Seite deshalb zu groß und links abgeschnitten.
   Die Jahresanzeige und die Knöpfe −10/−1/+1/+10 schrumpfen jetzt mit, Schrift
