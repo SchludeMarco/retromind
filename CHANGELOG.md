@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **„The power of your past“ geflüstert beim Start** (2026-12-19, PR #PRNUM):
+- **„The power of your past“ geflüstert beim Start** (2026-12-19, PR #418):
   Wenn du „Ab in die Vergangenheit“ drückst, ruft nicht mehr der
   Metal-Sänger, sondern eine Stimme flüstert geheimnisvoll mit leichtem Echo
   „The power of your past“. Der Sog der Zeitmaschine ist dabei noch etwas
