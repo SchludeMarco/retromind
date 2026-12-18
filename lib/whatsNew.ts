@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Jahreszähler springt beim Sprung nicht mehr zurück': {
+    title: 'The year counter no longer jumps back during the jump',
+    text: 'When switching to Gaming (and to Back to the Future), the year counted to its target – 1982 or 30 years into the future – but briefly jumped back to the current year at the moment of arrival. Now the target year stays until the app is there.',
+  },
   'Musik blendet aus, wenn du zu Gaming wechselst': {
     title: 'Music fades out when you switch to Gaming',
     text: 'When you jump into the arcade, RetroMind\'s music slowly gets quieter and then stops, so it doesn\'t play into the hall. When you jump back to RetroMind it gently fades back in after the landing (if it was playing before). The music bar no longer shows under Gaming.',

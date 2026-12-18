@@ -547,6 +547,13 @@ export const TimetravelPortal: React.FC<{
       raf = requestAnimationFrame(tick);
       return () => cancelAnimationFrame(raf);
     }
+    // Arrived: the counter stays on the target year while the flash fades
+    // (it used to jump back to today at that moment, Marco 2026-12-19:
+    // "2026 bis 1980 irgendwas und dann auf einmal wieder 2026").
+    if (phase === 'open' && !calm) {
+      setYear(thisYear + JUMP_YEARS);
+      return;
+    }
     if (phase !== 'opening' || calm) {
       setYear(thisYear);
       return;
@@ -563,7 +570,7 @@ export const TimetravelPortal: React.FC<{
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [phase, calm, thisYear]);
+  }, [phase, calm, thisYear, JUMP_YEARS]);
 
   // Reveal once Timetravel (or whatever answered) is there and the tunnel has had its moment.
   useEffect(() => {
