@@ -209,3 +209,6 @@ gebaut oder ausgeliefert.
   Spotify-App öffnen“ oben in der Mitte (entfernt am 2026-12-18, weil er das
   RetroMind-Logo verdeckte; der Hinweis steht weiter unten auf dem
   Willkommens-Bildschirm und im Musik-Panel).
+- `retromind-power.mp3`: der Ruf „The power of your past!“ des Metal-Sängers
+  beim Druck auf Start (entfernt am 2026-12-19, ersetzt durch Marcos
+  geflüstertes „The power of your past“ aus Google Flow Music).

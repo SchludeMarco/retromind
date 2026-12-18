@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  '„The power of your past“ geflüstert beim Start': {
+    title: '"The power of your past" whispered at the start',
+    text: 'When you press "Go back in time", the metal singer no longer shouts: instead a voice mysteriously whispers "The power of your past" with a light echo. The time machine\'s pull is a little quieter while it does, so you hear every word.',
+  },
   'Intro so laut wie die Musik danach': {
     title: 'Intro as loud as the music after it',
     text: 'The metal jingle at the start and the shout "The power of your past!" are a bit louder (about 3.5 dB), so the music after the start no longer kicks in clearly louder than the intro.',

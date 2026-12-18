@@ -717,8 +717,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Willkommens-Bildschirm und unter dem Logo der Startseite. Wenn der Sänger
   ihn im weiterlaufenden Song ruft, leuchtet der Untertitel gelb auf
   (`INTRO_SLOGAN_AT`), genau wie der Name beim Ruf „Retro Mind“.
-  Beim Druck auf Start ruft derselbe Sänger „The power of your past!“
-  (`public/audio/retromind-power.mp3`, 4 Sekunden); währenddessen ist der Sog
+  Beim Druck auf Start flüstert eine Stimme „The power of your past“
+  (`public/audio/retromind-whisper.mp3`, Marcos Flüstern aus Google Flow
+  Music, gut 5 Sekunden mit leichtem Echo); währenddessen ist der Sog
   der Zeitmaschine leiser; einen Gong gibt es beim Start nicht mehr, es geht
   direkt in die Musik der Stube.
 - **Willkommens-Bildschirm im Zeitreisefilm-Look** – vor einer alten Kaminuhr,
@@ -739,8 +740,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   damit auch ältere Handys nicht ins Ruckeln kommen. Der Flux-Knopf „Go back in time“ / „Ab
   in die Vergangenheit“ hat ein leuchtendes Emblem und einen Tacho: Beim Drücken
   rast er auf 88 MPH, die Blitze schlagen ohne Pause ein, zwei Feuerspuren
-  ziehen über den Boden, und die Zeitmaschine startet (siehe oben); der Sänger
-  ruft „The power of your past!“, und es geht ohne Gong direkt in die Stube. Gleicher Look in allen Designs; mit
+  ziehen über den Boden, und die Zeitmaschine startet (siehe oben); eine Stimme
+  flüstert „The power of your past“, und es geht ohne Gong direkt in die Stube. Gleicher Look in allen Designs; mit
   „Bewegung reduzieren“ stehen die Blitze still und blass am Himmel. Nur die
   Stimmung ist vom Film geliehen, kein Logo, keine Schrift, kein Filmbild
   ([`components/SplashScreen.tsx`](components/SplashScreen.tsx)). Alles synthetisiert
