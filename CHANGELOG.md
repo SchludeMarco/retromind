@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Das Metal läuft am Stück weiter** (2026-12-18, PR #413):
+  Nach dem Intro setzt die Musik nicht mehr neu und leiser ein, sondern
+  Marcos Song läuft einfach weiter, ohne Pause und ohne Lautstärkesprung.
+  Erst am Songende springt er nahtlos zurück auf den Gitarrenteil.
+
 - **Name und Slogan leuchten beim Ruf** (2026-12-18, PR #412):
   Wenn der Sänger im Intro „Retro Mind“ ruft, leuchtet der große Schriftzug
   „RetroMind“ auf dem Willkommens-Bildschirm für diesen Moment hellgelb auf.

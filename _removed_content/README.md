@@ -201,3 +201,7 @@ gebaut oder ausgeliefert.
   Willkommens-Bildschirms, fünf Sekunden ohne Gesang, gespielt von der
   Studio-Band aus `gaming/lib/metalBand.ts` (entfernt am 2026-12-18, ersetzt
   durch Marcos eigenen Jingle mit Sänger aus Google Flow Music).
+- `retromind-intro-6s.mp3`, `retromind-metal-loop.mp3`: das auf 6,2 Sekunden
+  geschnittene Intro und die getrennte Gitarren-Schleife danach (entfernt am
+  2026-12-18, ersetzt durch eine einzige Aufnahme, die vom Intro am Stück
+  weiterläuft, weil die Schleife wie extra drangehängt wirkte).
