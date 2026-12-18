@@ -696,9 +696,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   letzten Blick.
 - **Metal-Intro mit Sänger** ([`lib/clockSounds.ts`](lib/clockSounds.ts),
   `public/audio/retromind-intro.mp3`) – der Willkommens-Bildschirm beginnt mit
-  Marcos eigenem Metal-Jingle (erstellt mit Google Flow Music): leiser Anfang,
-  dann die Band und ein Metal-Sänger, der „RetroMind – The power of your
-  past!“ ruft, auf gut acht Sekunden geschnitten. Danach fängt die Kaminuhr an
+  Marcos eigenem Metal-Jingle (erstellt mit Google Flow Music): die Band setzt
+  sofort ein und ein Metal-Sänger ruft „RetroMind – The power of your past!“,
+  auf gut sechs Sekunden geschnitten. Danach fängt die Kaminuhr an
   zu ticken und ihre Zeiger laufen los; bis dahin stehen sie still. Spielt
   einmal pro Besuch, sobald der Browser Ton erlaubt (sonst ab dem ersten
   Tippen), und ist still, wenn der Ton aus ist; lädt die Aufnahme nicht,

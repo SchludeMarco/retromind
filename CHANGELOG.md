@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Intro kürzer, Spruch ganz** (2026-12-18, PR #406):
+  Das Intro mit dem Sänger startet jetzt direkt mit dem Band-Einsatz (der
+  leise Anfang ist weg) und hört erst nach dem ganzen Spruch „RetroMind – The
+  power of your past!“ auf; vorher brach es nach „Retro“ ab. Nach gut sechs
+  Sekunden tickt die Kaminuhr.
+
 - **Neues Intro mit Sänger** (2026-12-18, PR #405):
   Das Intro des Willkommens-Bildschirms ist jetzt Marcos eigener Metal-Jingle:
   erst leise, dann setzt die Band ein, und ein Metal-Sänger ruft „RetroMind –
