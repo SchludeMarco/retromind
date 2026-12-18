@@ -8,6 +8,12 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Musik blendet aus, wenn du zu Gaming wechselst** (2026-12-19, PR #422):
+  Beim Sprung in die Spielhalle wird die RetroMind-Musik langsam leiser und
+  geht dann aus, damit sie nicht in die Halle hineinspielt. Springst du
+  zurück zu RetroMind, blendet sie nach der Landung sanft wieder ein (wenn
+  sie vorher lief). Die Musikleiste steht unter Gaming nicht mehr.
+
 - **Gaming gehört jetzt richtig zu RetroMind** (2026-12-19, PR #421):
   RetroMind Gaming öffnet sich wie Back to the Future direkt über RetroMind,
   ohne die Seite zu verlassen: Tippst du auf „Gaming“, den Spielautomaten in
