@@ -7,12 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Slogan leuchtet auch im Intro-Song** (2026-12-18, PR #PR):
+- **Slogan leuchtet auch im Intro-Song** (2026-12-18, PR #414):
   Wenn der Sänger im weiterlaufenden Intro-Song „The power of your past“
   ruft, leuchtet der Untertitel auf dem Willkommens-Bildschirm gelb auf, nicht
   erst beim Druck auf Start.
 
-- **Kein Spotify-Hinweis mehr über dem Logo** (2026-12-18, PR #PR):
+- **Kein Spotify-Hinweis mehr über dem Logo** (2026-12-18, PR #414):
   Der Hinweis „Nur Ausschnitte: für ganze Songs Spotify-App öffnen“ steht
   nicht mehr oben über dem RetroMind-Logo. Der Weg zu ganzen Songs bleibt
   unten auf dem Willkommens-Bildschirm und im Musik-Panel.
