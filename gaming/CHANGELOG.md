@@ -8,6 +8,16 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Gaming gehört jetzt richtig zu RetroMind** (2026-12-19, PR #421):
+  RetroMind Gaming öffnet sich wie Back to the Future direkt über RetroMind,
+  ohne die Seite zu verlassen: Tippst du auf „Gaming“, den Spielautomaten in
+  der Stube, die Spielhalle im Fotoalbum oder „Zum Modul: Gaming“, startet
+  ein Zeitsprung mit Ton – diesmal in Pink und Gelb zurück in die
+  Spielhallen-Jahre, der Zähler rast bis 1982. „Zurück zu RetroMind“ in der
+  Halle, die Zurück-Taste oder Esc springen wieder zurück ins Heute. Die
+  Musik läuft weiter, und beim nächsten Öffnen stehst du wieder dort, wo du
+  warst. Mit Mittelklick öffnet Gaming weiter in einem eigenen Tab.
+
 - **Gast-Link ohne E-Mail** (2026-12-18, PR #400):
   Im Admin-Bereich unter „Gäste“ gibt es jetzt den Knopf „Gast-Link ohne
   E-Mail“. Er macht Links, mit denen jemand ohne Google-Konto sofort in
