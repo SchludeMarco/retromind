@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Name und Slogan leuchten beim Ruf** (2026-12-18, PR #412):
+  Wenn der Sänger im Intro „Retro Mind“ ruft, leuchtet der große Schriftzug
+  „RetroMind“ auf dem Willkommens-Bildschirm für diesen Moment hellgelb auf.
+  Und wenn er nach dem Druck auf Start „The power of your past!“ ruft,
+  leuchtet die Unterzeile „The power of your past“ gelb auf.
+
 - **Kein Gong mehr beim Start** (2026-12-18, PR #411):
   Nach „Ab in die Vergangenheit“ geht es jetzt direkt vom Metal-Ruf in die
   Musik der Stube, ohne den Gong dazwischen. Beim Wechsel des Jahrzehnts

@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Name und Slogan leuchten beim Ruf': {
+    title: 'Name and slogan light up with the shout',
+    text: "When the singer shouts \"Retro Mind\" in the intro, the big \"RetroMind\" lettering on the welcome screen lights up bright yellow for that moment. And when he shouts \"The power of your past!\" after you press start, the line \"The power of your past\" lights up yellow.",
+  },
   'Kein Gong mehr beim Start': {
     title: 'No more gong at the start',
     text: "After \"Go back in time\" it now goes straight from the metal shout into the Stube's music, without the gong in between. Switching the decade still strikes it.",

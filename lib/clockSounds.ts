@@ -150,6 +150,13 @@ export function playBeat(c: BaseAudioContext, high: boolean, dest: AudioNode = c
 // is in _removed_content.)
 
 export const INTRO_URL = '/audio/retromind-intro.mp3';
+/**
+ * When the singer shouts "Retro Mind" in the intro, counted from its start
+ * (about 7.0 s to 9.0 s of the original): the welcome screen lights the name
+ * up yellow for that moment (Marco, 2026-12-18).
+ */
+export const INTRO_NAME_AT = 2.9;
+export const INTRO_NAME_END = 5.0;
 /** How long the jingle plays before the clock starts. */
 export const INTRO_SECONDS = 6.3;
 const INTRO_GAIN = 0.9;

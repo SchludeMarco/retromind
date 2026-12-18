@@ -699,7 +699,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   `public/audio/retromind-intro.mp3`) – der Willkommens-Bildschirm beginnt mit
   Marcos eigenem Metal-Jingle (erstellt mit Google Flow Music): die Band setzt
   sofort ein und ein Metal-Sänger ruft „RetroMind – The power of your past!“,
-  auf gut sechs Sekunden geschnitten. Danach laufen die Zeiger der
+  auf gut sechs Sekunden geschnitten. Während er „Retro Mind“ ruft, leuchtet
+  der große Schriftzug hellgelb auf (`INTRO_NAME_AT`/`INTRO_NAME_END`), und
+  während des Rufs nach dem Start leuchtet die Unterzeile „The power of your
+  past“ gelb. Danach laufen die Zeiger der
   Kaminuhr los (bis dahin stehen sie still), und statt ihres Tickens spielen
   die Gitarren aus dem Jingle als nahtlose Schleife weiter
   (`public/audio/retromind-metal-loop.mp3`, Sekunde 17 bis Ende, gut 33
