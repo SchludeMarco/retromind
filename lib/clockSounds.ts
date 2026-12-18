@@ -136,266 +136,60 @@ export function playBeat(c: BaseAudioContext, high: boolean, dest: AudioNode = c
   });
 }
 
-// --- The intro melody (Marco, 2026-12-18: "Bei RetroMind fehlt noch eine
-// Intro Melodie, die hängen bleibt! Und danach fängt die Uhr an!") ---
+// --- The intro jingle (Marco, 2026-12-18: "Bei RetroMind fehlt noch eine
+// Intro Melodie, die hängen bleibt! Und danach fängt die Uhr an!", then "der
+// soll schon reinhauen, so ein bisschen metalmäßig") ---
 //
-// A five-second 80s synth jingle at the clock's own pace (120 beats a
-// minute, a beat being one tick), played once per visit as soon as the page
-// may sound: a brassy synth lead with a hook you hum along to, pumping
-// chords, a punchy beat, a big echo, a riser into the finale and a crash on
-// the high D. The clock starts ticking exactly where the jingle ends, while
-// its last chord still rings. Tuned for phone speakers, and it starts at a third
-// of its level and swells up over the first second instead of blasting (lib/startupFade's
-// idea, but quicker: a jingle that only reached its level after ten seconds
-// would be over before anyone heard it).
+// Five seconds of 80s heavy metal at the clock's pace, played once per visit
+// as soon as the page may sound; the clock starts ticking where it ends,
+// while its last chord still rings. It is a recording
+// (public/audio/retromind-intro.mp3, made by lib/introJingleStudio.ts with
+// the Gaming hall's band), because a phone cannot synthesize distorted
+// guitars that sound like anything. It starts at half its level and swells
+// up over the first moment instead of hitting at full blast
+// (lib/startupFade's idea, but quick: the jingle is short).
 
-/** How long the intro melody plays before the clock starts. */
+export const INTRO_URL = '/audio/retromind-intro.mp3';
+/** How long the jingle plays before the clock starts. */
 export const INTRO_SECONDS = 5;
-const EIGHTH = 0.25;
-const INTRO_GAIN = 0.7;
-const INTRO_RISE_SECONDS = 0.8;
+const INTRO_GAIN = 0.9;
+const INTRO_RISE_SECONDS = 0.6;
+// The recording is only waited for this long; if it is not there by then,
+// the clock simply starts.
+const INTRO_WAIT_MS = 4000;
 
-const NOTE: Record<string, number> = {
-  A4: 440, B4: 493.88, 'C#5': 554.37, D5: 587.33, E5: 659.26, 'F#5': 739.99,
-  G5: 783.99, A5: 880, B5: 987.77, D6: 1174.66, 'F#6': 1479.98, A6: 1760, D7: 2349.32,
-};
-
-// [note, length in eighths]: "da da DAA, da da DAA" up and down again, a run
-// up the scale, and the jump to the high D that the clock answers.
-const MELODY: [string, number][] = [
-  ['D5', 1], ['F#5', 1], ['A5', 2], ['G5', 1], ['F#5', 1], ['E5', 2],
-  ['F#5', 1], ['G5', 1], ['A5', 1], ['B5', 1], ['A5', 2], ['E5', 1], ['F#5', 1],
-  ['D6', 4],
-];
-// One chord per two beats (D, A, G, A, D), plucked softly on every beat.
-const CHORDS: string[][] = [
-  ['D5', 'F#5', 'A4'],
-  ['C#5', 'E5', 'A4'],
-  ['B4', 'D5', 'G5'],
-  ['C#5', 'E5', 'A4'],
-  ['D5', 'F#5', 'A4'],
-];
-
-/** Wires the intro jingle into `dest`, starting at `at`; returns its master gain. */
-export function buildIntro(c: BaseAudioContext, dest: AudioNode, at = c.currentTime): GainNode {
-  const master = c.createGain();
-  master.gain.setValueAtTime(INTRO_GAIN * 0.35, at);
-  master.gain.linearRampToValueAtTime(INTRO_GAIN, at + INTRO_RISE_SECONDS);
-  const limiter = c.createDynamicsCompressor();
-  limiter.threshold.value = -12;
-  limiter.knee.value = 6;
-  limiter.ratio.value = 8;
-  limiter.attack.value = 0.003;
-  limiter.release.value = 0.2;
-  // The compressor adds its own makeup gain; trim and a soft clip keep the
-  // jingle loud but never past full scale.
-  const trim = c.createGain();
-  trim.gain.value = 0.75;
-  const shaper = c.createWaveShaper();
-  shaper.curve = softClipCurve();
-  master.connect(limiter).connect(trim).connect(shaper).connect(dest);
-
-  // An 80s echo: everything the lead plays comes back a dotted eighth later,
-  // quieter each time, which makes the room big.
-  const echo = c.createDelay(1);
-  echo.delayTime.value = EIGHTH * 1.5;
-  const feedback = c.createGain();
-  feedback.gain.value = 0.32;
-  const echoTone = c.createBiquadFilter();
-  echoTone.type = 'lowpass';
-  echoTone.frequency.value = 2400;
-  const echoOut = c.createGain();
-  echoOut.gain.value = 0.35;
-  echo.connect(echoTone).connect(feedback).connect(echo);
-  echoTone.connect(echoOut).connect(master);
-
-  // The lead: a brassy synth, two detuned saws and a square an octave down,
-  // its filter opening on every note (the "bwah" of 80s synth brass), with a
-  // vibrato that only sets in on the long notes.
-  const lead = c.createGain();
-  lead.gain.value = 1;
-  lead.connect(master);
-  lead.connect(echo);
-  let t = at;
-  MELODY.forEach(([name, eighths]) => {
-    const f = NOTE[name];
-    const len = eighths * EIGHTH;
-    const last = name === 'D6';
-    const release = last ? 1.6 : 0.08;
-    const end = t + len;
-    const filter = c.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.Q.value = 4;
-    filter.frequency.setValueAtTime(700, t);
-    filter.frequency.exponentialRampToValueAtTime(last ? 5200 : 4200, t + 0.06);
-    filter.frequency.exponentialRampToValueAtTime(last ? 2600 : 1800, t + Math.min(len, 0.4));
-    const g = c.createGain();
-    const amp = last ? 0.32 : 0.26;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(amp, t + 0.01);
-    g.gain.linearRampToValueAtTime(amp * 0.75, t + 0.15);
-    g.gain.setValueAtTime(amp * 0.75, end - 0.03);
-    g.gain.exponentialRampToValueAtTime(0.0001, end + release);
-    filter.connect(g).connect(lead);
-    [
-      { type: 'sawtooth' as OscillatorType, mult: 1, detune: -9, amp: 0.5 },
-      { type: 'sawtooth' as OscillatorType, mult: 1, detune: 9, amp: 0.5 },
-      { type: 'square' as OscillatorType, mult: 0.5, detune: 0, amp: 0.3 },
-    ].forEach((v) => {
-      const osc = c.createOscillator();
-      osc.type = v.type;
-      osc.frequency.value = f * v.mult;
-      osc.detune.value = v.detune;
-      if (len >= 0.5) {
-        const lfo = c.createOscillator();
-        lfo.frequency.value = 6;
-        const depth = c.createGain();
-        depth.gain.setValueAtTime(0, t);
-        depth.gain.linearRampToValueAtTime(18, t + len * 0.9);
-        lfo.connect(depth).connect(osc.detune);
-        lfo.start(t);
-        lfo.stop(end + release);
-      }
-      const vg = c.createGain();
-      vg.gain.value = v.amp;
-      osc.connect(vg).connect(filter);
-      osc.start(t);
-      osc.stop(end + release + 0.05);
-    });
-    // The music-box bell two octaves up glitters on top.
-    const bell = c.createOscillator();
-    bell.type = 'sine';
-    bell.frequency.value = f * 2;
-    const bg = c.createGain();
-    bg.gain.setValueAtTime(0.0001, t);
-    bg.gain.linearRampToValueAtTime(0.1, t + 0.004);
-    bg.gain.exponentialRampToValueAtTime(0.0001, t + (last ? 2.2 : 0.4));
-    bell.connect(bg).connect(master);
-    bg.connect(echo);
-    bell.start(t);
-    bell.stop(t + (last ? 2.3 : 0.5));
-    t = end;
-  });
-
-  // Pumping synth chords on every eighth (the tick's pace, doubled), ducking
-  // a little after each beat; the last chord is one big held stab.
-  CHORDS.forEach((chord, i) => {
-    const final = i === CHORDS.length - 1;
-    const hits = final ? 1 : 4;
-    for (let h = 0; h < hits; h++) {
-      const ht = at + (i * 4 + h) * EIGHTH;
-      const decay = final ? 2 : 0.2;
-      const peak = final ? 0.14 : h % 2 === 0 ? 0.075 : 0.05;
-      const filter = c.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(final ? 4000 : 2600, ht);
-      filter.frequency.exponentialRampToValueAtTime(900, ht + decay);
-      const g = c.createGain();
-      g.gain.setValueAtTime(0.0001, ht);
-      g.gain.linearRampToValueAtTime(peak, ht + 0.006);
-      g.gain.exponentialRampToValueAtTime(0.0001, ht + decay);
-      filter.connect(g).connect(master);
-      chord.forEach((name) => {
-        [-7, 7].forEach((detune) => {
-          const osc = c.createOscillator();
-          osc.type = 'sawtooth';
-          osc.frequency.value = NOTE[name] / 2;
-          osc.detune.value = detune;
-          osc.connect(filter);
-          osc.start(ht);
-          osc.stop(ht + decay + 0.05);
-        });
+let introLoad: Promise<AudioBuffer | null> | null = null;
+function loadIntro(c: AudioContext): Promise<AudioBuffer | null> {
+  if (!introLoad) {
+    introLoad = fetch(INTRO_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error(`${res.status}`);
+        return res.arrayBuffer();
+      })
+      .then((data) => new Promise<AudioBuffer>((resolve, reject) => c.decodeAudioData(data, resolve, reject)))
+      .catch((e) => {
+        console.warn('[RetroMind] Intro-Jingle konnte nicht geladen werden', e);
+        introLoad = null;
+        return null;
       });
-    }
-  });
-
-  // The beat: a punchy thump on every beat and a snare clap on two and
-  // four, both tuned high enough for phone speakers.
-  for (let b = 0; b < 8; b++) {
-    const bt = at + b * 2 * EIGHTH;
-    const kick = c.createOscillator();
-    kick.type = 'sine';
-    kick.frequency.setValueAtTime(260, bt);
-    kick.frequency.exponentialRampToValueAtTime(70, bt + 0.12);
-    const kg = c.createGain();
-    kg.gain.setValueAtTime(0.0001, bt);
-    kg.gain.linearRampToValueAtTime(0.55, bt + 0.004);
-    kg.gain.exponentialRampToValueAtTime(0.0001, bt + 0.22);
-    kick.connect(kg).connect(master);
-    kick.start(bt);
-    kick.stop(bt + 0.25);
-    if (b % 2 === 1) {
-      const snare = c.createBufferSource();
-      snare.buffer = noiseBuffer(c, 0.3);
-      const band = c.createBiquadFilter();
-      band.type = 'bandpass';
-      band.frequency.value = 1800;
-      band.Q.value = 0.7;
-      const sg = c.createGain();
-      sg.gain.setValueAtTime(0.0001, bt);
-      sg.gain.linearRampToValueAtTime(0.5, bt + 0.003);
-      sg.gain.exponentialRampToValueAtTime(0.0001, bt + 0.25);
-      snare.connect(band).connect(sg).connect(master);
-      sg.connect(echo);
-      snare.start(bt);
-      snare.stop(bt + 0.3);
-    }
   }
-
-  // The riser into the finale: a rush of air sweeping up over the last bar.
-  const top = at + 16 * EIGHTH;
-  const riser = c.createBufferSource();
-  riser.buffer = noiseBuffer(c, 2);
-  const sweep = c.createBiquadFilter();
-  sweep.type = 'bandpass';
-  sweep.Q.value = 2;
-  sweep.frequency.setValueAtTime(400, top - 2);
-  sweep.frequency.exponentialRampToValueAtTime(6000, top);
-  const rg = c.createGain();
-  rg.gain.setValueAtTime(0.0001, top - 2);
-  rg.gain.exponentialRampToValueAtTime(0.28, top - 0.02);
-  rg.gain.exponentialRampToValueAtTime(0.0001, top + 0.15);
-  riser.connect(sweep).connect(rg).connect(master);
-  riser.start(top - 2);
-  riser.stop(top + 0.2);
-
-  // The finale hit: a crash of bright noise and a glittering run up D major.
-  const crash = c.createBufferSource();
-  crash.buffer = noiseBuffer(c, 2);
-  const crashTone = c.createBiquadFilter();
-  crashTone.type = 'highpass';
-  crashTone.frequency.value = 4000;
-  const cg = c.createGain();
-  cg.gain.setValueAtTime(0.0001, top);
-  cg.gain.linearRampToValueAtTime(0.3, top + 0.005);
-  cg.gain.exponentialRampToValueAtTime(0.0001, top + 1.8);
-  crash.connect(crashTone).connect(cg).connect(master);
-  crash.start(top);
-  crash.stop(top + 2);
-  ['D6', 'F#6', 'A6', 'D7'].forEach((name, i) => {
-    const st = top + 0.05 + i * 0.06;
-    const osc = c.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.value = NOTE[name];
-    const g = c.createGain();
-    g.gain.setValueAtTime(0.0001, st);
-    g.gain.linearRampToValueAtTime(0.1, st + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001, st + 1.3);
-    osc.connect(g).connect(master);
-    g.connect(echo);
-    osc.start(st);
-    osc.stop(st + 1.4);
-  });
-
-  return master;
+  return introLoad;
 }
 
-// The melody plays once per page load (the welcome screen comes back from
+// The jingle plays once per page load (the welcome screen comes back from
 // the settings, then the clock simply ticks again).
 let introPlayed = false;
 
-function playIntro(c: AudioContext): () => void {
-  const master = buildIntro(c, c.destination);
+function playIntro(c: AudioContext, buffer: AudioBuffer): () => void {
+  const at = c.currentTime + 0.03;
+  const master = c.createGain();
+  master.gain.setValueAtTime(INTRO_GAIN * 0.5, at);
+  master.gain.linearRampToValueAtTime(INTRO_GAIN, at + INTRO_RISE_SECONDS);
+  master.connect(c.destination);
+  const src = c.createBufferSource();
+  src.buffer = buffer;
+  src.connect(master);
+  src.start(at);
   const fade = () => {
     const t = c.currentTime;
     master.gain.cancelScheduledValues(t);
@@ -403,27 +197,32 @@ function playIntro(c: AudioContext): () => void {
     master.gain.linearRampToValueAtTime(0, t + 0.15);
   };
   const unsubscribe = subscribeMuted(() => isMuted() && fade());
-  const done = window.setTimeout(() => {
+  src.onended = () => {
     unsubscribe();
     master.disconnect();
-  }, (INTRO_SECONDS + 2.5) * 1000);
+  };
   return () => {
     fade();
     unsubscribe();
-    window.clearTimeout(done);
-    window.setTimeout(() => master.disconnect(), 300);
+    window.setTimeout(() => {
+      try {
+        src.stop();
+      } catch {
+        /* already over */
+      }
+    }, 200);
   };
 }
 
 /**
- * Starts the clock. As soon as the page may sound, the intro melody plays
+ * Starts the clock. As soon as the page may sound, the intro jingle plays
  * first (once per visit) and the clock starts ticking where it ends; with
  * sound off, or without Web Audio, the clock starts at once.
  * onWaiting(true) means the browser still holds sound back until the first
  * touch; onWaiting(false) once it plays. onBeat fires with every audible
  * tick, so the screen can show it too. onClock reports 'intro' while the
- * melody plays and 'running' once the clock runs, so the screen can start
- * its hands. Returns the function that stops the clock (and the melody).
+ * jingle plays and 'running' once the clock runs, so the screen can start
+ * its hands. Returns the function that stops the clock (and the jingle).
  */
 export function startTicking(
   onWaiting: (waiting: boolean) => void,
@@ -456,22 +255,33 @@ export function startTicking(
     beat();
     timer = window.setInterval(beat, BEAT_MS);
   };
-  // The page sounds now: the melody first, then the clock.
+  // The page sounds now: the jingle first, then the clock.
+  let stopped = false;
+  let beginning = false;
   const begin = () => {
-    if (clockOn || introTimer) return;
+    if (clockOn || beginning) return;
     if (introPlayed || isMuted()) return startClock();
-    introPlayed = true;
-    onClock?.('intro');
-    stopIntro = playIntro(c);
-    introTimer = window.setTimeout(startClock, INTRO_SECONDS * 1000);
+    beginning = true;
+    const giveUp = window.setTimeout(startClock, INTRO_WAIT_MS);
+    loadIntro(c).then((buffer) => {
+      window.clearTimeout(giveUp);
+      if (stopped || clockOn) return;
+      if (!buffer || isMuted() || introPlayed) return startClock();
+      introPlayed = true;
+      onClock?.('intro');
+      stopIntro = playIntro(c, buffer);
+      introTimer = window.setTimeout(startClock, INTRO_SECONDS * 1000);
+    });
   };
+  // Fetch the recording right away, so it is ready by the first tap.
+  if (!introPlayed) loadIntro(c);
   // With sound off there is nothing to wait for: the clock runs (silently).
   if (isMuted()) startClock();
 
   let wasRunning = c.state === 'running';
   const report = () => {
     const running = c.state === 'running';
-    // Unlocked just now by a tap: the melody (or the clock) answers at once.
+    // Unlocked just now by a tap: the jingle (or the clock) answers at once.
     if (running && !wasRunning) begin();
     wasRunning = running;
     onWaiting(!running);
@@ -488,6 +298,7 @@ export function startTicking(
   events.forEach((e) => window.addEventListener(e, unlock, { capture: true }));
 
   return () => {
+    stopped = true;
     window.clearInterval(timer);
     window.clearTimeout(introTimer);
     stopIntro?.();

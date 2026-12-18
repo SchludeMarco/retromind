@@ -7,14 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Intro-Jingle, dann läuft die Uhr** (2026-12-18, PR #404):
+- **Metal-Intro, dann läuft die Uhr** (2026-12-18, PR #404):
   Der Willkommens-Bildschirm der Zeitreise startet jetzt mit einem eigenen,
-  fünf Sekunden langen 80er-Synth-Jingle: Synth-Bläser-Melodie zum Mitsummen,
-  pumpende Akkorde, Beat, Echo, ein Rauschen, das sich zum Finale hochschraubt,
-  und ein Becken auf dem hohen Schlusston. Genau dort, wo der Jingle endet,
-  beginnt die Kaminuhr zu ticken, und erst dann laufen ihre Zeiger los. Der
-  Jingle spielt einmal pro Besuch, sobald der Browser Ton erlaubt (sonst nach
-  dem ersten Tippen), und bleibt still, wenn der Ton aus ist.
+  fünf Sekunden langen 80er-Metal-Intro: Becken, galoppierendes
+  Gitarrenriff mit Double-Bass, eine kreischende Leadgitarre spielt das
+  Ohrwurm-Motiv, ein Snare-Wirbel treibt ins Finale, und ein fetter
+  Schlussakkord mit hohem Gitarrenschrei. Danach beginnt die Kaminuhr zu
+  ticken, und erst dann laufen ihre Zeiger los. Das Intro spielt einmal pro
+  Besuch, sobald der Browser Ton erlaubt (sonst nach dem ersten Tippen), und
+  bleibt still, wenn der Ton aus ist.
 
 - **Jahresrätsel passt wieder aufs Handy** (2026-12-18, PR #403):
   Auf schmalen Handys war das Jahresrätsel breiter als der Bildschirm, beim
