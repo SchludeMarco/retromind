@@ -8,6 +8,12 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Jahreszähler springt beim Sprung nicht mehr zurück** (2026-12-19, PR #423):
+  Beim Wechsel zu Gaming (und zu Back to the Future) zählte das Jahr bis
+  zum Ziel – 1982 bzw. 30 Jahre in die Zukunft –, sprang aber im Moment der
+  Ankunft kurz wieder auf das heutige Jahr. Jetzt bleibt das Zieljahr
+  stehen, bis die App da ist.
+
 - **Musik blendet aus, wenn du zu Gaming wechselst** (2026-12-19, PR #422):
   Beim Sprung in die Spielhalle wird die RetroMind-Musik langsam leiser und
   geht dann aus, damit sie nicht in die Halle hineinspielt. Springst du
