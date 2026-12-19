@@ -13,6 +13,8 @@
 // POST {action:"guestLogout"} → public: removes that cookie
 // GET  ?view=handoff&to=URL  → public: link to the other domain; a signed-in
 //                              guest gets a one-time code along (api/_guests.js)
+// GET  ?view=apphandoff      → public: signed-in guest → one-time code for the
+//                              Android app (sign-in happened in Chrome)
 // GET  ?view=google          → public: whether Google sign-ins can be kept
 // POST {action:"googleCode", code} → public: sign-in code → token + kept
 //                              sign-in cookie (api/_googleKeep.js)
@@ -214,6 +216,25 @@ async function handoff(req, res) {
   return res.status(302).end();
 }
 
+// Back into the Android app (Marco 2026-12-19: Google-Anmeldung in der App tut
+// nichts). Google blocks sign-ins inside the app's WebView, so the app opens
+// /gate.html?app=1 in Chrome; once the guest is signed in there, this hands
+// out a one-time code (with the kept Google sign-in parked under it) that the
+// app redeems in its own WebView, like a link to the other domain.
+async function appHandoff(req, res) {
+  try {
+    const guest = guestsConfigured() ? await readCookie(req.headers.cookie) : null;
+    if (!guest) return res.status(401).json({ error: "guests_only" });
+    const code = await createHandoff(guest.email);
+    const google = readKeepValue(req.headers.cookie);
+    if (google) await parkHandoffGoogle(code, google);
+    return res.status(200).json({ code });
+  } catch (err) {
+    console.error("app handoff failed", err);
+    return res.status(502).json({ error: "upstream" });
+  }
+}
+
 // Gästepass für Marcos andere Apps (api/_guests.js, APP_ORIGINS).
 async function appPass(req, res) {
   let target;
@@ -353,6 +374,7 @@ export default async function handler(req, res) {
     });
   }
   if (req.method === "GET" && view === "handoff") return handoff(req, res);
+  if (req.method === "GET" && view === "apphandoff") return appHandoff(req, res);
   if (req.method === "GET" && view === "pass") return appPass(req, res);
   if (req.method === "GET" && view === "guestpass") return guestPass(req, res);
   if (req.method === "GET" && view === "google") return res.status(200).json({ keep: keepConfigured() });

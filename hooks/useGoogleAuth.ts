@@ -16,6 +16,7 @@ import {
   saveGoogleSession,
   setGoogleOptIn,
 } from '../lib/googleLogin';
+import { isNativeApp } from '../lib/nativeApp';
 
 export type GoogleAuthStatus = 'not_configured' | 'signed_out' | 'signing_in' | 'signed_in' | 'error';
 
@@ -84,6 +85,12 @@ export function useGoogleAuth() {
       return;
     }
     setStatus('signing_in');
+    // In the Android app Google's popup can't open (WebView): the door signs
+    // in through Chrome and brings the app back here (public/gate.html).
+    if (isNativeApp()) {
+      window.location.href = `/gate.html?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+      return;
+    }
     try {
       // Someone who agreed before (here or in another module) only sees
       // Google's account chooser, not the consent screen again.

@@ -40,6 +40,29 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      # Back from the Google sign-in in Chrome (public/gate.html ?app=1):
+      # links app.vercel.retromind://login?… open the app again.
+      - name: Sign-in link back to the app
+        working-directory: android-app/android/app/src/main
+        run: |
+          python3 - <<'PY'
+          p = "AndroidManifest.xml"
+          s = open(p).read()
+          link = (
+              "\n            <intent-filter>\n"
+              "                <action android:name=\"android.intent.action.VIEW\" />\n"
+              "                <category android:name=\"android.intent.category.DEFAULT\" />\n"
+              "                <category android:name=\"android.intent.category.BROWSABLE\" />\n"
+              "                <data android:scheme=\"app.vercel.retromind\" android:host=\"login\" />\n"
+              "            </intent-filter>\n"
+          )
+          i = s.index("</intent-filter>") + len("</intent-filter>")
+          s = s[:i] + link + s[i:]
+          open(p, "w").write(s)
+          PY
+          grep -q 'android:scheme="app.vercel.retromind"' AndroidManifest.xml
+          grep -q 'android:launchMode="singleTask"' AndroidManifest.xml
+
       - name: RetroMind icon
         working-directory: android-app/android/app/src/main/res
         run: |

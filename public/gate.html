@@ -14,6 +14,7 @@
       padding: 12px 22px; border: 2px solid var(--fg); border-radius: 10px;
       background: var(--bg); color: var(--fg); font: inherit; font-weight: 700; cursor: pointer;
     }
+    [hidden] { display: none !important; }
     .btn:disabled { opacity: 0.6; cursor: wait; }
     .msg { min-height: 3em; }
     .msg.error { color: #b91c1c; }
@@ -31,6 +32,7 @@
     <span id="signin-label">Sign in with Google</span>
   </button>
   <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  <p><a id="back-to-app" class="btn" href="#" hidden></a></p>
   <footer class="muted">
     <a id="privacy" href="/privacy.html">Privacy policy</a> · <a id="imprint" href="/imprint.html">Legal notice</a>
   </footer>
@@ -76,6 +78,17 @@
       );
     }
 
+    // RetroMind as an Android app (android-app/, Capacitor): Google blocks
+    // sign-ins inside the app's WebView and its popup can't even open there,
+    // so a tap "did nothing" (Marco 2026-12-19). In the app the door opens
+    // itself in Chrome (?app=1); after the sign-in there Chrome hands a
+    // one-time code back to the app (api/admin.js ?view=apphandoff), which
+    // redeems it in its own WebView like a link to the other domain.
+    var cap = window.Capacitor;
+    var inApp = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
+    var forApp = !inApp && params.get('app') === '1';
+    var APP_SCHEME = 'app.vercel.retromind';
+
     var btn = document.getElementById('signin');
     var msg = document.getElementById('msg');
     var say = function (text, error) { msg.textContent = text; msg.className = error ? 'msg error' : 'msg'; };
@@ -84,6 +97,12 @@
     fetch('/api/admin?view=gate', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) { clientId = d.clientId; })
+      .catch(function () {});
+
+    var keep = false;
+    fetch('/api/admin?view=google', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { keep = !!d.keep; })
       .catch(function () {});
 
     var loadGoogle = function () {
@@ -135,7 +154,8 @@
           btn.disabled = false;
           if (res.status === 200) {
             say(t('Welcome! Opening RetroMind …', 'Willkommen! RetroMind öffnet sich …'));
-            keepSession(resp).then(function () { location.replace(target); });
+            if (forApp) backToApp(resp);
+            else keepSession(resp).then(function () { location.replace(target); });
           } else if (res.data.error === 'not_invited') {
             say(t(
               res.data.email + ' is not on the guest list yet. Ask Marco for an invitation.',
@@ -151,10 +171,103 @@
         });
     };
 
+    var b64url = function (text) {
+      return btoa(unescape(encodeURIComponent(text))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    };
+
+    // In Chrome for the app: the code goes back to the app via an intent link.
+    // Chrome may only open the app from a tap, so a button stays as a fallback.
+    var backToApp = function (resp) {
+      var session = null;
+      fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + resp.access_token } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d) session = {
+            token: { accessToken: resp.access_token, expiresAt: Date.now() + (Number(resp.expires_in) || 3600) * 1000 },
+            user: { id: d.sub, name: d.name || d.email, email: d.email, picture: d.picture || '' }
+          };
+        })
+        .catch(function () {})
+        .then(function () { return fetch('/api/admin?view=apphandoff', { cache: 'no-store' }); })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.code) throw new Error('no code');
+          var query = 'code=' + d.code + '&next=' + encodeURIComponent(target) +
+            (session ? '&g=' + b64url(JSON.stringify(session)) : '');
+          var link = 'intent://login?' + query + '#Intent;scheme=' + APP_SCHEME + ';package=' + APP_SCHEME + ';end';
+          var back = document.getElementById('back-to-app');
+          back.href = link;
+          back.textContent = t('Back to the RetroMind app', 'Zurück zur RetroMind-App');
+          back.hidden = false;
+          btn.hidden = true;
+          say(t('Signed in. If the app doesn’t open by itself, tap the button.', 'Angemeldet. Falls die App nicht von selbst aufgeht, tippe auf den Knopf.'));
+          location.href = link;
+        })
+        .catch(function () {
+          say(t('That didn’t work. Please try again.', 'Das hat nicht geklappt. Bitte versuch es noch einmal.'), true);
+        });
+    };
+
+    // In the app's WebView: open the door in Chrome and wait for the way back.
+    if (inApp) {
+      try {
+        cap.addListener('App', 'appUrlOpen', function (event) {
+          var u;
+          try { u = new URL(event.url); } catch (e) { return; }
+          if (u.protocol !== APP_SCHEME + ':') return;
+          var code = u.searchParams.get('code') || '';
+          if (!/^[0-9a-f]{48}$/.test(code)) return;
+          var next = u.searchParams.get('next') || '/';
+          if (!/^\/(?!\/)/.test(next) || next.indexOf('/gate.html') === 0) next = '/';
+          var g = u.searchParams.get('g');
+          say(t('Welcome! Opening RetroMind …', 'Willkommen! RetroMind öffnet sich …'));
+          location.replace(next + (next.indexOf('?') < 0 ? '?' : '&') + 'rm_handoff=' + code + '&google=1' +
+            (g && /^[\w-]+$/.test(g) ? '#rm_google=' + g : ''));
+        });
+      } catch (e) {}
+    }
+    var openInChrome = function () {
+      var url = location.origin + '/gate.html?app=1&next=' + encodeURIComponent(target);
+      say(t('The sign-in opens in Chrome …', 'Die Anmeldung öffnet sich in Chrome …'));
+      cap.nativePromise('Browser', 'open', { url: url }).catch(function () {
+        say(t('Please update the RetroMind app (new RetroMind.apk) and try again.', 'Bitte die RetroMind-App aktualisieren (neue RetroMind.apk) und noch einmal versuchen.'), true);
+      });
+    };
+
+    // Chrome for the app, with a kept sign-in: Google's code flow, so the
+    // server keeps the sign-in and the app stays signed in beyond the hour.
+    var codeClient = null;
+    var useCode = function () { return forApp && keep; };
+
     var tokenClient = null;
     var prepare = function () {
       if (!clientId) return Promise.reject(new Error('no client'));
       return loadGoogle().then(function () {
+        if (useCode()) {
+          if (codeClient) return;
+          codeClient = google.accounts.oauth2.initCodeClient({
+            client_id: clientId,
+            scope: SCOPES,
+            ux_mode: 'popup',
+            select_account: true,
+            callback: function (resp) {
+              if (!resp || !resp.code) { btn.disabled = false; return say(t('Sign-in was cancelled.', 'Anmeldung abgebrochen.'), true); }
+              fetch('/api/admin', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'googleCode', code: resp.code })
+              })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) {
+                  if (d && d.accessToken) done({ access_token: d.accessToken, expires_in: d.expiresIn });
+                  else { btn.disabled = false; say(t('That didn’t work. Please try again.', 'Das hat nicht geklappt. Bitte versuch es noch einmal.'), true); }
+                })
+                .catch(function () { btn.disabled = false; say(t('No connection. Please try again.', 'Keine Verbindung. Bitte versuch es noch einmal.'), true); });
+            },
+            error_callback: function () { btn.disabled = false; say(t('Sign-in was cancelled.', 'Anmeldung abgebrochen.'), true); }
+          });
+          return;
+        }
         if (tokenClient) return;
         tokenClient = google.accounts.oauth2.initTokenClient({
           client_id: clientId,
@@ -171,12 +284,19 @@
     // so the sign-in window can open right in the tap (browsers block
     // pop-ups that open later).
     ['pointerenter', 'pointerdown', 'focus', 'touchstart'].forEach(function (ev) {
-      btn.addEventListener(ev, function () { prepare().catch(function () {}); }, { passive: true });
+      btn.addEventListener(ev, function () { if (!inApp) prepare().catch(function () {}); }, { passive: true });
     });
 
     btn.addEventListener('click', function () {
+      if (inApp) return openInChrome();
       if (!clientId) return say(t('Sign-in isn’t ready yet. Please try again in a moment.', 'Die Anmeldung ist noch nicht bereit. Bitte gleich noch einmal versuchen.'), true);
-      if (tokenClient) {
+      if (useCode() && codeClient) {
+        btn.disabled = true;
+        say('');
+        codeClient.requestCode();
+        return;
+      }
+      if (!useCode() && tokenClient) {
         btn.disabled = true;
         say('');
         tokenClient.requestAccessToken({ prompt: optedIn ? '' : 'consent' });

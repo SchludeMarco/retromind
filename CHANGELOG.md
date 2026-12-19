@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Google-Anmeldung in der Android-App** (2026-12-19, PR #NR):
+  In der RetroMind-App passierte beim Tipp auf „Mit Google anmelden“ nichts,
+  weil Google Anmeldungen in eingebauten App-Browsern sperrt. Jetzt öffnet
+  sich die Anmeldung in Chrome; danach geht es mit einem Tipp (oder von
+  selbst) zurück in die App, und du bist drin – samt Google-Sync, der
+  angemeldet bleibt. Dafür einmal die neue `RetroMind.apk` installieren.
+
 - **RetroMind als Android-App** (2026-12-19, PR #439):
   RetroMind gibt es jetzt auch als App fürs Android-Handy, zum Herunterladen
   als `RetroMind.apk` im GitHub-Release „android“. Beim Start der App öffnet
