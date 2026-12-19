@@ -7,6 +7,20 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Herz im Player speichert bei Spotify** (2026-12-19, PR #435):
+  Wer mit Spotify angemeldet ist, legt einen Song mit dem Herz neben dem
+  Titel jetzt direkt in seine Spotify-Lieblingssongs statt nur in
+  RetroMind. Ist der Song dort schon, ist das Herz gleich gefüllt; ein
+  zweiter Tipp nimmt ihn wieder raus. Ohne Spotify-Anmeldung merkt sich das
+  Herz Songs wie bisher in der App.
+
+- **Spotify-Anmeldung bleibt** (2026-12-19, PR #435):
+  RetroMind merkt sich, dass du mit Spotify angemeldet warst. Geht die
+  Anmeldung verloren, meldet sich die App beim Öffnen von selbst wieder an:
+  Bist du bei Spotify noch eingeloggt, sieht das nur aus wie ein kurzes
+  Neuladen. Außerdem fliegt die Anmeldung nicht mehr auf allen Geräten
+  raus, nur weil ein Gerät einen veralteten Schlüssel hatte.
+
 - **Damals-Umfrage** (2026-12-19, PR #434):
   Auf dem Startbildschirm gibt es jetzt jeden Tag eine Frage über früher
   mit vier Antworten zum Antippen: Was hast du als Kind am liebsten

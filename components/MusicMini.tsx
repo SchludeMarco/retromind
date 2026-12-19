@@ -84,7 +84,7 @@ export const MusicMini: React.FC<{
         </span>
       </button>
       {/* A great song? Save it, a comment optional (Marco, 2026-10-19). */}
-      <FavoriteHeart title={ready ? shown : null} uri={favUri} image={live?.image ?? null} where={source} />
+      <FavoriteHeart title={ready ? shown : null} uri={favUri} spotifyUri={live?.uri ?? favUri} image={live?.image ?? null} where={source} />
     </div>
   );
 };

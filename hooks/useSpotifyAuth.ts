@@ -13,6 +13,8 @@ import {
   rememberPremiumLogin,
   isSpotifyPremium,
   hadPremiumLogin,
+  trySilentSpotifyLogin,
+  pauseSilentSpotifyLogin,
 } from '../lib/spotifyAuth';
 import { setLoginLost, setPremiumTokenSource } from '../lib/spotifyPremium';
 import { setSpotifyApiToken } from '../lib/spotifyApi';
@@ -63,12 +65,16 @@ export function useSpotifyAuth() {
         }
       }
       if (redirectResult.kind === 'error') {
+        // Also an automatic sign-in that was cancelled: not again today.
+        pauseSilentSpotifyLogin();
         setStatus('error');
         return;
       }
       const storedRefreshToken = loadPersistedSpotifyRefreshToken();
       if (!storedRefreshToken) {
-        // A Premium login that went missing: the player says so (hint).
+        // A login that went missing: sign in again by itself (Marco,
+        // 2026-12-19), else the player says so (hint).
+        if (await trySilentSpotifyLogin()) return;
         if (hadPremiumLogin()) setLoginLost(true);
         return;
       }
@@ -76,13 +82,13 @@ export function useSpotifyAuth() {
         const fresh = await refreshSpotifyAccessToken(storedRefreshToken);
         await applyToken(fresh);
       } catch (e) {
-        // The login used to be thrown away on ANY failure here, also a
-        // network hiccup or a token the other app or device had just
-        // renewed, and the removal then spread to every device (lib/sync):
-        // signed out everywhere, previews only. Now the stored token stays
-        // unless Spotify itself rejected it and no newer one arrived since.
+        // The stored token is never thrown away here any more: removing it
+        // spread to every device (lib/sync), also when only this device
+        // held an old one that another device had just renewed, and signed
+        // Marco out everywhere (2026-12-19: "muss ich immer wieder neu
+        // machen"). A new login simply replaces it.
         if (e instanceof SpotifyLoginExpired && loadPersistedSpotifyRefreshToken() === storedRefreshToken) {
-          persistSpotifyRefreshToken(null);
+          if (await trySilentSpotifyLogin()) return;
         }
         if (hadPremiumLogin()) setLoginLost(true);
       }

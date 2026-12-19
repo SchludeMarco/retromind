@@ -11,6 +11,7 @@ import {
   useFavoriteSongs,
 } from '../lib/favoriteSongs';
 import { LOCALE, tr } from '../lib/i18n';
+import { likesGoToSpotify, removeFromLikedSongs, saveToLikedSongs, useLikedOnSpotify, useSpotifyApi } from '../lib/spotifyApi';
 
 // Saving a song you love, with words of your own if you like (Marco,
 // 2026-10-19). The heart sits next to the song in the Zeitreise mini player
@@ -25,16 +26,89 @@ export const HeartIcon: React.FC<{ filled: boolean; size?: number }> = ({ filled
   </svg>
 );
 
-/** The heart for the song playing now: saves it and opens the comment card. */
+// A short line after the heart saved to (or took out of) Spotify's Liked
+// Songs. Shown by FavoriteCard, which every app renders once.
+type SpotifyNote = { text: string; ok: boolean; n: number } | null;
+let spotifyNote: SpotifyNote = null;
+const noteListeners = new Set<() => void>();
+let noteTimer: number | undefined;
+function showSpotifyNote(text: string, ok: boolean) {
+  spotifyNote = { text, ok, n: (spotifyNote?.n ?? 0) + 1 };
+  noteListeners.forEach((l) => l());
+  window.clearTimeout(noteTimer);
+  noteTimer = window.setTimeout(() => {
+    spotifyNote = null;
+    noteListeners.forEach((l) => l());
+  }, 3500);
+}
+function useSpotifyNote(): SpotifyNote {
+  const [, force] = useState(0);
+  useEffect(() => {
+    const l = () => force((n) => n + 1);
+    noteListeners.add(l);
+    return () => {
+      noteListeners.delete(l);
+    };
+  }, []);
+  return spotifyNote;
+}
+
+/**
+ * The heart for the song playing now. Signed in with Spotify (and allowed to
+ * change the Liked Songs), it saves the song into the visitor's Spotify
+ * Liked Songs and takes it out again on a second tap (Marco, 2026-12-19).
+ * Otherwise it saves the song in RetroMind and opens the comment card.
+ */
 export const FavoriteHeart: React.FC<{
   title: string | null;
   uri: string | null;
+  /** The song Spotify really plays (also inside an album); defaults to `uri`. */
+  spotifyUri?: string | null;
   image: string | null;
   where: string;
   className?: string;
   size?: number;
-}> = ({ title, uri, image, where, className = '', size }) => {
+}> = ({ title, uri, spotifyUri, image, where, className = '', size }) => {
   useFavoriteSongs();
+  const signedIn = useSpotifyApi();
+  const track = (spotifyUri !== undefined ? spotifyUri : uri) ?? null;
+  const toSpotify = signedIn && likesGoToSpotify() && !!track && track.startsWith('spotify:track:');
+  const onSpotify = useLikedOnSpotify(toSpotify ? track : null);
+  const [busy, setBusy] = useState(false);
+
+  if (toSpotify && track) {
+    const name = title ?? tr('The song', 'Der Song');
+    return (
+      <button
+        type="button"
+        className={`rm-fav-heart rm-fav-heart-spotify${onSpotify ? ' is-saved' : ''}${busy ? ' is-busy' : ''} ${className}`}
+        disabled={!title || busy}
+        aria-pressed={!!onSpotify}
+        onClick={async () => {
+          setBusy(true);
+          if (onSpotify) {
+            const ok = await removeFromLikedSongs(track);
+            showSpotifyNote(
+              ok ? tr(`Removed from your Spotify Liked Songs: ${name}`, `Aus deinen Spotify-Lieblingssongs entfernt: ${name}`) : tr('That didn’t work. Try again in a moment.', 'Das hat nicht geklappt. Versuch es gleich noch einmal.'),
+              ok
+            );
+          } else {
+            const ok = await saveToLikedSongs(track);
+            showSpotifyNote(
+              ok ? tr(`♥ In your Spotify Liked Songs: ${name}`, `♥ In deinen Spotify-Lieblingssongs: ${name}`) : tr('That didn’t work. Try again in a moment.', 'Das hat nicht geklappt. Versuch es gleich noch einmal.'),
+              ok
+            );
+          }
+          setBusy(false);
+        }}
+        aria-label={onSpotify ? tr('In your Spotify Liked Songs: tap to remove', 'In deinen Spotify-Lieblingssongs: antippen zum Entfernen') : tr('Add to your Spotify Liked Songs', 'Zu deinen Spotify-Lieblingssongs hinzufügen')}
+        title={onSpotify ? tr('In your Spotify Liked Songs', 'In deinen Spotify-Lieblingssongs') : tr('Add to your Spotify Liked Songs', 'Zu deinen Spotify-Lieblingssongs hinzufügen')}
+      >
+        <HeartIcon filled={!!onSpotify} size={size} />
+      </button>
+    );
+  }
+
   const saved = findFavorite(title, uri);
   return (
     <button
@@ -56,12 +130,21 @@ export const FavoriteHeart: React.FC<{
 
 /** The card after tapping a heart: optional comment, or remove again. Rendered once per app (MusicDock). */
 export const FavoriteCard: React.FC = () => {
+  const note = useSpotifyNote();
   const id = useFavoriteCard();
   const songs = useFavoriteSongs();
   const song = id ? songs.find((s) => s.id === id) ?? null : null;
   const [text, setText] = useState('');
   useEffect(() => setText(song?.comment ?? ''), [id]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!song) return null;
+  if (!song)
+    return note
+      ? createPortal(
+          <p key={note.n} className={`rm-fav-toast no-print${note.ok ? '' : ' is-error'}`} role="status">
+            {note.text}
+          </p>,
+          document.body
+        )
+      : null;
   const close = () => {
     if (text.trim() !== song.comment) setFavoriteComment(song.id, text.trim());
     openFavoriteCard(null);
