@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Google-Anmeldung in der Android-App': {
+    title: 'Google sign-in in the Android app',
+    text: 'In the RetroMind app, tapping “Sign in with Google” did nothing, because Google blocks sign-ins in browsers built into apps. Now the sign-in opens in Chrome; afterwards one tap (or nothing at all) takes you back into the app and you’re in – including Google sync that stays signed in. Install the new `RetroMind.apk` once for this.',
+  },
   'RetroMind als Android-App': {
     title: 'RetroMind as an Android app',
     text: 'RetroMind is now also an app for Android phones, to download as `RetroMind.apk` from the GitHub release “android”. When the app starts, Spotify opens once by itself, so the journey plays full songs; back in RetroMind the ignition key is waiting. Everything else is the same RetroMind as in the browser and stays up to date by itself.',

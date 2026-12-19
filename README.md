@@ -1165,8 +1165,11 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   ändert (oder per „Run workflow“). Nur in der App: Beim Start öffnet sich
   automatisch einmal Spotify, damit die Reise ganze Songs spielt; danach
   wartet in RetroMind der Zündschlüssel ([`lib/nativeApp.ts`](lib/nativeApp.ts)).
-  Die Google-Anmeldung (Sync) funktioniert in der App nicht, weil Google
-  Anmeldungen in eingebetteten Browsern sperrt.
+  Google sperrt Anmeldungen in eingebetteten Browsern, darum öffnet die App
+  die Gästetür zum Anmelden in Chrome (`/gate.html?app=1`, Plugin
+  `@capacitor/browser`); danach führt ein Link `app.vercel.retromind://login`
+  mit einem Einmal-Code (`/api/admin?view=apphandoff`) zurück in die App,
+  die damit Gäste-Cookie und bleibende Google-Anmeldung bekommt.
 
 ## Architektur
 
