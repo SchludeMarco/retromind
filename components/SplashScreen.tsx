@@ -294,11 +294,22 @@ export const SplashScreen: React.FC<{
   // ignition key before it is in _removed_content). Where the browser holds
   // sound back, it starts with the first tap anywhere.
   const enginePendingRef = useRef(introPending());
-  // Where the browser holds sound back, the screen shows nothing but one big
-  // "Let's go" button until that first tap (Marco, 2026-12-19: "dass einfach
-  // nichts anderes dasteht"). It waits a moment before it shows, so it never
-  // flickers up where the browser lets the page sound at once.
-  const [gate, setGate] = useState(false);
+  // Every time the app is opened, the screen first shows nothing but RetroMind's
+  // name and one big start button, whether the browser would let the page
+  // sound or not, and with sound on or off (Marco, 2026-12-19: "der Start-Button
+  // sollte eigentlich immer kommen … viel cleaner"; earlier "dass einfach
+  // nichts anderes dasteht"). Its tap turns the key: the engine cranks and
+  // the jingle follows. Later in the visit (back to this screen from the
+  // settings) there is no gate.
+  const [gate, setGate] = useState(() => enginePendingRef.current);
+  const ignitionRef = useRef<{ promise: Promise<void>; fire: () => void } | null>(null);
+  if (!ignitionRef.current && enginePendingRef.current) {
+    let fire = () => {};
+    const promise = new Promise<void>((resolve) => {
+      fire = resolve;
+    });
+    ignitionRef.current = { promise, fire };
+  }
   // The key on it simply turns with the tap (Marco, 2026-12-19: "Schlüssel
   // sollte sich einfach umdrehen"), then the screen opens.
   const [keyTurning, setKeyTurning] = useState(false);
@@ -335,7 +346,8 @@ export const SplashScreen: React.FC<{
     if (struck) return;
     let introPlayed = false;
     const nameTimers: number[] = [];
-    const ignition = enginePendingRef.current ? Promise.resolve() : undefined;
+    // The engine waits for the start button's tap.
+    const ignition = enginePendingRef.current ? ignitionRef.current?.promise : undefined;
     const stop = startTicking(
       (waiting) => {
         if (wasWaiting.current && !waiting && !introPlayed && !enginePendingRef.current) {
@@ -373,16 +385,6 @@ export const SplashScreen: React.FC<{
       setNameShouted(false);
     };
   }, [struck]);
-
-  const gateWanted = waitingForTouch && enginePendingRef.current && !muted && !struck;
-  useEffect(() => {
-    if (!gateWanted) {
-      if (!keyTurning) setGate(false);
-      return;
-    }
-    const t = setTimeout(() => setGate(true), 350);
-    return () => clearTimeout(t);
-  }, [gateWanted]);
 
   useEffect(() => {
     if (!heard) return;
@@ -565,22 +567,34 @@ export const SplashScreen: React.FC<{
       {gate && createPortal(
         // Above everything else on the page (lights, settings tab), so the
         // button really stands alone.
-        <div className="rm-go-gate fixed inset-0 z-[2147483000] flex items-center justify-center">
+        <div className="rm-go-gate rm-night-room fixed inset-0 z-[2147483000] flex flex-col items-center justify-center gap-10 px-6 text-center">
+          {/* RetroMind's own name and slogan, so the gate looks like the app. */}
+          <div aria-hidden="true" className="rm-go-brand">
+            <span className="rm-tm-title">
+              <span className="rm-tm-logo">
+                <span className="rm-tm-logo-rim">RetroMind</span>
+                <span className="rm-tm-logo-edge">RetroMind</span>
+                <span className="rm-tm-logo-fill">RetroMind</span>
+              </span>
+            </span>
+            <span className="rm-tm-sub">The power of your past</span>
+          </div>
           {/* The tap itself lets the browser play sound (lib/clockSounds
               unlocks on any tap); the engine and the jingle follow at once. */}
           <button
             type="button"
-            className={`rm-go-button ${keyTurning ? 'is-turning' : ''}`}
+            className={`rm-flux-start rm-go-button ${keyTurning ? 'is-turning' : ''}`}
             onClick={() => {
               if (keyTurning) return;
               setKeyTurning(true);
+              ignitionRef.current?.fire();
               setTimeout(() => { setGate(false); setKeyTurning(false); }, 650);
             }}
             data-quiet
             autoFocus
           >
             <span aria-hidden="true" className="rm-go-key">🔑</span>
-            <span>{tr("Let's go", 'Los geht’s')}</span>
+            <span className="rm-flux-label">{tr('Start', 'Starten')}</span>
           </button>
         </div>,
         document.body,
