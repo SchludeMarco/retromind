@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Vergessene Gewohnheit des Tages': {
+    title: 'Lost habit of the day',
+    text: 'Under the year riddle there is now a new card every day with something we all used to do and hardly do any more, even though it is worth it: knowing phone numbers by heart, writing a letter by hand, finding the way with a map and much more. The card shows how it was back then, why it is still good and a small challenge. Tap “I did it” and your initials land on the weekly table “Old-school heroes this week” that all guests can see.',
+  },
   'Feuerwerk bei jedem Knopfdruck': {
     title: 'Fireworks on every button press',
     text: 'Tapping a button in RetroMind now sets off a small firework: sparks in gold, orange and red shoot out from your finger, leave glowing trails, fall and twinkle out. Big buttons pop bigger than small ones.',

@@ -11,6 +11,7 @@ import { LivingRoom, type TravelProps } from '../components/LivingRoom';
 import { TimetravelTeaser } from '../components/TimetravelTeaser';
 import { DailyQuestion } from '../components/DailyQuestion';
 import { YearRiddle } from '../components/YearRiddle';
+import { LostHabit } from '../components/LostHabit';
 import { WelcomeBackLetter } from '../components/WelcomeBackLetter';
 import { YouthToday } from '../components/YouthToday';
 import { FamilyBook } from '../components/FamilyBook';
@@ -75,6 +76,9 @@ const DailyCorner: React.FC<IntroProps & { warm: boolean }> = ({ warm, userName,
     </React.Suspense>
     <div id="rm-riddle" className="scroll-mt-4">
       <YearRiddle />
+    </div>
+    <div id="rm-habit" className="scroll-mt-4">
+      <LostHabit />
     </div>
     <div id="rm-daily" className="scroll-mt-4">
       <DailyQuestion warm={warm} focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
@@ -407,6 +411,9 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
         <div id="rm-riddle" className="scroll-mt-4">
           <YearRiddle />
         </div>
+        <div id="rm-habit" className="scroll-mt-4">
+          <LostHabit />
+        </div>
         <div id="rm-daily" className="scroll-mt-4">
           <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
         </div>
@@ -443,6 +450,9 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
       <WelcomeBackLetter warm userName={userName} dailyAnswered={memories.some((m) => m.id === dailyMemoryId())} />
       <div id="rm-riddle" className="scroll-mt-4">
         <YearRiddle />
+      </div>
+      <div id="rm-habit" className="scroll-mt-4">
+        <LostHabit />
       </div>
       <div id="rm-daily" className="scroll-mt-4">
         <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />

@@ -9,7 +9,8 @@
 // POST /api/highscores {game, name, score, week?, day?} → the new table; with week
 //      the score also goes on that week's table (kept 30 days), with day on that
 //      day's table (kept 3 days)
-// The Zeitreise's year riddle uses game "jahr" with day (lib/yearRiddle.ts).
+// The Zeitreise's year riddle uses game "jahr" with day (lib/yearRiddle.ts),
+// its lost habit of the day game "habit" with week (lib/lostHabits.ts).
 // GET  /api/highscores?tops=1          → { tops: {game: {name, score, me?}} }: each game's record and its holder
 // GET  /api/highscores?news=1           → { news: [{game, name, score, at}] }: who overtook me
 // GET  /api/highscores?vapid=1          → { key } public key for push subscriptions
@@ -73,6 +74,8 @@ const GAMES = {
   boss: { max: 9_999 },
   // The Zeitreise's year riddle of the day (lib/yearRiddle.ts): 100, 80, 60, 40 or 20 points.
   jahr: { max: 100, min: 20 },
+  // The Zeitreise's "lost habit of the day" (lib/lostHabits.ts): habits done that week, 1 to 7.
+  habit: { max: 7, min: 1 },
 };
 const KEEP = 50;
 const SHOW = 10;
@@ -177,6 +180,7 @@ const GAME_NAMES = {
   blitzcombo: ["Combo Blitz", "Combo-Blitz"],
   boss: ["the boss of the week", "Endgegner der Woche"],
   jahr: ["the year riddle", "Jahresrätsel"],
+  habit: ["the lost habit of the day", "Vergessene Gewohnheit des Tages"],
 };
 
 function sendAlerts(pid, game, name) {
@@ -364,7 +368,7 @@ export default async function handler(req, res) {
     try {
       // The boss table is a week's list of slayers, not a duel: nobody gets "beaten" news for it.
       // The year riddle is a daily table where many tie at 100: no "beaten" news either.
-      if (game !== "boss" && game !== "jahr") await notifyBeaten(parse(beforeFlat || []), game, name, score, me);
+      if (game !== "boss" && game !== "jahr" && game !== "habit") await notifyBeaten(parse(beforeFlat || []), game, name, score, me);
     } catch (e) {
       console.error("highscores notify:", e?.message || e);
     }
