@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { SpotifyEmbedController } from './spotifyEmbed';
+import { isNativeApp, launchSpotify } from './nativeApp';
 
 // Spotify Premium on phones through the visitor's own Spotify app (Spotify
 // Connect). Marco, 2026-10-14: "wichtig wäre mir einfach das Spotify Premium
@@ -89,7 +90,9 @@ function watchForApp(on: boolean) {
 
 /** Opens the Spotify app on the phone, so Spotify lists it as a device. */
 export function openSpotifyApp() {
-  window.location.href = 'spotify:';
+  // The Android app's WebView doesn't follow spotify: links by itself.
+  if (isNativeApp()) void launchSpotify();
+  else window.location.href = 'spotify:';
 }
 
 export function useConnectState(): { state: ConnectState; device: string | null } {

@@ -1,0 +1,18 @@
+{
+  "appId": "app.vercel.retromind",
+  "appName": "RetroMind",
+  "webDir": "www",
+  "server": {
+    "url": "https://retromind.vercel.app",
+    "allowNavigation": [
+      "retromind.vercel.app",
+      "retromind-gaming.vercel.app",
+      "retromind-back-to-the-future.vercel.app",
+      "accounts.spotify.com",
+      "*.spotify.com"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#000000"
+  }
+}

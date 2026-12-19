@@ -1155,6 +1155,19 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   beide Domains ausliefern, verglichen mit `master`, mit Link zum Redeploy in
   Vercel, wenn eine Domain veraltet ist).
 
+- **Android-App (`android-app/`):** RetroMind gibt es auch als echte
+  Android-App, eine schlanke Capacitor-Hülle um https://retromind.vercel.app.
+  Die Inhalte kommen live von Vercel, jede Änderung an der Web-App ist also
+  sofort auch in der App. Die GitHub Action
+  [`.github/workflows/android.yml`](.github/workflows/android.yml) baut die
+  APK in der Cloud (kein Rechner nötig) und hängt sie als `RetroMind.apk` an
+  das GitHub-Release „android“; neu gebaut wird nur, wenn sich `android-app/`
+  ändert (oder per „Run workflow“). Nur in der App: Beim Start öffnet sich
+  automatisch einmal Spotify, damit die Reise ganze Songs spielt; danach
+  wartet in RetroMind der Zündschlüssel ([`lib/nativeApp.ts`](lib/nativeApp.ts)).
+  Die Google-Anmeldung (Sync) funktioniert in der App nicht, weil Google
+  Anmeldungen in eingebetteten Browsern sperrt.
+
 ## Architektur
 
 ```

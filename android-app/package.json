@@ -1,0 +1,11 @@
+{
+  "name": "retromind-android",
+  "private": true,
+  "description": "RetroMind as an Android app: a Capacitor shell around https://retromind.vercel.app. Built in the cloud by .github/workflows/android.yml.",
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app-launcher": "^7.0.4",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  }
+}

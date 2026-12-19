@@ -1,0 +1,75 @@
+# Builds RetroMind as an Android app (android-app/, Capacitor) in the cloud,
+# so Marco needs no computer: the finished APK is attached to the GitHub
+# release "android" (RetroMind.apk), to download and install on the phone.
+# The app shows https://retromind.vercel.app, so app content updates with
+# every Vercel deploy; a new APK is only needed when the shell changes.
+name: Android app
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/android.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/android.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Create the Android project
+        working-directory: android-app
+        run: |
+          npm install --no-audit --no-fund
+          npx cap add android
+          npx cap sync android
+
+      - name: RetroMind icon
+        working-directory: android-app/android/app/src/main/res
+        run: |
+          # The legacy PNG icons are used once the adaptive ones are gone.
+          rm -rf mipmap-anydpi-v26
+          command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
+          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            dir="mipmap-${pair%%:*}"; size="${pair##*:}"
+            convert "$GITHUB_WORKSPACE/public/icon-512.png" -resize "${size}x${size}" "$dir/ic_launcher.png"
+            cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
+          done
+
+      - name: Build the APK
+        working-directory: android-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/RetroMind.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RetroMind-apk
+          path: RetroMind.apk
+
+      - name: Publish to the "android" release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view android >/dev/null 2>&1 || gh release create android \
+            --target "$GITHUB_SHA" --prerelease --title "RetroMind Android-App" \
+            --notes "RetroMind.apk herunterladen und auf dem Android-Handy installieren (einmal „Installation aus unbekannten Quellen“ erlauben). Die Inhalte kommen live von retromind.vercel.app."
+          gh release upload android RetroMind.apk --clobber
