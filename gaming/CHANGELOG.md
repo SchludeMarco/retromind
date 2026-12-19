@@ -8,6 +8,11 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Future- und Gaming-Symbol stehen wieder gerade** (2026-12-19, PR #425):
+  Nach dem Antippen von „Future“ oder „Gaming“ oben in der Ecke blieb das
+  Symbol auf dem Handy schief gekippt stehen, auch nach der Rückkehr. Jetzt
+  kippt es nur noch kurz beim Überfahren mit der Maus am Computer.
+
 - **Der Sprung startet in deinem Reisejahr** (2026-12-19, PR #424):
   Der Jahreszähler beim Wechsel zu Gaming und zu Back to the Future
   beginnt jetzt bei dem Jahr, in das dich die Zeitmaschine gerade gebracht
