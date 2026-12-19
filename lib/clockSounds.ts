@@ -226,8 +226,9 @@ function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer | null
 const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 
 // The ignition before the jingle (Marco, 2026-12-19: "kurzer Start eines
-// defekten KFZ Motors und dann direkt der Jingle", and a key to turn first,
-// since browsers only play sound after a tap): a real recording of a Subaru
+// defekten KFZ Motors und dann direkt der Jingle", then "Der Motor sollte
+// direkt beim App-Start starten": it plays as soon as the page may sound,
+// else with the first tap anywhere): a real recording of a Subaru
 // Justy starting (Iain McCurdy on freesound.org, sound 643126), cut into two
 // failed attempts: the starter cranks, the engine coughs and dies with a
 // sputter and a falling pitch, a weaker second try, another cough. Where it
@@ -430,8 +431,8 @@ export function startTicking(
     if (clockOn || beginning) return;
     if (introPlayed || isMuted()) return startClock();
     beginning = true;
-    // With a key on the screen, nothing sounds until it is turned; then the
-    // engine fails twice and the jingle answers it.
+    // Given an ignition, the engine fails twice once it resolves, and the
+    // jingle answers it.
     (ignition ?? Promise.resolve()).then(() => {
       if (stopped || clockOn) return;
       if (isMuted() || introPlayed) return startClock();

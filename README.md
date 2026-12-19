@@ -379,11 +379,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   springt man über den Griff am rechten Rand zu jedem Halt.
   Ein gemeinsames Design-System (Abstände, Kanten, Schatten, Knöpfe,
   Überschriften) beschreibt [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
-- **Zündschlüssel vor dem Intro** – beim ersten Öffnen dreht man auf dem
-  Willkommens-Bildschirm erst einen Zündschlüssel um: ein Auto springt
-  zweimal nicht an (echte Aufnahme, CC BY 4.0, Quelle im Impressum), der
-  Bildschirm ruckelt mit, dann setzt der Metal-Jingle ein. Der Tipp ist
-  zugleich die Erlaubnis für den Browser, Ton abzuspielen
+- **Kaputter Motor vor dem Intro** – beim Öffnen springt ein Auto zweimal
+  nicht an (echte Aufnahme, CC BY 4.0, Quelle im Impressum), der Bildschirm
+  ruckelt mit, dann setzt der Metal-Jingle ein. Lässt der Browser noch
+  keinen Ton zu, steht vorher nur ein Knopf „Los geht’s“ da, dessen
+  Schlüssel sich beim Tippen umdreht
   ([`lib/clockSounds.ts`](lib/clockSounds.ts) `ENGINE_URL`,
   [`components/SplashScreen.tsx`](components/SplashScreen.tsx)).
 - **Die Zeitmaschine saugt dich ein** – ein Druck auf den Flux-Knopf „Go back in time“ zieht

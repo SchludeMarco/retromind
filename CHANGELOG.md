@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der Motor startet sofort** (2026-12-19, PR #428):
+  Der kaputte Motor springt direkt beim Öffnen der App an (und wieder ab),
+  danach kommt der Metal-Jingle. Lässt der Browser noch keinen Ton zu,
+  steht auf dunklem Grund nur ein einziger Knopf „Los geht’s“ mit einem
+  Schlüssel, der sich beim Tippen umdreht, und sofort orgelt der Motor.
+  „Ab in die Vergangenheit“ steht danach wieder von Anfang an da.
+
 - **Erst den Schlüssel umdrehen, dann rockt's** (2026-12-19, PR #427):
   Beim ersten Öffnen steht auf dem Willkommens-Bildschirm statt „Ab in die
   Vergangenheit“ ein Zündschloss mit „Schlüssel umdrehen“. Ein Tipp darauf
