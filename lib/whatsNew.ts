@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Heute im Spiel': {
+    title: 'Today’s games',
+    text: 'The start page is no longer an endless scroll. The year riddle, the lost habit, the back-then poll and the question of the day no longer sit one under the other but as four colourful tiles right below the green box. You see at a glance what is still open today (x/4) and what is ticked off. A tap opens the card in a window from below, and once you are done, “Next” takes you straight to the next one.',
+  },
   'Herz im Player speichert bei Spotify': {
     title: 'The heart in the player saves to Spotify',
     text: 'Signed in with Spotify, the heart next to the song title now puts the song straight into your Spotify Liked Songs instead of only into RetroMind. If the song is already there, the heart is filled right away; a second tap takes it out again. Without a Spotify login, the heart keeps saving songs in the app as before.',
