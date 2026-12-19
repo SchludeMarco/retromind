@@ -39,9 +39,14 @@
   box-shadow: 0 0 6px rgba(236, 72, 153, 0.55);
   text-shadow: 0 0 4px rgba(236, 72, 153, 0.9);
 }
-.rm-gaming-corner:hover img,
-.rm-gaming-corner:focus-visible img {
-  transform: scale(1.1) rotate(-6deg);
+/* The little tilt only for a real mouse pointer. On phones :hover stays
+   stuck after a tap, and since Future and Gaming open over the page, the
+   symbol stayed tilted after coming back (Marco, 2026-12-19: "Das Logo von
+   Future ist irgendwie verdreht"). */
+@media (hover: hover) and (pointer: fine) {
+  .rm-gaming-corner:hover img {
+    transform: scale(1.1) rotate(-6deg);
+  }
 }
 .rm-gaming-corner:focus-visible {
   outline: 2px solid #22d3ee;
