@@ -228,8 +228,12 @@ const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 // "The power of your past", whispered (Marco, 2026-12-19: "Wenn man ab in
 // die Vergangenheit drückt sollte 'the power of your past' geflüstert
 // kommen"): Marco's own whisper made with Google Flow Music ("Past
-// Whispers", the voice from 3.6 s to 8.0 s), with a light echo and a soft
-// fade, played when the welcome screen's start button is pressed. It
+// Whispers", the voice from 3.6 s to 8.0 s), played when the welcome
+// screen's start button is pressed. Second version (Marco, 2026-12-19: "Das
+// sollte wirklich wie so ein leises, mysteriöses Flüstern sein"): the voice
+// is turned into a true breathy whisper (pitch removed, random-phase STFT),
+// slowed a little, wide with a soft echo tail, about 6 dB quieter and fading
+// out over 1.2 s (the first version is in _removed_content). It
 // replaces the metal singer's shout (in _removed_content). While it
 // whispers, the time machine's pull is turned well down, so every word comes
 // through; no gong.
@@ -237,7 +241,7 @@ export const POWER_URL = '/audio/retromind-whisper.mp3';
 const POWER_GAIN = 1;
 // How loud the pull stays under the whisper (a whisper needs more room than
 // the shout did).
-const WARP_UNDER_SHOUT = 0.2;
+const WARP_UNDER_SHOUT = 0.15;
 
 function playPowerShout(c: AudioContext) {
   loadRecording(c, POWER_URL).then((buffer) => {
