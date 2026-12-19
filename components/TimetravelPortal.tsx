@@ -229,8 +229,10 @@ function chargeSound(back: boolean, seconds: number) {
 
 // The power-up when Gaming or Back to the Future is clicked (Marco,
 // 2026-12-19: "Dieser Sound soll kommen wenn man auf Gaming oder back to the
-// future klickt"): "Powerup 3" by JustInvoke (freesound.org, sound 138491,
-// CC0). It replaces the synthetic charge-up on the way in; where the
+// future klickt"), then swapped for a real level-up sound (Marco, same day:
+// "der klingt wirklich nach Level up oder Level Wechsel"): "Strong Select/
+// Level Up Sound" by ImATaco (freesound.org, sound 674208, CC0), turned up
+// to full level. It replaces the synthetic charge-up on the way in; where the
 // recording cannot play, the charge-up sounds instead.
 const POWERUP_URL = '/audio/retromind-powerup.mp3';
 
