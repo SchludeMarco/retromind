@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Feuerwerk bei jedem Knopfdruck** (2026-12-19, PR #433):
+  Wer in RetroMind auf einen Knopf tippt, zündet jetzt ein kleines
+  Feuerwerk: Funken in Gold, Orange und Rot schießen vom Finger aus,
+  ziehen Leuchtspuren, fallen und funkeln aus. Große Knöpfe knallen größer
+  als kleine.
+
 - **Level-up-Sound statt Power-up** (2026-12-19, PR #432):
   Beim Tippen auf Gaming oder Back to the Future klingt es jetzt nach einem
   echten Level-Wechsel statt nach dem Power-up von vorhin.

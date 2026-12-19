@@ -3406,6 +3406,9 @@ html[data-season="xmas"][data-theme="nachtschicht"] {
    ------------------------------------------------------------------ */
 
 /* Tap: a ring of light spreading from the finger. */
+/* The firework layer for button presses (lib/microFx). */
+.rm-firework { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2147483600; }
+@media (prefers-reduced-motion: reduce) { .rm-firework { display: none; } }
 .rm-ripple {
   position: fixed;
   z-index: 2000;

@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Feuerwerk bei jedem Knopfdruck': {
+    title: 'Fireworks on every button press',
+    text: 'Tapping a button in RetroMind now sets off a small firework: sparks in gold, orange and red shoot out from your finger, leave glowing trails, fall and twinkle out. Big buttons pop bigger than small ones.',
+  },
   'Level-up-Sound statt Power-up': {
     title: 'Level-up sound instead of power-up',
     text: 'Tapping Gaming or Back to the Future now sounds like a real level change instead of the earlier power-up.',
