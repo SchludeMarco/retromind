@@ -1,4 +1,5 @@
 import type React from 'react';
+import { setOffstage } from '../../lib/mute';
 
 // Gaming as part of RetroMind (Marco, 2026-12-19: "RetroMind Gaming sollte
 // gleich mit RetroMind verbunden sein wie zurück in die Zukunft"). RetroMind
@@ -35,6 +36,17 @@ function readInitial(): boolean {
 }
 
 const embedded = readInitial();
+
+// The layer stays loaded after it closes, only hidden: RetroMind says when
+// it closes and opens again, and the hall stays silent in between.
+if (embedded && typeof window !== 'undefined') {
+  window.addEventListener('message', (e: MessageEvent) => {
+    if (e.origin !== window.location.origin || e.source !== window.parent) return;
+    const type = (e.data as { type?: string } | null)?.type;
+    if (type === 'rm-tt:hidden') setOffstage(true);
+    else if (type === 'rm-tt:unhidden') setOffstage(false);
+  });
+}
 
 /** Whether this edition runs inside RetroMind's layer. */
 export function isEmbedded(): boolean {

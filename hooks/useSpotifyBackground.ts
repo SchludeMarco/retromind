@@ -114,6 +114,9 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
   const start = useCallback(() => {
     const controller = controllerRef.current;
     if (!controller || !enabledRef.current || !unlockedRef.current || isMuted()) return;
+    // Gaming is open (holdMusic): the hall plays its own music on the same
+    // Spotify account. Starting here would take it away from the hall.
+    if (isMusicHeld()) return;
     startedRef.current = true;
     userPausedRef.current = false;
     controller.play();
@@ -248,6 +251,12 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
           // A song paused with the player's button is not over, even if
           // Spotify reports it back at 0 (Marco, 2026-10-14: pause had no
           // effect because a new song started right away).
+          // While Gaming is open its hall plays on the same Spotify account,
+          // so this player sees its own song stop or vanish. That is not the
+          // end of a song: picking a new one here took the music away from
+          // the hall, whose player then did the same, and both kept skipping
+          // to new songs every second (Marco, 2026-12-19).
+          if (isMusicHeld()) return;
           if (single && !userPausedRef.current && songEnded(data, heardRef.current)) playDecade();
         });
         start();
@@ -311,7 +320,7 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
     const controller = controllerRef.current;
     if (!controller) return;
     if (muted) controller.pause();
-    else if (userPausedRef.current || !enabledRef.current) return;
+    else if (userPausedRef.current || !enabledRef.current || isMusicHeld()) return;
     else if (startedRef.current) controller.resume();
     else start();
   }, [muted, start]);
@@ -325,7 +334,7 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
       if (startedRef.current) controller?.pause();
       return;
     }
-    if (userPausedRef.current) return;
+    if (userPausedRef.current || isMusicHeld()) return;
     if (!startedRef.current) start();
     else if (!isMuted()) controller?.resume();
   }, [enabled, start]);

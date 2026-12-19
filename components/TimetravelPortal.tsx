@@ -470,6 +470,8 @@ export const TimetravelPortal: React.FC<{
       // Gaming has its own sound: RetroMind's music fades out and stops
       // (Marco, 2026-12-19), and comes back once the jump has landed.
       if (kind === 'gaming') holdMusic(true);
+      // A frame kept from the last visit was told to stay silent: it may sound again.
+      if (!fresh) post({ type: 'rm-tt:unhidden' });
       chargeSound(false, (fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS) / 1000);
       if (fresh) reload(req.area);
       else if (req.area) post({ type: 'rm-tt:go', area: req.area });
@@ -482,6 +484,9 @@ export const TimetravelPortal: React.FC<{
     } else if (!req.open && (phaseRef.current === 'open' || phaseRef.current === 'opening')) {
       setPhase('closing');
       setLanding(false);
+      // The frame stays loaded but hidden: its sound (Gaming's hall music on
+      // the same Spotify account) must stop, or it fights RetroMind's music.
+      post({ type: 'rm-tt:hidden' });
       duckMusic((calm ? CALM_CLOSE_MS : CLOSE_MS) + DUCK_TAIL_MS);
       if (calm) chargeSound(true, CALM_CLOSE_MS / 1000);
       else returnSound(CLOSE_LAND_MS / 1000);
