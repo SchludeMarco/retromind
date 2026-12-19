@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Leiseres, geheimnisvolleres Flüstern beim Start** (2026-12-19, PR #PRNUM):
+  „The power of your past“ beim Druck auf „Ab in die Vergangenheit“ klingt
+  jetzt wie ein echtes, hauchiges Flüstern: leiser, etwas langsamer, mit
+  weitem, weichem Nachhall, der langsam verklingt. Der Sog der Zeitmaschine
+  tritt dabei noch weiter zurück.
+
 - **Future- und Gaming-Symbol stehen wieder gerade** (2026-12-19, PR #425):
   Nach dem Antippen von „Future“ oder „Gaming“ oben in der Ecke blieb das
   Symbol auf dem Handy schief gekippt stehen, auch nach der Rückkehr. Jetzt

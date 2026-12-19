@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Leiseres, geheimnisvolleres Flüstern beim Start': {
+    title: 'A softer, more mysterious whisper at the start',
+    text: '"The power of your past" when you press "Go back in time" now sounds like a real, breathy whisper: quieter, a little slower, with a wide, soft echo that slowly fades away. The time machine\'s pull steps back even further.',
+  },
   'Future- und Gaming-Symbol stehen wieder gerade': {
     title: 'Future and Gaming symbols stand straight again',
     text: 'After tapping "Future" or "Gaming" in the corner, the symbol stayed tilted on phones, even after coming back. Now it only tilts briefly when you hover over it with a mouse on a computer.',

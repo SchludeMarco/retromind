@@ -212,3 +212,6 @@ gebaut oder ausgeliefert.
 - `retromind-power.mp3`: der Ruf „The power of your past!“ des Metal-Sängers
   beim Druck auf Start (entfernt am 2026-12-19, ersetzt durch Marcos
   geflüstertes „The power of your past“ aus Google Flow Music).
+- `retromind-whisper-erste-fassung.mp3`: die erste Fassung des Flüsterns
+  „The power of your past“ beim Start (entfernt am 2026-12-19, ersetzt durch
+  ein leiseres, hauchigeres Flüstern mit mehr Nachhall).

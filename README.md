@@ -719,7 +719,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   (`INTRO_SLOGAN_AT`), genau wie der Name beim Ruf „Retro Mind“.
   Beim Druck auf Start flüstert eine Stimme „The power of your past“
   (`public/audio/retromind-whisper.mp3`, Marcos Flüstern aus Google Flow
-  Music, gut 5 Sekunden mit leichtem Echo); währenddessen ist der Sog
+  Music, leise und hauchig mit weitem, weichem Echo, gut 6 Sekunden); währenddessen ist der Sog
   der Zeitmaschine leiser; einen Gong gibt es beim Start nicht mehr, es geht
   direkt in die Musik der Stube.
 - **Willkommens-Bildschirm im Zeitreisefilm-Look** – vor einer alten Kaminuhr,
