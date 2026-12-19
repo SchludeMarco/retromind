@@ -868,8 +868,9 @@ die Sprache reist als `?lang=` mit, ein Bereich als `area=` (`sprung`,
 Die App öffnet sich über dieser Seite (Iframe), mit einem Zeitsprung als
 Übergang: die Seite wird leicht unscharf, ein Kreis öffnet sich von der
 angetippten Stelle, darin ein Neon-Gitter, das zum Horizont rast,
-Lichtstreifen und Ringe in Orange und Pink, der Jahreszähler rast von heute
-30 Jahre nach vorn. Dazu lädt sich die Maschine hörbar auf (steigendes
+Lichtstreifen und Ringe in Orange und Pink, der Jahreszähler läuft von heute
+30 Jahre nach vorn (langsam los, schnell in der Mitte, bremsend vor dem
+Ziel; gut 3 Sekunden, der Rücksprung knapp 3). Dazu lädt sich die Maschine hörbar auf (steigendes
 Summen und Rauschen), Blitze zucken um das Symbol, Sterne schießen aus der
 Mitte, auf dem Höhepunkt bebt der Bildschirm; bei der Ankunft Knall mit
 hellem Klang, weißer Blitz, Druckwelle und zwei Feuerspuren, aus denen die

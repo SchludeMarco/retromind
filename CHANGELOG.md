@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zeitsprung zu Back to the Future: langsamer, hin und zurück** (2026-12-19, PR #437):
+  Der Übergang beim Öffnen von Back to the Future dauert jetzt gut 3
+  Sekunden statt 2, der Rücksprung zu RetroMind knapp 3 statt gut 1. Der
+  Jahreszähler startet langsam, rast in der Mitte und bremst vor dem Ziel,
+  so dass man die Jahre vorbeiziehen sieht – auch auf dem Weg zurück ins
+  Heute.
+
 - **Heute im Spiel** (2026-12-19, PR #436):
   Die Startseite ist kein endloser Schlauch mehr. Jahresrätsel, vergessene
   Gewohnheit, Damals-Umfrage und Frage des Tages stehen nicht mehr

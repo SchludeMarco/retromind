@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zeitsprung zu Back to the Future: langsamer, hin und zurück': {
+    title: 'Time jump to Back to the Future: slower, there and back',
+    text: 'Opening Back to the Future now takes a little over 3 seconds instead of 2, and the jump back to RetroMind almost 3 instead of just over 1. The year counter starts slowly, races in the middle and brakes before the target, so you see the years go by – on the way back to today too.',
+  },
   'Heute im Spiel': {
     title: 'Today’s games',
     text: 'The start page is no longer an endless scroll. The year riddle, the lost habit, the back-then poll and the question of the day no longer sit one under the other but as four colourful tiles right below the green box. You see at a glance what is still open today (x/4) and what is ticked off. A tap opens the card in a window from below, and once you are done, “Next” takes you straight to the next one.',
