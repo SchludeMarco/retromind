@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MantelClock } from './MantelClock';
 import { DecadeGhosts } from './DecadeGhosts';
-import { startTicking, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END } from '../lib/clockSounds';
+import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END } from '../lib/clockSounds';
 import { useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
 import { tr } from '../lib/i18n';
@@ -286,7 +286,14 @@ export const SplashScreen: React.FC<{
   const [sloganShouted, setSloganShouted] = useState(false);
   // The intro jingle plays first, then the clock starts (Marco, 2026-12-18):
   // 'waiting' until sound may play, 'intro' while the jingle plays.
-  const [clock, setClock] = useState<'waiting' | 'intro' | 'running'>('waiting');
+  // 'engine' while the car fails to start after the key is turned.
+  const [clock, setClock] = useState<'waiting' | 'engine' | 'intro' | 'running'>('waiting');
+  // The ignition key comes first, once per visit (Marco, 2026-12-19): its tap
+  // is the one that lets the browser play sound, and it starts the failing
+  // engine and then the jingle.
+  const [keyTurned, setKeyTurned] = useState(() => !introPending());
+  const igniteRef = useRef<(() => void) | null>(null);
+  const keyPendingRef = useRef(!keyTurned);
   const [beat, setBeat] = useState(0);
   const wasWaiting = useRef(false);
   const heardRef = useRef(false);
@@ -320,9 +327,12 @@ export const SplashScreen: React.FC<{
     if (struck) return;
     let introPlayed = false;
     const nameTimers: number[] = [];
+    const ignition = keyPendingRef.current
+      ? new Promise<void>((resolve) => { igniteRef.current = resolve; })
+      : undefined;
     const stop = startTicking(
       (waiting) => {
-        if (wasWaiting.current && !waiting && !introPlayed) {
+        if (wasWaiting.current && !waiting && !introPlayed && !keyPendingRef.current) {
           heardRef.current = true;
           setHeard(true);
         }
@@ -332,6 +342,7 @@ export const SplashScreen: React.FC<{
       () => { if (heardRef.current) setBeat((b) => b + 1); },
       (state) => {
         setClock(state);
+        if (state !== 'engine') keyPendingRef.current = false;
         if (state === 'intro') {
           introPlayed = true;
           nameTimers.push(
@@ -343,14 +354,16 @@ export const SplashScreen: React.FC<{
           );
         }
         // The jingle is over and the clock starts: say so with the ticks.
-        else if (introPlayed) {
+        else if (state === 'running' && introPlayed) {
           heardRef.current = true;
           setHeard(true);
         }
       },
+      ignition,
     );
     return () => {
       stop();
+      igniteRef.current = null;
       nameTimers.forEach((t) => window.clearTimeout(t));
       setNameShouted(false);
     };
@@ -361,6 +374,14 @@ export const SplashScreen: React.FC<{
     const t = setTimeout(() => { heardRef.current = false; setHeard(false); }, HEARD_NOTE_MS);
     return () => clearTimeout(t);
   }, [heard]);
+
+  const turnKey = () => {
+    if (keyTurned) return;
+    setKeyTurned(true);
+    igniteRef.current?.();
+  };
+  // With sound off, or once the clock runs anyway, there is no key to turn.
+  const showKey = !keyTurned && !muted && clock === 'waiting' && !struck;
 
   const handleStart = () => {
     if (struck) return;
@@ -392,7 +413,7 @@ export const SplashScreen: React.FC<{
     <div
       className={`splash-screen fixed inset-0 z-[900] overflow-hidden ${stage === 'iris' ? '' : 'rm-night-room'} ${
         struck ? 'pointer-events-none' : 'animate-fadeIn'
-      } ${stage === 'warp' && !reduceMotion ? 'is-warping' : ''}`}
+      } ${stage === 'warp' && !reduceMotion ? 'is-warping' : ''} ${clock === 'engine' && !reduceMotion ? 'is-cranking' : ''}`}
     >
       {stage !== 'iris' && (
       <>
@@ -439,6 +460,17 @@ export const SplashScreen: React.FC<{
         </div>
       </div>
       <div className="splash-start-row relative">
+        {showKey ? (
+          <button type="button" onClick={turnKey} className="rm-ignition relative" data-quiet>
+            <span className="rm-ignition-lock" aria-hidden="true">
+              <span className="rm-ignition-key">🔑</span>
+            </span>
+            <span className="rm-flux-text">
+              <span className="rm-flux-label">{tr('Turn the key', 'Schlüssel umdrehen')}</span>
+              <span className="rm-ignition-sub">{tr('Start RetroMind', 'RetroMind starten')}</span>
+            </span>
+          </button>
+        ) : (
         <button
           onClick={handleStart}
           disabled={struck}
@@ -453,22 +485,27 @@ export const SplashScreen: React.FC<{
             </span>
           </span>
         </button>
+        )}
         <LoudSign show={!muted && !struck} />
       </div>
       <SpotifyAppCheck active={musicAllowed && !struck} />
       <p
         aria-live="polite"
         className={`relative mt-3 text-sm text-[#c9ab78]/80 transition-opacity duration-500 ${
-          (waitingForTouch || heard || clock === 'intro') && !muted && !struck ? 'opacity-100' : 'opacity-0'
+          (waitingForTouch || heard || showKey || clock === 'engine' || clock === 'intro') && !muted && !struck ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        {clock === 'intro' ? (
+        {clock === 'engine' ? (
+          tr('🔧 Come on, start …', '🔧 Nun spring schon an …')
+        ) : clock === 'intro' ? (
           tr('♪ RetroMind … the clock starts in a moment.', '♪ RetroMind … gleich läuft die Uhr.')
         ) : heard ? (
           <>
             <span key={beat} aria-hidden="true" className="inline-block animate-[tickPulse_0.3s_ease-out]">🔊</span>{' '}
             {tr('🤘 RetroMind is rocking … the clock is running. No sound? Turn your volume up.', '🤘 RetroMind rockt … die Uhr läuft. Nichts zu hören? Stell den Ton lauter.')}
           </>
+        ) : showKey ? (
+          tr('🔊 Sound on, then turn the key.', '🔊 Ton an, dann den Schlüssel umdrehen.')
         ) : (
           tr('🔊 Tap anywhere on the screen to start the clock.', '🔊 Tippe irgendwo auf den Bildschirm, um die Uhr zu starten.')
         )}

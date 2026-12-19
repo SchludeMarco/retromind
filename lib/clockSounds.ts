@@ -225,6 +225,56 @@ function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer | null
 }
 const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 
+// The ignition before the jingle (Marco, 2026-12-19: "kurzer Start eines
+// defekten KFZ Motors und dann direkt der Jingle", and a key to turn first,
+// since browsers only play sound after a tap): a real recording of a Subaru
+// Justy starting (Iain McCurdy on freesound.org, sound 643126), cut into two
+// failed attempts: the starter cranks, the engine coughs and dies with a
+// sputter and a falling pitch, a weaker second try, another cough. Where it
+// ends, the band of the jingle kicks in as if the engine finally roared.
+export const ENGINE_URL = '/audio/retromind-engine.mp3';
+const ENGINE_GAIN = 0.8;
+// The jingle starts this long before the engine clip ends (its last bit is
+// the dying cough, which the band's first hit may overlap).
+const ENGINE_OVERLAP = 0.12;
+
+/** True while the intro jingle has not played yet in this page load. */
+export function introPending(): boolean {
+  return !introPlayed;
+}
+
+/**
+ * Plays the failing engine; resolves when the jingle should start (at once
+ * if the recording cannot play).
+ */
+function playEngine(c: AudioContext): Promise<void> {
+  return loadRecording(c, ENGINE_URL).then(
+    (buffer) =>
+      new Promise<void>((resolve) => {
+        if (!buffer || isMuted()) return resolve();
+        const master = c.createGain();
+        master.gain.value = ENGINE_GAIN;
+        master.connect(c.destination);
+        const src = c.createBufferSource();
+        src.buffer = buffer;
+        src.connect(liftedInput(c, master));
+        src.start();
+        const unsubscribe = subscribeMuted(() => {
+          if (!isMuted()) return;
+          const t = c.currentTime;
+          master.gain.cancelScheduledValues(t);
+          master.gain.setValueAtTime(master.gain.value, t);
+          master.gain.linearRampToValueAtTime(0, t + 0.15);
+        });
+        src.onended = () => {
+          unsubscribe();
+          master.disconnect();
+        };
+        window.setTimeout(resolve, Math.max(0, buffer.duration - ENGINE_OVERLAP) * 1000);
+      }),
+  );
+}
+
 // "The power of your past", whispered (Marco, 2026-12-19: "Wenn man ab in
 // die Vergangenheit drückt sollte 'the power of your past' geflüstert
 // kommen"): Marco's own whisper made with Google Flow Music ("Past
@@ -334,7 +384,8 @@ function playMusic(c: AudioContext, buffer: AudioBuffer, fromStart: boolean): ()
 export function startTicking(
   onWaiting: (waiting: boolean) => void,
   onBeat?: () => void,
-  onClock?: (state: 'intro' | 'running') => void,
+  onClock?: (state: 'engine' | 'intro' | 'running') => void,
+  ignition?: Promise<void>,
 ): () => void {
   const c = audioContext();
   if (!c) {
@@ -379,20 +430,35 @@ export function startTicking(
     if (clockOn || beginning) return;
     if (introPlayed || isMuted()) return startClock();
     beginning = true;
-    const giveUp = window.setTimeout(startClock, INTRO_WAIT_MS);
-    loadIntro(c).then((buffer) => {
-      window.clearTimeout(giveUp);
+    // With a key on the screen, nothing sounds until it is turned; then the
+    // engine fails twice and the jingle answers it.
+    (ignition ?? Promise.resolve()).then(() => {
       if (stopped || clockOn) return;
-      if (!buffer || isMuted() || introPlayed) return startClock();
-      introPlayed = true;
-      onClock?.('intro');
-      stopMusic = playMusic(c, buffer, true);
-      introTimer = window.setTimeout(startClock, INTRO_SECONDS * 1000);
+      if (isMuted() || introPlayed) return startClock();
+      let engineDone = Promise.resolve();
+      if (ignition) {
+        onClock?.('engine');
+        engineDone = playEngine(c);
+      }
+      engineDone.then(() => {
+        if (stopped || clockOn) return;
+        const giveUp = window.setTimeout(startClock, INTRO_WAIT_MS);
+        return loadIntro(c).then((buffer) => {
+          window.clearTimeout(giveUp);
+          if (stopped || clockOn) return;
+          if (!buffer || isMuted() || introPlayed) return startClock();
+          introPlayed = true;
+          onClock?.('intro');
+          stopMusic = playMusic(c, buffer, true);
+          introTimer = window.setTimeout(startClock, INTRO_SECONDS * 1000);
+        });
+      });
     });
   };
   // Fetch the recordings right away, so they are ready by the first tap.
   loadIntro(c);
   loadRecording(c, POWER_URL);
+  if (ignition) loadRecording(c, ENGINE_URL);
   // With sound off there is nothing to wait for: the clock runs (silently).
   if (isMuted()) startClock();
 

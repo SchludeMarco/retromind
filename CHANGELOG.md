@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Erst den Schlüssel umdrehen, dann rockt's** (2026-12-19, PR #427):
+  Beim ersten Öffnen steht auf dem Willkommens-Bildschirm statt „Ab in die
+  Vergangenheit“ ein Zündschloss mit „Schlüssel umdrehen“. Ein Tipp darauf
+  dreht den Schlüssel, der Anlasser orgelt, der Motor hustet und stirbt ab,
+  ein zweiter, schwächerer Versuch scheitert auch – der Bildschirm ruckelt
+  dabei mit –, und genau dann setzt die Band des Metal-Jingles ein. Danach
+  erscheint wie gewohnt „Ab in die Vergangenheit“. Mit ausgeschaltetem Ton
+  gibt es keinen Schlüssel, die Uhr läuft direkt. Das Motorgeräusch ist eine
+  echte Aufnahme (Quelle im Impressum).
+
 - **Leiseres, geheimnisvolleres Flüstern beim Start** (2026-12-19, PR #426):
   „The power of your past“ beim Druck auf „Ab in die Vergangenheit“ klingt
   jetzt wie ein echtes, hauchiges Flüstern: leiser, etwas langsamer, mit
