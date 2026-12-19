@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Heute im Spiel** (2026-12-19, PR #PRNUM):
+- **Heute im Spiel** (2026-12-19, PR #436):
   Die Startseite ist kein endloser Schlauch mehr. Jahresrätsel, vergessene
   Gewohnheit, Damals-Umfrage und Frage des Tages stehen nicht mehr
   untereinander, sondern als vier bunte Kacheln gleich unter dem grünen
