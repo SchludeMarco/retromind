@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Damals-Umfrage** (2026-12-19, PR #434):
+  Auf dem Startbildschirm gibt es jetzt jeden Tag eine Frage über früher
+  mit vier Antworten zum Antippen: Was hast du als Kind am liebsten
+  gegessen? Welche Konsole war deine? Was war cool, was total uncool? Erst
+  nach deinem Tipp siehst du, was die anderen Gäste gewählt haben, als
+  Balken mit ihren Kürzeln. Die Antwort lässt sich bis zum Abend noch
+  ändern.
+
 - **Vergessene Gewohnheit des Tages** (2026-12-19, PR #434):
   Unter dem Jahresrätsel gibt es jetzt jeden Tag eine neue Karte mit etwas,
   das man früher ständig gemacht hat und heute kaum noch macht, obwohl es

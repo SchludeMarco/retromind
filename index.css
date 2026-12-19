@@ -4691,6 +4691,44 @@ button.rm-menu-row:active { background: #f6eedf; }
   .rm-habit-go { font-size: 17px; min-height: 52px; }
 }
 
+/* ===== Back-then poll (components/ThenPoll.tsx): a teal "Damals-Umfrage" card under the lost habit ===== */
+.rm-poll {
+  position: relative; text-align: left; color: #062a2e;
+  border-radius: 22px; padding: 18px 18px 14px;
+  background: radial-gradient(120% 90% at 0% 0%, #e6fffb 0%, #bff0ea 60%, #95e0d6 100%);
+  border: 3px solid #0f8b8d; box-shadow: 0 0 0 2px #e6fffb, 0 6px 22px rgba(15, 139, 141, 0.35);
+  display: flex; flex-direction: column; gap: 10px; min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+}
+.rm-poll.is-open { animation: rm-poll-glow 2.6s ease-in-out infinite; }
+@keyframes rm-poll-glow {
+  0%, 100% { box-shadow: 0 0 0 2px #e6fffb, 0 6px 18px rgba(15, 139, 141, 0.35); }
+  50% { box-shadow: 0 0 0 2px #e6fffb, 0 6px 34px rgba(20, 190, 190, 0.8); }
+}
+@media (prefers-reduced-motion: reduce) { .rm-poll.is-open, .rm-poll-new { animation: none; } }
+.rm-poll-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rm-poll-kicker { font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #0b6b6d; }
+.rm-poll-new { font-size: 13px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: #ff3d7f; color: #fff; animation: rm-riddle-pulse 1.2s ease-in-out infinite; }
+.rm-poll-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.15; color: #04262a; }
+.rm-poll-sub, .rm-poll-note { font-size: 16px; line-height: 1.4; color: #134e52; }
+.rm-poll-options { display: flex; flex-direction: column; gap: 8px; }
+.rm-poll-option {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 54px; padding: 8px 14px; border-radius: 14px; text-align: left; font-size: 18px; font-weight: 700;
+  background: #fff; color: #04262a; border: 2px solid #0f8b8d; box-shadow: 0 3px 0 #0b6b6d;
+}
+.rm-poll-option:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b6b6d; }
+.rm-poll-option.is-mine { border-color: #e2a400; box-shadow: 0 3px 0 #a87a00; }
+.rm-poll-bar { position: absolute; inset: 0 auto 0 0; background: rgba(15, 139, 141, 0.18); transition: width 0.6s ease; }
+.rm-poll-option.is-mine .rm-poll-bar { background: rgba(255, 196, 0, 0.3); }
+.rm-poll-label, .rm-poll-stat { position: relative; }
+.rm-poll-stat { display: flex; flex-direction: column; align-items: flex-end; font-family: 'Space Mono', monospace; font-size: 16px; }
+.rm-poll-stat small { font-size: 12px; font-weight: 700; color: #0b6b6d; }
+@media (max-width: 420px) {
+  .rm-poll { padding: 14px 12px 12px; border-radius: 18px; }
+  .rm-poll-title { font-size: 22px; }
+  .rm-poll-option { font-size: 16px; }
+}
+
 /* ===== "Heute" checklist inside the green "Als Nächstes" box (components/Interview.tsx NextStep) ===== */
 .rm-today { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #ffffff; border: 2px solid #bfe8cb; }
 .rm-today-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 17px; color: #06702a; }

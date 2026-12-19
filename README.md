@@ -180,6 +180,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`api/highscores.js`](api/highscores.js), Spiel `habit` mit Wochentabelle,
   ohne „Überholt“-Mitteilungen). Gespeichert unter `retromind.habits`,
   synchronisiert.
+- **Damals-Umfrage** ([`lib/thenPoll.ts`](lib/thenPoll.ts),
+  [`components/ThenPoll.tsx`](components/ThenPoll.tsx)) – unter der
+  vergessenen Gewohnheit jeden Tag eine Multiple-Choice-Frage über früher
+  (Essen, Spielzeug, Konsolen, Hobbys, was cool und was uncool war; 38
+  Fragen, zweisprachig, für alle am selben Tag dieselbe). Erst nach dem
+  eigenen Tipp erscheinen die Antworten der anderen als Balken mit Prozent
+  und Kürzeln ([`api/highscores.js`](api/highscores.js) `?poll=Tag`, eine
+  Stimme pro Gast, änderbar, 14 Tage gespeichert). Eigene Wahl unter
+  `retromind.poll`, synchronisiert.
 - **„Heute“ im grünen „Als Nächstes“-Kasten** ([`components/Interview.tsx`](components/Interview.tsx)
   `NextStep`) – über dem nächsten Schritt stehen alle täglichen Aufgaben zum
   Abhaken (Jahresrätsel, Adventstür bis zum 24., Frage des Tages) mit „Heute:
