@@ -862,7 +862,8 @@ Back to the Future über dieser Seite, in derselben Ebene
 Joystick-Ecke, Spielautomat in der Stube, Spielhalle im Fotoalbum und
 „Zum Modul: Gaming“ starten einen Sprung in Pink und Gelb zurück in die
 Spielhallen-Jahre (Zähler bis 1982), mit denselben Klängen; der Rückweg rast
-ins Heute. Die RetroMind-Musik blendet beim Sprung in die Halle über
+zurück. Der Zähler startet und landet im aktuellen Reisejahr (`fromYear`,
+sonst heute; seit 2026-12-19, auch bei Back to the Future). Die RetroMind-Musik blendet beim Sprung in die Halle über
 2,5 Sekunden aus und hält an, nach der Landung zurück blendet sie wieder ein
 (`holdMusic` in [`lib/musicDuck.ts`](lib/musicDuck.ts)); unter Gaming steht
 keine Musikleiste. Geladen wird `/gaming/?embed=1` von dieser Adresse, also ohne
