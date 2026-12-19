@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Google-Anmeldung in der Android-App** (2026-12-19, PR #NR):
+- **Google-Anmeldung in der Android-App** (2026-12-19, PR #440):
   In der RetroMind-App passierte beim Tipp auf „Mit Google anmelden“ nichts,
   weil Google Anmeldungen in eingebauten App-Browsern sperrt. Jetzt öffnet
   sich die Anmeldung in Chrome; danach geht es mit einem Tipp (oder von
