@@ -42,7 +42,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 
 - **Antwortet auf jede Berührung** – jeder Knopf, jede Karte und jeder Link
   gibt sofort ein leises Holz-„Tock“, ein kurzes Summen auf dem Handy, einen
-  Lichtring vom Finger aus und ein kleines Nachfedern. Zwischen den Halten
+  Lichtring vom Finger aus und ein kleines Nachfedern; jeder Knopf zündet dazu
+  ein kleines Feuerwerk in Feuerfarben, je größer der Knopf, desto größer.
+  Zwischen den Halten
   blättert hörbar eine Seite um, der neue Halt gleitet von der Seite herein,
   in die die Reise geht, und ein Lichtstreif zieht vorbei. Inhalte schweben
   beim Scrollen nacheinander herein, Fenster öffnen sich mit einem „Plopp“,
