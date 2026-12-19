@@ -154,6 +154,16 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Beistelltisch zum Antippen), die Lebensleiste öffnet sich auch über den
   Griff am rechten Rand. Keine KI und keine eigene Server-Funktion: alles
   aus vorhandenen Listen, synchronisiert mit der Reise.
+- **„Heute im Spiel“ statt langer Karten-Schlange** ([`components/TodayBoard.tsx`](components/TodayBoard.tsx)) –
+  die vier täglichen Karten (Jahresrätsel, vergessene Gewohnheit,
+  Damals-Umfrage, Frage des Tages) liegen auf der Startseite direkt unter dem
+  grünen „Als Nächstes“-Kasten als vier bunte Kacheln (2 × 2) mit Zähler
+  „x/4“, Fortschrittsbalken und Serie. Offene Kacheln tragen „Neu“ oder
+  „Offen“ und wackeln ab und zu, erledigte bekommen einen grünen Haken. Ein
+  Tipp öffnet die Karte in einem Fenster, das von unten hereingleitet; ist sie
+  erledigt, führt „Weiter: …“ direkt zur nächsten offenen. Die Startseite ist
+  dadurch etwa ein Drittel kürzer. Die Sprünge zum Jahresrätsel und zur Frage
+  des Tages (grüner Kasten, Seitenleiste) öffnen jetzt dieses Fenster.
 - **Jahresrätsel „Welches Jahr ist das?“** ([`lib/yearRiddle.ts`](lib/yearRiddle.ts),
   [`components/YearRiddle.tsx`](components/YearRiddle.tsx)) – jeden Tag ein
   Jahr zum Raten, für alle Gäste dasselbe, als leuchtendes Zeitmaschinen-Display

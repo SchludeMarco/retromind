@@ -9,10 +9,6 @@ import { EraSpotlight } from '../components/EraSpotlight';
 import { BookProgress } from '../components/BookProgress';
 import { LivingRoom, type TravelProps } from '../components/LivingRoom';
 import { TimetravelTeaser } from '../components/TimetravelTeaser';
-import { DailyQuestion } from '../components/DailyQuestion';
-import { YearRiddle } from '../components/YearRiddle';
-import { LostHabit } from '../components/LostHabit';
-import { ThenPoll } from '../components/ThenPoll';
 import { WelcomeBackLetter } from '../components/WelcomeBackLetter';
 import { YouthToday } from '../components/YouthToday';
 import { FamilyBook } from '../components/FamilyBook';
@@ -22,6 +18,7 @@ import { ChildhoodMusicSwitch } from '../components/ChildhoodMusicSwitch';
 import { dailyMemoryId } from '../lib/dailyQuestion';
 import { lazyLoad } from '../lib/lazyLoad';
 import { DataNotes } from '../components/DataNotes';
+import { TodayBoard, openTodayCard } from '../components/TodayBoard';
 
 // The life interview's card (components/Interview.tsx), a download of its own.
 const InterviewCard = lazyLoad(() => import('../components/Interview').then((m) => m.InterviewCard));
@@ -75,17 +72,8 @@ const DailyCorner: React.FC<IntroProps & { warm: boolean }> = ({ warm, userName,
     <React.Suspense fallback={null}>
       <InterviewCard warm={warm} profile={profile} memories={memories} onOpen={() => onOpenInterview('next')} onOverview={() => onOpenInterview('overview')} onOpenLine={onOpenLifeLine} />
     </React.Suspense>
-    <div id="rm-riddle" className="scroll-mt-4">
-      <YearRiddle />
-    </div>
-    <div id="rm-habit" className="scroll-mt-4">
-      <LostHabit />
-    </div>
-    <div id="rm-poll" className="scroll-mt-4">
-      <ThenPoll />
-    </div>
-    <div id="rm-daily" className="scroll-mt-4">
-      <DailyQuestion warm={warm} focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
+    <div className="w-full max-w-2xl mb-6 text-left">
+      <TodayBoard warm={warm} focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
     </div>
   </>
 );
@@ -391,8 +379,8 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
   );
   if (album) {
     const dailyAnswered = memories.some((m) => m.id === dailyMemoryId());
-    const toDaily = () => document.getElementById('rm-daily')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    const toRiddle = () => document.getElementById('rm-riddle')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const toDaily = () => openTodayCard('daily');
+    const toRiddle = () => openTodayCard('riddle');
     // The Stube is where you arrive (Marco, 2026-12-07): first the one next
     // step in a green frame, then the room itself; everything else below.
     return (
@@ -410,20 +398,9 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
             date={props.travel?.value}
           />
         </React.Suspense>
+        <TodayBoard warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
         <div className="rm-album-room">{roomBlock}</div>
         {resumeBlock}
-        <div id="rm-riddle" className="scroll-mt-4">
-          <YearRiddle />
-        </div>
-        <div id="rm-habit" className="scroll-mt-4">
-          <LostHabit />
-        </div>
-        <div id="rm-poll" className="scroll-mt-4">
-          <ThenPoll />
-        </div>
-        <div id="rm-daily" className="scroll-mt-4">
-          <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
-        </div>
         <div className="grid grid-cols-2 gap-3">
           <button type="button" className={`rm-album-stat ${yearOpen ? 'is-open' : ''}`} aria-expanded={yearOpen} onClick={() => setYearOpen((o) => !o)}>
             <span className="rm-album-stat-label">{tr('Your year', 'Dein Jahr')}</span>
@@ -455,18 +432,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
       {roomBlock}
       {/* 3. Something new every day. */}
       <WelcomeBackLetter warm userName={userName} dailyAnswered={memories.some((m) => m.id === dailyMemoryId())} />
-      <div id="rm-riddle" className="scroll-mt-4">
-        <YearRiddle />
-      </div>
-      <div id="rm-habit" className="scroll-mt-4">
-        <LostHabit />
-      </div>
-      <div id="rm-poll" className="scroll-mt-4">
-        <ThenPoll />
-      </div>
-      <div id="rm-daily" className="scroll-mt-4">
-        <DailyQuestion warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
-      </div>
+      <TodayBoard warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
 
       {moreBlock}
     </div>

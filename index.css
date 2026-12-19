@@ -4745,3 +4745,136 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-today-check { width: 24px; height: 24px; border-radius: 999px; border: 2px solid #0a9a3c; display: inline-grid; place-items: center; font-size: 15px; font-weight: 900; color: #fff; }
 .rm-today-list button.is-done .rm-today-check { background: #0a9a3c; }
 .rm-today-new { font-size: 12px; font-weight: 900; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; background: #ff3d7f; color: #fff; }
+
+/* ===== "Heute im Spiel" (components/TodayBoard.tsx, Marco 2026-12-19):
+   the four daily cards as tiles on a board, each opens in a sheet. */
+.rm-games {
+  background: #fffdf8;
+  border: 1px solid #e8dcc6;
+  border-radius: 22px;
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rm-games-head { display: flex; align-items: center; gap: 8px; }
+.rm-games-title { font: 700 22px/1.15 'Fraunces', Georgia, serif; color: #2b211a; margin-right: auto; }
+.rm-games-fire { font-weight: 800; font-size: 15px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 120, 40, 0.15); color: #b4470c; }
+.rm-games-count { font: 700 16px/1 'Space Mono', monospace; padding: 5px 10px; border-radius: 999px; background: #1f4e5a; color: #fff; }
+.rm-games.is-done .rm-games-count { background: #1fbf5a; color: #06260f; }
+.rm-games-bar { height: 8px; border-radius: 999px; background: #eee0d6; overflow: hidden; }
+.rm-games-bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffcf3f, #1fbf5a); transition: width 0.6s ease; }
+.rm-games-all { font-weight: 700; color: #06702a; }
+.rm-games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rm-games-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 9.5rem;
+  padding: 14px 12px 12px;
+  border-radius: 18px;
+  text-align: left;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  min-width: 0;
+}
+.rm-games-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18); }
+.rm-games-tile.is-riddle { background: linear-gradient(160deg, #2c2263, #1d1640); color: #fff; border-color: #ffcf3f; }
+.rm-games-tile.is-habit { background: linear-gradient(160deg, #ffe7b8, #f7c97a); color: #2b1a08; border-color: #b5651d; }
+.rm-games-tile.is-poll { background: linear-gradient(160deg, #c9f3ef, #8fe0d8); color: #04262a; border-color: #0f8b8d; }
+.rm-games-tile.is-daily { background: linear-gradient(160deg, #fff3e3, #f1dcc0); color: #2b211a; border-color: #8a4a1e; }
+.rm-games-tile.is-due { animation: rm-games-wiggle 3.2s ease-in-out infinite; }
+.rm-games-tile.is-due:nth-child(2) { animation-delay: 0.4s; }
+.rm-games-tile.is-due:nth-child(3) { animation-delay: 0.8s; }
+.rm-games-tile.is-due:nth-child(4) { animation-delay: 1.2s; }
+@keyframes rm-games-wiggle { 0%, 88%, 100% { transform: none; } 92% { transform: rotate(-1.5deg); } 96% { transform: rotate(1.5deg); } }
+.rm-games-tile.is-done { filter: saturate(0.55); opacity: 0.85; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .rm-games-tile.is-due { animation: none; } }
+.rm-games-icon { font-size: 34px; line-height: 1; }
+.rm-games-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+.rm-games-tile.is-riddle .rm-games-kicker { color: #ffcf3f; opacity: 1; }
+.rm-games-name { font: 700 16px/1.25 'Fraunces', Georgia, serif; overflow-wrap: break-word; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.rm-games-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ff3d7f;
+  color: #fff;
+}
+.rm-games-tile.is-done .rm-games-badge { background: #1fbf5a; color: #06260f; font-size: 15px; padding: 1px 8px; }
+
+/* The sheet a tile opens: slides up from the bottom, full width on phones. */
+.rm-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 760;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.rm-sheet {
+  width: 100%;
+  max-width: 40rem;
+  max-height: 92vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #f6ecdc;
+  border-radius: 24px 24px 0 0;
+  padding: 0 12px calc(16px + env(safe-area-inset-bottom));
+  outline: none;
+  animation: rm-sheet-up 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+@media (min-width: 640px) {
+  .rm-sheet-backdrop { align-items: center; }
+  .rm-sheet { border-radius: 24px; padding-bottom: 16px; }
+}
+@keyframes rm-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rm-sheet { animation: none; } }
+.rm-sheet-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  background: #f6ecdc;
+}
+.rm-sheet-grip { width: 44px; height: 5px; border-radius: 999px; background: #c9b79f; }
+.rm-sheet-close {
+  position: absolute;
+  right: 0;
+  top: 4px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 800;
+  background: #fffdf8;
+  border: 1px solid #e8dcc6;
+  color: #2b211a;
+}
+.rm-sheet-body { display: flex; flex-direction: column; gap: 12px; }
+.rm-sheet-foot { display: flex; }
+.rm-sheet-next {
+  flex: 1;
+  min-height: 54px;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 17px;
+  color: #fff;
+  background: linear-gradient(180deg, #2a6b7a, #1f4e5a);
+  box-shadow: 0 4px 0 #11303a;
+}
+.rm-sheet-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #11303a; }

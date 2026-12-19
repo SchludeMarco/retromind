@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Heute im Spiel** (2026-12-19, PR #436):
+  Die Startseite ist kein endloser Schlauch mehr. Jahresrätsel, vergessene
+  Gewohnheit, Damals-Umfrage und Frage des Tages stehen nicht mehr
+  untereinander, sondern als vier bunte Kacheln gleich unter dem grünen
+  Kasten. Du siehst auf einen Blick, was heute noch offen ist (x/4) und was
+  schon abgehakt ist. Ein Tipp öffnet die Karte in einem Fenster von unten,
+  und wenn du fertig bist, geht es mit „Weiter“ direkt zur nächsten.
+
 - **Herz im Player speichert bei Spotify** (2026-12-19, PR #435):
   Wer mit Spotify angemeldet ist, legt einen Song mit dem Herz neben dem
   Titel jetzt direkt in seine Spotify-Lieblingssongs statt nur in

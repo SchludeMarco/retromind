@@ -41,6 +41,7 @@ import { IMPRINT_URL, PRIVACY_URL, setConsent } from './lib/privacy';
 import { lazyLoad } from './lib/lazyLoad';
 import { dailyMemoryId } from './lib/dailyQuestion';
 import { useAlbum, useWarmChrome } from './lib/theme';
+import { openTodayCard } from './components/TodayBoard';
 import { WarmTopBar } from './components/WarmChrome';
 import { AlbumHeader, AlbumTabBar, AlbumArcade, AlbumTimetravel, type AlbumTab } from './components/album/AlbumChrome';
 import { openTimetravel } from './lib/timetravelLink';
@@ -316,7 +317,7 @@ const App: React.FC = () => {
   // The year riddle of the day sits right above the question of the day (components/YearRiddle).
   const openRiddle = () => {
     playSFX('click');
-    const scroll = () => document.getElementById('rm-riddle')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const scroll = () => { setAlbumTab('home'); openTodayCard('riddle'); };
     if (phase === 'intro') return scroll();
     setResumeTarget(phase);
     setPhase('intro');
@@ -325,7 +326,7 @@ const App: React.FC = () => {
 
   const openDailyQuestion = () => {
     playSFX('click');
-    const scroll = () => document.getElementById('rm-daily')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const scroll = () => { setAlbumTab('home'); openTodayCard('daily'); };
     if (phase === 'intro') return scroll();
     setResumeTarget(phase);
     setPhase('intro');
