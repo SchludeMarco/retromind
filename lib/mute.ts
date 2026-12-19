@@ -84,9 +84,24 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pageshow', () => syncHidden(readHidden()));
 }
 
-/** Whether sound must stay off right now: switched off by the visitor, or the app is in the background. */
+// A module shown in a layer over RetroMind (Gaming, components/
+// TimetravelPortal) keeps running after the layer closes, only hidden. Its
+// sound counts as off then too: its Spotify player would otherwise keep the
+// hall music going on the same account and fight RetroMind's music for it,
+// both skipping to a new song every second (Marco, 2026-12-19).
+let offstage = false;
+
+/** Inside RetroMind's layer: the layer was closed (true) or opened again (false). */
+export function setOffstage(on: boolean) {
+  if (on === offstage) return;
+  const before = isMuted();
+  offstage = on;
+  if (isMuted() !== before) emit();
+}
+
+/** Whether sound must stay off right now: switched off by the visitor, the app is in the background, or its layer is closed. */
 export function isMuted(): boolean {
-  return muted || hidden;
+  return muted || hidden || offstage;
 }
 
 /** True only before this visitor ever chose; lets a module adopt its own older mute setting once. */

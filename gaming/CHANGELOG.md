@@ -8,6 +8,14 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Hallenmusik springt nicht mehr im Sekundentakt** (2026-12-19, PR #429):
+  Seit Gaming direkt über RetroMind aufgeht, stritten sich die Musik von
+  RetroMind und die Hallenmusik um denselben Spotify-Zugang: Jede hielt das
+  Lied der anderen für beendet und startete ein neues, sodass in der Halle
+  fast jede Sekunde ein anderer Song anlief. Jetzt bleibt RetroMinds Musik
+  still, solange du in der Halle bist, und die Halle schweigt, sobald du
+  zurück bei RetroMind bist. Die Songs laufen wieder ganz durch.
+
 - **Future- und Gaming-Symbol stehen wieder gerade** (2026-12-19, PR #425):
   Nach dem Antippen von „Future“ oder „Gaming“ oben in der Ecke blieb das
   Symbol auf dem Handy schief gekippt stehen, auch nach der Rückkehr. Jetzt

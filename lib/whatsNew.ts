@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Hallenmusik springt nicht mehr im Sekundentakt': {
+    title: 'Arcade music no longer skips every second',
+    text: "Since Gaming opens right over RetroMind, RetroMind's music and the arcade music fought over the same Spotify access: each thought the other's song had ended and started a new one, so in the arcade a different song began almost every second. Now RetroMind's music stays quiet while you're in the arcade, and the arcade goes silent as soon as you're back in RetroMind. Songs play all the way through again.",
+  },
   'Der Motor startet sofort': {
     title: 'The engine starts right away',
     text: 'The broken engine cranks (and dies) as soon as you open the app, then the metal jingle follows. If the browser doesn\'t allow sound yet, a dark screen shows just one button, "Let\'s go", with a key that turns when you tap it, and the engine cranks at once. "Go back in time" is there from the start again.',
