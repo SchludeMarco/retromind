@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Vergessene Gewohnheit des Tages** (2026-12-19, PR #PRNUM):
+- **Vergessene Gewohnheit des Tages** (2026-12-19, PR #434):
   Unter dem Jahresrätsel gibt es jetzt jeden Tag eine neue Karte mit etwas,
   das man früher ständig gemacht hat und heute kaum noch macht, obwohl es
   sich lohnt: Telefonnummern auswendig können, einen Brief mit der Hand
