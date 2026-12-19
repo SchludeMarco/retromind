@@ -8,6 +8,14 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Damals-Umfrage** (2026-12-19, PR #434):
+  Auf dem Startbildschirm gibt es jetzt jeden Tag eine Frage über früher
+  mit vier Antworten zum Antippen: Was hast du als Kind am liebsten
+  gegessen? Welche Konsole war deine? Was war cool, was total uncool? Erst
+  nach deinem Tipp siehst du, was die anderen Gäste gewählt haben, als
+  Balken mit ihren Kürzeln. Die Antwort lässt sich bis zum Abend noch
+  ändern.
+
 - **Level-up-Sound statt Power-up** (2026-12-19, PR #432):
   Beim Tippen auf Gaming oder Back to the Future klingt es jetzt nach einem
   echten Level-Wechsel statt nach dem Power-up von vorhin.
