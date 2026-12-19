@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { MantelClock } from './MantelClock';
 import { DecadeGhosts } from './DecadeGhosts';
 import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END } from '../lib/clockSounds';
@@ -288,12 +289,19 @@ export const SplashScreen: React.FC<{
   // 'waiting' until sound may play, 'intro' while the jingle plays.
   // 'engine' while the car fails to start after the key is turned.
   const [clock, setClock] = useState<'waiting' | 'engine' | 'intro' | 'running'>('waiting');
-  // The ignition key comes first, once per visit (Marco, 2026-12-19): its tap
-  // is the one that lets the browser play sound, and it starts the failing
-  // engine and then the jingle.
-  const [keyTurned, setKeyTurned] = useState(() => !introPending());
-  const igniteRef = useRef<(() => void) | null>(null);
-  const keyPendingRef = useRef(!keyTurned);
+  // The failing engine comes first, once per visit, right as the app starts
+  // (Marco, 2026-12-19: "Der Motor sollte direkt beim App-Start starten"; the
+  // ignition key before it is in _removed_content). Where the browser holds
+  // sound back, it starts with the first tap anywhere.
+  const enginePendingRef = useRef(introPending());
+  // Where the browser holds sound back, the screen shows nothing but one big
+  // "Let's go" button until that first tap (Marco, 2026-12-19: "dass einfach
+  // nichts anderes dasteht"). It waits a moment before it shows, so it never
+  // flickers up where the browser lets the page sound at once.
+  const [gate, setGate] = useState(false);
+  // The key on it simply turns with the tap (Marco, 2026-12-19: "Schlüssel
+  // sollte sich einfach umdrehen"), then the screen opens.
+  const [keyTurning, setKeyTurning] = useState(false);
   const [beat, setBeat] = useState(0);
   const wasWaiting = useRef(false);
   const heardRef = useRef(false);
@@ -327,12 +335,10 @@ export const SplashScreen: React.FC<{
     if (struck) return;
     let introPlayed = false;
     const nameTimers: number[] = [];
-    const ignition = keyPendingRef.current
-      ? new Promise<void>((resolve) => { igniteRef.current = resolve; })
-      : undefined;
+    const ignition = enginePendingRef.current ? Promise.resolve() : undefined;
     const stop = startTicking(
       (waiting) => {
-        if (wasWaiting.current && !waiting && !introPlayed && !keyPendingRef.current) {
+        if (wasWaiting.current && !waiting && !introPlayed && !enginePendingRef.current) {
           heardRef.current = true;
           setHeard(true);
         }
@@ -342,7 +348,7 @@ export const SplashScreen: React.FC<{
       () => { if (heardRef.current) setBeat((b) => b + 1); },
       (state) => {
         setClock(state);
-        if (state !== 'engine') keyPendingRef.current = false;
+        if (state !== 'engine') enginePendingRef.current = false;
         if (state === 'intro') {
           introPlayed = true;
           nameTimers.push(
@@ -363,25 +369,26 @@ export const SplashScreen: React.FC<{
     );
     return () => {
       stop();
-      igniteRef.current = null;
       nameTimers.forEach((t) => window.clearTimeout(t));
       setNameShouted(false);
     };
   }, [struck]);
+
+  const gateWanted = waitingForTouch && enginePendingRef.current && !muted && !struck;
+  useEffect(() => {
+    if (!gateWanted) {
+      if (!keyTurning) setGate(false);
+      return;
+    }
+    const t = setTimeout(() => setGate(true), 350);
+    return () => clearTimeout(t);
+  }, [gateWanted]);
 
   useEffect(() => {
     if (!heard) return;
     const t = setTimeout(() => { heardRef.current = false; setHeard(false); }, HEARD_NOTE_MS);
     return () => clearTimeout(t);
   }, [heard]);
-
-  const turnKey = () => {
-    if (keyTurned) return;
-    setKeyTurned(true);
-    igniteRef.current?.();
-  };
-  // With sound off, or once the clock runs anyway, there is no key to turn.
-  const showKey = !keyTurned && !muted && clock === 'waiting' && !struck;
 
   const handleStart = () => {
     if (struck) return;
@@ -460,17 +467,6 @@ export const SplashScreen: React.FC<{
         </div>
       </div>
       <div className="splash-start-row relative">
-        {showKey ? (
-          <button type="button" onClick={turnKey} className="rm-ignition relative" data-quiet>
-            <span className="rm-ignition-lock" aria-hidden="true">
-              <span className="rm-ignition-key">🔑</span>
-            </span>
-            <span className="rm-flux-text">
-              <span className="rm-flux-label">{tr('Turn the key', 'Schlüssel umdrehen')}</span>
-              <span className="rm-ignition-sub">{tr('Start RetroMind', 'RetroMind starten')}</span>
-            </span>
-          </button>
-        ) : (
         <button
           onClick={handleStart}
           disabled={struck}
@@ -485,14 +481,13 @@ export const SplashScreen: React.FC<{
             </span>
           </span>
         </button>
-        )}
         <LoudSign show={!muted && !struck} />
       </div>
       <SpotifyAppCheck active={musicAllowed && !struck} />
       <p
         aria-live="polite"
         className={`relative mt-3 text-sm text-[#c9ab78]/80 transition-opacity duration-500 ${
-          (waitingForTouch || heard || showKey || clock === 'engine' || clock === 'intro') && !muted && !struck ? 'opacity-100' : 'opacity-0'
+          (waitingForTouch || heard || clock === 'engine' || clock === 'intro') && !muted && !struck ? 'opacity-100' : 'opacity-0'
         }`}
       >
         {clock === 'engine' ? (
@@ -504,10 +499,8 @@ export const SplashScreen: React.FC<{
             <span key={beat} aria-hidden="true" className="inline-block animate-[tickPulse_0.3s_ease-out]">🔊</span>{' '}
             {tr('🤘 RetroMind is rocking … the clock is running. No sound? Turn your volume up.', '🤘 RetroMind rockt … die Uhr läuft. Nichts zu hören? Stell den Ton lauter.')}
           </>
-        ) : showKey ? (
-          tr('🔊 Sound on, then turn the key.', '🔊 Ton an, dann den Schlüssel umdrehen.')
         ) : (
-          tr('🔊 Tap anywhere on the screen to start the clock.', '🔊 Tippe irgendwo auf den Bildschirm, um die Uhr zu starten.')
+          tr('🔊 Tap anywhere on the screen to start RetroMind.', '🔊 Tippe irgendwo auf den Bildschirm, um RetroMind zu starten.')
         )}
       </p>
       <div className="relative mt-2 flex flex-col items-center gap-1 max-w-xs">
@@ -568,6 +561,29 @@ export const SplashScreen: React.FC<{
         </div>
       )}
       </>
+      )}
+      {gate && createPortal(
+        // Above everything else on the page (lights, settings tab), so the
+        // button really stands alone.
+        <div className="rm-go-gate fixed inset-0 z-[2147483000] flex items-center justify-center">
+          {/* The tap itself lets the browser play sound (lib/clockSounds
+              unlocks on any tap); the engine and the jingle follow at once. */}
+          <button
+            type="button"
+            className={`rm-go-button ${keyTurning ? 'is-turning' : ''}`}
+            onClick={() => {
+              if (keyTurning) return;
+              setKeyTurning(true);
+              setTimeout(() => { setGate(false); setKeyTurning(false); }, 650);
+            }}
+            data-quiet
+            autoFocus
+          >
+            <span aria-hidden="true" className="rm-go-key">🔑</span>
+            <span>{tr("Let's go", 'Los geht’s')}</span>
+          </button>
+        </div>,
+        document.body,
       )}
       {(stage === 'flash' || stage === 'iris' || (stage === 'warp' && reduceMotion)) && (
         <div
