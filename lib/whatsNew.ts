@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Der Sprung startet in deinem Reisejahr': {
+    title: 'The jump starts in your travel year',
+    text: 'The year counter when switching to Gaming and to Back to the Future now starts at the year the time machine has taken you to, instead of always at today. If you are in 1989, for example, it counts from 1989 to 1982 on the jump into the arcade, and on the way back you land in 1989 again. Without a journey it starts at the current year as before.',
+  },
   'Jahreszähler springt beim Sprung nicht mehr zurück': {
     title: 'The year counter no longer jumps back during the jump',
     text: 'When switching to Gaming (and to Back to the Future), the year counted to its target – 1982 or 30 years into the future – but briefly jumped back to the current year at the moment of arrival. Now the target year stays until the app is there.',

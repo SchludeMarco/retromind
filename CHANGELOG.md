@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der Sprung startet in deinem Reisejahr** (2026-12-19, PR #424):
+  Der Jahreszähler beim Wechsel zu Gaming und zu Back to the Future
+  beginnt jetzt bei dem Jahr, in das dich die Zeitmaschine gerade gebracht
+  hat, statt immer bei heute. Bist du zum Beispiel in 1989, zählt er beim
+  Sprung in die Spielhalle von 1989 bis 1982, und auf dem Rückweg landest
+  du wieder in 1989. Ohne Reise startet er wie bisher beim heutigen Jahr.
+
 - **Jahreszähler springt beim Sprung nicht mehr zurück** (2026-12-19, PR #423):
   Beim Wechsel zu Gaming (und zu Back to the Future) zählte das Jahr bis
   zum Ziel – 1982 bzw. 30 Jahre in die Zukunft –, sprang aber im Moment der

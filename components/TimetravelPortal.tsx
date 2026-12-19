@@ -68,8 +68,8 @@ type PortalConfig = {
   href: (area?: TimetravelArea) => string;
   historyKey: string;
   icon: string;
-  /** Years the counter races (negative: into the past). */
-  jumpYears: number;
+  /** The year the counter races to. */
+  targetYear: number;
   frameBg: string;
   /** Whether the app follows RetroMind's design (Back to the Future does). */
   followsTheme: boolean;
@@ -87,7 +87,7 @@ const CONFIGS: Record<PortalKind, PortalConfig> = {
     href: timetravelHref,
     historyKey: 'rmTimetravel',
     icon: '/bttf-icon.webp',
-    jumpYears: 30,
+    targetYear: new Date().getFullYear() + 30,
     frameBg: '#07040f',
     followsTheme: true,
   },
@@ -100,7 +100,7 @@ const CONFIGS: Record<PortalKind, PortalConfig> = {
     href: () => gamingHref(),
     historyKey: 'rmGaming',
     icon: '/gaming-icon.webp',
-    jumpYears: ARCADE_YEAR - new Date().getFullYear(),
+    targetYear: ARCADE_YEAR,
     frameBg: '#0b0716',
     followsTheme: false,
   },
@@ -383,9 +383,12 @@ export const TimetravelPortal: React.FC<{
   music?: React.ReactNode;
   /** Which app this layer carries (default: Back to the Future). */
   kind?: PortalKind;
-}> = ({ music = null, kind = 'future' }) => {
+  /** The year RetroMind's time machine has put you in: the counter starts
+   *  there, not at today (Marco, 2026-12-19: "eher von 1989 bis 1982 …
+   *  weil ich ja schon in der Zeit zurückgereist bin"), and lands back there. */
+  fromYear?: number;
+}> = ({ music = null, kind = 'future', fromYear }) => {
   const cfg = CONFIGS[kind];
-  const JUMP_YEARS = cfg.jumpYears;
   const req = cfg.useRequest();
   const theme = useTheme();
   const [phase, setPhase] = useState<Phase>('closed');
@@ -395,7 +398,8 @@ export const TimetravelPortal: React.FC<{
   const [foreign, setForeign] = useState(false);
   const [failed, setFailed] = useState(false);
   const [calm] = useState(prefersCalm);
-  const thisYear = new Date().getFullYear();
+  const thisYear = fromYear && fromYear > 1000 && fromYear < 3000 ? fromYear : new Date().getFullYear();
+  const JUMP_YEARS = cfg.targetYear - thisYear;
   const [year, setYear] = useState(thisYear);
   const [from, setFrom] = useState<{ x: number; y: number } | null>(null);
   // The moment of landing back in RetroMind (flash, shockwave, the circle closes).
