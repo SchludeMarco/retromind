@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Start-Knopf bei jedem App-Start': {
+    title: 'A start button every time the app opens',
+    text: 'When you open RetroMind, you now always see a clean screen first with the RetroMind logo, the slogan and one big "Start" button with an ignition key, whether or not the browser already allows sound, and even with sound off. The button looks like the rest of the app (warm night light, chrome logo, metal button). One tap turns the key, the engine cranks and the metal jingle kicks in.',
+  },
   'Hallenmusik springt nicht mehr im Sekundentakt': {
     title: 'Arcade music no longer skips every second',
     text: "Since Gaming opens right over RetroMind, RetroMind's music and the arcade music fought over the same Spotify access: each thought the other's song had ended and started a new one, so in the arcade a different song began almost every second. Now RetroMind's music stays quiet while you're in the arcade, and the arcade goes silent as soon as you're back in RetroMind. Songs play all the way through again.",

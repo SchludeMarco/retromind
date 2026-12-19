@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Start-Knopf bei jedem App-Start** (2026-12-19, PR #430):
+  Beim Öffnen von RetroMind kommt jetzt immer zuerst ein schlichter
+  Bildschirm mit dem RetroMind-Logo, dem Slogan und einem großen Knopf
+  „Starten“ mit Zündschlüssel – egal, ob der Browser schon Ton erlaubt
+  oder der Ton aus ist. Der Knopf sieht aus wie der Rest der App (warmes
+  Nachtlicht, Chrom-Logo, Metallknopf). Ein Tipp dreht den Schlüssel, der
+  Motor orgelt und der Metal-Jingle setzt ein.
+
 - **Hallenmusik springt nicht mehr im Sekundentakt** (2026-12-19, PR #429):
   Seit Gaming direkt über RetroMind aufgeht, stritten sich die Musik von
   RetroMind und die Hallenmusik um denselben Spotify-Zugang: Jede hielt das
