@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Level-up-Sound statt Power-up** (2026-12-19, PR #432):
+  Beim Tippen auf Gaming oder Back to the Future klingt es jetzt nach einem
+  echten Level-Wechsel statt nach dem Power-up von vorhin.
+
 - **Power-up-Sound beim Klick auf Gaming und Back to the Future** (2026-12-19, PR #431):
   Wer auf Gaming oder Back to the Future tippt, hört jetzt einen echten
   Power-up-Sound statt des alten Brummens beim Aufladen.
