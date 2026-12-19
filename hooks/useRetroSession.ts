@@ -31,6 +31,10 @@ export function useRetroSession(reloadedPhase?: AppPhase | null) {
   const [clickedBuzzwords, setClickedBuzzwords] = useState<string[]>(saved.clickedBuzzwords ?? []);
   const [travelDate, setTravelDate] = useState<string | null>(() => travelDateOf(saved));
   const [fontScale, setFontScale] = useState<number>(saved.fontScale ?? 1);
+  // Set when the last autosave didn't actually make it into localStorage
+  // (quota exceeded — photo memories can be large), so the UI can warn
+  // instead of letting a save vanish silently.
+  const [storageFull, setStorageFull] = useState(false);
 
   const focusDecade = useMemo(() => computeFocusDecade(user.birthDate), [user.birthDate]);
 
@@ -50,7 +54,7 @@ export function useRetroSession(reloadedPhase?: AppPhase | null) {
       fontScale,
       updatedAt: Date.now(),
     };
-    persistSession(state);
+    setStorageFull(!persistSession(state));
   }, [phase, resumeTarget, user, diaryEntry, memories, clickedBuzzwords, travelDate, fontScale]);
 
   const memoryFor = useCallback(
@@ -133,6 +137,7 @@ export function useRetroSession(reloadedPhase?: AppPhase | null) {
     focusDecade,
     resetJourney, importSession, exportSession, loadRemoteState,
     hasProgress: memories.length > 0 || phase !== 'intro' || !!resumeTarget,
+    storageFull,
   };
 }
 

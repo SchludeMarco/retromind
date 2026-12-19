@@ -103,6 +103,7 @@ const App: React.FC = () => {
     fontScale, setFontScale,
     focusDecade,
     resetJourney, importSession, exportSession,
+    storageFull,
   } = session;
 
   // Where the time machine goes (lib/travelDate.ts): the date picked on the
@@ -164,6 +165,10 @@ const App: React.FC = () => {
   const [selectedWord, setSelectedWord] = useState<
     { id: string; term: string; knowledge: string; question: string; decade: string } | null
   >(null);
+  // Tracks which buzzword's AI question is in flight, so a slow response for a
+  // word the user already closed or moved on from can't pop the modal back
+  // open or attach its answer to the wrong word.
+  const activeWordRequestRef = useRef<string | null>(null);
   const [answerDraft, setAnswerDraft] = useState('');
   const [perspective, setPerspective] = useState<{ question: string } | null>(null);
   const [perspectiveDraft, setPerspectiveDraft] = useState('');
@@ -226,6 +231,7 @@ const App: React.FC = () => {
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<string | null>(null);
   const [analysisSaved, setAnalysisSaved] = useState(false);
+  const [analysisOk, setAnalysisOk] = useState(false);
   const [videoStatus, setVideoStatus] = useState<VideoStatus>({ status: 'idle' });
 
   const userCategories = useMemo(
@@ -345,6 +351,7 @@ const App: React.FC = () => {
     resetJourney();
     setUploadedImage(null);
     setAnalysis(null);
+    setAnalysisOk(false);
     setAnalysisSaved(false);
     setVideoStatus({ status: 'idle' });
     window.scrollTo({ top: 0 });
@@ -374,9 +381,13 @@ const App: React.FC = () => {
     playSFX('click');
     setSelectedGalleryItem(null);
   };
+  const closeBuzzwordModal = () => {
+    activeWordRequestRef.current = null;
+    setSelectedWord(null);
+  };
   const closeBuzzwordModalWithSfx = () => {
     playSFX('click');
-    setSelectedWord(null);
+    closeBuzzwordModal();
   };
   const closeSettingsWithSfx = () => {
     playSFX('click');
@@ -390,6 +401,7 @@ const App: React.FC = () => {
     playSFX('click');
     setUploadedImage(null);
     setAnalysis(null);
+    setAnalysisOk(false);
   };
 
   // --- memories ---
@@ -403,6 +415,7 @@ const App: React.FC = () => {
     playSFX('click');
     countOpened('zeitreise', 'decade', decade);
     setClickedBuzzwords((prev) => (prev.includes(wordId) ? prev : [...prev, wordId]));
+    activeWordRequestRef.current = wordId;
     const existing = memoryFor(wordId);
     setAnswerDraft(existing?.answer ?? '');
     setIsGenerating(!existing);
@@ -425,6 +438,10 @@ const App: React.FC = () => {
         decade,
         fallbackQuestion
       ));
+    // The user may have closed the modal or opened a different word while
+    // the AI question above was in flight — don't resurrect it or show the
+    // wrong question for the wrong word.
+    if (activeWordRequestRef.current !== wordId) return;
     setSelectedWord({ id: wordId, term, knowledge, question, decade });
     setIsGenerating(false);
   };
@@ -441,7 +458,7 @@ const App: React.FC = () => {
       answer: answerDraft.trim(),
       createdAt: Date.now(),
     });
-    setSelectedWord(null);
+    closeBuzzwordModal();
     setToast(tr('Memory saved', 'Erinnerung gespeichert'));
   };
 
@@ -496,6 +513,7 @@ const App: React.FC = () => {
     }
     setUploadError(null);
     setAnalysis(null);
+    setAnalysisOk(false);
     setAnalysisSaved(false);
     setVideoStatus({ status: 'idle' });
     const dataUrl = await new Promise<string>((resolve) => {
@@ -510,14 +528,17 @@ const App: React.FC = () => {
     if (!uploadedImage) return;
     playSFX('click');
     setAnalysis(tr('Analyzing…', 'Analysiere…'));
+    setAnalysisOk(false);
     setAnalysisSaved(false);
     const base64 = uploadedImage.split(',')[1];
     const mime = uploadedImage.split(';')[0].split(':')[1] || 'image/jpeg';
-    setAnalysis(await analyzeMemoryImage(base64, mime));
+    const result = await analyzeMemoryImage(base64, mime);
+    setAnalysis(result.text);
+    setAnalysisOk(result.ok);
   };
 
   const saveAnalysisAsMemory = () => {
-    if (!analysis || !uploadedImage) return;
+    if (!analysis || !analysisOk || !uploadedImage) return;
     playSFX('success');
     upsertMemory({
       id: `photo-${uid()}`,
@@ -870,7 +891,10 @@ const App: React.FC = () => {
   }, [themeWord]);
 
   // --- render helpers ---
-  const aiOff = aiAvailability === 'not_configured';
+  // Treat an inconclusive ping the same as "not configured": if we can't
+  // confirm the AI server is reachable, offering buttons that then fail with
+  // a confusing "try again" error is worse than showing the honest demo notice.
+  const aiOff = aiAvailability !== 'available';
   const isAnswered = (id: string) => !!memoryFor(id);
 
 
@@ -1017,6 +1041,22 @@ const App: React.FC = () => {
       {toast && (
         <div className="rm-fixed fixed top-16 left-1/2 -translate-x-1/2 z-[95] bg-retro-ink text-white px-5 py-2 font-bold text-sm shadow-lg animate-fadeIn">
           {toast}
+        </div>
+      )}
+      {storageFull && phase !== 'intro' && (
+        <div className="rm-fixed fixed bottom-0 left-0 right-0 z-[95] bg-red-700 text-white px-4 py-2 text-sm font-bold flex flex-wrap items-center justify-center gap-3">
+          <span>
+            {tr(
+              "Your browser storage is full — your latest changes aren't saved.",
+              'Dein Browser-Speicher ist voll — deine letzten Änderungen werden nicht gespeichert.'
+            )}
+          </span>
+          <button
+            onClick={exportSessionFile}
+            className="underline font-bold uppercase text-xs shrink-0"
+          >
+            {tr('Save session (.json)', 'Sitzung sichern (.json)')}
+          </button>
         </div>
       )}
 
@@ -1300,6 +1340,7 @@ const App: React.FC = () => {
               uploadedImage={uploadedImage}
               uploadError={uploadError}
               analysis={analysis}
+              analysisOk={analysisOk}
               analysisSaved={analysisSaved}
               videoStatus={videoStatus}
               onImageUpload={handleImageUpload}
@@ -1393,7 +1434,7 @@ const App: React.FC = () => {
               onAnswerChange={setAnswerDraft}
               isExistingMemory={!!memoryFor(selectedWord.id)}
               onSave={saveBuzzwordAnswer}
-              onDismiss={() => setSelectedWord(null)}
+              onDismiss={closeBuzzwordModal}
               onCloseClick={closeBuzzwordModalWithSfx}
               perspective={perspective}
               isGeneratingPerspective={isGeneratingPerspective}
