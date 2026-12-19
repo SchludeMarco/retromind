@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'RetroMind als Android-App': {
+    title: 'RetroMind as an Android app',
+    text: 'RetroMind is now also an app for Android phones, to download as `RetroMind.apk` from the GitHub release “android”. When the app starts, Spotify opens once by itself, so the journey plays full songs; back in RetroMind the ignition key is waiting. Everything else is the same RetroMind as in the browser and stays up to date by itself.',
+  },
   'Zeitsprung zu Back to the Future: langsamer, hin und zurück': {
     title: 'Time jump to Back to the Future: slower, there and back',
     text: 'Opening Back to the Future now takes a little over 3 seconds instead of 2, and the jump back to RetroMind almost 3 instead of just over 1. The year counter starts slowly, races in the middle and brakes before the target, so you see the years go by – on the way back to today too.',

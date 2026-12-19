@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **RetroMind als Android-App** (2026-12-19, PR #439):
+  RetroMind gibt es jetzt auch als App fürs Android-Handy, zum Herunterladen
+  als `RetroMind.apk` im GitHub-Release „android“. Beim Start der App öffnet
+  sich automatisch einmal Spotify, damit die Reise ganze Songs spielt; zurück
+  in RetroMind wartet der Zündschlüssel. Alles andere ist dieselbe RetroMind
+  wie im Browser und bleibt automatisch aktuell.
+
 - **Zeitsprung zu Back to the Future: langsamer, hin und zurück** (2026-12-19, PR #437):
   Der Übergang beim Öffnen von Back to the Future dauert jetzt gut 3
   Sekunden statt 2, der Rücksprung zu RetroMind knapp 3 statt gut 1. Der
