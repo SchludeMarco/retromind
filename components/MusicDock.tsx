@@ -428,7 +428,7 @@ export const MusicDock: React.FC<MusicDockProps> = ({
               <p className="music-dock-title" aria-live="polite">
                 <FitMarquee text={ready ? shownTitle ?? 'Spotify' : tr('Spotify is loading …', 'Spotify lädt …')} maxSize={22} minSize={14} />
               </p>
-              <FavoriteHeart title={ready ? shownTitle : null} uri={favUri} image={live?.image ?? null} where={source} className="music-dock-heart" size={22} />
+              <FavoriteHeart title={ready ? shownTitle : null} uri={favUri} spotifyUri={spotifyUri} image={live?.image ?? null} where={source} className="music-dock-heart" size={22} />
             </div>
             </div>
             {ready && canSkip && (

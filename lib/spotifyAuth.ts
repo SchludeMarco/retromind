@@ -17,12 +17,16 @@ const TOKEN_ENDPOINT = 'https://accounts.spotify.com/api/token';
 // visitor's own Spotify app and has to see what it plays (lib/spotifyConnect).
 // user-library-modify + playlist-*: the song that plays goes into the
 // visitor's own playlists or Liked Songs (lib/spotifyApi, Marco 2026-12-16).
+// user-library-read: the heart in the player shows whether the song already
+// is in the Liked Songs (Marco, 2026-12-19).
 const SCOPES =
   'user-read-private user-read-email streaming user-modify-playback-state user-read-playback-state ' +
-  'user-library-modify playlist-read-private playlist-read-collaborative playlist-modify-public playlist-modify-private';
+  'user-library-modify user-library-read playlist-read-private playlist-read-collaborative playlist-modify-public playlist-modify-private';
 const VERIFIER_KEY = 'retromind.spotify.verifier';
 const STATE_KEY = 'retromind.spotify.state';
 const REFRESH_TOKEN_KEY = 'retromind.spotify.refresh_token';
+/** sessionStorage: the page to come back to after Spotify's redirect (it always lands on "/"). */
+const RETURN_KEY = 'retromind.spotify.return';
 
 export interface SpotifyToken {
   accessToken: string;
@@ -69,6 +73,7 @@ export async function beginSpotifyLogin(options: { switchAccount?: boolean } = {
   const state = randomString(16);
   sessionStorage.setItem(VERIFIER_KEY, verifier);
   sessionStorage.setItem(STATE_KEY, state);
+  sessionStorage.setItem(RETURN_KEY, window.location.pathname + window.location.search);
   const params = new URLSearchParams({
     client_id: clientId,
     response_type: 'code',
@@ -101,7 +106,11 @@ export async function consumeSpotifyRedirect(): Promise<SpotifyRedirectResult> {
     url.searchParams.delete('code');
     url.searchParams.delete('state');
     url.searchParams.delete('error');
-    window.history.replaceState({}, '', url.toString());
+    // Back to the page the login started from (Spotify always returns to "/").
+    const back = sessionStorage.getItem(RETURN_KEY);
+    sessionStorage.removeItem(RETURN_KEY);
+    const target = back && back.startsWith('/') && !back.startsWith('//') && url.pathname === '/' && !url.search ? back : null;
+    window.history.replaceState({}, '', target ? `${target}${url.hash}` : url.toString());
   };
 
   const expectedState = sessionStorage.getItem(STATE_KEY);
@@ -256,4 +265,63 @@ export function loadPersistedSpotifyRefreshToken(): string | null {
   } catch {
     return null;
   }
+}
+
+// ---------------------------------------------------------------------------
+// Signing in again by itself (Marco, 2026-12-19: "Die App soll sich merken,
+// ob ich als Spotify Premium Nutzer mal angemeldet war, weil das muss ich
+// immer wieder neu machen"). When a device had a Spotify login (the Premium
+// mark above, which also travels to other devices through lib/sync) but the
+// login is gone (refresh token missing, or Spotify no longer accepts it,
+// e.g. after its six months), the app goes to Spotify's sign-in on its own.
+// Spotify sends someone who is still signed in there and already agreed
+// straight back without asking anything, so it only looks like a short
+// reload. Kept per device and spaced out, so it can never loop: at most once
+// every 10 minutes, and after a sign-in that didn't work (cancelled, error)
+// not again for a day.
+const AUTO_KEY = 'retromind.spotify.autoLogin';
+const AUTO_GAP = 10 * 60_000;
+const AUTO_PAUSE = 24 * 60 * 60_000;
+
+function autoState(): { at: number; pauseUntil: number } {
+  try {
+    const v = JSON.parse(localStorage.getItem(AUTO_KEY) || '{}');
+    return { at: Number(v.at) || 0, pauseUntil: Number(v.pauseUntil) || 0 };
+  } catch {
+    return { at: 0, pauseUntil: 0 };
+  }
+}
+
+function writeAuto(v: { at: number; pauseUntil: number }) {
+  try {
+    localStorage.setItem(AUTO_KEY, JSON.stringify(v));
+  } catch {
+    /* storage unavailable: then no automatic sign-in either (see below) */
+  }
+}
+
+/**
+ * Starts Spotify's sign-in by itself when this device had a login that got
+ * lost. Returns true when the page is on its way to Spotify.
+ */
+export async function trySilentSpotifyLogin(): Promise<boolean> {
+  if (!getSpotifyClientId() || !hadPremiumLogin()) return false;
+  const now = Date.now();
+  const st = autoState();
+  if (now < st.pauseUntil || now - st.at < AUTO_GAP) return false;
+  writeAuto({ at: now, pauseUntil: 0 });
+  // Without working storage the guard above can't hold: don't risk a loop.
+  if (autoState().at !== now) return false;
+  try {
+    await beginSpotifyLogin();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The sign-in came back with an error: no automatic attempt for a day. */
+export function pauseSilentSpotifyLogin() {
+  const st = autoState();
+  if (Date.now() - st.at < AUTO_GAP) writeAuto({ at: st.at, pauseUntil: Date.now() + AUTO_PAUSE });
 }

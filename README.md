@@ -645,9 +645,16 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   `user-read-playback-state`). Beim Verlassen der Seite hält die App an.
   Die stündliche Erneuerung der Anmeldung teilen sich alle Teile der App
   (Spotify gibt jeden Erneuerungs-Schlüssel nur einmal her), bei
-  Netzfehlern bleibt die Anmeldung erhalten; geht ein Premium-Login doch
-  verloren, steht oben „Nur Ausschnitte: für ganze Songs neu bei Spotify
-  anmelden“. Schon auf dem Willkommensbildschirm der Zeitreise prüft
+  Netzfehlern bleibt die Anmeldung erhalten. **Die App merkt sich, dass
+  man mit Spotify angemeldet war** (auch über Geräte hinweg): Geht die
+  Anmeldung verloren (Schlüssel fehlt oder Spotify nimmt ihn nicht mehr,
+  etwa nach Spotifys sechs Monaten), geht sie beim Öffnen von selbst zu
+  Spotify; wer dort noch angemeldet ist, kommt ohne Rückfrage sofort
+  zurück, es wirkt wie ein kurzes Neuladen (höchstens alle 10 Minuten,
+  nach einem Abbruch erst am nächsten Tag wieder). Ein abgelehnter
+  Schlüssel wird nicht mehr gelöscht, weil das Löschen sich auf alle
+  Geräte übertrug. Klappt das nicht, steht oben „Nur Ausschnitte: für
+  ganze Songs neu bei Spotify anmelden“. Schon auf dem Willkommensbildschirm der Zeitreise prüft
   RetroMind auf dem Handy, ob die Spotify-App bereit ist (wie vor der Tür
   der Gaming-Halle): Wenn nicht, öffnet ein grüner, pulsierender Knopf sie;
   zurück in RetroMind steht dort „Spotify bereit: auf der Reise ganze
@@ -700,7 +707,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   gemerkten Songs mit Kommentar, woher sie kamen (etwa „Musik der 80er“ oder
   Hallenmusik) und Datum; ▶ spielt einen davon noch einmal, ✎ ändert den
   Kommentar. Die Liste gleicht sich wie alle Daten zwischen Zeitreise,
-  Gaming-Halle und Geräten ab.
+  Gaming-Halle und Geräten ab. **Mit Spotify-Login legt das Herz den Song
+  stattdessen direkt in die eigenen Spotify-Lieblingssongs** (`PUT
+  /v1/me/library`), ein zweiter Tipp nimmt ihn wieder raus (`DELETE`), und
+  das Herz ist schon gefüllt, wenn der Song dort bereits liegt
+  (`GET /v1/me/library/contains`, Erlaubnis `user-library-read`; ältere
+  Logins sehen das erst nach der nächsten Anmeldung). Eine kurze Zeile
+  unten bestätigt es. Ohne Login bleibt alles wie oben.
 - **Bildschirmfarbe von Blau bis Orange** – ein Regler in den Einstellungen
   unter der Schriftgröße färbt die ganze App wärmer (Richtung Orange, wie das
   Nachtlicht am Handy) oder kühler (Richtung Blau), in allen Designs und in

@@ -32,6 +32,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Herz im Player speichert bei Spotify': {
+    title: 'The heart in the player saves to Spotify',
+    text: 'Signed in with Spotify, the heart next to the song title now puts the song straight into your Spotify Liked Songs instead of only into RetroMind. If the song is already there, the heart is filled right away; a second tap takes it out again. Without a Spotify login, the heart keeps saving songs in the app as before.',
+  },
+  'Spotify-Anmeldung bleibt': {
+    title: 'Your Spotify login stays',
+    text: 'RetroMind now remembers that you were signed in with Spotify. If the login gets lost, the app signs you back in by itself when you open it: if you are still signed in at Spotify, it just looks like a quick reload. And the login no longer drops out on all your devices just because one device held an outdated key.',
+  },
   'Damals-Umfrage': {
     title: 'Back-then poll',
     text: 'The start screen now has a question about back then every day, with four answers to tap: What did you love to eat as a kid? Which console was yours? What was cool, what was totally uncool? Only after your tap do you see what the other guests picked, as bars with their initials. You can still change your answer during the day.',

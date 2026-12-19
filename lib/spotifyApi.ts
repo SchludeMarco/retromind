@@ -22,6 +22,11 @@ export function setSpotifyApiToken(source: TokenSource | null, scope = '') {
   tokenSource = source;
   grantedScope = source ? scope : '';
   myId = null;
+  // Another account (or none): what was known about its Liked Songs is gone.
+  liked.clear();
+  asked.clear();
+  likedVersion++;
+  likedListeners.forEach((l) => l());
   listeners.forEach((l) => l());
 }
 
@@ -213,7 +218,7 @@ export function spotifyWebUrl(uri: string): string | null {
 }
 
 
-async function send(method: 'POST' | 'PUT', path: string, body?: unknown): Promise<boolean> {
+async function send(method: 'POST' | 'PUT' | 'DELETE', path: string, body?: unknown): Promise<boolean> {
   const token = await tokenSource?.();
   if (!token) return false;
   try {
@@ -258,6 +263,58 @@ export function addToPlaylist(playlistId: string, uri: string): Promise<boolean>
 }
 
 /** Saves a song to the visitor's Liked Songs. */
-export function saveToLikedSongs(uri: string): Promise<boolean> {
-  return send('PUT', `/me/library?uris=${encodeURIComponent(uri)}`);
+export async function saveToLikedSongs(uri: string): Promise<boolean> {
+  const ok = await send('PUT', `/me/library?uris=${encodeURIComponent(uri)}`);
+  if (ok) setLiked(uri, true);
+  return ok;
+}
+
+// --- The heart in the player -> Spotify's Liked Songs ----------------------
+// (Marco, 2026-12-19: "einen zu meinen Lieblingssongs auf Spotify hinzufügen
+// Button im Radio Player anstatt einfach zu den Lieblingssongs in der App").
+// Signed in with Spotify, the heart next to the song saves it straight into
+// the visitor's Liked Songs, and tapping it again takes it out, like the
+// heart in Spotify itself. What is known per song is shared by every heart
+// on the page (music panel, mini player, gaming hall).
+
+const liked = new Map<string, boolean>();
+const asked = new Set<string>();
+const likedListeners = new Set<() => void>();
+let likedVersion = 0;
+
+function setLiked(uri: string, on: boolean) {
+  liked.set(uri, on);
+  likedVersion++;
+  likedListeners.forEach((l) => l());
+}
+
+/** true/false when known for this song, null while unknown. Asks Spotify once per song. */
+export function useLikedOnSpotify(uri: string | null): boolean | null {
+  useSyncExternalStore(
+    (cb) => {
+      likedListeners.add(cb);
+      return () => likedListeners.delete(cb);
+    },
+    () => likedVersion
+  );
+  if (!uri || !uri.startsWith('spotify:track:')) return null;
+  if (!asked.has(uri) && tokenSource && grantedScope.split(/\s+/).includes('user-library-read')) {
+    asked.add(uri);
+    get(`/me/library/contains?uris=${encodeURIComponent(uri)}`).then((data) => {
+      if (Array.isArray(data) && typeof data[0] === 'boolean' && !liked.has(uri)) setLiked(uri, data[0]);
+    });
+  }
+  return liked.has(uri) ? liked.get(uri)! : null;
+}
+
+/** Takes a song out of the visitor's Liked Songs again. */
+export async function removeFromLikedSongs(uri: string): Promise<boolean> {
+  const ok = await send('DELETE', `/me/library?uris=${encodeURIComponent(uri)}`);
+  if (ok) setLiked(uri, false);
+  return ok;
+}
+
+/** true when the heart in the player saves to Spotify (signed in, with permission for the Liked Songs). */
+export function likesGoToSpotify(): boolean {
+  return !!tokenSource && grantedScope.split(/\s+/).includes('user-library-modify');
 }
