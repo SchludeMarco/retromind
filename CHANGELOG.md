@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Leiseres, geheimnisvolleres Flüstern beim Start** (2026-12-19, PR #PRNUM):
+- **Leiseres, geheimnisvolleres Flüstern beim Start** (2026-12-19, PR #426):
   „The power of your past“ beim Druck auf „Ab in die Vergangenheit“ klingt
   jetzt wie ein echtes, hauchiges Flüstern: leiser, etwas langsamer, mit
   weitem, weichem Nachhall, der langsam verklingt. Der Sog der Zeitmaschine
