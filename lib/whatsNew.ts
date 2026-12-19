@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  "Erst den Schlüssel umdrehen, dann rockt's": {
+    title: 'Turn the key first, then it rocks',
+    text: 'The first time you open RetroMind, the welcome screen shows an ignition lock with "Turn the key" instead of "Go back in time". Tap it and the key turns, the starter cranks, the engine coughs and dies, a second, weaker try fails too (the screen judders along), and right then the band of the metal jingle kicks in. After that, "Go back in time" appears as usual. With sound off there is no key and the clock runs at once. The engine sound is a real recording (source in the imprint).',
+  },
   'Leiseres, geheimnisvolleres Flüstern beim Start': {
     title: 'A softer, more mysterious whisper at the start',
     text: '"The power of your past" when you press "Go back in time" now sounds like a real, breathy whisper: quieter, a little slower, with a wide, soft echo that slowly fades away. The time machine\'s pull steps back even further.',
