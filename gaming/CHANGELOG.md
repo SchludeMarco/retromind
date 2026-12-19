@@ -8,6 +8,10 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Power-up-Sound beim Klick auf Gaming und Back to the Future** (2026-12-19, PR #431):
+  Wer auf Gaming oder Back to the Future tippt, hört jetzt einen echten
+  Power-up-Sound statt des alten Brummens beim Aufladen.
+
 - **Hallenmusik springt nicht mehr im Sekundentakt** (2026-12-19, PR #429):
   Seit Gaming direkt über RetroMind aufgeht, stritten sich die Musik von
   RetroMind und die Hallenmusik um denselben Spotify-Zugang: Jede hielt das
