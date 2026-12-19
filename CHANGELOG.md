@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Power-up-Sound beim Klick auf Gaming und Back to the Future** (2026-12-19, PR #431):
+  Wer auf Gaming oder Back to the Future tippt, hört jetzt einen echten
+  Power-up-Sound statt des alten Brummens beim Aufladen.
+
 - **Start-Knopf bei jedem App-Start** (2026-12-19, PR #430):
   Beim Öffnen von RetroMind kommt jetzt immer zuerst ein schlichter
   Bildschirm mit dem RetroMind-Logo, dem Slogan und einem großen Knopf

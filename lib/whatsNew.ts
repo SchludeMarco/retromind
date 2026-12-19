@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Power-up-Sound beim Klick auf Gaming und Back to the Future': {
+    title: 'Power-up sound when you tap Gaming or Back to the Future',
+    text: 'Tapping Gaming or Back to the Future now plays a real power-up sound instead of the old charging hum.',
+  },
   'Start-Knopf bei jedem App-Start': {
     title: 'A start button every time the app opens',
     text: 'When you open RetroMind, you now always see a clean screen first with the RetroMind logo, the slogan and one big "Start" button with an ignition key, whether or not the browser already allows sound, and even with sound off. The button looks like the rest of the app (warm night light, chrome logo, metal button). One tap turns the key, the engine cranks and the metal jingle kicks in.',

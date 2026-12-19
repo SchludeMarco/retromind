@@ -205,7 +205,7 @@ const INTRO_WAIT_MS = 4000;
 
 // Recordings fetched once and kept decoded (the intro, the start whisper).
 const recordings = new Map<string, Promise<AudioBuffer | null>>();
-function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer | null> {
+export function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer | null> {
   let load = recordings.get(url);
   if (!load) {
     load = fetch(url)

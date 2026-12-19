@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { getLang, tr } from '../lib/i18n';
 import { useTheme } from '../lib/theme';
 import { isMuted } from '../lib/mute';
-import { sharedAudioContext } from '../lib/clockSounds';
+import { loadRecording, sharedAudioContext } from '../lib/clockSounds';
 import { duckMusic, holdMusic } from '../lib/musicDuck';
 import {
   TIMETRAVEL_ORIGIN,
@@ -227,6 +227,51 @@ function chargeSound(back: boolean, seconds: number) {
   }
 }
 
+// The power-up when Gaming or Back to the Future is clicked (Marco,
+// 2026-12-19: "Dieser Sound soll kommen wenn man auf Gaming oder back to the
+// future klickt"): "Powerup 3" by JustInvoke (freesound.org, sound 138491,
+// CC0). It replaces the synthetic charge-up on the way in; where the
+// recording cannot play, the charge-up sounds instead.
+const POWERUP_URL = '/audio/retromind-powerup.mp3';
+
+/** Fetches the power-up ahead, so it plays the moment the button is tapped. */
+function preloadPowerUp() {
+  const c = sharedAudioContext();
+  if (c) void loadRecording(c, POWERUP_URL);
+}
+
+function powerUpSound(fallbackSeconds: number) {
+  const c = audio();
+  if (!c) return;
+  let played = false;
+  // Not decoded yet after a short wait: the charge-up answers the tap instead.
+  const fallback = window.setTimeout(() => {
+    if (!played) {
+      played = true;
+      chargeSound(false, fallbackSeconds);
+    }
+  }, 250);
+  loadRecording(c, POWERUP_URL).then((buffer) => {
+    if (played) return;
+    played = true;
+    window.clearTimeout(fallback);
+    if (!buffer || isMuted()) {
+      if (!buffer) chargeSound(false, fallbackSeconds);
+      return;
+    }
+    try {
+      const src = c.createBufferSource();
+      src.buffer = buffer;
+      const gain = c.createGain();
+      gain.gain.value = 0.55;
+      src.connect(gain).connect(sfxOut(c));
+      src.start(c.currentTime + 0.01);
+    } catch {
+      /* no sound then */
+    }
+  });
+}
+
 /** Arrival: a deep boom, a crack of thunder and a bright chime. */
 function arrivalSound() {
   const c = audio();
@@ -390,6 +435,11 @@ export const TimetravelPortal: React.FC<{
 }> = ({ music = null, kind = 'future', fromYear }) => {
   const cfg = CONFIGS[kind];
   const req = cfg.useRequest();
+  // Fetched ahead, so the power-up plays the moment the button is tapped.
+  useEffect(() => {
+    const t = window.setTimeout(preloadPowerUp, 3000);
+    return () => window.clearTimeout(t);
+  }, []);
   const theme = useTheme();
   const [phase, setPhase] = useState<Phase>('closed');
   const [src, setSrc] = useState('');
@@ -472,7 +522,7 @@ export const TimetravelPortal: React.FC<{
       if (kind === 'gaming') holdMusic(true);
       // A frame kept from the last visit was told to stay silent: it may sound again.
       if (!fresh) post({ type: 'rm-tt:unhidden' });
-      chargeSound(false, (fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS) / 1000);
+      powerUpSound((fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS) / 1000);
       if (fresh) reload(req.area);
       else if (req.area) post({ type: 'rm-tt:go', area: req.area });
       try {
