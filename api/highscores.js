@@ -9,7 +9,11 @@
 // POST /api/highscores {game, name, score, week?, day?} → the new table; with week
 //      the score also goes on that week's table (kept 30 days), with day on that
 //      day's table (kept 3 days)
-// The Zeitreise's year riddle uses game "jahr" with day (lib/yearRiddle.ts).
+// The Zeitreise's year riddle uses game "jahr" with day (lib/yearRiddle.ts),
+// its lost habit of the day game "habit" with week (lib/lostHabits.ts).
+// GET  /api/highscores?poll=YYYY-MM-DD → { votes: [{choice, name}], mine }: the Zeitreise's
+//      "Damals-Umfrage" of that day (lib/thenPoll.ts), who picked what
+// POST /api/highscores {poll: "YYYY-MM-DD", choice: 0-3, name} → your vote (one per guest, changeable)
 // GET  /api/highscores?tops=1          → { tops: {game: {name, score, me?}} }: each game's record and its holder
 // GET  /api/highscores?news=1           → { news: [{game, name, score, at}] }: who overtook me
 // GET  /api/highscores?vapid=1          → { key } public key for push subscriptions
@@ -73,6 +77,8 @@ const GAMES = {
   boss: { max: 9_999 },
   // The Zeitreise's year riddle of the day (lib/yearRiddle.ts): 100, 80, 60, 40 or 20 points.
   jahr: { max: 100, min: 20 },
+  // The Zeitreise's "lost habit of the day" (lib/lostHabits.ts): habits done that week, 1 to 7.
+  habit: { max: 7, min: 1 },
 };
 const KEEP = 50;
 const SHOW = 10;
@@ -102,6 +108,7 @@ const dayKey = (game, day) => `rm:hs:d:${day}:${game}`;
 const newsKey = (pid) => `rm:hs:news:${pid}`;
 // The guests who like a game ("Spiel liken", Marco 2026-10-21): a set of player hashes, so each guest counts once.
 const likesKey = (game) => `rm:hs:likes:${game}`;
+const pollKey = (day) => `rm:poll:${day}`;
 // Every catalog game or archive find that has had a like, so a GET knows which sets to count.
 const LIKED_KEY = "rm:hs:liked";
 const LIKED_MAX = 1000;
@@ -177,6 +184,7 @@ const GAME_NAMES = {
   blitzcombo: ["Combo Blitz", "Combo-Blitz"],
   boss: ["the boss of the week", "Endgegner der Woche"],
   jahr: ["the year riddle", "Jahresrätsel"],
+  habit: ["the lost habit of the day", "Vergessene Gewohnheit des Tages"],
 };
 
 function sendAlerts(pid, game, name) {
@@ -254,6 +262,7 @@ export default async function handler(req, res) {
     if (req.query?.likes) return res.status(200).json({ likes: {}, mine: [], ready: false });
     if (req.query?.tops) return res.status(200).json({ tops: {}, ready: false });
     if (req.method === "POST" && "like" in body) return res.status(200).json({ ok: false, ready: false });
+    if (req.query?.poll || (req.method === "POST" && "poll" in body)) return res.status(200).json({ votes: [], mine: null, ready: false });
     if (req.method === "POST" && ("push" in body || "prefs" in body || "challengeWon" in body || "adventOpened" in body)) return res.status(200).json({ ok: false });
   }
   const me = configured() ? await playerId(req) : null;
@@ -305,6 +314,30 @@ export default async function handler(req, res) {
       }
       const [, count] = await redis([[body.on === false ? "SREM" : "SADD", likesKey(game), me], ["SCARD", likesKey(game)]]);
       return res.status(200).json({ ok: true, count: Number(count), liked: body.on !== false, ready: true });
+    }
+    if ((req.method === "GET" && req.query?.poll) || (req.method === "POST" && "poll" in body)) {
+      // The "Damals-Umfrage" (Marco, 2026-12-19): one vote per guest and day, with initials, so
+      // friends see who else picked the same answer. Kept 14 days.
+      const day = req.method === "POST" ? body.poll : req.query.poll;
+      if (!validDay(day)) return res.status(400).json({ error: "bad_day" });
+      const k = pollKey(day);
+      if (req.method === "POST") {
+        const choice = Math.floor(Number(body.choice));
+        if (!(choice >= 0 && choice <= 3)) return res.status(400).json({ error: "bad_choice" });
+        if (!me) return res.status(200).json({ votes: [], mine: null, ok: false, ready: true });
+        let name = String(body.name || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 3);
+        if (BLOCKED.has(name)) name = "XXX";
+        await redis([["HSET", k, me, `${choice}:${name.length === 3 ? name : ""}`], ["EXPIRE", k, 14 * 86_400]]);
+      }
+      const [flat] = await redis([["HGETALL", k]]);
+      const votes = [];
+      let mine = null;
+      for (let i = 0; i + 1 < (flat || []).length; i += 2) {
+        const [c, name] = String(flat[i + 1]).split(":");
+        votes.push({ choice: Number(c), name: name || "" });
+        if (me && flat[i] === me) mine = Number(c);
+      }
+      return res.status(200).json({ votes, mine, ready: true });
     }
     if (req.method === "POST" && "push" in body) {
       if (!me) return res.status(200).json({ ok: false });
@@ -364,7 +397,7 @@ export default async function handler(req, res) {
     try {
       // The boss table is a week's list of slayers, not a duel: nobody gets "beaten" news for it.
       // The year riddle is a daily table where many tie at 100: no "beaten" news either.
-      if (game !== "boss" && game !== "jahr") await notifyBeaten(parse(beforeFlat || []), game, name, score, me);
+      if (game !== "boss" && game !== "jahr" && game !== "habit") await notifyBeaten(parse(beforeFlat || []), game, name, score, me);
     } catch (e) {
       console.error("highscores notify:", e?.message || e);
     }

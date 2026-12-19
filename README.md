@@ -169,6 +169,26 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ohne Lösung (Teilen-Menü, sonst WhatsApp und Zwischenablage). Der Spielstand
   liegt unter `retromind.riddle` und wird synchronisiert; „Neu“-Schild, bis
   das erste Rätsel gespielt ist.
+- **Vergessene Gewohnheit des Tages** ([`lib/lostHabits.ts`](lib/lostHabits.ts),
+  [`components/LostHabit.tsx`](components/LostHabit.tsx)) – unter dem
+  Jahresrätsel jeden Tag eine Karte im warmen Sepia-Look mit etwas, das man
+  früher ständig gemacht hat und heute kaum noch macht, obwohl es sich lohnt
+  (40 handverlesene Gewohnheiten, zweisprachig, für alle Gäste am selben Tag
+  dieselbe): „Früher“, „Warum es noch heute gut ist“ und eine kleine
+  Challenge. „Hab ich gemacht“ hakt den Tag ab; die Anzahl der Woche geht mit
+  Kürzel in die Wochentabelle „Old-School-Helden dieser Woche“
+  ([`api/highscores.js`](api/highscores.js), Spiel `habit` mit Wochentabelle,
+  ohne „Überholt“-Mitteilungen). Gespeichert unter `retromind.habits`,
+  synchronisiert.
+- **Damals-Umfrage** ([`lib/thenPoll.ts`](lib/thenPoll.ts),
+  [`components/ThenPoll.tsx`](components/ThenPoll.tsx)) – unter der
+  vergessenen Gewohnheit jeden Tag eine Multiple-Choice-Frage über früher
+  (Essen, Spielzeug, Konsolen, Hobbys, was cool und was uncool war; 38
+  Fragen, zweisprachig, für alle am selben Tag dieselbe). Erst nach dem
+  eigenen Tipp erscheinen die Antworten der anderen als Balken mit Prozent
+  und Kürzeln ([`api/highscores.js`](api/highscores.js) `?poll=Tag`, eine
+  Stimme pro Gast, änderbar, 14 Tage gespeichert). Eigene Wahl unter
+  `retromind.poll`, synchronisiert.
 - **„Heute“ im grünen „Als Nächstes“-Kasten** ([`components/Interview.tsx`](components/Interview.tsx)
   `NextStep`) – über dem nächsten Schritt stehen alle täglichen Aufgaben zum
   Abhaken (Jahresrätsel, Adventstür bis zum 24., Frage des Tages) mit „Heute:
@@ -1350,6 +1370,9 @@ Ideen nur für die Gaming-Edition stehen in deren
   Rätsel noch offen ist (wie bei der Tages-Challenge der Spielhalle), eine
   Wochen- oder Monatswertung mit Pokal im Profil, und ein Hörhinweis mit dem
   Nr.-1-Hit als Ausschnitt.
+- **Vergessene Gewohnheit ausbauen:** in die Liste „Heute“ aufnehmen,
+  Gäste eigene vergessene Gewohnheiten vorschlagen lassen, und ein Foto als
+  Beweis zur Challenge.
 - **Gemeinsame Zeitleiste der Freunde:** Gäste hängen eigene Fotos oder kurze
   Geschichten an ein Jahr („1998, unser erster Urlaub“), alle sehen sie.
 - **Zeitkapsel:** eine Nachricht an sich selbst oder die anderen, die sich erst
