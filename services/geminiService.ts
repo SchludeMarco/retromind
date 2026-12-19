@@ -101,25 +101,41 @@ export async function generatePerspectiveQuestion(
   }
 }
 
+export interface ImageAnalysisResult {
+  text: string;
+  /** false for any error/placeholder text — callers must not offer to save this as a memory. */
+  ok: boolean;
+}
+
 export async function analyzeMemoryImage(
   imageBase64: string,
   mimeType: string
-): Promise<string> {
+): Promise<ImageAnalysisResult> {
   try {
     const { text } = await callApi("analyzeImage", { imageBase64, mimeType });
-    return (text as string) || tr("Sorry, I couldn't describe this picture.", "Ich konnte dieses Bild leider nicht beschreiben.");
+    if (text) return { text: text as string, ok: true };
+    return {
+      text: tr("Sorry, I couldn't describe this picture.", "Ich konnte dieses Bild leider nicht beschreiben."),
+      ok: false,
+    };
   } catch (e) {
-    if ((e as ApiError).code === "under_18") return (e as Error).message;
+    if ((e as ApiError).code === "under_18") return { text: (e as Error).message, ok: false };
     if ((e as ApiError).code === "not_configured") {
-      return tr(
-        "Photo analysis isn't active in this demo (no server key).",
-        "Die Bildanalyse ist in diesem Demo nicht aktiv (kein Server-Schlüssel)."
-      );
+      return {
+        text: tr(
+          "Photo analysis isn't active in this demo (no server key).",
+          "Die Bildanalyse ist in diesem Demo nicht aktiv (kein Server-Schlüssel)."
+        ),
+        ok: false,
+      };
     }
-    return tr(
-      "Photo analysis just failed. Please try again later.",
-      "Die Bildanalyse ist gerade fehlgeschlagen. Versuch es später noch einmal."
-    );
+    return {
+      text: tr(
+        "Photo analysis just failed. Please try again later.",
+        "Die Bildanalyse ist gerade fehlgeschlagen. Versuch es später noch einmal."
+      ),
+      ok: false,
+    };
   }
 }
 
