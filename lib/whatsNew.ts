@@ -44,6 +44,10 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'Arcade door: a real room instead of a red box',
     text: 'When the arcade door swung open, a flat red area used to glow behind it that looked stuck on. Now you look into the real, dark hall, lit from inside by a flickering red emergency lamp; the door frame casts shadows inward, and the red light falls onto the wet street in front of the door instead of glowing as a rim around it.',
   },
+  'Neuer Startsound: Golf-3-Zündung': {
+    title: 'New start sound: a Golf 3 ignition',
+    text: 'At app start you now hear a real ignition: a 1996 VW Golf 3 is started and the engine catches, instead of an engine stalling twice.',
+  },
   'Zündung beim App-Start, Intro mit „Start“': {
     title: 'Ignition at app start, intro with “Start”',
     text: 'When you open the app, the engine now stalls instead of the guitar playing. Pressing “Start” silences it and the intro melody kicks in; once you’re in, “Retro Mind” is sung.',

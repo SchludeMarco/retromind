@@ -218,3 +218,6 @@ gebaut oder ausgeliefert.
 - `SplashScreen-zuendschluessel.tsx.txt`: der Zündschlüssel „Turn the key“
   vor dem Intro samt CSS (entfernt am 2026-12-19, der Motor startet jetzt
   direkt beim App-Start).
+- `retromind-engine-subaru.mp3`: der Subaru, der beim Start zweimal nicht
+  anspringt (iainmccurdy, freesound.org 643126, CC BY 4.0; ersetzt am
+  2026-12-20 durch Marcos Golf-3-Zündung, die anspringt).
