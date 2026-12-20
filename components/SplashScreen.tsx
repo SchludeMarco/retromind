@@ -12,6 +12,8 @@ import { TravelDatePicker } from './TravelDatePicker';
 import { setFullSongsWanted, useFullSongsCheck, useFullSongsWanted } from '../lib/fullSongs';
 import { openSpotifyApp } from '../lib/spotifyConnect';
 import { beginSpotifyLogin } from '../lib/spotifyAuth';
+import { holdPreload, usePreload } from '../lib/preload';
+import { PreloadLine, PreloadStatus } from './PreloadStatus';
 
 // After the start button the time machine pulls you in (Marco, 2026-10-14):
 // everything spirals into the clock's face while rings rush towards its
@@ -28,6 +30,11 @@ const CALM_WARP_MS = 500;
 const HEARD_NOTE_MS = 6000;
 // The speed the time machine needs, reached as the warp swallows everything.
 const TIME_SPEED = 88;
+// The start button waits for the start's sounds (lib/preload.ts) at most
+// this long; then it lets you start anyway and they load as they play.
+const WARM_UP_MAX_MS = 6000;
+// The engine and the jingle after the key: the preloading pauses meanwhile.
+const IGNITION_HOLD_MS = 3000;
 
 // A time-travel film's look for the welcome screen (Marco, 2026-10-18: "viel
 // mehr dem Thema entsprechend … gerne dem Film zurück in die Zukunft
@@ -313,6 +320,16 @@ export const SplashScreen: React.FC<{
   // The key on it simply turns with the tap (Marco, 2026-12-19: "Schlüssel
   // sollte sich einfach umdrehen"), then the screen opens.
   const [keyTurning, setKeyTurning] = useState(false);
+  // The key turns once the start's sounds are ready (or after a short wait),
+  // so the engine and the jingle don't load while they should already play.
+  const preload = usePreload();
+  const [waitedLong, setWaitedLong] = useState(false);
+  useEffect(() => {
+    if (!gate) return;
+    const t = window.setTimeout(() => setWaitedLong(true), WARM_UP_MAX_MS);
+    return () => window.clearTimeout(t);
+  }, [gate]);
+  const keyReady = preload.coreReady || waitedLong;
   const [beat, setBeat] = useState(0);
   const wasWaiting = useRef(false);
   const heardRef = useRef(false);
@@ -397,6 +414,8 @@ export const SplashScreen: React.FC<{
     setStruck(true);
     setStage('warp');
     playWarp({ shout: true });
+    // The warp, the flash and the iris ask a lot of the phone: no downloads meanwhile.
+    holdPreload((reduceMotion ? CALM_WARP_MS : WARP_MS) + FLASH_MS + IRIS_MS + 500);
     setSloganShouted(true);
     const warp = reduceMotion ? CALM_WARP_MS : WARP_MS;
     // The speedometer: slow off the line, then faster and faster up to 88.
@@ -555,6 +574,8 @@ export const SplashScreen: React.FC<{
           </a>
         </p>
       </div>
+      {/* Still preloading after the start button (lib/preload.ts): one quiet line. */}
+      {!struck && !gate && <PreloadLine />}
       </div>
       {at88 && !reduceMotion && (
         <div aria-hidden="true" className="rm-fire-trails">
@@ -583,10 +604,12 @@ export const SplashScreen: React.FC<{
               unlocks on any tap); the engine and the jingle follow at once. */}
           <button
             type="button"
-            className={`rm-flux-start rm-go-button ${keyTurning ? 'is-turning' : ''}`}
+            className={`rm-flux-start rm-go-button ${keyTurning ? 'is-turning' : ''} ${keyReady ? '' : 'is-warming'}`}
+            aria-disabled={!keyReady}
             onClick={() => {
-              if (keyTurning) return;
+              if (keyTurning || !keyReady) return;
               setKeyTurning(true);
+              holdPreload(IGNITION_HOLD_MS);
               ignitionRef.current?.fire();
               setTimeout(() => { setGate(false); setKeyTurning(false); }, 650);
             }}
@@ -594,8 +617,9 @@ export const SplashScreen: React.FC<{
             autoFocus
           >
             <span aria-hidden="true" className="rm-go-key">🔑</span>
-            <span className="rm-flux-label">{tr('Start', 'Starten')}</span>
+            <span className="rm-flux-label">{keyReady ? tr('Start', 'Starten') : tr('Warming up …', 'Wärmt auf …')}</span>
           </button>
+          <PreloadStatus />
         </div>,
         document.body,
       )}

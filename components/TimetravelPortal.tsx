@@ -4,6 +4,7 @@ import { useTheme } from '../lib/theme';
 import { isMuted } from '../lib/mute';
 import { loadRecording, sharedAudioContext } from '../lib/clockSounds';
 import { duckMusic, holdMusic } from '../lib/musicDuck';
+import { pausePreload } from '../lib/preload';
 import {
   TIMETRAVEL_ORIGIN,
   closeTimetravel,
@@ -458,6 +459,12 @@ export const TimetravelPortal: React.FC<{
   const [landing, setLanding] = useState(false);
 
   const frame = useRef<HTMLIFrameElement>(null);
+  // The jump and the app loading behind it get the phone to themselves: the
+  // preloading (lib/preload.ts) pauses until the jump has landed, either way.
+  useEffect(() => {
+    if (phase !== 'opening' && phase !== 'closing') return;
+    return pausePreload();
+  }, [phase]);
   const srcLang = useRef('');
   const opener = useRef<HTMLElement | null>(null);
   const openedAt = useRef(0);

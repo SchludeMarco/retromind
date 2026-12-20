@@ -3,6 +3,17 @@
   "framework": "vite",
   "buildCommand": "vite build && node scripts/emulator.mjs && node scripts/edition.mjs",
   "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/gaming",

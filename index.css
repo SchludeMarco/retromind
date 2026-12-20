@@ -1735,6 +1735,40 @@ html[data-theme="nachtschicht"] .splash-start:active {
 .rm-go-button:focus-visible { outline: 3px solid #ff9a3c; outline-offset: 4px; }
 @keyframes rmGoCall { 50% { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -2px 0 rgb(0 0 0 / 0.5), 0 8px 0 #111216, 0 10px 24px rgb(0 0 0 / 0.6), 0 0 64px rgb(255 140 40 / 0.75); } }
 @media (prefers-reduced-motion: reduce) { .rm-go-button { animation: none; } }
+/* Still warming up (lib/preload.ts): the key waits, without the call. */
+.rm-go-button.is-warming { animation: none; opacity: 0.75; }
+.rm-go-button.is-warming .rm-go-key { animation: rmGoWarm 1.2s ease-in-out infinite; }
+@keyframes rmGoWarm { 50% { transform: rotate(-45deg) scale(0.88); opacity: 0.6; } }
+/* The preload status under the start button (components/PreloadStatus.tsx). */
+.rm-preload {
+  width: min(320px, 86vw); display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 14px; border: 1px solid rgb(201 171 120 / 0.35); border-radius: 12px;
+  background: rgb(0 0 0 / 0.35); color: #f1dfb8; font-family: 'Space Mono', monospace; font-size: 12px; text-align: left;
+}
+.rm-preload-title { margin: 0 0 2px; color: #c9ab78; font-size: 12px; text-align: center; }
+.rm-preload.is-done .rm-preload-title { color: #ffc46b; }
+.rm-preload-row { display: grid; grid-template-columns: 11.5em 1fr 3em; align-items: center; gap: 8px; }
+.rm-preload-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm-preload-bar { position: relative; height: 6px; border-radius: 3px; background: #5a4630; overflow: hidden; }
+.rm-preload-bar > span {
+  position: absolute; inset: 0; transform-origin: left center; border-radius: 3px;
+  background: linear-gradient(90deg, #bf4b28, #e8a838); transition: transform 0.35s ease-out;
+}
+.rm-preload-row.is-done .rm-preload-bar > span { background: #e8a838; }
+.rm-preload-row.is-waiting, .rm-preload-row.is-skipped { opacity: 0.55; }
+.rm-preload-value { text-align: right; font-variant-numeric: tabular-nums; }
+.rm-preload-row.is-done .rm-preload-value { color: #ffc46b; }
+/* The one line on the welcome screen while something still loads. */
+.rm-preload-line {
+  display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 4px 12px; border-radius: 999px;
+  background: rgb(0 0 0 / 0.45); color: #c9ab78; font-family: 'Space Mono', monospace; font-size: 11px; white-space: nowrap; pointer-events: none;
+}
+.rm-preload-spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #5a4630; border-top-color: #e8a838; animation: rmPreloadSpin 0.9s linear infinite; }
+@keyframes rmPreloadSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .rm-preload-spin, .rm-go-button.is-warming .rm-go-key { animation: none; }
+  .rm-preload-bar > span { transition: none; }
+}
 /* The car fails to start: the whole screen judders with the starter. */
 .splash-screen.is-cranking .splash-content { animation: rmCrank 0.2s linear infinite; }
 @keyframes rmCrank {

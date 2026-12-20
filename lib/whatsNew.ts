@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Vorladen beim Start, mit Anzeige': {
+    title: 'Preloading at the start, with a display',
+    text: 'While the start button is on screen, RetroMind already quietly loads everything it will need later: the start sounds, the rest of the app, then RetroMind Gaming and Back to the Future. Only one or two files at a time, so your phone isn’t overwhelmed, and loading pauses during the big animations. Under the start button you see a bar for each app showing how far along it is; afterwards a small line shows what is still loading. The key only turns once the start sounds are ready. Gaming and Back to the Future then open noticeably faster and smoother, and from the second start on it costs hardly any data.',
+  },
   'Spielhalle: Regen, Spiegelungen und durch die Tür hinein': {
     title: 'Arcade: rain, reflections and walking in through the door',
     text: 'The arcade entrance comes alive: rain falls in front of the door, drops splash on the street, the ARCADE sign ripples in the puddles and tints the wall and the awning. When the door opens, red light rays burst out, dust dances in the light, and you walk through the door until you stand right inside the hall, instead of everything turning white. Tilt your phone and the scene shifts a little in depth.',
