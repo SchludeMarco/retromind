@@ -44,6 +44,10 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'Arcade door: a real room instead of a red box',
     text: 'When the arcade door swung open, a flat red area used to glow behind it that looked stuck on. Now you look into the real, dark hall, lit from inside by a flickering red emergency lamp; the door frame casts shadows inward, and the red light falls onto the wet street in front of the door instead of glowing as a rim around it.',
   },
+  '„Retro Mind“ erst, wenn du drin bist': {
+    title: '“Retro Mind” only once you’re in',
+    text: 'After pressing “Start” you now hear just the guitar, without the stalling engine. Only once the start screen is gone and you’re in is “Retro Mind” sung, half a second later.',
+  },
   'Spotify bleibt beim App-Start im Hintergrund': {
     title: 'Spotify stays in the background when the app starts',
     text: 'Opening the Android app brought Spotify to the front every time. Now RetroMind never brings Spotify forward on its own: it connects invisibly, and if that fails, a short note at the bottom says why. Spotify only asks for permission when you tap “Open Spotify” yourself.',

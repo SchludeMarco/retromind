@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MantelClock } from './MantelClock';
 import { DecadeGhosts } from './DecadeGhosts';
-import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START } from '../lib/clockSounds';
+import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START, GATE_OPEN_MS } from '../lib/clockSounds';
 import { useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
 import { tr } from '../lib/i18n';
@@ -614,7 +614,7 @@ export const SplashScreen: React.FC<{
               setKeyTurning(true);
               holdPreload(IGNITION_HOLD_MS);
               ignitionRef.current?.fire();
-              setTimeout(() => { setGate(false); setKeyTurning(false); }, 650);
+              setTimeout(() => { setGate(false); setKeyTurning(false); }, GATE_OPEN_MS);
             }}
             data-quiet
             autoFocus
