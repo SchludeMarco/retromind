@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **„Retro Mind“ gleich nach dem Start** (2026-12-20, PR #PRNR):
+- **„Retro Mind“ gleich nach dem Start** (2026-12-20, PR #447):
   Nach dem Druck auf „Start“ lief erst der stotternde Motor ab und dann noch
   ein Stück Jingle, bevor „Retro Mind“ gesungen wurde – gut sieben Sekunden.
   Jetzt singt der Sänger schon eine halbe Sekunde nach dem Tippen „Retro
