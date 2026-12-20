@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **App-Start bleibt ruhig, bis du reingehst** (2026-12-20, PR #PRNR):
+- **App-Start bleibt ruhig, bis du reingehst** (2026-12-20, PR #446):
   Seit Spotify in der App im Hintergrund verbunden wird, spielte Spotify
   beim Start sofort den zuletzt gehörten Song los und übertönte die Gitarre
   auf dem Startbildschirm. Jetzt hält RetroMind Spotify so lange an, bis du
