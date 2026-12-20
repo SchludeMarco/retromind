@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Spielhallen-Tür: echter Raum statt rotem Kasten** (2026-12-20, PR #441):
+  Geht die Tür der Spielhalle auf, leuchtete dahinter bisher eine flache rote
+  Fläche, die wie aufgeklebt wirkte. Jetzt schaust du in die echte, dunkle
+  Halle, die eine rote Notlampe von innen flackernd ausleuchtet; der
+  Türrahmen wirft Schatten nach innen, und das rote Licht fällt auf die
+  nasse Straße vor der Tür statt als Rand um die Tür zu glühen.
+
 - **Damals-Umfrage** (2026-12-19, PR #434):
   Auf dem Startbildschirm gibt es jetzt jeden Tag eine Frage über früher
   mit vier Antworten zum Antippen: Was hast du als Kind am liebsten
