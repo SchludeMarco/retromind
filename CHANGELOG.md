@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Gitarre schon beim App-Start** (2026-12-20, PR #PRNR):
+- **Gitarre schon beim App-Start** (2026-12-20, PR #450):
   Beim Öffnen der App war es bis zum Druck auf „Starten“ still. Jetzt spielt
   schon die Gitarre, solange der Start-Knopf wartet; nach „Starten“ geht sie
   in den Jingle über, und sobald du drin bist, wird „Retro Mind“ gesungen.
