@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Stube als echtes Wohnzimmer': {
+    title: 'The living room looks real now',
+    text: 'The living room on the start page now looks like a real photo: an early-80s living room with patterned wallpaper, a tube TV, a rotary phone and a fringed lamp. Everything can still be tapped and lights up briefly. The picture is alive: the TV flickers, the lamp glows, dust dances in the sunlight, notes rise from the radio, and when you tilt your phone you look around the room a little. On every full hour the light changes with the real sun: sunrise in the window, bright daylight, dusk with the lamp on and the moon at night.',
+  },
   'Die Stube als Startseite': {
     title: 'The living room is your start page',
     text: 'In the photo album the start page is no longer one long scroll. At the top there is now a pixel living room, and every thing in it is an area: the calendar holds today’s games, the TV leads to the arcade, the radio to the music, the photo album to your memories and the train ride, the window to Back to the Future and the phone to the other guests. A tap zooms into the area, “Back to the living room” takes you out again. Red notes show what is still open. The light in the room changes on every full hour and follows the real sun: dawn in the morning, a sunbeam on the floor at noon, the lamp comes on in the evening, and at night the moon and stars are in the window.',

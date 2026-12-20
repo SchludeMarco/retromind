@@ -56,33 +56,36 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Aufleuchten ([`lib/microFx.ts`](lib/microFx.ts),
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
-- **Pixel-Stube als Startseite** ([`components/StubeHub.tsx`](components/StubeHub.tsx),
-  [`lib/daylight.ts`](lib/daylight.ts), [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx)) –
+- **Foto-Stube als Startseite** ([`components/StubeHub.tsx`](components/StubeHub.tsx),
+  [`lib/daylight.ts`](lib/daylight.ts), [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx),
+  Fotos in [`public/stube/`](public/stube/)) –
   im Fotoalbum ist die Startseite kein langer Schlauch mehr, sondern ein
-  Wohnzimmer in Pixel-Optik. Jeder Gegenstand ist ein Bereich: der
-  Wandkalender (Heute im Spiel und der Brief), der Röhrenfernseher
-  (Spielhalle), das Kassettenradio (Radio, Musik meiner Kindheit,
-  Lieblingssongs), das Fotoalbum auf dem Couchtisch (Zugfahrt, Buch, dein
-  Jahr, „Mehr von damals“), das Fenster mit dem DeLorean (Back to the Future
-  mit seinen vier Bereichen) und das Telefon (Gäste-Chat, RetroMind immer
-  zur Hand). Ein Tipp zoomt aus dem Gegenstand heraus in den Bereich, „Zurück
-  in die Stube“ oder die Zurück-Taste des Handys führt wieder hinein. Rote
-  Zettel zeigen, was offen ist („4 offen“ am Kalender, „Neu“ am Telefon bei
-  neuen Nachrichten, am Fenster bis Back to the Future einmal offen war).
-  Das Licht wechselt zu jeder vollen Stunde und folgt der echten Sonne:
-  Sonnenauf- und -untergang werden für heute ausgerechnet (am Ort des
-  Fensterwetters, sonst Mitte Deutschlands). Morgens steht die Sonne
-  orange tief im Fenster, mittags fällt ein Sonnenstrahl auf den Boden,
-  abends wird es dämmrig und die Deckenlampe geht an, nachts ziehen Mond und
-  Sterne vorbei. Regen und Schnee vom Fensterwetter sieht man im Fenster.
-  Darunter steht, welches Licht gerade ist und wann die Sonne auf- und
-  untergeht.
+  fotorealistisches Wohnzimmer der frühen 80er (mit ChatGPT erzeugt, in vier
+  Lichtstimmungen: Sonnenaufgang, Tag, Abend mit Lampe, Nacht mit Mond).
+  Jeder Gegenstand ist ein Bereich: der Wandkalender (Heute im Spiel und der
+  Brief), der Röhrenfernseher (Spielhalle), das Kassettenradio (Radio, Musik
+  meiner Kindheit, Lieblingssongs), das Fotoalbum auf dem Couchtisch
+  (Zugfahrt, Buch, dein Jahr, „Mehr von damals“), das Fenster (Back to the
+  Future mit seinen vier Bereichen) und das Telefon (Gäste-Chat, RetroMind
+  immer zur Hand). Ein Tipp lässt den Gegenstand aufleuchten und zoomt in den
+  Bereich, „Zurück in die Stube“ oder die Zurück-Taste des Handys führt
+  wieder hinein. Rote Zettel zeigen, was offen ist („4 offen“ am Kalender,
+  „Neu“ am Telefon bei neuen Nachrichten, am Fenster bis Back to the Future
+  einmal offen war). Das Bild lebt: der Fernseher flimmert, die Lampe glüht,
+  im Sonnenlicht tanzt Staub, aus dem Radio steigen Noten, das Zimmer atmet
+  langsam und bewegt sich mit, wenn man das Handy neigt; Regen und Schnee vom
+  Fensterwetter laufen über die Scheibe. Das Licht wechselt zu jeder vollen
+  Stunde und folgt der echten Sonne: Sonnenauf- und -untergang werden für
+  heute ausgerechnet (am Ort des Fensterwetters, sonst Mitte Deutschlands),
+  und die vier Fotos blenden passend ineinander; tief in der Nacht wird es
+  bis 2 Uhr noch etwas dunkler. Darunter steht, welches Licht gerade ist und
+  wann die Sonne auf- und untergeht.
 - **Stube als Einstieg mit „Next:“** ([`components/Interview.tsx`](components/Interview.tsx) `NextStep`,
   [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx), [`App.tsx`](App.tsx)) – die App öffnet in der
   Stube, die Zugfahrt startet nur auf Wunsch. Ein grün umrandeter Kasten
   „Next:“ (deutsch „Als Nächstes:“) zeigt genau einen nächsten Schritt
   (Jahresrätsel → offene Zugfahrt-Frage → Adventstür → Frage des Tages → Buch, darüber die Liste „Heute“) mit einem
-  Knopf, der direkt hinführt. Im Fotoalbum steht er direkt unter der Pixel-Stube,
+  Knopf, der direkt hinführt. Im Fotoalbum steht er direkt unter der Foto-Stube,
   in den anderen Designs und auf jedem Halt direkt über „Willkommen im Jahr …“.
   Der dicke grüne Rahmen blinkt schnell und kräftig, solange heute noch etwas
   ansteht, und ruht, wenn alles erledigt ist. Ist alles erledigt, ist der
