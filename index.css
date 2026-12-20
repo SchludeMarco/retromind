@@ -4940,3 +4940,139 @@ button.rm-menu-row:active { background: #f6eedf; }
   92.9% { opacity: 0.75; transform: translateY(4px); }
   93.2% { opacity: 1; transform: translateY(0); }
 }
+
+/* ===== Fotoalbum: noble leather and high gloss in a few places (Marco,
+   2026-12-20: "an ein paar Stellen einen edlen Hochglanz/Leder look").
+   Leather: the bottom bar is a stitched strip of dark brown pebble leather;
+   high gloss: the gold menu medallion, the orange buttons ("Get on the
+   train", "Enter the hall") and the arcade card as piano lacquer.
+   Plain CSS (one tiny SVG noise for the grain), no blur filters, so slow
+   phones keep up. Screen only, the printed book stays paper. ===== */
+@media screen {
+  html[data-album] {
+    --rm-leather-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Leather: the bottom bar */
+  html[data-album] .rm-album-tabs {
+    background:
+      var(--rm-leather-grain),
+      radial-gradient(120% 90% at 50% 0%, rgb(255 214 160 / 0.16), transparent 70%),
+      linear-gradient(180deg, #5c3621 0%, #3d2215 58%, #2b170d 100%);
+    border-top: 1px solid #1a0d06;
+    box-shadow: inset 0 1px 0 rgb(255 214 160 / 0.28), 0 -6px 18px rgb(43 24 14 / 0.28);
+  }
+  html[data-album] .rm-album-tabs::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 4px;
+    border-top: 1.5px dashed rgb(240 205 150 / 0.55);
+    pointer-events: none;
+  }
+  html[data-album] .rm-album-tab {
+    color: #e9d3ae;
+    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.6);
+  }
+  html[data-album] .rm-album-tab:hover { color: #fff1d6; }
+  /* The active area: a polished brass plate set into the leather. */
+  html[data-album] .rm-album-tab.is-active {
+    background: linear-gradient(180deg, #fde8ad 0%, #ecbd57 46%, #cf9327 54%, #e9b955 100%);
+    color: #2b1a0e;
+    text-shadow: 0 1px 0 rgb(255 248 225 / 0.55);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.75),
+      inset 0 -1px 0 rgb(120 70 10 / 0.55),
+      0 2px 6px rgb(0 0 0 / 0.5);
+  }
+  html[data-album] .rm-album-tab-dot { box-shadow: 0 0 0 2px #3d2215; }
+  @media (min-width: 768px) {
+    html[data-album] .rm-album-tabs { border: 1px solid #1a0d06; }
+    html[data-album] .rm-album-tabs::before {
+      inset: 5px;
+      border: 1.5px dashed rgb(240 205 150 / 0.5);
+      border-radius: 15px;
+    }
+  }
+
+  /* High gloss: the menu medallion */
+  html[data-album] .rm-album-avatar {
+    background:
+      radial-gradient(circle at 34% 26%, rgb(255 250 230 / 0.95) 0 9%, transparent 32%),
+      linear-gradient(160deg, #f8da82 0%, #e3a72f 46%, #b67b16 56%, #e9b746 100%);
+    border: 1px solid #9a6a12;
+    color: #3a250c;
+    text-shadow: 0 1px 0 rgb(255 240 200 / 0.6);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.8),
+      inset 0 -2px 3px rgb(110 60 0 / 0.35),
+      0 3px 8px rgb(43 33 26 / 0.3);
+  }
+
+  /* High gloss: the orange buttons, like lacquered enamel */
+  html[data-album] .rm-album-cta {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(180deg, #f18c55 0%, #dc672d 47%, #c6541d 53%, #db6c34 100%);
+    text-shadow: 0 -1px 0 rgb(100 35 5 / 0.5);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -2px 0 rgb(110 40 8 / 0.45),
+      0 4px 0 #9c4317,
+      0 8px 16px rgb(120 50 15 / 0.3);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.2s ease;
+  }
+  html[data-album] .rm-album-cta::after {
+    content: '';
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 2px;
+    height: 46%;
+    border-radius: 14px 14px 45% 45% / 14px 14px 14px 14px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.06));
+    pointer-events: none;
+    z-index: -1;
+  }
+  /* Now and then a reflection runs across, like light on a polished car. */
+  html[data-album] .rm-album-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -40%;
+    width: 30%;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.4), transparent);
+    transform: translateX(0) skewX(-18deg);
+    animation: rmGlossSweep 6s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+  html[data-album] .rm-album-cta:hover { background: linear-gradient(180deg, #f18c55 0%, #dc672d 47%, #c6541d 53%, #db6c34 100%); filter: brightness(1.06); }
+  html[data-album] .rm-album-cta:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -2px 0 rgb(110 40 8 / 0.45), 0 1px 0 #9c4317, 0 3px 8px rgb(120 50 15 / 0.3);
+  }
+
+  /* High gloss: the arcade card as black-purple piano lacquer */
+  html[data-album] .rm-album-arcade-card {
+    background:
+      linear-gradient(155deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.04) 36%, transparent 36.5%),
+      radial-gradient(90% 70% at 85% 110%, rgb(232 106 154 / 0.18), transparent 70%),
+      linear-gradient(180deg, #2a2744 0%, #15131f 100%);
+    border: 1px solid #3b3760;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      inset 0 -1px 0 rgb(0 0 0 / 0.6),
+      0 10px 24px rgb(29 27 47 / 0.35);
+  }
+}
+@keyframes rmGlossSweep {
+  0%, 70% { transform: translateX(0) skewX(-18deg); }
+  100% { transform: translateX(560%) skewX(-18deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-album] .rm-album-cta::before { animation: none; display: none; }
+}

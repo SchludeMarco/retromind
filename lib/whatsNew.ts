@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Edler Leder- und Hochglanz-Look im Fotoalbum': {
+    title: 'A noble leather and high-gloss look in the photo album',
+    text: 'The bar at the bottom is now a strip of dark, grained leather with light stitching, and the active area sits in it like a polished brass button. The round “M” for the menu shines like a gold medal, the orange buttons (“Get on the train”, “Enter the hall”) like lacquered enamel with a reflection that runs across now and then, and the arcade card like black piano lacquer.',
+  },
   'Spielhalle: Regen ohne schwarzen Block': {
     title: 'Arcade: rain without the black block',
     text: 'On some phones the wall behind the rain at the arcade entrance stayed black. The entrance now draws more sparingly, and the tilt effect turns itself off on phones that are too slow.',

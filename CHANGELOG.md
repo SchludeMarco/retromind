@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Edler Leder- und Hochglanz-Look im Fotoalbum** (2026-12-20, PR #454):
+  Die Leiste unten ist jetzt ein Streifen dunkles, genarbtes Leder mit
+  heller Naht, der aktive Bereich sitzt darin wie ein polierter
+  Messingknopf. Das runde „M“ fürs Menü glänzt wie eine Goldmedaille, die
+  orangen Knöpfe („In den Zug steigen“, „Halle betreten“) wie lackiertes
+  Email mit einem Lichtreflex, der ab und zu darüberläuft, und die Karte der
+  Spielhalle wie schwarzer Klavierlack.
+
 - **Spielhalle: Regen ohne schwarzen Block** (2026-12-20, PR #453):
   Am Eingang der Spielhalle blieb auf manchen Handys die Hauswand hinter dem
   Regen schwarz. Der Eingang zeichnet jetzt sparsamer, und das Mitneigen

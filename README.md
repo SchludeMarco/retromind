@@ -608,6 +608,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   in RetroMind Gaming, das selbst unverändert bleibt). Kein Schnee über dem
   Text. Die alten Designs bleiben in den Einstellungen wählbar; wer bisher
   Retro Warm hatte, bekommt einmalig das neue Design.
+  An ein paar Stellen ist es edel: die Leiste unten aus genarbtem Leder mit
+  Naht und Messingknopf für den aktiven Bereich, das „M“ als glänzende
+  Goldmedaille, die orangen Knöpfe in Hochglanz mit Lichtreflex und die
+  Spielhallen-Karte in Klavierlack ([`index.css`](index.css), Ende).
   Auch die Zugfahrt trägt den Album-Look
   ([`components/train/trainAlbum.css`](components/train/trainAlbum.css)):
   helles Papier statt dunklem Holz, Fenster im Petrol-Rahmen wie ein Foto,
