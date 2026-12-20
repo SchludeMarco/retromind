@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Vorladen beim Start, mit Anzeige** (2026-12-20, PR #PRNUM):
+- **Vorladen beim Start, mit Anzeige** (2026-12-20, PR #444):
   Während der Start-Knopf zu sehen ist, lädt RetroMind schon leise alles,
   was später gebraucht wird: die Start-Töne, die übrigen Teile der App, dann
   RetroMind Gaming und Back to the Future. Immer nur ein, zwei Dateien
