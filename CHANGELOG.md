@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **„Retro Mind“ erst, wenn du drin bist** (2026-12-20, PR #PRNR):
+- **„Retro Mind“ erst, wenn du drin bist** (2026-12-20, PR #449):
   Nach dem Druck auf „Starten“ ist jetzt nur die Gitarre zu hören, ohne den
   stotternden Motor. Erst wenn der Startbildschirm weg ist und du drin bist,
   wird eine halbe Sekunde später „Retro Mind“ gesungen.
