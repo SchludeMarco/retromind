@@ -154,3 +154,30 @@ export function clock(hours: number | null): string {
   const m = Math.round(hours * 60);
   return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 }
+
+/** The four photos of the Stube (public/stube/, made with ChatGPT, Marco 2026-12-20). */
+export type RoomShot = 'morning' | 'day' | 'evening' | 'night';
+
+/**
+ * Which two photos the room shows this hour and how far it has faded from
+ * the first to the second (0 … 1). Before midday: night → sunrise → day;
+ * after it: day → low sun (the sunrise photo, the sun stands low in the
+ * window either way) → dusk with the lamp on → night.
+ */
+export function roomShots(d: Daylight): { from: RoomShot; to: RoomShot; t: number } {
+  const { sun } = d;
+  const { rise, set } = d.times;
+  const noon = rise != null && set != null ? (rise + set) / 2 : 12;
+  const morning = d.hour + 0.5 < noon;
+  const lerp = (a: number, b: number) => Math.min(1, Math.max(0, (sun - a) / (b - a)));
+  if (sun >= 0.5) return { from: 'day', to: 'day', t: 0 };
+  if (morning) {
+    if (sun <= -0.45) return { from: 'night', to: 'night', t: 0 };
+    if (sun < 0) return { from: 'night', to: 'morning', t: lerp(-0.45, 0) };
+    return { from: 'morning', to: 'day', t: lerp(0, 0.5) };
+  }
+  if (sun >= 0.1) return { from: 'day', to: 'morning', t: 1 - lerp(0.1, 0.5) };
+  if (sun >= -0.25) return { from: 'morning', to: 'evening', t: 1 - lerp(-0.25, 0.1) };
+  if (sun >= -0.65) return { from: 'evening', to: 'night', t: 1 - lerp(-0.65, -0.25) };
+  return { from: 'night', to: 'night', t: 0 };
+}

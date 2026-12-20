@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Stube als echtes Wohnzimmer** (2026-12-20, PR #456):
+  Die Stube auf der Startseite sieht jetzt aus wie ein echtes Foto: ein
+  Wohnzimmer der frühen 80er mit Tapete, Röhrenfernseher, Wählscheibentelefon
+  und Fransenlampe. Alles lässt sich weiter antippen und leuchtet dabei kurz
+  auf. Das Bild lebt: Der Fernseher flimmert, die Lampe glüht, im
+  Sonnenlicht tanzt Staub, aus dem Radio steigen Noten, und wenn du das
+  Handy neigst, schaust du dich ein wenig im Zimmer um. Zu jeder vollen
+  Stunde ändert sich das Licht nach der echten Sonne: Sonnenaufgang im
+  Fenster, helles Tageslicht, Abenddämmerung mit Lampe und nachts der Mond.
+
 - **Die Stube als Startseite** (2026-12-20, PR #455):
   Im Fotoalbum ist die Startseite kein langer Schlauch mehr. Ganz oben steht
   jetzt eine Stube in Pixel-Optik, und jeder Gegenstand darin ist ein

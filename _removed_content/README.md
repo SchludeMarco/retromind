@@ -227,3 +227,6 @@ gebaut oder ausgeliefert.
   `components/StubeHub.tsx`). Die Dateien bleiben, weil die anderen Designs
   die gezeichnete Stube weiter zeigen; „Dein Jahr“ und „Dein Buch“ stehen jetzt
   im Fotoalbum der Stube.
+- `StubeHub-pixel.tsx.txt`, `stubeHub-pixel.css.txt`: die Pixel-Stube der
+  Fotoalbum-Startseite (2026-12-20, nach wenigen Stunden ersetzt durch die
+  fotorealistische Stube, Marco: „zu künstlich und lieblos“).

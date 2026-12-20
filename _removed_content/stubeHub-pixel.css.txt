@@ -1,0 +1,126 @@
+/* The Stube as the start page (components/StubeHub.tsx, Marco 2026-12-20).
+   A pixel living room drawn in a 390 × 560 box that scales with the width.
+   The light comes from lib/daylight.ts through --rm-dim / --rm-sat. */
+
+.rm-stube { width: 100%; }
+.rm-stube-room {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 390 / 560;
+  max-height: 78vh;
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #120d16;
+  box-shadow: 0 10px 30px rgba(31, 22, 14, 0.25);
+  container-type: inline-size;
+}
+@supports (aspect-ratio: 1) {
+  .rm-stube-room { max-width: calc(78vh * 390 / 560); }
+}
+.rm-stube-dim { filter: brightness(var(--rm-dim, 1)) saturate(var(--rm-sat, 1)); transition: filter 1.2s ease; }
+.rm-stube-wall { position: absolute; left: 0; top: 0; width: 100%; height: 68.75%; background: repeating-linear-gradient(90deg, #3b2a3f 0 4.6%, #35253a 4.6% 9.2%); }
+.rm-stube-base { position: absolute; left: 0; top: 67.3%; width: 100%; height: 1.8%; background: #4a2c18; }
+.rm-stube-floor { position: absolute; left: 0; top: 69.1%; width: 100%; height: 30.9%; background: repeating-linear-gradient(90deg, #6e4528 0 16.4%, #5f3b22 16.4% 16.9%); }
+.rm-stube-rug { position: absolute; left: 18%; top: 81.2%; width: 64%; height: 14.3%; border-radius: 50%; background: #5a2a3a; border: 4px dashed #7d3d52; box-sizing: border-box; }
+
+/* Sunlight through the window onto the floor (day only). */
+.rm-stube-beam {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(200deg, rgba(255, 226, 160, 0.9), rgba(255, 210, 140, 0.25));
+  clip-path: polygon(68% 23%, 95% 23%, 82% 97%, 44% 97%);
+  mix-blend-mode: screen;
+  transition: opacity 1.2s ease;
+}
+
+/* The ceiling lamp; at dusk and night it is on and lights the room. */
+.rm-stube-lamp { position: absolute; left: 47.5%; top: 0; width: 7%; height: 14%; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.rm-stube-cord { width: 2px; flex: 1; background: #1c141f; }
+.rm-stube-shade { width: 100%; aspect-ratio: 2 / 1; background: #b8742f; border-radius: 50% 50% 4px 4px; filter: brightness(var(--rm-dim, 1)); }
+.rm-stube-lamp.is-on .rm-stube-shade { background: #ffcf6e; filter: none; box-shadow: 0 6px 18px 4px rgba(255, 196, 92, 0.75); }
+.rm-stube-glow {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none;
+  background: radial-gradient(ellipse 60% 45% at 51% 14%, rgba(255, 196, 110, 0.32), rgba(255, 170, 80, 0.08) 60%, transparent 80%);
+  mix-blend-mode: screen;
+}
+
+.rm-stube-thing {
+  position: absolute; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none; border: 0; padding: 0; cursor: pointer; color: #f3ead8; font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.rm-stube-thing:focus-visible { outline: 3px solid #39ff88; outline-offset: 3px; border-radius: 10px; }
+.rm-stube-art { display: block; width: 100%; transition: transform 0.15s ease; }
+.rm-stube-art svg { display: block; width: 100%; height: auto; }
+.rm-stube-thing:active .rm-stube-art { transform: scale(0.95); }
+@media (hover: hover) { .rm-stube-thing:hover .rm-stube-art { transform: translateY(-2px); } }
+.rm-stube-px { font-family: 'VT323', 'Space Mono', monospace; }
+.rm-stube-label {
+  font-size: clamp(11px, 3.2cqi, 15px); font-weight: 700; line-height: 1.2; white-space: nowrap;
+  background: rgba(18, 13, 22, 0.92); color: #f3ead8; padding: 3px 9px; border-radius: 7px;
+}
+.rm-stube-badge {
+  position: absolute; right: -4%; top: -2%;
+  font-size: clamp(11px, 3cqi, 14px); font-weight: 800; line-height: 1; padding: 4px 8px; border-radius: 999px;
+  animation: rm-stube-pulse 1.8s ease-in-out infinite;
+}
+.rm-stube-badge.is-red { background: #d9483b; color: #fff; }
+.rm-stube-badge.is-green { background: #39ff88; color: #10241a; }
+.rm-stube-thing.is-calendar .rm-stube-badge { right: -34%; top: 38%; }
+
+.rm-stube-crt { animation: rm-stube-flicker 3.2s infinite; }
+.rm-stube-rain { animation: rm-stube-rain 0.9s linear infinite; }
+.rm-stube-snow { animation: rm-stube-snow 2.6s linear infinite; }
+@keyframes rm-stube-flicker { 0%, 92%, 100% { opacity: 1; } 94% { opacity: 0.6; } 96% { opacity: 0.95; } }
+@keyframes rm-stube-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes rm-stube-rain { from { transform: translateY(-30px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(40px); opacity: 0; } }
+@keyframes rm-stube-snow { from { transform: translateY(-30px); } to { transform: translateY(50px); } }
+
+.rm-stube-light { margin: 10px 0 0; text-align: center; font-size: 13px; color: #5a4636; }
+.rm-stube-hint { margin: 2px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #1f4e5a; }
+
+/* The area, zoomed in from the thing that was tapped. Over the tab bar (600),
+   under the sheets of today's games and the menu (760). */
+.rm-stube-sheet-wrap { position: fixed; inset: 0; z-index: 700; background: rgba(18, 13, 22, 0.6); }
+.rm-stube-sheet {
+  position: absolute; inset: 0; margin: 0 auto; max-width: 42rem;
+  display: flex; flex-direction: column; background: #f6eedf; outline: none; overflow: hidden;
+  animation: rm-stube-zoom 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (min-width: 700px) { .rm-stube-sheet { inset: 24px auto; left: 0; right: 0; border-radius: 22px; } }
+@keyframes rm-stube-zoom { from { transform: scale(0.12); opacity: 0; border-radius: 40px; } }
+.rm-stube-sheet-head {
+  background: #1a1220; color: #f3ead8; padding: calc(30px + env(safe-area-inset-top)) 18px 18px;
+  border-bottom: 4px solid var(--rm-area, #39ff88);
+}
+.rm-stube-back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; margin-bottom: 12px;
+  background: #2c2133; color: #f3ead8; border: 1px solid #4a3752; border-radius: 22px; font-weight: 700; font-size: 14px; cursor: pointer;
+}
+.rm-stube-back:focus-visible { outline: 3px solid var(--rm-area, #39ff88); outline-offset: 2px; }
+.rm-stube-kicker { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #c9b9d6; }
+.rm-stube-title { margin: 2px 0 0; font-family: 'VT323', 'Space Mono', monospace; font-size: 40px; line-height: 1; color: var(--rm-area, #39ff88); }
+.rm-stube-intro { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: #e2d6c4; }
+.rm-stube-sheet-body {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px 14px calc(24px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 14px; color: #2b211a;
+}
+.rm-stube-action {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px; text-align: left;
+  background: #fffaf0; border: 1px solid #e6d8c0; border-radius: 16px; color: #2b211a; cursor: pointer;
+  box-shadow: 0 2px 0 #e6d8c0;
+}
+.rm-stube-action:active { transform: translateY(1px); box-shadow: none; }
+.rm-stube-action:focus-visible { outline: 3px solid #1f4e5a; outline-offset: 2px; }
+.rm-stube-action-icon { font-size: 26px; line-height: 1; width: 34px; text-align: center; flex-shrink: 0; }
+.rm-stube-action-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rm-stube-action-title { font-weight: 700; font-size: 16px; }
+.rm-stube-action-sub { font-size: 14px; line-height: 1.35; color: #5a4636; }
+.rm-stube-action-badge { background: #d9483b; color: #fff; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; }
+.rm-stube-group { display: flex; flex-direction: column; gap: 10px; }
+.rm-stube-group-title { margin: 6px 2px 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: #5a4636; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-stube-crt, .rm-stube-badge, .rm-stube-rain, .rm-stube-snow, .rm-stube-sheet { animation: none; }
+  .rm-stube-dim, .rm-stube-beam { transition: none; }
+}
