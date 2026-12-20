@@ -76,16 +76,20 @@ function watchDisconnect() {
 
 /**
  * Connects to the Spotify app in the background (starting it unseen if it
- * isn't running). Resolves false where that isn't possible.
+ * isn't running). Resolves false where that isn't possible. Only with
+ * `askPermission` (a tap on "open Spotify") may Spotify come to the front,
+ * to ask once for permission; otherwise it stays out of sight (Marco,
+ * 2026-12-20: "Das soll einfach im Hintergrund geöffnet werden und mich in
+ * Ruhe lassen").
  */
-export function connectSpotifyRemote(): Promise<boolean> {
+export function connectSpotifyRemote(askPermission = false): Promise<boolean> {
   if (!isNativeApp()) return Promise.resolve(false);
   if (connected) return Promise.resolve(true);
   const clientId = getSpotifyClientId();
   if (!clientId) return Promise.resolve(false);
   if (!connecting) {
     watchDisconnect();
-    connecting = SpotifyRemote.connect({ clientId, redirectUri: getRedirectUri(), showAuthView: true })
+    connecting = SpotifyRemote.connect({ clientId, redirectUri: getRedirectUri(), showAuthView: askPermission })
       .then(() => {
         lastRemoteError = null;
         guardStart();
