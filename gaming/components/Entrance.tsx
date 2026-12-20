@@ -325,6 +325,7 @@ export const Entrance: React.FC<{
           <span className="door-inside" />
           <img className="door-leaf" src="/gaming/arcade-entrance-door.webp" alt="" />
         </button>
+        <span className="door-spill" aria-hidden="true" />
         <img className="door-logo" src="/gaming/logo.webp" alt="" />
       </div>
       <div className="entrance-controls">

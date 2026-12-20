@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Spielhallen-Tür: echter Raum statt rotem Kasten** (2026-12-20, PR #441):
+  Geht die Tür der Spielhalle auf, leuchtete dahinter bisher eine flache rote
+  Fläche, die wie aufgeklebt wirkte. Jetzt schaust du in die echte, dunkle
+  Halle, die eine rote Notlampe von innen flackernd ausleuchtet; der
+  Türrahmen wirft Schatten nach innen, und das rote Licht fällt auf die
+  nasse Straße vor der Tür statt als Rand um die Tür zu glühen.
+
 - **Google-Anmeldung in der Android-App** (2026-12-19, PR #440):
   In der RetroMind-App passierte beim Tipp auf „Mit Google anmelden“ nichts,
   weil Google Anmeldungen in eingebauten App-Browsern sperrt. Jetzt öffnet
