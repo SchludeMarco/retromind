@@ -411,8 +411,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   springt man über den Griff am rechten Rand zu jedem Halt.
   Ein gemeinsames Design-System (Abstände, Kanten, Schatten, Knöpfe,
   Überschriften) beschreibt [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
-- **Intro nach dem Start** – nach dem Druck auf „Start“ setzt der
-  Metal-Jingle mit der Gitarre ein; sobald der Startbildschirm weg ist, wird
+- **Intro nach dem Start** – solange der Start-Knopf wartet, spielt schon
+  die Gitarre des Songs (wo der Browser Ton erst nach einem Tippen erlaubt,
+  ab dem Tippen); nach dem Druck auf „Start“ geht sie in den Metal-Jingle
+  über; sobald der Startbildschirm weg ist, wird
   eine halbe Sekunde später „Retro Mind“ gesungen (`INTRO_START`,
   `GATE_OPEN_MS`). Lässt der Browser noch
   keinen Ton zu, steht vorher nur ein Knopf „Los geht’s“ da, dessen

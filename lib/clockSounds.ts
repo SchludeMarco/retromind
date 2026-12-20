@@ -373,6 +373,7 @@ export function startTicking(
   let timer = 0;
   let introTimer = 0;
   let stopMusic: (() => void) | null = null;
+  let stopGateGuitar: (() => void) | null = null;
   let clockOn = false;
   const startClock = () => {
     if (clockOn) return;
@@ -399,9 +400,22 @@ export function startTicking(
     if (clockOn || beginning) return;
     if (introPlayed || isMuted()) return startClock();
     beginning = true;
-    // Given an ignition, the engine fails twice once it resolves, and the
-    // jingle answers it.
+    // While the start button waits, the guitar plays on its own (Marco,
+    // 2026-12-20: "Direkt zum App-Start kommt jetzt gar nichts"; before:
+    // "am Anfang beim Gitarrenspiel bleiben"): the song's guitar part, the
+    // same loop that plays later. The start button turns it into the jingle.
+    let ignited = false;
+    if (ignition) {
+      loadIntro(c).then((buffer) => {
+        if (!buffer || stopped || clockOn || ignited || isMuted()) return;
+        stopGateGuitar = playMusic(c, buffer, false);
+      });
+    }
+    // Given an ignition (the start button), the jingle starts with it.
     (ignition ?? Promise.resolve()).then(() => {
+      ignited = true;
+      stopGateGuitar?.();
+      stopGateGuitar = null;
       if (stopped || clockOn) return;
       if (isMuted() || introPlayed) return startClock();
       Promise.resolve().then(() => {
@@ -450,6 +464,7 @@ export function startTicking(
     window.clearInterval(timer);
     window.clearTimeout(introTimer);
     stopMusic?.();
+    stopGateGuitar?.();
     c.removeEventListener('statechange', report);
     events.forEach((e) => window.removeEventListener(e, unlock, { capture: true }));
   };
