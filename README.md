@@ -821,6 +821,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`components/BootOverlay.tsx`](components/BootOverlay.tsx)). Über der
   ganzen App liegt (außer in Retro Warm) ein Röhrenbildschirm-Look mit
   Streifen und gelegentlichem Flackern, Fotos wirken wie verblasste Abzüge.
+  Auf Handy und Tablet (und in der Android-App) kommt er ohne Weichzeichner
+  und Farbfilter aus und flackert nur durch Verschieben und Ausblenden, damit
+  nichts ruckelt; dort blinken auch nur halb so viele Weihnachtslichter.
 - **Kopfbereich mit Logo** – Marcos 8-Bit-Logo mit durchsichtigem Hintergrund
   und dem Slogan „The power of your past“ als Untertitel. Das Logo ist
   das Farbigste auf der Seite: kräftige Neonfarben ohne Scanlines oder

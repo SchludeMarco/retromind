@@ -44,6 +44,10 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'Arcade door: a real room instead of a red box',
     text: 'When the arcade door swung open, a flat red area used to glow behind it that looked stuck on. Now you look into the real, dark hall, lit from inside by a flickering red emergency lamp; the door frame casts shadows inward, and the red light falls onto the wet street in front of the door instead of glowing as a rim around it.',
   },
+  'App läuft auf dem Handy flüssiger': {
+    title: 'Smoother on phones',
+    text: 'On phones RetroMind stuttered everywhere, in the Android app too. The main culprit was the CRT look over the whole app, which blurred and recoloured the entire screen on every frame and every scroll step. On phones and tablets the stripes, edge and flicker stay, but without those expensive filters; the Christmas lights blink more sparingly and half as many snowflakes fall. If the app can’t connect to Spotify in the background, a short note at the bottom now says why.',
+  },
   'Android-App: Spotify spielt im Hintergrund': {
     title: 'Android app: Spotify plays in the background',
     text: 'In the RetroMind app, Spotify used to jump to the front so full songs could play. Now RetroMind connects to the Spotify app invisibly when it starts: RetroMind stays in front, Spotify plays the full songs in the background, and play, pause and skip in the player control Spotify directly – even without signing in to Spotify in RetroMind. The very first time, Spotify asks for permission once. Install the new `RetroMind.apk` once for this; if the connection doesn’t work, Spotify opens as before.',

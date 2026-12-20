@@ -45,6 +45,8 @@ interface SpotifyRemotePlugin {
 const SpotifyRemote = registerPlugin<SpotifyRemotePlugin>('SpotifyRemote');
 
 let connected = false;
+/** Why the last connection failed (Spotify's own words), or null. */
+export let lastRemoteError: string | null = null;
 let connecting: Promise<boolean> | null = null;
 let watching = false;
 
@@ -68,8 +70,14 @@ export function connectSpotifyRemote(): Promise<boolean> {
   if (!connecting) {
     watchDisconnect();
     connecting = SpotifyRemote.connect({ clientId, redirectUri: getRedirectUri(), showAuthView: true })
-      .then(() => (connected = true))
-      .catch(() => false)
+      .then(() => {
+        lastRemoteError = null;
+        return (connected = true);
+      })
+      .catch((e: unknown) => {
+        lastRemoteError = String((e as { message?: string })?.message ?? e);
+        return false;
+      })
       .finally(() => {
         connecting = null;
       });

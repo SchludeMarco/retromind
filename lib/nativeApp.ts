@@ -37,9 +37,24 @@ export function openSpotifyOnAppStart() {
     // No storage: still open it, at worst once more after a restart.
   }
   void import('./spotifyRemote')
-    .then((m) => m.connectSpotifyRemote())
-    .catch(() => false)
-    .then((ok) => {
-      if (!ok) void launchSpotify();
-    });
+    .then(async (m) => {
+      if (await m.connectSpotifyRemote()) return;
+      // Marco, 2026-12-20: Spotify still jumped to the front. Say why, so
+      // the reason can be read off the phone (it stays 12 seconds).
+      showNote(`Spotify im Hintergrund nicht verbunden: ${m.lastRemoteError ?? 'unbekannt'}`);
+      void launchSpotify();
+    })
+    .catch(() => void launchSpotify());
+}
+
+function showNote(text: string) {
+  const el = document.createElement('div');
+  el.textContent = text;
+  el.setAttribute('role', 'status');
+  el.style.cssText =
+    'position:fixed;left:12px;right:12px;bottom:84px;z-index:2000;padding:10px 14px;border-radius:12px;' +
+    'background:rgba(20,20,20,.92);color:#fff;font:13px/1.4 system-ui,sans-serif;word-break:break-word;';
+  el.addEventListener('click', () => el.remove());
+  document.body.appendChild(el);
+  window.setTimeout(() => el.remove(), 12000);
 }
