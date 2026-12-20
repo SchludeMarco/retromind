@@ -2181,21 +2181,48 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
 .hall-door:focus-visible {
   box-shadow: 0 0 0 3px #ffd27a, 0 0 4cqw 1cqw rgba(255, 210, 122, 0.6);
 }
-.door-inside {
-  display: block;
-}
+/* Behind the door lies the real hall (the hub photo), not a flat red sheet:
+   dark and deep, the door frame casts its shadow inward, and a red emergency
+   lamp deep inside lights the room (Marco, 2026-12-20: the old red
+   rectangle looked stuck on). */
 .door-inside {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 60%, #1c140c, #040302);
+  display: block;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0.6)),
+    #050303 url('/gaming/arcade-innen.webp') 50% 62% / 150% auto no-repeat;
+  box-shadow:
+    inset 0 3.5cqw 4cqw rgba(0, 0, 0, 0.95),
+    inset 2.5cqw 0 3cqw rgba(0, 0, 0, 0.85),
+    inset -2.5cqw 0 3cqw rgba(0, 0, 0, 0.85),
+    inset 0 -1.5cqw 2cqw rgba(0, 0, 0, 0.7);
 }
+/* The red lamp: it tints the room and brightens it from deep inside,
+   strongest down the middle, fading into darkness at the frame. */
 .door-inside::after {
   content: '';
   position: absolute;
   inset: 0;
-  /* Behind the door burns a red light, like a hellish emergency lamp. */
-  background: radial-gradient(ellipse at 50% 55%, #ffb3a6 0, #ff2a1a 30%, #b80000 70%, #3a0000 100%);
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 42%, rgba(255, 90, 60, 0.85), rgba(220, 20, 10, 0.55) 55%, rgba(90, 0, 0, 0) 100%),
+    radial-gradient(ellipse 70% 30% at 50% 100%, rgba(255, 40, 20, 0.55), rgba(255, 40, 20, 0) 100%);
+  mix-blend-mode: screen;
   opacity: 0;
+}
+/* Red light falls out of the doorway onto the wet street (instead of a glow
+   around the door edge). */
+.door-spill {
+  position: absolute;
+  left: 18%;
+  top: 80.5%;
+  width: 64%;
+  height: 22%;
+  background: radial-gradient(ellipse 50% 40% at 50% 30%, rgba(255, 40, 20, 0.75), rgba(255, 30, 10, 0.25) 55%, rgba(255, 30, 10, 0) 100%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
 }
 .door-leaf {
   position: absolute;
@@ -2291,7 +2318,8 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   to { transform: rotateY(100deg); }
 }
 /* The red light flickers like a dying tube, then burns steadily. */
-.entering .door-inside::after {
+.entering .door-inside::after,
+.entering .door-spill {
   animation: red-flicker 1.9s steps(1) 0.4s forwards;
 }
 @keyframes red-flicker {
@@ -2310,13 +2338,6 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   73% { opacity: 1; }
   84% { opacity: 0.3; }
   87%, 100% { opacity: 1; }
-}
-.entering .hall-door {
-  animation: door-glow 1.9s steps(1) 0.4s forwards;
-}
-@keyframes door-glow {
-  0%, 10%, 36%, 47%, 61%, 73%, 87%, 100% { box-shadow: 0 0 8cqw 3cqw rgba(255, 30, 20, 0.7); }
-  6%, 30%, 58%, 84% { box-shadow: 0 0 2cqw 0.5cqw rgba(255, 30, 20, 0.2); }
 }
 .entering .entrance-controls {
   animation: fade-down 0.4s ease-out forwards;

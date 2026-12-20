@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Spielhallen-Tür: echter Raum statt rotem Kasten': {
+    title: 'Arcade door: a real room instead of a red box',
+    text: 'When the arcade door swung open, a flat red area used to glow behind it that looked stuck on. Now you look into the real, dark hall, lit from inside by a flickering red emergency lamp; the door frame casts shadows inward, and the red light falls onto the wet street in front of the door instead of glowing as a rim around it.',
+  },
   'Google-Anmeldung in der Android-App': {
     title: 'Google sign-in in the Android app',
     text: 'In the RetroMind app, tapping “Sign in with Google” did nothing, because Google blocks sign-ins in browsers built into apps. Now the sign-in opens in Chrome; afterwards one tap (or nothing at all) takes you back into the app and you’re in – including Google sync that stays signed in. Install the new `RetroMind.apk` once for this.',
