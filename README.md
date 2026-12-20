@@ -1172,7 +1172,7 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   einmal vorne ([`lib/nativeApp.ts`](lib/nativeApp.ts)). Voraussetzung im
   Spotify Developer Dashboard (Settings → „Android packages“): Paketname
   `app.vercel.retromind` mit dem SHA-1 des Signierschlüssels, der im Build
-  unter „Fixed signing key“ steht.
+  unter „Fixed signing key“ steht (Schlüssel `android-app/native/retromind-debug.keystore`, SHA-1 `41:F0:D1:CB:9A:E6:2D:66:FD:2E:15:C9:67:79:DE:BB:4D:AC:8B:50`).
   Google sperrt Anmeldungen in eingebetteten Browsern, darum öffnet die App
   die Gästetür zum Anmelden in Chrome (`/gate.html?app=1`, Plugin
   `@capacitor/browser`); danach führt ein Link `app.vercel.retromind://login`

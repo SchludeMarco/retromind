@@ -81,20 +81,22 @@ jobs:
           }
           GRADLE
 
-      # A fixed signing key (secret ANDROID_DEBUG_KEYSTORE, base64), so the
-      # SHA-1 that Spotify knows from its Developer Dashboard stays the same
-      # and every new APK installs over the old one.
+      # A fixed signing key, so the SHA-1 that Spotify knows from its
+      # Developer Dashboard stays the same and every new APK installs over
+      # the old one. It lives in the repo (Marco, 2026-12-20, "Im Repo
+      # ablegen"); a secret ANDROID_DEBUG_KEYSTORE (base64) would take
+      # precedence. Password "android", alias androiddebugkey.
       - name: Fixed signing key
         env:
           KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
         run: |
+          mkdir -p ~/.android
           if [ -n "$KEYSTORE" ]; then
-            mkdir -p ~/.android
             echo "$KEYSTORE" | base64 -d > ~/.android/debug.keystore
-            keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -m1 'SHA1:'
           else
-            echo "::warning::No ANDROID_DEBUG_KEYSTORE secret: this APK gets a one-off key, Spotify in the background won't connect."
+            cp android-app/native/retromind-debug.keystore ~/.android/debug.keystore
           fi
+          keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -m1 'SHA1:'
 
       - name: RetroMind icon
         working-directory: android-app/android/app/src/main/res
