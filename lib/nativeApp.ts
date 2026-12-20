@@ -23,9 +23,7 @@ export async function launchSpotify(): Promise<boolean> {
 // Once per app start (a fresh app process starts with empty sessionStorage):
 // RetroMind connects to the Spotify app in the background (lib/spotifyRemote,
 // 2026-12-20), so the journey plays full songs and RetroMind stays in front.
-// Only where that fails (an APK from before, no permission given) Spotify
-// comes to the front as before; back in RetroMind the ignition key is
-// waiting, so nothing of the intro is missed.
+// Spotify is never brought to the front here, not even when that fails.
 const LAUNCH_KEY = 'retromind.spotifyLaunched';
 
 export function openSpotifyOnAppStart() {
@@ -39,12 +37,16 @@ export function openSpotifyOnAppStart() {
   void import('./spotifyRemote')
     .then(async (m) => {
       if (await m.connectSpotifyRemote()) return;
-      // Marco, 2026-12-20: Spotify still jumped to the front. Say why, so
-      // the reason can be read off the phone (it stays 12 seconds).
-      showNote(`Spotify im Hintergrund nicht verbunden: ${m.lastRemoteError ?? 'unbekannt'}`);
-      void launchSpotify();
+      // Spotify never comes to the front by itself (Marco, 2026-12-20: "Das
+      // soll einfach im Hintergrund geöffnet werden und mich in Ruhe
+      // lassen"). Say why it didn't connect; a tap on "open Spotify" asks
+      // for the permission once.
+      showNote(
+        `Spotify im Hintergrund nicht verbunden (${m.lastRemoteError ?? 'unbekannt'}). ` +
+          'Einmal im Musik-Bereich auf „Spotify öffnen“ tippen und erlauben.',
+      );
     })
-    .catch(() => void launchSpotify());
+    .catch(() => undefined);
 }
 
 function showNote(text: string) {

@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Spotify bleibt beim App-Start im Hintergrund** (2026-12-20, PR #448):
+  Beim Öffnen der Android-App sprang Spotify jedes Mal nach vorne. Jetzt
+  holt RetroMind Spotify von sich aus nie mehr in den Vordergrund: Es
+  verbindet sich unsichtbar, und klappt das nicht, steht nur kurz unten,
+  warum. Nach der einmaligen Erlaubnis fragt Spotify nur noch, wenn du
+  selbst auf „Spotify öffnen“ tippst.
+
 - **„Retro Mind“ gleich nach dem Start** (2026-12-20, PR #447):
   Nach dem Druck auf „Start“ lief erst der stotternde Motor ab und dann noch
   ein Stück Jingle, bevor „Retro Mind“ gesungen wurde – gut sieben Sekunden.

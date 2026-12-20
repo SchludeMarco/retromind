@@ -95,7 +95,8 @@ export function openSpotifyApp() {
   // and builds the player anew; only where that fails does Spotify come to
   // the front. Its WebView doesn't follow spotify: links by itself.
   if (isNativeApp()) {
-    connectSpotifyRemote().then((ok) => {
+    // A tap: here Spotify may ask once for permission.
+    connectSpotifyRemote(true).then((ok) => {
       if (ok) retryConnect();
       else void launchSpotify();
     });

@@ -1195,8 +1195,10 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   mit Spotifys App Remote SDK 0.8.0, Apache 2.0). Play, Pause, Skip und die
   Songanzeige laufen direkt über die Spotify-App, auch ohne Spotify-Anmeldung
   in RetroMind. Bis RetroMind nach dem Startbildschirm die eigene Musik
-  startet, hält es Spotify angehalten. Klappt die Verbindung nicht, öffnet sich Spotify wie früher
-  einmal vorne ([`lib/nativeApp.ts`](lib/nativeApp.ts)). Voraussetzung im
+  startet, hält es Spotify angehalten. Von sich aus holt die App Spotify nie nach vorne;
+  klappt die Verbindung nicht, steht kurz unten der Grund, und erst ein Tipp
+  auf „Spotify öffnen“ lässt Spotify einmal um Erlaubnis fragen
+  ([`lib/nativeApp.ts`](lib/nativeApp.ts)). Voraussetzung im
   Spotify Developer Dashboard (Settings → „Android packages“): Paketname
   `app.vercel.retromind` mit dem SHA-1 des Signierschlüssels, der im Build
   unter „Fixed signing key“ steht (Schlüssel `android-app/native/retromind-debug.keystore`, SHA-1 `41:F0:D1:CB:9A:E6:2D:66:FD:2E:15:C9:67:79:DE:BB:4D:AC:8B:50`).
