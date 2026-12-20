@@ -411,10 +411,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   springt man über den Griff am rechten Rand zu jedem Halt.
   Ein gemeinsames Design-System (Abstände, Kanten, Schatten, Knöpfe,
   Überschriften) beschreibt [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
-- **Kaputter Motor beim Intro** – nach dem Druck auf „Start“ springt ein
-  Auto zweimal nicht an (echte Aufnahme, CC BY 4.0, Quelle im Impressum),
-  und gleichzeitig setzt der Metal-Jingle ein: eine halbe Sekunde nach dem
-  Tippen wird „Retro Mind“ gesungen (`INTRO_START`). Lässt der Browser noch
+- **Intro nach dem Start** – nach dem Druck auf „Start“ setzt der
+  Metal-Jingle mit der Gitarre ein; sobald der Startbildschirm weg ist, wird
+  eine halbe Sekunde später „Retro Mind“ gesungen (`INTRO_START`,
+  `GATE_OPEN_MS`). Lässt der Browser noch
   keinen Ton zu, steht vorher nur ein Knopf „Los geht’s“ da, dessen
   Schlüssel sich beim Tippen umdreht
   ([`lib/clockSounds.ts`](lib/clockSounds.ts) `ENGINE_URL`,

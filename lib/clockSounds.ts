@@ -173,14 +173,17 @@ export const INTRO_SLOGAN_END = 11.9;
 /** Where in the recording the loop starts again (18.5 s of the original). */
 const INTRO_LOOP_FROM = 14.44;
 /**
- * Where the jingle starts after the start button (Marco, 2026-12-20: "Erst
+ * Where the jingle starts after the start button. Marco, 2026-12-20: "Erst
  * wenn man Start drückt soll nach einer halben Sekunde RetroMind gesungen
- * werden"): half a second before the singer shouts "Retro Mind". The
- * engine no longer comes first but cranks underneath. The times above stay
- * counted from the recording's beginning; subtract INTRO_START for the
- * moment after the tap.
+ * werden", then "RetroMind sollte doch erst kommen wenn ich sicher drin bin"
+ * with only the guitar before it: the band plays from the tap on, the start
+ * gate is gone after GATE_OPEN_MS, and half a second later the singer
+ * shouts "Retro Mind". No engine any more (it is in _removed_content). The
+ * times above stay counted from the recording's beginning; subtract
+ * INTRO_START for the moment after the tap.
  */
-export const INTRO_START = INTRO_NAME_AT - 0.5;
+export const GATE_OPEN_MS = 650;
+export const INTRO_START = INTRO_NAME_AT - (GATE_OPEN_MS / 1000 + 0.5);
 /** How long the jingle plays before the clock starts (from the recording's beginning). */
 export const INTRO_SECONDS = 6.3;
 const INTRO_GAIN = 0.9;
@@ -234,55 +237,9 @@ export function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer
 }
 const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 
-// The ignition before the jingle (Marco, 2026-12-19: "kurzer Start eines
-// defekten KFZ Motors und dann direkt der Jingle", then "Der Motor sollte
-// direkt beim App-Start starten": it plays as soon as the page may sound,
-// else with the first tap anywhere): a real recording of a Subaru
-// Justy starting (Iain McCurdy on freesound.org, sound 643126), cut into two
-// failed attempts: the starter cranks, the engine coughs and dies with a
-// sputter and a falling pitch, a weaker second try, another cough. Where it
-// ends, the band of the jingle kicks in as if the engine finally roared.
-export const ENGINE_URL = '/audio/retromind-engine.mp3';
-const ENGINE_GAIN = 0.8;
-// The jingle starts this long before the engine clip ends (its last bit is
-// the dying cough, which the band's first hit may overlap).
-const ENGINE_OVERLAP = 0.12;
-
 /** True while the intro jingle has not played yet in this page load. */
 export function introPending(): boolean {
   return !introPlayed;
-}
-
-/**
- * Plays the failing engine; resolves when the jingle should start (at once
- * if the recording cannot play).
- */
-function playEngine(c: AudioContext): Promise<void> {
-  return loadRecording(c, ENGINE_URL).then(
-    (buffer) =>
-      new Promise<void>((resolve) => {
-        if (!buffer || isMuted()) return resolve();
-        const master = c.createGain();
-        master.gain.value = ENGINE_GAIN;
-        master.connect(c.destination);
-        const src = c.createBufferSource();
-        src.buffer = buffer;
-        src.connect(liftedInput(c, master));
-        src.start();
-        const unsubscribe = subscribeMuted(() => {
-          if (!isMuted()) return;
-          const t = c.currentTime;
-          master.gain.cancelScheduledValues(t);
-          master.gain.setValueAtTime(master.gain.value, t);
-          master.gain.linearRampToValueAtTime(0, t + 0.15);
-        });
-        src.onended = () => {
-          unsubscribe();
-          master.disconnect();
-        };
-        window.setTimeout(resolve, Math.max(0, buffer.duration - ENGINE_OVERLAP) * 1000);
-      }),
-  );
 }
 
 // "The power of your past", whispered (Marco, 2026-12-19: "Wenn man ab in
@@ -447,8 +404,6 @@ export function startTicking(
     (ignition ?? Promise.resolve()).then(() => {
       if (stopped || clockOn) return;
       if (isMuted() || introPlayed) return startClock();
-      // The engine cranks underneath; the singer doesn't wait for it.
-      if (ignition) void playEngine(c);
       Promise.resolve().then(() => {
         if (stopped || clockOn) return;
         const giveUp = window.setTimeout(startClock, INTRO_WAIT_MS);
@@ -468,7 +423,6 @@ export function startTicking(
   // Fetch the recordings right away, so they are ready by the first tap.
   loadIntro(c);
   loadRecording(c, POWER_URL);
-  if (ignition) loadRecording(c, ENGINE_URL);
   // With sound off there is nothing to wait for: the clock runs (silently).
   if (isMuted()) startClock();
 

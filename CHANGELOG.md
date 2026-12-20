@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„Retro Mind“ erst, wenn du drin bist** (2026-12-20, PR #PRNR):
+  Nach dem Druck auf „Starten“ ist jetzt nur die Gitarre zu hören, ohne den
+  stotternden Motor. Erst wenn der Startbildschirm weg ist und du drin bist,
+  wird eine halbe Sekunde später „Retro Mind“ gesungen.
+
 - **Spotify bleibt beim App-Start im Hintergrund** (2026-12-20, PR #448):
   Beim Öffnen der Android-App sprang Spotify jedes Mal nach vorne. Jetzt
   holt RetroMind Spotify von sich aus nie mehr in den Vordergrund: Es
