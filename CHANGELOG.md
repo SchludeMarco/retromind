@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **App läuft auf dem Handy flüssiger** (2026-12-20, PR #PRNR):
+  Auf dem Handy ruckelte RetroMind überall, auch in der Android-App. Schuld
+  war vor allem der Röhrenbildschirm-Look über der ganzen App, der bei jedem
+  Bild und jedem Scrollschritt den ganzen Bildschirm weichgezeichnet und
+  umgefärbt hat. Auf Handy und Tablet bleiben Streifen, Rand und Flackern,
+  aber ohne diese teuren Filter; die Weihnachtslichter blinken sparsamer und
+  es fallen halb so viele Flocken. Klappt in der App die Verbindung zu
+  Spotify im Hintergrund nicht, steht jetzt kurz unten, warum.
+
 - **Android-App: Spotify spielt im Hintergrund** (2026-12-20, PR #443):
   In der RetroMind-App musste Spotify bisher nach vorne springen, damit ganze
   Songs liefen. Jetzt verbindet sich RetroMind beim Start unsichtbar mit der

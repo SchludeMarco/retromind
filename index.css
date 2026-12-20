@@ -3309,9 +3309,10 @@ html[data-season="xmas"][data-theme="nachtschicht"] {
   0%, 100% { opacity: 0.2; transform: scale(0.7); }
   50% { opacity: 0.95; transform: scale(1.15); }
 }
+/* Only opacity: a filter here repainted every bulb on every frame. */
 @keyframes xmasTwinkle {
-  from { opacity: 1; filter: brightness(1.2); }
-  to { opacity: 0.45; filter: brightness(0.8); }
+  from { opacity: 1; }
+  to { opacity: 0.4; }
 }
 .cookbook-ribbon.is-xmas:not(.is-active) {
   background: color-mix(in srgb, #b3261e 12%, var(--color-retro-highlight));
@@ -4912,3 +4913,30 @@ button.rm-menu-row:active { background: #f6eedf; }
   box-shadow: 0 4px 0 #11303a;
 }
 .rm-sheet-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #11303a; }
+
+/* Smooth on phones (Marco, 2026-12-20: "App läuft aber immer noch sehr
+   ruckelig", everywhere). The CRT pane above the whole app blurred and
+   recoloured everything behind it with backdrop filters, animated as well:
+   on a phone that means redrawing the full screen on every frame and every
+   scroll step, and the Christmas lights beneath change every frame. On touch
+   screens the pane keeps its scanlines and vignette but drops the backdrop
+   filters, and its flicker only moves and fades it (compositor only). */
+@media (pointer: coarse) {
+  .crt-overlay {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    animation-name: crt-flicker-lite !important;
+  }
+  /* Fewer Christmas lights and flakes on small screens. */
+  .xmas-sparks span:nth-child(2n),
+  .xmas-snow span:nth-child(2n) { display: none; }
+}
+@keyframes crt-flicker-lite {
+  0%, 44%, 46%, 92%, 100% { opacity: 1; transform: translateY(0); }
+  44.7% { opacity: 0.62; }
+  45.4% { opacity: 1; transform: translateY(3px); }
+  92.3% { opacity: 0.5; }
+  92.6% { opacity: 1; transform: translateY(-5px); }
+  92.9% { opacity: 0.75; transform: translateY(4px); }
+  93.2% { opacity: 1; transform: translateY(0); }
+}
