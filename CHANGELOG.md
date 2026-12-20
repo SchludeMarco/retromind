@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Die Stube als echtes Wohnzimmer** (2026-12-20, PR #PRNUM):
+- **Die Stube als echtes Wohnzimmer** (2026-12-20, PR #456):
   Die Stube auf der Startseite sieht jetzt aus wie ein echtes Foto: ein
   Wohnzimmer der frühen 80er mit Tapete, Röhrenfernseher, Wählscheibentelefon
   und Fransenlampe. Alles lässt sich weiter antippen und leuchtet dabei kurz
