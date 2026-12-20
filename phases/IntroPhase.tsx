@@ -18,7 +18,12 @@ import { ChildhoodMusicSwitch } from '../components/ChildhoodMusicSwitch';
 import { dailyMemoryId } from '../lib/dailyQuestion';
 import { lazyLoad } from '../lib/lazyLoad';
 import { DataNotes } from '../components/DataNotes';
-import { TodayBoard, openTodayCard } from '../components/TodayBoard';
+import { TodayBoard, openTodayCard, useTodayDone, TODAY_EVENT, type TodayId } from '../components/TodayBoard';
+import { StubeHub, StubeAction, openStubeArea, closeStubeArea, type StubeArea, type StubePanel } from '../components/StubeHub';
+import { openGaming } from '../lib/gamingLink';
+import { openTimetravel, timetravelOpened, type TimetravelArea } from '../lib/timetravelLink';
+import { openMusicDock } from '../components/MusicDock';
+import { FavoriteSongsList } from '../components/FavoriteSongs';
 
 // The life interview's card (components/Interview.tsx), a download of its own.
 const InterviewCard = lazyLoad(() => import('../components/Interview').then((m) => m.InterviewCard));
@@ -54,6 +59,9 @@ export const IntroPhase: React.FC<{
   /** Photo album look: the year card ("Willkommen im Jahr …" with its video), opened from "Dein Jahr". */
   yearCard?: React.ReactNode;
   travelYear?: number;
+  /** The chat with the other guests (the phone in the Stube). */
+  onGuestChat?: () => void;
+  chatUnread?: boolean;
 }> = (props) => {
   const warm = useWarmChrome();
   const album = useAlbum();
@@ -381,10 +389,121 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
     const dailyAnswered = memories.some((m) => m.id === dailyMemoryId());
     const toDaily = () => openTodayCard('daily');
     const toRiddle = () => openTodayCard('riddle');
-    // The Stube is where you arrive (Marco, 2026-12-07): first the one next
-    // step in a green frame, then the room itself; everything else below.
+    // The Stube is the start page (Marco, 2026-12-20, from the design canvas
+    // "RetroMind Stube"): the pixel living room comes first, the one next
+    // step in its green frame right under it. Everything that used to run down the page now
+    // waits inside the things in the room (components/StubeHub.tsx).
+    const future: { area: TimetravelArea; icon: string; title: string; text: string }[] = [
+      { area: 'sprung', icon: '⚡', title: tr('Time jump', 'Zeitsprung'), text: tr('Straight into the future, with sound and light.', 'Direkt in die Zukunft, mit Licht und Ton.') },
+      { area: 'fest', icon: '📰', title: tr('What is happening now', 'Was gerade passiert'), text: tr('What has just arrived and what is certain.', 'Was gerade gekommen ist und was schon feststeht.') },
+      { area: 'vermutung', icon: '🔮', title: tr('Guesses and what ifs', 'Vermutungen und Was-wäre-wenn'), text: tr('What could come next.', 'Was als Nächstes kommen könnte.') },
+      { area: 'kapsel', icon: '⏳', title: tr('Time capsule', 'Zeitkapsel'), text: tr('A message for later.', 'Eine Nachricht für später.') },
+    ];
+    const panels: Record<StubeArea, StubePanel> = {
+      calendar: {
+        kicker: tr('Wall calendar', 'Wandkalender'),
+        title: tr('Today', 'Heute'),
+        intro: tr('Four little games a day. The red note stays up until they are done.', 'Vier kleine Spiele am Tag. Der rote Zettel bleibt hängen, bis alles erledigt ist.'),
+        body: (
+          <>
+            <TodayBoard warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
+            <WelcomeBackLetter warm userName={userName} dailyAnswered={dailyAnswered} />
+          </>
+        ),
+      },
+      tv: {
+        kicker: tr('Tube TV', 'Röhrenfernseher'),
+        title: tr('Arcade', 'Spielhalle'),
+        intro: tr('RetroMind Gaming: play, crack high scores and challenge your friends.', 'RetroMind Gaming: spielen, Highscores knacken und Freunde herausfordern.'),
+        body: (
+          <StubeAction
+            icon="🕹️"
+            title={tr('Into the arcade', 'Ab in die Spielhalle')}
+            text={tr('Games, high scores and duels with the other guests.', 'Spiele, Highscores und Duelle mit den anderen Gästen.')}
+            onClick={(e) => openGaming(e)}
+          />
+        ),
+      },
+      radio: {
+        kicker: tr('Boombox', 'Kassettenradio'),
+        title: 'Radio',
+        intro: tr('Music from your years, and the songs you kept.', 'Musik aus deinen Jahren und die Songs, die du dir gemerkt hast.'),
+        body: (
+          <>
+            <StubeAction icon="📻" title={tr('Turn up the radio', 'Radio aufdrehen')} text={tr('The player with stations, volume and Spotify.', 'Der Player mit Sendern, Lautstärke und Spotify.')} onClick={() => openMusicDock()} />
+            <div className="flex justify-center">
+              <ChildhoodMusicSwitch decade={props.travel.childhoodDecade} />
+            </div>
+            <div className="rm-stube-group">
+              <h3 className="rm-stube-group-title">{tr('Your favorite songs', 'Deine Lieblingssongs')}</h3>
+              <FavoriteSongsList />
+            </div>
+          </>
+        ),
+      },
+      album: {
+        kicker: tr('Photo album', 'Fotoalbum'),
+        title: tr('Memories', 'Erinnerungen'),
+        intro: tr('Your own time travel: the train ride through your life, your book and your year.', 'Deine eigene Zeitreise: die Zugfahrt durch dein Leben, dein Buch und dein Jahr.'),
+        body: (
+          <>
+            {resumeBlock}
+            <StubeAction icon="🚂" title={tr('Train ride through your life', 'Zugfahrt durch dein Leben')} text={tr('Carry on with the life interview.', 'Weiter mit dem Lebensinterview.')} onClick={() => onOpenInterview('next')} />
+            <StubeAction
+              icon="📖"
+              title={tr('Your memory book', 'Dein Erinnerungsbuch')}
+              text={memoriesCount === 1 ? tr('1 memory collected', '1 Erinnerung gesammelt') : tr(`${memoriesCount} memories collected`, `${memoriesCount} Erinnerungen gesammelt`)}
+              onClick={onOpenLifeLine}
+            />
+            <StubeAction
+              icon="🎞️"
+              title={tr(`Your year ${travelYear ?? ''}`, `Dein Jahr ${travelYear ?? ''}`)}
+              text={tr('Its film and what happened since', 'Sein Film und was seitdem geschah')}
+              onClick={() => setYearOpen((o) => !o)}
+            />
+            {yearOpen && yearCard}
+            {moreBlock}
+          </>
+        ),
+      },
+      window: {
+        kicker: tr('Window', 'Fenster'),
+        title: 'Back to the Future',
+        intro: tr('The view outside: what is happening now and what could come.', 'Der Blick nach draußen: was gerade passiert und was kommen könnte.'),
+        body: (
+          <>
+            {future.map((f) => (
+              <StubeAction key={f.area} icon={f.icon} title={f.title} text={f.text} onClick={(e) => openTimetravel(f.area, e)} />
+            ))}
+          </>
+        ),
+      },
+      phone: {
+        kicker: tr('Telephone', 'Telefon'),
+        title: tr('Friends', 'Freunde'),
+        intro: tr('Who was here, who did what, and how to keep RetroMind close.', 'Wer da war, wer was gemacht hat, und wie du RetroMind immer dabei hast.'),
+        body: (
+          <>
+            {props.onGuestChat && (
+              <StubeAction
+                icon="💬"
+                title={tr('Chat with the other guests', 'Mit den anderen Gästen schreiben')}
+                text={tr('Messages, answers and what the others did.', 'Nachrichten, Antworten und was die anderen gemacht haben.')}
+                badge={props.chatUnread ? tr('New', 'Neu') : undefined}
+                onClick={() => {
+                  closeStubeArea();
+                  props.onGuestChat?.();
+                }}
+              />
+            )}
+            <KeepClose warm />
+          </>
+        ),
+      },
+    };
     return (
       <div className="max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
+        <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} />
         <React.Suspense fallback={null}>
           <AlbumNextStep
             profile={profile}
@@ -398,24 +517,6 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
             date={props.travel?.value}
           />
         </React.Suspense>
-        <TodayBoard warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
-        <div className="rm-album-room">{roomBlock}</div>
-        {resumeBlock}
-        <div className="grid grid-cols-2 gap-3">
-          <button type="button" className={`rm-album-stat ${yearOpen ? 'is-open' : ''}`} aria-expanded={yearOpen} onClick={() => setYearOpen((o) => !o)}>
-            <span className="rm-album-stat-label">{tr('Your year', 'Dein Jahr')}</span>
-            <span className="rm-album-stat-num">{travelYear ?? ''}</span>
-            <span className="rm-album-stat-note">{tr('Tap for its film and what happened since', 'Antippen für Film und was seitdem geschah')}</span>
-          </button>
-          <button type="button" className="rm-album-stat" onClick={onOpenLifeLine}>
-            <span className="rm-album-stat-label">{tr('Your book', 'Dein Buch')}</span>
-            <span className="rm-album-stat-num">{memoriesCount}</span>
-            <span className="rm-album-stat-note">{memoriesCount === 1 ? tr('memory collected', 'Erinnerung gesammelt') : tr('memories collected', 'Erinnerungen gesammelt')}</span>
-          </button>
-        </div>
-        {yearOpen && yearCard}
-        <WelcomeBackLetter warm userName={userName} dailyAnswered={dailyAnswered} />
-        {moreBlock}
       </div>
     );
   }
@@ -436,5 +537,39 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
 
       {moreBlock}
     </div>
+  );
+};
+
+// The Stube with its notes on the things: what is open today on the calendar,
+// news on the phone, the window until Back to the Future was opened once.
+// Today's cards live inside the calendar now, so a call for one of them
+// (the green box, the side panel) first opens the calendar.
+const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: CapturedMemory[]; chatUnread: boolean }> = ({ panels, memories, chatUnread }) => {
+  const { left } = useTodayDone(memories);
+  React.useEffect(() => {
+    let again: number | undefined;
+    const on = (e: Event) => {
+      if (document.getElementById('rm-games-title')) return;
+      const id = (e as CustomEvent<TodayId>).detail;
+      openStubeArea('calendar');
+      again = window.setTimeout(() => {
+        if (document.getElementById('rm-games-title')) openTodayCard(id);
+      }, 420);
+    };
+    window.addEventListener(TODAY_EVENT, on);
+    return () => {
+      window.removeEventListener(TODAY_EVENT, on);
+      window.clearTimeout(again);
+    };
+  }, []);
+  return (
+    <StubeHub
+      panels={panels}
+      badges={{
+        calendar: left > 0 ? { text: tr(`${left} open`, `${left} offen`) } : undefined,
+        phone: chatUnread ? { text: tr('New', 'Neu') } : undefined,
+        window: timetravelOpened() ? undefined : { text: tr('New', 'Neu'), tone: 'green' },
+      }}
+    />
   );
 };

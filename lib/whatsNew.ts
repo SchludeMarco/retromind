@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Stube als Startseite': {
+    title: 'The living room is your start page',
+    text: 'In the photo album the start page is no longer one long scroll. At the top there is now a pixel living room, and every thing in it is an area: the calendar holds today’s games, the TV leads to the arcade, the radio to the music, the photo album to your memories and the train ride, the window to Back to the Future and the phone to the other guests. A tap zooms into the area, “Back to the living room” takes you out again. Red notes show what is still open. The light in the room changes on every full hour and follows the real sun: dawn in the morning, a sunbeam on the floor at noon, the lamp comes on in the evening, and at night the moon and stars are in the window.',
+  },
   'Edler Leder- und Hochglanz-Look im Fotoalbum': {
     title: 'A noble leather and high-gloss look in the photo album',
     text: 'The bar at the bottom is now a strip of dark, grained leather with light stitching, and the active area sits in it like a polished brass button. The round “M” for the menu shines like a gold medal, the orange buttons (“Get on the train”, “Enter the hall”) like lacquered enamel with a reflection that runs across now and then, and the arcade card like black piano lacquer.',

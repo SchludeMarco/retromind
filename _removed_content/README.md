@@ -221,3 +221,9 @@ gebaut oder ausgeliefert.
 - `retromind-engine-subaru.mp3`: der Subaru, der beim Start zweimal nicht
   anspringt (iainmccurdy, freesound.org 643126, CC BY 4.0; ersetzt am
   2026-12-20 durch Marcos Golf-3-Zündung, die anspringt).
+- Die gezeichnete Stube (`components/LivingRoom.tsx`, `components/CozyRoom.tsx`)
+  und die beiden Kacheln „Dein Jahr“ und „Dein Buch“ stehen seit 2026-12-20
+  nicht mehr auf der Startseite des Fotoalbums (ersetzt durch die Pixel-Stube,
+  `components/StubeHub.tsx`). Die Dateien bleiben, weil die anderen Designs
+  die gezeichnete Stube weiter zeigen; „Dein Jahr“ und „Dein Buch“ stehen jetzt
+  im Fotoalbum der Stube.
