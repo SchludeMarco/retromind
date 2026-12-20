@@ -2092,10 +2092,19 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   filter: blur(28px) brightness(0.45);
   /* Tilting the phone shifts the layers against each other (EntranceFX sets --tx/--ty). */
   translate: calc(var(--tx, 0) * 1.5cqw) calc(var(--ty, 0) * 1cqh);
+  will-change: translate;
+}
+/* On a phone the photo covers the whole screen, so the blurred copy is never
+   seen, but a full-screen 28px blur is heavy on the graphics chip: drop it. */
+@media (max-aspect-ratio: 941 / 1672) {
+  .hall-blur {
+    display: none;
+  }
 }
 .hall,
 .hall-anchor {
   translate: calc(var(--tx, 0) * -1.2cqw) calc(var(--ty, 0) * -0.8cqh);
+  will-change: translate;
 }
 .hall-anchor {
   pointer-events: none;
@@ -2278,6 +2287,7 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   z-index: 1;
   pointer-events: none;
   translate: calc(var(--tx, 0) * -3.5cqw) calc(var(--ty, 0) * -2cqh);
+  will-change: translate;
 }
 .door-leaf {
   position: absolute;

@@ -99,14 +99,21 @@ export const EntranceFX: React.FC<{
     }));
 
     // Tilting the phone (or moving the mouse) shifts the layers: --tx/--ty in -1..1.
+    // Marco, 2026-12-20: writing them on every frame made phones re-render the
+    // whole scene 60 times a second; Chrome fell behind and left the photo
+    // black behind the rain. Now they are written only when they really move,
+    // and the tilt switches itself off if the phone can't keep up.
     let tx = 0, ty = 0, gx = 0, gy = 0;
+    let shownTx = '', shownTy = '';
+    let tiltOn = true;
+    let slowFrames = 0;
     const onTilt = (e: DeviceOrientationEvent) => {
-      if (e.gamma == null || e.beta == null) return;
+      if (!tiltOn || e.gamma == null || e.beta == null) return;
       gx = Math.max(-1, Math.min(1, e.gamma / 25));
       gy = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
     };
     const onMouse = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
+      if (!tiltOn || e.pointerType !== 'mouse') return;
       gx = (e.clientX / window.innerWidth) * 2 - 1;
       gy = (e.clientY / window.innerHeight) * 2 - 1;
     };
@@ -122,10 +129,24 @@ export const EntranceFX: React.FC<{
       last = now;
       const t = now / 1000;
 
+      // Struggling phone (frames over ~40 ms for a while): stop the tilt.
+      if (tiltOn) {
+        slowFrames = dt > 0.04 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+        if (slowFrames > 20) {
+          tiltOn = false;
+          gx = gy = 0;
+        }
+      }
       tx += (gx - tx) * Math.min(1, dt * 4);
       ty += (gy - ty) * Math.min(1, dt * 4);
-      scene.style.setProperty('--tx', tx.toFixed(3));
-      scene.style.setProperty('--ty', ty.toFixed(3));
+      const nx = (Math.round(tx * 50) / 50).toFixed(2);
+      const ny = (Math.round(ty * 50) / 50).toFixed(2);
+      if (nx !== shownTx || ny !== shownTy) {
+        shownTx = nx;
+        shownTy = ny;
+        scene.style.setProperty('--tx', nx);
+        scene.style.setProperty('--ty', ny);
+      }
 
       // --- Back: inside the photo ---
       const s = (bw * dpr) / PHOTO_W;
