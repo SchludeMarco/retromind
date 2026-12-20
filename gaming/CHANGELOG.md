@@ -8,6 +8,11 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Spielhalle: Regen ohne schwarzen Block** (2026-12-20, PR #453):
+  Am Eingang der Spielhalle blieb auf manchen Handys die Hauswand hinter dem
+  Regen schwarz. Der Eingang zeichnet jetzt sparsamer, und das Mitneigen
+  schaltet sich auf zu langsamen Handys von selbst ab.
+
 - **Vorladen beim Start, mit Anzeige** (2026-12-20, PR #444):
   Während der Start-Knopf zu sehen ist, lädt RetroMind schon leise alles,
   was später gebraucht wird: die Start-Töne, die übrigen Teile der App, dann
