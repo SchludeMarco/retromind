@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Android-App: Spotify spielt im Hintergrund** (2026-12-20, PR #PRNR):
+- **Android-App: Spotify spielt im Hintergrund** (2026-12-20, PR #443):
   In der RetroMind-App musste Spotify bisher nach vorne springen, damit ganze
   Songs liefen. Jetzt verbindet sich RetroMind beim Start unsichtbar mit der
   Spotify-App: RetroMind bleibt vorne, Spotify spielt die ganzen Songs im
