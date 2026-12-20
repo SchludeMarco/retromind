@@ -411,12 +411,12 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   springt man über den Griff am rechten Rand zu jedem Halt.
   Ein gemeinsames Design-System (Abstände, Kanten, Schatten, Knöpfe,
   Überschriften) beschreibt [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
-- **Intro nach dem Start** – solange der Start-Knopf wartet, spielt schon
-  die Gitarre des Songs (wo der Browser Ton erst nach einem Tippen erlaubt,
-  ab dem Tippen); nach dem Druck auf „Start“ geht sie in den Metal-Jingle
-  über; sobald der Startbildschirm weg ist, wird
-  eine halbe Sekunde später „Retro Mind“ gesungen (`INTRO_START`,
-  `GATE_OPEN_MS`). Lässt der Browser noch
+- **Zündung und Intro** – beim App-Start springt ein Auto zweimal nicht an
+  (echte Aufnahme, CC BY 4.0, Quelle im Impressum), solange der Start-Knopf
+  wartet; der Druck auf „Start“ blendet den Motor aus und startet die
+  Intro-Melodie, und eine halbe Sekunde, nachdem der Startbildschirm weg ist,
+  wird „Retro Mind“ gesungen (`ENGINE_URL`, `INTRO_START`, `GATE_OPEN_MS`).
+  Wo der Browser Ton erst mit dem Tippen erlaubt, kommt gleich die Melodie. Lässt der Browser noch
   keinen Ton zu, steht vorher nur ein Knopf „Los geht’s“ da, dessen
   Schlüssel sich beim Tippen umdreht
   ([`lib/clockSounds.ts`](lib/clockSounds.ts) `ENGINE_URL`,
