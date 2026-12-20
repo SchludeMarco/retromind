@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Spielhalle: Regen, Spiegelungen und durch die Tür hinein': {
+    title: 'Arcade: rain, reflections and walking in through the door',
+    text: 'The arcade entrance comes alive: rain falls in front of the door, drops splash on the street, the ARCADE sign ripples in the puddles and tints the wall and the awning. When the door opens, red light rays burst out, dust dances in the light, and you walk through the door until you stand right inside the hall, instead of everything turning white. Tilt your phone and the scene shifts a little in depth.',
+  },
   'Spielhallen-Tür: echter Raum statt rotem Kasten': {
     title: 'Arcade door: a real room instead of a red box',
     text: 'When the arcade door swung open, a flat red area used to glow behind it that looked stuck on. Now you look into the real, dark hall, lit from inside by a flickering red emergency lamp; the door frame casts shadows inward, and the red light falls onto the wet street in front of the door instead of glowing as a rim around it.',

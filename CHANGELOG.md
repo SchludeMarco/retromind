@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Spielhalle: Regen, Spiegelungen und durch die Tür hinein** (2026-12-20, PR #442):
+  Der Eingang der Spielhalle lebt: Regen fällt vor der Tür, Tropfen spritzen
+  auf der Straße, das ARCADE-Schild spiegelt sich wellig in den Pfützen und
+  färbt Wand und Vordach mit. Geht die Tür auf, brechen rote Lichtstrahlen
+  heraus, Staub tanzt im Licht, und du gehst durch die Tür hinein, bis du
+  mitten in der Halle stehst, statt dass alles weiß wird. Kippst du das
+  Handy, verschiebt sich die Szene leicht räumlich.
+
 - **Spielhallen-Tür: echter Raum statt rotem Kasten** (2026-12-20, PR #441):
   Geht die Tür der Spielhalle auf, leuchtete dahinter bisher eine flache rote
   Fläche, die wie aufgeklebt wirkte. Jetzt schaust du in die echte, dunkle

@@ -2090,8 +2090,18 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   inset: -40px;
   background: url('/gaming/arcade-entrance.webp') center / cover;
   filter: blur(28px) brightness(0.45);
+  /* Tilting the phone shifts the layers against each other (EntranceFX sets --tx/--ty). */
+  translate: calc(var(--tx, 0) * 1.5cqw) calc(var(--ty, 0) * 1cqh);
 }
-.hall {
+.hall,
+.hall-anchor {
+  translate: calc(var(--tx, 0) * -1.2cqw) calc(var(--ty, 0) * -0.8cqh);
+}
+.hall-anchor {
+  pointer-events: none;
+}
+.hall,
+.hall-anchor {
   --w: min(max(100cqw, 100cqh * 941 / 1672), 112cqh * 941 / 1672);
   --h: calc(var(--w) * 1672 / 941);
   position: absolute;
@@ -2099,7 +2109,9 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   aspect-ratio: 941 / 1672;
   left: calc(50cqw - var(--w) / 2);
   top: clamp(calc(100cqh - var(--h)), calc(50cqh - var(--h) * 0.5), 0px);
-  transform-origin: 50.7% 60%;
+  transform-origin: 50.7% 62%;
+}
+.hall {
   container-type: inline-size;
   box-shadow: 0 0 60px 20px rgba(0, 0, 0, 0.6);
 }
@@ -2224,6 +2236,49 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   opacity: 0;
   pointer-events: none;
 }
+/* Light bursting out of the open door in rays, turning slowly. */
+.door-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-conic-gradient(from 0deg at 50.7% 62%, rgba(255, 60, 40, 0) 0deg 5deg, rgba(255, 70, 45, 0.32) 7deg, rgba(255, 60, 40, 0) 10deg),
+    repeating-conic-gradient(from 3deg at 50.7% 62%, rgba(255, 110, 80, 0) 0deg 9deg, rgba(255, 110, 80, 0.22) 11deg, rgba(255, 110, 80, 0) 16deg);
+  -webkit-mask-image: radial-gradient(circle at 50.7% 62%, #000 8%, rgba(0, 0, 0, 0.5) 30%, transparent 58%);
+  mask-image: radial-gradient(circle at 50.7% 62%, #000 8%, rgba(0, 0, 0, 0.5) 30%, transparent 58%);
+  filter: blur(0.8cqw);
+  mix-blend-mode: screen;
+  transform-origin: 50.7% 62%;
+}
+/* The lit ARCADE sign throws pink light onto the wall and the awning. */
+.neon-wash {
+  position: absolute;
+  inset: 0 0 50% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 30% at 50% 17%, rgba(255, 70, 150, 0.55), rgba(255, 70, 150, 0) 70%),
+    radial-gradient(ellipse 45% 12% at 50% 33%, rgba(255, 140, 200, 0.35), rgba(255, 140, 200, 0) 80%);
+  mix-blend-mode: screen;
+  transition: opacity 0.12s steps(2);
+}
+/* Rain, splashes, puddle reflections and dust (EntranceFX.tsx). */
+.fx-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fx-front {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  z-index: 1;
+  pointer-events: none;
+  translate: calc(var(--tx, 0) * -3.5cqw) calc(var(--ty, 0) * -2cqh);
+}
 .door-leaf {
   position: absolute;
   inset: 0;
@@ -2306,10 +2361,30 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
 /* Tapping the door: it creaks open (1.2 s, DOOR_SWING in chiptune.ts), light floods out, the logo comes
    through the doorway and everything goes white. */
 .entering .hall {
-  animation: walk-in 3s cubic-bezier(0.5, 0, 0.8, 0.6) forwards;
+  animation: walk-in 3s cubic-bezier(0.55, 0, 0.9, 0.45) forwards;
 }
+/* You walk up to the door and right through it into the hall. */
 @keyframes walk-in {
-  to { transform: scale(1.6); }
+  to { transform: scale(3.6); }
+}
+/* Getting close, the room behind the door brightens. */
+.entering .door-inside {
+  animation: room-reveal 1.2s ease-in 1.7s forwards;
+}
+@keyframes room-reveal {
+  to { filter: brightness(1.7) saturate(1.1); }
+}
+.entering .door-rays {
+  animation:
+    red-flicker 1.9s steps(1) 0.4s forwards,
+    rays-turn 3s linear 0.4s forwards;
+}
+@keyframes rays-turn {
+  from { transform: rotate(-4deg) scale(0.9); }
+  to { transform: rotate(6deg) scale(1.1); }
+}
+.entering .neon-wash {
+  animation: fade-down 0.8s ease-out forwards;
 }
 .entering .door-leaf {
   animation: door-open 1.2s cubic-bezier(0.7, 0, 0.6, 1.08) forwards;
@@ -2347,7 +2422,7 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
 }
 @keyframes logo-out {
   to {
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(1.35);
     opacity: 1;
     filter: drop-shadow(0 0 18px rgba(255, 40, 20, 0.9));
   }
@@ -2355,12 +2430,16 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
 .entering .white-out {
   animation: fade-up 0.6s ease-in 2.4s forwards;
 }
+/* Through the door you stand in the hall itself, and the hub appears on it. */
+.room-out {
+  background: #0b0d14 url('/gaming/arcade-innen.webp') center / cover;
+}
 /* The hub comes up out of the white picture. */
 .white-in {
   position: fixed;
   inset: 0;
   z-index: 850;
-  background: #fff;
+  background: #0b0d14 url('/gaming/arcade-innen.webp') center / cover;
   pointer-events: none;
   animation: fade-down 0.7s ease-out forwards;
 }
@@ -2374,6 +2453,11 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   .neon-letter.on,
   .hall-door::after {
     animation: none;
+  }
+  .hall,
+  .hall-anchor,
+  .hall-blur {
+    translate: none;
   }
   .entering * {
     animation: none !important;
