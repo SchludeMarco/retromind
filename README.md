@@ -939,6 +939,28 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
 
 ### Für alle Module
 
+- **Vorladen beim Start mit Anzeige** ([`lib/preload.ts`](lib/preload.ts),
+  [`components/PreloadStatus.tsx`](components/PreloadStatus.tsx),
+  `preloadPlan` in [`vite.config.ts`](vite.config.ts)) – Während der
+  Start-Knopf (🔑) und der Willkommensbildschirm zu sehen sind, holt RetroMind
+  alles, was später gebraucht wird, leise in den Browser-Cache: zuerst die
+  Start-Töne (Motor, Jingle, Flüstern, Power-up – schon fertig dekodiert),
+  dann die Teile der Zeitreise, die erst später laden (Quiz, Kochbuch, What's
+  New …), Schriften, Bilder und Töne, danach RetroMind Gaming und zuletzt
+  Back to the Future (über dessen `/preload.html` in einem unsichtbaren
+  Rahmen, Repo retromind-back-to-the-future). Immer nur ein bis zwei Dateien
+  gleichzeitig, mit kurzer Pause dazwischen, damit das Handy nicht alles auf
+  einmal stemmen muss. Unter dem Start-Knopf zeigt eine Tafel je App einen
+  Balken mit Prozent bzw. ✓; danach steht auf dem Willkommensbildschirm eine
+  kleine Zeile, solange noch etwas lädt. Der Schlüssel dreht erst, wenn die
+  Start-Töne bereit sind („Wärmt auf …“, höchstens 6 Sekunden). Pausiert,
+  solange die App im Hintergrund ist und während der großen Animationen
+  (Sog in die Uhr, Zeitsprung nach Gaming oder Back to the Future). Mit
+  Datensparmodus oder sehr langsamer Verbindung laden nur die Start-Töne.
+  Die Liste der Dateien schreibt der Build in die Seite; `/assets/` (Namen
+  mit Prüfsumme) liefert Vercel mit langem Cache aus, so kostet das Vorladen
+  ab dem zweiten Start kaum noch Daten.
+
 - **Benachrichtigungen an/aus** ([`lib/push.ts`](lib/push.ts),
   [`api/_push.js`](api/_push.js)) – in den Einstellungen beider Apps der
   Bereich „Benachrichtigungen“: ein Hauptschalter und je ein Schalter für

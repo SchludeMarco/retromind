@@ -8,6 +8,17 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Vorladen beim Start, mit Anzeige** (2026-12-20, PR #444):
+  Während der Start-Knopf zu sehen ist, lädt RetroMind schon leise alles,
+  was später gebraucht wird: die Start-Töne, die übrigen Teile der App, dann
+  RetroMind Gaming und Back to the Future. Immer nur ein, zwei Dateien
+  gleichzeitig, damit das Handy nicht überfordert wird, und während der
+  großen Animationen macht das Laden Pause. Unter dem Start-Knopf siehst du
+  für jede App einen Balken, wie weit sie schon ist; danach zeigt eine kleine
+  Zeile, was noch lädt. Der Schlüssel dreht erst, wenn die Start-Töne bereit
+  sind. Gaming und Back to the Future gehen danach spürbar schneller und
+  ruhiger auf, und ab dem zweiten Start kostet das kaum noch Daten.
+
 - **Spielhalle: Regen, Spiegelungen und durch die Tür hinein** (2026-12-20, PR #442):
   Der Eingang der Spielhalle lebt: Regen fällt vor der Tür, Tropfen spritzen
   auf der Straße, das ARCADE-Schild spiegelt sich wellig in den Pfützen und
