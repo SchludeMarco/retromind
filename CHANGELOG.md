@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Die Stube als Startseite** (2026-12-20, PR #PRNUM):
+- **Die Stube als Startseite** (2026-12-20, PR #455):
   Im Fotoalbum ist die Startseite kein langer Schlauch mehr. Ganz oben steht
   jetzt eine Stube in Pixel-Optik, und jeder Gegenstand darin ist ein
   Bereich: Der Kalender hat die Spiele von heute, der Fernseher führt in die
