@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Android-App: Spotify spielt im Hintergrund** (2026-12-20, PR #PRNR):
+  In der RetroMind-App musste Spotify bisher nach vorne springen, damit ganze
+  Songs liefen. Jetzt verbindet sich RetroMind beim Start unsichtbar mit der
+  Spotify-App: RetroMind bleibt vorne, Spotify spielt die ganzen Songs im
+  Hintergrund, und Play, Pause und Skip im Player steuern Spotify direkt –
+  sogar ohne Spotify-Anmeldung in RetroMind. Beim allerersten Mal fragt
+  Spotify einmal nach der Erlaubnis. Dafür einmal die neue `RetroMind.apk`
+  installieren; klappt die Verbindung nicht, öffnet sich Spotify wie bisher.
+
 - **Spielhalle: Regen, Spiegelungen und durch die Tür hinein** (2026-12-20, PR #442):
   Der Eingang der Spielhalle lebt: Regen fällt vor der Tür, Tropfen spritzen
   auf der Straße, das ARCADE-Schild spiegelt sich wellig in den Pfützen und

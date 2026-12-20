@@ -40,7 +40,7 @@ export function getSpotifyClientId(): string | undefined {
   return import.meta.env.VITE_SPOTIFY_CLIENT_ID || undefined;
 }
 
-function getRedirectUri(): string {
+export function getRedirectUri(): string {
   return `${window.location.origin}/`;
 }
 

@@ -63,6 +63,39 @@ jobs:
           grep -q 'android:scheme="app.vercel.retromind"' AndroidManifest.xml
           grep -q 'android:launchMode="singleTask"' AndroidManifest.xml
 
+      # Spotify in the background: RetroMind's own plugin (native/) with
+      # Spotify's App Remote SDK, registered in our MainActivity.
+      - name: Spotify App Remote plugin
+        working-directory: android-app
+        run: |
+          src=android/app/src/main/java/app/vercel/retromind
+          test -f "$src/MainActivity.java"
+          cp native/MainActivity.java native/SpotifyRemotePlugin.java "$src/"
+          mkdir -p android/app/libs
+          cp native/libs/spotify-app-remote-release-0.8.0.aar android/app/libs/
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          dependencies {
+              implementation files('libs/spotify-app-remote-release-0.8.0.aar')
+              implementation 'com.google.code.gson:gson:2.11.0'
+          }
+          GRADLE
+
+      # A fixed signing key (secret ANDROID_DEBUG_KEYSTORE, base64), so the
+      # SHA-1 that Spotify knows from its Developer Dashboard stays the same
+      # and every new APK installs over the old one.
+      - name: Fixed signing key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            mkdir -p ~/.android
+            echo "$KEYSTORE" | base64 -d > ~/.android/debug.keystore
+            keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -m1 'SHA1:'
+          else
+            echo "::warning::No ANDROID_DEBUG_KEYSTORE secret: this APK gets a one-off key, Spotify in the background won't connect."
+          fi
+
       - name: RetroMind icon
         working-directory: android-app/android/app/src/main/res
         run: |

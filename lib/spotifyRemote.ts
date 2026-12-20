@@ -1,0 +1,206 @@
+import { registerPlugin, type PluginListenerHandle } from '@capacitor/core';
+import { SpotifyEmbedController } from './spotifyEmbed';
+import { isNativeApp } from './nativeApp';
+import { getRedirectUri, getSpotifyClientId } from './spotifyAuth';
+
+// Spotify in the background, only in the RetroMind Android app (Marco,
+// 2026-12-20: "Jetzt sollte es doch auch möglich sein Spotify im Hintergrund
+// zu öffnen, oder?"). The app's own plugin (android-app/native/
+// SpotifyRemotePlugin.java, Spotify's App Remote SDK) talks to the Spotify
+// app running as a background service: RetroMind stays in front, Spotify
+// plays full songs, and the Spotify app no longer has to be opened first.
+// The very first time Spotify asks once for permission (its own screen).
+// Older APKs without the plugin, browsers and phones without Spotify get
+// false/null everywhere, and everything works as before (Spotify Connect,
+// lib/spotifyConnect).
+
+interface RemoteTrack {
+  name: string;
+  uri: string;
+  duration: number;
+  artists: string;
+  image: string | null;
+}
+
+interface RemoteState {
+  isPaused: boolean;
+  position: number;
+  track?: RemoteTrack;
+}
+
+interface SpotifyRemotePlugin {
+  isInstalled(): Promise<{ installed: boolean }>;
+  connect(options: { clientId: string; redirectUri: string; showAuthView?: boolean }): Promise<void>;
+  play(options: { uri: string }): Promise<void>;
+  pause(): Promise<void>;
+  resume(): Promise<void>;
+  seekTo(options: { positionMs: number }): Promise<void>;
+  skipNext(): Promise<void>;
+  skipPrevious(): Promise<void>;
+  disconnect(): Promise<void>;
+  addListener(event: 'playerState', cb: (state: RemoteState) => void): Promise<PluginListenerHandle>;
+  addListener(event: 'disconnected', cb: (e: { reason: string }) => void): Promise<PluginListenerHandle>;
+}
+
+const SpotifyRemote = registerPlugin<SpotifyRemotePlugin>('SpotifyRemote');
+
+let connected = false;
+let connecting: Promise<boolean> | null = null;
+let watching = false;
+
+function watchDisconnect() {
+  if (watching) return;
+  watching = true;
+  SpotifyRemote.addListener('disconnected', () => {
+    connected = false;
+  }).catch(() => undefined);
+}
+
+/**
+ * Connects to the Spotify app in the background (starting it unseen if it
+ * isn't running). Resolves false where that isn't possible.
+ */
+export function connectSpotifyRemote(): Promise<boolean> {
+  if (!isNativeApp()) return Promise.resolve(false);
+  if (connected) return Promise.resolve(true);
+  const clientId = getSpotifyClientId();
+  if (!clientId) return Promise.resolve(false);
+  if (!connecting) {
+    watchDisconnect();
+    connecting = SpotifyRemote.connect({ clientId, redirectUri: getRedirectUri(), showAuthView: true })
+      .then(() => (connected = true))
+      .catch(() => false)
+      .finally(() => {
+        connecting = null;
+      });
+  }
+  return connecting;
+}
+
+// "spotify:image:<id>" from the app, as a picture the page can show.
+const imageUrl = (raw: string | null | undefined) => {
+  const id = raw?.match(/^spotify:image:([A-Za-z0-9]+)$/)?.[1];
+  return id ? `https://i.scdn.co/image/${id}` : null;
+};
+
+/**
+ * The music player through the Spotify app in the background, with the same
+ * interface as the embed. Null when the Spotify app can't be reached.
+ */
+export async function createRemoteController(initialUri: string): Promise<SpotifyEmbedController | null> {
+  if (!(await connectSpotifyRemote())) return null;
+
+  let uri = initialUri;
+  // A new song or playlist was chosen but not yet sent to the app.
+  let pending = true;
+  let destroyed = false;
+  // After play() the app may still report the song before for a moment.
+  let waitingFor: string | null = null;
+  let waitingSince = 0;
+  let arrived = false;
+  const updateListeners = new Set<(e: any) => void>();
+  const emit = (data: any) => updateListeners.forEach((cb) => cb({ data }));
+
+  const onState = (s: RemoteState) => {
+    if (destroyed) return;
+    const t = s.track;
+    const single = uri.startsWith('spotify:track:');
+    if (waitingFor) {
+      if (t?.uri === waitingFor) {
+        waitingFor = null;
+        arrived = true;
+      } else {
+        // Spotify played another version of the song (other country):
+        // after a while take what plays.
+        if (Date.now() - waitingSince < 6000) return;
+        waitingFor = null;
+        arrived = true;
+        if (t) uri = t.uri;
+      }
+    }
+    if (!arrived) return;
+    // A single song that is over: Spotify moved on by itself (autoplay).
+    if (single && t && t.uri !== uri) {
+      SpotifyRemote.pause().catch(() => undefined);
+      emit({ isPaused: true, position: 0, duration: t.duration, track: null });
+      return;
+    }
+    emit({
+      isPaused: s.isPaused,
+      position: s.position,
+      duration: t?.duration ?? 0,
+      track: t ? { name: t.name, artists: t.artists, uri: t.uri, image: imageUrl(t.image) } : null,
+    });
+  };
+  const stateHandle = SpotifyRemote.addListener('playerState', onState).catch(() => null);
+
+  const startUri = async () => {
+    pending = false;
+    const ok = await SpotifyRemote.play({ uri })
+      .then(() => true)
+      .catch(async () => (await connectSpotifyRemote()) && SpotifyRemote.play({ uri }).then(() => true, () => false));
+    if (destroyed) return;
+    if (!ok) {
+      pending = true;
+      emit({ isPaused: true, position: 1, duration: 0, track: null });
+      return;
+    }
+    waitingFor = uri.startsWith('spotify:track:') ? uri : null;
+    waitingSince = Date.now();
+    arrived = !waitingFor;
+    // Show "playing" right away; the app's report follows.
+    emit({ isPaused: false, position: 0, duration: 0, track: null });
+  };
+
+  const resume = () => {
+    if (pending || !arrived) {
+      startUri();
+      return;
+    }
+    SpotifyRemote.resume().catch(() => startUri());
+  };
+  const pause = () => {
+    if (!pending) SpotifyRemote.pause().catch(() => undefined);
+  };
+  // Leaving the page: Spotify would otherwise keep playing on its own.
+  window.addEventListener('pagehide', pause);
+
+  return {
+    play: resume,
+    resume,
+    pause,
+    loadUri: (next: string) => {
+      uri = next;
+      pending = true;
+      arrived = false;
+      waitingFor = null;
+    },
+    seek: (seconds: number) => {
+      SpotifyRemote.seekTo({ positionMs: Math.round(seconds * 1000) }).catch(() => undefined);
+    },
+    nextTrack: () => {
+      SpotifyRemote.skipNext().catch(() => undefined);
+    },
+    previousTrack: () => {
+      SpotifyRemote.skipPrevious().catch(() => undefined);
+    },
+    addListener: (event: string, cb: (e: any) => void) => {
+      // Connected already, so "ready" is true right away.
+      if (event === 'ready') window.setTimeout(() => cb({}), 0);
+      else if (event === 'playback_update') updateListeners.add(cb);
+    },
+    removeListener: (event: string, cb?: (e: any) => void) => {
+      if (event === 'playback_update') {
+        if (cb) updateListeners.delete(cb);
+        else updateListeners.clear();
+      }
+    },
+    destroy: () => {
+      pause();
+      destroyed = true;
+      window.removeEventListener('pagehide', pause);
+      stateHandle.then((h) => h?.remove());
+      updateListeners.clear();
+    },
+  };
+}

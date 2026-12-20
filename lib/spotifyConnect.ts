@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { SpotifyEmbedController } from './spotifyEmbed';
 import { isNativeApp, launchSpotify } from './nativeApp';
+import { connectSpotifyRemote, createRemoteController } from './spotifyRemote';
 
 // Spotify Premium on phones through the visitor's own Spotify app (Spotify
 // Connect). Marco, 2026-10-14: "wichtig wäre mir einfach das Spotify Premium
@@ -90,9 +91,15 @@ function watchForApp(on: boolean) {
 
 /** Opens the Spotify app on the phone, so Spotify lists it as a device. */
 export function openSpotifyApp() {
-  // The Android app's WebView doesn't follow spotify: links by itself.
-  if (isNativeApp()) void launchSpotify();
-  else window.location.href = 'spotify:';
+  // The Android app connects to Spotify in the background (lib/spotifyRemote)
+  // and builds the player anew; only where that fails does Spotify come to
+  // the front. Its WebView doesn't follow spotify: links by itself.
+  if (isNativeApp()) {
+    connectSpotifyRemote().then((ok) => {
+      if (ok) retryConnect();
+      else void launchSpotify();
+    });
+  } else window.location.href = 'spotify:';
 }
 
 export function useConnectState(): { state: ConnectState; device: string | null } {
@@ -115,6 +122,16 @@ export function retryConnect() {
 /** The player went back to the embed (no Premium login any more). */
 export function connectOff() {
   setState('off', null);
+}
+
+/**
+ * In the Android app: the player through the Spotify app in the background
+ * (lib/spotifyRemote), no Spotify app in front and no device search needed.
+ */
+export async function createAppRemoteController(initialUri: string): Promise<SpotifyEmbedController | null> {
+  const remote = await createRemoteController(initialUri);
+  if (remote) setState('app', 'Spotify');
+  return remote;
 }
 
 // --- The Web API -----------------------------------------------------------
@@ -191,6 +208,7 @@ async function wakeRemembered(source: TokenSource): Promise<Device | null> {
  * Spotify app there to play on? Wakes the remembered phone app if it can.
  */
 export async function findSpotifyApp(source: TokenSource, scope: string): Promise<'ready' | 'missing' | 'login'> {
+  if (await connectSpotifyRemote()) return 'ready';
   if (!new RegExp(`\\b${NEEDED_SCOPE}\\b`).test(scope)) return 'login';
   return (await pickDevice(source)) ? 'ready' : 'missing';
 }

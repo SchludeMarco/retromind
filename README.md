@@ -1162,9 +1162,17 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   [`.github/workflows/android.yml`](.github/workflows/android.yml) baut die
   APK in der Cloud (kein Rechner nötig) und hängt sie als `RetroMind.apk` an
   das GitHub-Release „android“; neu gebaut wird nur, wenn sich `android-app/`
-  ändert (oder per „Run workflow“). Nur in der App: Beim Start öffnet sich
-  automatisch einmal Spotify, damit die Reise ganze Songs spielt; danach
-  wartet in RetroMind der Zündschlüssel ([`lib/nativeApp.ts`](lib/nativeApp.ts)).
+  ändert (oder per „Run workflow“). Nur in der App: Beim Start verbindet sich
+  RetroMind unsichtbar mit der Spotify-App, die dann im Hintergrund ganze
+  Songs spielt, während RetroMind vorne bleibt ([`lib/spotifyRemote.ts`](lib/spotifyRemote.ts),
+  eigenes Plugin [`android-app/native/SpotifyRemotePlugin.java`](android-app/native/SpotifyRemotePlugin.java)
+  mit Spotifys App Remote SDK 0.8.0, Apache 2.0). Play, Pause, Skip und die
+  Songanzeige laufen direkt über die Spotify-App, auch ohne Spotify-Anmeldung
+  in RetroMind. Klappt die Verbindung nicht, öffnet sich Spotify wie früher
+  einmal vorne ([`lib/nativeApp.ts`](lib/nativeApp.ts)). Voraussetzung im
+  Spotify Developer Dashboard (Settings → „Android packages“): Paketname
+  `app.vercel.retromind` mit dem SHA-1 des Signierschlüssels, der im Build
+  unter „Fixed signing key“ steht.
   Google sperrt Anmeldungen in eingebetteten Browsern, darum öffnet die App
   die Gästetür zum Anmelden in Chrome (`/gate.html?app=1`, Plugin
   `@capacitor/browser`); danach führt ein Link `app.vercel.retromind://login`
