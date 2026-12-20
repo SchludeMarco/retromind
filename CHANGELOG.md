@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Zündung beim App-Start, Intro mit „Start“** (2026-12-20, PR #PRNR):
+- **Zündung beim App-Start, Intro mit „Start“** (2026-12-20, PR #451):
   Beim Öffnen der App stottert jetzt der Motor, statt dass die Gitarre
   spielt. Mit dem Druck auf „Starten“ verstummt er, und die Intro-Melodie
   setzt ein; sobald du drin bist, wird „Retro Mind“ gesungen.
