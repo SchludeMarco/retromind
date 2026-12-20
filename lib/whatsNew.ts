@@ -44,6 +44,10 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'Arcade door: a real room instead of a red box',
     text: 'When the arcade door swung open, a flat red area used to glow behind it that looked stuck on. Now you look into the real, dark hall, lit from inside by a flickering red emergency lamp; the door frame casts shadows inward, and the red light falls onto the wet street in front of the door instead of glowing as a rim around it.',
   },
+  'App-Start bleibt ruhig, bis du reingehst': {
+    title: 'The app start stays quiet until you go in',
+    text: 'Since the app connects to Spotify in the background, Spotify started playing the last song right away at launch and drowned out the guitar on the start screen. Now RetroMind holds Spotify until you go in: first the guitar, then the sung “RetroMind”, and after that your journey’s music.',
+  },
   'App läuft auf dem Handy flüssiger': {
     title: 'Smoother on phones',
     text: 'On phones RetroMind stuttered everywhere, in the Android app too. The main culprit was the CRT look over the whole app, which blurred and recoloured the entire screen on every frame and every scroll step. On phones and tablets the stripes, edge and flicker stay, but without those expensive filters; the Christmas lights blink more sparingly and half as many snowflakes fall. If the app can’t connect to Spotify in the background, a short note at the bottom now says why.',
