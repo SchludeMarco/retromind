@@ -172,7 +172,16 @@ export const INTRO_SLOGAN_AT = 9.8;
 export const INTRO_SLOGAN_END = 11.9;
 /** Where in the recording the loop starts again (18.5 s of the original). */
 const INTRO_LOOP_FROM = 14.44;
-/** How long the jingle plays before the clock starts. */
+/**
+ * Where the jingle starts after the start button (Marco, 2026-12-20: "Erst
+ * wenn man Start drückt soll nach einer halben Sekunde RetroMind gesungen
+ * werden"): half a second before the singer shouts "Retro Mind". The
+ * engine no longer comes first but cranks underneath. The times above stay
+ * counted from the recording's beginning; subtract INTRO_START for the
+ * moment after the tap.
+ */
+export const INTRO_START = INTRO_NAME_AT - 0.5;
+/** How long the jingle plays before the clock starts (from the recording's beginning). */
 export const INTRO_SECONDS = 6.3;
 const INTRO_GAIN = 0.9;
 // The music after the start (Spotify, the songs of the visitor's decade)
@@ -327,7 +336,7 @@ let introPlayed = false;
  * welcome screen comes back later in a visit), and keeps it looping; returns
  * the function that fades it out and stops it.
  */
-function playMusic(c: AudioContext, buffer: AudioBuffer, fromStart: boolean): () => void {
+function playMusic(c: AudioContext, buffer: AudioBuffer, fromStart: boolean, startAt = 0): () => void {
   // An MP3 ends with a few milliseconds of encoder silence, which would
   // click at every turn of the loop: loop only up to the last sound.
   const data = buffer.getChannelData(0);
@@ -337,8 +346,10 @@ function playMusic(c: AudioContext, buffer: AudioBuffer, fromStart: boolean): ()
   const master = c.createGain();
   const level = () => (isMuted() ? 0 : INTRO_GAIN);
   if (fromStart) {
+    // Straight into the shout: only a short soft edge.
+    const rise = startAt > 0 ? 0.12 : INTRO_RISE_SECONDS;
     master.gain.setValueAtTime(level() * 0.5, at);
-    master.gain.linearRampToValueAtTime(level(), at + INTRO_RISE_SECONDS);
+    master.gain.linearRampToValueAtTime(level(), at + rise);
   } else {
     master.gain.setValueAtTime(0, at);
     master.gain.linearRampToValueAtTime(level(), at + 0.5);
@@ -350,7 +361,7 @@ function playMusic(c: AudioContext, buffer: AudioBuffer, fromStart: boolean): ()
   src.loopStart = Math.min(INTRO_LOOP_FROM, buffer.duration - 1);
   src.loopEnd = (last + 1) / buffer.sampleRate;
   src.connect(liftedInput(c, master));
-  src.start(at, fromStart ? 0 : src.loopStart);
+  src.start(at, fromStart ? startAt : src.loopStart);
   const ramp = (to: number, secs: number) => {
     const t = c.currentTime;
     master.gain.cancelScheduledValues(t);
@@ -436,12 +447,9 @@ export function startTicking(
     (ignition ?? Promise.resolve()).then(() => {
       if (stopped || clockOn) return;
       if (isMuted() || introPlayed) return startClock();
-      let engineDone = Promise.resolve();
-      if (ignition) {
-        onClock?.('engine');
-        engineDone = playEngine(c);
-      }
-      engineDone.then(() => {
+      // The engine cranks underneath; the singer doesn't wait for it.
+      if (ignition) void playEngine(c);
+      Promise.resolve().then(() => {
         if (stopped || clockOn) return;
         const giveUp = window.setTimeout(startClock, INTRO_WAIT_MS);
         return loadIntro(c).then((buffer) => {
@@ -450,8 +458,9 @@ export function startTicking(
           if (!buffer || isMuted() || introPlayed) return startClock();
           introPlayed = true;
           onClock?.('intro');
-          stopMusic = playMusic(c, buffer, true);
-          introTimer = window.setTimeout(startClock, INTRO_SECONDS * 1000);
+          const from = ignition ? INTRO_START : 0;
+          stopMusic = playMusic(c, buffer, true, from);
+          introTimer = window.setTimeout(startClock, (INTRO_SECONDS - from) * 1000);
         });
       });
     });

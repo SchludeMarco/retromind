@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MantelClock } from './MantelClock';
 import { DecadeGhosts } from './DecadeGhosts';
-import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END } from '../lib/clockSounds';
+import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START } from '../lib/clockSounds';
 import { useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
 import { tr } from '../lib/i18n';
@@ -380,12 +380,15 @@ export const SplashScreen: React.FC<{
         if (state !== 'engine') enginePendingRef.current = false;
         if (state === 'intro') {
           introPlayed = true;
+          // After the start button the jingle begins just before the shout.
+          const from = ignition ? INTRO_START : 0;
+          const ms = (t: number) => Math.max(0, t - from) * 1000;
           nameTimers.push(
-            window.setTimeout(() => setNameShouted(true), INTRO_NAME_AT * 1000),
-            window.setTimeout(() => setNameShouted(false), INTRO_NAME_END * 1000),
+            window.setTimeout(() => setNameShouted(true), ms(INTRO_NAME_AT)),
+            window.setTimeout(() => setNameShouted(false), ms(INTRO_NAME_END)),
             // The song plays on: "The power of your past!" lights the slogan.
-            window.setTimeout(() => setSloganShouted(true), INTRO_SLOGAN_AT * 1000),
-            window.setTimeout(() => setSloganShouted(false), INTRO_SLOGAN_END * 1000),
+            window.setTimeout(() => setSloganShouted(true), ms(INTRO_SLOGAN_AT)),
+            window.setTimeout(() => setSloganShouted(false), ms(INTRO_SLOGAN_END)),
           );
         }
         // The jingle is over and the clock starts: say so with the ticks.

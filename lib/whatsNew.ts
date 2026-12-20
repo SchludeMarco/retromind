@@ -44,6 +44,10 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'Arcade door: a real room instead of a red box',
     text: 'When the arcade door swung open, a flat red area used to glow behind it that looked stuck on. Now you look into the real, dark hall, lit from inside by a flickering red emergency lamp; the door frame casts shadows inward, and the red light falls onto the wet street in front of the door instead of glowing as a rim around it.',
   },
+  '„Retro Mind“ gleich nach dem Start': {
+    title: '“Retro Mind” right after Start',
+    text: 'After pressing “Start”, the stalling engine played first and then part of the jingle before “Retro Mind” was sung – a good seven seconds. Now the singer sings “Retro Mind” just half a second after the tap; the engine stalls underneath at the same time.',
+  },
   'App-Start bleibt ruhig, bis du reingehst': {
     title: 'The app start stays quiet until you go in',
     text: 'Since the app connects to Spotify in the background, Spotify started playing the last song right away at launch and drowned out the guitar on the start screen. Now RetroMind holds Spotify until you go in: first the guitar, then the sung “RetroMind”, and after that your journey’s music.',
