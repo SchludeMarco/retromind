@@ -21,11 +21,27 @@ import { DailyQuestion } from './DailyQuestion';
 
 export type TodayId = 'riddle' | 'habit' | 'poll' | 'daily';
 const ORDER: TodayId[] = ['riddle', 'habit', 'poll', 'daily'];
-const EVENT = 'rm-open-today';
+export const TODAY_EVENT = 'rm-open-today';
+const EVENT = TODAY_EVENT;
 
 /** Opens one of today's cards from anywhere (the green box, the side panel). */
 export function openTodayCard(id: TodayId) {
   window.dispatchEvent(new CustomEvent<TodayId>(EVENT, { detail: id }));
+}
+
+/** Which of today's four cards are done (also for the calendar in the Stube, components/StubeHub). */
+export function useTodayDone(memories: CapturedMemory[]): { done: Record<TodayId, boolean>; left: number } {
+  useHabits();
+  usePollPicks();
+  const riddleDone = useRiddleDone();
+  const day = dayKey();
+  const done: Record<TodayId, boolean> = {
+    riddle: riddleDone,
+    habit: isDone(day),
+    poll: myPick(day) !== undefined,
+    daily: memories.some((m) => m.id === dailyMemoryId(day)),
+  };
+  return { done, left: ORDER.filter((id) => !done[id]).length };
 }
 
 export const TodayBoard: React.FC<{
@@ -35,21 +51,13 @@ export const TodayBoard: React.FC<{
   onSave: (memory: CapturedMemory) => void;
   birthYear: number | null;
 }> = ({ warm, focusDecade, memories, onSave, birthYear }) => {
-  useHabits();
-  usePollPicks();
-  const riddleDone = useRiddleDone();
+  const { done } = useTodayDone(memories);
   const day = dayKey();
   const habit = habitOfDay(day);
   const poll = pollOfDay(day);
   const fire = streak();
   const [open, setOpen] = useState<TodayId | null>(null);
 
-  const done: Record<TodayId, boolean> = {
-    riddle: riddleDone,
-    habit: isDone(day),
-    poll: myPick(day) !== undefined,
-    daily: memories.some((m) => m.id === dailyMemoryId(day)),
-  };
   const fresh: Record<TodayId, boolean> = {
     riddle: !everPlayed(),
     habit: !everDone(),

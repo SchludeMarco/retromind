@@ -1301,6 +1301,8 @@ const App: React.FC = () => {
               onTravelYear={(y) => { playSFX('click'); travelToYear(y); }}
               onOpenLifeLine={() => { playSFX('click'); setLifeLineOpen(true); }}
               showTimetravel={verified && !showSplash}
+              onGuestChat={verified ? () => { playSFX('click'); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
+              chatUnread={chatUnread}
               travel={{
                 value: destinationDate,
                 chosen: isTravelDate(travelDate),

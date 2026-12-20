@@ -7,6 +7,18 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Stube als Startseite** (2026-12-20, PR #PRNUM):
+  Im Fotoalbum ist die Startseite kein langer Schlauch mehr. Ganz oben steht
+  jetzt eine Stube in Pixel-Optik, und jeder Gegenstand darin ist ein
+  Bereich: Der Kalender hat die Spiele von heute, der Fernseher führt in die
+  Spielhalle, das Radio zur Musik, das Fotoalbum zu deinen Erinnerungen und
+  zur Zugfahrt, das Fenster zu Back to the Future und das Telefon zu den
+  anderen Gästen. Ein Tipp zoomt in den Bereich hinein, „Zurück in die
+  Stube“ führt wieder heraus. Rote Zettel zeigen, was noch offen ist. Das
+  Licht in der Stube wechselt zu jeder vollen Stunde und richtet sich nach
+  der echten Sonne: morgens Dämmerung, mittags Sonnenstrahl auf dem Boden,
+  abends geht die Lampe an, nachts stehen Mond und Sterne im Fenster.
+
 - **Edler Leder- und Hochglanz-Look im Fotoalbum** (2026-12-20, PR #454):
   Die Leiste unten ist jetzt ein Streifen dunkles, genarbtes Leder mit
   heller Naht, der aktive Bereich sitzt darin wie ein polierter
