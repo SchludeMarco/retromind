@@ -5,6 +5,7 @@ import { warmUpGoogle } from '../../lib/googleAuth';
 import { setConsent } from '../../lib/privacy';
 import { chip, DOOR_SWING } from '../lib/chiptune';
 import { DoorSong } from '../lib/street';
+import { EntranceFX, FxBack, PHOTO_H, PHOTO_W, SIGN_LETTERS } from './EntranceFX';
 import { MuteButton } from './MuteButton';
 import { BackToZeitreise } from './BackToZeitreise';
 import { LoudSign } from '../../components/LoudSign';
@@ -16,9 +17,10 @@ import { setInitials, useInitials } from '../../lib/initials';
 import { InitialsPicker } from '../../components/InitialsPicker';
 
 // The way in: a run-down arcade on a rainy street, the ARCADE neon sign
-// lighting up letter by letter and the hall's metal thumping muffled through the wall. Tapping the door throws it open,
-// the logo shines out of the doorway, the picture goes white and the hub
-// follows.
+// lighting up letter by letter and the hall's metal thumping muffled through the wall. Rain, puddle
+// reflections and tilt depth come from EntranceFX. Tapping the door throws it open,
+// red light rays burst out, the logo shines out of the doorway, you walk through
+// the door into the hall and the hub appears on it.
 //
 // Browsers only allow sound after the visitor has touched the page, so the
 // muffled hall sound is queued right away and starts with the first tap or key
@@ -44,19 +46,8 @@ const SoundDebug: React.FC = () => {
 // lights up every second, a second after all six burn everything goes dark,
 // then it starts again. The photo itself carries the sign switched off; each
 // letter is a lit cut-out of the original picture, placed in photo pixels.
-const PHOTO_W = 941;
-const PHOTO_H = 1672;
-const SIGN_LETTERS: [x: number, y: number, w: number, h: number][] = [
-  [93, 145, 182, 293],
-  [266, 145, 129, 293],
-  [386, 145, 111, 293],
-  [488, 145, 149, 293],
-  [628, 145, 115, 293],
-  [734, 145, 124, 293],
-];
-
-const NeonSign: React.FC<{ still: boolean }> = ({ still }) => {
-  // 1..6 letters lit, 0 = all dark.
+/** 1..6 letters lit, 0 = all dark. */
+const useNeonLit = (still: boolean) => {
   const [lit, setLit] = useState(still ? 6 : 1);
   useEffect(() => {
     if (still) {
@@ -66,6 +57,10 @@ const NeonSign: React.FC<{ still: boolean }> = ({ still }) => {
     const id = setInterval(() => setLit((n) => (n + 1) % 7), 1000);
     return () => clearInterval(id);
   }, [still]);
+  return lit;
+};
+
+const NeonSign: React.FC<{ lit: number }> = ({ lit }) => {
   return (
     <>
       {SIGN_LETTERS.map(([x, y, w, h], i) => (
@@ -246,6 +241,8 @@ export const Entrance: React.FC<{
   const loading = cloud.status === 'signing_in' || (cloud.status === 'signed_in' && cloud.sync === 'loading');
   const needInitials = !initials && !loading;
   const [nudge, setNudge] = useState(0);
+  const lit = useNeonLit(reducedMotion);
+  const fxBack = useRef<HTMLCanvasElement>(null);
   const ambient = useRef<{ stop: () => void; songPlaying: () => boolean }>({
     stop: () => {},
     songPlaying: () => false,
@@ -294,8 +291,8 @@ export const Entrance: React.FC<{
       setTimeout(onEnter, 300);
       return;
     }
-    // The door creaks open (1.2 s), red light flickers inside, the logo shines out of the doorway, the
-    // picture fades to white, then the hub. While you walk up to the door a
+    // The door creaks open (1.2 s), red light flickers inside, the logo shines out of the doorway, you
+    // walk through the door into the hall, then the hub. While you walk up to the door a
     // whine grows louder until everything is white.
     chip.door();
     const stopWhine = chip.whine(3);
@@ -313,7 +310,9 @@ export const Entrance: React.FC<{
       <div className="hall-blur" aria-hidden="true" />
       <div className="hall">
         <img className="hall-photo" src="/gaming/arcade-entrance.webp" alt="" />
-        <NeonSign still={reducedMotion} />
+        {/* The lit sign washes the wall and the awning in its light. */}
+        <span className="neon-wash" aria-hidden="true" style={{ opacity: (lit / 6) * 0.7 }} />
+        <NeonSign lit={lit} />
         {/* The door itself is the way in (Marco, 2026-10-08). */}
         <button
           className="hall-door"
@@ -325,9 +324,15 @@ export const Entrance: React.FC<{
           <span className="door-inside" />
           <img className="door-leaf" src="/gaming/arcade-entrance-door.webp" alt="" />
         </button>
+        <span className="door-rays" aria-hidden="true" />
         <span className="door-spill" aria-hidden="true" />
+        {!reducedMotion && <FxBack ref={fxBack} />}
+      </div>
+      {/* Same box as the photo, but it does not zoom: the logo keeps its size. */}
+      <div className="hall-anchor" aria-hidden="true">
         <img className="door-logo" src="/gaming/logo.webp" alt="" />
       </div>
+      {!reducedMotion && <EntranceFX lit={lit} entering={entering} backRef={fxBack} />}
       <div className="entrance-controls">
         {/* The greeting lies over the door: tapping it opens the door too (Marco, 2026-12-05). */}
         {initials && (
@@ -351,7 +356,7 @@ export const Entrance: React.FC<{
         <DoorLogins cloud={cloud} spotifyAuth={spotifyAuth} disabled={entering} />
       </div>
       <BackToZeitreise className="pixel-font back-door" />
-      <div className="white-out" />
+      <div className="white-out room-out" />
       {SOUND_DEBUG && <SoundDebug />}
     </div>
   );

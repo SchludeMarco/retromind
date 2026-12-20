@@ -53,7 +53,14 @@ zeigen dürfen.
   Regen mit Sticker-Tür (`public/gaming/arcade-entrance.webp`, nur eigene,
   allgemeine Pixel-Symbole statt fremder Logos). Das Neonschild „ARCADE“ geht
   Buchstabe für Buchstabe an, bis alle sechs leuchten, dann beginnt es von
-  vorn (`public/gaming/arcade-sign-0…5.webp`).
+  vorn (`public/gaming/arcade-sign-0…5.webp`); sein Licht färbt Wand und
+  Vordach mit.
+- **Lebendige Straße** – Regen fällt vor dem Eingang, Tropfen spritzen auf
+  dem Pflaster, das Neonschild spiegelt sich wellig in den Pfützen, und im
+  roten Licht der offenen Tür tanzt Staub. Wer das Handy kippt (am Rechner:
+  die Maus bewegt), sieht die Szene leicht räumlich verschoben
+  ([`components/EntranceFX.tsx`](components/EntranceFX.tsx); bei „Bewegung
+  reduzieren“ aus) (2026-12-20).
 - **Musik durch die Wand** – vor der Tür hört man leise und gedämpft Bass und
   Drums der Metal-Musik aus der Halle (`gaming/lib/street.ts`). Spielt die
   Halle Spotify-Musik (mit oder ohne Premium), läuft draußen schon genau der
@@ -63,8 +70,10 @@ zeigen dürfen.
   Hallen-Aufnahme mit dem Metal-Intro drinnen).
 - **Rein durch die Tür** – ein Tipp auf die Tür mit blinkendem Neonrahmen
   öffnet sie mit langem Knarzen, von drinnen lacht ein Dämon „Ha ha ha“,
-  dahinter flackert rotes Licht, ein Fiepen der Automaten wird lauter, das
-  Logo leuchtet aus dem Eingang und das Bild wird weiß
+  dahinter liegt die echte, dunkle Halle im flackernden roten Notlicht,
+  Lichtstrahlen brechen aus der Tür, ein Fiepen der Automaten wird lauter,
+  das Logo leuchtet aus dem Eingang, und man geht durch die Tür hinein,
+  bis man mitten in der Halle steht
   ([`components/Entrance.tsx`](components/Entrance.tsx)). Darunter steht
   mittig das Warnschild „Warning, extreme loud!“; bei Ton aus vergräbt es sich
   im Boden. Die ersten Klänge steigen über etwa 10 Sekunden aus der Stille an.
