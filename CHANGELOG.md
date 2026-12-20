@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **App läuft auf dem Handy flüssiger** (2026-12-20, PR #PRNR):
+- **App läuft auf dem Handy flüssiger** (2026-12-20, PR #445):
   Auf dem Handy ruckelte RetroMind überall, auch in der Android-App. Schuld
   war vor allem der Röhrenbildschirm-Look über der ganzen App, der bei jedem
   Bild und jedem Scrollschritt den ganzen Bildschirm weichgezeichnet und
