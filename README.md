@@ -411,8 +411,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   springt man über den Griff am rechten Rand zu jedem Halt.
   Ein gemeinsames Design-System (Abstände, Kanten, Schatten, Knöpfe,
   Überschriften) beschreibt [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
-- **Zündung und Intro** – beim App-Start springt ein Auto zweimal nicht an
-  (echte Aufnahme, CC BY 4.0, Quelle im Impressum), solange der Start-Knopf
+- **Zündung und Intro** – beim App-Start wird ein VW Golf 3 angelassen und
+  springt an (echte Aufnahme, CC0, Quelle im Impressum), solange der Start-Knopf
   wartet; der Druck auf „Start“ blendet den Motor aus und startet die
   Intro-Melodie, und eine halbe Sekunde, nachdem der Startbildschirm weg ist,
   wird „Retro Mind“ gesungen (`ENGINE_URL`, `INTRO_START`, `GATE_OPEN_MS`).

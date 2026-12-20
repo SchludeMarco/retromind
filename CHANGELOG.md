@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Neuer Startsound: Golf-3-Zündung** (2026-12-20, PR #PRNR):
+  Beim App-Start ist jetzt eine echte Zündung zu hören: Ein VW Golf 3 von
+  1996 wird angelassen und springt an, statt dass ein Motor zweimal
+  abstirbt.
+
 - **Zündung beim App-Start, Intro mit „Start“** (2026-12-20, PR #451):
   Beim Öffnen der App stottert jetzt der Motor, statt dass die Gitarre
   spielt. Mit dem Druck auf „Starten“ verstummt er, und die Intro-Melodie

@@ -238,11 +238,14 @@ export function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer
 const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 
 // The ignition at the app start (Marco, 2026-12-20: "zum App Start die
-// Zündung und wenn man auf Start klickt die Intro Melodie"): a real
-// recording of a Subaru Justy starting (Iain McCurdy on freesound.org, sound
-// 643126), cut into two failed attempts. It plays while the start button
-// waits; the button turns it into the jingle.
-export const ENGINE_URL = '/audio/retromind-engine.mp3';
+// Zündung und wenn man auf Start klickt die Intro Melodie"), with Marco's
+// own pick of the recording ("Bessere Startsound, nimm den besser"): a 1996
+// VW Golf 3 2.0 l being started – starter, the engine catches and idles
+// (leo_dd on freesound.org, sound 543662, CC0; trimmed, lifted to about
+// -17.5 LUFS and faded out at the end). It plays while the start button
+// waits; the button turns it into the jingle. (The Subaru that failed twice
+// before it is in _removed_content.)
+export const ENGINE_URL = '/audio/retromind-ignition.mp3';
 const ENGINE_GAIN = 0.8;
 
 /** Plays the failing engine once; returns the function that fades it out. */
