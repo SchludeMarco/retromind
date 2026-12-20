@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **App-Start bleibt ruhig, bis du reingehst** (2026-12-20, PR #446):
+  Seit Spotify in der App im Hintergrund verbunden wird, spielte Spotify
+  beim Start sofort den zuletzt gehörten Song los und übertönte die Gitarre
+  auf dem Startbildschirm. Jetzt hält RetroMind Spotify so lange an, bis du
+  reingehst: erst die Gitarre, dann das gesungene „RetroMind“, danach die
+  Musik deiner Reise.
+
 - **App läuft auf dem Handy flüssiger** (2026-12-20, PR #445):
   Auf dem Handy ruckelte RetroMind überall, auch in der Android-App. Schuld
   war vor allem der Röhrenbildschirm-Look über der ganzen App, der bei jedem

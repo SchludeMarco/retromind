@@ -1193,7 +1193,8 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   eigenes Plugin [`android-app/native/SpotifyRemotePlugin.java`](android-app/native/SpotifyRemotePlugin.java)
   mit Spotifys App Remote SDK 0.8.0, Apache 2.0). Play, Pause, Skip und die
   Songanzeige laufen direkt über die Spotify-App, auch ohne Spotify-Anmeldung
-  in RetroMind. Klappt die Verbindung nicht, öffnet sich Spotify wie früher
+  in RetroMind. Bis RetroMind nach dem Startbildschirm die eigene Musik
+  startet, hält es Spotify angehalten. Klappt die Verbindung nicht, öffnet sich Spotify wie früher
   einmal vorne ([`lib/nativeApp.ts`](lib/nativeApp.ts)). Voraussetzung im
   Spotify Developer Dashboard (Settings → „Android packages“): Paketname
   `app.vercel.retromind` mit dem SHA-1 des Signierschlüssels, der im Build

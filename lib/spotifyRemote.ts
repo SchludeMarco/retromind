@@ -50,6 +50,22 @@ export let lastRemoteError: string | null = null;
 let connecting: Promise<boolean> | null = null;
 let watching = false;
 
+// Waking Spotify in the background can make it carry on with whatever it
+// played last, straight away (Marco, 2026-12-20: "die Mukke läuft sofort
+// los. Es sollte am Anfang beim Gitarrenspiel bleiben und erst wenn man rein
+// geht sollte RetroMind gesungen werden"). Until RetroMind starts its own
+// music (after the welcome screen), anything Spotify plays is paused.
+let ownMusic = false;
+let guarding = false;
+
+function guardStart() {
+  if (guarding) return;
+  guarding = true;
+  SpotifyRemote.addListener('playerState', (s) => {
+    if (!ownMusic && !s.isPaused) SpotifyRemote.pause().catch(() => undefined);
+  }).catch(() => undefined);
+}
+
 function watchDisconnect() {
   if (watching) return;
   watching = true;
@@ -72,6 +88,8 @@ export function connectSpotifyRemote(): Promise<boolean> {
     connecting = SpotifyRemote.connect({ clientId, redirectUri: getRedirectUri(), showAuthView: true })
       .then(() => {
         lastRemoteError = null;
+        guardStart();
+        if (!ownMusic) SpotifyRemote.pause().catch(() => undefined);
         return (connected = true);
       })
       .catch((e: unknown) => {
@@ -144,6 +162,7 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
 
   const startUri = async () => {
     pending = false;
+    ownMusic = true;
     const ok = await SpotifyRemote.play({ uri })
       .then(() => true)
       .catch(async () => (await connectSpotifyRemote()) && SpotifyRemote.play({ uri }).then(() => true, () => false));
@@ -165,6 +184,7 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
       startUri();
       return;
     }
+    ownMusic = true;
     SpotifyRemote.resume().catch(() => startUri());
   };
   const pause = () => {
