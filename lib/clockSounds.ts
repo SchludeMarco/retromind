@@ -237,6 +237,46 @@ export function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer
 }
 const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 
+// The ignition at the app start (Marco, 2026-12-20: "zum App Start die
+// Zündung und wenn man auf Start klickt die Intro Melodie"): a real
+// recording of a Subaru Justy starting (Iain McCurdy on freesound.org, sound
+// 643126), cut into two failed attempts. It plays while the start button
+// waits; the button turns it into the jingle.
+export const ENGINE_URL = '/audio/retromind-engine.mp3';
+const ENGINE_GAIN = 0.8;
+
+/** Plays the failing engine once; returns the function that fades it out. */
+function playEngine(c: AudioContext, buffer: AudioBuffer): () => void {
+  const master = c.createGain();
+  master.gain.value = isMuted() ? 0 : ENGINE_GAIN;
+  master.connect(c.destination);
+  const src = c.createBufferSource();
+  src.buffer = buffer;
+  src.connect(liftedInput(c, master));
+  src.start();
+  const ramp = (to: number) => {
+    const t = c.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value, t);
+    master.gain.linearRampToValueAtTime(to, t + 0.15);
+  };
+  const unsubscribe = subscribeMuted(() => ramp(isMuted() ? 0 : ENGINE_GAIN));
+  src.onended = () => {
+    unsubscribe();
+    master.disconnect();
+  };
+  return () => {
+    ramp(0);
+    window.setTimeout(() => {
+      try {
+        src.stop();
+      } catch {
+        /* already over */
+      }
+    }, 200);
+  };
+}
+
 /** True while the intro jingle has not played yet in this page load. */
 export function introPending(): boolean {
   return !introPlayed;
@@ -373,7 +413,7 @@ export function startTicking(
   let timer = 0;
   let introTimer = 0;
   let stopMusic: (() => void) | null = null;
-  let stopGateGuitar: (() => void) | null = null;
+  let stopGateEngine: (() => void) | null = null;
   let clockOn = false;
   const startClock = () => {
     if (clockOn) return;
@@ -400,22 +440,22 @@ export function startTicking(
     if (clockOn || beginning) return;
     if (introPlayed || isMuted()) return startClock();
     beginning = true;
-    // While the start button waits, the guitar plays on its own (Marco,
-    // 2026-12-20: "Direkt zum App-Start kommt jetzt gar nichts"; before:
-    // "am Anfang beim Gitarrenspiel bleiben"): the song's guitar part, the
-    // same loop that plays later. The start button turns it into the jingle.
+    // While the start button waits, the engine fails to start (Marco,
+    // 2026-12-20: "zum App Start die Zündung und wenn man auf Start klickt
+    // die Intro Melodie"). Where sound only comes with the tap on the start
+    // button itself, the jingle comes straight away instead.
     let ignited = false;
     if (ignition) {
-      loadIntro(c).then((buffer) => {
+      loadRecording(c, ENGINE_URL).then((buffer) => {
         if (!buffer || stopped || clockOn || ignited || isMuted()) return;
-        stopGateGuitar = playMusic(c, buffer, false);
+        stopGateEngine = playEngine(c, buffer);
       });
     }
     // Given an ignition (the start button), the jingle starts with it.
     (ignition ?? Promise.resolve()).then(() => {
       ignited = true;
-      stopGateGuitar?.();
-      stopGateGuitar = null;
+      stopGateEngine?.();
+      stopGateEngine = null;
       if (stopped || clockOn) return;
       if (isMuted() || introPlayed) return startClock();
       Promise.resolve().then(() => {
@@ -437,6 +477,7 @@ export function startTicking(
   // Fetch the recordings right away, so they are ready by the first tap.
   loadIntro(c);
   loadRecording(c, POWER_URL);
+  if (ignition) loadRecording(c, ENGINE_URL);
   // With sound off there is nothing to wait for: the clock runs (silently).
   if (isMuted()) startClock();
 
@@ -464,7 +505,7 @@ export function startTicking(
     window.clearInterval(timer);
     window.clearTimeout(introTimer);
     stopMusic?.();
-    stopGateGuitar?.();
+    stopGateEngine?.();
     c.removeEventListener('statechange', report);
     events.forEach((e) => window.removeEventListener(e, unlock, { capture: true }));
   };

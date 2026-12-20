@@ -44,6 +44,10 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'Arcade door: a real room instead of a red box',
     text: 'When the arcade door swung open, a flat red area used to glow behind it that looked stuck on. Now you look into the real, dark hall, lit from inside by a flickering red emergency lamp; the door frame casts shadows inward, and the red light falls onto the wet street in front of the door instead of glowing as a rim around it.',
   },
+  'Zündung beim App-Start, Intro mit „Start“': {
+    title: 'Ignition at app start, intro with “Start”',
+    text: 'When you open the app, the engine now stalls instead of the guitar playing. Pressing “Start” silences it and the intro melody kicks in; once you’re in, “Retro Mind” is sung.',
+  },
   'Gitarre schon beim App-Start': {
     title: 'Guitar right from the app start',
     text: 'Opening the app was silent until you pressed “Start”. Now the guitar already plays while the start button waits; after “Start” it turns into the jingle, and once you’re in, “Retro Mind” is sung.',

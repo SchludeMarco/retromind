@@ -218,7 +218,3 @@ gebaut oder ausgeliefert.
 - `SplashScreen-zuendschluessel.tsx.txt`: der Zündschlüssel „Turn the key“
   vor dem Intro samt CSS (entfernt am 2026-12-19, der Motor startet jetzt
   direkt beim App-Start).
-- `clockSounds-motor.ts.txt` und `retromind-engine.mp3`: der stotternde Motor
-  nach dem Druck auf „Start“ (Aufnahme von iainmccurdy, freesound.org 643126,
-  CC BY 4.0; entfernt am 2026-12-20, nach dem Start ist bis zum gesungenen
-  „Retro Mind“ nur noch die Gitarre zu hören).

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { INTRO_URL, POWER_URL, loadRecording, sharedAudioContext } from './clockSounds';
+import { ENGINE_URL, INTRO_URL, POWER_URL, loadRecording, sharedAudioContext } from './clockSounds';
 import { TIMETRAVEL_ORIGIN } from './timetravelLink';
 
 // Preloading (Marco, 2026-12-20: "Ich denke ein preload bei RetroMind und den
@@ -44,7 +44,7 @@ export type PreloadState = {
 };
 
 /** The start's recordings, decoded ahead (lib/clockSounds, components/TimetravelPortal). */
-const SOUNDS = [INTRO_URL, POWER_URL, '/audio/retromind-powerup.mp3'];
+const SOUNDS = [ENGINE_URL, INTRO_URL, POWER_URL, '/audio/retromind-powerup.mp3'];
 const PARALLEL = 2;
 const BREATH_MS = 40;
 /** Back to the Future's page has this long to say hello, else it is left out. */
