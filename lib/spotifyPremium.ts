@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { getMusicVolume, onMusicVolume, setMusicVolume } from './musicVolume';
 import { createSpotifyEmbedController, SpotifyEmbedController } from './spotifyEmbed';
-import { connectOff, createConnectController, findSpotifyApp } from './spotifyConnect';
+import { connectOff, createAppRemoteController, createConnectController, findSpotifyApp } from './spotifyConnect';
 
 // Spotify's own browser player (Web Playback SDK) for visitors signed in with
 // Spotify Premium (Marco, 2026-10-07: "Die Musik sollte langsam immer lauter
@@ -168,6 +168,12 @@ export async function createSpotifyController(
   if (source && sdkSupported() && !broken) {
     const premium = await createPremiumController(source, uri);
     if (premium) return premium;
+  }
+  // The Android app plays through Spotify in the background, even without
+  // a Spotify login in RetroMind (the Spotify app has its own).
+  if (options.connect && !sdkSupported()) {
+    const remote = await createAppRemoteController(uri);
+    if (remote) return remote;
   }
   if (options.connect && source && !sdkSupported()) {
     const app = await createConnectController(source, tokenScope, uri);

@@ -21,9 +21,11 @@ export async function launchSpotify(): Promise<boolean> {
 }
 
 // Once per app start (a fresh app process starts with empty sessionStorage):
-// Spotify comes to the front, so Spotify lists the phone as a device and the
-// journey plays full songs. Back in RetroMind the ignition key is waiting,
-// so nothing of the intro is missed.
+// RetroMind connects to the Spotify app in the background (lib/spotifyRemote,
+// 2026-12-20), so the journey plays full songs and RetroMind stays in front.
+// Only where that fails (an APK from before, no permission given) Spotify
+// comes to the front as before; back in RetroMind the ignition key is
+// waiting, so nothing of the intro is missed.
 const LAUNCH_KEY = 'retromind.spotifyLaunched';
 
 export function openSpotifyOnAppStart() {
@@ -34,5 +36,10 @@ export function openSpotifyOnAppStart() {
   } catch {
     // No storage: still open it, at worst once more after a restart.
   }
-  void launchSpotify();
+  void import('./spotifyRemote')
+    .then((m) => m.connectSpotifyRemote())
+    .catch(() => false)
+    .then((ok) => {
+      if (!ok) void launchSpotify();
+    });
 }
