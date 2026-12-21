@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **80er-Auto rechts neben der Uhr, größer und mit Aufkleber** (2026-12-21, PR #PRNR):
+- **80er-Auto rechts neben der Uhr, größer und mit Aufkleber** (2026-12-21, PR #462):
   Das Coupé steht jetzt rechts neben der Kaminuhr und ist deutlich größer,
   sodass man das Kennzeichen „RTRMIND“ gut lesen kann. Auf der Heckscheibe
   klebt ein weißer „TURBO“-Aufkleber im 80er-Stil. Die Uhr ist dafür etwas
