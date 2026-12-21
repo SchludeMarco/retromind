@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Tageszeit per Tipp auf die Lampe** (2026-12-21, PR #PRNR):
+- **Tageszeit per Tipp auf die Lampe** (2026-12-21, PR #465):
   Tippst du in der Stube auf die Deckenlampe, wechselt die Tageszeit:
   Morgen, Tag, Abend, Nacht und wieder „Auto“, wo das Licht der echten
   Sonne folgt. Am Schild der Lampe siehst du, was gerade eingestellt ist,
