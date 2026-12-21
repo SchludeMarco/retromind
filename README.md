@@ -430,7 +430,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   nachts auf nasser Straße, schräg von hinten, mit lesbarem Kennzeichen
   „RTRMIND“, „TURBO“-Aufkleber auf der Heckscheibe und sanft glühenden
   Rücklichtern; beim Start der Zeitreise fährt es davon
-  (Bild: [`public/splash/retro-car.webp`](public/splash/retro-car.webp), ([`components/RetroCar.tsx`](components/RetroCar.tsx)).
+  ([`components/RetroCar.tsx`](components/RetroCar.tsx), Bild:
+  [`public/splash/retro-car.webp`](public/splash/retro-car.webp)).
 - **Roter Faden: die Uhr führt durch die Reise** – vom Willkommensbildschirm
   bis zum Erinnerungsbuch ist die Kaminuhr das Leitbild, Stube, Fernseher
   und Buch begleiten sie nur. Über jedem Halt steht in allen Designs die
