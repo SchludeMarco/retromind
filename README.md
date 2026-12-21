@@ -80,6 +80,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   und die vier Fotos blenden passend ineinander; tief in der Nacht wird es
   bis 2 Uhr noch etwas dunkler. Darunter steht, welches Licht gerade ist und
   wann die Sonne auf- und untergeht.
+  Unter dem Bild lässt sich das Zimmer umschalten
+  ([`lib/stubeRoom.ts`](lib/stubeRoom.ts), Fotos in
+  [`public/stube/90er/`](public/stube/90er/)): neben dem Wohnzimmer der
+  80er gibt es ein Jugendzimmer der 90er mit der typischen Unordnung
+  (Klamotten auf dem Boden, Pizzakarton, Konsole mit Kabelsalat,
+  durchsichtiges Telefon, Kompaktanlage, Poster, Leuchtsterne an der Decke,
+  Freundebuch auf dem Sitzsack). Alle Bereiche, Lichtstimmungen und Effekte
+  gibt es dort genauso, dazu glüht die Lavalampe. Die Wahl merkt sich das Gerät.
 - **Stube als Einstieg mit „Next:“** ([`components/Interview.tsx`](components/Interview.tsx) `NextStep`,
   [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx), [`App.tsx`](App.tsx)) – die App öffnet in der
   Stube, die Zugfahrt startet nur auf Wunsch. Ein grün umrandeter Kasten
