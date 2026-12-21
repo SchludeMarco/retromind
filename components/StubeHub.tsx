@@ -17,6 +17,20 @@ import './stubeHub.css';
 // the window: Back to the Future, the phone: your friends). The light
 // follows the real sun, hour by hour (lib/daylight.ts).
 
+/** The light picked by tapping the lamp; 'auto' follows the real sun. */
+type LightPick = 'auto' | RoomShot;
+const LIGHT_CYCLE: LightPick[] = ['auto', 'morning', 'day', 'evening', 'night'];
+const LIGHT_NAME: Record<LightPick, string> = {
+  auto: tr('Auto', 'Auto'),
+  morning: tr('Morning', 'Morgen'),
+  day: tr('Day', 'Tag'),
+  evening: tr('Evening', 'Abend'),
+  night: tr('Night', 'Nacht'),
+};
+const LIGHT_PHASE: Record<RoomShot, Daylight['phase']> = { morning: 'morning', day: 'day', evening: 'dusk', night: 'night' };
+/** The ceiling lamp, the same in both rooms (1024 × 1536). */
+const LAMP: Rect = [405, 120, 220, 290];
+
 export type StubeArea = 'calendar' | 'tv' | 'radio' | 'album' | 'window' | 'phone';
 
 export interface StubePanel {
@@ -189,7 +203,27 @@ export const StubeHub: React.FC<{
   openRef.current = open;
   useLookAround(roomRef);
 
-  const shots = roomShots(light);
+  // Tapping the lamp picks the time of day by hand (Marco, 2026-12-21:
+  // "Die Tageszeit soll gewechselt werden können indem man auf die Lampe
+  // klickt"): morning, day, evening, night, then back to the real sun.
+  const [pick, setPick] = useState<LightPick>('auto');
+  const shots = pick === 'auto' ? roomShots(light) : { from: pick, to: pick, t: 0 };
+  const phase = pick === 'auto' ? light.phase : LIGHT_PHASE[pick];
+  const shade = pick === 'auto' ? nightDepth(light) : 0;
+  const cycleLight = () => {
+    playTap();
+    setPick((p) => LIGHT_CYCLE[(LIGHT_CYCLE.indexOf(p) + 1) % LIGHT_CYCLE.length]);
+  };
+  // Photos once shown stay in place, so a change fades over instead of popping.
+  const [seen, setSeen] = useState<string[]>([]);
+  useEffect(() => {
+    const now = [`${roomId}-${shots.from}`, `${roomId}-${shots.to}`];
+    setSeen((prev) => {
+      const keep = prev.filter((k) => k.startsWith(`${roomId}-`));
+      const next = [...keep, ...now.filter((k) => !keep.includes(k))];
+      return next.length === prev.length && next.every((k, i) => k === prev[i]) ? prev : next;
+    });
+  }, [roomId, shots.from, shots.to]);
   const weight = (s: RoomShot) => (shots.from === s ? 1 - shots.t : 0) + (shots.to === s ? shots.t : 0);
   const lit = weight('evening') + weight('night');
   const sunny = weight('day') + weight('morning');
@@ -254,25 +288,36 @@ export const StubeHub: React.FC<{
   }, []);
 
   const rainy = weather === 'rain' || weather === 'storm';
-  const shotsShown: RoomShot[] = shots.from === shots.to ? [shots.from] : [shots.from, shots.to];
+  const shotsShown: RoomShot[] = [shots.from, shots.to, ...seen.filter((k) => k.startsWith(`${roomId}-`)).map((k) => k.slice(roomId.length + 1) as RoomShot)].filter(
+    (v, i, a) => a.indexOf(v) === i
+  );
   return (
     <section aria-label={room.name} className="rm-stube">
-      <div ref={roomRef} className={`rm-stube-room is-${light.phase}`}>
+      <div ref={roomRef} className={`rm-stube-room is-${phase}`}>
         <div className="rm-stube-scene">
           <div className="rm-stube-breath">
-          {shotsShown.map((s, i) => (
-            <img
-              key={`${roomId}-${s}`}
-              src={SHOT_SRC[s]}
-              alt=""
-              aria-hidden="true"
-              className="rm-stube-photo"
-              decoding="async"
-              // @ts-expect-error fetchpriority is a valid attribute, not yet typed in this React version
-              fetchpriority={i === 0 ? 'high' : 'low'}
-              style={{ opacity: i === 0 ? 1 : shots.t }}
-            />
-          ))}
+          {shotsShown.map((s) => {
+            const isFrom = s === shots.from;
+            const isTo = s === shots.to && !isFrom;
+            return (
+              <img
+                key={`${roomId}-${s}`}
+                src={SHOT_SRC[s]}
+                alt=""
+                aria-hidden="true"
+                className="rm-stube-photo"
+                decoding="async"
+                // @ts-expect-error fetchpriority is a valid attribute, not yet typed in this React version
+                fetchpriority={isFrom ? 'high' : 'low'}
+                style={{
+                  opacity: isFrom ? 1 : isTo ? shots.t : 0,
+                  zIndex: isFrom ? 1 : isTo ? 2 : 0,
+                  // The old light stays until the new one has faded in.
+                  transitionDelay: isFrom || isTo ? '0s' : '0.9s',
+                }}
+              />
+            );
+          })}
           {/* Glass of the window: rain or snow from the window weather. */}
           {(rainy || weather === 'snow') && (
             <div className={`rm-stube-glass is-${rainy ? 'rain' : 'snow'}`} style={pct(...room.glass)} aria-hidden="true" />
@@ -296,10 +341,19 @@ export const StubeHub: React.FC<{
             <span>♫</span>
             <span>♪</span>
           </div>
-          {nightDepth(light) > 0 && <div className="rm-stube-shade" style={{ opacity: nightDepth(light) }} aria-hidden="true" />}
+          {shade > 0 && <div className="rm-stube-shade" style={{ opacity: shade }} aria-hidden="true" />}
           </div>
         </div>
         <div className="rm-stube-hits">
+        <button
+          type="button"
+          className={`rm-stube-thing is-lamp${pick !== 'auto' ? ' is-picked' : ''}`}
+          style={{ ...pct(...LAMP), ['--rm-area' as string]: '#ffd36b' }}
+          onClick={cycleLight}
+          aria-label={tr(`Lamp: time of day ${LIGHT_NAME[pick]}, tap to change`, `Lampe: Tageszeit ${LIGHT_NAME[pick]}, tippen zum Wechseln`)}
+        >
+          <span className="rm-stube-label">💡 {LIGHT_NAME[pick]}</span>
+        </button>
         {THINGS.map((t) => {
           const p = panels[t.id];
           const b = badges[t.id];
@@ -339,8 +393,16 @@ export const StubeHub: React.FC<{
         ))}
       </div>
       <p className="rm-stube-light">
-        <span aria-hidden="true">{light.sun > 0 ? '☀️' : '🌙'}</span> {PHASE[light.phase]}
-        {light.times.rise != null && (
+        <span aria-hidden="true">{shots.from === 'night' || shots.from === 'evening' ? '🌙' : '☀️'}</span> {PHASE[phase]}
+        {pick !== 'auto' ? (
+          <>
+            {' · '}
+            {tr('picked at the lamp', 'an der Lampe gewählt')} ·{' '}
+            <button type="button" className="rm-stube-lightauto" onClick={() => { playTap(); setPick('auto'); }}>
+              {tr('back to real daylight', 'zurück zum echten Tageslicht')}
+            </button>
+          </>
+        ) : light.times.rise != null && (
           <>
             {' · '}
             {tr('sunrise', 'Sonnenaufgang')} {clock(light.times.rise)} · {tr('sunset', 'Sonnenuntergang')} {clock(light.times.set)}

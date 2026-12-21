@@ -88,6 +88,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   durchsichtiges Telefon, Kompaktanlage, Poster, Leuchtsterne an der Decke,
   Freundebuch auf dem Sitzsack). Alle Bereiche, Lichtstimmungen und Effekte
   gibt es dort genauso, dazu glüht die Lavalampe. Die Wahl merkt sich das Gerät.
+  Ein Tipp auf die Deckenlampe stellt die Tageszeit von Hand um: Morgen, Tag,
+  Abend, Nacht und wieder „Auto“ (echte Sonne). Das Schild an der Lampe zeigt,
+  was gerade gewählt ist, darunter führt „zurück zum echten Tageslicht“
+  direkt zurück; die Bilder blenden weich über.
 - **Stube als Einstieg mit „Next:“** ([`components/Interview.tsx`](components/Interview.tsx) `NextStep`,
   [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx), [`App.tsx`](App.tsx)) – die App öffnet in der
   Stube, die Zugfahrt startet nur auf Wunsch. Ein grün umrandeter Kasten
