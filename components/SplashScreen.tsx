@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MantelClock } from './MantelClock';
+import { RetroCar } from './RetroCar';
 import { DecadeGhosts } from './DecadeGhosts';
 import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START, GATE_OPEN_MS } from '../lib/clockSounds';
 import { setMuted, useMuted } from '../lib/mute';
@@ -488,6 +489,9 @@ export const SplashScreen: React.FC<{
           button, so nothing covers its face (Marco, 2026-10-18: "Der Button
           sollte die Uhr nicht verdecken!"). */}
       <div className="splash-clock-slot" aria-hidden="true">
+        {/* An 80s coupe from behind in the night next to the clock, plate
+            "RTRMIND" (Marco, 2026-12-21). */}
+        <RetroCar className={stage === 'warp' ? 'is-leaving' : ''} />
         <div className="mantel-clock-wrapper pointer-events-none">
           <MantelClock className="w-full h-full" rewinding={stage === 'warp'} running={clock === 'running' || struck} lightning />
         </div>

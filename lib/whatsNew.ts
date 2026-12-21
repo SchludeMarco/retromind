@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  '80er-Auto neben der Uhr': {
+    title: 'An 80s car next to the clock',
+    text: 'On the start screen, a boxy 80s coupe now stands in the night to the left of the mantel clock, seen at an angle from behind, with glowing tail lights, a little exhaust and the plate "RTRMIND". When you go back in time, it drives off.',
+  },
   'Startbildschirm pulsiert langsamer': {
     title: 'The start screen pulses more slowly',
     text: 'The name, the slogan and the Start button now pulse at half the speed, calm and unhurried, still all on the same beat.',

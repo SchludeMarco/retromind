@@ -1421,6 +1421,49 @@ button:not(:disabled):active {
   margin: 4px 0;
   container-type: size;
 }
+/* The 80s coupe parked behind the clock, on the left of the slot, seen at an
+   angle from behind with glowing tail lights (components/RetroCar). It sits
+   behind the clock and fades a little into the night. */
+.splash-clock-slot .rm-retro-car {
+  position: absolute;
+  z-index: 0;
+  top: 56%;
+  /* Right edge at the dial's left rim; as wide as fits, the front of the
+     flank may run off the left edge on narrow phones. */
+  right: calc(50cqw + 48cqh);
+  width: min(103cqh, (50cqw - 48cqh) * 1.6);
+  aspect-ratio: 300 / 180;
+  transform: translateY(-50%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.rm-retro-car-lamps, .rm-retro-car-lampglow, .rm-retro-car-groundglow {
+  animation: rmCarLamps 3.2s ease-in-out infinite;
+}
+.rm-retro-car-smoke circle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rmCarSmoke 3.6s ease-out infinite;
+}
+.rm-retro-car-smoke circle:nth-child(2) { animation-delay: 1.8s; }
+@keyframes rmCarLamps { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes rmCarSmoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  25% { opacity: 0.22; }
+  100% { opacity: 0; transform: translate(-14px, -6px) scale(1.6); }
+}
+/* When the trip starts, the coupe drives off into the night. */
+.splash-clock-slot .rm-retro-car.is-leaving {
+  animation: rmCarLeave 1.8s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+}
+@keyframes rmCarLeave {
+  to { transform: translate(-60%, -75%) scale(0.35); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-retro-car-lamps, .rm-retro-car-lampglow, .rm-retro-car-groundglow,
+  .rm-retro-car-smoke circle, .splash-clock-slot .rm-retro-car.is-leaving { animation: none; }
+}
 .splash-clock-slot .mantel-clock-wrapper {
   position: absolute;
   z-index: -1;

@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **80er-Auto neben der Uhr** (2026-12-21, PR #PRNR):
+  Auf dem Startbildschirm steht jetzt links neben der Kaminuhr ein kantiges
+  80er-Coupé in der Nacht, schräg von hinten gesehen, mit leuchtenden
+  Rücklichtern, etwas Auspuffdampf und dem Kennzeichen „RTRMIND“. Beim
+  Losfahren in die Vergangenheit fährt es davon.
+
 - **Startbildschirm pulsiert langsamer** (2026-12-21, PR #460):
   Name, Slogan und Start-Knopf pulsieren jetzt halb so schnell, ruhig und
   gemächlich, weiter alle im selben Takt.
