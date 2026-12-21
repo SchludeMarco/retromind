@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Fließender Übergang beim Lichtwechsel** (2026-12-21, PR #PRNR):
+- **Fließender Übergang beim Lichtwechsel** (2026-12-21, PR #466):
   Wenn du an der Lampe die Tageszeit wechselst, springt das Zimmer nicht
   mehr um, sondern geht in gut zwei Sekunden langsam ins neue Licht über.
   Das nächste Bild wird vorher fertig geladen, damit nichts ruckelt, und
