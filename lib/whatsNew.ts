@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Zeitreise geht sofort los': {
+    title: 'The time travel starts right away',
+    text: 'Tap the window in the Stube or "Future" in the bar at the bottom, and the journey to Back to the Future now starts straight away with the time jump, without a page of choices first. Its areas (time jump, what is happening now, guesses, time capsule) are waiting over in Back to the Future.',
+  },
   'Neue Leiste unten: Heute und Radio statt Zugfahrt und Erinnerungen': {
     title: 'New bottom bar: Today and Radio instead of Train ride and Memories',
     text: 'The bar at the bottom of the Stube now holds what you need almost every day: Home, Today, Radio, Arcade and Future. "Today" opens the wall calendar with the daily games right away, and a red number shows how many are still open. "Radio" opens the boombox. While one of them is open, it lights up in the bar too. The train ride and your memories are still in the photo album on the coffee table. And while music plays, the song with back, pause and next now sits right above the bar instead of hiding behind it.',

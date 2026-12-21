@@ -65,8 +65,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Jeder Gegenstand ist ein Bereich: der Wandkalender (Heute im Spiel und der
   Brief), der Röhrenfernseher (Spielhalle), das Kassettenradio (Radio, Musik
   meiner Kindheit, Lieblingssongs), das Fotoalbum auf dem Couchtisch
-  (Zugfahrt, Buch, dein Jahr, „Mehr von damals“), das Fenster (Back to the
-  Future mit seinen vier Bereichen) und das Telefon (Gäste-Chat, RetroMind
+  (Zugfahrt, Buch, dein Jahr, „Mehr von damals“), das Fenster (startet Back to
+  the Future sofort mit dem Zeitsprung, ohne Zwischenseite) und das Telefon (Gäste-Chat, RetroMind
   immer zur Hand). Ein Tipp lässt den Gegenstand aufleuchten und zoomt in den
   Bereich, „Zurück in die Stube“ oder die Zurück-Taste des Handys führt
   wieder hinein. Rote Zettel zeigen, was offen ist („4 offen“ am Kalender,
@@ -658,7 +658,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Zuhause (die Stube), Heute (öffnet den Wandkalender, eine rote Zahl zeigt,
   wie viele Tagesspiele noch offen sind), Radio (öffnet das Kassettenradio),
   Spielhalle (ein ruhiger Eingang in RetroMind Gaming, das selbst unverändert
-  bleibt) und Future (Back to the Future). Heute und Radio leuchten in der
+  bleibt) und Future (startet die Reise nach Back to the Future sofort, mit
+  dem Zeitsprung über der Stube). Heute und Radio leuchten in der
   Leiste, solange ihr Bereich in der Stube offen ist. Zugfahrt und
   Erinnerungen liegen im Fotoalbum auf dem Couchtisch. Läuft Musik, sitzt
   der Musik-Streifen (Zurück, Play/Pause, Weiter, Titel) direkt über der

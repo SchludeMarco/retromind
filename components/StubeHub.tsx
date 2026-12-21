@@ -40,6 +40,9 @@ export interface StubePanel {
   kicker: string;
   intro?: string;
   body: React.ReactNode;
+  /** Set for a thing that starts something right away instead of opening its
+   *  panel (Marco, 2026-12-21: the time travel should start straight away). */
+  go?: (e: React.MouseEvent<HTMLElement>) => void;
 }
 
 type Rect = [number, number, number, number];
@@ -415,7 +418,12 @@ export const StubeHub: React.FC<{
               type="button"
               className={`rm-stube-thing is-${t.id}`}
               style={{ ...pct(x, y, w, h), ['--rm-area' as string]: t.color }}
-              onClick={(e) => show(t.id, e.currentTarget)}
+              onClick={(e) => {
+                if (p.go) {
+                  playTap();
+                  p.go(e);
+                } else show(t.id, e.currentTarget);
+              }}
               aria-label={`${t.label}: ${p.title}${b ? ` (${b.text})` : ''}`}
             >
               <span className="rm-stube-label">{t.label}</span>
