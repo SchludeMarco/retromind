@@ -245,3 +245,9 @@ gebaut oder ausgeliefert.
   Zuhause, Heute, Radio, Spielhalle und Future; Erinnerungen und Zugfahrt
   liegen im Fotoalbum der Stube). Das Aussehen steht weiter in `index.css`
   unter „Fotoalbum: Erinnerungen as a polaroid book“.
+- `AlbumArcade-spielhalle-zwischenseite.tsx.txt`: die Seite „Spielhalle“ der
+  unteren Leiste im Fotoalbum (Karte „Halle betreten“ und drei Zeilen zu
+  Tages-Challenge, Endgegner und Adventskalender), entfernt am 2026-12-21:
+  „Spielhalle“ in der Leiste und der Fernseher in der Stube öffnen RetroMind
+  Gaming jetzt direkt, ohne Zwischenschritt. Das Aussehen steht weiter in
+  `index.css` (`rm-album-arcade-card`).
