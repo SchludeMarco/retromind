@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Startbildschirm pulsiert im Gleichtakt** (2026-12-21, PR #458):
+  Der Name RetroMind, der Slogan und der Start-Knopf pulsieren jetzt genau
+  im selben Takt, auch während der Knopf noch „Wärmt auf …“ zeigt.
+
 - **Startbildschirm pulsiert, Schlüssel rüttelt** (2026-12-21, PR #457):
   Auf dem Startbildschirm pulsieren der Name RetroMind, der Slogan und das
   Wort „Starten“ im Knopf sanft im Takt. Drückst du auf Starten, dreht sich

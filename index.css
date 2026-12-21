@@ -1755,11 +1755,11 @@ html[data-theme="nachtschicht"] .splash-start:active {
 .rm-go-gate:has(.is-turning) { animation: rmGoFade 0.65s ease-in forwards; }
 @keyframes rmGoFade { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
 /* The name, the slogan and "Start" pulse, so the screen calls to be started
-   (Marco, 2026-12-21). */
+   (Marco, 2026-12-21), all on the same 1.6 s beat as the button's glow
+   (rmGoCall) and starting together, so they stay in step. */
 .rm-go-brand .rm-tm-title { animation: rmGoPulse 1.6s ease-in-out infinite; }
-.rm-go-brand .rm-tm-sub { animation: rmGoPulseText 1.6s ease-in-out 0.2s infinite; }
+.rm-go-brand .rm-tm-sub { animation: rmGoPulseText 1.6s ease-in-out infinite; }
 .rm-go-button .rm-flux-label { display: inline-block; animation: rmGoPulseText 1.6s ease-in-out infinite; }
-.rm-go-button.is-warming .rm-flux-label { animation: none; }
 @keyframes rmGoPulse {
   0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgb(255 170 60 / 0)); }
   50% { transform: scale(1.05); filter: drop-shadow(0 0 18px rgb(255 170 60 / 0.7)); }
@@ -1775,7 +1775,9 @@ html[data-theme="nachtschicht"] .splash-start:active {
   .rm-go-brand .rm-tm-title, .rm-go-brand .rm-tm-sub, .rm-go-button .rm-flux-label { animation: none; }
 }
 /* Still warming up (lib/preload.ts): the key waits, without the call. */
-.rm-go-button.is-warming { animation: none; opacity: 0.75; }
+/* The button keeps its pulse while warming up, so it never falls out of step
+   with the name above it (Marco, 2026-12-21: "soll synchron sein"). */
+.rm-go-button.is-warming { opacity: 0.75; }
 .rm-go-button.is-warming .rm-go-key { animation: rmGoWarm 1.2s ease-in-out infinite; }
 @keyframes rmGoWarm { 50% { transform: rotate(-45deg) scale(0.88); opacity: 0.6; } }
 /* The preload status under the start button (components/PreloadStatus.tsx). */

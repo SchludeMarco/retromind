@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Startbildschirm pulsiert im Gleichtakt': {
+    title: 'The start screen pulses in step',
+    text: 'The name RetroMind, the slogan and the Start button now pulse on exactly the same beat, also while the button still says “Warming up …”.',
+  },
   'Startbildschirm pulsiert, Schlüssel rüttelt': {
     title: 'The start screen pulses, the key rattles',
     text: 'On the start screen the name RetroMind, the slogan and the word “Start” in the button now pulse gently. When you press Start, the ignition key turns with a swing and rattles in the lock like a starter, the button shakes along, and Android phones vibrate with it.',
