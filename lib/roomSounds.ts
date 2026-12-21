@@ -1,4 +1,5 @@
 import { isMuted } from './mute';
+import { vibrate } from './haptics';
 
 // Little sounds of the living room (components/LivingRoom.tsx): the cat
 // purrs, the stove crackles, the lamp clicks and the old TV hisses as it
@@ -35,11 +36,7 @@ function noise(c: AudioContext, seconds: number): AudioBufferSourceNode {
 
 /** A short buzz in the hand, where the phone can do that. */
 export function tapFeel(ms = 12) {
-  try {
-    navigator.vibrate?.(ms);
-  } catch {
-    /* not supported */
-  }
+  vibrate(ms);
 }
 
 /** The cat purrs: a band of noise, pulsing 24 times a second. */

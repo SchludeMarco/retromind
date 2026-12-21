@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { vibrate } from '../lib/haptics';
 
 // Swipe sideways to skip songs (Marco, 2026-12-16: "Im Player möchte ich auch
 // durch Wischen vor und zurückschalten können"): to the left plays the next
@@ -37,11 +38,7 @@ export function useSwipe(onNext: () => void, onPrev: () => void, enabled: boolea
       const dir: SwipeDir = dx < 0 ? 'next' : 'prev';
       swallow.current = true;
       window.setTimeout(() => (swallow.current = false), 400);
-      try {
-        navigator.vibrate?.(8);
-      } catch {
-        /* not supported */
-      }
+      vibrate(8);
       setSwiped((old) => ({ dir, n: (old?.n ?? 0) + 1 }));
       if (dir === 'next') onNext();
       else onPrev();

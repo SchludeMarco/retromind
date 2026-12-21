@@ -1780,6 +1780,25 @@ html[data-theme="nachtschicht"] .splash-start:active {
 .rm-go-button.is-warming { opacity: 0.75; }
 .rm-go-button.is-warming .rm-go-key { animation: rmGoWarm 1.2s ease-in-out infinite; }
 @keyframes rmGoWarm { 50% { transform: rotate(-45deg) scale(0.88); opacity: 0.6; } }
+/* Sound off and vibration off, bottom right of the start screen (Marco, 2026-12-21). */
+.rm-go-toggles {
+  position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex; gap: 12px;
+}
+.rm-go-toggle {
+  position: relative; width: 52px; height: 52px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; line-height: 1;
+  border: 2px solid rgb(201 171 120 / 0.6); background: rgb(0 0 0 / 0.45); color: #f1dfb8;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.5); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.rm-go-toggle:active { transform: scale(0.92); }
+.rm-go-toggle:focus-visible { outline: 3px solid #ff9a3c; outline-offset: 3px; }
+.rm-go-toggle.is-off { border-color: rgb(191 75 40 / 0.85); opacity: 0.85; }
+/* Vibration off: the phone is struck through. */
+.rm-go-toggle.is-off:nth-child(2)::after {
+  content: ''; position: absolute; left: 11px; right: 11px; top: 50%; height: 3px; border-radius: 2px;
+  background: #bf4b28; transform: rotate(-45deg); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6);
+}
 /* The preload status under the start button (components/PreloadStatus.tsx). */
 .rm-preload {
   width: min(320px, 86vw); display: flex; flex-direction: column; gap: 8px;

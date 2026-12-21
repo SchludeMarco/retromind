@@ -1,4 +1,5 @@
 import { playTap } from './uiSounds';
+import { vibrate } from './haptics';
 
 // The Zeitreise answers every touch (Marco, 2026-10-14: "Es passiert
 // wirklich nichts die meiste Zeit … es fehlt gänzlich an Responsivität").
@@ -191,11 +192,7 @@ export function firework(x: number, y: number, scale = 1) {
 }
 
 function feel() {
-  try {
-    navigator.vibrate?.(6);
-  } catch {
-    /* not supported */
-  }
+  vibrate(6);
 }
 
 function respond(el: HTMLElement, x: number, y: number, touch: boolean) {

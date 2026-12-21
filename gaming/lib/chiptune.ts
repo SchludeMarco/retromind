@@ -9,6 +9,7 @@ import { loadRecording, METAL_INTRO_URL, MetalPlayer } from './metal';
 import { SidPlayer } from './sid';
 import { DoorSong, StreetAmbience } from './street';
 import { DEFAULT_TRACK, StepTrack, TrackId, trackById } from './tracks';
+import { vibrate } from '../../lib/haptics';
 
 export type SfxName = 'blip' | 'select' | 'back' | 'coin' | 'powerup' | 'error' | 'start' | 'achievement' | 'plopp';
 
@@ -37,12 +38,8 @@ const BUZZ: Partial<Record<SfxName, number | number[]>> = {
   start: 45,
 };
 function buzz(pattern: number | number[] | undefined) {
-  if (!pattern || typeof navigator === 'undefined' || !navigator.vibrate) return;
-  try {
-    navigator.vibrate(pattern);
-  } catch {
-    // Some browsers refuse without a user gesture; nothing to do.
-  }
+  if (!pattern) return;
+  vibrate(pattern);
 }
 
 export const DOOR_SWING = 1.2;

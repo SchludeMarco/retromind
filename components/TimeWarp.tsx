@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { WarpVortex } from './SplashScreen';
 import { DecadeGhosts } from './DecadeGhosts';
 import { playThunder, playWarp, WARP_SECONDS } from '../lib/clockSounds';
+import { vibrate } from '../lib/haptics';
 
 // The time machine pulls you in again when you pick a new destination
 // (Marco, 2026-11-23: "Wenn ich das Datum ändere und die Zeitreise erneut
@@ -21,11 +22,11 @@ export const TimeWarp: React.FC<{ onFlash: () => void; onDone: () => void; year?
   cb.current = { onFlash, onDone };
   useEffect(() => {
     playWarp();
-    navigator.vibrate?.([30, 60, 30]);
+    vibrate([30, 60, 30]);
     const t1 = window.setTimeout(() => {
       setStage('flash');
       playThunder(0);
-      navigator.vibrate?.(120);
+      vibrate(120);
     }, WARP_MS);
     const t2 = window.setTimeout(() => {
       setStage('fade');

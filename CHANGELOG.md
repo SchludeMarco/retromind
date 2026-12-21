@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Ton und Vibration direkt am Startbildschirm ausschalten** (2026-12-21, PR #459):
+  Unten rechts auf dem Startbildschirm gibt es jetzt zwei runde Knöpfe: einen
+  für Ton aus/an und einen für Vibration aus/an. Beide wirken sofort: Der Ton
+  verstummt auf der Stelle, und eine laufende Vibration hört sofort auf.
+  Die Wahl gilt für die ganze App und bleibt gespeichert, auch für die
+  Gaming-Edition.
+
 - **Startbildschirm pulsiert im Gleichtakt** (2026-12-21, PR #458):
   Der Name RetroMind, der Slogan und der Start-Knopf pulsieren jetzt genau
   im selben Takt, auch während der Knopf noch „Wärmt auf …“ zeigt.
