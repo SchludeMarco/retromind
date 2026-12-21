@@ -33,6 +33,32 @@
   transition: opacity var(--rm-fade) cubic-bezier(0.45, 0, 0.55, 1);
   animation: rm-stube-fadein var(--rm-fade) cubic-bezier(0.45, 0, 0.55, 1);
 }
+/* The cut-out ceiling lamp over the photo; it swings from the ceiling rose
+   (532, 72 in the photo = 49% / 16.4% of its box) like a real pendulum. */
+.rm-stube-photos { position: absolute; inset: 0; isolation: isolate; }
+.rm-stube-lamp { position: absolute; pointer-events: none; }
+.rm-stube-lamp-swing { position: absolute; inset: 0; isolation: isolate; transform-origin: 49% 16.4%; }
+.rm-stube-lamp-swing.is-swing-a { animation: rm-stube-lampswing-a 3.2s cubic-bezier(0.37, 0, 0.63, 1); }
+.rm-stube-lamp-swing.is-swing-b { animation: rm-stube-lampswing-b 3.2s cubic-bezier(0.37, 0, 0.63, 1); }
+@keyframes rm-stube-lampswing-a {
+  0% { transform: rotate(0deg); }
+  12% { transform: rotate(6deg); }
+  30% { transform: rotate(-4.5deg); }
+  48% { transform: rotate(3deg); }
+  64% { transform: rotate(-1.8deg); }
+  79% { transform: rotate(0.9deg); }
+  91% { transform: rotate(-0.3deg); }
+  100% { transform: rotate(0deg); }
+}@keyframes rm-stube-lampswing-b {
+  0% { transform: rotate(0deg); }
+  12% { transform: rotate(6deg); }
+  30% { transform: rotate(-4.5deg); }
+  48% { transform: rotate(3deg); }
+  64% { transform: rotate(-1.8deg); }
+  79% { transform: rotate(0.9deg); }
+  91% { transform: rotate(-0.3deg); }
+  100% { transform: rotate(0deg); }
+}
 /* How long one light fades into the next (lamp or the hour changing). */
 .rm-stube-room { --rm-fade: 2.4s; }
 /* Glow, dust, flicker and the night shade fade with the photos. */
@@ -179,7 +205,7 @@
 .rm-stube-group-title { margin: 6px 2px 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: #5a4636; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rm-stube-breath, .rm-stube-tv, .rm-stube-lampglow, .rm-stube-lava, .rm-stube-badge, .rm-stube-glass, .rm-stube-sheet { animation: none !important; }
+  .rm-stube-breath, .rm-stube-lamp-swing, .rm-stube-tv, .rm-stube-lampglow, .rm-stube-lava, .rm-stube-badge, .rm-stube-glass, .rm-stube-sheet { animation: none !important; }
   .rm-stube-dust, .rm-stube-notes { display: none; }
   .rm-stube-scene, .rm-stube-hits, .rm-stube-photo, .rm-stube-fx { transition: none; animation: none; }
 }

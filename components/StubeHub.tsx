@@ -30,6 +30,8 @@ const LIGHT_NAME: Record<LightPick, string> = {
 const LIGHT_PHASE: Record<RoomShot, Daylight['phase']> = { morning: 'morning', day: 'day', evening: 'dusk', night: 'night' };
 /** The ceiling lamp, the same in both rooms (1024 × 1536). */
 const LAMP: Rect = [405, 120, 220, 290];
+/** Where the cut-out lamp images sit in the photo; it swings from the ceiling rose at (532, 72). */
+const LAMP_BOX: Rect = [380, 0, 310, 440];
 
 export type StubeArea = 'calendar' | 'tv' | 'radio' | 'album' | 'window' | 'phone';
 
@@ -71,6 +73,8 @@ interface Room {
   name: string;
   icon: string;
   src: Record<RoomShot, string>;
+  /** The ceiling lamp cut out of each photo, so it can swing (box LAMP_BOX). */
+  lamp: Record<RoomShot, string>;
   things: Record<StubeArea, Rect>;
   glass: Rect;
   screen: Rect;
@@ -92,6 +96,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
     name: tr("80s living room", 'Wohnzimmer 80er'),
     icon: '🛋️',
     src: shotsIn('/stube'),
+    lamp: shotsIn('/stube/lampe'),
     things: {
       calendar: [105, 405, 160, 180],
       window: [630, 310, 394, 400],
@@ -110,6 +115,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
     name: tr("90s teen room", 'Jugendzimmer 90er'),
     icon: '🛏️',
     src: shotsIn('/stube/90er'),
+    lamp: shotsIn('/stube/90er/lampe'),
     things: {
       calendar: [108, 400, 160, 180],
       window: [640, 310, 384, 410],
@@ -213,8 +219,12 @@ export const StubeHub: React.FC<{
   // Flowing change (Marco: "Aber bitte einen fließenden Übergang"): the next
   // photo is loaded and decoded first, then the room fades over slowly.
   const pickRef = useRef(pick);
+  // The lamp swings when tapped (Marco: "Die Lampe sollte sich bewegen wenn
+  // man sie antippt"); two classes take turns, so every tap restarts the swing.
+  const [swing, setSwing] = useState(0);
   const cycleLight = () => {
     playTap();
+    setSwing((n) => n + 1);
     const next = LIGHT_CYCLE[(LIGHT_CYCLE.indexOf(pickRef.current) + 1) % LIGHT_CYCLE.length];
     pickRef.current = next;
     const target = next === 'auto' ? roomShots(light).from : next;
@@ -304,6 +314,17 @@ export const StubeHub: React.FC<{
   }, []);
 
   const rainy = weather === 'rain' || weather === 'storm';
+  // The photo of the current light on top, the next one fading over it, the
+  // old ones staying until the fade is done.
+  const shotStyle = (s: RoomShot): React.CSSProperties => {
+    const isFrom = s === shots.from;
+    const isTo = s === shots.to && !isFrom;
+    return {
+      opacity: isFrom ? 1 : isTo ? shots.t : 0,
+      zIndex: isFrom ? 1 : isTo ? 2 : 0,
+      transitionDelay: isFrom || isTo ? '0s' : 'var(--rm-fade)',
+    };
+  };
   const shotsShown: RoomShot[] = [shots.from, shots.to, ...seen.filter((k) => k.startsWith(`${roomId}-`)).map((k) => k.slice(roomId.length + 1) as RoomShot)].filter(
     (v, i, a) => a.indexOf(v) === i
   );
@@ -312,28 +333,22 @@ export const StubeHub: React.FC<{
       <div ref={roomRef} className={`rm-stube-room is-${phase}`}>
         <div className="rm-stube-scene">
           <div className="rm-stube-breath">
-          {shotsShown.map((s) => {
-            const isFrom = s === shots.from;
-            const isTo = s === shots.to && !isFrom;
-            return (
-              <img
-                key={`${roomId}-${s}`}
-                src={SHOT_SRC[s]}
-                alt=""
-                aria-hidden="true"
-                className="rm-stube-photo"
-                decoding="async"
-                // @ts-expect-error fetchpriority is a valid attribute, not yet typed in this React version
-                fetchpriority={isFrom ? 'high' : 'low'}
-                style={{
-                  opacity: isFrom ? 1 : isTo ? shots.t : 0,
-                  zIndex: isFrom ? 1 : isTo ? 2 : 0,
-                  // The old light stays until the new one has faded in.
-                  transitionDelay: isFrom || isTo ? '0s' : 'var(--rm-fade)',
-                }}
-              />
-            );
-          })}
+          <div className="rm-stube-photos">
+          {shotsShown.map((s) => (
+            <img key={`${roomId}-${s}`} src={SHOT_SRC[s]} alt="" aria-hidden="true" className="rm-stube-photo" decoding="async"
+              // @ts-expect-error fetchpriority is a valid attribute, not yet typed in this React version
+              fetchpriority={s === shots.from ? 'high' : 'low'}
+              style={shotStyle(s)}
+            />
+          ))}
+          </div>
+          <div className="rm-stube-lamp" style={pct(...LAMP_BOX)} aria-hidden="true">
+            <div className={`rm-stube-lamp-swing${swing ? ` is-swing-${swing % 2 ? 'a' : 'b'}` : ''}`}>
+              {shotsShown.map((s) => (
+                <img key={`${roomId}-${s}`} src={room.lamp[s]} alt="" className="rm-stube-photo" decoding="async" style={shotStyle(s)} />
+              ))}
+            </div>
+          </div>
           {/* Glass of the window: rain or snow from the window weather. */}
           {(rainy || weather === 'snow') && (
             <div className={`rm-stube-glass is-${rainy ? 'rain' : 'snow'}`} style={pct(...room.glass)} aria-hidden="true" />

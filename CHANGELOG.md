@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Lampe schwingt beim Antippen** (2026-12-21, PR #PRNR):
+  Tippst du auf die Deckenlampe, pendelt sie an ihrer Kette hin und her
+  und schwingt langsam aus, während das Licht wechselt. Dabei wurde auch
+  ein Fehler behoben, durch den seit dem fließenden Übergang das
+  Fernsehflimmern, der Lampenschein und die Lavalampe hinter dem Foto
+  verschwunden waren.
+
 - **Fließender Übergang beim Lichtwechsel** (2026-12-21, PR #466):
   Wenn du an der Lampe die Tageszeit wechselst, springt das Zimmer nicht
   mehr um, sondern geht in gut zwei Sekunden langsam ins neue Licht über.
