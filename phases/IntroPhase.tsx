@@ -415,6 +415,9 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
         kicker: tr('Tube TV', 'Röhrenfernseher'),
         title: tr('Arcade', 'Spielhalle'),
         intro: tr('RetroMind Gaming: play, crack high scores and challenge your friends.', 'RetroMind Gaming: spielen, Highscores knacken und Freunde herausfordern.'),
+        // A tap on the TV goes straight into the arcade (Marco, 2026-12-21:
+        // "ohne irgendwelche Zwischenschritte"), like the window does for Future.
+        go: (e) => openGaming(e),
         body: (
           <StubeAction
             icon="🕹️"

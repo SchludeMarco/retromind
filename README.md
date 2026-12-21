@@ -63,7 +63,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   fotorealistisches Wohnzimmer der frühen 80er (mit ChatGPT erzeugt, in vier
   Lichtstimmungen: Sonnenaufgang, Tag, Abend mit Lampe, Nacht mit Mond).
   Jeder Gegenstand ist ein Bereich: der Wandkalender (Heute im Spiel und der
-  Brief), der Röhrenfernseher (Spielhalle), das Kassettenradio (Radio, Musik
+  Brief), der Röhrenfernseher (öffnet die Spielhalle sofort, ohne
+  Zwischenseite), das Kassettenradio (Radio, Musik
   meiner Kindheit, Lieblingssongs), das Fotoalbum auf dem Couchtisch
   (Zugfahrt, Buch, dein Jahr, „Mehr von damals“), das Fenster (startet Back to
   the Future sofort mit dem Zeitsprung, ohne Zwischenseite) und das Telefon (Gäste-Chat, RetroMind
@@ -657,8 +658,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   mit fünf Bereichen für das, was man fast jeden Tag öffnet (seit 2026-12-21):
   Zuhause (die Stube), Heute (öffnet den Wandkalender, eine rote Zahl zeigt,
   wie viele Tagesspiele noch offen sind), Radio (öffnet das Kassettenradio),
-  Spielhalle (ein ruhiger Eingang in RetroMind Gaming, das selbst unverändert
-  bleibt) und Future (startet die Reise nach Back to the Future sofort, mit
+  Spielhalle (springt sofort in RetroMind Gaming, ohne Zwischenseite) und Future (startet die Reise nach Back to the Future sofort, mit
   dem Zeitsprung über der Stube). Heute und Radio leuchten in der
   Leiste, solange ihr Bereich in der Stube offen ist. Zugfahrt und
   Erinnerungen liegen im Fotoalbum auf dem Couchtisch. Läuft Musik, sitzt

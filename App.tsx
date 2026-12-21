@@ -44,8 +44,9 @@ import { useAlbum, useWarmChrome } from './lib/theme';
 import { openTodayCard, useTodayDone } from './components/TodayBoard';
 import { openStubeArea, closeStubeArea, useStubeOpenArea } from './components/StubeHub';
 import { WarmTopBar } from './components/WarmChrome';
-import { AlbumHeader, AlbumTabBar, AlbumArcade, AlbumTimetravel, type AlbumTab } from './components/album/AlbumChrome';
+import { AlbumHeader, AlbumTabBar, AlbumTimetravel, type AlbumTab } from './components/album/AlbumChrome';
 import { openTimetravel } from './lib/timetravelLink';
+import { openGaming } from './lib/gamingLink';
 import { TimetravelPortal } from './components/TimetravelPortal';
 import { AlbumMenu } from './components/album/AlbumMenu';
 import {
@@ -1276,7 +1277,6 @@ const App: React.FC = () => {
           {/* A corner of the Stube above every station (components/StationCorner.tsx). */}
           {phase !== 'intro' && <StationCorner phase={phase} warm={warm} />}
 
-          {albumHome && albumTab === 'arcade' && <AlbumArcade />}
           {albumHome && albumTab === 'timetravel' && <AlbumTimetravel />}
           {phase === 'intro' && !(albumHome && (albumTab === 'arcade' || albumTab === 'timetravel')) && (
             <IntroPhase
@@ -1414,6 +1414,10 @@ const App: React.FC = () => {
                   // Future starts the journey right away (Marco, 2026-12-21),
                   // with the time jump over the Stube; no stop on a page first.
                   openTimetravel();
+                } else if (t === 'arcade') {
+                  // Spielhalle goes straight into the arcade too (Marco,
+                  // 2026-12-21: "ohne irgendwelche Zwischenschritte").
+                  openGaming();
                 } else {
                   if (t === 'home') closeStubeArea();
                   setAlbumTab(t);

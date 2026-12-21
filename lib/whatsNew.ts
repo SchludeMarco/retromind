@@ -36,6 +36,10 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'New sound for the switch to Back to the Future',
     text: 'Tap "Future" and the time jump now plays a dramatic, slightly wistful music loop instead of the level-up sound. It carries you through the tunnel and fades out gently after the arrival, so Back to the Future\'s start sound comes through clearly. The switch to the gaming hall stays as it was.',
   },
+  'Direkt in die Spielhalle': {
+    title: 'Straight into the arcade',
+    text: 'Tap "Arcade" in the bar at the bottom or the tube TV in the Stube, and you now jump right into RetroMind Gaming, without a page in between.',
+  },
   'Die Zeitreise geht sofort los': {
     title: 'The time travel starts right away',
     text: 'Tap the window in the Stube or "Future" in the bar at the bottom, and the journey to Back to the Future now starts straight away with the time jump, without a page of choices first. Its areas (time jump, what is happening now, guesses, time capsule) are waiting over in Back to the Future.',
