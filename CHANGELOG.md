@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Jugendzimmer der 90er als zweiter Raum** (2026-12-21, PR #PRNR):
+- **Jugendzimmer der 90er als zweiter Raum** (2026-12-21, PR #464):
   Unter der Stube kannst du jetzt zwischen „Wohnzimmer 80er“ und
   „Jugendzimmer 90er“ umschalten. Das Jugendzimmer hat die typische
   Unordnung: Klamotten und Socken auf dem Boden, Pizzakarton, Chips und
