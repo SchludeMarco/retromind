@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Neuer Sound beim Wechsel zu Back to the Future** (2026-12-21, PR #470):
+  Tippst du auf „Future“, läuft beim Zeitsprung jetzt ein dramatischer,
+  etwas wehmütiger Musik-Loop statt des Level-up-Klangs. Er trägt dich
+  durch den Tunnel und blendet nach der Ankunft sanft aus, damit der
+  Startton von Back to the Future gut zu hören ist. Beim Wechsel in die
+  Gaming-Halle bleibt alles wie gehabt.
+
 - **Die Zeitreise geht sofort los** (2026-12-21, PR #469):
   Tippst du in der Stube auf das Fenster oder unten in der Leiste auf
   „Future“, startet die Reise nach Back to the Future jetzt direkt mit dem

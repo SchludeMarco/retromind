@@ -933,7 +933,7 @@ Die App öffnet sich über dieser Seite (Iframe), mit einem Zeitsprung als
 angetippten Stelle, darin ein Neon-Gitter, das zum Horizont rast,
 Lichtstreifen und Ringe in Orange und Pink, der Jahreszähler läuft von heute
 30 Jahre nach vorn (langsam los, schnell in der Mitte, bremsend vor dem
-Ziel; gut 3 Sekunden, der Rücksprung knapp 3). Dazu lädt sich die Maschine hörbar auf (steigendes
+Ziel; gut 3 Sekunden, der Rücksprung knapp 3). Dazu läuft seit 2026-12-21 die Musik „Sad Dramatic Time Loop“ (AudioCoffee, freesound.org; die ersten 16 Sekunden, `public/audio/future-time-loop.mp3`), die nach der Ankunft ausblendet, damit der Startton von Back to the Future zu hören ist (Gaming behält seinen Level-up-Klang; vorher lud sich die Maschine hörbar auf, steigendes
 Summen und Rauschen), Blitze zucken um das Symbol, Sterne schießen aus der
 Mitte, auf dem Höhepunkt bebt der Bildschirm; bei der Ankunft Knall mit
 hellem Klang, weißer Blitz, Druckwelle und zwei Feuerspuren, aus denen die
