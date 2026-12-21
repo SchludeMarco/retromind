@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Echtes 80er-Auto rechts neben der Uhr** (2026-12-21, PR #462):
+  Statt des gezeichneten Spielzeugautos steht jetzt ein fotorealistisches
+  dunkelrotes 80er-Coupé rechts neben der Kaminuhr, nachts auf nasser
+  Straße, schräg von hinten. Das Kennzeichen „RTRMIND“ ist gut lesbar, auf
+  der Heckscheibe klebt ein weißer „TURBO“-Schriftzug, die Rücklichter
+  glühen sanft und das Bild geht weich in die Nacht über. Die Uhr ist dafür
+  etwas nach links gerückt.
+
 - **80er-Auto neben der Uhr** (2026-12-21, PR #461):
   Auf dem Startbildschirm steht jetzt links neben der Kaminuhr ein kantiges
   80er-Coupé in der Nacht, schräg von hinten gesehen, mit leuchtenden
