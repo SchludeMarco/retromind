@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Neue Leiste unten: Heute und Radio statt Zugfahrt und Erinnerungen** (2026-12-21, PR #468):
+  Die Leiste unten in der Stube zeigt jetzt, was man fast jeden Tag
+  braucht: Zuhause, Heute, Radio, Spielhalle und Future. „Heute“ öffnet
+  direkt den Wandkalender mit den Tagesspielen, eine rote Zahl zeigt, wie
+  viele noch offen sind. „Radio“ öffnet das Kassettenradio. Solange einer
+  der beiden Bereiche offen ist, leuchtet er auch in der Leiste. Zugfahrt
+  und Erinnerungen findest du weiter im Fotoalbum auf dem Couchtisch. Und
+  läuft Musik, siehst du den Song mit Zurück, Pause und Weiter jetzt direkt
+  über der Leiste, statt dass er dahinter verschwindet.
+
 - **Die Lampe schwingt beim Antippen** (2026-12-21, PR #467):
   Tippst du auf die Deckenlampe, pendelt sie an ihrer Kette hin und her
   und schwingt langsam aus, während das Licht wechselt. Dabei wurde auch

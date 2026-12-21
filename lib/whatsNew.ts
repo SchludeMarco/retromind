@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Neue Leiste unten: Heute und Radio statt Zugfahrt und Erinnerungen': {
+    title: 'New bottom bar: Today and Radio instead of Train ride and Memories',
+    text: 'The bar at the bottom of the Stube now holds what you need almost every day: Home, Today, Radio, Arcade and Future. "Today" opens the wall calendar with the daily games right away, and a red number shows how many are still open. "Radio" opens the boombox. While one of them is open, it lights up in the bar too. The train ride and your memories are still in the photo album on the coffee table. And while music plays, the song with back, pause and next now sits right above the bar instead of hiding behind it.',
+  },
   'Die Lampe schwingt beim Antippen': {
     title: 'The lamp swings when you tap it',
     text: 'Tap the ceiling lamp and it swings back and forth on its chain and slowly settles while the light changes. This also fixes a bug that hid the TV flicker, the lamp glow and the lava lamp behind the photo since the smooth fade.',

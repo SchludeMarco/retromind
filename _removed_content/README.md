@@ -239,3 +239,9 @@ gebaut oder ausgeliefert.
   ausgeschnittene Lampe als eigenes Bild (`public/stube/lampe/`), damit sie
   beim Antippen schwingen kann (Marco: „Die Lampe sollte sich bewegen wenn
   man sie antippt“).
+- `AlbumMemories-erinnerungen-reiter.tsx.txt`: der frühere Reiter
+  „Erinnerungen“ der unteren Leiste im Fotoalbum, ein Polaroid-Buch mit allem
+  Erzählten nach Jahrzehnten (entfernt am 2026-12-21: die Leiste zeigt jetzt
+  Zuhause, Heute, Radio, Spielhalle und Future; Erinnerungen und Zugfahrt
+  liegen im Fotoalbum der Stube). Das Aussehen steht weiter in `index.css`
+  unter „Fotoalbum: Erinnerungen as a polaroid book“.
