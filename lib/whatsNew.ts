@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Startbildschirm pulsiert langsamer': {
+    title: 'The start screen pulses more slowly',
+    text: 'The name, the slogan and the Start button now pulse at half the speed, calm and unhurried, still all on the same beat.',
+  },
   'Ton und Vibration direkt am Startbildschirm ausschalten': {
     title: 'Sound and vibration off right on the start screen',
     text: 'At the bottom right of the start screen there are now two round buttons: one for sound off/on and one for vibration off/on. Both work instantly: the sound goes quiet on the spot, and a running vibration stops at once. Your choice counts for the whole app and is remembered, the Gaming edition included.',

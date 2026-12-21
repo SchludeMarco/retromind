@@ -443,7 +443,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Wo der Browser Ton erst mit dem Tippen erlaubt, kommt gleich die Melodie. Lässt der Browser noch
   keinen Ton zu, steht vorher nur ein Knopf „Los geht’s“ da, dessen
   Schlüssel sich beim Tippen umdreht. Name, Slogan und „Start“ pulsieren
-  dort sanft im Gleichtakt; beim Druck dreht sich der Schlüssel mit Schwung, rüttelt wie
+  dort langsam und sanft im Gleichtakt; beim Druck dreht sich der Schlüssel mit Schwung, rüttelt wie
   ein Anlasser im Schloss, und Android-Handys vibrieren mit.
   Unten rechts schalten zwei runde Knöpfe Ton und Vibration sofort aus
   und an, für die ganze App ([`lib/haptics.ts`](lib/haptics.ts),

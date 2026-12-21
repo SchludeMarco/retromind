@@ -1725,7 +1725,7 @@ html[data-theme="nachtschicht"] .splash-start:active {
 .rm-go-brand { display: flex; flex-direction: column; align-items: center; pointer-events: none; }
 .rm-go-button {
   padding: 18px 40px 18px 30px;
-  animation: rmGoCall 1.6s ease-in-out infinite;
+  animation: rmGoCall 3.2s ease-in-out infinite;
 }
 .rm-go-button { display: inline-flex; align-items: center; gap: 16px; }
 .rm-go-key { display: inline-block; font-size: 2rem; line-height: 1; transform: rotate(-45deg); transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
@@ -1755,11 +1755,11 @@ html[data-theme="nachtschicht"] .splash-start:active {
 .rm-go-gate:has(.is-turning) { animation: rmGoFade 0.65s ease-in forwards; }
 @keyframes rmGoFade { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
 /* The name, the slogan and "Start" pulse, so the screen calls to be started
-   (Marco, 2026-12-21), all on the same 1.6 s beat as the button's glow
+   (Marco, 2026-12-21), all on the same slow 3.2 s beat (Marco, 2026-12-21: "soll langsam sein") as the button's glow
    (rmGoCall) and starting together, so they stay in step. */
-.rm-go-brand .rm-tm-title { animation: rmGoPulse 1.6s ease-in-out infinite; }
-.rm-go-brand .rm-tm-sub { animation: rmGoPulseText 1.6s ease-in-out infinite; }
-.rm-go-button .rm-flux-label { display: inline-block; animation: rmGoPulseText 1.6s ease-in-out infinite; }
+.rm-go-brand .rm-tm-title { animation: rmGoPulse 3.2s ease-in-out infinite; }
+.rm-go-brand .rm-tm-sub { animation: rmGoPulseText 3.2s ease-in-out infinite; }
+.rm-go-button .rm-flux-label { display: inline-block; animation: rmGoPulseText 3.2s ease-in-out infinite; }
 @keyframes rmGoPulse {
   0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgb(255 170 60 / 0)); }
   50% { transform: scale(1.05); filter: drop-shadow(0 0 18px rgb(255 170 60 / 0.7)); }

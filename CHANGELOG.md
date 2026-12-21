@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Startbildschirm pulsiert langsamer** (2026-12-21, PR #460):
+  Name, Slogan und Start-Knopf pulsieren jetzt halb so schnell, ruhig und
+  gemächlich, weiter alle im selben Takt.
+
 - **Ton und Vibration direkt am Startbildschirm ausschalten** (2026-12-21, PR #459):
   Unten rechts auf dem Startbildschirm gibt es jetzt zwei runde Knöpfe: einen
   für Ton aus/an und einen für Vibration aus/an. Beide wirken sofort: Der Ton
