@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Die Zeitreise geht sofort los** (2026-12-21, PR #PRNUM):
+- **Die Zeitreise geht sofort los** (2026-12-21, PR #469):
   Tippst du in der Stube auf das Fenster oder unten in der Leiste auf
   „Future“, startet die Reise nach Back to the Future jetzt direkt mit dem
   Zeitsprung, ohne erst eine Zwischenseite mit Auswahl zu öffnen. Die
