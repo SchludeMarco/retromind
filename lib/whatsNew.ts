@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Ton und Vibration direkt am Startbildschirm ausschalten': {
+    title: 'Sound and vibration off right on the start screen',
+    text: 'At the bottom right of the start screen there are now two round buttons: one for sound off/on and one for vibration off/on. Both work instantly: the sound goes quiet on the spot, and a running vibration stops at once. Your choice counts for the whole app and is remembered, the Gaming edition included.',
+  },
   'Startbildschirm pulsiert im Gleichtakt': {
     title: 'The start screen pulses in step',
     text: 'The name RetroMind, the slogan and the Start button now pulse on exactly the same beat, also while the button still says “Warming up …”.',

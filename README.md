@@ -444,8 +444,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   keinen Ton zu, steht vorher nur ein Knopf „Los geht’s“ da, dessen
   Schlüssel sich beim Tippen umdreht. Name, Slogan und „Start“ pulsieren
   dort sanft im Gleichtakt; beim Druck dreht sich der Schlüssel mit Schwung, rüttelt wie
-  ein Anlasser im Schloss, und Android-Handys vibrieren mit
-  ([`lib/clockSounds.ts`](lib/clockSounds.ts) `ENGINE_URL`,
+  ein Anlasser im Schloss, und Android-Handys vibrieren mit.
+  Unten rechts schalten zwei runde Knöpfe Ton und Vibration sofort aus
+  und an, für die ganze App ([`lib/haptics.ts`](lib/haptics.ts),
+  [`lib/clockSounds.ts`](lib/clockSounds.ts) `ENGINE_URL`,
   [`components/SplashScreen.tsx`](components/SplashScreen.tsx)).
 - **Die Zeitmaschine saugt dich ein** – ein Druck auf den Flux-Knopf „Go back in time“ zieht
   Schrift, Knopf und Uhr in einer Spirale ins Zifferblatt, Lichtringe rasen

@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { MantelClock } from './MantelClock';
 import { DecadeGhosts } from './DecadeGhosts';
 import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START, GATE_OPEN_MS } from '../lib/clockSounds';
-import { useMuted } from '../lib/mute';
+import { setMuted, useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
 import { tr } from '../lib/i18n';
 import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
@@ -14,6 +14,7 @@ import { openSpotifyApp } from '../lib/spotifyConnect';
 import { beginSpotifyLogin } from '../lib/spotifyAuth';
 import { holdPreload, usePreload } from '../lib/preload';
 import { PreloadLine, PreloadStatus } from './PreloadStatus';
+import { useVibrationOff, setVibrationOff, vibrate } from '../lib/haptics';
 
 // After the start button the time machine pulls you in (Marco, 2026-10-14):
 // everything spirals into the clock's face while rings rush towards its
@@ -334,6 +335,7 @@ export const SplashScreen: React.FC<{
   const wasWaiting = useRef(false);
   const heardRef = useRef(false);
   const muted = useMuted();
+  const vibrationOff = useVibrationOff();
   // The music question lives here, before the journey starts, instead of
   // popping up later in the middle of the form (MusicConsentBanner stays as
   // the fallback for anyone who leaves the switch alone).
@@ -613,7 +615,7 @@ export const SplashScreen: React.FC<{
               if (keyTurning || !keyReady) return;
               setKeyTurning(true);
               // The phone rattles along with the key (Android; iPhones ignore it).
-              try { navigator.vibrate?.([60, 40, 50, 40, 50, 40, 90]); } catch { /* not allowed */ }
+              vibrate([60, 40, 50, 40, 50, 40, 90]);
               holdPreload(IGNITION_HOLD_MS);
               ignitionRef.current?.fire();
               setTimeout(() => { setGate(false); setKeyTurning(false); }, GATE_OPEN_MS);
@@ -625,6 +627,36 @@ export const SplashScreen: React.FC<{
             <span className="rm-flux-label">{keyReady ? tr('Start', 'Starten') : tr('Warming up …', 'Wärmt auf …')}</span>
           </button>
           <PreloadStatus />
+          {/* Sound and vibration, switched off and on at once (Marco,
+              2026-12-21: "unten rechts … sollen sofort arbeiten"). */}
+          <div className="rm-go-toggles">
+            <button
+              type="button"
+              className={`rm-go-toggle ${muted ? 'is-off' : ''}`}
+              aria-pressed={muted}
+              aria-label={muted ? tr('Sound on', 'Ton an') : tr('Sound off', 'Ton aus')}
+              title={muted ? tr('Sound on', 'Ton an') : tr('Sound off', 'Ton aus')}
+              onClick={() => setMuted(!muted)}
+              data-quiet
+            >
+              <span aria-hidden="true">{muted ? '🔇' : '🔊'}</span>
+            </button>
+            <button
+              type="button"
+              className={`rm-go-toggle ${vibrationOff ? 'is-off' : ''}`}
+              aria-pressed={vibrationOff}
+              aria-label={vibrationOff ? tr('Vibration on', 'Vibration an') : tr('Vibration off', 'Vibration aus')}
+              title={vibrationOff ? tr('Vibration on', 'Vibration an') : tr('Vibration off', 'Vibration aus')}
+              onClick={() => {
+                setVibrationOff(!vibrationOff);
+                // Switched back on: a short buzz says so at once.
+                if (vibrationOff) vibrate(40);
+              }}
+              data-quiet
+            >
+              <span aria-hidden="true">📳</span>
+            </button>
+          </div>
         </div>,
         document.body,
       )}
