@@ -30,9 +30,13 @@
 .rm-stube-breath { position: absolute; inset: 0; animation: rm-stube-breathe 28s ease-in-out infinite alternate; }
 .rm-stube-photo {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: opacity 0.9s ease;
-  animation: rm-stube-fadein 0.9s ease;
+  transition: opacity var(--rm-fade) cubic-bezier(0.45, 0, 0.55, 1);
+  animation: rm-stube-fadein var(--rm-fade) cubic-bezier(0.45, 0, 0.55, 1);
 }
+/* How long one light fades into the next (lamp or the hour changing). */
+.rm-stube-room { --rm-fade: 2.4s; }
+/* Glow, dust, flicker and the night shade fade with the photos. */
+.rm-stube-fx { transition: opacity var(--rm-fade) cubic-bezier(0.45, 0, 0.55, 1); }
 @keyframes rm-stube-fadein { from { opacity: 0; } }
 /* Inside the scene and the tap layer the positions are on the photo, which is 6% larger than the frame. */
 .rm-stube-breath > [style*='left'] { position: absolute; }
@@ -177,5 +181,5 @@
 @media (prefers-reduced-motion: reduce) {
   .rm-stube-breath, .rm-stube-tv, .rm-stube-lampglow, .rm-stube-lava, .rm-stube-badge, .rm-stube-glass, .rm-stube-sheet { animation: none !important; }
   .rm-stube-dust, .rm-stube-notes { display: none; }
-  .rm-stube-scene, .rm-stube-hits, .rm-stube-photo { transition: none; animation: none; }
+  .rm-stube-scene, .rm-stube-hits, .rm-stube-photo, .rm-stube-fx { transition: none; animation: none; }
 }

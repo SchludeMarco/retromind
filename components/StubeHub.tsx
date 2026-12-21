@@ -210,9 +210,25 @@ export const StubeHub: React.FC<{
   const shots = pick === 'auto' ? roomShots(light) : { from: pick, to: pick, t: 0 };
   const phase = pick === 'auto' ? light.phase : LIGHT_PHASE[pick];
   const shade = pick === 'auto' ? nightDepth(light) : 0;
+  // Flowing change (Marco: "Aber bitte einen fließenden Übergang"): the next
+  // photo is loaded and decoded first, then the room fades over slowly.
+  const pickRef = useRef(pick);
   const cycleLight = () => {
     playTap();
-    setPick((p) => LIGHT_CYCLE[(LIGHT_CYCLE.indexOf(p) + 1) % LIGHT_CYCLE.length]);
+    const next = LIGHT_CYCLE[(LIGHT_CYCLE.indexOf(pickRef.current) + 1) % LIGHT_CYCLE.length];
+    pickRef.current = next;
+    const target = next === 'auto' ? roomShots(light).from : next;
+    const img = new Image();
+    img.src = SHOT_SRC[target];
+    const go = () => {
+      if (pickRef.current === next) setPick(next);
+    };
+    (img.decode ? img.decode() : Promise.resolve()).then(go, go);
+  };
+  const backToAuto = () => {
+    playTap();
+    pickRef.current = 'auto';
+    setPick('auto');
   };
   // Photos once shown stay in place, so a change fades over instead of popping.
   const [seen, setSeen] = useState<string[]>([]);
@@ -313,7 +329,7 @@ export const StubeHub: React.FC<{
                   opacity: isFrom ? 1 : isTo ? shots.t : 0,
                   zIndex: isFrom ? 1 : isTo ? 2 : 0,
                   // The old light stays until the new one has faded in.
-                  transitionDelay: isFrom || isTo ? '0s' : '0.9s',
+                  transitionDelay: isFrom || isTo ? '0s' : 'var(--rm-fade)',
                 }}
               />
             );
@@ -323,13 +339,13 @@ export const StubeHub: React.FC<{
             <div className={`rm-stube-glass is-${rainy ? 'rain' : 'snow'}`} style={pct(...room.glass)} aria-hidden="true" />
           )}
           {/* The tube TV flickers and glows, more so in the dark. */}
-          <div className="rm-stube-tv" style={{ ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
-          {room.lava && <div className="rm-stube-lava" style={{ ...pct(...room.lava), opacity: 0.35 + lit * 0.55 }} aria-hidden="true" />}
+          <div className="rm-stube-tv rm-stube-fx" style={{ ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
+          {room.lava && <div className="rm-stube-lava rm-stube-fx" style={{ ...pct(...room.lava), opacity: 0.35 + lit * 0.55 }} aria-hidden="true" />}
           {/* The lamp breathes when it is on. */}
-          {lit > 0.05 && <div className="rm-stube-lampglow" style={{ ...pct(330, 130, 400, 420), opacity: lit * 0.55 }} aria-hidden="true" />}
+          <div className="rm-stube-lampglow rm-stube-fx" style={{ ...pct(330, 130, 400, 420), opacity: lit * 0.55 }} aria-hidden="true" />
           {/* Dust dancing in the sunlight. */}
-          {sunny > 0.3 && (
-            <div className="rm-stube-dust" style={{ opacity: sunny * 0.9 }} aria-hidden="true">
+          {(
+            <div className="rm-stube-dust rm-stube-fx" style={{ opacity: sunny > 0.3 ? sunny * 0.9 : 0 }} aria-hidden="true">
               {Array.from({ length: 14 }, (_, i) => (
                 <span key={i} style={{ left: `${8 + ((i * 37) % 84)}%`, top: `${22 + ((i * 53) % 50)}%`, animationDelay: `${-i * 1.7}s`, animationDuration: `${9 + (i % 5) * 2}s` }} />
               ))}
@@ -341,7 +357,7 @@ export const StubeHub: React.FC<{
             <span>♫</span>
             <span>♪</span>
           </div>
-          {shade > 0 && <div className="rm-stube-shade" style={{ opacity: shade }} aria-hidden="true" />}
+          <div className="rm-stube-shade rm-stube-fx" style={{ opacity: shade }} aria-hidden="true" />
           </div>
         </div>
         <div className="rm-stube-hits">
@@ -398,7 +414,7 @@ export const StubeHub: React.FC<{
           <>
             {' · '}
             {tr('picked at the lamp', 'an der Lampe gewählt')} ·{' '}
-            <button type="button" className="rm-stube-lightauto" onClick={() => { playTap(); setPick('auto'); }}>
+            <button type="button" className="rm-stube-lightauto" onClick={backToAuto}>
               {tr('back to real daylight', 'zurück zum echten Tageslicht')}
             </button>
           </>

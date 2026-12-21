@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Fließender Übergang beim Lichtwechsel': {
+    title: 'Smooth change of light',
+    text: 'When you change the time of day at the lamp, the room no longer jumps but slowly moves into the new light over a little more than two seconds. The next picture is fully loaded first so nothing stutters, and the lamp glow, the dust in the sunlight, the TV flicker and the night fade along. The hourly change with the real sun is just as smooth.',
+  },
   'Tageszeit per Tipp auf die Lampe': {
     title: 'Change the time of day with the lamp',
     text: 'Tap the ceiling lamp in the room to change the time of day: morning, day, evening, night and back to "Auto", where the light follows the real sun. The sign on the lamp shows what is set, and "back to real daylight" below the room takes you straight back. The pictures fade softly into each other. Works in the living room and the teen room.',

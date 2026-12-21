@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Fließender Übergang beim Lichtwechsel** (2026-12-21, PR #PRNR):
+  Wenn du an der Lampe die Tageszeit wechselst, springt das Zimmer nicht
+  mehr um, sondern geht in gut zwei Sekunden langsam ins neue Licht über.
+  Das nächste Bild wird vorher fertig geladen, damit nichts ruckelt, und
+  Lampenschein, Staub im Sonnenlicht, Fernsehflimmern und die Nacht blenden
+  mit. Auch der stündliche Wechsel nach der echten Sonne läuft so weich.
+
 - **Tageszeit per Tipp auf die Lampe** (2026-12-21, PR #465):
   Tippst du in der Stube auf die Deckenlampe, wechselt die Tageszeit:
   Morgen, Tag, Abend, Nacht und wieder „Auto“, wo das Licht der echten
