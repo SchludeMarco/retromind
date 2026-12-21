@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Kurzer Hinweis, wenn ein Teil fertig vorgeladen ist** (2026-12-21, PR #PRNUM):
+- **Kurzer Hinweis, wenn ein Teil fertig vorgeladen ist** (2026-12-21, PR #472):
   Sobald RetroMind, RetroMind Gaming oder Back to the Future fertig
   vorgeladen ist, ploppt unten kurz ein kleiner Hinweis mit Häkchen auf,
   z. B. „✓ RetroMind Gaming ist bereit – läuft jetzt flüssig“. So weißt du,
