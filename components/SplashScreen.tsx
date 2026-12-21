@@ -612,6 +612,8 @@ export const SplashScreen: React.FC<{
             onClick={() => {
               if (keyTurning || !keyReady) return;
               setKeyTurning(true);
+              // The phone rattles along with the key (Android; iPhones ignore it).
+              try { navigator.vibrate?.([60, 40, 50, 40, 50, 40, 90]); } catch { /* not allowed */ }
               holdPreload(IGNITION_HOLD_MS);
               ignitionRef.current?.fire();
               setTimeout(() => { setGate(false); setKeyTurning(false); }, GATE_OPEN_MS);

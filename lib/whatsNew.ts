@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Startbildschirm pulsiert, Schlüssel rüttelt': {
+    title: 'The start screen pulses, the key rattles',
+    text: 'On the start screen the name RetroMind, the slogan and the word “Start” in the button now pulse gently. When you press Start, the ignition key turns with a swing and rattles in the lock like a starter, the button shakes along, and Android phones vibrate with it.',
+  },
   'Die Stube als echtes Wohnzimmer': {
     title: 'The living room looks real now',
     text: 'The living room on the start page now looks like a real photo: an early-80s living room with patterned wallpaper, a tube TV, a rotary phone and a fringed lamp. Everything can still be tapped and lights up briefly. The picture is alive: the TV flickers, the lamp glows, dust dances in the sunlight, notes rise from the radio, and when you tilt your phone you look around the room a little. On every full hour the light changes with the real sun: sunrise in the window, bright daylight, dusk with the lamp on and the moon at night.',
