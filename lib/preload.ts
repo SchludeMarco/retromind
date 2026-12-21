@@ -44,7 +44,7 @@ export type PreloadState = {
 };
 
 /** The start's recordings, decoded ahead (lib/clockSounds, components/TimetravelPortal). */
-const SOUNDS = [ENGINE_URL, INTRO_URL, POWER_URL, '/audio/retromind-powerup.mp3'];
+const SOUNDS = [ENGINE_URL, INTRO_URL, POWER_URL, '/audio/retromind-powerup.mp3', '/audio/future-time-loop.mp3'];
 const PARALLEL = 2;
 const BREATH_MS = 40;
 /** Back to the Future's page has this long to say hello, else it is left out. */

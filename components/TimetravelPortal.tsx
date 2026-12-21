@@ -237,10 +237,80 @@ function chargeSound(back: boolean, seconds: number) {
 // recording cannot play, the charge-up sounds instead.
 const POWERUP_URL = '/audio/retromind-powerup.mp3';
 
-/** Fetches the power-up ahead, so it plays the moment the button is tapped. */
-function preloadPowerUp() {
+// The jump to Back to the Future has its own sound (Marco, 2026-12-21: "Das
+// soll der Sound für Retromind sein", for the switch to Future): "Sad
+// Dramatic Time Loop" by AudioCoffee (freesound.org), its first 16 seconds.
+// It starts with the tap, carries the tunnel and the loading, and fades out
+// after the arrival so Back to the Future's own start sound is heard.
+// Gaming keeps the level-up power-up.
+const FUTURE_JUMP_URL = '/audio/future-time-loop.mp3';
+const FUTURE_JUMP_GAIN = 0.5;
+/** How long the time loop fades out after the arrival. */
+const FUTURE_FADE_S = 1.6;
+
+let futureJump: { c: AudioContext; src: AudioBufferSourceNode; gain: GainNode } | null = null;
+
+/** Fades the jump's time loop out (on arrival, or when the jump is cut short). */
+function fadeFutureJump(seconds = FUTURE_FADE_S) {
+  const j = futureJump;
+  futureJump = null;
+  if (!j) return;
+  try {
+    const t = j.c.currentTime;
+    j.gain.gain.cancelScheduledValues(t);
+    j.gain.gain.setValueAtTime(j.gain.gain.value, t);
+    j.gain.gain.linearRampToValueAtTime(0.0001, t + seconds);
+    j.src.stop(t + seconds + 0.05);
+  } catch {
+    /* already over */
+  }
+}
+
+/** Fetches the jump sounds ahead, so they play the moment the button is tapped. */
+function preloadPowerUp(kind: PortalKind) {
   const c = sharedAudioContext();
-  if (c) void loadRecording(c, POWERUP_URL);
+  if (c) void loadRecording(c, kind === 'future' ? FUTURE_JUMP_URL : POWERUP_URL);
+}
+
+/** The time loop for the jump into Back to the Future; the power-up where it cannot play. */
+function futureJumpSound(fallbackSeconds: number) {
+  const c = audio();
+  if (!c) return;
+  fadeFutureJump(0.1);
+  let played = false;
+  const fallback = window.setTimeout(() => {
+    if (!played) {
+      played = true;
+      powerUpSound(fallbackSeconds);
+    }
+  }, 350);
+  loadRecording(c, FUTURE_JUMP_URL).then((buffer) => {
+    if (played) return;
+    played = true;
+    window.clearTimeout(fallback);
+    if (!buffer) {
+      powerUpSound(fallbackSeconds);
+      return;
+    }
+    if (isMuted()) return;
+    try {
+      const src = c.createBufferSource();
+      src.buffer = buffer;
+      const gain = c.createGain();
+      const t = c.currentTime + 0.01;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(FUTURE_JUMP_GAIN, t + 0.15);
+      src.connect(gain).connect(sfxOut(c));
+      src.start(t);
+      const me = { c, src, gain };
+      futureJump = me;
+      src.onended = () => {
+        if (futureJump === me) futureJump = null;
+      };
+    } catch {
+      /* no sound then */
+    }
+  });
 }
 
 function powerUpSound(fallbackSeconds: number) {
@@ -440,9 +510,9 @@ export const TimetravelPortal: React.FC<{
   const req = cfg.useRequest();
   // Fetched ahead, so the power-up plays the moment the button is tapped.
   useEffect(() => {
-    const t = window.setTimeout(preloadPowerUp, 3000);
+    const t = window.setTimeout(() => preloadPowerUp(kind), 3000);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [kind]);
   const theme = useTheme();
   const [phase, setPhase] = useState<Phase>('closed');
   const [src, setSrc] = useState('');
@@ -531,7 +601,8 @@ export const TimetravelPortal: React.FC<{
       if (kind === 'gaming') holdMusic(true);
       // A frame kept from the last visit was told to stay silent: it may sound again.
       if (!fresh) post({ type: 'rm-tt:unhidden' });
-      powerUpSound((fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS) / 1000);
+      if (kind === 'future') futureJumpSound((fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS) / 1000);
+      else powerUpSound((fresh ? TUNNEL_MS : TUNNEL_AGAIN_MS) / 1000);
       if (fresh) reload(req.area);
       else if (req.area) post({ type: 'rm-tt:go', area: req.area });
       try {
@@ -546,6 +617,7 @@ export const TimetravelPortal: React.FC<{
       // The frame stays loaded but hidden: its sound (Gaming's hall music on
       // the same Spotify account) must stop, or it fights RetroMind's music.
       post({ type: 'rm-tt:hidden' });
+      if (kind === 'future') fadeFutureJump(0.4);
       duckMusic((calm ? CALM_CLOSE_MS : CLOSE_MS) + DUCK_TAIL_MS);
       if (calm) chargeSound(true, CALM_CLOSE_MS / 1000);
       else returnSound(CLOSE_LAND_MS / 1000);
@@ -589,6 +661,7 @@ export const TimetravelPortal: React.FC<{
   useEffect(() => {
     if (phase === 'open' && prevPhase.current === 'opening') {
       arrivalSound();
+      if (kind === 'future') fadeFutureJump();
       // Back to the Future now plays its own start (animation and start
       // sound, Marco 2026-12-18: "ein klares Audiosignal … ein Startton")
       // right after the flash: tell it, and keep the music down until it is over.
