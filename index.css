@@ -1421,20 +1421,19 @@ button:not(:disabled):active {
   margin: 4px 0;
   container-type: size;
 }
-/* The 80s coupe parked behind the clock, on the left of the slot, seen at an
-   angle from behind with glowing tail lights (components/RetroCar). It sits
-   behind the clock and fades a little into the night. */
+/* The 80s coupe parked to the right of the clock (components/RetroCar),
+   seen at an angle from behind with glowing tail lights, large enough to
+   read its plate (Marco, 2026-12-21). Its rear starts at the dial's right
+   rim; the flank may run off the right edge on narrow phones. */
 .splash-clock-slot .rm-retro-car {
   position: absolute;
   z-index: 0;
-  top: 56%;
-  /* Right edge at the dial's left rim; as wide as fits, the front of the
-     flank may run off the left edge on narrow phones. */
-  right: calc(50cqw + 48cqh);
-  width: min(103cqh, (50cqw - 48cqh) * 1.6);
+  top: 58%;
+  left: calc(38cqw + 49cqh);
+  width: min(150cqh, (62cqw - 49cqh) * 2);
   aspect-ratio: 300 / 180;
   transform: translateY(-50%);
-  opacity: 0.9;
+  opacity: 0.95;
   pointer-events: none;
 }
 .rm-retro-car-lamps, .rm-retro-car-lampglow, .rm-retro-car-groundglow {
@@ -1458,7 +1457,7 @@ button:not(:disabled):active {
   animation: rmCarLeave 1.8s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
 }
 @keyframes rmCarLeave {
-  to { transform: translate(-60%, -75%) scale(0.35); opacity: 0; }
+  to { transform: translate(40%, -75%) scale(0.35); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rm-retro-car-lamps, .rm-retro-car-lampglow, .rm-retro-car-groundglow,
@@ -1468,7 +1467,8 @@ button:not(:disabled):active {
   position: absolute;
   z-index: -1;
   top: 47%;
-  left: calc(50% + 17cqh);
+  /* Dial a bit left of centre, so the coupe fits to its right. */
+  left: calc(38% + 17cqh);
   height: 155cqh;
   width: calc(155cqh * 320 / 220);
   opacity: 0.85;

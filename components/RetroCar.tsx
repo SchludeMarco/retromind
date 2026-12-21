@@ -2,9 +2,10 @@ import React from 'react';
 
 /**
  * An original boxy 80s coupe seen at an angle from behind, parked in the
- * night behind the welcome screen's clock, tail lights glowing, with the
- * plate "RTRMIND" (Marco, 2026-12-21). Pure SVG + CSS (no filters that blur
- * every frame), so slow phones stay smooth.
+ * night to the right of the welcome screen's clock, tail lights glowing,
+ * with the plate "RTRMIND" and a "TURBO" sticker on the rear window (Marco,
+ * 2026-12-21). Pure SVG + CSS (no filters that blur every frame), so slow
+ * phones stay smooth.
  */
 export const RetroCar = React.memo(({ className = '' }: { className?: string }) => (
   <svg className={`rm-retro-car ${className}`} viewBox="0 0 300 180" aria-hidden="true" focusable="false">
@@ -34,6 +35,7 @@ export const RetroCar = React.memo(({ className = '' }: { className?: string }) 
       </radialGradient>
     </defs>
 
+    <g transform="translate(300 0) scale(-1 1)">
     {/* ground glow and shadow */}
     <ellipse className="rm-retro-car-groundglow" cx="215" cy="160" rx="95" ry="16" fill="url(#rmCarGlow)" />
     <path d="M30 122 L150 146 L285 146 L290 152 L150 156 L25 128 Z" fill="#000" opacity="0.55" />
@@ -77,20 +79,8 @@ export const RetroCar = React.memo(({ className = '' }: { className?: string }) 
     <rect x="203" y="103" width="30" height="11" fill="#1a0a08" />
     <rect x="207" y="106.5" width="22" height="4" fill="#3a1714" />
 
-    {/* plate */}
-    <rect x="196" y="118" width="44" height="13" rx="1.5" fill="#efe9d8" stroke="#1d1d1d" strokeWidth="0.8" />
-    <text
-      x="218"
-      y="127.6"
-      textAnchor="middle"
-      fontFamily="'Courier New', ui-monospace, monospace"
-      fontWeight="700"
-      fontSize="8.6"
-      letterSpacing="0.6"
-      fill="#1b2a5a"
-    >
-      RTRMIND
-    </text>
+    {/* plate (its text sits outside the mirrored group so it reads right) */}
+    <rect x="190" y="116" width="56" height="17" rx="2" fill="#efe9d8" stroke="#1d1d1d" strokeWidth="0.9" />
 
     {/* bumper */}
     <path d="M146 136 L286 136 L288 146 L146 146 Z" fill="#1c1c1f" />
@@ -106,6 +96,38 @@ export const RetroCar = React.memo(({ className = '' }: { className?: string }) 
     {/* lamp glow spill */}
     <ellipse className="rm-retro-car-lampglow" cx="178" cy="109" rx="38" ry="13" fill="url(#rmCarGlow)" />
     <ellipse className="rm-retro-car-lampglow" cx="257" cy="109" rx="38" ry="13" fill="url(#rmCarGlow)" />
+    </g>
+
+    {/* rear-window sticker in white vinyl, 80s style */}
+    <text
+      x="84"
+      y="80"
+      textAnchor="middle"
+      fontFamily="'Arial Black', Impact, sans-serif"
+      fontWeight="900"
+      fontStyle="italic"
+      fontSize="10"
+      letterSpacing="2.5"
+      fill="#f4f1ea"
+      opacity="0.92"
+    >
+      TURBO
+    </text>
+    <path d="M58 83.5 H110" stroke="#f4f1ea" strokeWidth="1" opacity="0.8" />
+    <path d="M62 86 H106" stroke="#e0241a" strokeWidth="1" opacity="0.85" />
+
+    <text
+      x="82"
+      y="128.6"
+      textAnchor="middle"
+      fontFamily="'Courier New', ui-monospace, monospace"
+      fontWeight="700"
+      fontSize="11.5"
+      letterSpacing="0.6"
+      fill="#1b2a5a"
+    >
+      RTRMIND
+    </text>
   </svg>
 ));
 RetroCar.displayName = 'RetroCar';
