@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Startbildschirm pulsiert, Schlüssel rüttelt** (2026-12-21, PR #457):
+  Auf dem Startbildschirm pulsieren der Name RetroMind, der Slogan und das
+  Wort „Starten“ im Knopf sanft im Takt. Drückst du auf Starten, dreht sich
+  der Zündschlüssel mit Schwung um und rüttelt im Schloss wie ein Anlasser,
+  der Knopf wackelt mit, und auf Android-Handys vibriert das Handy dazu.
+
 - **Die Stube als echtes Wohnzimmer** (2026-12-20, PR #456):
   Die Stube auf der Startseite sieht jetzt aus wie ein echtes Foto: ein
   Wohnzimmer der frühen 80er mit Tapete, Röhrenfernseher, Wählscheibentelefon
