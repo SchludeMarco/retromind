@@ -8,6 +8,16 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Jugendzimmer der 90er als zweiter Raum** (2026-12-21, PR #464):
+  Unter der Stube kannst du jetzt zwischen „Wohnzimmer 80er“ und
+  „Jugendzimmer 90er“ umschalten. Das Jugendzimmer hat die typische
+  Unordnung: Klamotten und Socken auf dem Boden, Pizzakarton, Chips und
+  Dosen, Konsole mit Kabelsalat, ein durchsichtiges Telefon, eine
+  Kompaktanlage mit CDs, Poster, Leuchtsterne an der Decke und das
+  Freundebuch auf dem Sitzsack. Alle Bereiche liegen an denselben
+  Gegenständen, das Licht folgt wie gewohnt der echten Sonne, und abends
+  glüht die Lavalampe. Deine Wahl bleibt gespeichert.
+
 - **Ton und Vibration direkt am Startbildschirm ausschalten** (2026-12-21, PR #459):
   Unten rechts auf dem Startbildschirm gibt es jetzt zwei runde Knöpfe: einen
   für Ton aus/an und einen für Vibration aus/an. Beide wirken sofort: Der Ton
