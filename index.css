@@ -1421,37 +1421,43 @@ button:not(:disabled):active {
   margin: 4px 0;
   container-type: size;
 }
-/* The 80s coupe parked to the right of the clock (components/RetroCar),
-   seen at an angle from behind with glowing tail lights, large enough to
-   read its plate (Marco, 2026-12-21). Its rear starts at the dial's right
-   rim; the flank may run off the right edge on narrow phones. */
+/* The 80s coupe to the right of the clock (components/RetroCar): a photo
+   at night, seen at an angle from behind, large enough to read its plate
+   (Marco, 2026-12-21). Its rear starts at the dial's right rim; the flank
+   may run off the right edge on narrow phones. The edges fade into the
+   night through a mask, and the tail lights glow softly. */
 .splash-clock-slot .rm-retro-car {
   position: absolute;
   z-index: 0;
   top: 58%;
-  left: calc(38cqw + 49cqh);
-  width: min(150cqh, (62cqw - 49cqh) * 2);
-  aspect-ratio: 300 / 180;
+  left: calc(34cqw + 46cqh);
+  width: min(130cqh, (66cqw - 46cqh) * 1.5);
+  aspect-ratio: 3 / 2;
   transform: translateY(-50%);
-  opacity: 0.95;
   pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
 }
-.rm-retro-car-lamps, .rm-retro-car-lampglow, .rm-retro-car-groundglow {
+.rm-retro-car img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The photo's black night lets the room behind show through. */
+  mix-blend-mode: lighten;
+}
+.rm-retro-car-lampglow {
+  position: absolute;
+  left: 4%;
+  top: 38%;
+  width: 56%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 50, 30, 0.55), rgba(255, 40, 20, 0) 70%);
+  mix-blend-mode: screen;
   animation: rmCarLamps 3.2s ease-in-out infinite;
 }
-.rm-retro-car-smoke circle {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: rmCarSmoke 3.6s ease-out infinite;
-}
-.rm-retro-car-smoke circle:nth-child(2) { animation-delay: 1.8s; }
-@keyframes rmCarLamps { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-@keyframes rmCarSmoke {
-  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
-  25% { opacity: 0.22; }
-  100% { opacity: 0; transform: translate(-14px, -6px) scale(1.6); }
-}
+@keyframes rmCarLamps { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 /* When the trip starts, the coupe drives off into the night. */
 .splash-clock-slot .rm-retro-car.is-leaving {
   animation: rmCarLeave 1.8s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
@@ -1460,15 +1466,14 @@ button:not(:disabled):active {
   to { transform: translate(40%, -75%) scale(0.35); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rm-retro-car-lamps, .rm-retro-car-lampglow, .rm-retro-car-groundglow,
-  .rm-retro-car-smoke circle, .splash-clock-slot .rm-retro-car.is-leaving { animation: none; }
+  .rm-retro-car-lampglow, .splash-clock-slot .rm-retro-car.is-leaving { animation: none; }
 }
 .splash-clock-slot .mantel-clock-wrapper {
   position: absolute;
   z-index: -1;
   top: 47%;
   /* Dial a bit left of centre, so the coupe fits to its right. */
-  left: calc(38% + 17cqh);
+  left: calc(34% + 17cqh);
   height: 155cqh;
   width: calc(155cqh * 320 / 220);
   opacity: 0.85;

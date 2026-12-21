@@ -230,3 +230,6 @@ gebaut oder ausgeliefert.
 - `StubeHub-pixel.tsx.txt`, `stubeHub-pixel.css.txt`: die Pixel-Stube der
   Fotoalbum-Startseite (2026-12-20, nach wenigen Stunden ersetzt durch die
   fotorealistische Stube, Marco: „zu künstlich und lieblos“).
+- `RetroCar-svg.tsx.txt`: das gezeichnete SVG-80er-Coupé neben der Uhr auf dem
+  Startbildschirm (2026-12-21, noch am selben Tag ersetzt durch ein
+  fotorealistisches Bild, Marco: „wie so ein billiges Plastikspielzeug“).

@@ -426,11 +426,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   „Nächster Halt: …“ und einem leisen Weg zurück
   ([`components/PhaseNav.tsx`](components/PhaseNav.tsx)).
 - **80er-Auto neben der Uhr** – rechts neben der Kaminuhr auf dem
-  Willkommensbildschirm steht ein kantiges 80er-Coupé in der Nacht, schräg
-  von hinten und groß genug zum Lesen des Kennzeichens „RTRMIND“, mit
-  pulsierenden Rücklichtern, Auspuffdampf und einem „TURBO“-Aufkleber auf
-  der Heckscheibe; beim Start der Zeitreise fährt es davon
-  ([`components/RetroCar.tsx`](components/RetroCar.tsx)).
+  Willkommensbildschirm steht ein fotorealistisches dunkelrotes 80er-Coupé
+  nachts auf nasser Straße, schräg von hinten, mit lesbarem Kennzeichen
+  „RTRMIND“, „TURBO“-Aufkleber auf der Heckscheibe und sanft glühenden
+  Rücklichtern; beim Start der Zeitreise fährt es davon
+  (Bild: [`public/splash/retro-car.webp`](public/splash/retro-car.webp), ([`components/RetroCar.tsx`](components/RetroCar.tsx)).
 - **Roter Faden: die Uhr führt durch die Reise** – vom Willkommensbildschirm
   bis zum Erinnerungsbuch ist die Kaminuhr das Leitbild, Stube, Fernseher
   und Buch begleiten sie nur. Über jedem Halt steht in allen Designs die
