@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Neuer Sound beim Wechsel zu Back to the Future** (2026-12-21, PR #PRNUM):
+- **Neuer Sound beim Wechsel zu Back to the Future** (2026-12-21, PR #470):
   Tippst du auf „Future“, läuft beim Zeitsprung jetzt ein dramatischer,
   etwas wehmütiger Musik-Loop statt des Level-up-Klangs. Er trägt dich
   durch den Tunnel und blendet nach der Ankunft sanft aus, damit der
