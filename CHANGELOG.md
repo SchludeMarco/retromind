@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Die Lampe schwingt beim Antippen** (2026-12-21, PR #PRNR):
+- **Die Lampe schwingt beim Antippen** (2026-12-21, PR #467):
   Tippst du auf die Deckenlampe, pendelt sie an ihrer Kette hin und her
   und schwingt langsam aus, während das Licht wechselt. Dabei wurde auch
   ein Fehler behoben, durch den seit dem fließenden Übergang das
