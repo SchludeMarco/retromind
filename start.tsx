@@ -31,6 +31,7 @@ import './lib/theme';
 import './lib/colorTint';
 import { countAppStart } from './lib/usage';
 import { startPreload } from './lib/preload';
+import { PreloadToast } from './components/PreloadStatus';
 import { tr } from './lib/i18n';
 
 class ErrorBoundary extends React.Component<
@@ -101,6 +102,7 @@ ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     <ErrorBoundary>
       <App />
+      <PreloadToast />
     </ErrorBoundary>
   </React.StrictMode>
 );

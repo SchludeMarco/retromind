@@ -65,3 +65,46 @@ export const PreloadLine: React.FC = () => {
     </p>
   );
 };
+
+/**
+ * A small note that pops up for a moment as soon as one part has finished
+ * preloading, wherever you are in the app (Marco, 2026-12-21: "Wenn der
+ * Preload für einen Bereich fertig ist, soll ein kleines Ding kommen, damit
+ * man weiß, ja, es geht jetzt"). Mounted once in start.tsx. Notes that come
+ * close together queue up instead of overlapping.
+ */
+export const PreloadToast: React.FC = () => {
+  const p = usePreload();
+  const seen = React.useRef<Record<PreloadGroupId, boolean>>({ retromind: false, gaming: false, future: false });
+  const [queue, setQueue] = React.useState<PreloadGroupId[]>([]);
+  const [leaving, setLeaving] = React.useState(false);
+
+  React.useEffect(() => {
+    const fresh = ORDER.filter((id) => p.groups[id].state === 'done' && !seen.current[id]);
+    if (!fresh.length) return;
+    fresh.forEach((id) => (seen.current[id] = true));
+    setQueue((q) => [...q, ...fresh]);
+  }, [p]);
+
+  const current = queue[0];
+  React.useEffect(() => {
+    if (!current) return;
+    setLeaving(false);
+    const out = window.setTimeout(() => setLeaving(true), 2600);
+    const next = window.setTimeout(() => setQueue((q) => q.slice(1)), 3000);
+    return () => {
+      window.clearTimeout(out);
+      window.clearTimeout(next);
+    };
+  }, [current]);
+
+  if (!current) return null;
+  return (
+    <div className={`rm-preload-toast ${leaving ? 'is-leaving' : ''}`} role="status" aria-live="polite" key={current}>
+      <span className="rm-preload-toast-check" aria-hidden="true">✓</span>
+      <span>
+        <strong>{NAMES[current]}</strong> {tr('is ready – runs smoothly now', 'ist bereit – läuft jetzt flüssig')}
+      </span>
+    </div>
+  );
+};

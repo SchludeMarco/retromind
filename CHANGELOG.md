@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Kurzer Hinweis, wenn ein Teil fertig vorgeladen ist** (2026-12-21, PR #PRNUM):
+  Sobald RetroMind, RetroMind Gaming oder Back to the Future fertig
+  vorgeladen ist, ploppt unten kurz ein kleiner Hinweis mit Häkchen auf,
+  z. B. „✓ RetroMind Gaming ist bereit – läuft jetzt flüssig“. So weißt du,
+  dass es jetzt losgehen kann – egal, wo du in der App gerade bist.
+
 - **Direkt in die Spielhalle** (2026-12-21, PR #471):
   Tippst du unten in der Leiste auf „Spielhalle“ oder in der Stube auf den
   Röhrenfernseher, geht es jetzt sofort mit dem Sprung in RetroMind Gaming,

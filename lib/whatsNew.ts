@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Kurzer Hinweis, wenn ein Teil fertig vorgeladen ist': {
+    title: 'A quick note when a part has finished preloading',
+    text: 'As soon as RetroMind, RetroMind Gaming or Back to the Future has finished preloading, a small note with a check mark pops up at the bottom, e.g. "✓ RetroMind Gaming is ready – runs smoothly now". So you know you can go ahead, wherever you are in the app.',
+  },
   'Neuer Sound beim Wechsel zu Back to the Future': {
     title: 'New sound for the switch to Back to the Future',
     text: 'Tap "Future" and the time jump now plays a dramatic, slightly wistful music loop instead of the level-up sound. It carries you through the tunnel and fades out gently after the arrival, so Back to the Future\'s start sound comes through clearly. The switch to the gaming hall stays as it was.',
