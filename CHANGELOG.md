@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Zeitreise geht sofort los** (2026-12-21, PR #PRNUM):
+  Tippst du in der Stube auf das Fenster oder unten in der Leiste auf
+  „Future“, startet die Reise nach Back to the Future jetzt direkt mit dem
+  Zeitsprung, ohne erst eine Zwischenseite mit Auswahl zu öffnen. Die
+  einzelnen Bereiche (Zeitsprung, Was gerade passiert, Vermutungen,
+  Zeitkapsel) findest du drüben in Back to the Future.
+
 - **Neue Leiste unten: Heute und Radio statt Zugfahrt und Erinnerungen** (2026-12-21, PR #468):
   Die Leiste unten in der Stube zeigt jetzt, was man fast jeden Tag
   braucht: Zuhause, Heute, Radio, Spielhalle und Future. „Heute“ öffnet

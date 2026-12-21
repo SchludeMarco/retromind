@@ -1410,6 +1410,10 @@ const App: React.FC = () => {
                   window.scrollTo({ top: 0 });
                   const area = t === 'today' ? 'calendar' : 'radio';
                   window.setTimeout(() => openStubeArea(area), albumTab === 'home' ? 0 : 120);
+                } else if (t === 'timetravel') {
+                  // Future starts the journey right away (Marco, 2026-12-21),
+                  // with the time jump over the Stube; no stop on a page first.
+                  openTimetravel();
                 } else {
                   if (t === 'home') closeStubeArea();
                   setAlbumTab(t);

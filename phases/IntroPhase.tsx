@@ -470,6 +470,8 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
         kicker: tr('Window', 'Fenster'),
         title: 'Back to the Future',
         intro: tr('The view outside: what is happening now and what could come.', 'Der Blick nach draußen: was gerade passiert und was kommen könnte.'),
+        // A tap on the window starts the journey right away, with the time jump.
+        go: (e) => openTimetravel(undefined, e),
         body: (
           <>
             {future.map((f) => (
