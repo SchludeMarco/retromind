@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Jugendzimmer der 90er als zweiter Raum': {
+    title: 'A 90s teen room as a second room',
+    text: 'Below the living room you can now switch between "80s living room" and "90s teen room". The teen room comes with the usual mess: clothes and socks on the floor, a pizza box, chips and cans, a game console with tangled cables, a see-through phone, a stereo with CDs, posters, glow-in-the-dark stars on the ceiling and the friendship book on the beanbag. Every area sits on the same things, the light follows the real sun as before, and the lava lamp glows in the evening. Your choice is remembered.',
+  },
   'Auto neben der Uhr näher herangezoomt': {
     title: 'Zoomed in on the car next to the clock',
     text: 'The picture now shows the rear of the 80s coupe up close, so the plate "RTRMIND" and the "TURBO" sticker are much bigger and easy to read. The clock is a little smaller and further left to make room.',

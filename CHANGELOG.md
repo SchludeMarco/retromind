@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Jugendzimmer der 90er als zweiter Raum** (2026-12-21, PR #PRNR):
+  Unter der Stube kannst du jetzt zwischen „Wohnzimmer 80er“ und
+  „Jugendzimmer 90er“ umschalten. Das Jugendzimmer hat die typische
+  Unordnung: Klamotten und Socken auf dem Boden, Pizzakarton, Chips und
+  Dosen, Konsole mit Kabelsalat, ein durchsichtiges Telefon, eine
+  Kompaktanlage mit CDs, Poster, Leuchtsterne an der Decke und das
+  Freundebuch auf dem Sitzsack. Alle Bereiche liegen an denselben
+  Gegenständen, das Licht folgt wie gewohnt der echten Sonne, und abends
+  glüht die Lavalampe. Deine Wahl bleibt gespeichert.
+
 - **Auto neben der Uhr näher herangezoomt** (2026-12-21, PR #463):
   Das Bild zeigt jetzt nah das Heck des 80er-Coupés, sodass das Kennzeichen
   „RTRMIND“ und der „TURBO“-Aufkleber deutlich größer und gut lesbar sind.

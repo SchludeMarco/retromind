@@ -4,6 +4,7 @@ import { tr } from '../lib/i18n';
 import { playPop, playTap } from '../lib/uiSounds';
 import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../lib/daylight';
 import { useWindowWeather } from '../lib/weather';
+import { setStubeRoom, useStubeRoom, type StubeRoomId } from '../lib/stubeRoom';
 import './stubeHub.css';
 
 // The Stube as the start page (Marco, 2026-12-20, from the design canvas
@@ -25,11 +26,11 @@ export interface StubePanel {
   body: React.ReactNode;
 }
 
+type Rect = [number, number, number, number];
+
 interface Thing {
   id: StubeArea;
   label: string;
-  /** The thing in the 1024 × 1536 photo: left, top, width, height. */
-  r: [number, number, number, number];
   color: string;
 }
 
@@ -43,19 +44,71 @@ const pct = (x: number, y: number, w: number, h: number): React.CSSProperties =>
 });
 
 const THINGS: Thing[] = [
-  { id: 'calendar', label: tr('Today', 'Heute'), r: [105, 405, 160, 180], color: '#ff6b5b' },
-  { id: 'window', label: tr('Future', 'Zukunft'), r: [630, 310, 394, 400], color: '#7aa7ff' },
-  { id: 'phone', label: tr('Friends', 'Freunde'), r: [80, 830, 170, 110], color: '#ff7aa8' },
-  { id: 'tv', label: tr('Arcade', 'Spielhalle'), r: [350, 590, 250, 290], color: '#39ff88' },
-  { id: 'radio', label: 'Radio', r: [770, 735, 220, 115], color: '#ffb347' },
-  { id: 'album', label: tr('Memories', 'Erinnerungen'), r: [400, 1080, 245, 135], color: '#ffd36b' },
+  { id: 'calendar', label: tr('Today', 'Heute'), color: '#ff6b5b' },
+  { id: 'window', label: tr('Future', 'Zukunft'), color: '#7aa7ff' },
+  { id: 'phone', label: tr('Friends', 'Freunde'), color: '#ff7aa8' },
+  { id: 'tv', label: tr('Arcade', 'Spielhalle'), color: '#39ff88' },
+  { id: 'radio', label: 'Radio', color: '#ffb347' },
+  { id: 'album', label: tr('Memories', 'Erinnerungen'), color: '#ffd36b' },
 ];
 
-const SHOT_SRC: Record<RoomShot, string> = {
-  morning: '/stube/morning.webp',
-  day: '/stube/day.webp',
-  evening: '/stube/evening.webp',
-  night: '/stube/night.webp',
+/** One room: its four photos and where things are in them (1024 × 1536: left, top, width, height). */
+interface Room {
+  name: string;
+  icon: string;
+  src: Record<RoomShot, string>;
+  things: Record<StubeArea, Rect>;
+  glass: Rect;
+  screen: Rect;
+  notes: Rect;
+  /** The lava lamp of the 90s room glows and bubbles. */
+  lava?: Rect;
+}
+
+const shotsIn = (dir: string): Record<RoomShot, string> => ({
+  morning: `${dir}/morning.webp`,
+  day: `${dir}/day.webp`,
+  evening: `${dir}/evening.webp`,
+  night: `${dir}/night.webp`,
+});
+
+const ROOMS: Record<StubeRoomId, Room> = {
+  // The early-80s living room (Marco, 2026-12-20).
+  wohnzimmer80: {
+    name: tr("80s living room", 'Wohnzimmer 80er'),
+    icon: '🛋️',
+    src: shotsIn('/stube'),
+    things: {
+      calendar: [105, 405, 160, 180],
+      window: [630, 310, 394, 400],
+      phone: [80, 830, 170, 110],
+      tv: [350, 590, 250, 290],
+      radio: [770, 735, 220, 115],
+      album: [400, 1080, 245, 135],
+    },
+    glass: [770, 395, 172, 278],
+    screen: [378, 720, 166, 142],
+    notes: [800, 640, 160, 110],
+  },
+  // A 90s teenager's room with the usual mess (Marco, 2026-12-21, photos
+  // made with ChatGPT from the living room, so everything stays in place).
+  jugendzimmer90: {
+    name: tr("90s teen room", 'Jugendzimmer 90er'),
+    icon: '🛏️',
+    src: shotsIn('/stube/90er'),
+    things: {
+      calendar: [108, 400, 160, 180],
+      window: [640, 310, 384, 410],
+      phone: [55, 812, 145, 105],
+      tv: [345, 690, 180, 190],
+      radio: [720, 712, 290, 115],
+      album: [378, 1240, 295, 165],
+    },
+    glass: [768, 398, 178, 292],
+    screen: [370, 728, 126, 110],
+    notes: [780, 625, 170, 110],
+    lava: [262, 720, 90, 170],
+  },
 };
 
 const PHASE: Record<Daylight['phase'], string> = {
@@ -126,6 +179,9 @@ export const StubeHub: React.FC<{
   badges?: Partial<Record<StubeArea, { text: string; tone?: 'red' | 'green' }>>;
 }> = ({ panels, badges = {} }) => {
   const light = useDaylight();
+  const roomId = useStubeRoom();
+  const room = ROOMS[roomId];
+  const SHOT_SRC = room.src;
   const weather = useWindowWeather();
   const [open, setOpen] = useState<{ id: StubeArea; origin: string } | null>(null);
   const roomRef = useRef<HTMLDivElement>(null);
@@ -148,7 +204,7 @@ export const StubeHub: React.FC<{
       });
     }, 4000);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [SHOT_SRC]);
 
   // The phone's back button leads back into the room: an area is one step
   // in the history (pushed when it opens, like the Back to the Future layer).
@@ -200,13 +256,13 @@ export const StubeHub: React.FC<{
   const rainy = weather === 'rain' || weather === 'storm';
   const shotsShown: RoomShot[] = shots.from === shots.to ? [shots.from] : [shots.from, shots.to];
   return (
-    <section aria-label={tr('Your living room', 'Deine Stube')} className="rm-stube">
+    <section aria-label={room.name} className="rm-stube">
       <div ref={roomRef} className={`rm-stube-room is-${light.phase}`}>
         <div className="rm-stube-scene">
           <div className="rm-stube-breath">
           {shotsShown.map((s, i) => (
             <img
-              key={s}
+              key={`${roomId}-${s}`}
               src={SHOT_SRC[s]}
               alt=""
               aria-hidden="true"
@@ -219,10 +275,11 @@ export const StubeHub: React.FC<{
           ))}
           {/* Glass of the window: rain or snow from the window weather. */}
           {(rainy || weather === 'snow') && (
-            <div className={`rm-stube-glass is-${rainy ? 'rain' : 'snow'}`} style={pct(770, 395, 172, 278)} aria-hidden="true" />
+            <div className={`rm-stube-glass is-${rainy ? 'rain' : 'snow'}`} style={pct(...room.glass)} aria-hidden="true" />
           )}
           {/* The tube TV flickers and glows, more so in the dark. */}
-          <div className="rm-stube-tv" style={{ ...pct(378, 720, 166, 142), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
+          <div className="rm-stube-tv" style={{ ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
+          {room.lava && <div className="rm-stube-lava" style={{ ...pct(...room.lava), opacity: 0.35 + lit * 0.55 }} aria-hidden="true" />}
           {/* The lamp breathes when it is on. */}
           {lit > 0.05 && <div className="rm-stube-lampglow" style={{ ...pct(330, 130, 400, 420), opacity: lit * 0.55 }} aria-hidden="true" />}
           {/* Dust dancing in the sunlight. */}
@@ -234,7 +291,7 @@ export const StubeHub: React.FC<{
             </div>
           )}
           {/* A note now and then from the radio. */}
-          <div className="rm-stube-notes" style={pct(800, 640, 160, 110)} aria-hidden="true">
+          <div className="rm-stube-notes" style={pct(...room.notes)} aria-hidden="true">
             <span>♪</span>
             <span>♫</span>
             <span>♪</span>
@@ -246,7 +303,7 @@ export const StubeHub: React.FC<{
         {THINGS.map((t) => {
           const p = panels[t.id];
           const b = badges[t.id];
-          const [x, y, w, h] = t.r;
+          const [x, y, w, h] = room.things[t.id];
           return (
             <button
               key={t.id}
@@ -263,6 +320,24 @@ export const StubeHub: React.FC<{
         })}
         </div>
       </div>
+      <div className="rm-stube-rooms" role="radiogroup" aria-label={tr('Room', 'Raum')}>
+        {(Object.keys(ROOMS) as StubeRoomId[]).map((id) => (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={id === roomId}
+            className={`rm-stube-roombtn${id === roomId ? ' is-on' : ''}`}
+            onClick={() => {
+              if (id === roomId) return;
+              playTap();
+              setStubeRoom(id);
+            }}
+          >
+            <span aria-hidden="true">{ROOMS[id].icon}</span> {ROOMS[id].name}
+          </button>
+        ))}
+      </div>
       <p className="rm-stube-light">
         <span aria-hidden="true">{light.sun > 0 ? '☀️' : '🌙'}</span> {PHASE[light.phase]}
         {light.times.rise != null && (
@@ -272,7 +347,7 @@ export const StubeHub: React.FC<{
           </>
         )}
       </p>
-      <p className="rm-stube-hint">{tr('Tap something in your living room', 'Tippe auf etwas in deiner Stube')}</p>
+      <p className="rm-stube-hint">{tr('Tap something in the room', 'Tippe auf etwas im Zimmer')}</p>
       {open && (
         <AreaSheet
           panel={panels[open.id]}

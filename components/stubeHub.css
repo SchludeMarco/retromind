@@ -103,7 +103,24 @@
 .rm-stube-thing.is-window .rm-stube-badge { right: 14%; top: 8%; }
 @keyframes rm-stube-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 
-.rm-stube-light { margin: 10px 0 0; text-align: center; font-size: 13px; color: #5a4636; }
+.rm-stube-rooms { display: flex; justify-content: center; gap: 8px; margin: 10px 0 0; flex-wrap: wrap; }
+.rm-stube-roombtn {
+  min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #1f4e5a;
+  background: transparent; color: #1f4e5a; font-size: 13px; font-weight: 700; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background 0.2s ease, color 0.2s ease;
+}
+.rm-stube-roombtn.is-on { background: #1f4e5a; color: #f6eedf; }
+
+/* The lava lamp of the 90s room: a warm, slowly breathing glow. */
+.rm-stube-lava {
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 90, 60, 0.7), rgba(255, 60, 120, 0.25) 45%, transparent 72%);
+  mix-blend-mode: screen;
+  animation: rm-stube-lavaglow 6s ease-in-out infinite;
+}
+@keyframes rm-stube-lavaglow { 0%, 100% { transform: scale(1); filter: hue-rotate(0deg); } 50% { transform: scale(1.12); filter: hue-rotate(-20deg); } }
+
+.rm-stube-light { margin: 6px 0 0; text-align: center; font-size: 13px; color: #5a4636; }
 .rm-stube-hint { margin: 2px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #1f4e5a; }
 
 /* The area, zoomed in from the thing that was tapped. Over the tab bar (600),
@@ -148,7 +165,7 @@
 .rm-stube-group-title { margin: 6px 2px 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: #5a4636; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rm-stube-breath, .rm-stube-tv, .rm-stube-lampglow, .rm-stube-badge, .rm-stube-glass, .rm-stube-sheet { animation: none !important; }
+  .rm-stube-breath, .rm-stube-tv, .rm-stube-lampglow, .rm-stube-lava, .rm-stube-badge, .rm-stube-glass, .rm-stube-sheet { animation: none !important; }
   .rm-stube-dust, .rm-stube-notes { display: none; }
   .rm-stube-scene, .rm-stube-hits, .rm-stube-photo { transition: none; }
 }
