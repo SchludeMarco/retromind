@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Neuer Sound beim Wechsel zu Back to the Future** (2026-12-21, PR #470):
+  Tippst du auf „Future“, läuft beim Zeitsprung jetzt ein dramatischer,
+  etwas wehmütiger Musik-Loop statt des Level-up-Klangs. Er trägt dich
+  durch den Tunnel und blendet nach der Ankunft sanft aus, damit der
+  Startton von Back to the Future gut zu hören ist. Beim Wechsel in die
+  Gaming-Halle bleibt alles wie gehabt.
+
 - **Neue Leiste unten: Heute und Radio statt Zugfahrt und Erinnerungen** (2026-12-21, PR #468):
   Die Leiste unten in der Stube zeigt jetzt, was man fast jeden Tag
   braucht: Zuhause, Heute, Radio, Spielhalle und Future. „Heute“ öffnet
