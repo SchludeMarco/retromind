@@ -427,7 +427,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`components/PhaseNav.tsx`](components/PhaseNav.tsx)).
 - **80er-Auto neben der Uhr** – rechts neben der Kaminuhr auf dem
   Willkommensbildschirm steht ein fotorealistisches dunkelrotes 80er-Coupé
-  nachts auf nasser Straße, schräg von hinten, mit lesbarem Kennzeichen
+  nachts auf nasser Straße, nah aufs Heck gezoomt, mit gut lesbarem Kennzeichen
   „RTRMIND“, „TURBO“-Aufkleber auf der Heckscheibe und sanft glühenden
   Rücklichtern; beim Start der Zeitreise fährt es davon
   ([`components/RetroCar.tsx`](components/RetroCar.tsx), Bild:

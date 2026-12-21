@@ -1422,21 +1422,21 @@ button:not(:disabled):active {
   container-type: size;
 }
 /* The 80s coupe to the right of the clock (components/RetroCar): a photo
-   at night, seen at an angle from behind, large enough to read its plate
-   (Marco, 2026-12-21). Its rear starts at the dial's right rim; the flank
-   may run off the right edge on narrow phones. The edges fade into the
-   night through a mask, and the tail lights glow softly. */
+   at night, zoomed in on the rear so the plate and the rear-window sticker
+   are easy to read (Marco, 2026-12-21). It fills the room between the dial
+   and the settings handle on the right edge, and its edges fade into the
+   night through a mask; the tail lights glow softly. */
 .splash-clock-slot .rm-retro-car {
   position: absolute;
   z-index: 0;
-  top: 58%;
-  left: calc(34cqw + 46cqh);
-  width: min(130cqh, (66cqw - 46cqh) * 1.5);
-  aspect-ratio: 3 / 2;
+  top: 56%;
+  left: calc(3cqw + 76cqh);
+  width: min(125cqh, 87cqw - 76cqh);
+  aspect-ratio: 880 / 645;
   transform: translateY(-50%);
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 56% 62% at 50% 46%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 56% 62% at 50% 46%, #000 72%, transparent 100%);
 }
 .rm-retro-car img {
   display: block;
@@ -1448,10 +1448,10 @@ button:not(:disabled):active {
 }
 .rm-retro-car-lampglow {
   position: absolute;
-  left: 4%;
-  top: 38%;
-  width: 56%;
-  height: 22%;
+  left: -8%;
+  top: 50%;
+  width: 96%;
+  height: 20%;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(255, 50, 30, 0.55), rgba(255, 40, 20, 0) 70%);
   mix-blend-mode: screen;
@@ -1472,10 +1472,11 @@ button:not(:disabled):active {
   position: absolute;
   z-index: -1;
   top: 47%;
-  /* Dial a bit left of centre, so the coupe fits to its right. */
-  left: calc(34% + 17cqh);
-  height: 155cqh;
-  width: calc(155cqh * 320 / 220);
+  /* Dial at the left edge and a bit smaller, so the coupe beside it can be
+     big enough to read its plate. */
+  left: calc(3% + 54cqh);
+  height: 125cqh;
+  width: calc(125cqh * 320 / 220);
   opacity: 0.85;
 }
 

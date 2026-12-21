@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Auto neben der Uhr näher herangezoomt': {
+    title: 'Zoomed in on the car next to the clock',
+    text: 'The picture now shows the rear of the 80s coupe up close, so the plate "RTRMIND" and the "TURBO" sticker are much bigger and easy to read. The clock is a little smaller and further left to make room.',
+  },
   'Echtes 80er-Auto rechts neben der Uhr': {
     title: 'A real-looking 80s car right of the clock',
     text: 'Instead of the drawn toy car, a photorealistic dark red 80s coupe now stands to the right of the mantel clock, at night on a wet road, seen at an angle from behind. The plate "RTRMIND" is easy to read, a white "TURBO" sticker sits on the rear window, the tail lights glow softly and the picture fades gently into the night. The clock moved a little to the left to make room.',
