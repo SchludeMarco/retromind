@@ -30,8 +30,10 @@
 .rm-stube-breath { position: absolute; inset: 0; animation: rm-stube-breathe 28s ease-in-out infinite alternate; }
 .rm-stube-photo {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: opacity 2s ease;
+  transition: opacity 0.9s ease;
+  animation: rm-stube-fadein 0.9s ease;
 }
+@keyframes rm-stube-fadein { from { opacity: 0; } }
 /* Inside the scene and the tap layer the positions are on the photo, which is 6% larger than the frame. */
 .rm-stube-breath > [style*='left'] { position: absolute; }
 @keyframes rm-stube-breathe { from { transform: scale(1); } to { transform: scale(1.025); } }
@@ -120,6 +122,14 @@
 }
 @keyframes rm-stube-lavaglow { 0%, 100% { transform: scale(1); filter: hue-rotate(0deg); } 50% { transform: scale(1.12); filter: hue-rotate(-20deg); } }
 
+.rm-stube-thing.is-lamp { border-radius: 50%; }
+.rm-stube-thing.is-lamp .rm-stube-label { top: auto; bottom: 0; transform: translate(-50%, 0); }
+.rm-stube-thing.is-lamp.is-picked .rm-stube-label { background: rgba(255, 211, 107, 0.92); color: #2a1a08; }
+.rm-stube-lightauto {
+  background: none; border: 0; padding: 0; font: inherit; color: #1f4e5a; font-weight: 700;
+  text-decoration: underline; cursor: pointer;
+}
+
 .rm-stube-light { margin: 6px 0 0; text-align: center; font-size: 13px; color: #5a4636; }
 .rm-stube-hint { margin: 2px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #1f4e5a; }
 
@@ -167,5 +177,5 @@
 @media (prefers-reduced-motion: reduce) {
   .rm-stube-breath, .rm-stube-tv, .rm-stube-lampglow, .rm-stube-lava, .rm-stube-badge, .rm-stube-glass, .rm-stube-sheet { animation: none !important; }
   .rm-stube-dust, .rm-stube-notes { display: none; }
-  .rm-stube-scene, .rm-stube-hits, .rm-stube-photo { transition: none; }
+  .rm-stube-scene, .rm-stube-hits, .rm-stube-photo { transition: none; animation: none; }
 }

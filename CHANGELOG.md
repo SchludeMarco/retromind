@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Tageszeit per Tipp auf die Lampe** (2026-12-21, PR #465):
+  Tippst du in der Stube auf die Deckenlampe, wechselt die Tageszeit:
+  Morgen, Tag, Abend, Nacht und wieder „Auto“, wo das Licht der echten
+  Sonne folgt. Am Schild der Lampe siehst du, was gerade eingestellt ist,
+  und unter dem Zimmer bringt dich „zurück zum echten Tageslicht“ direkt
+  zurück. Die Bilder blenden dabei weich ineinander über. Das klappt im
+  Wohnzimmer und im Jugendzimmer.
+
 - **Jugendzimmer der 90er als zweiter Raum** (2026-12-21, PR #464):
   Unter der Stube kannst du jetzt zwischen „Wohnzimmer 80er“ und
   „Jugendzimmer 90er“ umschalten. Das Jugendzimmer hat die typische

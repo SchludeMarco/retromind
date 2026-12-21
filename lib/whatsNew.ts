@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Tageszeit per Tipp auf die Lampe': {
+    title: 'Change the time of day with the lamp',
+    text: 'Tap the ceiling lamp in the room to change the time of day: morning, day, evening, night and back to "Auto", where the light follows the real sun. The sign on the lamp shows what is set, and "back to real daylight" below the room takes you straight back. The pictures fade softly into each other. Works in the living room and the teen room.',
+  },
   'Jugendzimmer der 90er als zweiter Raum': {
     title: 'A 90s teen room as a second room',
     text: 'Below the living room you can now switch between "80s living room" and "90s teen room". The teen room comes with the usual mess: clothes and socks on the floor, a pizza box, chips and cans, a game console with tangled cables, a see-through phone, a stereo with CDs, posters, glow-in-the-dark stars on the ceiling and the friendship book on the beanbag. Every area sits on the same things, the light follows the real sun as before, and the lava lamp glows in the evening. Your choice is remembered.',
