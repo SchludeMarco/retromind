@@ -1874,8 +1874,26 @@ html[data-theme="nachtschicht"] .splash-start:active {
 }
 .rm-preload-spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #5a4630; border-top-color: #e8a838; animation: rmPreloadSpin 0.9s linear infinite; }
 @keyframes rmPreloadSpin { to { transform: rotate(360deg); } }
+/* The small note when a part has finished preloading (PreloadToast). */
+.rm-preload-toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); z-index: 2147483647;
+  display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(360px, 92vw); padding: 8px 14px 8px 10px;
+  border: 1px solid rgb(232 168 56 / 0.6); border-radius: 999px; background: rgb(20 14 8 / 0.92);
+  color: #f1dfb8; font-family: 'Space Mono', monospace; font-size: 12px; line-height: 1.3;
+  box-shadow: 0 6px 22px rgb(0 0 0 / 0.5), 0 0 14px rgb(232 168 56 / 0.25); pointer-events: none;
+  transform: translateX(-50%); animation: rmToastIn 0.35s cubic-bezier(.2,1.4,.4,1) both;
+}
+.rm-preload-toast strong { color: #ffc46b; font-weight: 700; }
+.rm-preload-toast-check {
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: #e8a838; color: #1a1108; font-weight: 700; font-size: 13px;
+}
+.rm-preload-toast.is-leaving { animation: rmToastOut 0.4s ease-in both; }
+@keyframes rmToastIn { from { opacity: 0; transform: translate(-50%, 16px) scale(0.92); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes rmToastOut { to { opacity: 0; transform: translate(-50%, 10px); } }
 @media (prefers-reduced-motion: reduce) {
   .rm-preload-spin, .rm-go-button.is-warming .rm-go-key { animation: none; }
+  .rm-preload-toast, .rm-preload-toast.is-leaving { animation: none; }
   .rm-preload-bar > span { transition: none; }
 }
 /* The car fails to start: the whole screen judders with the starter. */

@@ -1023,6 +1023,9 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   Die Liste der Dateien schreibt der Build in die Seite; `/assets/` (Namen
   mit Prüfsumme) liefert Vercel mit langem Cache aus, so kostet das Vorladen
   ab dem zweiten Start kaum noch Daten.
+  Ist ein Teil fertig vorgeladen, ploppt überall in der App kurz unten ein
+  kleiner Hinweis auf („✓ RetroMind Gaming ist bereit – läuft jetzt
+  flüssig“), damit man weiß, dass es jetzt losgehen kann.
 
 - **Benachrichtigungen an/aus** ([`lib/push.ts`](lib/push.ts),
   [`api/_push.js`](api/_push.js)) – in den Einstellungen beider Apps der
