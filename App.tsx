@@ -41,12 +41,12 @@ import { IMPRINT_URL, PRIVACY_URL, setConsent } from './lib/privacy';
 import { lazyLoad } from './lib/lazyLoad';
 import { dailyMemoryId } from './lib/dailyQuestion';
 import { useAlbum, useWarmChrome } from './lib/theme';
-import { openTodayCard } from './components/TodayBoard';
+import { openTodayCard, useTodayDone } from './components/TodayBoard';
+import { openStubeArea, closeStubeArea, useStubeOpenArea } from './components/StubeHub';
 import { WarmTopBar } from './components/WarmChrome';
 import { AlbumHeader, AlbumTabBar, AlbumArcade, AlbumTimetravel, type AlbumTab } from './components/album/AlbumChrome';
 import { openTimetravel } from './lib/timetravelLink';
 import { TimetravelPortal } from './components/TimetravelPortal';
-import { AlbumMemories } from './components/album/AlbumMemories';
 import { AlbumMenu } from './components/album/AlbumMenu';
 import {
   IntroPhase,
@@ -224,6 +224,8 @@ const App: React.FC = () => {
   // The photo album look (lib/theme.ts): its own frame on the home page.
   const album = useAlbum();
   const [albumTab, setAlbumTab] = useState<AlbumTab>('home');
+  const stubeArea = useStubeOpenArea();
+  const { left: todayLeft } = useTodayDone(memories);
   const [aiAvailability, setAiAvailability] = useState<AiAvailability>('unknown');
   const [toast, setToast] = useState<string | null>(null);
 
@@ -957,10 +959,14 @@ const App: React.FC = () => {
   // On the Stube the menu sits in the ticker at the bottom instead of the
   // handle at the right edge, so nothing lies over the cards (2026-12-06).
   const albumHome = album && verified && !showSplash && phase === 'intro';
+  // Heute and Radio in the bar light up while their area of the Stube is open.
+  const albumTabShown: AlbumTab = albumTab !== 'home' ? albumTab : stubeArea === 'calendar' ? 'today' : stubeArea === 'radio' ? 'radio' : 'home';
+  // On the Stube the music shows above the bar once a song is loaded (Marco, 2026-12-21).
+  const musicAboveTabs = albumHome && !interviewOpen;
   const menuInTicker = !album && warm && verified && !showSplash && phase === 'intro' && !interviewOpen;
 
   return (
-    <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${albumHome ? 'pt-4 pb-28' : warm ? 'pt-16 pb-24' : 'pb-16'} ${menuInTicker || albumHome ? 'rm-no-handle' : ''}`}>
+    <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${albumHome ? (spotify.isPlaying || spotify.songTitle ? 'pt-4 pb-48' : 'pt-4 pb-36') : warm ? 'pt-16 pb-24' : 'pb-16'} ${menuInTicker || albumHome ? 'rm-no-handle' : ''}`}>
       <BootOverlay />
       <CrtOverlay />
       <ChristmasDeco />
@@ -1237,7 +1243,9 @@ const App: React.FC = () => {
           {musicDock}
           {!albumHome && <BackToTop warm={warm} hidden={isChatOpen} onClick={() => playSFX('click')} />}
           {/* What's playing, between "Nach oben" and the "?" help (Marco, 2026-10-18). */}
-          {!showSplash && musicMini && !isChatOpen && <div className="rm-bottom-music rm-fixed no-print">{musicMini('float')}</div>}
+          {!showSplash && musicMini && !isChatOpen && (!musicAboveTabs || spotify.isPlaying || !!spotify.songTitle) && (
+            <div className={`rm-bottom-music rm-fixed no-print ${musicAboveTabs ? 'is-above-tabs' : ''}`}>{musicMini('float')}</div>
+          )}
           {/* Questions about the app: the AI help at the very bottom right. */}
           <HelpBot
             app="zeitreise"
@@ -1270,15 +1278,7 @@ const App: React.FC = () => {
 
           {albumHome && albumTab === 'arcade' && <AlbumArcade />}
           {albumHome && albumTab === 'timetravel' && <AlbumTimetravel />}
-          {albumHome && albumTab === 'memories' && (
-            <AlbumMemories
-              memories={memories}
-              birthYear={birthYear}
-              onOpenBook={() => { playSFX('click'); setLifeLineOpen(true); }}
-              onOpenTrain={() => openInterview('next')}
-            />
-          )}
-          {phase === 'intro' && !(albumHome && (albumTab === 'arcade' || albumTab === 'memories' || albumTab === 'timetravel')) && (
+          {phase === 'intro' && !(albumHome && (albumTab === 'arcade' || albumTab === 'timetravel')) && (
             <IntroPhase
               yearCard={<YearWelcome year={travelYear} date={destinationDate} travel={travel} onPlayingChange={handleYearVideo} />}
               travelYear={travelYear}
@@ -1400,11 +1400,18 @@ const App: React.FC = () => {
           </div>
           {albumHome && !interviewOpen && (
             <AlbumTabBar
-              active={albumTab}
+              active={albumTabShown}
+              todayLeft={todayLeft}
               onTab={(t) => {
                 playSFX('click');
-                if (t === 'train') openInterview('next');
-                else {
+                if (t === 'today' || t === 'radio') {
+                  // Heute and Radio are things in the Stube: open them right there.
+                  setAlbumTab('home');
+                  window.scrollTo({ top: 0 });
+                  const area = t === 'today' ? 'calendar' : 'radio';
+                  window.setTimeout(() => openStubeArea(area), albumTab === 'home' ? 0 : 120);
+                } else {
+                  if (t === 'home') closeStubeArea();
                   setAlbumTab(t);
                   window.scrollTo({ top: 0 });
                 }

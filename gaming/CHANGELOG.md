@@ -8,6 +8,16 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Neue Leiste unten: Heute und Radio statt Zugfahrt und Erinnerungen** (2026-12-21, PR #468):
+  Die Leiste unten in der Stube zeigt jetzt, was man fast jeden Tag
+  braucht: Zuhause, Heute, Radio, Spielhalle und Future. „Heute“ öffnet
+  direkt den Wandkalender mit den Tagesspielen, eine rote Zahl zeigt, wie
+  viele noch offen sind. „Radio“ öffnet das Kassettenradio. Solange einer
+  der beiden Bereiche offen ist, leuchtet er auch in der Leiste. Zugfahrt
+  und Erinnerungen findest du weiter im Fotoalbum auf dem Couchtisch. Und
+  läuft Musik, siehst du den Song mit Zurück, Pause und Weiter jetzt direkt
+  über der Leiste, statt dass er dahinter verschwindet.
+
 - **Jugendzimmer der 90er als zweiter Raum** (2026-12-21, PR #464):
   Unter der Stube kannst du jetzt zwischen „Wohnzimmer 80er“ und
   „Jugendzimmer 90er“ umschalten. Das Jugendzimmer hat die typische

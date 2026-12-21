@@ -150,6 +150,24 @@ export function closeStubeArea() {
   window.dispatchEvent(new CustomEvent<null>(STUBE_EVENT, { detail: null }));
 }
 
+/** Which area is open right now (null: the room), for the bar at the bottom. */
+export const STUBE_STATE_EVENT = 'rm-stube-state';
+let openNow: StubeArea | null = null;
+export function useStubeOpenArea(): StubeArea | null {
+  const [area, setArea] = useState<StubeArea | null>(openNow);
+  useEffect(() => {
+    const on = (e: Event) => setArea((e as CustomEvent<StubeArea | null>).detail);
+    window.addEventListener(STUBE_STATE_EVENT, on);
+    setArea(openNow);
+    return () => window.removeEventListener(STUBE_STATE_EVENT, on);
+  }, []);
+  return area;
+}
+const announce = (id: StubeArea | null) => {
+  openNow = id;
+  window.dispatchEvent(new CustomEvent<StubeArea | null>(STUBE_STATE_EVENT, { detail: id }));
+};
+
 const HISTORY_KEY = 'rmStube';
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -208,6 +226,8 @@ export const StubeHub: React.FC<{
   const openRef = useRef(open);
   openRef.current = open;
   useLookAround(roomRef);
+  useEffect(() => announce(open?.id ?? null), [open?.id]);
+  useEffect(() => () => announce(null), []);
 
   // Tapping the lamp picks the time of day by hand (Marco, 2026-12-21:
   // "Die Tageszeit soll gewechselt werden können indem man auf die Lampe

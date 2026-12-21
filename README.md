@@ -654,10 +654,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Senfgelb, Überschriften in Fraunces, Text in Atkinson Hyperlegible (für
   gute Lesbarkeit gemacht). Oben eine Begrüßung mit Datum, Reiseziel,
   Adventskalender und dem runden „M“ für das Menü; unten eine feste Leiste
-  mit vier Bereichen: Zuhause (Zugfahrt als nächster Schritt, Frage des
-  Tages, „Dein Jahr“ mit dem Film zum Jahr, „Dein Buch“, die Stube und „Mehr
-  von damals“), Zugfahrt, Erinnerungen und Spielhalle (ein ruhiger Eingang
-  in RetroMind Gaming, das selbst unverändert bleibt). Kein Schnee über dem
+  mit fünf Bereichen für das, was man fast jeden Tag öffnet (seit 2026-12-21):
+  Zuhause (die Stube), Heute (öffnet den Wandkalender, eine rote Zahl zeigt,
+  wie viele Tagesspiele noch offen sind), Radio (öffnet das Kassettenradio),
+  Spielhalle (ein ruhiger Eingang in RetroMind Gaming, das selbst unverändert
+  bleibt) und Future (Back to the Future). Heute und Radio leuchten in der
+  Leiste, solange ihr Bereich in der Stube offen ist. Zugfahrt und
+  Erinnerungen liegen im Fotoalbum auf dem Couchtisch. Läuft Musik, sitzt
+  der Musik-Streifen (Zurück, Play/Pause, Weiter, Titel) direkt über der
+  Leiste. Kein Schnee über dem
   Text. Die alten Designs bleiben in den Einstellungen wählbar; wer bisher
   Retro Warm hatte, bekommt einmalig das neue Design.
   An ein paar Stellen ist es edel: die Leiste unten aus genarbtem Leder mit
@@ -669,11 +674,6 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   helles Papier statt dunklem Holz, Fenster im Petrol-Rahmen wie ein Foto,
   ruhige gerade Antwortkarten (gewählt = Petrol) und ein klarer orangefarbener
   „Weiterfahren“-Knopf.
-  Der Bereich „Erinnerungen“ ist ein Polaroid-Buch
-  ([`components/album/AlbumMemories.tsx`](components/album/AlbumMemories.tsx)):
-  alles Erzählte als kleine Fotos mit Zitat und Herkunft, nach Jahrzehnten
-  sortiert, filterbar nach Kindheit, Jugend und Später, mit „Teilen“ und
-  „Als Buch durchblättern“ (öffnet die Lebensleiste).
   Das runde „M“ öffnet ein eigenes Menü
   ([`components/album/AlbumMenu.tsx`](components/album/AlbumMenu.tsx)) mit
   klaren Gruppen: Profil mit Sicherungsstand, „Hören und Sehen“ (Musik, Ton,

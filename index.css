@@ -4537,7 +4537,7 @@ html[data-album] .rm-album-train-title {
 /* The greeting sits in the album header already, not again under the room. */
 html[data-album] .rm-album-room .rm-room-greeting { display: none; }
 
-/* ===== Fotoalbum: "Erinnerungen" as a polaroid book (components/album/AlbumMemories.tsx) ===== */
+/* ===== Fotoalbum: "Erinnerungen" as a polaroid book (removed 2026-12-21, see _removed_content/AlbumMemories-erinnerungen-reiter.tsx.txt) ===== */
 .rm-mem-share {
   min-height: 44px; padding: 0 14px; border-radius: 12px; border: 2px solid #1f4e5a; background: transparent;
   color: #1f4e5a; font-weight: 700; font-size: 15px; flex-shrink: 0;
@@ -4684,6 +4684,14 @@ button.rm-menu-row:active { background: #f6eedf; }
 /* The photo album's tab "Timetravel" (components/album/AlbumChrome.tsx): a
    dot until Back to the Future has been opened once, and its doorway card
    in the app's own neon look. */
+.rm-album-tab-count { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #e5483b; color: #fff; font: 800 12px/20px 'Atkinson Hyperlegible', system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 2px #fffaf0; }
+html[data-album] .rm-album-tab-count { box-shadow: 0 0 0 2px #3d2215; }
+/* The music sits right above the bar on the Stube (Marco, 2026-12-21),
+   instead of hidden behind it. */
+.rm-bottom-music.is-above-tabs { bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 590; }
+@media (min-width: 768px) {
+  .rm-bottom-music.is-above-tabs { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
 .rm-album-tab-dot { position: absolute; top: 8px; right: calc(50% - 18px); width: 9px; height: 9px; border-radius: 50%; background: #0e7c6b; box-shadow: 0 0 0 2px #fffaf0; }
 .rm-album-tt-card { display: flex; flex-direction: column; gap: 14px; padding: 1.25rem; border-radius: 1.25rem; background: linear-gradient(180deg, #120b22, #2a0b24); border: 1px solid #2e2150; color: #f2f0ea; text-decoration: none; }
 .rm-album-tt-card:hover { border-color: #ff3ea5; color: #f2f0ea; }

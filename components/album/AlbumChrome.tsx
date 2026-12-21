@@ -5,12 +5,14 @@ import { gamingLinkProps } from '../../lib/gamingLink';
 import { timetravelLinkProps, timetravelOpened, type TimetravelArea } from '../../lib/timetravelLink';
 
 // The photo album look's frame (Marco, 2026-12-06, the new surface he chose
-// from the design canvas): a greeting with the menu "M" on top, four areas in
-// a bar at the bottom (Zuhause, Zugfahrt, Erinnerungen, Timetravel,
-// Spielhalle; Timetravel since 2026-12-11). Shown on
+// from the design canvas): a greeting with the menu "M" on top, five areas in
+// a bar at the bottom. Since 2026-12-21 (Marco: "Echt bequem muss das sein")
+// only what friends open nearly every day: Zuhause, Heute (with the red
+// count of what is still open), Radio, Spielhalle and Future. The train ride
+// and the memories wait in the photo album on the coffee table. Shown on
 // the home page of the design "Fotoalbum" (lib/theme.ts useAlbum).
 
-export type AlbumTab = 'home' | 'train' | 'memories' | 'timetravel' | 'arcade';
+export type AlbumTab = 'home' | 'today' | 'radio' | 'arcade' | 'timetravel';
 
 const greeting = () => {
   const h = new Date().getHours();
@@ -58,19 +60,19 @@ export const AlbumHeader: React.FC<{
 
 const ICONS: Record<AlbumTab, React.ReactNode> = {
   home: <path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6" />,
-  train: <path d="M7 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 11h14M8 17l-2 4M16 17l2 4" />,
-  memories: <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M9 7h6" />,
+  today: <path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-4.5" />,
+  radio: <path d="M3 9h18v11H3zM7 9l10-5M7.5 16.5a2 2 0 1 0 0-.01M14 13h4M14 16h4" />,
   timetravel: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
   arcade: <path d="M8 8h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 8zM8 11v4M6 13h4M15.5 12h.01M17.5 14h.01" />,
 };
 
-export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => void }> = ({ active, onTab }) => {
+export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => void; todayLeft?: number }> = ({ active, onTab, todayLeft = 0 }) => {
   const tabs: { id: AlbumTab; label: string }[] = [
     { id: 'home', label: tr('Home', 'Zuhause') },
-    { id: 'train', label: tr('Train ride', 'Zugfahrt') },
-    { id: 'memories', label: tr('Memories', 'Erinnerungen') },
-    { id: 'timetravel', label: 'Future' },
+    { id: 'today', label: tr('Today', 'Heute') },
+    { id: 'radio', label: 'Radio' },
     { id: 'arcade', label: tr('Arcade', 'Spielhalle') },
+    { id: 'timetravel', label: 'Future' },
   ];
   return (
     <nav className="rm-album-tabs rm-fixed no-print" aria-label={tr('Areas', 'Bereiche')}>
@@ -86,6 +88,11 @@ export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => v
             {ICONS[t.id]}
           </svg>
           {t.label}
+          {t.id === 'today' && todayLeft > 0 && (
+            <span className="rm-album-tab-count" aria-label={tr(`${todayLeft} open`, `${todayLeft} offen`)}>
+              {todayLeft}
+            </span>
+          )}
           {t.id === 'timetravel' && !timetravelOpened() && <span className="rm-album-tab-dot" aria-label={tr('new', 'neu')} />}
         </button>
       ))}
