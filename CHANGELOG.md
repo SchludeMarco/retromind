@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **80er-Auto neben der Uhr** (2026-12-21, PR #PRNR):
+- **80er-Auto neben der Uhr** (2026-12-21, PR #461):
   Auf dem Startbildschirm steht jetzt links neben der Kaminuhr ein kantiges
   80er-Coupé in der Nacht, schräg von hinten gesehen, mit leuchtenden
   Rücklichtern, etwas Auspuffdampf und dem Kennzeichen „RTRMIND“. Beim
