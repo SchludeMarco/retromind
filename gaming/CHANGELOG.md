@@ -8,6 +8,12 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Direkt in die Spielhalle** (2026-12-21, PR #471):
+  Tippst du unten in der Leiste auf „Spielhalle“ oder in der Stube auf den
+  Röhrenfernseher, geht es jetzt sofort mit dem Sprung in RetroMind Gaming,
+  ohne erst eine Zwischenseite mit „Halle betreten“ oder „Ab in die
+  Spielhalle“ zu öffnen.
+
 - **Neuer Sound beim Wechsel zu Back to the Future** (2026-12-21, PR #470):
   Tippst du auf „Future“, läuft beim Zeitsprung jetzt ein dramatischer,
   etwas wehmütiger Musik-Loop statt des Level-up-Klangs. Er trägt dich
