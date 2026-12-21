@@ -94,6 +94,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   direkt zurück. Der Wechsel fließt: das nächste Bild wird erst fertig
   geladen, dann blenden Foto, Lampenschein, Staub und Fernsehflimmern in
   etwa 2,5 Sekunden ineinander über (auch beim stündlichen Lichtwechsel).
+  Beim Antippen schwingt die Lampe wie ein echtes Pendel an der Decke aus
+  (sie ist aus den Fotos ausgeschnitten, [`public/stube/lampe/`](public/stube/lampe/),
+  die Fotos darunter sind ohne Lampe).
 - **Stube als Einstieg mit „Next:“** ([`components/Interview.tsx`](components/Interview.tsx) `NextStep`,
   [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx), [`App.tsx`](App.tsx)) – die App öffnet in der
   Stube, die Zugfahrt startet nur auf Wunsch. Ein grün umrandeter Kasten

@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Lampe schwingt beim Antippen': {
+    title: 'The lamp swings when you tap it',
+    text: 'Tap the ceiling lamp and it swings back and forth on its chain and slowly settles while the light changes. This also fixes a bug that hid the TV flicker, the lamp glow and the lava lamp behind the photo since the smooth fade.',
+  },
   'Fließender Übergang beim Lichtwechsel': {
     title: 'Smooth change of light',
     text: 'When you change the time of day at the lamp, the room no longer jumps but slowly moves into the new light over a little more than two seconds. The next picture is fully loaded first so nothing stutters, and the lamp glow, the dust in the sunlight, the TV flicker and the night fade along. The hourly change with the real sun is just as smooth.',

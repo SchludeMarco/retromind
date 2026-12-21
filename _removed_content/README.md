@@ -233,3 +233,9 @@ gebaut oder ausgeliefert.
 - `RetroCar-svg.tsx.txt`: das gezeichnete SVG-80er-Coupé neben der Uhr auf dem
   Startbildschirm (2026-12-21, noch am selben Tag ersetzt durch ein
   fotorealistisches Bild, Marco: „wie so ein billiges Plastikspielzeug“).
+- `stube-fotos-mit-lampe/`: die Original-Fotos der Stube (Wohnzimmer 80er und
+  `90er/` Jugendzimmer, je vier Lichtstimmungen) mit eingebauter Deckenlampe
+  (2026-12-21). Die App nutzt jetzt daraus erzeugte Fotos ohne Lampe plus die
+  ausgeschnittene Lampe als eigenes Bild (`public/stube/lampe/`), damit sie
+  beim Antippen schwingen kann (Marco: „Die Lampe sollte sich bewegen wenn
+  man sie antippt“).
