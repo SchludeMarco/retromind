@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **„Bling“ beim Vorladen** (2026-12-22, PR #PRNUM):
+- **„Bling“ beim Vorladen** (2026-12-22, PR #473):
   Ist ein Teil fertig vorgeladen, kommt jetzt zum kleinen Hinweis ein kurzes
   „Bling“. Sind alle drei fertig (RetroMind, RetroMind Gaming, Back to the
   Future), ertönt ein größerer Bestätigungston. Mit ausgeschaltetem Ton
