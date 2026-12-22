@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Wandkalender: aus „Heute“ wird „Gegenwart“, mit Live-Nachrichten** (2026-12-22, PR #PRNUM):
+- **Wandkalender: aus „Heute“ wird „Gegenwart“, mit Live-Nachrichten** (2026-12-22, PR #486):
   Der Wandkalender in der Stube und der Knopf in der Leiste heißen jetzt
   „Gegenwart“. Ganz oben schaltest du dort Live-Nachrichten ein, mit
   Senderwahl und großem Bild; darunter warten wie gewohnt die Spiele von
