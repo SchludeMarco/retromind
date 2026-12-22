@@ -34,7 +34,7 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 const EN: Record<string, { title: string; text: string }> = {
   'Die Stube passt zu deinem Alter und zum Jahr': {
     title: 'The living room fits your age and the year',
-    text: 'If you were 13 to 21 at your destination, you arrive in the messy teen room, otherwise in the tidy living room. Wallpaper, curtains and armchairs wear the colors of the decade: cheerful in childhood, bold in your youth, later the way living rooms looked back then. You can still switch the room yourself; that holds until the next destination.',
+    text: 'If you were 0 to 12 at your destination, you arrive in the new children’s room full of toys, from 13 to 21 in the messy teen room, otherwise in the tidy living room. The teen room now also comes in 70s and 80s style. The wallpaper, and in the living room the curtains and armchairs too, wears the colors of the decade. You can still switch the room yourself; that holds until the next destination.',
   },
   'Willkommen zurück in deiner Kindheit oder Jugend': {
     title: 'Welcome back to your childhood or youth',

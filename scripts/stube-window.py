@@ -15,7 +15,7 @@ import cv2
 import numpy as np
 
 W, H = 1024, 1536
-SRC, OUT = sys.argv[1], 'public/stube'
+SRC, OUT = (sys.argv[1] if len(sys.argv) > 1 else ''), 'public/stube'
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 
 ROOMS = {
@@ -141,9 +141,10 @@ def wind_map(img, r):
     return cv2.resize(np.clip(out, 0, 255).astype(np.uint8), (W // 2, H // 2), interpolation=cv2.INTER_AREA)
 
 
-for d, r in ROOMS.items():
-    day = cv2.imread(f'{SRC}/{d}day.webp')
-    cv2.imwrite(f'{OUT}/{d}wind.webp', wind_map(day, r), [cv2.IMWRITE_WEBP_QUALITY, 101])
-    for s in ('morning', 'day', 'evening', 'night'):
-        img = cv2.imread(f'{SRC}/{d}{s}.webp')
-        cv2.imwrite(f'{OUT}/{d}{s}.webp', tilt(img, r), [cv2.IMWRITE_WEBP_QUALITY, 88])
+if __name__ == '__main__':
+    for d, r in ROOMS.items():
+        day = cv2.imread(f'{SRC}/{d}day.webp')
+        cv2.imwrite(f'{OUT}/{d}wind.webp', wind_map(day, r), [cv2.IMWRITE_WEBP_QUALITY, 101])
+        for s in ('morning', 'day', 'evening', 'night'):
+            img = cv2.imread(f'{SRC}/{d}{s}.webp')
+            cv2.imwrite(f'{OUT}/{d}{s}.webp', tilt(img, r), [cv2.IMWRITE_WEBP_QUALITY, 88])

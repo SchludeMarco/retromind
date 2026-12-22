@@ -40,9 +40,9 @@
 /* A new colour for wallpaper, curtains or armchairs: only the hue changes,
    light, shadow and pattern stay the photo's. */
 .rm-stube-tint {
-  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color; opacity: 0.85;
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  transition: background-color var(--rm-fade) ease;
+  transition: background-color var(--rm-fade) ease, opacity var(--rm-fade) ease;
 }
 /* Curtains, plants and calendar in the wind (components/StubeWind.tsx). */
 .rm-stube-wind { position: absolute; inset: 0; pointer-events: none; }

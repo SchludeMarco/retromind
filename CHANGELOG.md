@@ -8,11 +8,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 ## Unreleased
 
 - **Die Stube passt zu deinem Alter und zum Jahr** (2026-12-22, PR #488):
-  Warst du am Reiseziel 13 bis 21, landest du im unordentlichen
-  Jugendzimmer, sonst im aufgeräumten Wohnzimmer. Tapete, Vorhänge und
-  Sessel tragen die Farben des Jahrzehnts: fröhlich in der Kindheit, kräftig
-  in der Jugend, später so, wie Wohnzimmer damals aussahen. Den Raum kannst
-  du weiter selbst umschalten; das gilt bis zum nächsten Reiseziel.
+  Warst du am Reiseziel 0 bis 12, landest du im neuen Kinderzimmer voller
+  Spielzeug, mit 13 bis 21 im unordentlichen Jugendzimmer, sonst im
+  aufgeräumten Wohnzimmer. Das Jugendzimmer gibt es jetzt auch im Stil der
+  70er und der 80er. Tapeten, im Wohnzimmer auch Vorhänge und Sessel, tragen
+  die Farben des Jahrzehnts. Den Raum kannst du weiter selbst umschalten; das
+  gilt bis zum nächsten Reiseziel.
 
 - **Willkommen zurück in deiner Kindheit oder Jugend** (2026-12-22, PR #488):
   Nach der Zeitreise begrüßt dich die Stube jetzt groß, während das Eis

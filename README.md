@@ -89,10 +89,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   durchsichtiges Telefon, Kompaktanlage, Poster, Leuchtsterne an der Decke,
   Freundebuch auf dem Sitzsack). Alle Bereiche, Lichtstimmungen und Effekte
   gibt es dort genauso, dazu glüht die Lavalampe.
-  Welches Zimmer man sieht, entscheidet das Alter am Reiseziel: 13–21 das
-  unordentliche Jugendzimmer, sonst das aufgeräumte Wohnzimmer; von Hand
-  gewählt gilt es bis zum nächsten Ziel. Tapete, Vorhänge und Sessel tragen
-  die Farben von Jahrzehnt und Alter ([`lib/stubeStyle.ts`](lib/stubeStyle.ts));
+  Welches Zimmer man sieht, entscheidet das Alter am Reiseziel: 0–12 das
+  Kinderzimmer voller Spielzeug, 13–21 das unordentliche Jugendzimmer (je
+  nach Jahr im Stil der 70er, 80er oder 90er), sonst das aufgeräumte
+  Wohnzimmer; von Hand gewählt gilt es bis zum nächsten Ziel. Von den neuen
+  Zimmern gibt es nur Tagfotos (ChatGPT); Morgen, Abend und Nacht überträgt
+  [`scripts/stube-rooms.py`](scripts/stube-rooms.py) aus den Lichtbildern des
+  Wohnzimmers. Tapeten, im Wohnzimmer auch Vorhänge und Sessel, tragen die
+  Farben von Jahrzehnt und Alter ([`lib/stubeStyle.ts`](lib/stubeStyle.ts));
   die Flächen schneidet [`scripts/stube-colors.py`](scripts/stube-colors.py)
   aus den Fotos aus.
   Ein Tipp auf die Deckenlampe stellt die Tageszeit von Hand um: Morgen, Tag,

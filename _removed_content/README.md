@@ -268,3 +268,8 @@ gebaut oder ausgeliefert.
 - `pixel-logo/future/`: das frühere Neon-Logo von Back to the Future (Blitz vor
   Sonnenuntergang) am Future-Knopf, auf der Future-Seite und beim Zeitsprung,
   entfernt am 2026-12-22, ersetzt durch das Metal-Logo mit Blitz.
+- `stube-vorlagen/`: Marcos ChatGPT-Bilder vom 2026-12-22 (Kinderzimmer,
+  Jugendzimmer der 70er und 80er bei Tag, dazu Morgen, Abend und Nacht im
+  Wohnzimmer). Vorlagen für `scripts/stube-rooms.py`, das daraus die Fotos in
+  `public/stube/kind/`, `70er/` und `80er/` macht; in der App selbst nicht
+  benutzt.
