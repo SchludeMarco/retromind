@@ -119,7 +119,7 @@ export const AlbumTimetravel: React.FC = () => {
       </div>
       <a {...link()} className="rm-album-tt-card">
         <span className="flex items-center gap-4">
-          <img src="/bttf-logo.webp" alt="Back to the Future" width={240} height={240} className="rm-album-tt-logo" />
+          <img src="/bttf-logo-metal.webp" alt="Back to the Future" width={960} height={647} className="rm-album-tt-logo" />
           <span className="rm-album-tt-line flex-1" aria-hidden="true">
             <span className="rm-album-tt-dot" />
             <span className="rm-album-tt-future" />

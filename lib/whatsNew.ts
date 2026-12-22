@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Back to the Future im Metal-Look': {
+    title: 'Back to the Future goes metal',
+    text: 'Now all three apps have matching logos: RetroMind the clock, RetroMind Gaming the joystick, and Back to the Future a lightning bolt striking through a time portal. In RetroMind you see it on the Future button, the Future page and during the time jump; in Back to the Future itself at the start and as the app icon.',
+  },
   'Auch RetroMind Gaming bekommt ein Metal-Logo': {
     title: 'RetroMind Gaming goes metal too',
     text: 'The arcade now has a sibling of RetroMind’s logo: the same blade wings and lettering, but with a joystick instead of the clock and “Gaming” in neon colors. You see it when the door opens, at the top of the hall, on the Gaming button in RetroMind and as the app icon.',

@@ -261,3 +261,6 @@ gebaut oder ausgeliefert.
 - `pixel-logo/gaming/`: die 8-Bit-Bilder von RetroMind Gaming (Logo in der
   Tür, Motiv in der Kopfzeile, Joystick am Gaming-Knopf, App-Symbole),
   entfernt am 2026-12-22, ersetzt durch das Metal-Logo mit Joystick.
+- `pixel-logo/future/`: das frühere Neon-Logo von Back to the Future (Blitz vor
+  Sonnenuntergang) am Future-Knopf, auf der Future-Seite und beim Zeitsprung,
+  entfernt am 2026-12-22, ersetzt durch das Metal-Logo mit Blitz.

@@ -131,7 +131,9 @@ html.rm-tt-settled iframe:not(.rm-tt-frame) {
 .rm-tt-core-icon {
   width: 92px;
   height: 92px;
-  border-radius: 22px;
+  /* Round, like the metal emblems of all three apps. */
+  border-radius: 50%;
+  background: #0b0820;
   box-shadow:
     0 0 0 1px rgba(255, 122, 26, 0.45),
     0 0 42px rgba(255, 62, 165, 0.45),

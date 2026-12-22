@@ -19,7 +19,7 @@ export const TimetravelCorner: React.FC<{ inBar?: boolean }> = ({ inBar = false 
     aria-label={tr('Open Back to the Future', 'Back to the Future öffnen')}
     title={tr('Back to the Future: only forward – what’s coming, guesses, what if', 'Back to the Future: nur nach vorn – was kommt, Vermutungen, was wäre wenn')}
   >
-    <img src="/bttf-icon.webp" alt="" width={96} height={96} decoding="async" />
+    <img src="/bttf-emblem-metal.webp" alt="" width={256} height={256} decoding="async" />
     <span>Future</span>
     {!timetravelOpened() && <i className="rm-tt-corner-dot" aria-label={tr('new', 'neu')} />}
   </a>

@@ -87,7 +87,7 @@ const CONFIGS: Record<PortalKind, PortalConfig> = {
     embedSrc: timetravelEmbedSrc,
     href: timetravelHref,
     historyKey: 'rmTimetravel',
-    icon: '/bttf-icon.webp',
+    icon: '/bttf-emblem-metal.webp',
     targetYear: new Date().getFullYear() + 30,
     frameBg: '#07040f',
     followsTheme: true,

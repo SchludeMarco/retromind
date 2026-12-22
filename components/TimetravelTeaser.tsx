@@ -11,7 +11,7 @@ import { timetravelLinkProps, timetravelOpened } from '../lib/timetravelLink';
 
 export const TimetravelTeaser: React.FC = () => (
   <a {...timetravelLinkProps()} className="rm-za-teaser no-underline">
-    <img src="/bttf-icon.webp" alt="" width={48} height={48} className="rm-za-teaser-icon" />
+    <img src="/bttf-emblem-metal.webp" alt="" width={48} height={48} className="rm-za-teaser-icon" />
     <span className="rm-za-teaser-text">
       <span className="rm-za-teaser-kicker">
         {!timetravelOpened() && <span className="rm-za-teaser-new">{tr('New', 'Neu')}</span>}
