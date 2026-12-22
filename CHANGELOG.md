@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Back to the Future im Metal-Look** (2026-12-22, PR #478):
+  Jetzt haben alle drei Apps ihr Geschwister-Logo: RetroMind die Uhr, RetroMind
+  Gaming den Joystick und Back to the Future einen Blitz, der durch ein
+  Zeitportal schlägt. In RetroMind siehst du es am Future-Knopf, auf der
+  Future-Seite und beim Zeitsprung, in Back to the Future selbst beim Start
+  und als App-Symbol.
+
 - **Auch RetroMind Gaming bekommt ein Metal-Logo** (2026-12-22, PR #477):
   Die Spielhalle hat jetzt das Geschwister-Logo zu RetroMind: dieselben
   Klingenflügel und derselbe Schriftzug, aber mit Joystick statt Uhr und
