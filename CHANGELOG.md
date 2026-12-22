@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Die Zielzeit zittert mit, und die Abreise sprüht Funken** (2026-12-22, PR #NNN):
+- **Die Zielzeit zittert mit, und die Abreise sprüht Funken** (2026-12-22, PR #482):
   Auf dem Willkommensbildschirm vibriert die Anzeige mit Zielzeit und
   Gegenwart jetzt wie am laufenden Motor. Beim Tipp auf „Ab in die
   Vergangenheit“ sprühen Funken aus dem Knopf und der Anzeige.
