@@ -36,8 +36,10 @@ export const ButtonGrime: React.FC = () => (
  * Oil and sparks. Idling: a drop falls from the start button into the puddle
  * now and then, and a few sparks spit from the pipes or the ignition lock.
  * `blast`: the start tap, a shower of sparks and oil splashing on the glass.
+ * `travel`: "Go back in time", sparks from that button and the time circuits
+ * while the clock pulls everything in (Marco, 2026-12-22).
  */
-export const OilAndSparks: React.FC<{ blast?: boolean }> = ({ blast = false }) => {
+export const OilAndSparks: React.FC<{ blast?: boolean; travel?: boolean }> = ({ blast = false, travel = false }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
@@ -50,12 +52,14 @@ export const OilAndSparks: React.FC<{ blast?: boolean }> = ({ blast = false }) =
     const fit = () => {
       w = canvas.width = canvas.clientWidth;
       h = canvas.height = canvas.clientHeight;
-      const b = document.querySelector('.rm-go-button')?.getBoundingClientRect();
+      const b = document.querySelector(travel ? '.splash-start-row .rm-flux-start' : '.rm-go-button')?.getBoundingClientRect();
       button = b
         ? { left: b.left, bottom: b.bottom, keyX: b.left + 46, keyY: b.top + b.height / 2, width: b.width }
         : { left: w * 0.3, bottom: h * 0.6, keyX: w * 0.35, keyY: h * 0.58, width: w * 0.4 };
     };
     fit();
+    // Measured once, before the pull carries the time circuits away.
+    const circuits = travel ? document.querySelector('.splash-content .rm-tc-mini')?.getBoundingClientRect() : undefined;
     window.addEventListener('resize', fit);
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
     const sparks: Spark[] = [];
@@ -63,7 +67,7 @@ export const OilAndSparks: React.FC<{ blast?: boolean }> = ({ blast = false }) =
       for (let i = 0; i < n; i++) {
         const a = rand(from, to);
         const v = speed * rand(0.25, 1);
-        sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, life: rand(0.35, blast ? 1.2 : 0.8) });
+        sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, life: rand(0.35, blast || travel ? 1.2 : 0.8) });
       }
     };
     const splats: Splat[] = blast
@@ -141,7 +145,22 @@ export const OilAndSparks: React.FC<{ blast?: boolean }> = ({ blast = false }) =
       last = now;
       const t = now - t0;
       ctx.clearRect(0, 0, w, h);
-      if (blast) {
+      if (travel) {
+        // A burst on the tap, then the button keeps grinding out sparks.
+        if (volley < 1) {
+          spray(button.keyX, button.keyY, 46, 950, -Math.PI, 0);
+          volley++;
+        }
+        if (t < 850) {
+          spray(button.left, button.bottom - 8, 3, 700, -Math.PI * 0.95, -Math.PI * 0.5);
+          spray(button.left + button.width, button.bottom - 8, 3, 700, -Math.PI * 0.5, -Math.PI * 0.05);
+          // The time circuits short out at their edges.
+          if (circuits?.width && Math.random() < 0.55) {
+            const right = Math.random() < 0.5;
+            spray(right ? circuits.right : circuits.left, rand(circuits.top, circuits.bottom), 8, 480, right ? -1.3 : -Math.PI, right ? 0.4 : -1.9);
+          }
+        }
+      } else if (blast) {
         // The key grinds in the lock, both backfires spit sparks from the pipes.
         if (t < 520) spray(button.keyX, button.keyY, 5, 620, -Math.PI, 0.3);
         if (volley < 2 && t > [60, 330][volley]) {
@@ -233,5 +252,5 @@ export const OilAndSparks: React.FC<{ blast?: boolean }> = ({ blast = false }) =
       window.removeEventListener('resize', fit);
     };
   }, [blast]);
-  return <canvas ref={ref} aria-hidden="true" className={`rm-exhaust-smoke ${blast ? 'is-blast' : ''}`} />;
+  return <canvas ref={ref} aria-hidden="true" className={`rm-exhaust-smoke ${blast ? 'is-blast' : ''} ${travel ? 'is-travel' : ''}`} />;
 };

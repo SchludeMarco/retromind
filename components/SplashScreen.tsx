@@ -605,6 +605,7 @@ export const SplashScreen: React.FC<{
       {/* Still preloading after the start button (lib/preload.ts): one quiet line. */}
       {!struck && !gate && <PreloadLine />}
       </div>
+      {stage === 'warp' && !reduceMotion && <OilAndSparks travel />}
       {at88 && !reduceMotion && (
         <div aria-hidden="true" className="rm-fire-trails">
           <span />
