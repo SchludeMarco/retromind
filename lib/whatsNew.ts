@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Neues Logo: RetroMind in Metal': {
+    title: 'New logo: RetroMind goes metal',
+    text: 'RetroMind has a new logo: a clock with blade wings and lightning bolts for hands, with the name in chrome and fire below. You see it on the start screen, the home page, at the guests’ door and as the new app icon. The name still lights up yellow when the singer shouts “Retro Mind”. In the Android app, the new icon only appears once you install the new RetroMind.apk.',
+  },
   'Spielhalle: Bilder bleiben am Handy ganz': {
     title: 'Arcade: pictures stay whole on phones',
     text: 'On some phones, parts of the picture stayed black when you entered the arcade: the living room and the time-jump tunnel were still being drawn unseen in the background, and the graphics memory ran out. Now only what you can see is drawn, which helps Back to the Future too. Also, the ARCADE sign is no longer cut off on tall phones, the greeting and hint at the entrance stand on a readable plate of their own, and short notes such as the daily visit use the full width.',

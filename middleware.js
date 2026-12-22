@@ -29,7 +29,7 @@ const OPEN = [
   /^\/gate\.html$/,
   /^\/(datenschutz|privacy|impressum|imprint)\.html$/,
   /^\/legal\.css$/,
-  /^\/retromind-logo-header\.webp$/,
+  /^\/retromind-logo-metal\.webp$/,
   /^\/favicon\.ico$/,
   /^\/robots\.txt$/,
   // Installing as an app: Android fetches the manifest and its icons without

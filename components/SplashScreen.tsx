@@ -474,10 +474,9 @@ export const SplashScreen: React.FC<{
         {/* English in both languages, like the slogan (Marco, 2026-12-18). */}
         <span className="rm-tm-welcome">Welcome to</span>
         <span className={`rm-tm-logo ${nameShouted ? 'is-shouted' : ''}`}>
-          <span className="rm-tm-logo-rim">RetroMind</span>
-          <span aria-hidden="true" className="rm-tm-logo-edge">RetroMind</span>
-          <span aria-hidden="true" className="rm-tm-logo-fill">RetroMind</span>
-          <span aria-hidden="true" className="rm-tm-logo-flash">RetroMind</span>
+          {/* The name alone: the mantel clock below is the clock here. */}
+          <img src="/retromind-wordmark-metal.webp" alt="RetroMind" width={1056} height={296} />
+          <span aria-hidden="true" className="rm-tm-logo-flash" />
         </span>
         <span aria-hidden="true" className="rm-tm-streak" />
       </h1>
@@ -611,10 +610,8 @@ export const SplashScreen: React.FC<{
           {/* RetroMind's own name and slogan, so the gate looks like the app. */}
           <div aria-hidden="true" className="rm-go-brand">
             <span className="rm-tm-title">
-              <span className="rm-tm-logo">
-                <span className="rm-tm-logo-rim">RetroMind</span>
-                <span className="rm-tm-logo-edge">RetroMind</span>
-                <span className="rm-tm-logo-fill">RetroMind</span>
+              <span className="rm-tm-logo is-full">
+                <img src="/retromind-logo-metal.webp" alt="" width={1056} height={680} fetchPriority="high" />
               </span>
             </span>
             <span className="rm-tm-sub">The power of your past</span>

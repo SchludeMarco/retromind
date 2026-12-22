@@ -841,7 +841,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   `MantelClock` `lightning`); zu jedem
   kracht und grollt synthetischer Donner, nah laut, fern leiser und später
   ([`lib/clockSounds.ts`](lib/clockSounds.ts) `playThunder`). „RetroMind“
-  steht schräg in Chrom und Feuer da, mit einer Feuerspur darunter. Darunter
+  steht als Metal-Schriftzug in Chrom und Feuer da, mit einer Feuerspur darunter. Darunter
   zeigen Zeitschaltkreise die Zielzeit (das gewählte Datum, sonst dein
   Geburtstag, sonst der 30.12.1989; antippen zum Ändern) und die Gegenwart. Die Uhr hat ihren eigenen Platz
   zwischen Zeitschaltkreisen und Knopf, ihr Zifferblatt ist auf jedem
@@ -884,12 +884,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Auf Handy und Tablet (und in der Android-App) kommt er ohne Weichzeichner
   und Farbfilter aus und flackert nur durch Verschieben und Ausblenden, damit
   nichts ruckelt; dort blinken auch nur halb so viele Weihnachtslichter.
-- **Kopfbereich mit Logo** – Marcos 8-Bit-Logo mit durchsichtigem Hintergrund
-  und dem Slogan „The power of your past“ als Untertitel. Das Logo ist
-  das Farbigste auf der Seite: kräftige Neonfarben ohne Scanlines oder
-  Schleier darüber, Chrom-Glanz wie poliertes Metall und ab und zu ein
-  Lichtschimmer, der darüberzieht (bei weniger Bewegung nur der ruhige Glanz;
-  [`components/Header.tsx`](components/Header.tsx)).
+- **Kopfbereich mit Logo** – das Metal-Logo: eine Uhr mit Klingenflügeln und
+  Blitzzeigern, darunter „RetroMind“ in Chrom und Feuer, mit dem Slogan „The
+  power of your past“ als Untertitel. Ab und zu zieht ein Lichtschimmer
+  darüber (nicht bei weniger Bewegung;
+  [`components/Header.tsx`](components/Header.tsx)). Die Vektor-Vorlagen für
+  Logo, Schriftzug, Emblem und App-Symbol liegen in
+  [`docs/logo/`](docs/logo/).
 - **Design wählbar** – in den Einstellungen unter „Design & Atmosphäre“:
   - **Retro Warm** (Standard, entworfen mit Google Stitch, Vorlage in
     [`docs/stitch/DESIGN.md`](docs/stitch/DESIGN.md)): Pergament und
