@@ -100,17 +100,33 @@ jobs:
           fi
           keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -m1 'SHA1:'
 
-      - name: RetroMind icon
+      # The metal logo (Marco, 2026-12-22): a real adaptive icon in two layers
+      # (native/icon), so it fills the launcher's shape instead of sitting
+      # small in a white frame, plain PNGs for old phones, and the logo on
+      # dark while the app opens.
+      - name: RetroMind icon and splash
         working-directory: android-app/android/app/src/main/res
         run: |
-          # The legacy PNG icons are used once the adaptive ones are gone.
-          rm -rf mipmap-anydpi-v26
           command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
-          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            dir="mipmap-${pair%%:*}"; size="${pair##*:}"
+          art="$GITHUB_WORKSPACE/android-app/native/icon"
+          for spec in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
+            IFS=: read -r density size layer <<< "$spec"
+            dir="mipmap-$density"
             convert "$GITHUB_WORKSPACE/public/icon-512.png" -resize "${size}x${size}" "$dir/ic_launcher.png"
             cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
+            convert "$art/foreground.png" -resize "${layer}x${layer}" "$dir/ic_launcher_foreground.png"
+            convert "$art/background.png" -resize "${layer}x${layer}" "$dir/ic_launcher_background.png"
           done
+          sed -i 's#@color/ic_launcher_background#@mipmap/ic_launcher_background#' mipmap-anydpi-v26/*.xml
+          grep -q '@mipmap/ic_launcher_background' mipmap-anydpi-v26/ic_launcher.xml
+          for f in drawable*/splash.png; do
+            read -r w h <<< "$(identify -format '%w %h' "$f")"
+            m=$(( w < h ? w : h ))
+            convert -size "${w}x${h}" xc:'#140a0e' \( "$art/splash-logo.png" -resize "$(( m * 7 / 10 ))x" \) \
+              -gravity center -composite -alpha off "PNG24:$f"
+          done
+          sed -i 's#<item name="android:background">@drawable/splash</item>#&\n        <item name="windowSplashScreenBackground">\#140a0e</item>#' values/styles.xml
+          grep -q windowSplashScreenBackground values/styles.xml
 
       - name: Build the APK
         working-directory: android-app/android

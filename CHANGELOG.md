@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Android-App: neues Symbol und neuer Startmoment** (2026-12-22, PR #479):
+  Das App-Symbol mit der Metal-Uhr füllt auf dem Handy jetzt den ganzen Platz
+  aus, statt klein in einem weißen Rahmen zu sitzen, und beim Öffnen ist der
+  Hintergrund gleich dunkel statt weiß. Dafür die neue RetroMind.apk
+  herunterladen und über die alte installieren.
+
 - **Back to the Future im Metal-Look** (2026-12-22, PR #478):
   Jetzt haben alle drei Apps ihr Geschwister-Logo: RetroMind die Uhr, RetroMind
   Gaming den Joystick und Back to the Future einen Blitz, der durch ein

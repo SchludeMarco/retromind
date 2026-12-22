@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Android-App: neues Symbol und neuer Startmoment': {
+    title: 'Android app: new icon and a new opening moment',
+    text: 'The app icon with the metal clock now fills its whole space on the phone instead of sitting small in a white frame, and when the app opens, the background is dark right away instead of white. To get it, download the new RetroMind.apk and install it over the old one.',
+  },
   'Back to the Future im Metal-Look': {
     title: 'Back to the Future goes metal',
     text: 'Now all three apps have matching logos: RetroMind the clock, RetroMind Gaming the joystick, and Back to the Future a lightning bolt striking through a time portal. In RetroMind you see it on the Future button, the Future page and during the time jump; in Back to the Future itself at the start and as the app icon.',
