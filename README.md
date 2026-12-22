@@ -1254,6 +1254,8 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
 
 - **Android-App (`android-app/`):** RetroMind gibt es auch als echte
   Android-App, eine schlanke Capacitor-Hülle um https://retromind.vercel.app.
+  App-Symbol (zwei Ebenen, füllt jede Symbolform) und dunkles Startbild mit dem
+  Metal-Logo kommen aus [`android-app/native/icon/`](android-app/native/icon/).
   Die Inhalte kommen live von Vercel, jede Änderung an der Web-App ist also
   sofort auch in der App. Die GitHub Action
   [`.github/workflows/android.yml`](.github/workflows/android.yml) baut die
