@@ -591,8 +591,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   schon Musik, spielt sie ruhig weiter und der Hit wird nicht eingeblendet
   (die Zeile mit dem Hit steht nur da, solange er wirklich läuft). Ein
   Tipp überspringt die Show. Danach steht über der auftauenden Stube fünf
-  Sekunden lang „Willkommen zurück in deiner Jugend“, wenn man im Zieljahr
-  6 bis 21 war ([`components/YouthGreeting.tsx`](components/YouthGreeting.tsx)). Beim Einrasten der Tafel sagt nach einem kurzen Synth-Sog
+  Sekunden lang ein Gruß in einzeln hüpfenden Buchstaben, je nach Alter am
+  Reiseziel: 0–12 bunt „… in deiner Kindheit!“, 13–21 blau „… in deiner
+  Jugend!“, sonst hell „Willkommen zurück!“ ([`components/YouthGreeting.tsx`](components/YouthGreeting.tsx)). Beim Einrasten der Tafel sagt nach einem kurzen Synth-Sog
   eine **klare Männerstimme mit einem Hauch Roboter** „Welcome back“, in beiden Sprachen auf Englisch (aufgenommener Clip aus
   einem freien Sprachmodell, [`public/audio/voice/`](public/audio/voice/README.md));
   währenddessen tritt die Musik kurz zurück (Premium wird leiser, der

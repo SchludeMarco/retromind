@@ -29,7 +29,7 @@ import { MusicMini } from './components/MusicMini';
 import { openMusicDock } from './components/MusicDock';
 import { YearWelcome } from './components/YearWelcome';
 import { ArrivalShow } from './components/ArrivalShow';
-import { YouthGreeting, isYouthYear } from './components/YouthGreeting';
+import { YouthGreeting, lifeStage, type LifeStage } from './components/YouthGreeting';
 import { TimeWarp } from './components/TimeWarp';
 import { startThaw } from './lib/thaw';
 import { setRoomEra } from './lib/roomEra';
@@ -157,8 +157,8 @@ const App: React.FC = () => {
   const spotify = useSpotifyBackground(currentAudioDecade, !showSplash && greetingDone, childhoodMusic ? birthYear : travelYear - 12, decadeOverXmas);
   const [travel, setTravel] = useState(0);
   const [arrivalShow, setArrivalShow] = useState(false);
-  // "Welcome back to your youth" is due as soon as the Stube is in view.
-  const [youthGreeting, setYouthGreeting] = useState(false);
+  // The greeting for the age you were then, due as soon as the Stube is in view.
+  const [youthGreeting, setYouthGreeting] = useState<LifeStage | null>(null);
   // The start's show already began in the welcome screen's light.
   const launchedShowRef = useRef(false);
   const muted = useMuted();
@@ -718,7 +718,7 @@ const App: React.FC = () => {
     if (showSpeaksRef.current && !atStart) return;
     if (!atStart && !travelYear) return;
     // Without motion there is no show whose end brings the greeting.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setYouthGreeting(isYouthYear(travelYear, birthYear));
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setYouthGreeting(lifeStage(destinationDate, user.birthDate));
     // The start gets its show (components/ArrivalShow), which speaks at its
     // lock-in; without motion, the voice alone.
     if (atStart && birthYear && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1047,7 +1047,7 @@ const App: React.FC = () => {
           onDone={() => {
             showSpeaksRef.current = false;
             setArrivalShow(false);
-            setYouthGreeting(isYouthYear(travelYear, birthYear));
+            setYouthGreeting(lifeStage(destinationDate, user.birthDate));
           }}
           memories={memories}
           onMusic={handleFanfare}
@@ -1055,7 +1055,7 @@ const App: React.FC = () => {
         />
       )}
       {youthGreeting && verified && !showSplash && !arrivalShow && !warping && !interviewOpen && phase === 'intro' && (
-        <YouthGreeting onDone={() => setYouthGreeting(false)} />
+        <YouthGreeting stage={youthGreeting} onDone={() => setYouthGreeting(null)} />
       )}
       {toast && (
         <div className="rm-fixed fixed top-16 left-1/2 -translate-x-1/2 z-[95] bg-retro-ink text-white px-5 py-2 font-bold text-sm shadow-lg animate-fadeIn">
