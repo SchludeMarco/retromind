@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Back to the Future: Live-Nachrichten im Video** (2026-12-22, PR #480):
+  „Sendung starten“ im Bereich „Jetzt“ zeigt jetzt echte Livestreams von
+  Nachrichtensendern, mit Senderwahl und großem Bild. Die Musik macht solange
+  Pause und kommt danach von selbst zurück.
+
 - **Android-App: neues Symbol und neuer Startmoment** (2026-12-22, PR #479):
   Das App-Symbol mit der Metal-Uhr füllt auf dem Handy jetzt den ganzen Platz
   aus, statt klein in einem weißen Rahmen zu sitzen, und beim Öffnen ist der

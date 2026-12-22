@@ -619,6 +619,7 @@ export const TimetravelPortal: React.FC<{
       // The frame stays loaded but hidden: its sound (Gaming's hall music on
       // the same Spotify account) must stop, or it fights RetroMind's music.
       post({ type: 'rm-tt:hidden' });
+      if (kind === 'future') holdMusic(false);
       if (kind === 'future') fadeFutureJump(0.4);
       duckMusic((calm ? CALM_CLOSE_MS : CLOSE_MS) + DUCK_TAIL_MS);
       if (calm) chargeSound(true, CALM_CLOSE_MS / 1000);
@@ -763,6 +764,9 @@ export const TimetravelPortal: React.FC<{
         setFailed(false);
       } else if (type === 'rm-tt:close') {
         requestClose();
+      } else if (type === 'rm-tt:music') {
+        // Live video in Back to the Future: the music makes room meanwhile.
+        if (kind === 'future' && (phaseRef.current === 'open' || !e.data.hold)) holdMusic(!!e.data.hold);
       } else if (type === 'rm-tt:expired') {
         // The guest token ran out (12 h): a fresh pass, behind the tunnel if it is open.
         if (phaseRef.current === 'open') {
@@ -905,7 +909,7 @@ export const TimetravelPortal: React.FC<{
           style={{ background: frameBg }}
           tabIndex={shown ? 0 : -1}
           onLoad={onFrameLoad}
-          allow="clipboard-write; autoplay"
+          allow="clipboard-write; autoplay; encrypted-media; picture-in-picture"
         />
       )}
       {/* The music bar at the bottom edge, as in RetroMind: the app ends above
