@@ -29,6 +29,7 @@ import { MusicMini } from './components/MusicMini';
 import { openMusicDock } from './components/MusicDock';
 import { YearWelcome } from './components/YearWelcome';
 import { ArrivalShow } from './components/ArrivalShow';
+import { YouthGreeting, isYouthYear } from './components/YouthGreeting';
 import { TimeWarp } from './components/TimeWarp';
 import { startThaw } from './lib/thaw';
 import { setRoomEra } from './lib/roomEra';
@@ -156,6 +157,8 @@ const App: React.FC = () => {
   const spotify = useSpotifyBackground(currentAudioDecade, !showSplash && greetingDone, childhoodMusic ? birthYear : travelYear - 12, decadeOverXmas);
   const [travel, setTravel] = useState(0);
   const [arrivalShow, setArrivalShow] = useState(false);
+  // "Welcome back to your youth" is due as soon as the Stube is in view.
+  const [youthGreeting, setYouthGreeting] = useState(false);
   // The start's show already began in the welcome screen's light.
   const launchedShowRef = useRef(false);
   const muted = useMuted();
@@ -714,6 +717,8 @@ const App: React.FC = () => {
     // The show of a new destination speaks itself at its lock-in.
     if (showSpeaksRef.current && !atStart) return;
     if (!atStart && !travelYear) return;
+    // Without motion there is no show whose end brings the greeting.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setYouthGreeting(isYouthYear(travelYear, birthYear));
     // The start gets its show (components/ArrivalShow), which speaks at its
     // lock-in; without motion, the voice alone.
     if (atStart && birthYear && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1039,11 +1044,18 @@ const App: React.FC = () => {
           }}
           // After the show the Stube is frozen for a moment and thaws (lib/thaw).
           onFade={startThaw}
-          onDone={() => { showSpeaksRef.current = false; setArrivalShow(false); }}
+          onDone={() => {
+            showSpeaksRef.current = false;
+            setArrivalShow(false);
+            setYouthGreeting(isYouthYear(travelYear, birthYear));
+          }}
           memories={memories}
           onMusic={handleFanfare}
           musicPlaying={spotify.isPlaying || !greetingDone}
         />
+      )}
+      {youthGreeting && verified && !showSplash && !arrivalShow && !warping && !interviewOpen && phase === 'intro' && (
+        <YouthGreeting onDone={() => setYouthGreeting(false)} />
       )}
       {toast && (
         <div className="rm-fixed fixed top-16 left-1/2 -translate-x-1/2 z-[95] bg-retro-ink text-white px-5 py-2 font-bold text-sm shadow-lg animate-fadeIn">

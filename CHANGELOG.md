@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Willkommen zurück in deiner Jugend** (2026-12-22, PR #488):
+  Nach der Zeitreise begrüßt dich die Stube jetzt groß und leuchtend mit
+  „Willkommen zurück in deiner Jugend“, während das Eis taut. Der Gruß
+  verschwindet nach fünf Sekunden von selbst. Er kommt bei Reisen in die
+  Jahre, in denen du 6 bis 21 warst.
+
 - **Zielzeit: heute, als du 16 warst** (2026-12-22, PR #487):
   Die Zeitmaschine stellt sich jetzt jeden Tag von selbst auf das Datum von
   heute in dem Jahr, in dem du 16 warst, statt auf deinen Geburtstag. Stube,

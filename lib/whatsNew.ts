@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Willkommen zurück in deiner Jugend': {
+    title: 'Welcome back to your youth',
+    text: 'After the time travel the living room now greets you in big glowing letters with “Welcome back to your youth” while the ice thaws. The greeting goes away by itself after five seconds. It appears on journeys to the years when you were 6 to 21.',
+  },
   'Zielzeit: heute, als du 16 warst': {
     title: 'Destination: today, when you were 16',
     text: 'Every day the time machine now sets itself to today’s date in the year you were 16, instead of your birthday. The living room, the music and the arrival follow it. You can still pick any other date; it then holds until the end of the day.',
