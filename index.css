@@ -1823,10 +1823,11 @@ html[data-theme="nachtschicht"] .splash-start:active {
   .rm-go-button, .rm-go-button.is-turning, .rm-go-button.is-turning .rm-go-key,
   .rm-go-brand .rm-tm-title, .rm-go-brand .rm-tm-sub, .rm-go-button .rm-flux-label { animation: none; }
 }
-/* Still warming up (lib/preload.ts): the key waits, without the call. */
+/* Still loading (lib/preload.ts): greyed out and not pressable until everything is there. */
 /* The button keeps its pulse while warming up, so it never falls out of step
    with the name above it (Marco, 2026-12-21: "soll synchron sein"). */
-.rm-go-button.is-warming { opacity: 0.75; }
+.rm-go-button.is-warming { opacity: 0.55; filter: grayscale(0.85); cursor: not-allowed; }
+.rm-go-button.is-warming:active { transform: none; }
 .rm-go-button.is-warming .rm-go-key { animation: rmGoWarm 1.2s ease-in-out infinite; }
 @keyframes rmGoWarm { 50% { transform: rotate(-45deg) scale(0.88); opacity: 0.6; } }
 /* Sound off and vibration off, bottom right of the start screen (Marco, 2026-12-21). */

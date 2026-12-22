@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Starten erst, wenn alles geladen ist** (2026-12-22, PR #474):
+  Der Start-Knopf bleibt jetzt grau und lässt sich nicht drücken („Lädt
+  noch …“), bis RetroMind, RetroMind Gaming und Back to the Future fertig
+  geladen sind. Wie weit es ist, zeigen die Balken darunter. Nur wenn das
+  Laden 30 Sekunden lang gar nicht vorankommt, etwa ohne Internet, kannst du
+  trotzdem starten.
+
 - **„Bling“ beim Vorladen** (2026-12-22, PR #473):
   Ist ein Teil fertig vorgeladen, kommt jetzt zum kleinen Hinweis ein kurzes
   „Bling“. Sind alle drei fertig (RetroMind, RetroMind Gaming, Back to the

@@ -13,7 +13,7 @@ import { TravelDatePicker } from './TravelDatePicker';
 import { setFullSongsWanted, useFullSongsCheck, useFullSongsWanted } from '../lib/fullSongs';
 import { openSpotifyApp } from '../lib/spotifyConnect';
 import { beginSpotifyLogin } from '../lib/spotifyAuth';
-import { holdPreload, usePreload } from '../lib/preload';
+import { holdPreload, preloadFinished, usePreload } from '../lib/preload';
 import { PreloadLine, PreloadStatus } from './PreloadStatus';
 import { useVibrationOff, setVibrationOff, vibrate } from '../lib/haptics';
 
@@ -32,9 +32,10 @@ const CALM_WARP_MS = 500;
 const HEARD_NOTE_MS = 6000;
 // The speed the time machine needs, reached as the warp swallows everything.
 const TIME_SPEED = 88;
-// The start button waits for the start's sounds (lib/preload.ts) at most
-// this long; then it lets you start anyway and they load as they play.
-const WARM_UP_MAX_MS = 6000;
+// The start button waits until everything is preloaded (lib/preload.ts). Only
+// if the loading makes no progress at all for this long (a dead connection)
+// does it let you start anyway, so nobody is locked out.
+const PRELOAD_STUCK_MS = 30_000;
 // The engine and the jingle after the key: the preloading pauses meanwhile.
 const IGNITION_HOLD_MS = 3000;
 
@@ -322,16 +323,25 @@ export const SplashScreen: React.FC<{
   // The key on it simply turns with the tap (Marco, 2026-12-19: "Schlüssel
   // sollte sich einfach umdrehen"), then the screen opens.
   const [keyTurning, setKeyTurning] = useState(false);
-  // The key turns once the start's sounds are ready (or after a short wait),
-  // so the engine and the jingle don't load while they should already play.
+  // The key turns only once everything is loaded: RetroMind, Gaming and Back
+  // to the Future (Marco, 2026-12-22: "Der Starten-Button sollte … erst
+  // verfügbar bzw. drückbar sein, wenn alles geladen ist").
   const preload = usePreload();
-  const [waitedLong, setWaitedLong] = useState(false);
+  const [stuck, setStuck] = useState(false);
+  const loaded = preloadFinished(preload);
   useEffect(() => {
-    if (!gate) return;
-    const t = window.setTimeout(() => setWaitedLong(true), WARM_UP_MAX_MS);
-    return () => window.clearTimeout(t);
-  }, [gate]);
-  const keyReady = preload.coreReady || waitedLong;
+    if (!gate || loaded) return;
+    // Each step forward (a new `preload`) starts the wait anew; in the
+    // background the loading rests, so that time doesn't count.
+    let still = 0;
+    const t = window.setInterval(() => {
+      if (document.hidden) return;
+      still += 1000;
+      if (still >= PRELOAD_STUCK_MS) setStuck(true);
+    }, 1000);
+    return () => window.clearInterval(t);
+  }, [gate, loaded, preload]);
+  const keyReady = loaded || stuck;
   const [beat, setBeat] = useState(0);
   const wasWaiting = useRef(false);
   const heardRef = useRef(false);
@@ -628,7 +638,7 @@ export const SplashScreen: React.FC<{
             autoFocus
           >
             <span aria-hidden="true" className="rm-go-key">🔑</span>
-            <span className="rm-flux-label">{keyReady ? tr('Start', 'Starten') : tr('Warming up …', 'Wärmt auf …')}</span>
+            <span className="rm-flux-label">{keyReady ? tr('Start', 'Starten') : tr('Loading …', 'Lädt noch …')}</span>
           </button>
           <PreloadStatus />
           {/* Sound and vibration, switched off and on at once (Marco,

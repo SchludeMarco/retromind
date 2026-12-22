@@ -38,8 +38,6 @@ export type PreloadGroup = {
 };
 export type PreloadState = {
   started: boolean;
-  /** The start's sounds are decoded: the key may start the engine and the jingle. */
-  coreReady: boolean;
   groups: Record<PreloadGroupId, PreloadGroup>;
 };
 
@@ -47,12 +45,11 @@ export type PreloadState = {
 const SOUNDS = [ENGINE_URL, INTRO_URL, POWER_URL, '/audio/retromind-powerup.mp3', '/audio/future-time-loop.mp3'];
 const PARALLEL = 2;
 const BREATH_MS = 40;
-/** Back to the Future's page has this long to say hello, else it is left out. */
-const FUTURE_HELLO_MS = 20_000;
+/** Back to the Future's page may stay silent this long (at first, or between two reports), else it is left out. */
+const FUTURE_SILENCE_MS = 20_000;
 
 let state: PreloadState = {
   started: false,
-  coreReady: false,
   groups: {
     retromind: { done: 0, total: 0, state: 'waiting' },
     gaming: { done: 0, total: 0, state: 'waiting' },
@@ -67,6 +64,11 @@ function set(next: Partial<PreloadState>) {
 }
 function setGroup(id: PreloadGroupId, next: Partial<PreloadGroup>) {
   set({ groups: { ...state.groups, [id]: { ...state.groups[id], ...next } } });
+}
+
+/** Everything is loaded (or left out): the start button may be pressed. */
+export function preloadFinished(p: PreloadState): boolean {
+  return p.started && Object.values(p.groups).every((g) => g.state === 'done' || g.state === 'skipped');
 }
 
 /** The progress, for the start screen. */
@@ -186,6 +188,7 @@ function loadFuture(): Promise<void> {
       if (e.origin !== TIMETRAVEL_ORIGIN || e.source !== frame.contentWindow) return;
       const d = e.data;
       if (!d || d.type !== 'bttf-preload') return;
+      listen();
       if (!heard) {
         heard = true;
         control();
@@ -197,7 +200,13 @@ function loadFuture(): Promise<void> {
         finish('done');
       } else setGroup('future', { total, done, state: 'loading' });
     };
-    const timeout = window.setTimeout(() => finish(heard ? 'done' : 'skipped'), FUTURE_HELLO_MS);
+    // Every report starts the wait anew, so a slow phone gets the time it needs.
+    let timeout = 0;
+    const listen = () => {
+      window.clearTimeout(timeout);
+      timeout = window.setTimeout(() => (held() ? listen() : finish('skipped')), FUTURE_SILENCE_MS);
+    };
+    listen();
     window.addEventListener('message', onMessage);
     holdListeners.add(control);
     setGroup('future', { state: 'loading' });
@@ -224,7 +233,6 @@ export function startPreload() {
   document.addEventListener('visibilitychange', () => holdListeners.forEach((fn) => fn()));
   void (async () => {
     await loadSounds();
-    set({ coreReady: true });
     await fetchAll('retromind', mainFiles, SOUNDS.length);
     setGroup('retromind', { state: 'done' });
     if (state.groups.gaming.state === 'waiting') {

@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Starten erst, wenn alles geladen ist': {
+    title: 'Start only once everything is loaded',
+    text: 'The start button now stays gray and cannot be pressed ("Loading …") until RetroMind, RetroMind Gaming and Back to the Future have finished loading. The bars below show how far it is. Only if the loading makes no progress at all for 30 seconds, for example without internet, can you start anyway.',
+  },
   '„Bling“ beim Vorladen': {
     title: 'A "bling" while preloading',
     text: 'When a part has finished preloading, a short "bling" now comes with the little note. Once all three are done (RetroMind, RetroMind Gaming, Back to the Future), a bigger confirmation sound plays. With sound off it stays quiet; before the first tap on the start button the phone does not allow any sound yet.',
