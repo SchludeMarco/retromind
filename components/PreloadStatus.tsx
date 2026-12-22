@@ -1,6 +1,7 @@
 import React from 'react';
 import { tr } from '../lib/i18n';
 import { usePreload, type PreloadGroup, type PreloadGroupId } from '../lib/preload';
+import { playPreloadAllDone, playPreloadBling } from '../lib/preloadSounds';
 
 // How far the preloading is (lib/preload.ts), shown when the app starts
 // (Marco, 2026-12-20: "eine Anzeige des preload status beim Start der app").
@@ -76,14 +77,26 @@ export const PreloadLine: React.FC = () => {
 export const PreloadToast: React.FC = () => {
   const p = usePreload();
   const seen = React.useRef<Record<PreloadGroupId, boolean>>({ retromind: false, gaming: false, future: false });
+  const allDone = React.useRef(false);
   const [queue, setQueue] = React.useState<PreloadGroupId[]>([]);
   const [leaving, setLeaving] = React.useState(false);
 
   React.useEffect(() => {
     const fresh = ORDER.filter((id) => p.groups[id].state === 'done' && !seen.current[id]);
-    if (!fresh.length) return;
-    fresh.forEach((id) => (seen.current[id] = true));
-    setQueue((q) => [...q, ...fresh]);
+    if (fresh.length) {
+      fresh.forEach((id) => (seen.current[id] = true));
+      setQueue((q) => [...q, ...fresh]);
+      // A "bling" per finished part (Marco, 2026-12-22).
+      playPreloadBling();
+    }
+    // Once all three are through (one left out counts too), the bigger
+    // confirmation follows.
+    if (!p.started) return;
+    const allThrough = ORDER.every((id) => p.groups[id].state === 'done' || p.groups[id].state === 'skipped');
+    if (allThrough && !allDone.current) {
+      allDone.current = true;
+      window.setTimeout(playPreloadAllDone, fresh.length ? 700 : 0);
+    }
   }, [p]);
 
   const current = queue[0];
