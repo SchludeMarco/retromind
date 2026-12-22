@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { tr } from '../lib/i18n';
+import type { LifeStage } from '../lib/lifeStage';
 
 // Back from the time machine and standing in the Stube: a big greeting over
 // the thawing room that fits how old you were then (Marco, 2026-12-22): 0-12
@@ -7,19 +8,6 @@ import { tr } from '../lib/i18n';
 // in blues, any other time simply "Welcome back!" in light tones. Each letter
 // bobs up and down on its own. It never takes a tap and goes away by itself.
 const SHOW_MS = 5000;
-
-export type LifeStage = 'childhood' | 'youth' | 'later';
-
-/** Which greeting a journey gets: your age on the destination's day (both "YYYY-MM-DD"). */
-export function lifeStage(destination: string, birthDate: string): LifeStage {
-  const [y, m, d] = destination.split('-').map(Number);
-  const [by, bm, bd] = birthDate.split('-').map(Number);
-  const age = y - by - (m < bm || (m === bm && d < bd) ? 1 : 0);
-  if (age >= 0 && age <= 12) return 'childhood';
-  if (age >= 13 && age <= 21) return 'youth';
-  // From 22 on, and before you were born.
-  return 'later';
-}
 
 const COLORS: Record<LifeStage, string[]> = {
   childhood: ['#ff5a5f', '#ffa62b', '#ffe14d', '#6be36b', '#4cc9ff', '#b98cff', '#ff7ac8'],

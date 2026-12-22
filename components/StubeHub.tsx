@@ -5,6 +5,7 @@ import { playPop, playTap } from '../lib/uiSounds';
 import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../lib/daylight';
 import { useWindowWeather } from '../lib/weather';
 import { setStubeRoom, useStubeRoom, type StubeRoomId } from '../lib/stubeRoom';
+import { stubeTints, useStubeTime, type StubeTints } from '../lib/stubeStyle';
 import { StubeWind, type WindRoom } from './StubeWind';
 import './stubeHub.css';
 
@@ -85,6 +86,8 @@ interface Room {
   notes: Rect;
   /** The lava lamp of the 90s room glows and bubbles. */
   lava?: Rect;
+  /** Cut-outs of what changes colour with the time (scripts/stube-colors.py). */
+  tints: Partial<Record<keyof StubeTints, string>>;
   /** What the wind from the tilted window moves. */
   wind: WindRoom;
 }
@@ -99,7 +102,7 @@ const shotsIn = (dir: string): Record<RoomShot, string> => ({
 const ROOMS: Record<StubeRoomId, Room> = {
   // The early-80s living room (Marco, 2026-12-20).
   wohnzimmer80: {
-    name: tr("80s living room", 'Wohnzimmer 80er'),
+    name: tr('Living room', 'Wohnzimmer'),
     icon: '🛋️',
     src: shotsIn('/stube'),
     lamp: shotsIn('/stube/lampe'),
@@ -114,6 +117,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
     glass: [770, 395, 172, 278],
     screen: [378, 720, 166, 142],
     notes: [800, 640, 160, 110],
+    tints: { wall: '/stube/tapete.webp', curtain: '/stube/vorhang.webp', seat: '/stube/sessel.webp' },
     wind: {
       map: '/stube/wind.webp',
       lace: [700, 772, 1011, 942],
@@ -123,7 +127,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
   // A 90s teenager's room with the usual mess (Marco, 2026-12-21, photos
   // made with ChatGPT from the living room, so everything stays in place).
   jugendzimmer90: {
-    name: tr("90s teen room", 'Jugendzimmer 90er'),
+    name: tr('Teen room', 'Jugendzimmer'),
     icon: '🛏️',
     src: shotsIn('/stube/90er'),
     lamp: shotsIn('/stube/90er/lampe'),
@@ -138,6 +142,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
     glass: [768, 398, 178, 292],
     screen: [370, 728, 126, 110],
     notes: [780, 625, 170, 110],
+    tints: { wall: '/stube/90er/tapete.webp' },
     lava: [262, 720, 90, 170],
     wind: {
       map: '/stube/90er/wind.webp',
@@ -236,6 +241,7 @@ export const StubeHub: React.FC<{
   const roomId = useStubeRoom();
   const room = ROOMS[roomId];
   const SHOT_SRC = room.src;
+  const tints = stubeTints(useStubeTime());
   const weather = useWindowWeather();
   const [open, setOpen] = useState<{ id: StubeArea; origin: string } | null>(null);
   const roomRef = useRef<HTMLDivElement>(null);
@@ -382,6 +388,13 @@ export const StubeHub: React.FC<{
           </div>
           {/* Wind from the tilted window, its strength changing at random. */}
           <StubeWind key={roomId} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} />
+          {/* Wallpaper, curtains and armchairs in the colours of the time. */}
+          {(Object.keys(room.tints) as (keyof StubeTints)[]).map((k) =>
+            tints[k] ? (
+              <div key={`${roomId}-${k}`} className={`rm-stube-tint is-${k}`} aria-hidden="true"
+                style={{ backgroundColor: tints[k]!, WebkitMaskImage: `url(${room.tints[k]})`, maskImage: `url(${room.tints[k]})` }} />
+            ) : null
+          )}
           <div ref={lampRef} className="rm-stube-lamp" style={pct(...LAMP_BOX)} aria-hidden="true">
             <div className={`rm-stube-lamp-swing${swing ? ` is-swing-${swing % 2 ? 'a' : 'b'}` : ''}`}>
               {shotsShown.map((s) => (

@@ -88,7 +88,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   (Klamotten auf dem Boden, Pizzakarton, Konsole mit Kabelsalat,
   durchsichtiges Telefon, Kompaktanlage, Poster, Leuchtsterne an der Decke,
   Freundebuch auf dem Sitzsack). Alle Bereiche, Lichtstimmungen und Effekte
-  gibt es dort genauso, dazu glüht die Lavalampe. Die Wahl merkt sich das Gerät.
+  gibt es dort genauso, dazu glüht die Lavalampe.
+  Welches Zimmer man sieht, entscheidet das Alter am Reiseziel: 13–21 das
+  unordentliche Jugendzimmer, sonst das aufgeräumte Wohnzimmer; von Hand
+  gewählt gilt es bis zum nächsten Ziel. Tapete, Vorhänge und Sessel tragen
+  die Farben von Jahrzehnt und Alter ([`lib/stubeStyle.ts`](lib/stubeStyle.ts));
+  die Flächen schneidet [`scripts/stube-colors.py`](scripts/stube-colors.py)
+  aus den Fotos aus.
   Ein Tipp auf die Deckenlampe stellt die Tageszeit von Hand um: Morgen, Tag,
   Abend, Nacht und wieder „Auto“ (echte Sonne). Das Schild an der Lampe zeigt,
   was gerade gewählt ist, darunter führt „zurück zum echten Tageslicht“

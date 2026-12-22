@@ -29,7 +29,9 @@ import { MusicMini } from './components/MusicMini';
 import { openMusicDock } from './components/MusicDock';
 import { YearWelcome } from './components/YearWelcome';
 import { ArrivalShow } from './components/ArrivalShow';
-import { YouthGreeting, lifeStage, type LifeStage } from './components/YouthGreeting';
+import { YouthGreeting } from './components/YouthGreeting';
+import { lifeStage, type LifeStage } from './lib/lifeStage';
+import { setStubeTime } from './lib/stubeStyle';
 import { TimeWarp } from './components/TimeWarp';
 import { startThaw } from './lib/thaw';
 import { setRoomEra } from './lib/roomEra';
@@ -692,6 +694,11 @@ const App: React.FC = () => {
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [destinationDate, verified]);
+  // Room and colours of the Stube follow the destination, but only once its
+  // journey has begun (dateSeenRef), so they change behind the time machine.
+  useEffect(() => {
+    if (verified && dateSeenRef.current === destinationDate) setStubeTime(destinationDate, user.birthDate);
+  }, [destinationDate, user.birthDate, verified, showSplash, warping, travel]);
   // A building block of "Wie war's damals?" is a destination: the time machine
   // goes there right away (no settling time like typing a date), on the
   // birthday's day of that year. False if it is already there.

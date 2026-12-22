@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Stube passt zu deinem Alter und zum Jahr': {
+    title: 'The living room fits your age and the year',
+    text: 'If you were 13 to 21 at your destination, you arrive in the messy teen room, otherwise in the tidy living room. Wallpaper, curtains and armchairs wear the colors of the decade: cheerful in childhood, bold in your youth, later the way living rooms looked back then. You can still switch the room yourself; that holds until the next destination.',
+  },
   'Willkommen zurück in deiner Kindheit oder Jugend': {
     title: 'Welcome back to your childhood or youth',
     text: 'After the time travel the living room now greets you in big letters while the ice thaws, to match your age at the destination: from 0 to 12 in many colors with “Welcome back to your childhood!”, from 13 to 21 in blues with “Welcome back to your youth!”, otherwise in light tones with “Welcome back!”. Each letter bobs up and down on its own. The greeting goes away by itself after five seconds.',
