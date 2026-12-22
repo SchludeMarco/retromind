@@ -239,6 +239,10 @@ gebaut oder ausgeliefert.
   ausgeschnittene Lampe als eigenes Bild (`public/stube/lampe/`), damit sie
   beim Antippen schwingen kann (Marco: „Die Lampe sollte sich bewegen wenn
   man sie antippt“).
+- `stube-fenster-zu/`: die Fotos der Stube (ohne Lampe, Wohnzimmer 80er und
+  `90er/` Jugendzimmer) mit geschlossenem Fenster (2026-12-22). Die App nutzt
+  jetzt daraus erzeugte Fotos mit gekipptem Fenster, durch das der Wind weht
+  (`scripts/stube-window.py`; Marco: „Die Stube ist einfach ein Standbild“).
 - `AlbumMemories-erinnerungen-reiter.tsx.txt`: der frühere Reiter
   „Erinnerungen“ der unteren Leiste im Fotoalbum, ein Polaroid-Buch mit allem
   Erzählten nach Jahrzehnten (entfernt am 2026-12-21: die Leiste zeigt jetzt

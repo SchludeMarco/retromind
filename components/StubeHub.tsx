@@ -5,6 +5,7 @@ import { playPop, playTap } from '../lib/uiSounds';
 import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../lib/daylight';
 import { useWindowWeather } from '../lib/weather';
 import { setStubeRoom, useStubeRoom, type StubeRoomId } from '../lib/stubeRoom';
+import { StubeWind, type WindRoom } from './StubeWind';
 import './stubeHub.css';
 
 // The Stube as the start page (Marco, 2026-12-20, from the design canvas
@@ -84,6 +85,8 @@ interface Room {
   notes: Rect;
   /** The lava lamp of the 90s room glows and bubbles. */
   lava?: Rect;
+  /** What the wind from the tilted window moves. */
+  wind: WindRoom;
 }
 
 const shotsIn = (dir: string): Record<RoomShot, string> => ({
@@ -111,6 +114,11 @@ const ROOMS: Record<StubeRoomId, Room> = {
     glass: [770, 395, 172, 278],
     screen: [378, 720, 166, 142],
     notes: [800, 640, 160, 110],
+    wind: {
+      map: '/stube/wind.webp',
+      lace: [700, 772, 1011, 942],
+      spots: [[605, 300, 419, 430], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [265, 770, 110, 90], [585, 730, 180, 150], [770, 875, 254, 215]],
+    },
   },
   // A 90s teenager's room with the usual mess (Marco, 2026-12-21, photos
   // made with ChatGPT from the living room, so everything stays in place).
@@ -131,6 +139,11 @@ const ROOMS: Record<StubeRoomId, Room> = {
     screen: [370, 728, 126, 110],
     notes: [780, 625, 170, 110],
     lava: [262, 720, 90, 170],
+    wind: {
+      map: '/stube/90er/wind.webp',
+      lace: [716, 768, 975, 945],
+      spots: [[615, 300, 409, 420], [90, 440, 195, 65], [0, 505, 285, 310], [0, 875, 105, 170], [543, 730, 180, 135], [755, 855, 220, 175]],
+    },
   },
 };
 
@@ -226,6 +239,8 @@ export const StubeHub: React.FC<{
   const weather = useWindowWeather();
   const [open, setOpen] = useState<{ id: StubeArea; origin: string } | null>(null);
   const roomRef = useRef<HTMLDivElement>(null);
+  const photosRef = useRef<HTMLDivElement>(null);
+  const lampRef = useRef<HTMLDivElement>(null);
   const openRef = useRef(open);
   openRef.current = open;
   useLookAround(roomRef);
@@ -356,16 +371,18 @@ export const StubeHub: React.FC<{
       <div ref={roomRef} className={`rm-stube-room is-${phase}`}>
         <div className="rm-stube-scene">
           <div className="rm-stube-breath">
-          <div className="rm-stube-photos">
+          <div ref={photosRef} className="rm-stube-photos">
           {shotsShown.map((s) => (
-            <img key={`${roomId}-${s}`} src={SHOT_SRC[s]} alt="" aria-hidden="true" className="rm-stube-photo" decoding="async"
+            <img key={`${roomId}-${s}`} src={SHOT_SRC[s]} data-shot={s} alt="" aria-hidden="true" className="rm-stube-photo" decoding="async"
               // @ts-expect-error fetchpriority is a valid attribute, not yet typed in this React version
               fetchpriority={s === shots.from ? 'high' : 'low'}
               style={shotStyle(s)}
             />
           ))}
           </div>
-          <div className="rm-stube-lamp" style={pct(...LAMP_BOX)} aria-hidden="true">
+          {/* Wind from the tilted window, its strength changing at random. */}
+          <StubeWind key={roomId} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} />
+          <div ref={lampRef} className="rm-stube-lamp" style={pct(...LAMP_BOX)} aria-hidden="true">
             <div className={`rm-stube-lamp-swing${swing ? ` is-swing-${swing % 2 ? 'a' : 'b'}` : ''}`}>
               {shotsShown.map((s) => (
                 <img key={`${roomId}-${s}`} src={room.lamp[s]} alt="" className="rm-stube-photo" decoding="async" style={shotStyle(s)} />

@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Wind in der Stube** (2026-12-22, PR #485):
+  Die Stube ist kein Standbild mehr: Das Fenster ist jetzt gekippt, und der
+  Wind bauscht die Spitzengardinen, bewegt Vorhänge, Pflanzen und den
+  Kalender und lässt die Deckenlampe leicht schwingen. Wie stark er weht,
+  wechselt zufällig, von fast windstill bis zur kräftigen Böe. Das gilt für
+  das Wohnzimmer der 80er und das Jugendzimmer der 90er.
+
 - **„Ist bereit“ verdeckt nichts mehr** (2026-12-22, PR #484):
   Auf dem Startbildschirm erscheinen die Hinweise jetzt zwischen dem
   Start-Knopf und der Ladeanzeige. Auf kleinen Handys verdecken auch die
