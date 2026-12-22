@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Neues Logo: RetroMind in Metal** (2026-12-22, PR #476):
+  RetroMind hat ein neues Logo: eine Uhr mit Klingenflügeln und Blitzen als
+  Zeigern, darunter der Name in Chrom und Feuer. Du siehst es auf dem
+  Startbildschirm, der Startseite, an der Tür für Gäste und als neues
+  App-Symbol. Beim Ruf „Retro Mind“ leuchtet der Name weiter gelb auf. In der
+  Android-App erscheint das neue Symbol erst, wenn du die neue RetroMind.apk
+  installierst.
+
 - **Spielhalle: Bilder bleiben am Handy ganz** (2026-12-22, PR #475):
   Beim Betreten der Spielhalle blieben auf manchen Handys Teile des Bildes
   schwarz, weil im Hintergrund unsichtbar noch die Stube und der

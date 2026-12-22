@@ -254,3 +254,7 @@ gebaut oder ausgeliefert.
 - `gaming-sternenhimmel.css.txt`: der Sternenhimmel hinter RetroMind Gaming,
   entfernt am 2026-12-22: Er lag seit den Fotos von Eingang und Halle ganz
   verdeckt dahinter und kostete nur Grafikspeicher.
+- `pixel-logo/`: das frühere 8-Bit-Logo (Gehirn-Glühbirne auf dem Joystick),
+  die App-Symbole dazu und die Stile von Logo und Feuer-Schriftzug (entfernt am
+  2026-12-22, ersetzt durch das Metal-Logo, Marco: „Metal gefällt mir echt
+  gut!“).
