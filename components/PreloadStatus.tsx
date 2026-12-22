@@ -1,6 +1,6 @@
 import React from 'react';
 import { tr } from '../lib/i18n';
-import { usePreload, type PreloadGroup, type PreloadGroupId } from '../lib/preload';
+import { preloadFinished, usePreload, type PreloadGroup, type PreloadGroupId } from '../lib/preload';
 import { playPreloadAllDone, playPreloadBling } from '../lib/preloadSounds';
 
 // How far the preloading is (lib/preload.ts), shown when the app starts
@@ -28,7 +28,7 @@ function label(g: PreloadGroup): string {
 /** The full status on the start button's screen. */
 export const PreloadStatus: React.FC = () => {
   const p = usePreload();
-  const finished = ORDER.every((id) => p.groups[id].state === 'done' || p.groups[id].state === 'skipped');
+  const finished = preloadFinished(p);
   return (
     <div className={`rm-preload ${finished ? 'is-done' : ''}`} role="status" aria-live="polite">
       <p className="rm-preload-title">
@@ -92,8 +92,7 @@ export const PreloadToast: React.FC = () => {
     // Once all three are through (one left out counts too), the bigger
     // confirmation follows.
     if (!p.started) return;
-    const allThrough = ORDER.every((id) => p.groups[id].state === 'done' || p.groups[id].state === 'skipped');
-    if (allThrough && !allDone.current) {
+    if (preloadFinished(p) && !allDone.current) {
       allDone.current = true;
       window.setTimeout(playPreloadAllDone, fresh.length ? 700 : 0);
     }

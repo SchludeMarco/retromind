@@ -1015,8 +1015,10 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   gleichzeitig, mit kurzer Pause dazwischen, damit das Handy nicht alles auf
   einmal stemmen muss. Unter dem Start-Knopf zeigt eine Tafel je App einen
   Balken mit Prozent bzw. ✓; danach steht auf dem Willkommensbildschirm eine
-  kleine Zeile, solange noch etwas lädt. Der Schlüssel dreht erst, wenn die
-  Start-Töne bereit sind („Wärmt auf …“, höchstens 6 Sekunden). Pausiert,
+  kleine Zeile, solange noch etwas lädt. Der Start-Knopf ist
+  grau und nicht drückbar („Lädt noch …“), bis alle drei Teile geladen sind;
+  nur wenn das Laden 30 Sekunden lang gar nicht vorankommt (Verbindung weg),
+  gibt er den Start trotzdem frei. Pausiert,
   solange die App im Hintergrund ist und während der großen Animationen
   (Sog in die Uhr, Zeitsprung nach Gaming oder Back to the Future). Mit
   Datensparmodus oder sehr langsamer Verbindung laden nur die Start-Töne.
