@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Auch RetroMind Gaming bekommt ein Metal-Logo': {
+    title: 'RetroMind Gaming goes metal too',
+    text: 'The arcade now has a sibling of RetroMind’s logo: the same blade wings and lettering, but with a joystick instead of the clock and “Gaming” in neon colors. You see it when the door opens, at the top of the hall, on the Gaming button in RetroMind and as the app icon.',
+  },
   'Neues Logo: RetroMind in Metal': {
     title: 'New logo: RetroMind goes metal',
     text: 'RetroMind has a new logo: a clock with blade wings and lightning bolts for hands, with the name in chrome and fire below. You see it on the start screen, the home page, at the guests’ door and as the new app icon. The name still lights up yellow when the singer shouts “Retro Mind”. In the Android app, the new icon only appears once you install the new RetroMind.apk.',

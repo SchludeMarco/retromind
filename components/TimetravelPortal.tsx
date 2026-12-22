@@ -100,7 +100,7 @@ const CONFIGS: Record<PortalKind, PortalConfig> = {
     embedSrc: () => gamingEmbedSrc(),
     href: () => gamingHref(),
     historyKey: 'rmGaming',
-    icon: '/gaming-icon.webp',
+    icon: '/gaming/emblem-metal.webp',
     targetYear: ARCADE_YEAR,
     frameBg: '#0b0716',
     followsTheme: false,

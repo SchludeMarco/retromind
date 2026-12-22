@@ -19,7 +19,7 @@ export const GamingCorner: React.FC<{ inBar?: boolean; left?: boolean }> = ({ in
     aria-label={tr('Open RetroMind – Gaming', 'RetroMind – Gaming öffnen')}
     title={tr('RetroMind – Gaming: the arcade next door', 'RetroMind – Gaming: die Spielhalle nebenan')}
   >
-    <img src="/gaming-icon.webp" alt="" width={128} height={128} decoding="async" />
+    <img src="/gaming/emblem-metal.webp" alt="" width={256} height={256} decoding="async" />
     <span>Gaming</span>
   </a>
 );
