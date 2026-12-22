@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  '„Bling“ beim Vorladen': {
+    title: 'A "bling" while preloading',
+    text: 'When a part has finished preloading, a short "bling" now comes with the little note. Once all three are done (RetroMind, RetroMind Gaming, Back to the Future), a bigger confirmation sound plays. With sound off it stays quiet; before the first tap on the start button the phone does not allow any sound yet.',
+  },
   'Kurzer Hinweis, wenn ein Teil fertig vorgeladen ist': {
     title: 'A quick note when a part has finished preloading',
     text: 'As soon as RetroMind, RetroMind Gaming or Back to the Future has finished preloading, a small note with a check mark pops up at the bottom, e.g. "✓ RetroMind Gaming is ready – runs smoothly now". So you know you can go ahead, wherever you are in the app.',

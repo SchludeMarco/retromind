@@ -1026,6 +1026,10 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   Ist ein Teil fertig vorgeladen, ploppt überall in der App kurz unten ein
   kleiner Hinweis auf („✓ RetroMind Gaming ist bereit – läuft jetzt
   flüssig“), damit man weiß, dass es jetzt losgehen kann.
+  Dazu kommt je fertigem Teil ein kurzes „Bling“ und, wenn alle drei durch
+  sind, ein größerer Bestätigungston (beide im Browser erzeugt,
+  [`lib/preloadSounds.ts`](lib/preloadSounds.ts)); still bei
+  ausgeschaltetem Ton und vor dem ersten Tippen.
 
 - **Benachrichtigungen an/aus** ([`lib/push.ts`](lib/push.ts),
   [`api/_push.js`](api/_push.js)) – in den Einstellungen beider Apps der

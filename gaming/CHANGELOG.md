@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **„Bling“ beim Vorladen** (2026-12-22, PR #PRNUM):
+  Ist ein Teil fertig vorgeladen, kommt jetzt zum kleinen Hinweis ein kurzes
+  „Bling“. Sind alle drei fertig (RetroMind, RetroMind Gaming, Back to the
+  Future), ertönt ein größerer Bestätigungston. Mit ausgeschaltetem Ton
+  bleibt es still; vor dem ersten Tippen auf den Start-Knopf darf das Handy
+  noch keinen Ton abspielen.
+
 - **Kurzer Hinweis, wenn ein Teil fertig vorgeladen ist** (2026-12-21, PR #472):
   Sobald RetroMind, RetroMind Gaming oder Back to the Future fertig
   vorgeladen ist, ploppt unten kurz ein kleiner Hinweis mit Häkchen auf,
