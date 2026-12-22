@@ -466,7 +466,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Flammen, Funkenregen, Ölspritzern, Rauchwolke und Handy-Vibration
   ([`components/Exhaust.tsx`](components/Exhaust.tsx),
   [`components/EngineGrime.tsx`](components/EngineGrime.tsx), `rmIdle`/`rmRev` in
-  `index.css`). Auf dem Willkommensbildschirm zittert die Zielzeit-Anzeige
+  `index.css`). Danach rollt der Startbildschirm als
+  Garagentor hoch und gibt die Uhr frei. Dort zittert die Zielzeit-Anzeige
   mit, und „Ab in die Vergangenheit“ sprüht Funken. Bei „Bewegung
   reduzieren“ bleibt alles ruhig.
 - **Zündung und Intro** – beim App-Start wird ein VW Golf 3 angelassen und

@@ -177,12 +177,12 @@ const INTRO_LOOP_FROM = 14.44;
  * wenn man Start drückt soll nach einer halben Sekunde RetroMind gesungen
  * werden", then "RetroMind sollte doch erst kommen wenn ich sicher drin bin"
  * with only the guitar before it: the band plays from the tap on, the start
- * gate is gone after GATE_OPEN_MS, and half a second later the singer
+ * gate has rolled up after GATE_OPEN_MS (a garage door, Marco, 2026-12-22), and half a second later the singer
  * shouts "Retro Mind". No engine any more (it is in _removed_content). The
  * times above stay counted from the recording's beginning; subtract
  * INTRO_START for the moment after the tap.
  */
-export const GATE_OPEN_MS = 650;
+export const GATE_OPEN_MS = 1700;
 export const INTRO_START = INTRO_NAME_AT - (GATE_OPEN_MS / 1000 + 0.5);
 /** How long the jingle plays before the clock starts (from the recording's beginning). */
 export const INTRO_SECONDS = 6.3;

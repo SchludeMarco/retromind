@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Das Garagentor geht auf': {
+    title: 'The garage door opens',
+    text: 'There is now a real change of scene between the start screen and the clock: tap “Start” and the start screen turns into a steel garage door, jerks loose and rattles up. Behind it, the clock steps out of the dark.',
+  },
   'Die Zielzeit zittert mit, und die Abreise sprüht Funken': {
     title: 'The destination time shakes, and departure throws sparks',
     text: 'On the welcome screen, the display with the destination and present time now vibrates like on a running engine. Tap “Go back in time” and sparks fly from the button and the display.',
