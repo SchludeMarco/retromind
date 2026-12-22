@@ -168,7 +168,11 @@ zeigen dürfen.
   den Bild-Anleitungen nur noch das Bild. Die Quests-Erklärung sagt genau,
   wofür und wie man Coins ausgibt
   ([`components/AreaGuide.tsx`](components/AreaGuide.tsx)).
-- **Bereich unterm Logo** – unter „RETROMIND GAMING“ steht immer, welcher
+- **Metal-Logo** – das Geschwister-Logo zu RetroMind: Klingenflügel und
+  Schriftzug wie dort, aber ein Joystick statt der Uhr und „Gaming“ in
+  Neonfarben; es leuchtet aus der Tür und steht oben in der Halle (Vorlagen in
+  [`docs/logo/`](../docs/logo/)).
+- **Bereich unterm Logo** – unter „RetroMind Gaming“ steht immer, welcher
   Bereich gerade offen ist (Katalog, Stash, Suche, Trophäen, Zocken, Quests,
   Legenden).
 - **Fun-Fact-Laufband** – ganz unten am Bildschirmrand,

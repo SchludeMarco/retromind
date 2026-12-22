@@ -282,15 +282,14 @@ a {
 }
 .brand-motif {
   float: left;
-  width: 2.6em;
-  height: 2.6em;
-  margin-right: 10px;
+  width: clamp(54px, 14vw, 84px);
+  height: auto;
+  margin-right: 6px;
 }
-.brand small {
-  color: var(--a1);
-  font-size: 0.6em;
+.brand-name {
   display: block;
-  margin-top: 6px;
+  width: clamp(138px, 38vw, 230px);
+  height: auto;
 }
 /* The open section, right under GAMING. */
 .brand-section {
@@ -1312,8 +1311,6 @@ html[data-ticker] .hub {
   color: var(--a1);
 }
 
-/* --- Logo art (Marco's 8-bit logo) --- */
-
 .sound-debug {
   position: fixed;
   left: 8px;
@@ -1562,23 +1559,10 @@ html[data-ticker] .hub {
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
-.arcade[data-palette='modul'] .brand-motif {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: #111827;
-  padding: 4px;
-}
 .arcade[data-palette='modul'] .brand-section {
   font-family: 'Press Start 2P', monospace;
   font-size: 8px;
   letter-spacing: 0.15em;
-}
-.arcade[data-palette='modul'] .brand small {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
-  letter-spacing: 0.15em;
-  color: var(--a1);
 }
 .arcade[data-palette='modul'] .settings-btn,
 .arcade[data-palette='modul'] .feedback-btn,
@@ -2292,9 +2276,8 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   position: absolute;
   left: 50.7%;
   top: 60%;
-  width: min(66vw, 300px);
+  width: min(70vw, 340px);
   height: auto;
-  image-rendering: pixelated;
   transform: translate(-50%, -50%) scale(0.15);
   opacity: 0;
   pointer-events: none;
@@ -6790,9 +6773,10 @@ button.pcard {
 }
 .santa-hat {
   position: absolute;
+  /* On the joystick's ball in the logo. */
   top: -14px;
-  left: 2px;
-  width: 30px;
+  left: calc(clamp(54px, 14vw, 84px) / 2 - 12px);
+  width: 26px;
   height: auto;
   transform: rotate(-18deg);
   filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.5));

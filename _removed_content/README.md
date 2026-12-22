@@ -258,3 +258,6 @@ gebaut oder ausgeliefert.
   die App-Symbole dazu und die Stile von Logo und Feuer-Schriftzug (entfernt am
   2026-12-22, ersetzt durch das Metal-Logo, Marco: „Metal gefällt mir echt
   gut!“).
+- `pixel-logo/gaming/`: die 8-Bit-Bilder von RetroMind Gaming (Logo in der
+  Tür, Motiv in der Kopfzeile, Joystick am Gaming-Knopf, App-Symbole),
+  entfernt am 2026-12-22, ersetzt durch das Metal-Logo mit Joystick.

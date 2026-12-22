@@ -890,7 +890,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   darüber (nicht bei weniger Bewegung;
   [`components/Header.tsx`](components/Header.tsx)). Die Vektor-Vorlagen für
   Logo, Schriftzug, Emblem und App-Symbol liegen in
-  [`docs/logo/`](docs/logo/).
+  [`docs/logo/`](docs/logo/), auch die für
+  das Geschwister-Logo von RetroMind Gaming.
 - **Design wählbar** – in den Einstellungen unter „Design & Atmosphäre“:
   - **Retro Warm** (Standard, entworfen mit Google Stitch, Vorlage in
     [`docs/stitch/DESIGN.md`](docs/stitch/DESIGN.md)): Pergament und

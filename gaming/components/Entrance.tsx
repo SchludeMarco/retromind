@@ -330,7 +330,7 @@ export const Entrance: React.FC<{
       </div>
       {/* Same box as the photo, but it does not zoom: the logo keeps its size. */}
       <div className="hall-anchor" aria-hidden="true">
-        <img className="door-logo" src="/gaming/logo.webp" alt="" />
+        <img className="door-logo" src="/gaming/logo-metal.webp" alt="" width={1056} height={704} />
       </div>
       {!reducedMotion && <EntranceFX lit={lit} entering={entering} backRef={fxBack} />}
       <div className="entrance-controls">

@@ -1060,10 +1060,10 @@ export const GamingApp: React.FC = () => {
             <div className="brand-wrap">
             <BackToDoor className="back-hub" onLeave={leaveClub} />
             <h1 className="brand rgb-split" onClick={tapLogo}>
-              <img className="brand-motif" src="/gaming/motif.webp" alt="" />
+              <img className="brand-motif" src="/gaming/emblem-metal.webp" alt="" width={256} height={256} />
               {effectOn('santa', state) && <SantaHat />}
-              RETROMIND
-              <small>GAMING</small>
+              {/* The metal logo, sibling of RetroMind's (docs/logo, Marco, 2026-12-22). */}
+              <img className="brand-name" src="/gaming/name-metal.webp" alt="RetroMind Gaming" width={720} height={240} />
               {/* Which section is open, so it's clear where you are. */}
               <span className="brand-section" aria-live="polite">
                 {{

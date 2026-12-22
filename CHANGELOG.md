@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Auch RetroMind Gaming bekommt ein Metal-Logo** (2026-12-22, PR #477):
+  Die Spielhalle hat jetzt das Geschwister-Logo zu RetroMind: dieselben
+  Klingenflügel und derselbe Schriftzug, aber mit Joystick statt Uhr und
+  „Gaming“ in Neonfarben. Du siehst es, wenn sich die Tür öffnet, oben in der
+  Halle, am Gaming-Knopf in RetroMind und als App-Symbol.
+
 - **Neues Logo: RetroMind in Metal** (2026-12-22, PR #476):
   RetroMind hat ein neues Logo: eine Uhr mit Klingenflügeln und Blitzen als
   Zeigern, darunter der Name in Chrom und Feuer. Du siehst es auf dem
