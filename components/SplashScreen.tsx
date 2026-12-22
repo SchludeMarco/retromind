@@ -524,6 +524,8 @@ export const SplashScreen: React.FC<{
           className={`rm-flux-start relative ${at88 ? 'is-88' : ''}`}
           data-quiet
         >
+          {/* A light running round and round the button (Marco, 2026-12-22). */}
+          <span aria-hidden="true" className="rm-ring-light"><i /></span>
           <FluxIcon />
           <span className="rm-flux-text">
             <span className="rm-flux-label">{tr('Go back in time', 'Ab in die Vergangenheit')}</span>

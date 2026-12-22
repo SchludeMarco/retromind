@@ -468,7 +468,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`components/EngineGrime.tsx`](components/EngineGrime.tsx), `rmIdle`/`rmRev` in
   `index.css`). Danach rollt der Startbildschirm als
   Garagentor hoch und gibt die Uhr frei. Dort zittert die Zielzeit-Anzeige
-  mit, und „Ab in die Vergangenheit“ sprüht Funken. Bei „Bewegung
+  mit, um „Ab in die Vergangenheit“ läuft ein Licht im Kreis, und beim Tippen
+  sprüht der Knopf Funken. Bei „Bewegung
   reduzieren“ bleibt alles ruhig.
 - **Zündung und Intro** – beim App-Start wird ein VW Golf 3 angelassen und
   springt an (echte Aufnahme, CC0, Quelle im Impressum), solange der Start-Knopf
