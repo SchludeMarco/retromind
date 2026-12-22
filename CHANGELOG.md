@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„Ist bereit“ verdeckt nichts mehr** (2026-12-22, PR #PRNR):
+  Auf dem Startbildschirm erscheinen die Hinweise jetzt zwischen dem
+  Start-Knopf und der Ladeanzeige. Auf kleinen Handys verdecken auch die
+  Knöpfe für Ton und Vibration die Ladeanzeige nicht mehr.
+
 - **„Ab in die Vergangenheit“ leuchtet im Kreis** (2026-12-22, PR #483):
   Rund um den Knopf laufen jetzt zwei Lichter im Kreis, und beim Tippen
   werden sie richtig schnell.
