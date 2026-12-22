@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Back to the Future: Live-Nachrichten im Video': {
+    title: 'Back to the Future: live news on video',
+    text: '“Start broadcast” in the “Now” area now shows real live streams from news channels, with a choice of channels and a big picture. The music pauses meanwhile and comes back by itself afterwards.',
+  },
   'Android-App: neues Symbol und neuer Startmoment': {
     title: 'Android app: new icon and a new opening moment',
     text: 'The app icon with the metal clock now fills its whole space on the phone instead of sitting small in a white frame, and when the app opens, the background is dark right away instead of white. To get it, download the new RetroMind.apk and install it over the old one.',
