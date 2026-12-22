@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Der Startbildschirm läuft wie ein Motor** (2026-12-22, PR #NNN):
+- **Der Startbildschirm läuft wie ein Motor** (2026-12-22, PR #481):
   Logo, Start-Knopf und alles drumherum zittern jetzt wie bei einem Motor im
   Leerlauf, und unten links qualmen zwei Auspuffrohre. Beim Tipp auf „Start“
   gibt der Motor Gas: Es rüttelt kräftig, Flammen schlagen aus dem Auspuff,
