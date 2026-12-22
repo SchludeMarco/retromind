@@ -8,6 +8,12 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Auch RetroMind Gaming bekommt ein Metal-Logo** (2026-12-22, PR #477):
+  Die Spielhalle hat jetzt das Geschwister-Logo zu RetroMind: dieselben
+  Klingenflügel und derselbe Schriftzug, aber mit Joystick statt Uhr und
+  „Gaming“ in Neonfarben. Du siehst es, wenn sich die Tür öffnet, oben in der
+  Halle, am Gaming-Knopf in RetroMind und als App-Symbol.
+
 - **Spielhalle: Bilder bleiben am Handy ganz** (2026-12-22, PR #475):
   Beim Betreten der Spielhalle blieben auf manchen Handys Teile des Bildes
   schwarz, weil im Hintergrund unsichtbar noch die Stube und der
