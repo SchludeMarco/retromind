@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Spielhalle: Bilder bleiben am Handy ganz** (2026-12-22, PR #PRNUM):
+- **Spielhalle: Bilder bleiben am Handy ganz** (2026-12-22, PR #475):
   Beim Betreten der Spielhalle blieben auf manchen Handys Teile des Bildes
   schwarz, weil im Hintergrund unsichtbar noch die Stube und der
   Zeitsprung-Tunnel mitgezeichnet wurden und der Grafikspeicher nicht
