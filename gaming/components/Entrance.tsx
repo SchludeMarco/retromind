@@ -334,20 +334,22 @@ export const Entrance: React.FC<{
       </div>
       {!reducedMotion && <EntranceFX lit={lit} entering={entering} backRef={fxBack} />}
       <div className="entrance-controls">
-        {/* The greeting lies over the door: tapping it opens the door too (Marco, 2026-12-05). */}
-        {initials && (
-          <button type="button" className="pixel-font door-hello" onClick={enter} disabled={entering} tabIndex={-1}>
-            {tr(`WELCOME BACK, ${initials}!`, `WILLKOMMEN ZURÜCK, ${initials}!`)}
-          </button>
-        )}
         {needInitials && <DoorInitials nudge={nudge} />}
-        <p className="dim entrance-hint">
-          {muted
-            ? tr('The old games are waiting inside. Tap the door. Sound is off.', 'Da drin warten die alten Games. Tipp auf die Tür. Der Ton ist aus.')
-            : soundWaiting
-              ? tr('Psst … tap anywhere once and you’ll hear what’s going on inside.', 'Psst … einmal irgendwo hintippen, dann hörst du, was drinnen los ist.')
-              : tr(`The old games are waiting inside. Tap the door, ${initials || 'Player 1'}.`, `Da drin warten die alten Games. Tipp auf die Tür, ${initials || 'Player 1'}.`)}
-        </p>
+        <div className="entrance-plate">
+          {/* The greeting lies over the door: tapping it opens the door too (Marco, 2026-12-05). */}
+          {initials && (
+            <button type="button" className="pixel-font door-hello" onClick={enter} disabled={entering} tabIndex={-1}>
+              {tr(`WELCOME BACK, ${initials}!`, `WILLKOMMEN ZURÜCK, ${initials}!`)}
+            </button>
+          )}
+          <p className="dim entrance-hint">
+            {muted
+              ? tr('The old games are waiting inside. Tap the door. Sound is off.', 'Da drin warten die alten Games. Tipp auf die Tür. Der Ton ist aus.')
+              : soundWaiting
+                ? tr('Psst … tap anywhere once and you’ll hear what’s going on inside.', 'Psst … einmal irgendwo hintippen, dann hörst du, was drinnen los ist.')
+                : tr(`The old games are waiting inside. Tap the door, ${initials || 'Player 1'}.`, `Da drin warten die alten Games. Tipp auf die Tür, ${initials || 'Player 1'}.`)}
+          </p>
+        </div>
         <div className="entrance-row">
           <LoudSign show={!muted} />
           <MuteButton muted={muted} onToggle={onToggleMute} />

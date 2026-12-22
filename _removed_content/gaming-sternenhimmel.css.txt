@@ -1,0 +1,30 @@
+In GamingApp.tsx: <div className="stars" aria-hidden="true" />
+
+/* --- Starfield behind everything --- */
+.stars,
+.stars::after {
+  position: fixed;
+  inset: -50% 0 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #fff, transparent),
+    radial-gradient(2px 2px at 200px 160px, var(--a2), transparent),
+    radial-gradient(1px 1px at 300px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 380px 220px, var(--a1), transparent);
+  background-size: 420px 260px;
+  opacity: 0.35;
+  animation: stars-fall 60s linear infinite;
+  z-index: 0;
+}
+.stars::after {
+  content: '';
+  inset: 0;
+  background-size: 300px 190px;
+  opacity: 0.6;
+  animation-duration: 35s;
+}
+@keyframes stars-fall {
+  to { transform: translateY(50%); }
+}
+
