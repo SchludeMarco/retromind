@@ -7,6 +7,22 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Stube passt zu deinem Alter und zum Jahr** (2026-12-22, PR #488):
+  Warst du am Reiseziel 0 bis 12, landest du im neuen Kinderzimmer voller
+  Spielzeug, mit 13 bis 21 im unordentlichen Jugendzimmer, sonst im
+  aufgeräumten Wohnzimmer. Das Jugendzimmer gibt es jetzt im Stil der
+  70er, 80er, 90er und 2000er, und ab 2000 ist auch das Wohnzimmer modern. Tapeten, im Wohnzimmer auch Vorhänge und Sessel, tragen
+  die Farben des Jahrzehnts. Den Raum kannst du weiter selbst umschalten; das
+  gilt bis zum nächsten Reiseziel.
+
+- **Willkommen zurück in deiner Kindheit oder Jugend** (2026-12-22, PR #488):
+  Nach der Zeitreise begrüßt dich die Stube jetzt groß, während das Eis
+  taut, passend zu deinem Alter am Reiseziel: von 0 bis 12 bunt mit
+  „Willkommen zurück in deiner Kindheit!“, von 13 bis 21 in Blautönen mit
+  „Willkommen zurück in deiner Jugend!“, sonst in hellen Tönen mit
+  „Willkommen zurück!“. Jeder Buchstabe hüpft dabei für sich auf und ab.
+  Nach fünf Sekunden verschwindet der Gruß von selbst.
+
 - **Zielzeit: heute, als du 16 warst** (2026-12-22, PR #487):
   Die Zeitmaschine stellt sich jetzt jeden Tag von selbst auf das Datum von
   heute in dem Jahr, in dem du 16 warst, statt auf deinen Geburtstag. Stube,

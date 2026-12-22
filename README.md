@@ -88,7 +88,19 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   (Klamotten auf dem Boden, Pizzakarton, Konsole mit Kabelsalat,
   durchsichtiges Telefon, Kompaktanlage, Poster, Leuchtsterne an der Decke,
   Freundebuch auf dem Sitzsack). Alle Bereiche, Lichtstimmungen und Effekte
-  gibt es dort genauso, dazu glüht die Lavalampe. Die Wahl merkt sich das Gerät.
+  gibt es dort genauso, dazu glüht die Lavalampe.
+  Welches Zimmer man sieht, entscheidet das Alter am Reiseziel: 0–12 das
+  Kinderzimmer voller Spielzeug, 13–21 das unordentliche Jugendzimmer (je
+  nach Jahr im Stil der 70er, 80er, 90er oder 2000er), sonst das
+  aufgeräumte Wohnzimmer (ab 2000 das moderne); von Hand gewählt gilt es bis zum nächsten Ziel. Von den neuen
+  Zimmern gibt es nur Tagfotos (ChatGPT); Morgen, Abend und Nacht überträgt
+  [`scripts/stube-rooms.py`](scripts/stube-rooms.py) aus den Lichtbildern des
+  Wohnzimmers. Die beiden Zimmer der 2000er baut
+  [`scripts/stube-rooms-2000.py`](scripts/stube-rooms-2000.py), mit eigenen
+  Deckenlampen. Tapeten, im Wohnzimmer auch Vorhänge und Sessel, tragen die
+  Farben von Jahrzehnt und Alter ([`lib/stubeStyle.ts`](lib/stubeStyle.ts));
+  die Flächen schneidet [`scripts/stube-colors.py`](scripts/stube-colors.py)
+  aus den Fotos aus.
   Ein Tipp auf die Deckenlampe stellt die Tageszeit von Hand um: Morgen, Tag,
   Abend, Nacht und wieder „Auto“ (echte Sonne). Das Schild an der Lampe zeigt,
   was gerade gewählt ist, darunter führt „zurück zum echten Tageslicht“
@@ -590,7 +602,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   `/api/spotify-preview`) klingen als Fanfare, die langsam ausblendet; läuft
   schon Musik, spielt sie ruhig weiter und der Hit wird nicht eingeblendet
   (die Zeile mit dem Hit steht nur da, solange er wirklich läuft). Ein
-  Tipp überspringt die Show. Beim Einrasten sagt nach einem kurzen Synth-Sog
+  Tipp überspringt die Show. Danach steht über der auftauenden Stube fünf
+  Sekunden lang ein Gruß in einzeln hüpfenden Buchstaben, je nach Alter am
+  Reiseziel: 0–12 bunt „… in deiner Kindheit!“, 13–21 blau „… in deiner
+  Jugend!“, sonst hell „Willkommen zurück!“ ([`components/YouthGreeting.tsx`](components/YouthGreeting.tsx)). Beim Einrasten der Tafel sagt nach einem kurzen Synth-Sog
   eine **klare Männerstimme mit einem Hauch Roboter** „Welcome back“, in beiden Sprachen auf Englisch (aufgenommener Clip aus
   einem freien Sprachmodell, [`public/audio/voice/`](public/audio/voice/README.md));
   währenddessen tritt die Musik kurz zurück (Premium wird leiser, der

@@ -4,7 +4,8 @@ import { tr } from '../lib/i18n';
 import { playPop, playTap } from '../lib/uiSounds';
 import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../lib/daylight';
 import { useWindowWeather } from '../lib/weather';
-import { setStubeRoom, useStubeRoom, type StubeRoomId } from '../lib/stubeRoom';
+import { setStubeRoom, stubeRoomKind, useStubeRoom, type StubeRoomId, type StubeRoomKind } from '../lib/stubeRoom';
+import { stubeTints, useStubeTime, type StubeTints } from '../lib/stubeStyle';
 import { StubeWind, type WindRoom } from './StubeWind';
 import './stubeHub.css';
 
@@ -82,9 +83,13 @@ interface Room {
   things: Record<StubeArea, Rect>;
   glass: Rect;
   screen: Rect;
+  /** A flat screen shines blue, the old tubes green. */
+  flat?: boolean;
   notes: Rect;
   /** The lava lamp of the 90s room glows and bubbles. */
   lava?: Rect;
+  /** Cut-outs of what changes colour with the time (scripts/stube-colors.py). */
+  tints: Partial<Record<keyof StubeTints, string>>;
   /** What the wind from the tilted window moves. */
   wind: WindRoom;
 }
@@ -99,7 +104,7 @@ const shotsIn = (dir: string): Record<RoomShot, string> => ({
 const ROOMS: Record<StubeRoomId, Room> = {
   // The early-80s living room (Marco, 2026-12-20).
   wohnzimmer80: {
-    name: tr("80s living room", 'Wohnzimmer 80er'),
+    name: tr('Living room', 'Wohnzimmer'),
     icon: '🛋️',
     src: shotsIn('/stube'),
     lamp: shotsIn('/stube/lampe'),
@@ -114,16 +119,139 @@ const ROOMS: Record<StubeRoomId, Room> = {
     glass: [770, 395, 172, 278],
     screen: [378, 720, 166, 142],
     notes: [800, 640, 160, 110],
+    tints: { wall: '/stube/tapete.webp', curtain: '/stube/vorhang.webp', seat: '/stube/sessel.webp' },
     wind: {
       map: '/stube/wind.webp',
       lace: [700, 772, 1011, 942],
       spots: [[605, 300, 419, 430], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [265, 770, 110, 90], [585, 730, 180, 150], [770, 875, 254, 215]],
     },
   },
+  // The children's room and the teen rooms of the 70s and 80s (Marco,
+  // 2026-12-22, day photos made with ChatGPT; the other lights and the masks
+  // by scripts/stube-rooms.py and scripts/stube-colors.py).
+  kinderzimmer: {
+    name: tr("Children's room", 'Kinderzimmer'),
+    icon: '🧸',
+    src: shotsIn('/stube/kind'),
+    lamp: shotsIn('/stube/kind/lampe'),
+    things: {
+      calendar: [105, 405, 160, 180],
+      window: [630, 310, 394, 400],
+      phone: [80, 825, 170, 115],
+      tv: [350, 590, 250, 290],
+      radio: [760, 730, 230, 120],
+      album: [345, 1095, 345, 115],
+    },
+    glass: [770, 395, 172, 278],
+    screen: [378, 720, 166, 142],
+    notes: [790, 620, 160, 110],
+    tints: { wall: '/stube/kind/tapete.webp' },
+    wind: {
+      map: '/stube/kind/wind.webp',
+      lace: [697, 772, 1008, 942],
+      spots: [[605, 300, 419, 430], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [265, 770, 110, 90], [585, 720, 180, 160]],
+    },
+  },
+  jugendzimmer70: {
+    name: tr('Teen room', 'Jugendzimmer'),
+    icon: '🛏️',
+    src: shotsIn('/stube/70er'),
+    lamp: shotsIn('/stube/kind/lampe'),
+    things: {
+      calendar: [105, 405, 150, 180],
+      window: [630, 310, 394, 415],
+      phone: [80, 830, 170, 110],
+      tv: [350, 590, 250, 290],
+      radio: [760, 725, 230, 125],
+      album: [350, 1100, 300, 110],
+    },
+    glass: [770, 395, 172, 278],
+    screen: [378, 720, 166, 142],
+    notes: [790, 615, 160, 110],
+    tints: { wall: '/stube/70er/tapete.webp' },
+    wind: {
+      map: '/stube/70er/wind.webp',
+      lace: [706, 772, 990, 942],
+      spots: [[605, 300, 419, 440], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [580, 725, 185, 155]],
+    },
+  },
+  jugendzimmer80: {
+    name: tr('Teen room', 'Jugendzimmer'),
+    icon: '🛏️',
+    src: shotsIn('/stube/80er'),
+    lamp: shotsIn('/stube/kind/lampe'),
+    things: {
+      calendar: [105, 405, 155, 180],
+      window: [630, 310, 394, 415],
+      phone: [75, 828, 150, 110],
+      tv: [395, 610, 225, 270],
+      radio: [755, 720, 235, 130],
+      album: [355, 1100, 255, 95],
+    },
+    glass: [770, 395, 172, 278],
+    screen: [426, 726, 140, 122],
+    notes: [790, 610, 160, 110],
+    tints: { wall: '/stube/80er/tapete.webp' },
+    wind: {
+      map: '/stube/80er/wind.webp',
+      lace: [706, 772, 990, 942],
+      spots: [[605, 300, 419, 435], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [595, 725, 165, 155]],
+    },
+  },
+  // The 2000s (Marco, 2026-12-23, made with ChatGPT; missing lights, lamps and
+  // masks by scripts/stube-rooms-2000.py and scripts/stube-colors.py).
+  wohnzimmer2000: {
+    name: tr('Living room', 'Wohnzimmer'),
+    icon: '🛋️',
+    src: shotsIn('/stube/wohn2000'),
+    lamp: shotsIn('/stube/wohn2000/lampe'),
+    things: {
+      calendar: [105, 405, 160, 180],
+      window: [625, 305, 399, 415],
+      phone: [78, 808, 165, 105],
+      tv: [300, 658, 295, 225],
+      radio: [742, 732, 262, 160],
+      album: [385, 1122, 230, 130],
+    },
+    glass: [757, 397, 184, 277],
+    screen: [326, 676, 246, 149],
+    flat: true,
+    notes: [790, 620, 160, 110],
+    tints: { wall: '/stube/wohn2000/tapete.webp' },
+    wind: {
+      map: '/stube/wohn2000/wind.webp',
+      lace: [700, 758, 992, 940],
+      spots: [[605, 300, 419, 430], [90, 440, 190, 155], [0, 530, 190, 325], [0, 825, 110, 215], [725, 880, 175, 120]],
+    },
+  },
+  jugendzimmer2000: {
+    name: tr('Teen room', 'Jugendzimmer'),
+    icon: '🛏️',
+    src: shotsIn('/stube/jugend2000'),
+    lamp: shotsIn('/stube/jugend2000/lampe'),
+    things: {
+      calendar: [105, 405, 160, 180],
+      window: [620, 305, 404, 430],
+      phone: [82, 815, 160, 105],
+      tv: [362, 685, 250, 198],
+      radio: [748, 732, 262, 145],
+      album: [330, 1145, 320, 98],
+    },
+    glass: [757, 397, 184, 277],
+    screen: [386, 706, 202, 127],
+    flat: true,
+    notes: [790, 620, 160, 110],
+    tints: { wall: '/stube/jugend2000/tapete.webp' },
+    wind: {
+      map: '/stube/jugend2000/wind.webp',
+      lace: [694, 758, 1000, 940],
+      spots: [[600, 300, 424, 445], [90, 440, 190, 155], [0, 530, 190, 325], [0, 825, 110, 215], [595, 705, 175, 165]],
+    },
+  },
   // A 90s teenager's room with the usual mess (Marco, 2026-12-21, photos
   // made with ChatGPT from the living room, so everything stays in place).
   jugendzimmer90: {
-    name: tr("90s teen room", 'Jugendzimmer 90er'),
+    name: tr('Teen room', 'Jugendzimmer'),
     icon: '🛏️',
     src: shotsIn('/stube/90er'),
     lamp: shotsIn('/stube/90er/lampe'),
@@ -138,6 +266,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
     glass: [768, 398, 178, 292],
     screen: [370, 728, 126, 110],
     notes: [780, 625, 170, 110],
+    tints: { wall: '/stube/90er/tapete.webp' },
     lava: [262, 720, 90, 170],
     wind: {
       map: '/stube/90er/wind.webp',
@@ -146,6 +275,13 @@ const ROOMS: Record<StubeRoomId, Room> = {
     },
   },
 };
+
+/** The rooms to pick from; teen and living room look like their time. */
+const KINDS: { kind: StubeRoomKind; name: string; icon: string }[] = [
+  { kind: 'child', name: ROOMS.kinderzimmer.name, icon: '🧸' },
+  { kind: 'teen', name: ROOMS.jugendzimmer90.name, icon: '🛏️' },
+  { kind: 'living', name: ROOMS.wohnzimmer80.name, icon: '🛋️' },
+];
 
 const PHASE: Record<Daylight['phase'], string> = {
   night: tr('Night', 'Nacht'),
@@ -236,6 +372,7 @@ export const StubeHub: React.FC<{
   const roomId = useStubeRoom();
   const room = ROOMS[roomId];
   const SHOT_SRC = room.src;
+  const tints = stubeTints(useStubeTime());
   const weather = useWindowWeather();
   const [open, setOpen] = useState<{ id: StubeArea; origin: string } | null>(null);
   const roomRef = useRef<HTMLDivElement>(null);
@@ -382,6 +519,14 @@ export const StubeHub: React.FC<{
           </div>
           {/* Wind from the tilted window, its strength changing at random. */}
           <StubeWind key={roomId} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} />
+          {/* Wallpaper, curtains and armchairs in the colours of the time,
+              paler by lamplight and at night. */}
+          {(Object.keys(room.tints) as (keyof StubeTints)[]).map((k) =>
+            tints[k] ? (
+              <div key={`${roomId}-${k}`} className={`rm-stube-tint is-${k}`} aria-hidden="true"
+                style={{ backgroundColor: tints[k]!, opacity: 0.85 - weight('evening') * 0.25 - weight('night') * 0.45, WebkitMaskImage: `url(${room.tints[k]})`, maskImage: `url(${room.tints[k]})` }} />
+            ) : null
+          )}
           <div ref={lampRef} className="rm-stube-lamp" style={pct(...LAMP_BOX)} aria-hidden="true">
             <div className={`rm-stube-lamp-swing${swing ? ` is-swing-${swing % 2 ? 'a' : 'b'}` : ''}`}>
               {shotsShown.map((s) => (
@@ -394,7 +539,7 @@ export const StubeHub: React.FC<{
             <div className={`rm-stube-glass is-${rainy ? 'rain' : 'snow'}`} style={pct(...room.glass)} aria-hidden="true" />
           )}
           {/* The tube TV flickers and glows, more so in the dark. */}
-          <div className="rm-stube-tv rm-stube-fx" style={{ ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
+          <div className={`rm-stube-tv rm-stube-fx${room.flat ? ' is-flat' : ''}`} style={{ ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
           {room.lava && <div className="rm-stube-lava rm-stube-fx" style={{ ...pct(...room.lava), opacity: 0.35 + lit * 0.55 }} aria-hidden="true" />}
           {/* The lamp breathes when it is on. */}
           <div className="rm-stube-lampglow rm-stube-fx" style={{ ...pct(330, 130, 400, 420), opacity: lit * 0.55 }} aria-hidden="true" />
@@ -451,20 +596,20 @@ export const StubeHub: React.FC<{
         </div>
       </div>
       <div className="rm-stube-rooms" role="radiogroup" aria-label={tr('Room', 'Raum')}>
-        {(Object.keys(ROOMS) as StubeRoomId[]).map((id) => (
+        {KINDS.map(({ kind, name, icon }) => (
           <button
-            key={id}
+            key={kind}
             type="button"
             role="radio"
-            aria-checked={id === roomId}
-            className={`rm-stube-roombtn${id === roomId ? ' is-on' : ''}`}
+            aria-checked={kind === stubeRoomKind()}
+            className={`rm-stube-roombtn${kind === stubeRoomKind() ? ' is-on' : ''}`}
             onClick={() => {
-              if (id === roomId) return;
+              if (kind === stubeRoomKind()) return;
               playTap();
-              setStubeRoom(id);
+              setStubeRoom(kind);
             }}
           >
-            <span aria-hidden="true">{ROOMS[id].icon}</span> {ROOMS[id].name}
+            <span aria-hidden="true">{icon}</span> {name}
           </button>
         ))}
       </div>
