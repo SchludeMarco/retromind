@@ -317,13 +317,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 - **Reiseziel-Datum frei wählbar** – auf dem Startbildschirm und unter der
   Stube zeigt die rote Zeile der Zeitschaltkreise die **Zielzeit**: ein Tipp
   darauf öffnet die Datumsauswahl des Handys oder Browsers. Ohne eigene Wahl
-  ist es der eigene Geburtstag, ohne Geburtstag der 30.12.1989. Das Jahrzehnt
+  ist es **das Datum von heute in dem Jahr, in dem man 16 war** (wandert jeden
+  Tag mit; wer noch keine 16 ist, startet am Geburtstag), ohne Geburtstag der
+  30.12.1989. Das Jahrzehnt
   des Datums richtet die Stube ein und wählt die Musik (mit Spotify-Login die
   Hits der Jahre rund um das Datum), Ankunfts-Show, Jahresvideo und
-  Roboterstimme reisen in genau dieses Jahr. „↺ Zurück zu deinem Geburtstag“
+  Roboterstimme reisen in genau dieses Jahr. „↺ Zurück zu heute, als du 16 warst“
   setzt es zurück; das Jahrzehnt in den Einstellungen verschiebt das Datum ins
-  gewählte Jahrzehnt. Das Datum wird mit der Reise gespeichert und
-  synchronisiert ([`lib/travelDate.ts`](lib/travelDate.ts),
+  gewählte Jahrzehnt. Ein selbst gewähltes Datum wird
+  gespeichert und synchronisiert und gilt für den Tag, an dem es gewählt wurde ([`lib/travelDate.ts`](lib/travelDate.ts),
   [`components/TravelDatePicker.tsx`](components/TravelDatePicker.tsx)).
   Der Schalter **„Musik meiner Kindheit“** (unter der Zielzeit und in den
   Einstellungen, standardmäßig aus) lässt die Musik im Jahrzehnt der eigenen
@@ -580,7 +582,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Eiskristalle, alles steht still) und dann in gut 2½ Sekunden von der Mitte
   aus auftaut ([`lib/thaw.ts`](lib/thaw.ts)):
   die große Zeit-Tafel (Gegenwart grün, Ziel rot) rattert von heute zurück bis
-  zur Zielzeit (Geburtstag oder gewähltes Datum), rastet mit Blitz, Druckwellen und Schlag ein, dann steht
+  zur Zielzeit (heute, als man 16 war, oder gewähltes Datum), rastet mit Blitz, Druckwellen und Schlag ein, dann steht
   das Zieljahr riesig da mit dem, wofür das Jahr steht („1989 … das Jahr
   des Mauerfalls“, [`lib/yearFacts.ts`](lib/yearFacts.ts)), Dinge des
   Jahrzehnts und die eigenen Fotos und Begriffe fliegen heraus, und ein paar
@@ -862,8 +864,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   kracht und grollt synthetischer Donner, nah laut, fern leiser und später
   ([`lib/clockSounds.ts`](lib/clockSounds.ts) `playThunder`). „RetroMind“
   steht als Metal-Schriftzug in Chrom und Feuer da, mit einer Feuerspur darunter. Darunter
-  zeigen Zeitschaltkreise die Zielzeit (das gewählte Datum, sonst dein
-  Geburtstag, sonst der 30.12.1989; antippen zum Ändern) und die Gegenwart. Die Uhr hat ihren eigenen Platz
+  zeigen Zeitschaltkreise die Zielzeit (das gewählte Datum, sonst heute,
+  als du 16 warst, sonst der 30.12.1989; antippen zum Ändern) und die Gegenwart. Die Uhr hat ihren eigenen Platz
   zwischen Zeitschaltkreisen und Knopf, ihr Zifferblatt ist auf jedem
   Bildschirm frei zu sehen (`.splash-clock-slot`). Sie zeigt die echte Uhrzeit,
   ein roter Sekundenzeiger springt jede Sekunde; gezeichnet ist sie in Ebenen,

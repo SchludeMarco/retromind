@@ -6,8 +6,10 @@ import { DECADES_DB } from '../constants';
 // als Standardwert eingetragen sein. Mit dem eingetragenen Datum soll sich das
 // Aussehen der Stube und die Musik entsprechend anpassen").
 // The chosen date lives in the session (retromind.session.v2, synced like
-// every retromind* key); without a choice the birthday is the destination,
-// without a birthday the 30 December 1989.
+// every retromind* key) and holds for the day it was picked. Without a choice
+// the destination is today's date in the year you were 16 (Marco, 2026-12-22:
+// "automatisch das Datum von heute … an dem ich 16 war"), so it moves on every
+// day; without a birthday it is the 30 December 1989.
 
 export const DEFAULT_TRAVEL_DATE = '1989-12-30';
 /** The earliest date the picker offers. */
@@ -30,9 +32,28 @@ export function todayIso(): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-/** Where the journey goes: the chosen date, else the birthday, else 30.12.1989. */
+/** The age the time machine takes you back to by default. */
+export const TRAVEL_AGE = 16;
+
+/**
+ * Today's day and month in the year you were 16 on that day. Null without a
+ * birthday, or when you are not 16 yet. 29 February becomes the 28th in a year
+ * without one.
+ */
+export function sweetSixteenOf(birthDate: string | null | undefined, today = todayIso()): string | null {
+  if (!DATE_RE.test(birthDate ?? '')) return null;
+  const hadBirthday = today.slice(5) >= birthDate!.slice(5);
+  const year = yearOf(birthDate!) + TRAVEL_AGE + (hadBirthday ? 0 : 1);
+  let date = `${year}${today.slice(4)}`;
+  if (date.endsWith('-02-29') && !isTravelDate(date)) date = `${year}-02-28`;
+  return date <= today && isTravelDate(date) ? date : null;
+}
+
+/** Where the journey goes: the chosen date, else today when you were 16, else the birthday, else 30.12.1989. */
 export function destinationOf(travelDate: string | null | undefined, birthDate: string | null | undefined): string {
   if (isTravelDate(travelDate)) return travelDate;
+  const sixteen = sweetSixteenOf(birthDate);
+  if (sixteen) return sixteen;
   if (isTravelDate(birthDate)) return birthDate;
   return DEFAULT_TRAVEL_DATE;
 }

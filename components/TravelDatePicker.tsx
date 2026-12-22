@@ -22,7 +22,7 @@ export const TravelDatePicker: React.FC<{
   onChange: (date: string) => void;
   /** Whether the shown date was picked (then "back to …" appears). */
   chosen?: boolean;
-  /** Back to the default (the birthday, else 30.12.1989). */
+  /** Back to the default (today when you were 16, else 30.12.1989). */
   onReset?: () => void;
   /** What the default is, for the reset button. */
   resetLabel?: string;

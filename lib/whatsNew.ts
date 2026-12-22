@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zielzeit: heute, als du 16 warst': {
+    title: 'Destination: today, when you were 16',
+    text: 'Every day the time machine now sets itself to today’s date in the year you were 16, instead of your birthday. The living room, the music and the arrival follow it. You can still pick any other date; it then holds until the end of the day.',
+  },
   'Wind in der Stube': {
     title: 'Wind in the living room',
     text: 'The living room is no longer a still picture: the window is tilted open now, and the wind billows the lace curtains, moves the drapes, the plants and the calendar and makes the ceiling lamp sway a little. How hard it blows changes at random, from almost calm to a strong gust. This goes for the 80s living room and the 90s teen room.',
