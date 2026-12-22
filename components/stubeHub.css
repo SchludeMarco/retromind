@@ -86,6 +86,10 @@
   mix-blend-mode: screen;
   animation: rm-stube-flicker 3.4s infinite;
 }
+.rm-stube-tv.is-flat {
+  border-radius: 1%;
+  background: radial-gradient(ellipse at 50% 55%, rgba(120, 190, 255, 0.4), rgba(40, 110, 230, 0.18) 60%, transparent 90%);
+}
 .rm-stube-lampglow {
   border-radius: 50%;
   background: radial-gradient(circle at 50% 48%, rgba(255, 214, 140, 0.75), rgba(255, 170, 70, 0.2) 45%, transparent 70%);

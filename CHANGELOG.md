@@ -10,8 +10,8 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 - **Die Stube passt zu deinem Alter und zum Jahr** (2026-12-22, PR #488):
   Warst du am Reiseziel 0 bis 12, landest du im neuen Kinderzimmer voller
   Spielzeug, mit 13 bis 21 im unordentlichen Jugendzimmer, sonst im
-  aufgeräumten Wohnzimmer. Das Jugendzimmer gibt es jetzt auch im Stil der
-  70er und der 80er. Tapeten, im Wohnzimmer auch Vorhänge und Sessel, tragen
+  aufgeräumten Wohnzimmer. Das Jugendzimmer gibt es jetzt im Stil der
+  70er, 80er, 90er und 2000er, und ab 2000 ist auch das Wohnzimmer modern. Tapeten, im Wohnzimmer auch Vorhänge und Sessel, tragen
   die Farben des Jahrzehnts. Den Raum kannst du weiter selbst umschalten; das
   gilt bis zum nächsten Reiseziel.
 

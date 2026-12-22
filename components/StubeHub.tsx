@@ -83,6 +83,8 @@ interface Room {
   things: Record<StubeArea, Rect>;
   glass: Rect;
   screen: Rect;
+  /** A flat screen shines blue, the old tubes green. */
+  flat?: boolean;
   notes: Rect;
   /** The lava lamp of the 90s room glows and bubbles. */
   lava?: Rect;
@@ -196,6 +198,56 @@ const ROOMS: Record<StubeRoomId, Room> = {
       spots: [[605, 300, 419, 435], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [595, 725, 165, 155]],
     },
   },
+  // The 2000s (Marco, 2026-12-23, made with ChatGPT; missing lights, lamps and
+  // masks by scripts/stube-rooms-2000.py and scripts/stube-colors.py).
+  wohnzimmer2000: {
+    name: tr('Living room', 'Wohnzimmer'),
+    icon: '🛋️',
+    src: shotsIn('/stube/wohn2000'),
+    lamp: shotsIn('/stube/wohn2000/lampe'),
+    things: {
+      calendar: [105, 405, 160, 180],
+      window: [625, 305, 399, 415],
+      phone: [78, 808, 165, 105],
+      tv: [300, 658, 295, 225],
+      radio: [742, 732, 262, 160],
+      album: [385, 1122, 230, 130],
+    },
+    glass: [757, 397, 184, 277],
+    screen: [326, 676, 246, 149],
+    flat: true,
+    notes: [790, 620, 160, 110],
+    tints: { wall: '/stube/wohn2000/tapete.webp' },
+    wind: {
+      map: '/stube/wohn2000/wind.webp',
+      lace: [700, 758, 992, 940],
+      spots: [[605, 300, 419, 430], [90, 440, 190, 155], [0, 530, 190, 325], [0, 825, 110, 215], [725, 880, 175, 120]],
+    },
+  },
+  jugendzimmer2000: {
+    name: tr('Teen room', 'Jugendzimmer'),
+    icon: '🛏️',
+    src: shotsIn('/stube/jugend2000'),
+    lamp: shotsIn('/stube/jugend2000/lampe'),
+    things: {
+      calendar: [105, 405, 160, 180],
+      window: [620, 305, 404, 430],
+      phone: [82, 815, 160, 105],
+      tv: [362, 685, 250, 198],
+      radio: [748, 732, 262, 145],
+      album: [330, 1145, 320, 98],
+    },
+    glass: [757, 397, 184, 277],
+    screen: [386, 706, 202, 127],
+    flat: true,
+    notes: [790, 620, 160, 110],
+    tints: { wall: '/stube/jugend2000/tapete.webp' },
+    wind: {
+      map: '/stube/jugend2000/wind.webp',
+      lace: [694, 758, 1000, 940],
+      spots: [[600, 300, 424, 445], [90, 440, 190, 155], [0, 530, 190, 325], [0, 825, 110, 215], [595, 705, 175, 165]],
+    },
+  },
   // A 90s teenager's room with the usual mess (Marco, 2026-12-21, photos
   // made with ChatGPT from the living room, so everything stays in place).
   jugendzimmer90: {
@@ -224,7 +276,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
   },
 };
 
-/** The rooms to pick from; the teen room looks like its decade. */
+/** The rooms to pick from; teen and living room look like their time. */
 const KINDS: { kind: StubeRoomKind; name: string; icon: string }[] = [
   { kind: 'child', name: ROOMS.kinderzimmer.name, icon: '🧸' },
   { kind: 'teen', name: ROOMS.jugendzimmer90.name, icon: '🛏️' },
@@ -487,7 +539,7 @@ export const StubeHub: React.FC<{
             <div className={`rm-stube-glass is-${rainy ? 'rain' : 'snow'}`} style={pct(...room.glass)} aria-hidden="true" />
           )}
           {/* The tube TV flickers and glows, more so in the dark. */}
-          <div className="rm-stube-tv rm-stube-fx" style={{ ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
+          <div className={`rm-stube-tv rm-stube-fx${room.flat ? ' is-flat' : ''}`} style={{ ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
           {room.lava && <div className="rm-stube-lava rm-stube-fx" style={{ ...pct(...room.lava), opacity: 0.35 + lit * 0.55 }} aria-hidden="true" />}
           {/* The lamp breathes when it is on. */}
           <div className="rm-stube-lampglow rm-stube-fx" style={{ ...pct(330, 130, 400, 420), opacity: lit * 0.55 }} aria-hidden="true" />

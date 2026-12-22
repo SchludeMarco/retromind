@@ -4,13 +4,13 @@ import { getStubeTime, onStubeTime } from './stubeStyle';
 // Which room the Stube shows. Marco, 2026-12-21: "dass man das Aussehen auf
 // Jugendzimmer 90er stellen kann mit der typischen Sauerei"; since 2026-12-22
 // your age at the destination picks it: 0-12 the children's room, 13-21 the
-// messy teen room of the 70s, 80s or 90s, any other age the tidy living room.
+// messy teen room of the 70s, 80s, 90s or 2000s, any other age the tidy living room.
 // A room picked by hand holds until the next
 // destination. Both rooms have the same things in nearly the same places; the
 // photos (made with ChatGPT) and the tap areas live in components/StubeHub.tsx.
 
-export type StubeRoomId = 'wohnzimmer80' | 'kinderzimmer' | 'jugendzimmer70' | 'jugendzimmer80' | 'jugendzimmer90';
-/** What one picks: the teen room then looks like its decade. */
+export type StubeRoomId = 'wohnzimmer80' | 'kinderzimmer' | 'jugendzimmer70' | 'jugendzimmer80' | 'jugendzimmer90' | 'wohnzimmer2000' | 'jugendzimmer2000';
+/** What one picks: teen and living room then look like their time. */
 export type StubeRoomKind = 'living' | 'child' | 'teen';
 
 const KEY = 'retromind.stubeRoom.pick';
@@ -39,10 +39,10 @@ export function stubeRoomKind(): StubeRoomKind {
 
 export function getStubeRoom(): StubeRoomId {
   const kind = stubeRoomKind();
-  if (kind === 'living') return 'wohnzimmer80';
-  if (kind === 'child') return 'kinderzimmer';
   const year = getStubeTime()?.year ?? 1990;
-  return year < 1980 ? 'jugendzimmer70' : year < 1990 ? 'jugendzimmer80' : 'jugendzimmer90';
+  if (kind === 'living') return year < 2000 ? 'wohnzimmer80' : 'wohnzimmer2000';
+  if (kind === 'child') return 'kinderzimmer';
+  return year < 1980 ? 'jugendzimmer70' : year < 1990 ? 'jugendzimmer80' : year < 2000 ? 'jugendzimmer90' : 'jugendzimmer2000';
 }
 
 export function setStubeRoom(room: StubeRoomKind) {

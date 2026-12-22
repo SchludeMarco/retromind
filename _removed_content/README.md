@@ -273,3 +273,6 @@ gebaut oder ausgeliefert.
   Wohnzimmer). Vorlagen für `scripts/stube-rooms.py`, das daraus die Fotos in
   `public/stube/kind/`, `70er/` und `80er/` macht; in der App selbst nicht
   benutzt.
+  Dazu vom 2026-12-23 `wohn2000*` (Tag, Tag ohne Lampe, Abend) und
+  `jugend2000` für `scripts/stube-rooms-2000.py` (`public/stube/wohn2000/`,
+  `jugend2000/`).
