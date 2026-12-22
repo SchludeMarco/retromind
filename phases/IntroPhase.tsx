@@ -19,6 +19,7 @@ import { dailyMemoryId } from '../lib/dailyQuestion';
 import { lazyLoad } from '../lib/lazyLoad';
 import { DataNotes } from '../components/DataNotes';
 import { TodayBoard, openTodayCard, useTodayDone, TODAY_EVENT, type TodayId } from '../components/TodayBoard';
+import { LiveNews } from '../components/LiveNews';
 import { StubeHub, StubeAction, openStubeArea, closeStubeArea, type StubeArea, type StubePanel } from '../components/StubeHub';
 import { openGaming } from '../lib/gamingLink';
 import { openTimetravel, timetravelOpened, type TimetravelArea } from '../lib/timetravelLink';
@@ -402,10 +403,12 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
     const panels: Record<StubeArea, StubePanel> = {
       calendar: {
         kicker: tr('Wall calendar', 'Wandkalender'),
-        title: tr('Today', 'Heute'),
-        intro: tr('Four little games a day. The red note stays up until they are done.', 'Vier kleine Spiele am Tag. Der rote Zettel bleibt hängen, bis alles erledigt ist.'),
+        // "Gegenwart", not "Heute" (Marco, 2026-12-22), with the live news.
+        title: tr('Present', 'Gegenwart'),
+        intro: tr('Live news and four little games a day. The red note stays up until the games are done.', 'Live-Nachrichten und vier kleine Spiele am Tag. Der rote Zettel bleibt hängen, bis die Spiele erledigt sind.'),
         body: (
           <>
+            <LiveNews />
             <TodayBoard warm focusDecade={focusDecade} memories={memories} onSave={onSaveMemory} birthYear={birthYear} />
             <WelcomeBackLetter warm userName={userName} dailyAnswered={dailyAnswered} />
           </>

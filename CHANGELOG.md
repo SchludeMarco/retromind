@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Wandkalender: aus „Heute“ wird „Gegenwart“, mit Live-Nachrichten** (2026-12-22, PR #PRNUM):
+  Der Wandkalender in der Stube und der Knopf in der Leiste heißen jetzt
+  „Gegenwart“. Ganz oben schaltest du dort Live-Nachrichten ein, mit
+  Senderwahl und großem Bild; darunter warten wie gewohnt die Spiele von
+  heute. Aus Back to the Future ist das Live-Video dafür verschwunden, dort
+  geht es wieder nur nach vorn. Die Musik macht Pause, solange das Video
+  läuft.
+
 - **Wind in der Stube** (2026-12-22, PR #485):
   Die Stube ist kein Standbild mehr: Das Fenster ist jetzt gekippt, und der
   Wind bauscht die Spitzengardinen, bewegt Vorhänge, Pflanzen und den

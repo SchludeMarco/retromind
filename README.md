@@ -62,8 +62,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   im Fotoalbum ist die Startseite kein langer Schlauch mehr, sondern ein
   fotorealistisches Wohnzimmer der frühen 80er (mit ChatGPT erzeugt, in vier
   Lichtstimmungen: Sonnenaufgang, Tag, Abend mit Lampe, Nacht mit Mond).
-  Jeder Gegenstand ist ein Bereich: der Wandkalender (Heute im Spiel und der
-  Brief), der Röhrenfernseher (öffnet die Spielhalle sofort, ohne
+  Jeder Gegenstand ist ein Bereich: der Wandkalender „Gegenwart“
+  (Live-Nachrichten, Heute im Spiel und der Brief), der Röhrenfernseher (öffnet die Spielhalle sofort, ohne
   Zwischenseite), das Kassettenradio (Radio, Musik
   meiner Kindheit, Lieblingssongs), das Fotoalbum auf dem Couchtisch
   (Zugfahrt, Buch, dein Jahr, „Mehr von damals“), das Fenster (startet Back to
@@ -107,6 +107,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Bewegung“, ohne WebGL oder auf überforderten Handys bleibt das Foto still.
   Gekipptes Fenster und Bewegungskarte (`wind.webp`) erzeugt
   [`scripts/stube-window.py`](scripts/stube-window.py).
+- **Live-Nachrichten in der „Gegenwart“** ([`components/LiveNews.tsx`](components/LiveNews.tsx)) –
+  der Wandkalender der Stube zeigt ganz oben Livestreams von
+  Nachrichtensendern über deren eigene YouTube-Streams (bis 2026-12-22 in Back
+  to the Future). Startet erst auf „Live einschalten“; meldet der Player, dass
+  ein Sender gerade nicht live ist, übernimmt der nächste. Senderwahl, großes
+  Bild quer; die Musik pausiert solange und kommt beim Ausschalten oder
+  Schließen zurück. YouTube lädt erst nach Zustimmung (dieselbe wie beim
+  Jahresvideo, widerrufbar in den Einstellungen).
 - **Stube als Einstieg mit „Next:“** ([`components/Interview.tsx`](components/Interview.tsx) `NextStep`,
   [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx), [`App.tsx`](App.tsx)) – die App öffnet in der
   Stube, die Zugfahrt startet nur auf Wunsch. Ein grün umrandeter Kasten
@@ -676,10 +684,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   gute Lesbarkeit gemacht). Oben eine Begrüßung mit Datum, Reiseziel,
   Adventskalender und dem runden „M“ für das Menü; unten eine feste Leiste
   mit fünf Bereichen für das, was man fast jeden Tag öffnet (seit 2026-12-21):
-  Zuhause (die Stube), Heute (öffnet den Wandkalender, eine rote Zahl zeigt,
+  Zuhause (die Stube), Gegenwart (öffnet den Wandkalender, eine rote Zahl zeigt,
   wie viele Tagesspiele noch offen sind), Radio (öffnet das Kassettenradio),
   Spielhalle (springt sofort in RetroMind Gaming, ohne Zwischenseite) und Future (startet die Reise nach Back to the Future sofort, mit
-  dem Zeitsprung über der Stube). Heute und Radio leuchten in der
+  dem Zeitsprung über der Stube). Gegenwart und Radio leuchten in der
   Leiste, solange ihr Bereich in der Stube offen ist. Zugfahrt und
   Erinnerungen liegen im Fotoalbum auf dem Couchtisch. Läuft Musik, sitzt
   der Musik-Streifen (Zurück, Play/Pause, Weiter, Titel) direkt über der

@@ -6,7 +6,7 @@ import { timetravelLinkProps, timetravelOpened, type TimetravelArea } from '../.
 // The photo album look's frame (Marco, 2026-12-06, the new surface he chose
 // from the design canvas): a greeting with the menu "M" on top, five areas in
 // a bar at the bottom. Since 2026-12-21 (Marco: "Echt bequem muss das sein")
-// only what friends open nearly every day: Zuhause, Heute (with the red
+// only what friends open nearly every day: Zuhause, Gegenwart (with the red
 // count of what is still open), Radio, Spielhalle and Future. The train ride
 // and the memories wait in the photo album on the coffee table. Shown on
 // the home page of the design "Fotoalbum" (lib/theme.ts useAlbum).
@@ -68,7 +68,7 @@ const ICONS: Record<AlbumTab, React.ReactNode> = {
 export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => void; todayLeft?: number }> = ({ active, onTab, todayLeft = 0 }) => {
   const tabs: { id: AlbumTab; label: string }[] = [
     { id: 'home', label: tr('Home', 'Zuhause') },
-    { id: 'today', label: tr('Today', 'Heute') },
+    { id: 'today', label: tr('Present', 'Gegenwart') },
     { id: 'radio', label: 'Radio' },
     { id: 'arcade', label: tr('Arcade', 'Spielhalle') },
     { id: 'timetravel', label: 'Future' },

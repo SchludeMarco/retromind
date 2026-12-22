@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Wandkalender: aus „Heute“ wird „Gegenwart“, mit Live-Nachrichten': {
+    title: 'Wall calendar: “Today” becomes “Present”, with live news',
+    text: 'The wall calendar in the living room and its button in the bar are now called “Present”. At the top you can switch on live news, with a choice of channels and a big picture; today’s games wait below as usual. The live video is gone from Back to the Future, which only looks ahead again. The music pauses while the video runs.',
+  },
   'Wind in der Stube': {
     title: 'Wind in the living room',
     text: 'The living room is no longer a still picture: the window is tilted open now, and the wind billows the lace curtains, moves the drapes, the plants and the calendar and makes the ceiling lamp sway a little. How hard it blows changes at random, from almost calm to a strong gust. This goes for the 80s living room and the 90s teen room.',
