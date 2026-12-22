@@ -975,7 +975,6 @@ export const GamingApp: React.FC = () => {
       className={`arcade${rainbow ? ' rainbow' : ''}${flicker ? ' flicker' : ''}${effectOn('party', state) ? ' party' : ''}${effectOn('crt', state) ? ' fx-crt' : ''}${effectOn('cursor', state) ? ' fx-cursor' : ''}${effectOn('vip', state) ? ' fx-vip' : ''}${effectOn('snow', state) ? ' fx-snow' : ''}${effectOn('santa', state) ? ' fx-santa' : ''}${effectOn('goldsnow', state) ? ' fx-goldsnow' : ''}`}
       data-palette={state.palette}
     >
-      <div className="stars" aria-hidden="true" />
       {/* Off-screen, always mounted: Spotify's player for the hall music. */}
       {/* Spotify swaps the ref'd element for its own iframe, so the hiding
           sits on a wrapper around it (gaming.css .spotify-host). */}

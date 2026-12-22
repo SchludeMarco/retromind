@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Spielhalle: Bilder bleiben am Handy ganz': {
+    title: 'Arcade: pictures stay whole on phones',
+    text: 'On some phones, parts of the picture stayed black when you entered the arcade: the living room and the time-jump tunnel were still being drawn unseen in the background, and the graphics memory ran out. Now only what you can see is drawn, which helps Back to the Future too. Also, the ARCADE sign is no longer cut off on tall phones, the greeting and hint at the entrance stand on a readable plate of their own, and short notes such as the daily visit use the full width.',
+  },
   'Starten erst, wenn alles geladen ist': {
     title: 'Start only once everything is loaded',
     text: 'The start button now stays gray and cannot be pressed ("Loading …") until RetroMind, RetroMind Gaming and Back to the Future have finished loading. The bars below show how far it is. Only if the loading makes no progress at all for 30 seconds, for example without internet, can you start anyway.',

@@ -18,6 +18,20 @@ html.rm-tt-lock body {
   pointer-events: none;
 }
 
+/* Once the app is there, nothing behind it is drawn any more: not RetroMind's
+   page, not the tunnel. Phones ran out of graphics memory and left the arcade
+   black (2026-12-22). Embedded players stay as they are, so music goes on. */
+html.rm-tt-settled body {
+  visibility: hidden;
+}
+html.rm-tt-settled :is(.rm-tt-portal.is-open, .music-dock-backdrop, .music-ticker, .rm-fav-card-wrap, .rm-preload-toast),
+html.rm-tt-settled iframe:not(.rm-tt-frame) {
+  visibility: visible;
+}
+.rm-tt-portal.is-settled > :is(.rm-tt-veil, .rm-tt-iris, .rm-tt-flash, .rm-tt-shock, .rm-tt-trails) {
+  visibility: hidden;
+}
+
 /* RetroMind dims a little as the tunnel opens. */
 .rm-tt-veil {
   position: absolute;

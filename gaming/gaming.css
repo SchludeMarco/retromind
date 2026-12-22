@@ -206,34 +206,6 @@ a {
   to { top: 110vh; }
 }
 
-/* --- Starfield behind everything --- */
-.stars,
-.stars::after {
-  position: fixed;
-  inset: -50% 0 0 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
-    radial-gradient(1px 1px at 120px 80px, #fff, transparent),
-    radial-gradient(2px 2px at 200px 160px, var(--a2), transparent),
-    radial-gradient(1px 1px at 300px 40px, #fff, transparent),
-    radial-gradient(2px 2px at 380px 220px, var(--a1), transparent);
-  background-size: 420px 260px;
-  opacity: 0.35;
-  animation: stars-fall 60s linear infinite;
-  z-index: 0;
-}
-.stars::after {
-  content: '';
-  inset: 0;
-  background-size: 300px 190px;
-  opacity: 0.6;
-  animation-duration: 35s;
-}
-@keyframes stars-fall {
-  to { transform: translateY(50%); }
-}
-
 /* --- Inside the hall: Marco's arcade picture behind the hub --- */
 .hall-bg {
   position: fixed;
@@ -241,14 +213,7 @@ a {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #0b0d14 url('/gaming/arcade-innen.webp') center / cover;
-}
-.hall-bg::before {
-  content: '';
-  position: absolute;
-  inset: -40px;
-  background: inherit;
-  filter: blur(24px) brightness(0.6);
+  background: #0b0d14;
 }
 .hb-photo {
   position: absolute;
@@ -1099,7 +1064,11 @@ html[data-ticker] .hub {
   gap: 12px;
   align-items: center;
   animation: toast-in 0.3s steps(3);
-  max-width: calc(100vw - 32px);
+  /* As wide as its text needs: "left: 50%" alone squeezed it to half a phone. */
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(680px, calc(100vw - 32px));
+  line-height: 1.35;
 }
 .toast-close {
   align-self: flex-start;
@@ -1147,8 +1116,6 @@ html[data-ticker] .hub {
 @media (prefers-reduced-motion: reduce) {
   .crt-glass,
   .crt-glass::after,
-  .stars,
-  .stars::after,
   .blink,
   .rainbow .brand {
     animation: none !important;
@@ -1473,8 +1440,7 @@ html[data-ticker] .hub {
   font-size: 17px;
   line-height: 1.5;
 }
-.arcade[data-palette='modul'] .crt-glass,
-.arcade[data-palette='modul'] .stars {
+.arcade[data-palette='modul'] .crt-glass {
   display: none;
 }
 .arcade[data-palette='modul'] .pixel-font,
@@ -2104,20 +2070,24 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
 .hall,
 .hall-anchor {
   translate: calc(var(--tx, 0) * -1.2cqw) calc(var(--ty, 0) * -0.8cqh);
-  will-change: translate;
+  /* "transform" keeps the photo at its size while you walk in: redrawn for
+     3.6x it took far more graphics memory than a phone has, and parts of the
+     picture went black (Marco, 2026-12-22). */
+  will-change: transform, translate;
 }
 .hall-anchor {
   pointer-events: none;
 }
 .hall,
 .hall-anchor {
-  --w: min(max(100cqw, 100cqh * 941 / 1672), 112cqh * 941 / 1672);
+  /* Tall phones: never so wide that the A and E of the ARCADE sign are cut off. */
+  --w: min(max(100cqw, 100cqh * 941 / 1672), 112cqh * 941 / 1672, max(100cqw * 941 / 800, 100cqh * 941 / 1882));
   --h: calc(var(--w) * 1672 / 941);
   position: absolute;
   width: var(--w);
   aspect-ratio: 941 / 1672;
   left: calc(50cqw - var(--w) / 2);
-  top: clamp(calc(100cqh - var(--h)), calc(50cqh - var(--h) * 0.5), 0px);
+  top: min(0px, max(100cqh - var(--h), 50cqh - var(--h) * 0.5));
   transform-origin: 50.7% 62%;
 }
 .hall {
@@ -2130,6 +2100,20 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   width: 100%;
   height: 100%;
   display: block;
+}
+/* On tall phones the street ends just above the screen's edge: it fades out. */
+.hall::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 9%;
+  background: linear-gradient(to bottom, transparent, #0d0b10);
+  pointer-events: none;
+}
+@media (min-aspect-ratio: 800 / 1672) {
+  .hall::after {
+    display: none;
+  }
 }
 /* One letter of the sign, lit; it flickers on like a real neon tube. */
 .neon-letter {
@@ -2259,6 +2243,11 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   filter: blur(0.8cqw);
   mix-blend-mode: screen;
   transform-origin: 50.7% 62%;
+  /* Only there once the door opens: until then it would cost memory unseen. */
+  visibility: hidden;
+}
+.entering .door-rays {
+  visibility: visible;
 }
 /* The lit ARCADE sign throws pink light onto the wall and the awning. */
 .neon-wash {
@@ -2296,6 +2285,8 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
   height: 100%;
   display: block;
   transform-origin: 0 50%;
+  /* Its own layer from the start, so no piece is missing as it swings open. */
+  will-change: transform;
 }
 .door-logo {
   position: absolute;
@@ -2324,14 +2315,39 @@ html[data-ticker] .arcade[data-palette='modul'] .hub {
 .entrance-controls > * {
   pointer-events: auto;
 }
-.entrance-controls > .entrance-hint {
+/* Greeting and hint stand on a plate of their own: written straight over the
+   door's pictures they were hard to read (Marco, 2026-12-22). */
+.entrance-plate {
+  max-width: min(420px, 100%);
+  padding: 8px 14px 10px;
+  background: rgba(12, 9, 14, 0.92);
+  border: 2px solid #b8791f;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+}
+.entrance-controls > .entrance-plate {
   pointer-events: none;
 }
+.entrance-plate .door-hello {
+  pointer-events: auto;
+}
 .entrance-hint {
-  max-width: 420px;
   margin: 0;
+  line-height: 1.3;
   color: #f1ece2;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+/* On wide screens there is room beside the photo: the controls stand there and
+   leave the door free. */
+@media (min-aspect-ratio: 3 / 2) {
+  .entrance-controls {
+    align-self: flex-end;
+    width: min(340px, calc(50cqw - 100cqh * 0.32));
+    overflow-y: auto;
+    max-height: 100%;
+    padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+    background: none;
+  }
 }
 /* The warning sign stands in the middle, the speaker to its right. */
 .entrance-row {

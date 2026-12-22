@@ -111,6 +111,8 @@ const TUNNEL_MS = 3400;
 /** Shorter when Timetravel is already loaded from before. */
 const TUNNEL_AGAIN_MS = 2600;
 const CALM_MS = 250;
+/** After the arrival: flash, shockwave and fire trails are over. */
+const SETTLE_MS = 1800;
 /** The jump back: the tunnel runs backwards until the landing, then the circle closes. */
 const CLOSE_LAND_MS = 2800;
 const CLOSE_MS = 3500;
@@ -723,6 +725,26 @@ export const TimetravelPortal: React.FC<{
     return () => window.clearTimeout(t);
   }, [phase, ready, foreign, calm]);
 
+  // Arrived and the flash is over: RetroMind's page and the tunnel lie unseen
+  // behind the app, but the phone still held them in graphics memory (about
+  // 200 MB). It ran out, and the arcade showed black patches instead of its
+  // pictures (Marco, 2026-12-22: "Das sieht alles sehr, naja, komisch aus").
+  // While the layer is open they are not drawn at all (timetravelPortal.css).
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    if (phase !== 'open' || foreign) return;
+    const root = document.documentElement;
+    const t = window.setTimeout(() => {
+      setSettled(true);
+      root.classList.add('rm-tt-settled');
+    }, SETTLE_MS);
+    return () => {
+      window.clearTimeout(t);
+      setSettled(false);
+      root.classList.remove('rm-tt-settled');
+    };
+  }, [phase, foreign]);
+
   // Nothing answers: offer to try again or open a tab.
   useEffect(() => {
     if (phase !== 'opening' || ready || foreign) return;
@@ -810,7 +832,7 @@ export const TimetravelPortal: React.FC<{
 
   return (
     <div
-      className={`rm-tt-portal is-${kind} is-${phase}${calm ? ' is-calm' : ''}${surge ? ' is-surge' : ''}${landing ? ' is-landing' : ''}${hasMusic ? ' has-music' : ''} no-print`}
+      className={`rm-tt-portal is-${kind} is-${phase}${calm ? ' is-calm' : ''}${surge ? ' is-surge' : ''}${landing ? ' is-landing' : ''}${settled ? ' is-settled' : ''}${hasMusic ? ' has-music' : ''} no-print`}
       style={{ ['--tt-x' as string]: x, ['--tt-y' as string]: y }}
       role={phase === 'closed' ? undefined : 'dialog'}
       aria-modal={phase === 'closed' ? undefined : true}

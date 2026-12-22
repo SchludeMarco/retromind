@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Spielhalle: Bilder bleiben am Handy ganz** (2026-12-22, PR #475):
+  Beim Betreten der Spielhalle blieben auf manchen Handys Teile des Bildes
+  schwarz, weil im Hintergrund unsichtbar noch die Stube und der
+  Zeitsprung-Tunnel mitgezeichnet wurden und der Grafikspeicher nicht
+  reichte. Jetzt wird nur noch gezeichnet, was du auch siehst; das hilft
+  auch Back to the Future. Dazu ist das ARCADE-Schild auf hohen Handys nicht
+  mehr angeschnitten, Begrüßung und Hinweis am Eingang stehen gut lesbar auf
+  einer eigenen Tafel, und kurze Hinweise wie „Tagesbesuch“ nutzen die ganze
+  Breite.
+
 - **Starten erst, wenn alles geladen ist** (2026-12-22, PR #474):
   Der Start-Knopf bleibt jetzt grau und lässt sich nicht drücken („Lädt
   noch …“), bis RetroMind, RetroMind Gaming und Back to the Future fertig

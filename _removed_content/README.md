@@ -251,3 +251,6 @@ gebaut oder ausgeliefert.
   „Spielhalle“ in der Leiste und der Fernseher in der Stube öffnen RetroMind
   Gaming jetzt direkt, ohne Zwischenschritt. Das Aussehen steht weiter in
   `index.css` (`rm-album-arcade-card`).
+- `gaming-sternenhimmel.css.txt`: der Sternenhimmel hinter RetroMind Gaming,
+  entfernt am 2026-12-22: Er lag seit den Fotos von Eingang und Halle ganz
+  verdeckt dahinter und kostete nur Grafikspeicher.
