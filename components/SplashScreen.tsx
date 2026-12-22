@@ -16,7 +16,7 @@ import { setFullSongsWanted, useFullSongsCheck, useFullSongsWanted } from '../li
 import { openSpotifyApp } from '../lib/spotifyConnect';
 import { beginSpotifyLogin } from '../lib/spotifyAuth';
 import { holdPreload, preloadFinished, usePreload } from '../lib/preload';
-import { PreloadLine, PreloadStatus } from './PreloadStatus';
+import { PreloadLine, PreloadNoteSlot, PreloadStatus } from './PreloadStatus';
 import { useVibrationOff, setVibrationOff, vibrate } from '../lib/haptics';
 
 // After the start button the time machine pulls you in (Marco, 2026-10-14):
@@ -668,6 +668,7 @@ export const SplashScreen: React.FC<{
             <span aria-hidden="true" className="rm-go-key">🔑</span>
             <span className="rm-flux-label">{keyReady ? tr('Start', 'Starten') : tr('Loading …', 'Lädt noch …')}</span>
           </button>
+          <PreloadNoteSlot />
           <PreloadStatus />
           {/* Sound and vibration, switched off and on at once (Marco,
               2026-12-21: "unten rechts … sollen sofort arbeiten"). */}

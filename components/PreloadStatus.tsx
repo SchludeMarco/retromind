@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { tr } from '../lib/i18n';
 import { preloadFinished, usePreload, type PreloadGroup, type PreloadGroupId } from '../lib/preload';
 import { playPreloadAllDone, playPreloadBling } from '../lib/preloadSounds';
@@ -67,12 +68,33 @@ export const PreloadLine: React.FC = () => {
   );
 };
 
+// The start screen keeps a free line between its button and the status; while
+// that is up, the notes appear there instead of over the page's lower part,
+// where they covered the status (Marco, 2026-12-22: "zwischen dem Start Button
+// und der Fortschrittsanzeige … damit immer alles sichtbar bleibt").
+let noteSlot: HTMLElement | null = null;
+const slotListeners = new Set<() => void>();
+const setNoteSlot = (el: HTMLElement | null) => {
+  noteSlot = el;
+  slotListeners.forEach((l) => l());
+};
+const subscribeSlot = (l: () => void) => {
+  slotListeners.add(l);
+  return () => {
+    slotListeners.delete(l);
+  };
+};
+
+/** The free line for the notes on the start screen. */
+export const PreloadNoteSlot: React.FC = () => <div ref={setNoteSlot} className="rm-preload-slot" />;
+
 /**
  * A small note that pops up for a moment as soon as one part has finished
  * preloading, wherever you are in the app (Marco, 2026-12-21: "Wenn der
  * Preload für einen Bereich fertig ist, soll ein kleines Ding kommen, damit
  * man weiß, ja, es geht jetzt"). Mounted once in start.tsx. Notes that come
- * close together queue up instead of overlapping.
+ * close together queue up instead of overlapping. On the start screen they
+ * use the PreloadNoteSlot.
  */
 export const PreloadToast: React.FC = () => {
   const p = usePreload();
@@ -98,6 +120,7 @@ export const PreloadToast: React.FC = () => {
     }
   }, [p]);
 
+  const slot = React.useSyncExternalStore(subscribeSlot, () => noteSlot);
   const current = queue[0];
   React.useEffect(() => {
     if (!current) return;
@@ -111,12 +134,14 @@ export const PreloadToast: React.FC = () => {
   }, [current]);
 
   if (!current) return null;
-  return (
-    <div className={`rm-preload-toast ${leaving ? 'is-leaving' : ''}`} role="status" aria-live="polite" key={current}>
+  const note = (
+    <div className={`rm-preload-toast ${slot ? 'is-in-slot' : ''} ${leaving ? 'is-leaving' : ''}`} role="status" aria-live="polite" key={current}>
       <span className="rm-preload-toast-check" aria-hidden="true">✓</span>
       <span>
-        <strong>{NAMES[current]}</strong> {tr('is ready – runs smoothly now', 'ist bereit – läuft jetzt flüssig')}
+        <strong>{NAMES[current]}</strong>{' '}
+        {slot ? tr('is ready', 'ist bereit') : tr('is ready – runs smoothly now', 'ist bereit – läuft jetzt flüssig')}
       </span>
     </div>
   );
+  return slot ? createPortal(note, slot) : note;
 };

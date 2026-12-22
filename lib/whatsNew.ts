@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  '„Ist bereit“ verdeckt nichts mehr': {
+    title: '“Is ready” no longer covers anything',
+    text: 'On the start screen the notes now appear between the start button and the loading status. On small phones the sound and vibration buttons no longer cover the status either.',
+  },
   '„Ab in die Vergangenheit“ leuchtet im Kreis': {
     title: '“Go back in time” lights up in a circle',
     text: 'Two lights now chase each other around the button, and they speed up when you tap it.',
