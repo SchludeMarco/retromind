@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der Startbildschirm läuft wie ein Motor** (2026-12-22, PR #NNN):
+  Logo, Start-Knopf und alles drumherum zittern jetzt wie bei einem Motor im
+  Leerlauf, und unten links qualmen zwei Auspuffrohre. Beim Tipp auf „Start“
+  gibt der Motor Gas: Es rüttelt kräftig, Flammen schlagen aus dem Auspuff,
+  eine Rauchwolke zieht über den Bildschirm, und das Handy vibriert mit (wenn
+  Vibration an ist).
+
 - **Back to the Future: Live-Nachrichten im Video** (2026-12-22, PR #480):
   „Sendung starten“ im Bereich „Jetzt“ zeigt jetzt echte Livestreams von
   Nachrichtensendern, mit Senderwahl und großem Bild. Die Musik macht solange
