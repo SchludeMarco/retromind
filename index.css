@@ -1835,6 +1835,21 @@ html[data-theme="nachtschicht"] .splash-start:active {
    after them in the page and are lifted above the smoke. */
 .rm-exhaust { position: absolute; left: 0; bottom: 0; transform-origin: 0 60%; pointer-events: none; }
 .rm-exhaust-smoke { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rm-exhaust-smoke.is-travel { z-index: 5; }
+/* The time circuits on the welcome screen shake with the running engine, and
+   harder once the journey starts (Marco, 2026-12-22). */
+.splash-content .rm-tc-mini { animation: rmIdle 0.62s linear infinite; }
+.splash-content .rm-tc-mini .rm-tc-row.is-red { animation: rmIdlePanel 0.27s linear infinite; }
+.splash-screen.is-warping .rm-tc-mini { animation: rmRev 0.11s linear infinite; }
+@keyframes rmIdlePanel {
+  0%, 100% { translate: 0 0; }
+  25% { translate: 0.9px -0.7px; }
+  50% { translate: -0.8px 0.8px; }
+  75% { translate: 0.6px 0.6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-content .rm-tc-mini, .splash-content .rm-tc-mini .rm-tc-row.is-red, .splash-screen.is-warping .rm-tc-mini { animation: none; }
+}
 .rm-exhaust-smoke.is-blast { position: fixed; z-index: 2147483001; }
 .rm-go-brand, .rm-go-gate .rm-go-button, .rm-go-gate .rm-preload { position: relative; z-index: 1; }
 .rm-go-toggles { z-index: 1; }

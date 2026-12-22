@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Zielzeit zittert mit, und die Abreise sprüht Funken** (2026-12-22, PR #482):
+  Auf dem Willkommensbildschirm vibriert die Anzeige mit Zielzeit und
+  Gegenwart jetzt wie am laufenden Motor. Beim Tipp auf „Ab in die
+  Vergangenheit“ sprühen Funken aus dem Knopf und der Anzeige.
+
 - **Der Startbildschirm läuft wie ein Motor** (2026-12-22, PR #481):
   Logo, Start-Knopf und alles drumherum zittern jetzt wie bei einem Motor im
   Leerlauf. Unten links qualmen zwei rostige Auspuffrohre, in den Ecken sitzen

@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Zielzeit zittert mit, und die Abreise sprüht Funken': {
+    title: 'The destination time shakes, and departure throws sparks',
+    text: 'On the welcome screen, the display with the destination and present time now vibrates like on a running engine. Tap “Go back in time” and sparks fly from the button and the display.',
+  },
   'Der Startbildschirm läuft wie ein Motor': {
     title: 'The start screen runs like an engine',
     text: 'The logo, the start button and everything around them now shake like an idling engine. Two rusty tailpipes smoke at the bottom left, rust and dirt sit in the corners, engine oil drips from the start button into a puddle, and sparks fly now and then. Tap “Start” and the engine revs: everything rattles, flames and sparks shoot out, oil splashes on the screen, a cloud of smoke rolls over it, and the phone vibrates along (if vibration is on).',
