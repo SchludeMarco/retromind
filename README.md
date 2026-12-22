@@ -461,9 +461,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Ein gemeinsames Design-System (Abstände, Kanten, Schatten, Knöpfe,
   Überschriften) beschreibt [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
 - **Motor im Leerlauf** – auf dem Startbildschirm zittert alles wie an einem
-  laufenden Motor, unten links qualmen zwei Auspuffrohre; der Druck auf
-  „Start“ gibt Gas, mit Flammen, Rauchwolke und Handy-Vibration
-  ([`components/Exhaust.tsx`](components/Exhaust.tsx), `rmIdle`/`rmRev` in
+  laufenden Motor, unten links qualmen zwei rostige Auspuffrohre, dazu Rost,
+  Dreck, tropfendes Motoröl und Funken; der Druck auf „Start“ gibt Gas, mit
+  Flammen, Funkenregen, Ölspritzern, Rauchwolke und Handy-Vibration
+  ([`components/Exhaust.tsx`](components/Exhaust.tsx),
+  [`components/EngineGrime.tsx`](components/EngineGrime.tsx), `rmIdle`/`rmRev` in
   `index.css`). Bei „Bewegung reduzieren“ bleibt alles ruhig.
 - **Zündung und Intro** – beim App-Start wird ein VW Golf 3 angelassen und
   springt an (echte Aufnahme, CC0, Quelle im Impressum), solange der Start-Knopf

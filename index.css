@@ -1818,6 +1818,19 @@ html[data-theme="nachtschicht"] .splash-start:active {
   76%, 88% { translate: -0.7px 0.5px; }
   82%, 94% { translate: 0.7px -0.5px; }
 }
+/* Rust, dirt and oil (components/EngineGrime.tsx; Marco, 2026-12-22). */
+.rm-grime { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: url('/splash/dirt.webp') 0 0 / 420px; }
+.rm-grime img { position: absolute; width: clamp(150px, 46vw, 300px); height: auto; max-width: none; opacity: 0.85; }
+.rm-grime .is-tl { left: 0; top: 0; }
+.rm-grime .is-tr { right: 0; top: 0; transform: scaleX(-1); }
+.rm-grime .is-bl { left: 0; bottom: 0; transform: scaleY(-1); opacity: 0.6; }
+.rm-grime .is-br { right: 0; bottom: 0; transform: scale(-1); opacity: 0.7; }
+.rm-button-grime { position: absolute; inset: 0; pointer-events: none; }
+.rm-button-rust {
+  position: absolute; inset: 0; background: url('/splash/rust-patch.webp') 20px 12px / 150px;
+  border-radius: 10px; -webkit-mask-image: radial-gradient(ellipse 58% 62% at 52% 48%, transparent 72%, #000 118%); mask-image: radial-gradient(ellipse 58% 62% at 52% 48%, transparent 72%, #000 118%);
+}
+.rm-button-oil { position: absolute; left: 0; top: calc(100% - 3px); width: 100%; height: 34px; }
 /* Tailpipes and smoke (components/Exhaust.tsx). The gate's contents come
    after them in the page and are lifted above the smoke. */
 .rm-exhaust { position: absolute; left: 0; bottom: 0; transform-origin: 0 60%; pointer-events: none; }

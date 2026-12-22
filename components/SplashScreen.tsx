@@ -4,6 +4,7 @@ import { MantelClock } from './MantelClock';
 import { RetroCar } from './RetroCar';
 import { DecadeGhosts } from './DecadeGhosts';
 import { BLAST_MS, ExhaustSmoke, Tailpipes } from './Exhaust';
+import { ButtonGrime, OilAndSparks, RustAndDirt } from './EngineGrime';
 import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START, GATE_OPEN_MS } from '../lib/clockSounds';
 import { setMuted, useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
@@ -617,8 +618,10 @@ export const SplashScreen: React.FC<{
         // button really stands alone.
         <div className="rm-go-gate rm-night-room fixed inset-0 z-[2147483000] flex flex-col items-center justify-center gap-10 px-6 text-center">
           {/* The idling engine's tailpipes, behind everything one can press. */}
+          <RustAndDirt />
           <Tailpipes />
           {!reduceMotion && <ExhaustSmoke />}
+          {!reduceMotion && <OilAndSparks />}
           {/* RetroMind's own name and slogan, so the gate looks like the app. */}
           <div aria-hidden="true" className="rm-go-brand">
             <span className="rm-tm-title">
@@ -648,6 +651,7 @@ export const SplashScreen: React.FC<{
             data-quiet
             autoFocus
           >
+            <ButtonGrime />
             <span aria-hidden="true" className="rm-go-key">🔑</span>
             <span className="rm-flux-label">{keyReady ? tr('Start', 'Starten') : tr('Loading …', 'Lädt noch …')}</span>
           </button>
@@ -685,7 +689,7 @@ export const SplashScreen: React.FC<{
         </div>,
         document.body,
       )}
-      {revving && !reduceMotion && createPortal(<ExhaustSmoke blast />, document.body)}
+      {revving && !reduceMotion && createPortal(<><ExhaustSmoke blast /><OilAndSparks blast /></>, document.body)}
       {(stage === 'flash' || stage === 'iris' || (stage === 'warp' && reduceMotion)) && (
         <div
           aria-hidden="true"

@@ -164,13 +164,19 @@ export const Tailpipes: React.FC = () => (
         <stop offset="0.55" stopColor="#160a05" />
         <stop offset="1" stopColor="#050403" />
       </radialGradient>
+      <pattern id="rmPipeRust" width={90} height={90} patternUnits="userSpaceOnUse">
+        <image href="/splash/rust-patch.webp" width={90} height={90} />
+      </pattern>
     </defs>
     {MOUTHS.map(({ x, y }) => (
       <g key={x} transform={`translate(${x} ${96 - y})`}>
         <rect x={-x - 4} y={-11} width={x - 12} height={22} fill="url(#rmPipeChrome)" opacity={0.8} />
         <rect x={-36} y={-14} width={36} height={28} fill="url(#rmPipeChrome)" />
         <ellipse cx={-36} cy={0} rx={5} ry={14} fill="url(#rmPipeChrome)" />
-        <ellipse cx={0} cy={0} rx={7} ry={14} fill="#e9e4da" />
+        {/* Rust eats at the chrome (Marco, 2026-12-22). */}
+        <rect x={-x - 4} y={-11} width={x - 32} height={22} fill="url(#rmPipeRust)" />
+        <rect x={-36} y={-14} width={36} height={28} fill="url(#rmPipeRust)" opacity={0.9} />
+        <ellipse cx={0} cy={0} rx={7} ry={14} fill="#c98d5c" />
         <ellipse cx={0.6} cy={0} rx={5.2} ry={11.6} fill="url(#rmPipeMouth)" />
       </g>
     ))}
