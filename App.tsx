@@ -33,7 +33,7 @@ import { TimeWarp } from './components/TimeWarp';
 import { startThaw } from './lib/thaw';
 import { setRoomEra } from './lib/roomEra';
 import { useChildhoodMusic } from './lib/childhoodMusic';
-import { destinationOf, isTravelDate, moveToDecade, musicDecadeOf, yearOf } from './lib/travelDate';
+import { destinationOf, isTravelDate, moveToDecade, musicDecadeOf, sweetSixteenOf, yearOf } from './lib/travelDate';
 import { announceWelcomeBack, announceYear } from './lib/robotVoice';
 import { playRewind } from './lib/clockSounds';
 import { JourneyBar } from './components/JourneyBar';
@@ -108,7 +108,7 @@ const App: React.FC = () => {
   } = session;
 
   // Where the time machine goes (lib/travelDate.ts): the date picked on the
-  // time circuits, else the birthday, else 30.12.1989. Its decade furnishes
+  // time circuits, else today when you were 16, else 30.12.1989. Its decade furnishes
   // the Stube and picks the music.
   const destinationDate = destinationOf(travelDate, user.birthDate);
   // "Music of my childhood" (lib/childhoodMusic.ts) keeps the music in the
@@ -1309,7 +1309,9 @@ const App: React.FC = () => {
                 onChange: (d) => { playSFX('click'); setTravelDate(d); },
                 onReset: () => { playSFX('click'); setTravelDate(null); },
                 childhoodDecade: focusDecade,
-                resetLabel: isTravelDate(user.birthDate)
+                resetLabel: sweetSixteenOf(user.birthDate)
+                  ? tr('Back to today when you were 16', 'Zurück zu heute, als du 16 warst')
+                  : isTravelDate(user.birthDate)
                   ? tr('Back to your birthday', 'Zurück zu deinem Geburtstag')
                   : tr('Back to 30 Dec 1989', 'Zurück zum 30.12.1989'),
               }}

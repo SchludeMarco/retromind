@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Zielzeit: heute, als du 16 warst** (2026-12-22, PR #487):
+  Die Zeitmaschine stellt sich jetzt jeden Tag von selbst auf das Datum von
+  heute in dem Jahr, in dem du 16 warst, statt auf deinen Geburtstag. Stube,
+  Musik und Ankunft richten sich danach. Du kannst weiter jedes andere Datum
+  wählen; es gilt dann bis zum Ende des Tages.
+
 - **Wind in der Stube** (2026-12-22, PR #485):
   Die Stube ist kein Standbild mehr: Das Fenster ist jetzt gekippt, und der
   Wind bauscht die Spitzengardinen, bewegt Vorhänge, Pflanzen und den

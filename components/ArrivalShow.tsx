@@ -145,7 +145,7 @@ export const TimeCircuitRow: React.FC<{ label: string; stamp: Stamp | null; tone
 );
 
 export const ArrivalShow: React.FC<{
-  /** "YYYY-MM-DD" of the destination (the birthday). */
+  /** "YYYY-MM-DD" of the destination. */
   birthDate: string;
   year: number;
   decade: string;
