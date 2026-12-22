@@ -98,6 +98,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Beim Antippen schwingt die Lampe wie ein echtes Pendel an der Decke aus
   (sie ist aus den Fotos ausgeschnitten, [`public/stube/lampe/`](public/stube/lampe/),
   die Fotos darunter sind ohne Lampe).
+  Das Fenster ist gekippt, und es weht herein
+  ([`components/StubeWind.tsx`](components/StubeWind.tsx)): Spitzengardinen,
+  Vorhänge, Pflanzen und Kalender bewegen sich, die Lampe schwingt leicht mit.
+  Die Windstärke wechselt alle paar Sekunden zufällig zwischen fast windstill,
+  Brise und Böe; bei Gewitter im Fensterwetter weht es stärker. Der Wind ruht,
+  solange ein Bereich offen oder die Stube nicht zu sehen ist; bei „weniger
+  Bewegung“, ohne WebGL oder auf überforderten Handys bleibt das Foto still.
+  Gekipptes Fenster und Bewegungskarte (`wind.webp`) erzeugt
+  [`scripts/stube-window.py`](scripts/stube-window.py).
 - **Stube als Einstieg mit „Next:“** ([`components/Interview.tsx`](components/Interview.tsx) `NextStep`,
   [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx), [`App.tsx`](App.tsx)) – die App öffnet in der
   Stube, die Zugfahrt startet nur auf Wunsch. Ein grün umrandeter Kasten
