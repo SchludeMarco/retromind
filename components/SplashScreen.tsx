@@ -30,6 +30,8 @@ const FLASH_MS = 320;
 const IRIS_MS = 1700;
 // Without motion: a calm fade through the light instead.
 const CALM_WARP_MS = 500;
+// And the start screen just fades instead of rolling up.
+const CALM_GATE_MS = 650;
 // How long the "the clock is running" note stays after the first tap.
 const HEARD_NOTE_MS = 6000;
 // The speed the time machine needs, reached as the warp swallows everything.
@@ -522,6 +524,8 @@ export const SplashScreen: React.FC<{
           className={`rm-flux-start relative ${at88 ? 'is-88' : ''}`}
           data-quiet
         >
+          {/* A light running round and round the button (Marco, 2026-12-22). */}
+          <span aria-hidden="true" className="rm-ring-light"><i /></span>
           <FluxIcon />
           <span className="rm-flux-text">
             <span className="rm-flux-label">{tr('Go back in time', 'Ab in die Vergangenheit')}</span>
@@ -606,6 +610,7 @@ export const SplashScreen: React.FC<{
       {!struck && !gate && <PreloadLine />}
       </div>
       {stage === 'warp' && !reduceMotion && <OilAndSparks travel />}
+      {revving && !struck && !reduceMotion && <div aria-hidden="true" className="rm-garage-dark" />}
       {at88 && !reduceMotion && (
         <div aria-hidden="true" className="rm-fire-trails">
           <span />
@@ -619,6 +624,13 @@ export const SplashScreen: React.FC<{
         // button really stands alone.
         <div className="rm-go-gate rm-night-room fixed inset-0 z-[2147483000] flex flex-col items-center justify-center gap-10 px-6 text-center">
           {/* The idling engine's tailpipes, behind everything one can press. */}
+          {/* The garage door the screen turns into when it opens. */}
+          {!reduceMotion && (
+            <div aria-hidden="true" className="rm-door">
+              <span className="rm-door-slats" />
+              <span className="rm-door-rail" />
+            </div>
+          )}
           <RustAndDirt />
           <Tailpipes />
           {!reduceMotion && <ExhaustSmoke />}
@@ -647,7 +659,7 @@ export const SplashScreen: React.FC<{
               setRevving(true);
               holdPreload(IGNITION_HOLD_MS);
               ignitionRef.current?.fire();
-              setTimeout(() => { setGate(false); setKeyTurning(false); }, GATE_OPEN_MS);
+              setTimeout(() => { setGate(false); setKeyTurning(false); }, reduceMotion ? CALM_GATE_MS : GATE_OPEN_MS);
             }}
             data-quiet
             autoFocus

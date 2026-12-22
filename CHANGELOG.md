@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **„Ab in die Vergangenheit“ leuchtet im Kreis** (2026-12-22, PR #483):
+  Rund um den Knopf laufen jetzt zwei Lichter im Kreis, und beim Tippen
+  werden sie richtig schnell.
+
+- **Das Garagentor geht auf** (2026-12-22, PR #483):
+  Zwischen Startbildschirm und Uhr gibt es jetzt einen richtigen
+  Szenenwechsel: Nach dem Tipp auf „Start“ wird der Startbildschirm zu einem
+  Garagentor aus Stahl, ruckelt los und rattert nach oben. Dahinter tritt die
+  Uhr aus dem Dunkeln.
+
 - **Die Zielzeit zittert mit, und die Abreise sprüht Funken** (2026-12-22, PR #482):
   Auf dem Willkommensbildschirm vibriert die Anzeige mit Zielzeit und
   Gegenwart jetzt wie am laufenden Motor. Beim Tipp auf „Ab in die

@@ -1754,7 +1754,44 @@ html[data-theme="nachtschicht"] .splash-start:active {
   50% { translate: 2px 5px; }
   75% { translate: -1px 6px; }
 }
-.rm-go-gate:has(.is-turning) { animation: rmGoFade 0.65s ease-in forwards; }
+/* The way from the start screen to the clock is a real change of scene (Marco,
+   2026-12-22: "sollte ein sichtbarer Wechsel stattfinden"): while the engine
+   revs, the screen turns into a steel garage door, jerks loose and rattles up,
+   and the clock stands behind it. Lasts GATE_OPEN_MS (lib/clockSounds). */
+.rm-go-gate:has(.is-turning) { animation: rmDoorUp 1.7s linear both; overflow: hidden; will-change: transform; }
+@keyframes rmDoorUp {
+  0%, 30% { transform: translateY(0); animation-timing-function: ease-out; }
+  35% { transform: translateY(-5%); animation-timing-function: ease-in; }
+  40% { transform: translateY(-3%); animation-timing-function: ease-in; }
+  56% { transform: translateY(-24%); animation-timing-function: linear; }
+  60% { transform: translateY(-27%); animation-timing-function: ease-in; }
+  78% { transform: translateY(-62%); animation-timing-function: linear; }
+  100% { transform: translateY(-101%); }
+}
+.rm-door { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.rm-go-gate:has(.is-turning) .rm-door { animation: rmDoorShow 0.3s ease-out 0.1s both; }
+@keyframes rmDoorShow { to { opacity: 1; } }
+/* Its slats, and the striped rail along the bottom. */
+.rm-door-slats {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.55), transparent 18%, rgb(255 220 170 / 0.07) 50%, transparent 82%, rgb(0 0 0 / 0.55)),
+    repeating-linear-gradient(180deg, #100d0b 0 3px, #6d655c 3px 5px, #433d37 5px 24px, #2b2622 40px, #171310 46px);
+}
+.rm-door-rail {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 30px;
+  background: repeating-linear-gradient(-45deg, #e8a838 0 20px, #15110d 20px 40px);
+  border-top: 3px solid #8d867c; border-bottom: 6px solid #0a0807;
+  box-shadow: 0 -10px 18px rgb(0 0 0 / 0.6);
+}
+/* The clock and everything around it step out of the dark as the door lifts. */
+@keyframes rmGarageIn { 0%, 20% { scale: 0.86; } 72% { scale: 1.02; } 100% { scale: 1; } }
+@keyframes rmGarageLight { 0%, 30% { opacity: 0.92; } 100% { opacity: 0; } }
+.rm-garage-dark { position: absolute; inset: 0; z-index: 4; background: #050302; pointer-events: none; animation: rmGarageLight 1.9s ease-in both; }
+@media (prefers-reduced-motion: reduce) {
+  .rm-go-gate:has(.is-turning) { animation: rmGoFade 0.65s ease-in forwards; }
+  .rm-door { display: none; }
+}
 @keyframes rmGoFade { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
 /* The name, the slogan and "Start" pulse, so the screen calls to be started
    (Marco, 2026-12-21), all on the same slow 3.2 s beat (Marco, 2026-12-21: "soll langsam sein") as the button's glow
@@ -1808,7 +1845,7 @@ html[data-theme="nachtschicht"] .splash-start:active {
   75% { translate: -2px -2px; rotate: 0.3deg; }
 }
 /* The welcome screen behind the gate still shakes and settles. */
-.splash-screen.is-revving .splash-content { animation: rmRevSettle 2.6s linear both; }
+.splash-screen.is-revving .splash-content { animation: rmRevSettle 2.6s linear both, rmGarageIn 2.1s ease-out both; }
 @keyframes rmRevSettle {
   0%, 100% { translate: 0 0; }
   4%, 12%, 20%, 28%, 36% { translate: -3px 2px; }
@@ -1818,6 +1855,23 @@ html[data-theme="nachtschicht"] .splash-start:active {
   76%, 88% { translate: -0.7px 0.5px; }
   82%, 94% { translate: 0.7px -0.5px; }
 }
+/* "Go back in time" lights up in a circle: two comets of light chase each
+   other around the button's edge (Marco, 2026-12-22), faster once pressed. */
+.rm-ring-light {
+  position: absolute; inset: -9px; padding: 6px; border-radius: 20px; overflow: hidden; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.rm-ring-light i {
+  position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; margin: -75% 0 0 -75%;
+  background: conic-gradient(
+    rgb(255 120 30 / 0.16) 0deg, rgb(255 120 30 / 0.16) 70deg, #ff7a1c 130deg, #ffd23f 165deg, #fffbe6 178deg, rgb(255 120 30 / 0.16) 181deg,
+    rgb(255 120 30 / 0.16) 250deg, #ff7a1c 310deg, #ffd23f 345deg, #fffbe6 358deg, rgb(255 120 30 / 0.16) 360deg);
+  animation: rmRingRun 2.4s linear infinite;
+}
+.splash-screen.is-warping .rm-ring-light i { animation-duration: 0.5s; }
+@keyframes rmRingRun { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rm-ring-light i { animation: none; } }
 /* Rust, dirt and oil (components/EngineGrime.tsx; Marco, 2026-12-22). */
 .rm-grime { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: url('/splash/dirt.webp') 0 0 / 420px; }
 .rm-grime img { position: absolute; width: clamp(150px, 46vw, 300px); height: auto; max-width: none; opacity: 0.85; }
