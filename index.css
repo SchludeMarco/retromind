@@ -1776,6 +1776,72 @@ html[data-theme="nachtschicht"] .splash-start:active {
   .rm-go-button, .rm-go-button.is-turning, .rm-go-button.is-turning .rm-go-key,
   .rm-go-brand .rm-tm-title, .rm-go-brand .rm-tm-sub, .rm-go-button .rm-flux-label { animation: none; }
 }
+/* The start screen idles like a real engine (Marco, 2026-12-22), and the tap
+   on "Start" revs it. Only translate and rotate, so the pulses above
+   (transform) run on. Each part shakes in its own beat, like loose metal. */
+.rm-go-brand, .rm-go-gate .rm-preload, .rm-go-toggles, .rm-exhaust { animation: rmIdle 0.62s linear infinite; }
+.rm-go-gate .rm-preload { animation-delay: -0.21s; }
+.rm-go-toggles { animation-delay: -0.4s; }
+.rm-exhaust { animation-name: rmIdlePipe; animation-duration: 0.31s; }
+.rm-go-button { animation: rmGoCall 3.2s ease-in-out infinite, rmIdle 0.62s linear -0.33s infinite; }
+@keyframes rmIdle {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  11% { translate: 0.8px -1.4px; rotate: 0.12deg; }
+  23% { translate: -0.6px 1.1px; rotate: -0.1deg; }
+  34% { translate: 0.4px -0.8px; rotate: 0.05deg; }
+  46% { translate: -1px 1.5px; rotate: -0.14deg; }
+  58% { translate: 0.7px -1px; rotate: 0.1deg; }
+  71% { translate: -0.5px 0.7px; rotate: -0.05deg; }
+  85% { translate: 0.9px -1.5px; rotate: 0.13deg; }
+}
+@keyframes rmIdlePipe {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  22% { translate: 1px -2px; rotate: -0.8deg; }
+  45% { translate: -1px 1px; rotate: 0.5deg; }
+  70% { translate: 1px 2px; rotate: 0.9deg; }
+}
+.rm-go-gate:has(.is-turning) :is(.rm-go-brand, .rm-preload, .rm-go-toggles, .rm-exhaust) { animation: rmRev 0.11s linear infinite; }
+@keyframes rmRev {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: -3px 2px; rotate: -0.5deg; }
+  50% { translate: 3px -3px; rotate: 0.5deg; }
+  75% { translate: -2px -2px; rotate: 0.3deg; }
+}
+/* The welcome screen behind the gate still shakes and settles. */
+.splash-screen.is-revving .splash-content { animation: rmRevSettle 2.6s linear both; }
+@keyframes rmRevSettle {
+  0%, 100% { translate: 0 0; }
+  4%, 12%, 20%, 28%, 36% { translate: -3px 2px; }
+  8%, 16%, 24%, 32%, 40% { translate: 3px -2px; }
+  45%, 55%, 65% { translate: -1.5px 1px; }
+  50%, 60%, 70% { translate: 1.5px -1px; }
+  76%, 88% { translate: -0.7px 0.5px; }
+  82%, 94% { translate: 0.7px -0.5px; }
+}
+/* Rust, dirt and oil (components/EngineGrime.tsx; Marco, 2026-12-22). */
+.rm-grime { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: url('/splash/dirt.webp') 0 0 / 420px; }
+.rm-grime img { position: absolute; width: clamp(150px, 46vw, 300px); height: auto; max-width: none; opacity: 0.85; }
+.rm-grime .is-tl { left: 0; top: 0; }
+.rm-grime .is-tr { right: 0; top: 0; transform: scaleX(-1); }
+.rm-grime .is-bl { left: 0; bottom: 0; transform: scaleY(-1); opacity: 0.6; }
+.rm-grime .is-br { right: 0; bottom: 0; transform: scale(-1); opacity: 0.7; }
+.rm-button-grime { position: absolute; inset: 0; pointer-events: none; }
+.rm-button-rust {
+  position: absolute; inset: 0; background: url('/splash/rust-patch.webp') 20px 12px / 150px;
+  border-radius: 10px; -webkit-mask-image: radial-gradient(ellipse 58% 62% at 52% 48%, transparent 72%, #000 118%); mask-image: radial-gradient(ellipse 58% 62% at 52% 48%, transparent 72%, #000 118%);
+}
+.rm-button-oil { position: absolute; left: 0; top: calc(100% - 3px); width: 100%; height: 34px; }
+/* Tailpipes and smoke (components/Exhaust.tsx). The gate's contents come
+   after them in the page and are lifted above the smoke. */
+.rm-exhaust { position: absolute; left: 0; bottom: 0; transform-origin: 0 60%; pointer-events: none; }
+.rm-exhaust-smoke { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rm-exhaust-smoke.is-blast { position: fixed; z-index: 2147483001; }
+.rm-go-brand, .rm-go-gate .rm-go-button, .rm-go-gate .rm-preload { position: relative; z-index: 1; }
+.rm-go-toggles { z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .rm-go-brand, .rm-go-button, .rm-go-gate .rm-preload, .rm-go-toggles, .rm-exhaust,
+  .rm-go-gate:has(.is-turning) :is(.rm-go-brand, .rm-preload, .rm-go-toggles, .rm-exhaust) { animation: none; }
+}
 /* Still loading (lib/preload.ts): greyed out and not pressable until everything is there. */
 /* The button keeps its pulse while warming up, so it never falls out of step
    with the name above it (Marco, 2026-12-21: "soll synchron sein"). */

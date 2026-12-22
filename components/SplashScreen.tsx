@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { MantelClock } from './MantelClock';
 import { RetroCar } from './RetroCar';
 import { DecadeGhosts } from './DecadeGhosts';
+import { BLAST_MS, ExhaustSmoke, Tailpipes } from './Exhaust';
+import { ButtonGrime, OilAndSparks, RustAndDirt } from './EngineGrime';
 import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START, GATE_OPEN_MS } from '../lib/clockSounds';
 import { setMuted, useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
@@ -323,6 +325,14 @@ export const SplashScreen: React.FC<{
   // The key on it simply turns with the tap (Marco, 2026-12-19: "Schlüssel
   // sollte sich einfach umdrehen"), then the screen opens.
   const [keyTurning, setKeyTurning] = useState(false);
+  // The tap revs the engine: a cloud from the tailpipes and a hard shake that
+  // carry on over the opening gate (Marco, 2026-12-22).
+  const [revving, setRevving] = useState(false);
+  useEffect(() => {
+    if (!revving) return;
+    const t = window.setTimeout(() => setRevving(false), BLAST_MS);
+    return () => window.clearTimeout(t);
+  }, [revving]);
   // The key turns only once everything is loaded: RetroMind, Gaming and Back
   // to the Future (Marco, 2026-12-22: "Der Starten-Button sollte … erst
   // verfügbar bzw. drückbar sein, wenn alles geladen ist").
@@ -457,7 +467,7 @@ export const SplashScreen: React.FC<{
     <div
       className={`splash-screen fixed inset-0 z-[900] overflow-hidden ${stage === 'iris' ? '' : 'rm-night-room'} ${
         struck ? 'pointer-events-none' : 'animate-fadeIn'
-      } ${stage === 'warp' && !reduceMotion ? 'is-warping' : ''} ${clock === 'engine' && !reduceMotion ? 'is-cranking' : ''}`}
+      } ${stage === 'warp' && !reduceMotion ? 'is-warping' : ''} ${clock === 'engine' && !reduceMotion ? 'is-cranking' : ''} ${revving && !struck && !reduceMotion ? 'is-revving' : ''}`}
     >
       {stage !== 'iris' && (
       <>
@@ -607,6 +617,11 @@ export const SplashScreen: React.FC<{
         // Above everything else on the page (lights, settings tab), so the
         // button really stands alone.
         <div className="rm-go-gate rm-night-room fixed inset-0 z-[2147483000] flex flex-col items-center justify-center gap-10 px-6 text-center">
+          {/* The idling engine's tailpipes, behind everything one can press. */}
+          <RustAndDirt />
+          <Tailpipes />
+          {!reduceMotion && <ExhaustSmoke />}
+          {!reduceMotion && <OilAndSparks />}
           {/* RetroMind's own name and slogan, so the gate looks like the app. */}
           <div aria-hidden="true" className="rm-go-brand">
             <span className="rm-tm-title">
@@ -626,7 +641,9 @@ export const SplashScreen: React.FC<{
               if (keyTurning || !keyReady) return;
               setKeyTurning(true);
               // The phone rattles along with the key (Android; iPhones ignore it).
-              vibrate([60, 40, 50, 40, 50, 40, 90]);
+              // Starter, then the engine revs up and settles (Marco, 2026-12-22).
+              vibrate([60, 40, 50, 40, 50, 40, 350, 30, 220, 40, 120, 50, 80, 60, 50, 70, 30]);
+              setRevving(true);
               holdPreload(IGNITION_HOLD_MS);
               ignitionRef.current?.fire();
               setTimeout(() => { setGate(false); setKeyTurning(false); }, GATE_OPEN_MS);
@@ -634,6 +651,7 @@ export const SplashScreen: React.FC<{
             data-quiet
             autoFocus
           >
+            <ButtonGrime />
             <span aria-hidden="true" className="rm-go-key">🔑</span>
             <span className="rm-flux-label">{keyReady ? tr('Start', 'Starten') : tr('Loading …', 'Lädt noch …')}</span>
           </button>
@@ -671,6 +689,7 @@ export const SplashScreen: React.FC<{
         </div>,
         document.body,
       )}
+      {revving && !reduceMotion && createPortal(<><ExhaustSmoke blast /><OilAndSparks blast /></>, document.body)}
       {(stage === 'flash' || stage === 'iris' || (stage === 'warp' && reduceMotion)) && (
         <div
           aria-hidden="true"

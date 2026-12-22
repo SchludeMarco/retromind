@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Der Startbildschirm läuft wie ein Motor': {
+    title: 'The start screen runs like an engine',
+    text: 'The logo, the start button and everything around them now shake like an idling engine. Two rusty tailpipes smoke at the bottom left, rust and dirt sit in the corners, engine oil drips from the start button into a puddle, and sparks fly now and then. Tap “Start” and the engine revs: everything rattles, flames and sparks shoot out, oil splashes on the screen, a cloud of smoke rolls over it, and the phone vibrates along (if vibration is on).',
+  },
   'Back to the Future: Live-Nachrichten im Video': {
     title: 'Back to the Future: live news on video',
     text: '“Start broadcast” in the “Now” area now shows real live streams from news channels, with a choice of channels and a big picture. The music pauses meanwhile and comes back by itself afterwards.',
