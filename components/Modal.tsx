@@ -1,5 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { playPop } from '../lib/uiSounds';
+import { growFromTap } from '../lib/magicFx';
 
 // `above` lifts the dialog over the welcome screen (SplashScreen, z-900).
 // `side` slides it in from the right edge at full height instead of popping
@@ -11,6 +12,11 @@ export const Modal: React.FC<{ onClose: () => void; label: string; above?: boole
   // dialog doesn't jump back to its first button and scroll to the top.
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
+
+  // The window grows out of the button that opened it.
+  useLayoutEffect(() => {
+    if (!side) growFromTap(ref.current);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;

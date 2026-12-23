@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Zehn neue Animationen in RetroMind und Gaming': {
+    title: 'Ten new animations in RetroMind and Gaming',
+    text: 'Switches squash and spring back when you flip them, big buttons follow your finger a little, and in tab rows the highlight glides to the new tab. Windows grow out of the button you tapped, the heart next to a song fills up like a glass, and rows of pictures lean when you swipe fast. While something loads, grey lines hold its place and fade softly into the text, a button you send with turns into its own progress bar, and in the dictionary the magnifier opens into the search field. You now delete by holding the button until it is full: in the chat, in the family book and in the settings; “Delete all my data” still asks once more. If your phone is set to reduced motion, everything stays calm.',
+  },
   'Aufgeräumte Ladeanzeige beim Start': {
     title: 'Tidier loading display at the start',
     text: 'Below the start button you now only see RetroMind. The Gaming edition and Back to the Future are gone from the display, because they load only when you open them.',
