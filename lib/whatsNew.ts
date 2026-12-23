@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Durchs Zimmer wischen': {
+    title: 'Swipe through the room',
+    text: 'The living room is now larger than the picture: swipe left or right to look around. It glides on softly and stays where you let go. In the rooms of the 2000s, 90s and 80s, near things pass by much faster than far ones. Arrows at the edge show what is waiting there, for example “Present, 4 open”; tap one to go there. This works in every room and on every phone.',
+  },
   'Wandkalender: aus „Heute“ wird „Gegenwart“, mit Live-Nachrichten': {
     title: 'Wall calendar: “Today” becomes “Present”, with live news',
     text: 'The wall calendar in the living room and its button in the bar are now called “Present”. At the top you can switch on live news, with a choice of channels and a big picture; today’s games wait below as usual. The live video is gone from Back to the Future, which only looks ahead again. The music pauses while the video runs.',

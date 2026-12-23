@@ -4,26 +4,52 @@
    in the sun, notes from the radio, rain on the glass) and a gentle look
    around when the phone tilts (--rm-look-x / --rm-look-y). */
 
-.rm-stube { width: 100%; }
+/* The room is larger than its frame, so one can swipe through it
+   (useStubePan.ts): --rm-room-h is the height of the whole room, up to 2.2
+   times the frame's width; the frame shows most of that height and about two
+   thirds of the width, on short or wide screens a little more. */
+.rm-stube { width: 100%; container-type: inline-size; }
 .rm-stube-room {
   position: relative;
   width: 100%;
-  aspect-ratio: 1024 / 1536;
-  max-width: calc(78vh * 1024 / 1536);
+  --rm-room-h: min(98svh, 220cqi);
+  height: calc(var(--rm-room-h) * 0.84);
+  max-width: calc(var(--rm-room-h) * 0.5);
   margin: 0 auto;
   border-radius: 22px;
   overflow: hidden;
+  overflow: clip;
   background: #2a1d14;
   box-shadow: 0 12px 34px rgba(31, 22, 14, 0.32);
-  container-type: inline-size;
   --rm-look-x: 0;
   --rm-look-y: 0;
   /* Swiping sideways looks around, up and down still scrolls the page. */
   touch-action: pan-y pinch-zoom;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
+.rm-stube-pan {
+  position: absolute; left: 0; top: 0; height: var(--rm-room-h); aspect-ratio: 1024 / 1536;
+  container-type: inline-size; will-change: transform;
+}
+/* What lies beyond the edge, with an arrow there. */
+.rm-stube-more {
+  position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px;
+  min-width: 44px; min-height: 48px; padding: 6px 10px; border: 0; cursor: pointer;
+  background: rgba(30, 20, 14, 0.72); color: #fbf2df; font-size: 12px; font-weight: 700; line-height: 1.35;
+  -webkit-tap-highlight-color: transparent; animation: rm-stube-more-in 0.3s ease;
+}
+.rm-stube-more.is-left { left: 0; border-radius: 0 16px 16px 0; }
+.rm-stube-more.is-right { right: 0; border-radius: 16px 0 0 16px; flex-direction: row-reverse; text-align: right; }
+.rm-stube-more:focus-visible { outline: 3px solid #ffd36b; outline-offset: -3px; }
+.rm-stube-more-text { display: flex; flex-direction: column; }
+.rm-stube-more b { align-self: flex-start; margin-top: 2px; padding: 2px 7px; border-radius: 999px; font-weight: 800; }
+.rm-stube-more.is-right b { align-self: flex-end; }
+.rm-stube-more b.is-red { background: #d9483b; color: #fff; }
+.rm-stube-more b.is-green { background: #39ff88; color: #10241a; }
+@keyframes rm-stube-more-in { from { opacity: 0; } }
 /* A room with depth (StubeWind draws it): near and far move by themselves, and
    what lies over the photo moves with its spot (--rm-deep, from deepVar). */
-.rm-stube-room[data-deep] > .rm-stube-scene, .rm-stube-room[data-deep] > .rm-stube-hits { transform: none; transition: none; }
+.rm-stube-room[data-deep] .rm-stube-scene, .rm-stube-room[data-deep] .rm-stube-hits { transform: none; transition: none; }
 .rm-stube-room[data-deep] .rm-deep {
   translate: calc(var(--rm-look-x) * var(--rm-deep) * 1cqi) calc(var(--rm-look-y) * var(--rm-deep) * 1cqi);
 }

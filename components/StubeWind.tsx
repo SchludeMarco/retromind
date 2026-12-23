@@ -237,8 +237,9 @@ export const StubeWind: React.FC<{
 
     let scale = 1;
     let whole = true; // the whole picture has to be drawn, not only the spots
+    // With depth the whole picture is redrawn while swiping: not more pixels than needed.
     const resize = () => {
-      const w = Math.min(W, Math.round(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2) * scale));
+      const w = Math.min(deep ? 860 : W, Math.round(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2) * scale));
       if (!w || w === canvas.width) return;
       canvas.width = w;
       canvas.height = Math.round((w * H) / W);

@@ -1,0 +1,193 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { DEEP_ATTR, type Look } from './StubeWind';
+
+// Swiping through the Stube (Marco, 2026-12-23: "ich dachte ich kann im Raum
+// rumswipen"). The room is larger than its frame: a sideways swipe moves the
+// view, which runs on softly and stays where it is left. Moving the view is a
+// plain CSS transform, so it works on every phone and in every room; in rooms
+// with depth it also is the look (StubeWind), so near things move much more
+// than far ones. Tilting the phone or the mouse adds a little to that.
+
+/** Where the view sits: 0 … 1 across what lies outside the frame. */
+interface Pan { x: number; y: number }
+const START: Pan = { x: 0.5, y: 0.3 };
+/** A swipe starts here (px); below it is still a tap. */
+const SLOP = 8;
+/** How long a flick runs on (ms). */
+const GLIDE = 320;
+
+const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v: number, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, v));
+
+/** What of the room lies outside the frame: a share of its width on each side. */
+export interface PanView { left: number; right: number }
+
+export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>) {
+  const look = useRef<Look>({ x: 0, y: 0 });
+  const go = useRef<(x: number) => void>(() => {});
+  // In steps, for the arrows at the edges: no render on every frame.
+  const [view, setView] = useState<PanView>({ left: 0, right: 0 });
+
+  useEffect(() => {
+    const el = roomRef.current;
+    const layer = panRef.current;
+    if (!el || !layer) return;
+    const calm = reduceMotion();
+    const pan: Pan = { ...START };
+    const tilt: Look = { x: 0, y: 0 };
+    const mouse: Look = { x: 0, y: 0 };
+    let spare = { x: 0, y: 0 }; // px of the room outside the frame
+    let width = 1;
+    let raf = 0;
+    let shown = '';
+
+    const update = () => {
+      layer.style.transform = `translate3d(${(-pan.x * spare.x).toFixed(1)}px, ${(-pan.y * spare.y).toFixed(1)}px, 0)`;
+      const left = Math.round((pan.x * spare.x * 50) / width) / 50;
+      const right = Math.round(((1 - pan.x) * spare.x * 50) / width) / 50;
+      if (`${left}|${right}` !== shown) {
+        shown = `${left}|${right}`;
+        setView({ left, right });
+      }
+      if (calm) return;
+      look.current = { x: clamp((spare.x ? pan.x * 2 - 1 : 0) + tilt.x + mouse.x), y: clamp(tilt.y + mouse.y) };
+      if (el.hasAttribute(DEEP_ATTR)) return;
+      el.style.setProperty('--rm-look-x', look.current.x.toFixed(4));
+      el.style.setProperty('--rm-look-y', look.current.y.toFixed(4));
+    };
+    const measure = () => {
+      width = layer.offsetWidth || 1;
+      spare = { x: Math.max(0, layer.offsetWidth - el.clientWidth), y: Math.max(0, layer.offsetHeight - el.clientHeight) };
+      update();
+    };
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(el);
+    sizes.observe(layer);
+    measure();
+
+    const halt = () => cancelAnimationFrame(raf);
+    const glideTo = (x: number, ms: number) => {
+      halt();
+      const from = pan.x;
+      const to = clamp(x, 0, 1);
+      if (calm) {
+        pan.x = to;
+        return update();
+      }
+      const t0 = performance.now();
+      const step = (now: number) => {
+        // Runs out like something pushed: fast first, then ever slower.
+        const t = Math.max(0, now - t0) / ms;
+        const k = t >= 5 ? 1 : 1 - Math.exp(-t);
+        pan.x = from + (to - from) * k;
+        update();
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    go.current = (x) => glideTo(x, 170);
+
+    let drag: { id: number; x: number; y: number; at: Pan; on: boolean; trail: { t: number; x: number }[] } | null = null;
+    let swiped = false;
+    const onDown = (e: PointerEvent) => {
+      if (drag || e.button !== 0) return;
+      swiped = false;
+      halt();
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, at: { ...pan }, on: false, trail: [] };
+    };
+    const onMove = (e: PointerEvent) => {
+      if (drag?.id === e.pointerId) {
+        const dx = e.clientX - drag.x;
+        if (!drag.on) {
+          if (Math.abs(dx) < SLOP) return;
+          drag.on = true;
+          swiped = true;
+          drag.x += Math.sign(dx) * SLOP; // no jump when it starts
+          el.setPointerCapture?.(e.pointerId);
+        }
+        drag.trail = [...drag.trail.filter((p) => e.timeStamp - p.t < 100), { t: e.timeStamp, x: e.clientX }];
+        // The room follows the finger, up and down too once it is a swipe.
+        if (spare.x) pan.x = clamp(drag.at.x - (e.clientX - drag.x) / spare.x, 0, 1);
+        if (spare.y) pan.y = clamp(drag.at.y - (e.clientY - drag.y) / spare.y, 0, 1);
+        return update();
+      }
+      if (e.pointerType === 'touch') return;
+      const r = el.getBoundingClientRect();
+      mouse.x = (((e.clientX - r.left) / r.width) * 2 - 1) * 0.3;
+      mouse.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+      update();
+    };
+    const onEnd = (e: PointerEvent) => {
+      if (drag?.id !== e.pointerId) return;
+      const { on, trail } = drag;
+      drag = null;
+      const first = trail.find((p) => e.timeStamp - p.t < 100);
+      const end = trail[trail.length - 1];
+      if (!on || e.type !== 'pointerup' || calm || !spare.x || !first || end.t - first.t < 10) return;
+      const speed = (end.x - first.x) / (end.t - first.t); // px per ms
+      if (Math.abs(speed) > 0.05) glideTo(pan.x - (speed * GLIDE) / spare.x, GLIDE);
+    };
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      // Let go outside before the swipe had begun.
+      if (drag?.id === e.pointerId && !drag.on) drag = null;
+      mouse.x = 0;
+      mouse.y = 0;
+      update();
+    };
+    // A swipe across a thing is no tap on it (a key press on it still is).
+    const onClick = (e: MouseEvent) => {
+      if (!swiped || e.detail === 0) return;
+      swiped = false;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    const noDrag = (e: Event) => e.preventDefault();
+    // With the keyboard: what gets the focus comes into view.
+    const onFocus = (e: FocusEvent) => {
+      const t = e.target as HTMLElement;
+      if (!layer.contains(t) || !t.matches(':focus-visible') || !spare.x) return;
+      const r = t.getBoundingClientRect();
+      const l = layer.getBoundingClientRect();
+      glideTo((r.left + r.width / 2 - l.left - el.clientWidth / 2) / spare.x, 170);
+    };
+
+    let base: { b: number; g: number; at: number } | null = null;
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (e.beta == null || e.gamma == null) return;
+      base ??= { b: e.beta, g: e.gamma, at: e.timeStamp };
+      // However the phone is held becomes the middle again after a while.
+      const k = 1 - Math.exp(-Math.max(0, Math.min(1000, e.timeStamp - base.at)) / 12000);
+      base = { b: base.b + (e.beta - base.b) * k, g: base.g + (e.gamma - base.g) * k, at: e.timeStamp };
+      tilt.x = clamp((e.gamma - base.g) / 20);
+      tilt.y = clamp((e.beta - base.b) / 20);
+      update();
+    };
+
+    if (!calm) window.addEventListener('deviceorientation', onTilt);
+    el.addEventListener('pointerdown', onDown);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerup', onEnd);
+    el.addEventListener('pointercancel', onEnd);
+    el.addEventListener('pointerleave', onLeave);
+    el.addEventListener('click', onClick, true);
+    el.addEventListener('dragstart', noDrag);
+    el.addEventListener('focusin', onFocus);
+    return () => {
+      halt();
+      sizes.disconnect();
+      window.removeEventListener('deviceorientation', onTilt);
+      el.removeEventListener('pointerdown', onDown);
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerup', onEnd);
+      el.removeEventListener('pointercancel', onEnd);
+      el.removeEventListener('pointerleave', onLeave);
+      el.removeEventListener('click', onClick, true);
+      el.removeEventListener('dragstart', noDrag);
+      el.removeEventListener('focusin', onFocus);
+    };
+  }, [roomRef, panRef]);
+
+  const panTo = useCallback((x: number) => go.current(x), []);
+  return { lookRef: look, view, panTo };
+}
