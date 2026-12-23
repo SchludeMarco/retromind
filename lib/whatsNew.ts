@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Auch das 2000er-Wohnzimmer ist doppelt so breit': {
+    title: 'The 2000s living room is twice as wide, too',
+    text: 'The living room now goes on beyond the window as well: a desk with a PC (arcade), a pinboard (heroes of your youth), a bookshelf (“Then & Now”) and a model railway (train ride).',
+  },
   'Das 2000er-Jugendzimmer ist doppelt so breit': {
     title: 'The 2000s teen room is twice as wide',
     text: 'Swipe right and the room goes on behind the window: there is a real PC on the desk that takes you into the arcade. The pinboard leads to the heroes of your youth, the bookshelf to “Then & Now”, and the model railway on the floor starts the train ride through your life. The new half has its own light in the morning, by day, in the evening and at night. The other rooms will follow.',
