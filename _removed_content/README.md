@@ -294,3 +294,7 @@ gebaut oder ausgeliefert.
 - `PreloadStatus-gaming-und-future.tsx.txt`: die Lade-Tafel des Startbildschirms
   mit den Zeilen „RetroMind Gaming“ und „Back to the Future“, entfernt am
   2026-12-23, weil beide nicht mehr vorab geladen werden.
+- `EngineGrime-oelflecken.tsx.txt`: das alte Öl des Startbildschirms (Pfütze am
+  Boden, Tropfen und Ölkante am Startknopf, Spritzer auf dem Glas beim Druck auf
+  „Start“), entfernt am 2026-12-23, ersetzt durch Öl, das am Logo herunterläuft
+  (Marco: „Die Ölflecken können weg“).
