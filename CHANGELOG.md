@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Das App-Symbol zeigt jetzt das richtige Logo** (2026-12-23, PR #500):
+  Auf dem Handy trägt RetroMind jetzt dasselbe Logo wie auf dem
+  Startbildschirm: die Uhr mit den silbernen Klingenflügeln und darunter der
+  Schriftzug „RetroMind“. In der Android-App erscheint es, sobald du die neue
+  Version der App installierst.
+
 - **Die Stube schwenkt von selbst** (2026-12-23, PR #499):
   Der Blick wandert jetzt ganz langsam durchs Zimmer, hin und wieder zurück.
   Sobald du etwas antippst, wischst oder einen Pfeil am Rand nimmst, bleibt er
