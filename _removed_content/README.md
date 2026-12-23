@@ -277,8 +277,8 @@ gebaut oder ausgeliefert.
   `jugend2000` für `scripts/stube-rooms-2000.py` (`public/stube/wohn2000/`,
   `jugend2000/`).
   `jugend2000-rechts-*`: die rechte Zimmerhälfte in vier Lichtern (2026-12-23)
-  für `scripts/stube-wide.py` (`public/stube/jugend2000/breit/`); `wohn2000-rechts-day` ebenso fürs
-  Wohnzimmer, nur bei Tag.
+  für `scripts/stube-wide.py` (`public/stube/jugend2000/breit/`); `wohn2000-rechts-day` und
+  `90er-rechts-day` ebenso für diese Zimmer, nur bei Tag.
 - `Interview-heimkehr-holztuer.tsx.txt`: die Heimkehr aus der Zugfahrt mit
   Holztür, Lampenlicht und „Endstation – Willkommen zurück in der Stube“
   (samt Stilen), entfernt am 2026-12-23, ersetzt durch eine langsame
