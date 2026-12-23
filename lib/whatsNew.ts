@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Kein Spotify-Hinweis mehr beim App-Start': {
+    title: 'No more Spotify note when the app starts',
+    text: 'Every time you opened the Android app, a box at the bottom said that Spotify was not connected in the background. It is gone. If the connection fails, the reason now only appears in the music player, with the “Open Spotify app” button to allow it.',
+  },
   'Das 80er-Jugendzimmer ist doppelt so breit': {
     title: 'The 80s teen room is twice as wide',
     text: 'Swipe past the window: on the desk there is the home computer with its tape deck and joystick that takes you into the arcade; in the evening and at night its screen glows blue. Plus a pinboard (heroes of your youth), a bookshelf (“Then & Now”) and a model railway (train ride).',

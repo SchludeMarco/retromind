@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Kein Spotify-Hinweis mehr beim App-Start** (2026-12-23, PR #497):
+  Beim Öffnen der Android-App kam jedes Mal unten der Kasten „Spotify im
+  Hintergrund nicht verbunden“. Der ist weg. Klappt die Verbindung nicht,
+  steht der Grund jetzt nur noch im Musikplayer, mit dem Knopf „Spotify-App
+  öffnen“ zum Erlauben.
+
 - **Das 80er-Jugendzimmer ist doppelt so breit** (2026-12-23, PR #496):
   Wisch am Fenster vorbei: Am Schreibtisch steht der Heimcomputer mit
   Datasette und Joystick, über den es in die Spielhalle geht; abends und nachts
