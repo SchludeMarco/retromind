@@ -17,11 +17,11 @@ import { ENGINE_URL, INTRO_URL, POWER_URL, loadRecording, sharedAudioContext } f
 // (holdPreload, pausePreload). The start screen shows the progress
 // (components/PreloadStatus.tsx).
 
-export type PreloadGroupId = 'retromind' | 'gaming' | 'future';
+export type PreloadGroupId = 'retromind';
 export type PreloadGroup = {
   done: number;
   total: number;
-  state: 'waiting' | 'loading' | 'done' | 'skipped';
+  state: 'waiting' | 'loading' | 'done';
 };
 export type PreloadState = {
   started: boolean;
@@ -35,8 +35,6 @@ let state: PreloadState = {
   started: false,
   groups: {
     retromind: { done: 0, total: 0, state: 'waiting' },
-    gaming: { done: 0, total: 0, state: 'waiting' },
-    future: { done: 0, total: 0, state: 'waiting' },
   },
 };
 const listeners = new Set<() => void>();
@@ -49,9 +47,9 @@ function setGroup(id: PreloadGroupId, next: Partial<PreloadGroup>) {
   set({ groups: { ...state.groups, [id]: { ...state.groups[id], ...next } } });
 }
 
-/** Everything is loaded (or left out): the start button may be pressed. */
+/** Everything is loaded: the start button may be pressed. */
 export function preloadFinished(p: PreloadState): boolean {
-  return p.started && Object.values(p.groups).every((g) => g.state === 'done' || g.state === 'skipped');
+  return p.started && Object.values(p.groups).every((g) => g.state === 'done');
 }
 
 /** The progress, for the start screen. */
@@ -110,9 +108,6 @@ export function startPreload() {
     started: true,
     groups: {
       retromind: { done: 0, total: SOUNDS.length, state: 'loading' },
-      // These load when they are opened.
-      gaming: { done: 0, total: 0, state: 'skipped' },
-      future: { done: 0, total: 0, state: 'skipped' },
     },
   });
   void loadSounds().then(() => setGroup('retromind', { state: 'done' }));
