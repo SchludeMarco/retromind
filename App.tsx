@@ -974,7 +974,7 @@ const App: React.FC = () => {
   // On the Stube the menu sits in the ticker at the bottom instead of the
   // handle at the right edge, so nothing lies over the cards (2026-12-06).
   const albumHome = album && verified && !showSplash && phase === 'intro';
-  // Heute and Radio in the bar light up while their area of the Stube is open.
+  // Gegenwart and Radio in the bar light up while their area of the Stube is open.
   const albumTabShown: AlbumTab = albumTab !== 'home' ? albumTab : stubeArea === 'calendar' ? 'today' : stubeArea === 'radio' ? 'radio' : 'home';
   // On the Stube the music shows above the bar once a song is loaded (Marco, 2026-12-21).
   // During the slow dissolve the Stube keeps its bars, so nothing pops.
@@ -1436,7 +1436,7 @@ const App: React.FC = () => {
               onTab={(t) => {
                 playSFX('click');
                 if (t === 'today' || t === 'radio') {
-                  // Heute and Radio are things in the Stube: open them right there.
+                  // Gegenwart and Radio are things in the Stube: open them right there.
                   setAlbumTab('home');
                   window.scrollTo({ top: 0 });
                   const area = t === 'today' ? 'calendar' : 'radio';

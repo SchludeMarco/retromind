@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Wandkalender: aus „Heute“ wird „Gegenwart“, mit Live-Nachrichten** (2026-12-22, PR #486):
+  Der Wandkalender in der Stube und der Knopf in der Leiste heißen jetzt
+  „Gegenwart“. Ganz oben schaltest du dort Live-Nachrichten ein, mit
+  Senderwahl und großem Bild; darunter warten wie gewohnt die Spiele von
+  heute. Aus Back to the Future ist das Live-Video dafür verschwunden, dort
+  geht es wieder nur nach vorn. Die Musik macht Pause, solange das Video
+  läuft.
+
 - **Die Stube bekommt Tiefe** (2026-12-23, PR #490):
   Neigst du das Handy, wischst du seitlich über das Bild oder bewegst du die
   Maus, bewegt sich Nahes jetzt anders als Fernes: Sessel, Bett und Couchtisch

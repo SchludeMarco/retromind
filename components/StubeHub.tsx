@@ -14,7 +14,7 @@ import './stubeHub.css';
 // und lieblos … lieber etwas fotorealistisches, das aber trotzdem noch
 // beweglich und antippbar ist"). Instead of one long scroll, a photo of an
 // early-80s living room in four lights (made with ChatGPT, public/stube/):
-// every thing in it is an area, and a tap zooms into it and shows what it holds (the calendar: today's games, the TV: the
+// every thing in it is an area, and a tap zooms into it and shows what it holds (the calendar: the present with today's games and live news, the TV: the
 // arcade, the radio: music, the photo album: your memories and the journey,
 // the window: Back to the Future, the phone: your friends). The light
 // follows the real sun, hour by hour (lib/daylight.ts).
@@ -65,7 +65,7 @@ const pct = (x: number, y: number, w: number, h: number): React.CSSProperties =>
 });
 
 const THINGS: Thing[] = [
-  { id: 'calendar', label: tr('Today', 'Heute'), color: '#ff6b5b' },
+  { id: 'calendar', label: tr('Present', 'Gegenwart'), color: '#ff6b5b' },
   { id: 'window', label: tr('Future', 'Zukunft'), color: '#7aa7ff' },
   { id: 'phone', label: tr('Friends', 'Freunde'), color: '#ff7aa8' },
   { id: 'tv', label: tr('Arcade', 'Spielhalle'), color: '#39ff88' },

@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Wandkalender: aus „Heute“ wird „Gegenwart“, mit Live-Nachrichten': {
+    title: 'Wall calendar: “Today” becomes “Present”, with live news',
+    text: 'The wall calendar in the living room and its button in the bar are now called “Present”. At the top you can switch on live news, with a choice of channels and a big picture; today’s games wait below as usual. The live video is gone from Back to the Future, which only looks ahead again. The music pauses while the video runs.',
+  },
   'Die Stube bekommt Tiefe': {
     title: 'The living room gets depth',
     text: 'Tilt your phone, swipe sideways across the picture or move the mouse, and near things now move differently from far ones: armchairs, bed and coffee table drift one way, the wall, the TV and the street outside the window the other. The room feels like a real space instead of a flat photo. Now and then the view also wanders a little by itself. This works in the rooms of the 2000s, 90s and 80s. If your phone cannot keep up, the picture stays as it was.',
