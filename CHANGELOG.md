@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Motor und Beamer beim Start der Zeitreise** (2026-12-23, PR #NNN):
+  Wenn du „Ab in die Vergangenheit“ drückst, heult jetzt ein Motor auf,
+  während der Tacho auf 88 rast, und mit dem weißen Licht schlägt ein Beamer
+  ein. Über dem Motor flüstert weiter die Stimme „The power of your past“.
+
 - **Die Schilder in der Stube lassen sich antippen** (2026-12-23, PR #505):
   Bisher passierte nichts, wenn du auf die Schrift neben oder unter einem
   Gegenstand getippt hast, zum Beispiel auf „Damals & heute“ neben dem

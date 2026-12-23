@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { ENGINE_URL, INTRO_URL, POWER_URL, loadRecording, sharedAudioContext } from './clockSounds';
+import { ENGINE_URL, INTRO_URL, LAUNCH_URL, loadRecording, sharedAudioContext } from './clockSounds';
 
 // Preloading. Since 2026-12-23 only what the start itself plays: Marco, "das
 // Preloading muss nicht alles volle Kante sein … nur Bereiche, die man
@@ -7,7 +7,7 @@ import { ENGINE_URL, INTRO_URL, POWER_URL, loadRecording, sharedAudioContext } f
 // RetroMind, Gaming and Back to the Future was fetched ahead and the start
 // button waited for all of it, too much for a weak phone.
 //
-// While the start screen is up, the start's sounds (engine, jingle, whisper)
+// While the start screen is up, the start's sounds (engine, jingle, launch)
 // are fetched and decoded one by one, so the key can start them at once. The
 // lazy parts (quiz, cookbook …) load when they are opened; Gaming and Back to
 // the Future load during the time jump that leads there
@@ -29,7 +29,7 @@ export type PreloadState = {
 };
 
 /** The start's recordings, decoded ahead (lib/clockSounds). */
-const SOUNDS = [ENGINE_URL, INTRO_URL, POWER_URL];
+const SOUNDS = [ENGINE_URL, INTRO_URL, LAUNCH_URL];
 
 let state: PreloadState = {
   started: false,
