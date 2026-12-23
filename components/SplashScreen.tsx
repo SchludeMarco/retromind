@@ -4,7 +4,8 @@ import { MantelClock } from './MantelClock';
 import { RetroCar } from './RetroCar';
 import { DecadeGhosts } from './DecadeGhosts';
 import { BLAST_MS, ExhaustSmoke, Tailpipes } from './Exhaust';
-import { ButtonGrime, OilAndSparks, RustAndDirt } from './EngineGrime';
+import { ButtonGrime, Sparks, RustAndDirt } from './EngineGrime';
+import { LogoOil } from './LogoOil';
 import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START, GATE_OPEN_MS } from '../lib/clockSounds';
 import { setMuted, useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
@@ -600,7 +601,7 @@ export const SplashScreen: React.FC<{
       {/* Still preloading after the start button (lib/preload.ts): one quiet line. */}
       {!struck && !gate && <PreloadLine />}
       </div>
-      {stage === 'warp' && !reduceMotion && <OilAndSparks travel />}
+      {stage === 'warp' && !reduceMotion && <Sparks travel />}
       {revving && !struck && !reduceMotion && <div aria-hidden="true" className="rm-garage-dark" />}
       {at88 && !reduceMotion && (
         <div aria-hidden="true" className="rm-fire-trails">
@@ -625,12 +626,13 @@ export const SplashScreen: React.FC<{
           <RustAndDirt />
           <Tailpipes />
           {!reduceMotion && <ExhaustSmoke />}
-          {!reduceMotion && <OilAndSparks />}
+          {!reduceMotion && <Sparks />}
           {/* RetroMind's own name and slogan, so the gate looks like the app. */}
           <div aria-hidden="true" className="rm-go-brand">
             <span className="rm-tm-title">
               <span className="rm-tm-logo is-full">
                 <img src="/retromind-logo-metal.webp" alt="" width={1056} height={680} fetchPriority="high" />
+                <LogoOil still={reduceMotion} />
               </span>
             </span>
             <span className="rm-tm-sub">The power of your past</span>
@@ -694,7 +696,7 @@ export const SplashScreen: React.FC<{
         </div>,
         document.body,
       )}
-      {revving && !reduceMotion && createPortal(<><ExhaustSmoke blast /><OilAndSparks blast /></>, document.body)}
+      {revving && !reduceMotion && createPortal(<><ExhaustSmoke blast /><Sparks blast /></>, document.body)}
       {(stage === 'flash' || stage === 'iris' || (stage === 'warp' && reduceMotion)) && (
         <div
           aria-hidden="true"

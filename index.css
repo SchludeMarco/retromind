@@ -1878,7 +1878,7 @@ html[data-theme="nachtschicht"] .splash-start:active {
 .splash-screen.is-warping .rm-ring-light i { animation-duration: 0.5s; }
 @keyframes rmRingRun { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .rm-ring-light i { animation: none; } }
-/* Rust, dirt and oil (components/EngineGrime.tsx; Marco, 2026-12-22). */
+/* Rust, dirt (components/EngineGrime.tsx) and the oil on the logo (components/LogoOil.tsx; Marco, 2026-12-22). */
 .rm-grime { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: url('/splash/dirt.webp') 0 0 / 420px; }
 .rm-grime img { position: absolute; width: clamp(150px, 46vw, 300px); height: auto; max-width: none; opacity: 0.85; }
 .rm-grime .is-tl { left: 0; top: 0; }
@@ -1890,7 +1890,8 @@ html[data-theme="nachtschicht"] .splash-start:active {
   position: absolute; inset: 0; background: url('/splash/rust-patch.webp') 20px 12px / 150px;
   border-radius: 10px; -webkit-mask-image: radial-gradient(ellipse 58% 62% at 52% 48%, transparent 72%, #000 118%); mask-image: radial-gradient(ellipse 58% 62% at 52% 48%, transparent 72%, #000 118%);
 }
-.rm-button-oil { position: absolute; left: 0; top: calc(100% - 3px); width: 100%; height: 34px; }
+.rm-logo-oil { position: absolute; inset: 0; pointer-events: none; }
+.rm-logo-oil canvas { position: absolute; }
 /* Tailpipes and smoke (components/Exhaust.tsx). The gate's contents come
    after them in the page and are lifted above the smoke. */
 .rm-exhaust { position: absolute; left: 0; bottom: 0; transform-origin: 0 60%; pointer-events: none; }

@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Das Öl läuft jetzt am Logo herunter** (2026-12-23, PR #509):
+  Auf dem Startbildschirm läuft das Motoröl langsam und zähflüssig über das
+  RetroMind-Logo und glänzt dabei, an der Spitze in der Mitte löst sich ab und
+  zu ein Tropfen. Die Ölflecken sind weg: die Pfütze am Boden, das Öl am
+  Startknopf und die Spritzer beim Druck auf „Start“.
+
 - **Motor und Beamer beim Start der Zeitreise** (2026-12-23, PR #508):
   Wenn du „Ab in die Vergangenheit“ drückst, heult jetzt ein Motor auf,
   während der Tacho auf 88 rast, und mit dem weißen Licht schlägt ein Beamer

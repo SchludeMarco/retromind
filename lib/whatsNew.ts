@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Das Öl läuft jetzt am Logo herunter': {
+    title: 'The oil now runs down the logo',
+    text: 'On the start screen the engine oil runs slowly and thickly over the RetroMind logo, shining as it goes, and now and then a drop falls from the tip in the middle. The oil stains are gone: the puddle on the ground, the oil on the start button and the splashes when you press “Start”.',
+  },
   'Motor und Beamer beim Start der Zeitreise': {
     title: 'Engine and beam at the start of the journey',
     text: 'When you press “Go back in time”, an engine now roars up while the speedometer races to 88, and a beam strikes with the white light. Over the engine the voice still whispers “The power of your past”.',
