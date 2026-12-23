@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Das App-Symbol zeigt jetzt das richtige Logo': {
+    title: 'The app icon now shows the real logo',
+    text: 'On your phone, RetroMind now carries the same logo as on the start screen: the clock with the silver blade wings and the name “RetroMind” below. In the Android app it appears once you install the new version of the app.',
+  },
   'Die Stube schwenkt von selbst': {
     title: 'The room pans by itself',
     text: 'The view now wanders through the room very slowly, to one side and back. As soon as you tap something, swipe or use an arrow at the edge, it stops and you steer yourself. The next time you come to the room, it starts again. If your phone is set to reduce motion, the room stays still as before.',

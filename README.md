@@ -960,8 +960,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   power of your past“ als Untertitel. Ab und zu zieht ein Lichtschimmer
   darüber (nicht bei weniger Bewegung;
   [`components/Header.tsx`](components/Header.tsx)). Die Vektor-Vorlagen für
-  Logo, Schriftzug, Emblem und App-Symbol liegen in
-  [`docs/logo/`](docs/logo/), auch die für
+  Logo, Schriftzug und Emblem liegen in
+  [`docs/logo/`](docs/logo/); das App-Symbol entsteht aus dem Logo mit
+  [`scripts/app-icon.py`](scripts/app-icon.py). Dort liegen auch die für
   das Geschwister-Logo von RetroMind Gaming; die von Back to the Future liegen
   in dessen eigenem Repo.
 - **Design wählbar** – in den Einstellungen unter „Design & Atmosphäre“:
