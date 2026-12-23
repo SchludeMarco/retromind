@@ -125,6 +125,37 @@ ROOMS = {
             ((648, 1058), (690, 982), (735, 962), (768, 985), (768, 1058)),
         ],
     ),
+    '80er': dict(
+        match=dict(day=0.7),
+        paper=True,
+        # Its floor starts lower than the left one's: ceiling edge, skirting board
+        # there and here. The outlines below are those of the levelled photo.
+        level=(293, 1112, 1075),
+        # The home computer is off by day; from the evening on its screen is blue.
+        screen=[(434, 710), (446, 705), (538, 705), (551, 712), (552, 783), (540, 790), (444, 790), (433, 781)],
+        blue=True,
+        wall=[
+            (box(778, 355, 1017, 1147), 1.13),
+            (box(72, 867, 270, 1160), 1.17), (box(745, 867, 798, 1155), 1.17), (box(417, 687, 580, 804), 1.1), (box(170, 744, 364, 840), 1.1), (box(607, 772, 726, 848), 1.12),
+            (box(273, 1016, 366, 1149), 1.14), (box(615, 983, 786, 1162), 1.14),
+        ],
+        thin=[
+            ([(100, 823), (765, 823), (798, 853), (798, 868), (70, 868), (70, 853)], (823, 1.1, 868, 1.2)),
+        ],
+        front=[
+            ([(412, 968), (428, 877), (450, 861), (590, 853), (610, 873), (598, 1006), (585, 1022), (500, 1035), (505, 1127), (600, 1171), (590, 1188), (450, 1214), (330, 1188), (314, 1165), (318, 1016), (312, 987), (330, 973)], 1.13),
+            ([(0, 1419), (200, 1421), (330, 1432), (450, 1441), (560, 1428), (640, 1439), (760, 1424), (880, 1411), (1024, 1419), (1024, H), (0, H)], (1411, 2.15, 1536, 2.4)),
+        ],
+        post=(0, 34, 2.42, 1410),
+        things=[
+            (111, 412, 406, 585), (416, 369, 570, 523), (432, 534, 540, 657), (582, 446, 733, 642), (119, 591, 385, 743),
+            (168, 742, 216, 836), (193, 796, 273, 844), (278, 775, 366, 842), (414, 685, 582, 806), (378, 796, 592, 855), (622, 769, 650, 825), (604, 815, 664, 852), (654, 789, 728, 836),
+            ((706, 347), (738, 285), (758, 245), (818, 220), (885, 245), (916, 282), (884, 349), (944, 349), (944, 319), (990, 319), (990, 349), (1018, 353), (1018, 1070), (776, 1070), (776, 613), (742, 613), (748, 548), (738, 433), (720, 386)),
+            (68, 821, 800, 939), (70, 863, 284, 1070), (271, 1014, 368, 1070), (743, 863, 800, 1070), (0, 0, 35, 1070),
+            ((410, 968), (426, 873), (450, 857), (592, 850), (613, 873), (601, 1010), (585, 1025), (500, 1037), (501, 1070), (484, 1070), (484, 1041), (412, 1046), (332, 1023), (330, 1070), (312, 1070), (314, 1016), (310, 985), (330, 970)),
+            ((612, 1070), (638, 989), (680, 980), (775, 1008), (790, 1070)),
+        ],
+    ),
 }
 
 
@@ -150,6 +181,18 @@ def matched(right, left, amount):
 
 def lin(a):
     return (a.astype(np.float32) / 255) ** 2.2
+
+
+def source(name, room, shot):
+    """The right photo as it came, only levelled: floor and skirting board at the
+    height they have on the left."""
+    img = cv2.imread(f'{SRC}/{name}-rechts-{shot}.webp')
+    if 'level' in room:
+        top, was, now = room['level']
+        y = np.interp(np.arange(H), [0, top, now, H - 1], [0, top, was, H - 1]).astype(np.float32)
+        x = np.arange(W, dtype=np.float32)
+        img = cv2.remap(img, np.repeat(x[None], H, 0), np.repeat(y[:, None], W, 1), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    return img
 
 
 def papered(img, hole, row, repeat):
@@ -180,7 +223,7 @@ def papered(img, hole, row, repeat):
     return np.uint8(np.clip(new * soft[..., None] + img * (1 - soft[..., None]), 0, 255))
 
 
-def in_light(right, day, shot, room, night):
+def in_light(right, day, shot, room, night, lit):
     """The right photo in another light: broadly what that light does to the left
     half, mirrored at the seam so both meet. The screen keeps its own light and,
     at night, throws some of it on the desk and the wall."""
@@ -197,6 +240,12 @@ def in_light(right, day, shot, room, night):
     r = ((broad(shot) + 3e-3) / (broad(day) + 3e-3))[:, ::-1]
     screen = cv2.GaussianBlur(outline(room['screen']).astype(np.float32), (0, 0), 1.2)[..., None]
     out = lin(right) * r
+    if room.get('blue'):
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        cx, cy = np.mean(room['screen'], 0)
+        shine = 1 - 0.35 * np.clip(((x - cx) / 62) ** 2 + ((y - cy) / 48) ** 2, 0, 1)
+        on = 255 * np.clip(np.float32((0.85, 0.22, 0.10)) * shine[..., None], 0, 1) ** (1 / 2.2)
+        right = np.where(screen > 0.01, on * 0.93 + right * 0.07, right) if lit else right
     if night:
         y, x = np.mgrid[0:H, 0:W].astype(np.float32)
         cx, cy = np.mean(room['screen'], 0)
@@ -259,13 +308,13 @@ def build(name, room):
     for shot in ('day', 'morning', 'evening', 'night'):
         a = cv2.imread(f'{left}/{shot}.webp')
         if shot in room['match']:
-            b = cv2.imread(f'{SRC}/{name}-rechts-{shot}.webp')
+            b = source(name, room, shot)
             if 'repaper' in room:
                 b = papered(b, **room['repaper'])
             b[foot:, x0:x1] = b[foot - (H - foot):foot, x0:x1][::-1]
             b = matched(b, a, room['match'][shot])
         else:
-            b = in_light(by_day, day, a, room, shot == 'night')
+            b = in_light(by_day, day, a, room, shot == 'night', shot != 'morning')
         if shot == 'day':
             by_day = b
         cv2.imwrite(f'{out}/{shot}.webp', np.hstack([a, b]), [cv2.IMWRITE_WEBP_QUALITY, 84])
@@ -276,7 +325,7 @@ def build(name, room):
     # Nothing on the right moves in the wind.
     wind = cv2.imread(f'{left}/wind.webp')
     cv2.imwrite(f'{out}/wind.webp', np.hstack([wind, np.zeros_like(wind)]), lossless)
-    right = depth_right(cv2.imread(f'{SRC}/{name}-rechts-day.webp'), room)
+    right = depth_right(source(name, room, 'day'), room)
     cv2.imwrite(f'{out}/tiefe.webp', np.hstack([cv2.imread(f'{left}/tiefe.webp'), right]), lossless)
     # The wall mask: like plain_wall in stube-colors.py.
     cv2.imwrite('/tmp/rechts.png', by_day)

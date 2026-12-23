@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Das 80er-Jugendzimmer ist doppelt so breit** (2026-12-23, PR #496):
+  Wisch am Fenster vorbei: Am Schreibtisch steht der Heimcomputer mit
+  Datasette und Joystick, über den es in die Spielhalle geht; abends und nachts
+  leuchtet sein Bildschirm blau. Dazu Pinnwand (Helden deiner Jugend),
+  Bücherregal („Damals & heute“) und Modelleisenbahn (Zugfahrt).
+
 - **Das 90er-Jugendzimmer ist doppelt so breit** (2026-12-23, PR #495):
   Wisch am Fenster vorbei: Am Schreibtisch steht jetzt ein beiger 90er-PC mit
   Röhrenmonitor, über den es in die Spielhalle geht (vorher über die Konsole).
