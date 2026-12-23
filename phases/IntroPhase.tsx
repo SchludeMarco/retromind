@@ -41,6 +41,8 @@ export const IntroPhase: React.FC<{
   onSelectGalleryItem: (item: GalleryItem) => void;
   diaryWritten: boolean;
   onOpenStage: (phase: AppPhase) => void;
+  /** Straight into one section of Explore (from a thing in the Stube). */
+  onOpenSparte: (s: 'heroes' | 'glossary') => void;
   userName: string;
   birthYear: number | null;
   memories: CapturedMemory[];
@@ -438,6 +440,26 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
             onClick={(e) => openGaming(e)}
           />
         ),
+      },
+      // The right half of the wide rooms (Marco, 2026-12-23: "mehr Bereiche
+      // bieten"): each opens right away.
+      board: {
+        kicker: tr('Pinboard', 'Pinnwand'),
+        title: tr('Heroes of your youth', 'Helden deiner Jugend'),
+        go: () => props.onOpenSparte('heroes'),
+        body: null,
+      },
+      shelf: {
+        kicker: tr('Bookshelf', 'Bücherregal'),
+        title: tr('Then & Now', 'Damals & heute'),
+        go: () => props.onOpenSparte('glossary'),
+        body: null,
+      },
+      train: {
+        kicker: tr('Model railway', 'Modelleisenbahn'),
+        title: tr('Train ride through your life', 'Zugfahrt durch dein Leben'),
+        go: () => onOpenInterview('next'),
+        body: null,
       },
       radio: {
         kicker: tr('Boombox', 'Kassettenradio'),

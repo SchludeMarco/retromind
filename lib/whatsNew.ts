@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Das 2000er-Jugendzimmer ist doppelt so breit': {
+    title: 'The 2000s teen room is twice as wide',
+    text: 'Swipe right and the room goes on behind the window: there is a real PC on the desk that takes you into the arcade. The pinboard leads to the heroes of your youth, the bookshelf to “Then & Now”, and the model railway on the floor starts the train ride through your life. The new half has its own light in the morning, by day, in the evening and at night. The other rooms will follow.',
+  },
   'Fernsehen aus deiner Zeit, Spielhalle am Computer': {
     title: 'TV from your time, arcade at the computer',
     text: 'The TV in the living room now shows videos from the year you travelled to, on six channels: The year, Commercials, Music, Series, Kids’ TV and Cinema, and you can zap on. The way into the arcade is now the computer: the home computer in the 80s teen room, the console in the 90s one, the laptop in the 2000s one. From the other rooms the bar at the bottom still takes you there.',

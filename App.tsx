@@ -1323,6 +1323,7 @@ const App: React.FC = () => {
               onSelectGalleryItem={selectGalleryItem}
               diaryWritten={diaryEntry.trim().length > 0}
               onOpenStage={openStage}
+              onOpenSparte={(s) => { setExploreSparte(s); openStage('exploration'); }}
               userName={user.name}
               birthYear={birthYear}
               memories={memories}

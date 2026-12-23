@@ -129,6 +129,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/stube-depth.py`](scripts/stube-depth.py)); Lampe, Farben und
   Tippflächen wandern mit. Kinderzimmer und 70er-Jugendzimmer bewegen sich noch
   als ganzes Bild.
+  **Doppelt so breit** ist bisher das Jugendzimmer der 2000er: Ein zweites Foto
+  schließt rechts an ([`scripts/stube-wide.py`](scripts/stube-wide.py), ein
+  Holzpfosten verdeckt die Naht), mit PC (Spielhalle), Pinnwand (Helden deiner
+  Jugend), Bücherregal („Damals & heute“) und Modelleisenbahn (Zugfahrt).
   **Durchs Zimmer wischen** ([`components/useStubePan.ts`](components/useStubePan.ts)):
   Das Zimmer ist gut 1,4-mal so breit wie sein Rahmen. Seitliches Wischen (oder
   Ziehen mit der Maus) verschiebt den Ausschnitt, er läuft weich nach und bleibt

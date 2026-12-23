@@ -10,7 +10,7 @@ import { DEEP_ATTR, type Look } from './StubeWind';
 
 /** Where the view sits: 0 … 1 across what lies outside the frame. */
 interface Pan { x: number; y: number }
-const START: Pan = { x: 0.5, y: 0.3 };
+const START_Y = 0.3;
 /** A swipe starts here (px); below it is still a tap. */
 const SLOP = 8;
 /** How long a flick runs on (ms). */
@@ -22,9 +22,10 @@ const clamp = (v: number, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, v));
 /** What of the room lies outside the frame: a share of its width on each side. */
 export interface PanView { left: number; right: number }
 
-export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>) {
+/** room: a new one starts afresh, with `middle` (a share of its width) in the frame's middle. */
+export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number) {
   const look = useRef<Look>({ x: 0, y: 0 });
-  const go = useRef<(x: number) => void>(() => {});
+  const go = useRef<(way: -1 | 1) => void>(() => {});
   // In steps, for the arrows at the edges: no render on every frame.
   const [view, setView] = useState<PanView>({ left: 0, right: 0 });
 
@@ -33,13 +34,14 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     const layer = panRef.current;
     if (!el || !layer) return;
     const calm = reduceMotion();
-    const pan: Pan = { ...START };
+    const pan: Pan = { x: 0, y: START_Y };
     const tilt: Look = { x: 0, y: 0 };
     const mouse: Look = { x: 0, y: 0 };
     let spare = { x: 0, y: 0 }; // px of the room outside the frame
     let width = 1;
     let raf = 0;
     let shown = '';
+    let moved = false;
 
     const update = () => {
       layer.style.transform = `translate3d(${(-pan.x * spare.x).toFixed(1)}px, ${(-pan.y * spare.y).toFixed(1)}px, 0)`;
@@ -49,8 +51,10 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
         shown = `${left}|${right}`;
         setView({ left, right });
       }
+      const from = (pan.x * spare.x) / width;
+      const seen = { from, to: from + el.clientWidth / width };
       if (calm) return;
-      look.current = { x: clamp((spare.x ? pan.x * 2 - 1 : 0) + tilt.x + mouse.x), y: clamp(tilt.y + mouse.y) };
+      look.current = { ...seen, x: clamp((spare.x ? pan.x * 2 - 1 : 0) + tilt.x + mouse.x), y: clamp(tilt.y + mouse.y) };
       if (el.hasAttribute(DEEP_ATTR)) return;
       el.style.setProperty('--rm-look-x', look.current.x.toFixed(4));
       el.style.setProperty('--rm-look-y', look.current.y.toFixed(4));
@@ -58,6 +62,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     const measure = () => {
       width = layer.offsetWidth || 1;
       spare = { x: Math.max(0, layer.offsetWidth - el.clientWidth), y: Math.max(0, layer.offsetHeight - el.clientHeight) };
+      if (!moved) pan.x = spare.x ? clamp((middle * width - el.clientWidth / 2) / spare.x, 0, 1) : 0.5;
       update();
     };
     const sizes = new ResizeObserver(measure);
@@ -68,6 +73,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     const halt = () => cancelAnimationFrame(raf);
     const glideTo = (x: number, ms: number) => {
       halt();
+      moved = true;
       const from = pan.x;
       const to = clamp(x, 0, 1);
       if (calm) {
@@ -85,7 +91,14 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       };
       raf = requestAnimationFrame(step);
     };
-    go.current = (x) => glideTo(x, 170);
+    // One step: most of what the frame shows.
+    go.current = (way) => {
+      if (!spare.x) return;
+      const step = (0.75 * el.clientWidth) / spare.x;
+      const to = pan.x + way * step;
+      // Hardly anything left after it: right to the edge.
+      glideTo(to < step * 0.4 ? 0 : to > 1 - step * 0.4 ? 1 : to, 170);
+    };
 
     let drag: { id: number; x: number; y: number; at: Pan; on: boolean; trail: { t: number; x: number }[] } | null = null;
     let swiped = false;
@@ -101,6 +114,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
         if (!drag.on) {
           if (Math.abs(dx) < SLOP) return;
           drag.on = true;
+          moved = true;
           swiped = true;
           drag.x += Math.sign(dx) * SLOP; // no jump when it starts
           el.setPointerCapture?.(e.pointerId);
@@ -186,8 +200,8 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       el.removeEventListener('dragstart', noDrag);
       el.removeEventListener('focusin', onFocus);
     };
-  }, [roomRef, panRef]);
+  }, [roomRef, panRef, room, middle]);
 
-  const panTo = useCallback((x: number) => go.current(x), []);
-  return { lookRef: look, view, panTo };
+  const step = useCallback((way: -1 | 1) => go.current(way), []);
+  return { lookRef: look, view, step };
 }
