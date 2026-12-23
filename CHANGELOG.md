@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Das Logo bringt dich in die Stube** (2026-12-23, PR #506):
+  Ein Tipp auf die geflügelte Uhr oben in der App führt dich jetzt von jeder
+  Station der Reise direkt zurück in die Stube.
+
 - **Aufgeräumte Ladeanzeige beim Start** (2026-12-23, PR #503):
   Unter dem Start-Knopf steht jetzt nur noch RetroMind. Die Gaming-Edition und
   Back to the Future sind aus der Anzeige verschwunden, denn sie laden erst,

@@ -354,6 +354,19 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // The logo at the top always leads back into the Stube itself (Marco,
+  // 2026-12-23), not to whatever area or tab was open there last.
+  const goToStube = () => {
+    closeStubeArea();
+    setAlbumTab('home');
+    if (phase !== 'intro') {
+      goHome();
+      return;
+    }
+    playSFX('click');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleResetJourney = () => {
     playSFX('click');
     resetJourney();
@@ -999,7 +1012,7 @@ const App: React.FC = () => {
       {!isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && !onTrain) && (
         <ControlHandle open={isSettingsOpen} hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} onClose={closeSettingsWithSfx} />
       )}
-      {warm && !albumHome && !showSplash && verified && <WarmTopBar phase={phase} onAdvent={openAdvent} />}
+      {warm && !albumHome && !showSplash && verified && <WarmTopBar phase={phase} onHome={goToStube} onAdvent={openAdvent} />}
       {showSplash && <SplashScreen destinationDate={destinationDate} onDestinationChange={setTravelDate} onLaunch={launchFromSplash} onReveal={() => setMenuRevealed(true)} onStart={() => setShowSplash(false)} />}
       {/* Off-screen, always mounted: autoplays the era's real Spotify
           playlist in the background once the first tap/click unlocks audio
@@ -1016,7 +1029,7 @@ const App: React.FC = () => {
           gets this card once they are through the name form, not in it. */}
       {!showSplash && verified && <MusicConsentBanner />}
 
-      {verified && !albumHome && (!warm || phase === 'intro') && <Header compact={phase !== 'intro'} />}
+      {verified && !albumHome && (!warm || phase === 'intro') && <Header compact={phase !== 'intro'} onHome={goToStube} />}
       {albumHome && (
         <AlbumHeader
           name={user.name}

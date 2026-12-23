@@ -407,6 +407,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Englisch (Wunder von Bern, Mustang). Erst acht, dann „Alle … bis heute
   zeigen“; am Ende „Heute“ mit dem Weg in Back to the Future. Keine KI,
   kein Server. Neue Sensationen kommen als Zeile in `lib/sinceThen.ts` dazu.
+- **Logo = zurück in die Stube** – ein Tipp auf die geflügelte Uhr oben
+  führt von jeder Station direkt in die Stube
+  ([`components/WarmChrome.tsx`](components/WarmChrome.tsx),
+  [`components/Header.tsx`](components/Header.tsx))
 - **Stuben-Ecke in jeder Station** – über jeder Station der Reise steht eine
   eigene Ecke der Stube (Sessel, Fernseher, Plattenspieler, Schreibtisch,
   Bücherregal, Kuchen), mit der schlafenden Katze und je einem Ding zum
