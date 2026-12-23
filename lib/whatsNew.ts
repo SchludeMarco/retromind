@@ -21,7 +21,6 @@ export interface WhatsNewSection {
   entries: WhatsNewEntry[];
 }
 
-const SEEN_KEY = 'retromind.whatsnew.seen';
 const MODULES = ['Zeitreise', 'Gaming-Edition'];
 
 // Entries that only concern the repository, not the app people use.
@@ -32,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'RetroMind startet schneller': {
+    title: 'RetroMind starts faster',
+    text: 'The start button now only waits for the start sounds, no longer for the whole app including Gaming and Back to the Future. Those load when you open them, during the time jump. The logo and slogan are there at once, even before the app has loaded. The photos of the room are much smaller but just as sharp, and only the photo of the current time of day is loaded. This mostly helps weaker phones.',
+  },
   'Kein Spotify-Hinweis mehr beim App-Start': {
     title: 'No more Spotify note when the app starts',
     text: 'Every time you opened the Android app, a box at the bottom said that Spotify was not connected in the background. It is gone. If the connection fails, the reason now only appears in the music player, with the “Open Spotify app” button to allow it.',
@@ -1656,26 +1659,6 @@ export const parseChangelog = (md: string): WhatsNewSection[] => {
 };
 
 export const WHATS_NEW: WhatsNewSection[] = parseChangelog(changelog);
-
-const newestId = () => WHATS_NEW[0]?.entries[0]?.id ?? '';
-
-/** True while the newest entry hasn't been seen on this device yet. */
-export const hasUnseenNews = (): boolean => {
-  try {
-    const seen = localStorage.getItem(SEEN_KEY);
-    return !!newestId() && seen !== newestId();
-  } catch {
-    return false;
-  }
-};
-
-export const markNewsSeen = () => {
-  try {
-    localStorage.setItem(SEEN_KEY, newestId());
-  } catch {
-    /* storage unavailable: the dot just shows again next time */
-  }
-};
 
 /** Titles of entries logged after the given day (YYYY-MM-DD), newest first, for the "since your last visit" letter. */
 export const newsSince = (day: string, max = 4): string[] =>

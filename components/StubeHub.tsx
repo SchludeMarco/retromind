@@ -457,17 +457,8 @@ export const StubeHub: React.FC<{
   const lit = weight('evening') + weight('night');
   const sunny = weight('day') + weight('morning');
 
-  // The other photos come once the room is there, for the next hours.
-  useEffect(() => {
-    const t = window.setTimeout(() => {
-      (Object.keys(SHOT_SRC) as RoomShot[]).forEach((s) => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = SHOT_SRC[s];
-      });
-    }, 4000);
-    return () => window.clearTimeout(t);
-  }, [SHOT_SRC]);
+  // Only the photos of the current light are loaded; another one comes when
+  // the hour or a tap on the lamp asks for it (each takes 6-12 MB of memory).
 
   // The phone's back button leads back into the room: an area is one step
   // in the history (pushed when it opens, like the Back to the Future layer).

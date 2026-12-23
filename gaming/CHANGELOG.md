@@ -8,6 +8,14 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **RetroMind startet schneller** (2026-12-23, PR #498):
+  Der Start-Knopf wartet nur noch auf die Start-Töne und nicht mehr auf die
+  ganze App samt Gaming und Back to the Future. Die laden jetzt erst, wenn du
+  sie öffnest, während des Zeitsprungs. Logo und Slogan stehen sofort da,
+  noch bevor die App geladen ist. Die Fotos der Stube sind deutlich kleiner
+  bei gleicher Schärfe, und geladen wird nur noch das Foto der aktuellen
+  Tageszeit. Das entlastet vor allem schwächere Handys.
+
 - **Das 80er-Jugendzimmer ist doppelt so breit** (2026-12-23, PR #496):
   Wisch am Fenster vorbei: Am Schreibtisch steht der Heimcomputer mit
   Datasette und Joystick, über den es in die Spielhalle geht; abends und nachts

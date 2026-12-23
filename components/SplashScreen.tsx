@@ -36,7 +36,7 @@ const CALM_GATE_MS = 650;
 const HEARD_NOTE_MS = 6000;
 // The speed the time machine needs, reached as the warp swallows everything.
 const TIME_SPEED = 88;
-// The start button waits until everything is preloaded (lib/preload.ts). Only
+// The start button waits until the start's sounds are loaded (lib/preload.ts). Only
 // if the loading makes no progress at all for this long (a dead connection)
 // does it let you start anyway, so nobody is locked out.
 const PRELOAD_STUCK_MS = 30_000;
@@ -335,9 +335,9 @@ export const SplashScreen: React.FC<{
     const t = window.setTimeout(() => setRevving(false), BLAST_MS);
     return () => window.clearTimeout(t);
   }, [revving]);
-  // The key turns only once everything is loaded: RetroMind, Gaming and Back
-  // to the Future (Marco, 2026-12-22: "Der Starten-Button sollte … erst
-  // verfügbar bzw. drückbar sein, wenn alles geladen ist").
+  // The key turns only once what the start needs is loaded (Marco, 2026-12-22:
+  // "Der Starten-Button sollte … erst verfügbar bzw. drückbar sein, wenn alles
+  // geladen ist"); since 2026-12-23 the areas load only when they are opened.
   const preload = usePreload();
   const [stuck, setStuck] = useState(false);
   const loaded = preloadFinished(preload);

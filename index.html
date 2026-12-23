@@ -12,10 +12,21 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="RetroMind">
+    <style>
+      .rm-first { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px 200px; background: radial-gradient(ellipse at center, #241708 0%, #120b05 55%, #040302 100%); }
+      .rm-first img { display: block; width: min(90vw, 70vh, 620px); height: auto; }
+      .rm-first p { margin: 14px 0 0; color: #ffc46b; font: 700 12px/1.3 'Courier New', monospace; letter-spacing: 0.2em; text-transform: uppercase; }
+    </style>
     <title>RetroMind: Your Time Travel</title>
 </head>
 <body>
-    <div id="root"></div>
+    <!-- The first picture, ready in the page itself: it stands before any
+         script has loaded and looks like the start screen that replaces it
+         (components/SplashScreen.tsx, .rm-go-gate). -->
+    <div id="root"><div class="rm-first">
+        <img src="/retromind-logo-metal.webp" alt="RetroMind" width="1056" height="680" fetchpriority="high">
+        <p>The power of your past</p>
+    </div></div>
     <div class="grainy-bg"></div>
     <noscript>RetroMind needs JavaScript.</noscript>
     <script type="module" src="/index.tsx"></script>

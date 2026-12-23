@@ -1954,7 +1954,8 @@ html[data-theme="nachtschicht"] .splash-start:active {
 }
 .rm-preload-row.is-done .rm-preload-bar > span { background: #e8a838; }
 .rm-preload-row.is-waiting, .rm-preload-row.is-skipped { opacity: 0.55; }
-.rm-preload-value { text-align: right; font-variant-numeric: tabular-nums; }
+.rm-preload-value { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rm-preload-row.is-skipped { grid-template-columns: 11.5em 1fr auto; }
 .rm-preload-row.is-done .rm-preload-value { color: #ffc46b; }
 /* The one line on the welcome screen while something still loads. */
 .rm-preload-line {

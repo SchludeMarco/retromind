@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { tr } from '../../lib/i18n';
-import { markNewsSeen, WHATS_NEW } from '../../lib/whatsNew';
+import { WHATS_NEW } from '../../lib/whatsNew';
+import { markNewsSeen } from '../../lib/newsSeen';
 
 // "What's new?" in the arcade's settings (Marco, 2026-11-29: "Was ist neu?
 // … wie in RetroMind allgemein"): the very same list as in the main app's

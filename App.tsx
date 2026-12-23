@@ -42,6 +42,7 @@ import { playRewind } from './lib/clockSounds';
 import { JourneyBar } from './components/JourneyBar';
 import { IMPRINT_URL, PRIVACY_URL, setConsent } from './lib/privacy';
 import { lazyLoad } from './lib/lazyLoad';
+import { hasUnseenNews } from './lib/newsSeen';
 import { dailyMemoryId } from './lib/dailyQuestion';
 import { useAlbum, useWarmChrome } from './lib/theme';
 import { openTodayCard, useTodayDone } from './components/TodayBoard';
@@ -218,12 +219,8 @@ const App: React.FC = () => {
   const [albumMenuOpen, setAlbumMenuOpen] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [isWhatsNewOpen, setIsWhatsNewOpen] = useState(false);
-  // What's New (the whole CHANGELOG) is a separate download, fetched after the
-  // start, so it doesn't slow down the first screen; it only lights the dot.
-  const [unseenNews, setUnseenNews] = useState(false);
-  useEffect(() => {
-    import('./lib/whatsNew').then((m) => setUnseenNews(m.hasUnseenNews())).catch(() => {});
-  }, []);
+  // Lights the dot; What's New itself (the whole CHANGELOG) loads when opened.
+  const [unseenNews, setUnseenNews] = useState(hasUnseenNews);
   // Push: tell the server this device's site, so each message comes once per phone (api/_push.js).
   useEffect(() => {
     import('./lib/push').then((m) => m.refreshDevice()).catch(() => {});

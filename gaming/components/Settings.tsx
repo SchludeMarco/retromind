@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { Cloud } from '../lib/useCloudSync';
 import { ArcadeState, Palette } from '../lib/useArcadeState';
 import { toggleMuted, useMuted } from '../../lib/mute';
@@ -20,8 +20,8 @@ import { installSteps, promptInstall, useInstall } from '../../lib/install';
 import { downloadReminder, googleCalendarLink } from '../../lib/calendarReminder';
 import { PushTopic, useNotifySettings } from '../../lib/push';
 import { useChristmas } from '../../lib/season';
-import { hasUnseenNews } from '../../lib/whatsNew';
-import { WhatsNew } from './WhatsNew';
+import { hasUnseenNews } from '../../lib/newsSeen';
+import { lazyLoad } from '../../lib/lazyLoad';
 
 export const PALETTES: { id: Palette; label: string }[] = [
   { id: 'modul', label: 'MODUL' },
@@ -56,6 +56,9 @@ interface Props {
   /** The hall's controls (components/ControlHandle GamingControls), at the top. */
   controls?: React.ReactNode;
 }
+
+// The changelog is big: it loads when someone opens it.
+const WhatsNew = lazyLoad(() => import('./WhatsNew').then((m) => m.WhatsNew));
 
 // Settings: the optional Google account (which brings score, collection and
 // preferences to every device) plus sound and screen colour.
@@ -413,7 +416,11 @@ export const Settings: React.FC<Props> = ({ cloud, spotifyAuth, state, set, onCl
               {unseen && <span className="news-dot" aria-label={tr('new entries', 'neue Einträge')} />}
             </button>
           </div>
-          {newsOpen && <WhatsNew onClose={() => setNewsOpen(false)} />}
+          {newsOpen && (
+            <Suspense fallback={null}>
+              <WhatsNew onClose={() => setNewsOpen(false)} />
+            </Suspense>
+          )}
         </section>
 
         <section>

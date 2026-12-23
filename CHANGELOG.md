@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **RetroMind startet schneller** (2026-12-23, PR #498):
+  Der Start-Knopf wartet nur noch auf die Start-Töne und nicht mehr auf die
+  ganze App samt Gaming und Back to the Future. Die laden jetzt erst, wenn du
+  sie öffnest, während des Zeitsprungs. Logo und Slogan stehen sofort da,
+  noch bevor die App geladen ist. Die Fotos der Stube sind deutlich kleiner
+  bei gleicher Schärfe, und geladen wird nur noch das Foto der aktuellen
+  Tageszeit. Das entlastet vor allem schwächere Handys.
+
 - **Kein Spotify-Hinweis mehr beim App-Start** (2026-12-23, PR #497):
   Beim Öffnen der Android-App kam jedes Mal unten der Kasten „Spotify im
   Hintergrund nicht verbunden“. Der ist weg. Klappt die Verbindung nicht,
