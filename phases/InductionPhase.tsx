@@ -30,7 +30,7 @@ export const InductionPhase: React.FC<{
           </>
         }
       />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-tilt="y">
         {decadeData?.galleryItems.map((item) => (
           <GalleryCard key={item.keyword} item={item} onClick={() => onSelectGalleryItem(item)} />
         ))}

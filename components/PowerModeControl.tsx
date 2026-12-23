@@ -1,6 +1,7 @@
 import React from 'react';
 import { setPowerMode, usePowerMode } from '../lib/powerMode';
 import { tr } from '../lib/i18n';
+import { ToggleKnob } from './fx/ToggleKnob';
 
 // The switch for the power mode (lib/powerMode.ts), under the screen color.
 export const PowerModeControl: React.FC = () => {
@@ -14,9 +15,10 @@ export const PowerModeControl: React.FC = () => {
         aria-checked={on}
         aria-label={tr('Power mode', 'Power-Modus')}
         onClick={() => setPowerMode(!on)}
-        className={`retro-button px-4 py-2 border-2 border-retro-ink font-bold text-sm ${on ? 'bg-retro-amber-dark text-white' : 'bg-white'}`}
+        className="retro-button inline-flex items-center gap-3 px-4 py-2 border-2 border-retro-ink font-bold text-sm bg-white"
       >
         ⚡ {on ? tr('On', 'An') : tr('Off', 'Aus')}
+        <ToggleKnob on={on} />
       </button>
       <p className="text-sm mt-2">
         {on

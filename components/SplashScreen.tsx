@@ -8,6 +8,7 @@ import { ButtonGrime, OilAndSparks, RustAndDirt } from './EngineGrime';
 import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START, GATE_OPEN_MS } from '../lib/clockSounds';
 import { setMuted, useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
+import { ToggleKnob } from './fx/ToggleKnob';
 import { tr } from '../lib/i18n';
 import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
 import { TimeCircuitRow, type Stamp } from './ArrivalShow';
@@ -566,12 +567,7 @@ export const SplashScreen: React.FC<{
           className="flex items-center gap-3 rounded-full border border-[#c9ab78]/50 bg-black/30 pl-4 pr-2 py-2 text-sm font-semibold text-[#f1dfb8] hover:bg-black/45"
         >
           <span>🎵 {tr('Real hits of your decade', 'Echte Hits deines Jahrzehnts')}</span>
-          <span
-            aria-hidden="true"
-            className={`relative w-11 h-6 rounded-full transition-colors ${musicAllowed ? 'bg-[#bf4b28]' : 'bg-[#5a4630]'}`}
-          >
-            <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-[#f7ecd6] transition-transform ${musicAllowed ? 'translate-x-5' : ''}`} />
-          </span>
+          <ToggleKnob on={musicAllowed} onColor="#bf4b28" offColor="#5a4630" />
         </button>
         {musicAllowed && (
           // As big and clear as the music switch above, with a finger-sized
@@ -588,12 +584,7 @@ export const SplashScreen: React.FC<{
             }`}
           >
             <span>🎧 {tr('Full songs (Spotify Premium)', 'Ganze Songs (Spotify Premium)')}</span>
-            <span
-              aria-hidden="true"
-              className={`relative w-11 h-6 rounded-full transition-colors ${fullSongs ? 'bg-[#1db954]' : 'bg-[#5a4630]'}`}
-            >
-              <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-[#f7ecd6] transition-transform ${fullSongs ? 'translate-x-5' : ''}`} />
-            </span>
+            <ToggleKnob on={fullSongs} onColor="#1db954" offColor="#5a4630" />
           </button>
         )}
         <p className="text-xs leading-snug text-[#c9ab78]/80">

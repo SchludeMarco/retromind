@@ -35,6 +35,14 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'The labels in the living room can be tapped',
     text: 'Until now nothing happened when you tapped the text beside or below a thing, for example “Then & Now” next to the bookshelf. Now the label opens the area as well. And “Then & Now” and “Heroes of your youth” show their content right away instead of making you scroll far down first.',
   },
+  'Die Stube leuchtet, mit Neon und Partylicht': {
+    title: 'The room glows, with neon and party lights',
+    text: 'Now things really glow and move in every room. The TV and the computer are running, with a drive into the sunset, a test card, swirling colors, a little space game and a maze, and their light colors the wall behind them. Colorful fairy lights chase along the wall, posters wear neon frames, the speakers of the radio pulse, with an equalizer in between. The little station house is lit, the signal blinks, and in the 90s room the glow stars twinkle. Every era has its own bold colors, and everything shines brightest at night. New below the room is the “Party” button: it gets darker, colored spotlights wander through the room, and a disco ball throws its dots.',
+  },
+  'Zehn neue Animationen in RetroMind und Gaming': {
+    title: 'Ten new animations in RetroMind and Gaming',
+    text: 'Switches squash and spring back when you flip them, big buttons follow your finger a little, and in tab rows the highlight glides to the new tab. Windows grow out of the button you tapped, the heart next to a song fills up like a glass, and rows of pictures lean when you swipe fast. While something loads, grey lines hold its place and fade softly into the text, a button you send with turns into its own progress bar, and in the dictionary the magnifier opens into the search field. You now delete by holding the button until it is full: in the chat, in the family book and in the settings; “Delete all my data” still asks once more. If your phone is set to reduced motion, everything stays calm.',
+  },
   'Aufgeräumte Ladeanzeige beim Start': {
     title: 'Tidier loading display at the start',
     text: 'Below the start button you now only see RetroMind. The Gaming edition and Back to the Future are gone from the display, because they load only when you open them.',
@@ -42,6 +50,10 @@ const EN: Record<string, { title: string; text: string }> = {
   'Ein Motor brummt in der Stube': {
     title: 'An engine hums in the living room',
     text: 'An engine now idles quietly in the living room. While music plays it steps back even further, and it is silent during TV, news and announcements. “Engine on / Engine off” below the room switches it off with one tap, and your device remembers the choice.',
+  },
+  'Das Logo bringt dich in die Stube': {
+    title: 'The logo takes you to the living room',
+    text: 'A tap on the winged clock at the top of the app now takes you straight back to the living room from any stop of the journey.',
   },
   'Song direkt zu Spotify': {
     title: 'Songs straight to Spotify',

@@ -75,6 +75,7 @@ import { countOpened } from './lib/usage';
 import { useSpotifyAuth } from './hooks/useSpotifyAuth';
 import { INTEREST_TO_CATEGORY, PHASES } from './lib/session';
 import { installMicroFx } from './lib/microFx';
+import { installMagicFx } from './lib/magicFx';
 import { downloadBlob, todayStamp, buildBookText, downscaleImage, uid } from './lib/format';
 import { toggleMuted, useMuted } from './lib/mute';
 import { DECADES_DB, INTEREST_LABELS } from './constants';
@@ -125,6 +126,7 @@ const App: React.FC = () => {
   const { playSFX } = useAudioPlayer();
   // Every tap, card and page answers with a little sound and motion (lib/microFx).
   useEffect(installMicroFx, []);
+  useEffect(installMagicFx, []);
   // Which way the journey went, so the next stop slides in from the right
   // side (onwards) or the left (back), with a sweep of light across the screen.
   const stage = useRef({ phase, dir: 'onward' as 'onward' | 'back', moves: 0 });
@@ -369,6 +371,19 @@ const App: React.FC = () => {
     playSFX('click');
     setResumeTarget(phase);
     setPhase('intro');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // The logo at the top always leads back into the Stube itself (Marco,
+  // 2026-12-23), not to whatever area or tab was open there last.
+  const goToStube = () => {
+    closeStubeArea();
+    setAlbumTab('home');
+    if (phase !== 'intro') {
+      goHome();
+      return;
+    }
+    playSFX('click');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1017,7 +1032,7 @@ const App: React.FC = () => {
       {!isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && !onTrain) && (
         <ControlHandle open={isSettingsOpen} hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} onClose={closeSettingsWithSfx} />
       )}
-      {warm && !albumHome && !showSplash && verified && <WarmTopBar phase={phase} onAdvent={openAdvent} />}
+      {warm && !albumHome && !showSplash && verified && <WarmTopBar phase={phase} onHome={goToStube} onAdvent={openAdvent} />}
       {showSplash && <SplashScreen destinationDate={destinationDate} onDestinationChange={setTravelDate} onLaunch={launchFromSplash} onReveal={() => setMenuRevealed(true)} onStart={() => setShowSplash(false)} />}
       {/* Off-screen, always mounted: autoplays the era's real Spotify
           playlist in the background once the first tap/click unlocks audio
@@ -1034,7 +1049,7 @@ const App: React.FC = () => {
           gets this card once they are through the name form, not in it. */}
       {!showSplash && verified && <MusicConsentBanner />}
 
-      {verified && !albumHome && (!warm || phase === 'intro') && <Header compact={phase !== 'intro'} />}
+      {verified && !albumHome && (!warm || phase === 'intro') && <Header compact={phase !== 'intro'} onHome={goToStube} />}
       {albumHome && (
         <AlbumHeader
           name={user.name}

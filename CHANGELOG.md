@@ -14,6 +14,34 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
   und „Helden deiner Jugend“ zeigen sofort ihren Inhalt, statt dass du erst
   weit nach unten scrollen musst.
 
+- **Die Stube leuchtet, mit Neon und Partylicht** (2026-12-23, PR #504):
+  In allen Zimmern leuchtet und bewegt sich jetzt richtig was. Fernseher und
+  Computer laufen: mit Fahrt in den Sonnenuntergang, Testbild, Farbwirbeln,
+  einem kleinen Weltraumspiel und einem Labyrinth, und ihr Licht färbt die
+  Wand dahinter. Bunte Lichterketten blinken durch, Poster tragen
+  Neonrahmen, die Lautsprecher am Radio pulsieren, dazu ein Equalizer. Im
+  Häuschen der Eisenbahn brennt Licht, das Signal blinkt, und im
+  90er-Zimmer funkeln die Leuchtsterne. Jede Zeit hat ihre eigenen knalligen
+  Farben, nachts strahlt alles am stärksten. Neu unter dem Zimmer ist der
+  Knopf „Party“: Es wird dunkler, bunte Scheinwerfer wandern durch den
+  Raum, und eine Discokugel wirft ihre Punkte.
+
+- **Zehn neue Animationen in RetroMind und Gaming** (2026-12-23, PR #507):
+  Schalterknöpfe stauchen sich beim Umlegen und federn zurück, große Knöpfe
+  folgen ein Stück deinem Finger, und in Reiterleisten gleitet die Markierung
+  zum neuen Reiter. Fenster wachsen aus dem Knopf, den du angetippt hast, das
+  Herz am Song füllt sich wie ein Glas, und Bilderreihen neigen sich beim
+  schnellen Wischen. Beim Laden stehen graue Zeilen da, die weich in den Text
+  übergehen, beim Absenden wird der Knopf selbst zum Fortschrittsbalken, und
+  im Wörterbuch klappt die Lupe zum Suchfeld auf. Gelöscht wird jetzt durch
+  Gedrückthalten, bis der Knopf voll ist: im Chat, im Familienbuch und in den
+  Einstellungen; „Alle meine Daten löschen“ fragt danach noch einmal nach.
+  Wer am Handy „weniger Bewegung“ eingestellt hat, sieht alles ruhig.
+
+- **Das Logo bringt dich in die Stube** (2026-12-23, PR #506):
+  Ein Tipp auf die geflügelte Uhr oben in der App führt dich jetzt von jeder
+  Station der Reise direkt zurück in die Stube.
+
 - **Aufgeräumte Ladeanzeige beim Start** (2026-12-23, PR #503):
   Unter dem Start-Knopf steht jetzt nur noch RetroMind. Die Gaming-Edition und
   Back to the Future sind aus der Anzeige verschwunden, denn sie laden erst,

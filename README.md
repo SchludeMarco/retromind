@@ -158,6 +158,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   CC0-Aufnahme). Unter Musik wird er leiser, bei Fernsehen, Nachrichten,
   Ansagen, im Hintergrund und bei „Ton aus“ ist er still. „Motor an / Motor
   aus“ unter dem Zimmer schaltet ihn ab, gemerkt pro Gerät.
+- **Leuchten und Neon in der Stube** ([`components/StubeGlow.tsx`](components/StubeGlow.tsx)):
+  Fernseher und Computer zeigen kleine gezeichnete Szenen (Sonnenuntergang,
+  Testbild, Farbwirbel, Weltraumspiel, Labyrinth) und färben die Wand mit
+  ihrem Licht. Dazu Lichterketten, Neonrahmen und Neonschilder, pulsierende
+  Lautsprecher mit Equalizer, Licht und Signal an der Eisenbahn, funkelnde
+  Leuchtsterne; Farben je Jahrzehnt, nachts am stärksten. „Party“ unter dem
+  Zimmer schaltet wandernde Scheinwerfer und Discokugel dazu, gemerkt pro
+  Gerät. Bei „Bewegung reduzieren“ steht alles still.
 - **Song zu den Spotify-Lieblingssongs** ([`components/FavoriteSongs.tsx`](components/FavoriteSongs.tsx)
   `SpotifyLike`) – der grüne Knopf mit Herz und Spotify-Zeichen in der
   Musikleiste legt den laufenden Song in die Lieblingssongs auf Spotify und
@@ -407,6 +415,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Englisch (Wunder von Bern, Mustang). Erst acht, dann „Alle … bis heute
   zeigen“; am Ende „Heute“ mit dem Weg in Back to the Future. Keine KI,
   kein Server. Neue Sensationen kommen als Zeile in `lib/sinceThen.ts` dazu.
+- **Logo = zurück in die Stube** – ein Tipp auf die geflügelte Uhr oben
+  führt von jeder Station direkt in die Stube
+  ([`components/WarmChrome.tsx`](components/WarmChrome.tsx),
+  [`components/Header.tsx`](components/Header.tsx))
 - **Stuben-Ecke in jeder Station** – über jeder Station der Reise steht eine
   eigene Ecke der Stube (Sessel, Fernseher, Plattenspieler, Schreibtisch,
   Bücherregal, Kuchen), mit der schlafenden Katze und je einem Ding zum
@@ -1088,6 +1100,16 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
 
 ### Für alle Module
 
+- **Zehn kleine Animationen** ([`lib/magicFx.ts`](lib/magicFx.ts),
+  [`components/fx/`](components/fx)) – seit 2026-12-23 in RetroMind und Gaming.
+  Für die ganze App auf einmal: magnetische Knöpfe, gleitende Reiter (jede
+  `role="tablist"` und jede Reihe mit `data-glide`), Neigen beim Wischen
+  (`data-tilt="x"` oder `"y"`) und Fenster, die aus dem angetippten Knopf
+  wachsen (`growFromTap`). Als Bausteine: `ToggleKnob`, `HoldButton` (Halten
+  zum Bestätigen, auch mit Tastatur und Vorleseprogramm), `ProgressButton`,
+  `Skeleton`/`Handoff`; dazu das Herz in `FavoriteSongs` und die Lupe im
+  Wörterbuch. Bewegt wird nur, was der Grafikchip nebenbei kann; bei
+  „weniger Bewegung“ steht alles still.
 - **Schlanker Start mit Anzeige** ([`lib/preload.ts`](lib/preload.ts),
   [`components/PreloadStatus.tsx`](components/PreloadStatus.tsx)) – Logo und
   Slogan stehen schon fertig in der Seite ([`index.html`](index.html)) und
