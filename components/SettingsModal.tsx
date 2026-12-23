@@ -1,3 +1,4 @@
+import { HoldButton } from './fx/HoldButton';
 import React, { useEffect, useState } from 'react';
 import { ChildhoodMusicSwitch } from './ChildhoodMusicSwitch';
 import { StayInTouch } from './StayInTouch';
@@ -518,12 +519,13 @@ export const SettingsModal: React.FC<{
           >
             {tr('⬇ Download my data', '⬇ Meine Daten herunterladen')}
           </button>
-          <button
-            onClick={() => deleteMyData()}
+          <HoldButton
+            onConfirm={() => void deleteMyData()}
+            ms={1500}
             className="retro-button px-3 py-1.5 border-2 border-retro-ink bg-white font-bold text-xs"
           >
-            {tr('✕ Delete all my data', '✕ Alle meine Daten löschen')}
-          </button>
+            {tr('✕ Hold to delete all my data', '✕ Halten: alle meine Daten löschen')}
+          </HoldButton>
         </div>
         <p className="text-[13px] text-retro-tan mt-2">
           {tr(

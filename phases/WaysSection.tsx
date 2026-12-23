@@ -208,7 +208,7 @@ export const WaysSection: React.FC<{ focusDecade: string }> = ({ focusDecade }) 
           )}
         </p>
       )}
-      <div className="glossary-topics" role="group" aria-label={tr('Filter', 'Filter')}>
+      <div className="glossary-topics" role="group" data-glide aria-label={tr('Filter', 'Filter')}>
         {FILTERS.map((f) => (
           <button key={f.id} onClick={() => setFilter(f.id)} aria-pressed={filter === f.id} className={`glossary-chip ${filter === f.id ? 'is-active' : ''}`}>
             {f.label}

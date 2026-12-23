@@ -1092,6 +1092,16 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
 
 ### Für alle Module
 
+- **Zehn kleine Animationen** ([`lib/magicFx.ts`](lib/magicFx.ts),
+  [`components/fx/`](components/fx)) – seit 2026-12-23 in RetroMind und Gaming.
+  Für die ganze App auf einmal: magnetische Knöpfe, gleitende Reiter (jede
+  `role="tablist"` und jede Reihe mit `data-glide`), Neigen beim Wischen
+  (`data-tilt="x"` oder `"y"`) und Fenster, die aus dem angetippten Knopf
+  wachsen (`growFromTap`). Als Bausteine: `ToggleKnob`, `HoldButton` (Halten
+  zum Bestätigen, auch mit Tastatur und Vorleseprogramm), `ProgressButton`,
+  `Skeleton`/`Handoff`; dazu das Herz in `FavoriteSongs` und die Lupe im
+  Wörterbuch. Bewegt wird nur, was der Grafikchip nebenbei kann; bei
+  „weniger Bewegung“ steht alles still.
 - **Schlanker Start mit Anzeige** ([`lib/preload.ts`](lib/preload.ts),
   [`components/PreloadStatus.tsx`](components/PreloadStatus.tsx)) – Logo und
   Slogan stehen schon fertig in der Seite ([`index.html`](index.html)) und

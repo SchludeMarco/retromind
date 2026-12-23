@@ -15,6 +15,7 @@ import { useConsent, viaProxy } from '../../lib/privacy';
 import { LOCALE, tr } from '../../lib/i18n';
 import { EmuLaunch, emuFor } from '../lib/emulator';
 import { OWN_FILE_NOTE, useRomPicker } from './EmulatorCorner';
+import { Skeleton } from '../../components/fx/Skeleton';
 import { LikeButton } from './LikeButton';
 import { catalogLike, useLikes } from '../lib/likes';
 
@@ -36,9 +37,12 @@ const randomLoading = () => LOADING_LINES[Math.floor(Math.random() * LOADING_LIN
 const Loading: React.FC = () => {
   const line = useMemo(randomLoading, []);
   return (
-    <p className="loading pixel-font" style={{ fontSize: 11 }} role="status">
-      {line} <span className="blink">▮</span>
-    </p>
+    <>
+      <p className="loading pixel-font" style={{ fontSize: 11 }}>
+        {line} <span className="blink">▮</span>
+      </p>
+      <Skeleton lines={4} label={tr('Loading', 'Lädt')} />
+    </>
   );
 };
 
@@ -412,7 +416,7 @@ export const GameDetail: React.FC<{
               {summary === undefined ? (
                 <Loading />
               ) : summary ? (
-                <>
+                <div className="rm-handoff-in">
                   <p>{summary.extract}</p>
                   <p className="dim" style={{ fontSize: 16 }}>
                     {tr('Source:', 'Quelle:')}{' '}
@@ -421,7 +425,7 @@ export const GameDetail: React.FC<{
                     </a>
                     , CC BY-SA 4.0
                   </p>
-                </>
+                </div>
               ) : (
                 <p className="dim">{tr('No Wikipedia article found.', 'Kein Wikipedia-Artikel gefunden.')}</p>
               )}

@@ -1,3 +1,5 @@
+import { HoldButton } from '../../components/fx/HoldButton';
+import { ToggleKnob } from '../../components/fx/ToggleKnob';
 import React, { Suspense, useEffect, useState } from 'react';
 import { Cloud } from '../lib/useCloudSync';
 import { ArcadeState, Palette } from '../lib/useArcadeState';
@@ -343,6 +345,7 @@ export const Settings: React.FC<Props> = ({ cloud, spotifyAuth, state, set, onCl
           <div className="settings-row">
             <button className="px-btn" role="switch" aria-checked={power} onClick={() => setPowerMode(!power)} data-nav>
               ⚡ {tr('POWER MODE', 'POWER-MODUS')}: {power ? tr('ON', 'AN') : tr('OFF', 'AUS')}
+              <ToggleKnob on={power} />
             </button>
           </div>
           <p className="dim">{tr('Power mode shows all effects in full. It needs a strong phone and more battery.', 'Der Power-Modus zeigt alle Effekte in voller Pracht. Er braucht ein starkes Handy und mehr Akku.')}</p>
@@ -460,9 +463,9 @@ export const Settings: React.FC<Props> = ({ cloud, spotifyAuth, state, set, onCl
             <button className="px-btn" onClick={() => downloadMyData('gaming')} data-nav>
               {tr('⬇ MY DATA', '⬇ MEINE DATEN')}
             </button>
-            <button className="px-btn" onClick={() => deleteMyData()} data-nav>
-              {tr('✕ DELETE ALL', '✕ ALLES LÖSCHEN')}
-            </button>
+            <HoldButton className="px-btn" ms={1500} onConfirm={() => void deleteMyData()} data-nav>
+              {tr('✕ HOLD: DELETE ALL', '✕ HALTEN: ALLES LÖSCHEN')}
+            </HoldButton>
           </div>
           <p className="dim">
             {tr(

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   FavoriteSong,
@@ -26,6 +26,34 @@ export const HeartIcon: React.FC<{ filled: boolean; size?: number }> = ({ filled
     <path d={HEART} />
   </svg>
 );
+
+// The heart you tap: it fills up from the bottom like a glass, with a wave on
+// top (Marco, 2026-12-23), and empties again when the song is taken out.
+const LiquidHeart: React.FC<{ filled: boolean; size?: number }> = ({ filled, size = 18 }) => {
+  const clip = useId();
+  const before = useRef(filled);
+  const [moving, setMoving] = useState(false);
+  useEffect(() => {
+    if (before.current === filled) return;
+    before.current = filled;
+    setMoving(true);
+    const t = window.setTimeout(() => setMoving(false), 1000);
+    return () => window.clearTimeout(t);
+  }, [filled]);
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round">
+      <clipPath id={clip}>
+        <path d={HEART} />
+      </clipPath>
+      <g clipPath={`url(#${clip})`} className={filled ? 'is-full' : undefined}>
+        <g className="rm-heart-level">
+          <path className={`rm-heart-wave ${moving ? 'is-moving' : ''}`} fill="currentColor" stroke="none" d="M-1 2q3-3 6 0t6 0 6 0 6 0 6 0 6 0 6 0V28H-1z" />
+        </g>
+      </g>
+      <path d={HEART} />
+    </svg>
+  );
+};
 
 // A short line after the heart saved to (or took out of) Spotify's Liked
 // Songs. Shown by FavoriteCard, which every app renders once.
@@ -107,7 +135,7 @@ export const FavoriteHeart: React.FC<{
         aria-label={onSpotify ? tr('In your Spotify Liked Songs: tap to remove', 'In deinen Spotify-Lieblingssongs: antippen zum Entfernen') : tr('Add to your Spotify Liked Songs', 'Zu deinen Spotify-Lieblingssongs hinzufügen')}
         title={onSpotify ? tr('In your Spotify Liked Songs', 'In deinen Spotify-Lieblingssongs') : tr('Add to your Spotify Liked Songs', 'Zu deinen Spotify-Lieblingssongs hinzufügen')}
       >
-        <HeartIcon filled={!!onSpotify} size={size} />
+        <LiquidHeart filled={!!onSpotify} size={size} />
         {mark}
       </button>
     );
@@ -127,7 +155,7 @@ export const FavoriteHeart: React.FC<{
       aria-label={saved ? tr('Saved as a favorite: add a comment', 'Als Lieblingssong gemerkt: Kommentar dazu') : tr('Save this song as a favorite', 'Diesen Song als Lieblingssong merken')}
       title={saved ? tr('Saved as a favorite', 'Als Lieblingssong gemerkt') : tr('Love this song? Save it', 'Geiler Song? Merken')}
     >
-      <HeartIcon filled={!!saved} size={size} />
+      <LiquidHeart filled={!!saved} size={size} />
       {mark}
     </button>
   );

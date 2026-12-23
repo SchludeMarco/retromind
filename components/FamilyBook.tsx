@@ -4,6 +4,9 @@ import { familyQuestion, weekKey } from '../lib/dailyQuestion';
 import { deleteAnswer, FamilyAnswer, loadWeek, saveAnswer, setFamilyConsent, useFamilyConsent } from '../lib/familyBook';
 import { playChime } from '../lib/uiSounds';
 import { MemoryAnswer } from './MemoryAnswer';
+import { HoldButton } from './fx/HoldButton';
+import { DONE_MS, ProgressButton, ProgressState } from './fx/ProgressButton';
+import { Handoff } from './fx/Skeleton';
 
 // The family book (api/_family.js, served at /api/family): one question a week for everyone Marco
 // invited, and everybody reads everybody's answers. The strongest reason to
@@ -22,6 +25,7 @@ export const FamilyBook: React.FC<{ warm: boolean; userName: string }> = ({ warm
   const [draft, setDraft] = useState('');
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState<ProgressState>('idle');
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -60,9 +64,12 @@ export const FamilyBook: React.FC<{ warm: boolean; userName: string }> = ({ warm
       setFamilyConsent(true);
     }
     setBusy(true);
+    setSaving('busy');
     setError(false);
     try {
       const d = await saveAnswer(week, name.trim(), draft.trim(), familyQuestion(week));
+      setSaving('done');
+      await new Promise((r) => window.setTimeout(r, DONE_MS));
       setAnswers(d.answers);
       if (!weeks.includes(week)) setWeeks([...weeks, week].sort());
       setEditing(false);
@@ -70,6 +77,7 @@ export const FamilyBook: React.FC<{ warm: boolean; userName: string }> = ({ warm
     } catch {
       setError(true);
     } finally {
+      setSaving('idle');
       setBusy(false);
     }
   };
@@ -108,9 +116,8 @@ export const FamilyBook: React.FC<{ warm: boolean; userName: string }> = ({ warm
         )}
       </p>
 
-      {answers === null ? (
-        <p className="text-sm italic text-retro-brown mb-4">{tr('Opening the book …', 'Das Buch wird aufgeschlagen …')}</p>
-      ) : answers.length === 0 ? (
+      <Handoff loading={answers === null} label={tr('Opening the book …', 'Das Buch wird aufgeschlagen …')}>
+      {answers === null ? null : answers.length === 0 ? (
         <p className="text-sm italic text-retro-brown mb-4">
           {current ? tr('No answers yet. Be the first!', 'Noch keine Antworten. Mach den Anfang!') : tr('No answers that week.', 'In dieser Woche gab es keine Antworten.')}
         </p>
@@ -127,15 +134,16 @@ export const FamilyBook: React.FC<{ warm: boolean; userName: string }> = ({ warm
           ))}
         </ul>
       )}
+      </Handoff>
 
       {current && mine && !editing && (
         <div className="flex flex-wrap gap-3 mb-4 text-sm">
           <button onClick={() => { setDraft(mine.text); setName(mine.name); setEditing(true); }} className="underline font-semibold">
             ✏️ {tr('Change my answer', 'Meine Antwort ändern')}
           </button>
-          <button onClick={remove} disabled={busy} className="underline font-semibold">
-            🗑 {tr('Delete my answer', 'Meine Antwort löschen')}
-          </button>
+          <HoldButton onConfirm={remove} question={tr('Delete your answer?', 'Deine Antwort löschen?')} disabled={busy} className="px-3 py-1.5 rounded-full border border-current/30 font-semibold">
+            🗑 {tr('Hold to delete my answer', 'Zum Löschen meiner Antwort halten')}
+          </HoldButton>
         </div>
       )}
 
@@ -162,13 +170,15 @@ export const FamilyBook: React.FC<{ warm: boolean; userName: string }> = ({ warm
               </span>
             </label>
           )}
-          <button
+          <ProgressButton
+            state={saving}
+            busyLabel={tr('Saving …', 'Speichere …')}
             onClick={submit}
             disabled={busy || !draft.trim() || !name.trim() || (!consent && !agree)}
             className={`retro-button mt-3 px-5 py-2 font-bold text-white bg-retro-amber-dark disabled:opacity-50 ${btn}`}
           >
-            {busy ? tr('Saving …', 'Speichere …') : tr('Write it in the family book', 'Ins Familienbuch schreiben')}
-          </button>
+            {tr('Write it in the family book', 'Ins Familienbuch schreiben')}
+          </ProgressButton>
           {error && <p className="text-sm text-red-700 mt-2">{tr('That didn’t work. Please try again in a moment.', 'Das hat nicht geklappt. Bitte gleich noch einmal versuchen.')}</p>}
         </div>
       )}

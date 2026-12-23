@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Modal } from './Modal';
 import { submitFeedback, FeedbackCategory } from '../services/feedbackService';
 import { tr } from '../lib/i18n';
+import { DONE_MS, ProgressButton } from './fx/ProgressButton';
 
 const CATEGORIES: { value: FeedbackCategory; label: string }[] = [
   { value: 'lob', label: tr('Praise', 'Lob') },
@@ -20,11 +21,11 @@ export const FeedbackModal: React.FC<{
   const [category, setCategory] = useState<FeedbackCategory>('lob');
   const [message, setMessage] = useState('');
   const [contactEmail, setContactEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'sent' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
   const trimmed = message.trim();
-  const canSubmit = trimmed.length > 0 && trimmed.length <= MAX_LENGTH && status !== 'sending';
+  const canSubmit = trimmed.length > 0 && trimmed.length <= MAX_LENGTH && status !== 'sending' && status !== 'done';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,6 +34,8 @@ export const FeedbackModal: React.FC<{
     setErrorMessage('');
     try {
       await submitFeedback(category, trimmed, contactEmail.trim() || undefined);
+      setStatus('done');
+      await new Promise((r) => window.setTimeout(r, DONE_MS));
       setStatus('sent');
     } catch (err) {
       setStatus('error');
@@ -69,7 +72,7 @@ export const FeedbackModal: React.FC<{
 
           <fieldset className="mb-4">
             <legend className="text-[10px] font-bold uppercase text-retro-tan mb-2">{tr('Type of feedback', 'Art des Feedbacks')}</legend>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2" data-glide>
               {CATEGORIES.map((c) => (
                 <button
                   key={c.value}
@@ -125,13 +128,15 @@ export const FeedbackModal: React.FC<{
             </p>
           )}
 
-          <button
+          <ProgressButton
             type="submit"
+            state={status === 'sending' ? 'busy' : status === 'done' ? 'done' : 'idle'}
+            busyLabel={tr('Sending…', 'Wird gesendet…')}
             disabled={!canSubmit}
             className="retro-button mt-5 px-4 py-2 border-2 border-retro-ink bg-retro-amber font-bold w-full disabled:opacity-40"
           >
-            {status === 'sending' ? tr('Sending…', 'Wird gesendet…') : tr('Send feedback', 'Feedback absenden')}
-          </button>
+            {tr('Send feedback', 'Feedback absenden')}
+          </ProgressButton>
         </form>
       )}
     </Modal>

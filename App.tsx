@@ -74,6 +74,7 @@ import { countOpened } from './lib/usage';
 import { useSpotifyAuth } from './hooks/useSpotifyAuth';
 import { INTEREST_TO_CATEGORY, PHASES } from './lib/session';
 import { installMicroFx } from './lib/microFx';
+import { installMagicFx } from './lib/magicFx';
 import { downloadBlob, todayStamp, buildBookText, downscaleImage, uid } from './lib/format';
 import { toggleMuted, useMuted } from './lib/mute';
 import { DECADES_DB, INTEREST_LABELS } from './constants';
@@ -124,6 +125,7 @@ const App: React.FC = () => {
   const { playSFX } = useAudioPlayer();
   // Every tap, card and page answers with a little sound and motion (lib/microFx).
   useEffect(installMicroFx, []);
+  useEffect(installMagicFx, []);
   // Which way the journey went, so the next stop slides in from the right
   // side (onwards) or the left (back), with a sweep of light across the screen.
   const stage = useRef({ phase, dir: 'onward' as 'onward' | 'back', moves: 0 });
