@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Das 80er-Jugendzimmer ist doppelt so breit': {
+    title: 'The 80s teen room is twice as wide',
+    text: 'Swipe past the window: on the desk there is the home computer with its tape deck and joystick that takes you into the arcade; in the evening and at night its screen glows blue. Plus a pinboard (heroes of your youth), a bookshelf (“Then & Now”) and a model railway (train ride).',
+  },
   'Das 90er-Jugendzimmer ist doppelt so breit': {
     title: 'The 90s teen room is twice as wide',
     text: 'Swipe past the window: on the desk there is now a beige 90s PC with a tube monitor that takes you into the arcade (before, it was the console). Plus a pinboard (heroes of your youth), a bookshelf (“Then & Now”) and a model railway (train ride). At night the stars on the ceiling glow here, too.',
