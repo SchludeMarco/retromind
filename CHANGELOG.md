@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Einsteigen und Aussteigen mit Überblendung** (2026-12-23, PR #489):
+  Wählst du in der Stube „Wieder einsteigen“, blendet sie langsam in die
+  Zugfahrt über, dazu tutet der Zug laut „tut tuuut“. Danach rattert er
+  die ganze Zeit, auch beim Halt, und zwischendurch tutet er zufällig
+  „tut tut“. Beim Aussteigen blendet die Fahrt genauso langsam zurück in die
+  Stube, und die Geräusche werden dabei leise. Die Holztür mit dem
+  Lampenlicht gibt es nicht mehr. Startest du die Fahrt aus dem Fotoalbum,
+  liegt das Album auch nicht mehr über dem Zug.
+
 - **Die Stube passt zu deinem Alter und zum Jahr** (2026-12-22, PR #488):
   Warst du am Reiseziel 0 bis 12, landest du im neuen Kinderzimmer voller
   Spielzeug, mit 13 bis 21 im unordentlichen Jugendzimmer, sonst im

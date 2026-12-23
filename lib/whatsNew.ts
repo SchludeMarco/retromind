@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Einsteigen und Aussteigen mit Überblendung': {
+    title: 'Getting on and off the train with a slow dissolve',
+    text: 'When you get back on the train in the living room, the room slowly dissolves into the train ride while the train gives a loud “toot tooooot”. After that it rattles along the whole time, even at a stop, and now and then it toots at random. When you get off, the ride dissolves back into the living room just as slowly and the sounds fade away. The wooden door with the lamp light is gone. And if you start the ride from the photo album, the album no longer covers the train.',
+  },
   'Die Stube passt zu deinem Alter und zum Jahr': {
     title: 'The living room fits your age and the year',
     text: 'If you were 0 to 12 at your destination, you arrive in the new children’s room full of toys, from 13 to 21 in the messy teen room, otherwise in the tidy living room. The teen room now comes in 70s, 80s, 90s and 2000s style, and from 2000 on the living room is modern too. The wallpaper, and in the living room the curtains and armchairs too, wears the colors of the decade. You can still switch the room yourself; that holds until the next destination.',

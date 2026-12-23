@@ -19,7 +19,7 @@ import { STATIONS, TrainStation, stationOf, stationYears } from '../lib/trainSta
 import { Departure, HOP_MS, StationClock, StationSign, TRAVEL_MS, TrainWindow } from './train/TrainParts';
 import { StationStamp } from './train/StationStamp';
 import { WEATHER_LABEL, WeatherEvent, rollWeather } from '../lib/trainWeather';
-import { playArrival, playDeparture, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
+import { playArrival, playBoarding, playDeparture, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
 import { NextEvent } from './NextEvent';
 import { everPlayed, streak, useRiddleDone } from '../lib/yearRiddle';
 import './lifeQuestions.css';
@@ -44,8 +44,8 @@ const todayIso = () => new Date().toISOString().slice(0, 10);
 const ARRIVE_PAUSE_MS = 4000;
 /** How long the departure board shows before the train leaves for the next station. */
 const DEPART_MS = 3800;
-/** How long the way home into the Stube takes (door, lamp light, greeting). */
-const HOME_MS = 2900;
+/** The slow dissolve between the Stube and the train, both ways (same length in train.css). */
+const FADE_MS = 2800;
 
 export function useInterviewAnswers() {
   const raw = useSyncExternalStore(onAnswers, () => localStorage.getItem('retromind.interview') || '{}');
@@ -77,6 +77,10 @@ export interface InterviewProps {
   startWithOverview?: boolean;
   /** false while the welcome screen still covers it. */
   revealed?: boolean;
+  /** Boarding from the Stube: the ride dissolves in slowly, with a loud horn. */
+  boarding?: boolean;
+  /** true once the ride covers the Stube fully, false as soon as it fades out. */
+  onCovering?: (covers: boolean) => void;
   /** Takes memories out of the book (starting a station over). */
   onRemoveMemories?: (ids: string[]) => void;
 }
@@ -92,6 +96,15 @@ export const Interview: React.FC<InterviewProps> = (props) => {
     const n = nextOpen(ctx);
     return n ? { kind: 'q', id: n.id } : { kind: 'overview' };
   });
+  // Only how it opened counts, whatever the app passes later.
+  const [boarding] = useState(!!props.boarding);
+  const [arriving, setArriving] = useState(boarding);
+  useEffect(() => {
+    if (!boarding) return props.onCovering?.(true);
+    const id = window.setTimeout(() => { setArriving(false); props.onCovering?.(true); }, FADE_MS);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [history, setHistory] = useState<string[]>([]);
   const [rewinding, setRewinding] = useState(false);
   const told = useRef(0);
@@ -151,7 +164,7 @@ export const Interview: React.FC<InterviewProps> = (props) => {
         begin();
       }, ms);
     };
-    wait(!arrived ? 0 : first ? ARRIVE_PAUSE_MS : TRAVEL_MS + 1800 + ARRIVE_PAUSE_MS);
+    wait(!arrived ? 0 : first ? ARRIVE_PAUSE_MS + (boarding ? FADE_MS : 0) : TRAVEL_MS + 1800 + ARRIVE_PAUSE_MS);
     const stop = () => { window.clearTimeout(delay); cancelAnimationFrame(raf); };
     box.addEventListener('touchstart', stop, { once: true, passive: true });
     box.addEventListener('wheel', stop, { once: true, passive: true });
@@ -336,7 +349,9 @@ export const Interview: React.FC<InterviewProps> = (props) => {
   // The weather can be heard too (quiet, fading in and out slowly).
   useEffect(() => {
     setTrainSoundActive(true);
+    if (boarding) playBoarding();
     return () => setTrainSoundActive(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => setTrainWeatherSound(weather), [weather]);
 
@@ -368,24 +383,23 @@ export const Interview: React.FC<InterviewProps> = (props) => {
       setScreen({ kind: 'q', id: nextId });
     }, DEPART_MS);
   };
-  // Back into the Stube is a moment too (Marco, 2026-12-07: "Wenn man auf Ab in
-  // die Stube klickt, passiert … eigentlich gar nichts"): the train stops, a
-  // door opens, warm lamp light floods the screen, "Willkommen zurück in der
-  // Stube", and only then the living room appears.
+  // Back into the Stube the ride dissolves slowly into the living room while
+  // its sounds sink away (Marco, 2026-12-23: "wieder eine Überblendung und die
+  // Geräusche werden langsam leise"); the train keeps rolling meanwhile.
   const [homeward, setHomeward] = useState(false);
   const homeTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(homeTimer.current), []);
   const toStube = () => {
     if (homeward) return;
     if (!verified) return onClose();
+    window.clearTimeout(departTimer.current);
     setHomeward(true);
-    playArrival();
+    props.onCovering?.(false);
+    setTrainSoundActive(false, FADE_MS / 1000);
     tapFeel(20);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(playChime, reduce ? 200 : 900);
-    homeTimer.current = window.setTimeout(onClose, reduce ? 1400 : HOME_MS);
+    homeTimer.current = window.setTimeout(onClose, FADE_MS);
   };
-  const stopped = (screen.kind !== 'q' && !rewinding && !depart) || homeward;
+  const stopped = screen.kind !== 'q' && !rewinding && !depart;
   // Every "All aboard" sets off: a new question at the same station is a
   // short hop (horn, faster rails, the landscape speeds up); going back
   // a question rolls the other way.
@@ -405,7 +419,7 @@ export const Interview: React.FC<InterviewProps> = (props) => {
   useEffect(() => setTrainRunning(!stopped), [stopped]);
 
   return (
-    <div ref={boxRef} className="rmt" role="dialog" aria-modal="true" aria-label={tr('Your life interview: a train ride', 'Dein Lebensinterview: eine Zugfahrt')}>
+    <div ref={boxRef} className={`rmt ${homeward ? 'is-leaving' : arriving ? 'is-boarding' : ''}`} role="dialog" aria-modal="true" aria-label={tr('Your life interview: a train ride', 'Dein Lebensinterview: eine Zugfahrt')}>
       <div className="rmt-inner">
         <header className="rmt-top">
           <div className="rmt-top-row">
@@ -575,17 +589,6 @@ export const Interview: React.FC<InterviewProps> = (props) => {
           </section>
         )}
       </div>
-      {homeward && (
-        <div className="rmt-home" role="status">
-          <div className="rmt-home-light" aria-hidden="true" />
-          <div className="rmt-home-door" aria-hidden="true">
-            <span className="rmt-home-glow" />
-            <span className="rmt-home-leaf"><i /></span>
-          </div>
-          <p className="rmt-home-kicker">{tr('Last stop', 'Endstation')}</p>
-          <p className="rmt-home-title">{tr('Welcome back to the living room', 'Willkommen zurück in der Stube')}</p>
-        </div>
-      )}
     </div>
   );
 };

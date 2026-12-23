@@ -136,10 +136,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`components/NextEvent.tsx`](components/NextEvent.tsx), `nextBigEvent` in
   [`lib/sinceThen.ts`](lib/sinceThen.ts)); ein Tipp öffnet Bild, Text und
   Wikipedia-Link dazu.
-- **Heimkehr in die Stube** ([`components/Interview.tsx`](components/Interview.tsx)) –
-  wer die Zugfahrt verlässt, sieht eine Holztür aufgehen, warmes Lampenlicht
-  füllt den Bildschirm, „Endstation – Willkommen zurück in der Stube“, dann
-  blendet es weich in die Stube über.
+- **Einsteigen und Heimkehr** ([`components/Interview.tsx`](components/Interview.tsx),
+  [`lib/trainSounds.ts`](lib/trainSounds.ts)) – Stube und Zugfahrt blenden in
+  beide Richtungen langsam ineinander über: beim Einsteigen mit lautem „tut
+  tuuut“, beim Aussteigen werden die Fahrgeräusche dabei leise.
 - **Station geschafft** ([`components/train/StationStamp.tsx`](components/train/StationStamp.tsx),
   [`components/Interview.tsx`](components/Interview.tsx)) – am Ende jeder
   Station der Zugfahrt landet ein Stempel „Erzählt“ mit Funken, Plopp und
@@ -179,7 +179,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   weiter. **Fahrgeräusche** ([`lib/trainSounds.ts`](lib/trainSounds.ts),
   echte Aufnahmen in `public/audio/train/`, kostenlos von Pixabay): Zughorn
   bei jeder Abfahrt und Ankunft, durchgehendes Schienenrattern solange der
-  Zug rollt (schneller bei der Fahrt, leise beim Halt, nie ganz weg); dazu
+  Zug rollt (schneller bei der Fahrt, etwas leiser beim Halt, nie weg),
+  zufällig alle 20 bis 65 Sekunden „tut tut“; dazu
   hörbares Wetter aus Web Audio. Alles still bei Ton aus. Jedes
   „Weiterfahren“ fährt los: Knopf sinkt ein („🚂 Es geht los …“, kurze
   Vibration), Horn und kurzer Fahrtschub im Fenster, dann gleitet der
