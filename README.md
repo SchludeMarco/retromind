@@ -119,14 +119,20 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Bewegung“, ohne WebGL oder auf überforderten Handys bleibt das Foto still.
   Gekipptes Fenster und Bewegungskarte (`wind.webp`) erzeugt
   [`scripts/stube-window.py`](scripts/stube-window.py).
-  Die Zimmer der 2000er, 90er und 80er haben **Tiefe (Parallax)**: Beim Neigen,
-  seitlichen Wischen oder mit der Maus bewegt sich Nahes gegen Fernes, und
+  Die Zimmer der 2000er, 90er und 80er haben **Tiefe (Parallax)**: Beim Wischen
+  durchs Zimmer, Neigen oder mit der Maus bewegt sich Nahes gegen Fernes, und
   etwa alle 20 Sekunden schaut sich die Stube kurz von selbst um. Dieselbe
   WebGL-Schicht zeichnet dafür das ganze Foto nach einer Tiefenkarte
   (`tiefe.webp`, eine je Zimmer für alle vier Lichter, aus
   [`scripts/stube-depth.py`](scripts/stube-depth.py)); Lampe, Farben und
   Tippflächen wandern mit. Kinderzimmer und 70er-Jugendzimmer bewegen sich noch
   als ganzes Bild.
+  **Durchs Zimmer wischen** ([`components/useStubePan.ts`](components/useStubePan.ts)):
+  Das Zimmer ist gut 1,4-mal so breit wie sein Rahmen. Seitliches Wischen (oder
+  Ziehen mit der Maus) verschiebt den Ausschnitt, er läuft weich nach und bleibt
+  stehen; hoch und runter scrollt weiter die Seite. Pfeile am Rand nennen, was
+  dort liegt und offen ist, und führen hin. Verschoben wird per CSS, das geht
+  auch ohne WebGL, ohne Tiefe und bei „weniger Bewegung“ (dann ohne Nachlaufen).
 - **Live-Nachrichten in der „Gegenwart“** ([`components/LiveNews.tsx`](components/LiveNews.tsx)) –
   der Wandkalender der Stube zeigt ganz oben Livestreams von
   Nachrichtensendern über deren eigene YouTube-Streams (bis 2026-12-22 in Back

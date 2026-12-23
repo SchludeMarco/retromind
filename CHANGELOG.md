@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Durchs Zimmer wischen** (2026-12-23, PR #491):
+  Die Stube ist jetzt größer als das Bild: Wisch nach links oder rechts, und
+  du schaust dich im Zimmer um. Es läuft weich nach und bleibt dort stehen, wo
+  du loslässt. In den Zimmern der 2000er, 90er und 80er zieht Nahes dabei
+  deutlich schneller vorbei als Fernes. Pfeile am Rand zeigen, was dort noch
+  wartet, zum Beispiel „Gegenwart, 4 offen“; ein Tipp darauf bringt dich hin.
+  Das geht in jedem Zimmer und auf jedem Handy.
+
 - **Wandkalender: aus „Heute“ wird „Gegenwart“, mit Live-Nachrichten** (2026-12-22, PR #486):
   Der Wandkalender in der Stube und der Knopf in der Leiste heißen jetzt
   „Gegenwart“. Ganz oben schaltest du dort Live-Nachrichten ein, mit

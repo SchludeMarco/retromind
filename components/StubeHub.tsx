@@ -6,7 +6,8 @@ import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../
 import { useWindowWeather } from '../lib/weather';
 import { setStubeRoom, stubeRoomKind, useStubeRoom, type StubeRoomId, type StubeRoomKind } from '../lib/stubeRoom';
 import { stubeTints, useStubeTime, type StubeTints } from '../lib/stubeStyle';
-import { StubeWind, DEEP_ATTR, deepVar, type Look, type WindRoom } from './StubeWind';
+import { StubeWind, deepVar, type WindRoom } from './StubeWind';
+import { useStubePan } from './useStubePan';
 import './stubeHub.css';
 
 // The Stube as the start page (Marco, 2026-12-20, from the design canvas
@@ -332,88 +333,6 @@ const announce = (id: StubeArea | null) => {
 };
 
 const HISTORY_KEY = 'rmStube';
-const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
-// The room moves with the phone (tilt), a sideways swipe or the mouse, as if you
-// looked around in it. No permission needed on Android. Rooms with depth take
-// the look from the ref and move near and far things apart (StubeWind);
-// otherwise the photo moves as one, by CSS variables, so React does not re-render.
-function useLookAround(ref: React.RefObject<HTMLDivElement | null>): React.RefObject<Look> {
-  const look = useRef<Look>({ x: 0, y: 0 });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reduceMotion()) return;
-    const tilt = { x: 0, y: 0 };
-    const hand = { x: 0, y: 0 };
-    let base: { b: number; g: number; at: number } | null = null;
-    let drag: { id: number; x: number } | null = null;
-    let swiped = false;
-    const clamp = (v: number) => Math.max(-1, Math.min(1, v));
-    const update = () => {
-      look.current = { x: clamp(tilt.x + hand.x), y: clamp(tilt.y + hand.y) };
-      if (el.hasAttribute(DEEP_ATTR)) return;
-      el.style.setProperty('--rm-look-x', String(look.current.x));
-      el.style.setProperty('--rm-look-y', String(look.current.y));
-    };
-    const onTilt = (e: DeviceOrientationEvent) => {
-      if (e.beta == null || e.gamma == null) return;
-      base ??= { b: e.beta, g: e.gamma, at: e.timeStamp };
-      // However the phone is held becomes the middle again after a while.
-      const k = 1 - Math.exp(-Math.max(0, Math.min(1000, e.timeStamp - base.at)) / 12000);
-      base = { b: base.b + (e.beta - base.b) * k, g: base.g + (e.gamma - base.g) * k, at: e.timeStamp };
-      tilt.x = clamp((e.gamma - base.g) / 20);
-      tilt.y = clamp((e.beta - base.b) / 20);
-      update();
-    };
-    const onDown = (e: PointerEvent) => {
-      swiped = false;
-      if (e.pointerType === 'touch' && !drag) drag = { id: e.pointerId, x: e.clientX };
-    };
-    const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      if (e.pointerType === 'touch') {
-        if (drag?.id !== e.pointerId) return;
-        const dx = e.clientX - drag.x;
-        if (Math.abs(dx) > 12) swiped = true;
-        // What is near follows the finger.
-        hand.x = clamp((-dx / r.width) * 2.4);
-      } else {
-        hand.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-        hand.y = ((e.clientY - r.top) / r.height) * 2 - 1;
-      }
-      update();
-    };
-    const onEnd = (e: PointerEvent) => {
-      if (e.pointerType === 'touch' && drag?.id !== e.pointerId) return;
-      if (e.pointerType !== 'touch' && e.type !== 'pointerleave') return;
-      drag = null;
-      hand.x = 0;
-      hand.y = 0;
-      update();
-    };
-    // A swipe across a thing is no tap on it.
-    const onClick = (e: MouseEvent) => {
-      if (!swiped) return;
-      swiped = false;
-      e.preventDefault();
-      e.stopPropagation();
-    };
-    const ends = ['pointerup', 'pointercancel', 'pointerleave'] as const;
-    window.addEventListener('deviceorientation', onTilt);
-    el.addEventListener('pointerdown', onDown);
-    el.addEventListener('pointermove', onMove);
-    ends.forEach((n) => el.addEventListener(n, onEnd));
-    el.addEventListener('click', onClick, true);
-    return () => {
-      window.removeEventListener('deviceorientation', onTilt);
-      el.removeEventListener('pointerdown', onDown);
-      el.removeEventListener('pointermove', onMove);
-      ends.forEach((n) => el.removeEventListener(n, onEnd));
-      el.removeEventListener('click', onClick, true);
-    };
-  }, [ref]);
-  return look;
-}
 
 // Deep in the night the room gets a little darker every hour towards 2 a.m.
 function nightDepth(d: Daylight): number {
@@ -438,7 +357,8 @@ export const StubeHub: React.FC<{
   const lampRef = useRef<HTMLDivElement>(null);
   const openRef = useRef(open);
   openRef.current = open;
-  const lookRef = useLookAround(roomRef);
+  const panRef = useRef<HTMLDivElement>(null);
+  const { lookRef, view, panTo } = useStubePan(roomRef, panRef);
   useEffect(() => announce(open?.id ?? null), [open?.id]);
   useEffect(() => () => announce(null), []);
 
@@ -564,6 +484,7 @@ export const StubeHub: React.FC<{
   return (
     <section aria-label={room.name} className="rm-stube">
       <div ref={roomRef} className={`rm-stube-room is-${phase}`}>
+        <div ref={panRef} className="rm-stube-pan">
         <div className="rm-stube-scene">
           <div className="rm-stube-breath">
           <div ref={photosRef} className="rm-stube-photos">
@@ -652,6 +573,39 @@ export const StubeHub: React.FC<{
           );
         })}
         </div>
+        </div>
+        {/* What lies beyond the edge: swipe there, or tap the arrow. */}
+        {(['left', 'right'] as const).map((side) => {
+          if (view[side] < 0.03) return null;
+          const beyond = THINGS.filter((t) => {
+            const [x, , w] = room.things[t.id];
+            const mid = (x + w / 2) / W;
+            return side === 'left' ? mid < view.left + 0.02 : mid > 1 - view.right - 0.02;
+          });
+          const b = beyond.map((t) => badges[t.id]).find(Boolean);
+          return (
+            <button
+              key={side}
+              type="button"
+              className={`rm-stube-more is-${side}`}
+              onClick={() => {
+                playTap();
+                panTo(side === 'left' ? 0 : 1);
+              }}
+              aria-label={`${side === 'left' ? tr('Look left', 'Nach links schauen') : tr('Look right', 'Nach rechts schauen')}${beyond.length ? `: ${beyond.map((t) => t.label).join(', ')}` : ''}${b ? ` (${b.text})` : ''}`}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={side === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+              </svg>
+              {beyond.length > 0 && (
+                <span className="rm-stube-more-text">
+                  {beyond.map((t) => <span key={t.id}>{t.label}</span>)}
+                  {b && <b className={`is-${b.tone ?? 'red'}`}>{b.text}</b>}
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
       <div className="rm-stube-rooms" role="radiogroup" aria-label={tr('Room', 'Raum')}>
         {KINDS.map(({ kind, name, icon }) => (
@@ -688,7 +642,7 @@ export const StubeHub: React.FC<{
           </>
         )}
       </p>
-      <p className="rm-stube-hint">{tr('Tap something in the room', 'Tippe auf etwas im Zimmer')}</p>
+      <p className="rm-stube-hint">{tr('Swipe through the room and tap something', 'Wisch durchs Zimmer und tippe etwas an')}</p>
       {open && (
         <AreaSheet
           panel={panels[open.id]}
