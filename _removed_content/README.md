@@ -276,3 +276,7 @@ gebaut oder ausgeliefert.
   Dazu vom 2026-12-23 `wohn2000*` (Tag, Tag ohne Lampe, Abend) und
   `jugend2000` für `scripts/stube-rooms-2000.py` (`public/stube/wohn2000/`,
   `jugend2000/`).
+- `Interview-heimkehr-holztuer.tsx.txt`: die Heimkehr aus der Zugfahrt mit
+  Holztür, Lampenlicht und „Endstation – Willkommen zurück in der Stube“
+  (samt Stilen), entfernt am 2026-12-23, ersetzt durch eine langsame
+  Überblendung (Marco: „Die bisherige Animation fliegt raus“).

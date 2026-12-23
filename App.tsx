@@ -191,6 +191,8 @@ const App: React.FC = () => {
   // (true, or a question id to start with) and the life line.
   // The interview: closed, at the next question, or on its overview.
   const [interviewOpen, setInterviewOpen] = useState<false | 'next' | 'overview'>(false);
+  // Does the train ride cover the Stube fully (not while it fades in or out)?
+  const [trainCovers, setTrainCovers] = useState(false);
   // Just through name and birthday: closing the interview opens the room.
   const freshArrivalRef = useRef(false);
   const [lifeQuiz, setLifeQuiz] = useState<string | true | null>(null);
@@ -798,8 +800,8 @@ const App: React.FC = () => {
     setInterviewOpen('next');
   };
   const closeInterview = () => {
-    playSFX('click');
     setInterviewOpen(false);
+    setTrainCovers(false);
     refreshInterviewDone();
     if (freshArrivalRef.current) {
       freshArrivalRef.current = false;
@@ -975,8 +977,10 @@ const App: React.FC = () => {
   // Heute and Radio in the bar light up while their area of the Stube is open.
   const albumTabShown: AlbumTab = albumTab !== 'home' ? albumTab : stubeArea === 'calendar' ? 'today' : stubeArea === 'radio' ? 'radio' : 'home';
   // On the Stube the music shows above the bar once a song is loaded (Marco, 2026-12-21).
-  const musicAboveTabs = albumHome && !interviewOpen;
-  const menuInTicker = !album && warm && verified && !showSplash && phase === 'intro' && !interviewOpen;
+  // During the slow dissolve the Stube keeps its bars, so nothing pops.
+  const onTrain = interviewOpen && trainCovers;
+  const musicAboveTabs = albumHome && !onTrain;
+  const menuInTicker = !album && warm && verified && !showSplash && phase === 'intro' && !onTrain;
 
   return (
     <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${albumHome ? (spotify.isPlaying || spotify.songTitle ? 'pt-4 pb-48' : 'pt-4 pb-36') : warm ? 'pt-16 pb-24' : 'pb-16'} ${menuInTicker || albumHome ? 'rm-no-handle' : ''}`}>
@@ -989,7 +993,7 @@ const App: React.FC = () => {
           language can be set before the first note. */}
       {/* While the panel is open the handle stays, docked to its edge, and
           closes it again with one tap (Marco, 2026-12-08). */}
-      {!isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && !interviewOpen) && (
+      {!isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && !onTrain) && (
         <ControlHandle open={isSettingsOpen} hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} onClose={closeSettingsWithSfx} />
       )}
       {warm && !albumHome && !showSplash && verified && <WarmTopBar phase={phase} onAdvent={openAdvent} />}
@@ -1211,8 +1215,14 @@ const App: React.FC = () => {
       )}
 
       {(!verified || interviewOpen) && (
-        <Suspense fallback={<div className="rm-night-room fixed inset-0 z-[700]" />}>
+        <Suspense fallback={verified && !freshArrivalRef.current ? null : <div className="rm-night-room fixed inset-0 z-[700]" />}>
           <Interview
+            boarding={verified && !freshArrivalRef.current}
+            onCovering={(covers) => {
+              setTrainCovers(covers);
+              // Boarded from the photo album: put it away unseen, so getting off leads into the room.
+              if (covers) closeStubeArea();
+            }}
             key={verified ? 'in' : 'gate'}
             profile={user}
             onProfile={(patch) => setUser((prev) => ({ ...prev, ...patch }))}
@@ -1419,7 +1429,7 @@ const App: React.FC = () => {
             />
           )}
           </div>
-          {albumHome && !interviewOpen && (
+          {albumHome && !onTrain && (
             <AlbumTabBar
               active={albumTabShown}
               todayLeft={todayLeft}
