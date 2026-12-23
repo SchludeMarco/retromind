@@ -158,6 +158,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   CC0-Aufnahme). Unter Musik wird er leiser, bei Fernsehen, Nachrichten,
   Ansagen, im Hintergrund und bei „Ton aus“ ist er still. „Motor an / Motor
   aus“ unter dem Zimmer schaltet ihn ab, gemerkt pro Gerät.
+- **Leuchten und Neon in der Stube** ([`components/StubeGlow.tsx`](components/StubeGlow.tsx)):
+  Fernseher und Computer zeigen kleine gezeichnete Szenen (Sonnenuntergang,
+  Testbild, Farbwirbel, Weltraumspiel, Labyrinth) und färben die Wand mit
+  ihrem Licht. Dazu Lichterketten, Neonrahmen und Neonschilder, pulsierende
+  Lautsprecher mit Equalizer, Licht und Signal an der Eisenbahn, funkelnde
+  Leuchtsterne; Farben je Jahrzehnt, nachts am stärksten. „Party“ unter dem
+  Zimmer schaltet wandernde Scheinwerfer und Discokugel dazu, gemerkt pro
+  Gerät. Bei „Bewegung reduzieren“ steht alles still.
 - **Song zu den Spotify-Lieblingssongs** ([`components/FavoriteSongs.tsx`](components/FavoriteSongs.tsx)
   `SpotifyLike`) – der grüne Knopf mit Herz und Spotify-Zeichen in der
   Musikleiste legt den laufenden Song in die Lieblingssongs auf Spotify und

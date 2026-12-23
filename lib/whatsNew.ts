@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Stube leuchtet, mit Neon und Partylicht': {
+    title: 'The room glows, with neon and party lights',
+    text: 'Now things really glow and move in every room. The TV and the computer are running, with a drive into the sunset, a test card, swirling colors, a little space game and a maze, and their light colors the wall behind them. Colorful fairy lights chase along the wall, posters wear neon frames, the speakers of the radio pulse, with an equalizer in between. The little station house is lit, the signal blinks, and in the 90s room the glow stars twinkle. Every era has its own bold colors, and everything shines brightest at night. New below the room is the “Party” button: it gets darker, colored spotlights wander through the room, and a disco ball throws its dots.',
+  },
   'Zehn neue Animationen in RetroMind und Gaming': {
     title: 'Ten new animations in RetroMind and Gaming',
     text: 'Switches squash and spring back when you flip them, big buttons follow your finger a little, and in tab rows the highlight glides to the new tab. Windows grow out of the button you tapped, the heart next to a song fills up like a glass, and rows of pictures lean when you swipe fast. While something loads, grey lines hold its place and fade softly into the text, a button you send with turns into its own progress bar, and in the dictionary the magnifier opens into the search field. You now delete by holding the button until it is full: in the chat, in the family book and in the settings; “Delete all my data” still asks once more. If your phone is set to reduced motion, everything stays calm.',

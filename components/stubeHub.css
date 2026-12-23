@@ -117,13 +117,13 @@
   border-radius: 14% / 18%;
   background:
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 2px, transparent 2px 4px),
-    radial-gradient(ellipse at 45% 40%, rgba(170, 255, 190, 0.55), rgba(60, 200, 120, 0.25) 60%, transparent 85%);
-  mix-blend-mode: screen;
+    radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.34), transparent 45%),
+    radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.4));
   animation: rm-stube-flicker 3.4s infinite;
 }
 .rm-stube-tv.is-flat {
   border-radius: 1%;
-  background: radial-gradient(ellipse at 50% 55%, rgba(120, 190, 255, 0.4), rgba(40, 110, 230, 0.18) 60%, transparent 90%);
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 38%);
 }
 .rm-stube-lampglow {
   border-radius: 50%;
@@ -195,6 +195,8 @@
 }
 .rm-stube-roombtn.is-on { background: #1f4e5a; color: #f6eedf; }
 .rm-stube-roombtn.is-engine { border-color: #8a4a1c; color: #8a4a1c; }
+.rm-stube-roombtn.is-party { border-color: #a3278f; color: #a3278f; }
+.rm-stube-roombtn.is-party.is-on { background: linear-gradient(95deg, #c2187e, #6a35d9); border-color: transparent; color: #fff; }
 .rm-stube-roombtn.is-engine.is-on { background: #8a4a1c; color: #fff6e6; }
 
 /* The lava lamp of the 90s room: a warm, slowly breathing glow. */
