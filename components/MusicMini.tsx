@@ -3,7 +3,7 @@ import { FitMarquee } from './FitMarquee';
 import { MusicStatus, useMusicStatus } from '../lib/musicStatus';
 import { tr } from '../lib/i18n';
 import { openMusicDock } from './MusicDock';
-import { FavoriteHeart } from './FavoriteSongs';
+import { SpotifyLike } from './FavoriteSongs';
 import { useSwipe } from '../hooks/useSwipe';
 
 // The music always at hand, top left (Marco, 2026-10-14: "oben links dafür
@@ -84,7 +84,8 @@ export const MusicMini: React.FC<{
         </span>
       </button>
       {/* A great song? Save it, a comment optional (Marco, 2026-10-19). */}
-      <FavoriteHeart title={ready ? shown : null} uri={favUri} spotifyUri={live?.uri ?? favUri} image={live?.image ?? null} where={source} />
+      {/* Straight into Spotify's Liked Songs, clearly marked (Marco, 2026-12-23). */}
+      <SpotifyLike title={ready ? shown : null} uri={favUri} spotifyUri={live?.uri ?? favUri} image={live?.image ?? null} where={source} />
     </div>
   );
 };

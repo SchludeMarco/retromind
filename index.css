@@ -2473,6 +2473,18 @@ html[data-theme="nachtschicht"] .splash-start:active {
   background: var(--color-retro-highlight);
   outline: none;
 }
+/* The heart that saves to Spotify's Liked Songs: green, with Spotify's mark. */
+.rm-music-mini > button.rm-fav-heart.is-spotify-pill {
+  width: auto;
+  gap: 5px;
+  padding: 0 10px;
+  color: #0c1a10;
+  background: #1ed760;
+}
+.rm-music-mini > button.rm-fav-heart.is-spotify-pill.is-saved {
+  color: #1ed760;
+  background: #10241a;
+}
 /* A saved favorite song: the heart turns red (components/FavoriteSongs). */
 .rm-music-mini > .rm-fav-heart.is-saved {
   color: #d6335a;

@@ -36,6 +36,7 @@ import { TimeWarp } from './components/TimeWarp';
 import { startThaw } from './lib/thaw';
 import { setRoomEra } from './lib/roomEra';
 import { useChildhoodMusic } from './lib/childhoodMusic';
+import { setEngineScene } from './lib/stubeEngine';
 import { destinationOf, isTravelDate, moveToDecade, musicDecadeOf, sweetSixteenOf, yearOf } from './lib/travelDate';
 import { announceWelcomeBack, announceYear } from './lib/robotVoice';
 import { playRewind } from './lib/clockSounds';
@@ -977,6 +978,11 @@ const App: React.FC = () => {
   // During the slow dissolve the Stube keeps its bars, so nothing pops.
   const onTrain = interviewOpen && trainCovers;
   const musicAboveTabs = albumHome && !onTrain;
+  // The idling engine in the Stube (lib/stubeEngine.ts): only in the room
+  // itself, after the start is over, and quieter while music plays.
+  const engineRuns = albumHome && albumTab === 'home' && !onTrain && greetingDone && !arrivalShow && !warping;
+  useEffect(() => setEngineScene(engineRuns, spotify.isPlaying), [engineRuns, spotify.isPlaying]);
+  useEffect(() => () => setEngineScene(false, false), []);
   const menuInTicker = !album && warm && verified && !showSplash && phase === 'intro' && !onTrain;
 
   return (
