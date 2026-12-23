@@ -34,29 +34,8 @@ export function openSpotifyOnAppStart() {
   } catch {
     // No storage: still open it, at worst once more after a restart.
   }
-  void import('./spotifyRemote')
-    .then(async (m) => {
-      if (await m.connectSpotifyRemote()) return;
-      // Spotify never comes to the front by itself (Marco, 2026-12-20: "Das
-      // soll einfach im Hintergrund geöffnet werden und mich in Ruhe
-      // lassen"). Say why it didn't connect; a tap on "open Spotify" asks
-      // for the permission once.
-      showNote(
-        `Spotify im Hintergrund nicht verbunden (${m.lastRemoteError ?? 'unbekannt'}). ` +
-          'Einmal im Musik-Bereich auf „Spotify öffnen“ tippen und erlauben.',
-      );
-    })
-    .catch(() => undefined);
-}
-
-function showNote(text: string) {
-  const el = document.createElement('div');
-  el.textContent = text;
-  el.setAttribute('role', 'status');
-  el.style.cssText =
-    'position:fixed;left:12px;right:12px;bottom:84px;z-index:2000;padding:10px 14px;border-radius:12px;' +
-    'background:rgba(20,20,20,.92);color:#fff;font:13px/1.4 system-ui,sans-serif;word-break:break-word;';
-  el.addEventListener('click', () => el.remove());
-  document.body.appendChild(el);
-  window.setTimeout(() => el.remove(), 12000);
+  // When it fails, nothing pops up here (Marco, 2026-12-23: the note at every
+  // start "macht mich schier verrückt"); the music panel says why and offers
+  // the button to allow it (components/MusicDock: RemoteNote).
+  void import('./spotifyRemote').then((m) => m.connectSpotifyRemote()).catch(() => undefined);
 }

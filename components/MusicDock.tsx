@@ -6,6 +6,7 @@ import { setMusicVolume, useMusicVolume } from '../lib/musicVolume';
 import { searchSpotify, setAutoTheme, SpotifyHit, useAutoTheme } from '../lib/spotifyApi';
 import { tr } from '../lib/i18n';
 import { openSpotifyApp, retryConnect, useConnectState } from '../lib/spotifyConnect';
+import { lastRemoteError } from '../lib/spotifyRemote';
 import { beginSpotifyLogin } from '../lib/spotifyAuth';
 import { FavoriteCard, FavoriteHeart, FavoriteSongsList, HeartIcon } from './FavoriteSongs';
 import { useFavoriteSongs } from '../lib/favoriteSongs';
@@ -246,12 +247,32 @@ const Volume: React.FC<{ extras?: MusicDockExtras; ownMusic: boolean }> = ({ ext
   );
 };
 
+// Android app only: why the background connection to Spotify failed. It used to
+// pop up at every app start (lib/nativeApp).
+const RemoteNote: React.FC = () =>
+  lastRemoteError ? (
+    <p style={{ wordBreak: 'break-word' }}>
+      {tr(
+        `Spotify is not connected in the background (${lastRemoteError}). Tap “Open Spotify app” once and allow it.`,
+        `Spotify ist im Hintergrund nicht verbunden (${lastRemoteError}). Tippe einmal auf „Spotify-App öffnen“ und erlaube es.`
+      )}
+    </p>
+  ) : null;
+
 // Spotify Premium on a phone plays through the visitor's own Spotify app
 // (lib/spotifyConnect, Zeitreise and gaming hall). Says where the music plays, or what
 // to do when the app isn't found or the login is from before.
 const ConnectNote: React.FC = () => {
   const { state, device } = useConnectState();
-  if (state === 'off') return null;
+  if (state === 'off')
+    return lastRemoteError ? (
+      <div className="music-dock-volume-note">
+        <RemoteNote />
+        <button type="button" className="music-dock-mute" onClick={openSpotifyApp}>
+          {tr('Open Spotify app', 'Spotify-App öffnen')}
+        </button>
+      </div>
+    ) : null;
   if (state === 'app')
     return (
       <p className="music-dock-volume-note">
@@ -284,6 +305,7 @@ const ConnectNote: React.FC = () => {
         )}
       </p>
       {ANDROID && <p>{ANDROID_TIP()}</p>}
+      <RemoteNote />
       <button type="button" className="music-dock-mute" onClick={openSpotifyApp}>
         {tr('Open Spotify app', 'Spotify-App öffnen')}
       </button>

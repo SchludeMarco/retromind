@@ -1337,8 +1337,8 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   Songanzeige laufen direkt über die Spotify-App, auch ohne Spotify-Anmeldung
   in RetroMind. Bis RetroMind nach dem Startbildschirm die eigene Musik
   startet, hält es Spotify angehalten. Von sich aus holt die App Spotify nie nach vorne;
-  klappt die Verbindung nicht, steht kurz unten der Grund, und erst ein Tipp
-  auf „Spotify öffnen“ lässt Spotify einmal um Erlaubnis fragen
+  klappt die Verbindung nicht, steht der Grund nur im Musikplayer, und erst ein Tipp
+  auf „Spotify-App öffnen“ lässt Spotify einmal um Erlaubnis fragen
   ([`lib/nativeApp.ts`](lib/nativeApp.ts)). Voraussetzung im
   Spotify Developer Dashboard (Settings → „Android packages“): Paketname
   `app.vercel.retromind` mit dem SHA-1 des Signierschlüssels, der im Build
