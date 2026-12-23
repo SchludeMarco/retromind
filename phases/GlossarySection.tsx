@@ -1,4 +1,5 @@
-import React, { Suspense, useState } from 'react';
+import React, { Suspense, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { lazyLoad } from '../lib/lazyLoad';
 import { GLOSSARY, GlossaryEntry, GlossaryTopic, glossaryDecades, searchGlossary } from '../lib/glossary';
 import { tr } from '../lib/i18n';
@@ -86,6 +87,8 @@ export const GlossarySection: React.FC<{
   const [decade, setDecade] = useState(decades[0]);
   const [topic, setTopic] = useState<GlossaryTopic | null>(null);
   const [query, setQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchField = useRef<HTMLInputElement>(null);
   const [guessing, setGuessing] = useState(false);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
   const [tab, setTab] = useState<'words' | 'ways'>('words');
@@ -154,16 +157,30 @@ export const GlossarySection: React.FC<{
       <>
 
       <div className="glossary-tools">
-        <label className="glossary-search">
-          <span className="sr-only">{tr('Search the dictionary', 'Im Wörterbuch suchen')}</span>
-          <span aria-hidden="true">🔍</span>
+        {/* The magnifier opens into the search field, and closes again when it is left empty. */}
+        <div className={`glossary-search rm-search ${searchOpen ? 'is-open' : ''}`}>
+          <button
+            type="button"
+            className="rm-search-glass"
+            aria-label={tr('Search the dictionary', 'Im Wörterbuch suchen')}
+            aria-expanded={searchOpen}
+            onClick={() => {
+              flushSync(() => setSearchOpen(true));
+              searchField.current?.focus();
+            }}
+          >
+            <span aria-hidden="true">🔍</span>
+          </button>
           <input
+            ref={searchField}
             type="search"
+            aria-label={tr('Search the dictionary', 'Im Wörterbuch suchen')}
+            onBlur={() => !query.trim() && setSearchOpen(false)}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={tr('Search, e.g. phone or tape', 'Suchen, z. B. Telefon oder Kassette')}
           />
-        </label>
+        </div>
         <button onClick={toggleGuessing} aria-pressed={guessing} className={`glossary-toggle ${guessing ? 'is-on' : ''}`}>
           {guessing ? tr('🙈 Guessing on', '🙈 Raten an') : tr('🙈 Cover up “today”', '🙈 „Heute“ abdecken')}
         </button>
@@ -196,7 +213,7 @@ export const GlossarySection: React.FC<{
               )}
             </p>
           ) : (
-            <div className="glossary-topics" role="group" aria-label={tr('Topics', 'Themen')}>
+            <div className="glossary-topics" role="group" data-glide aria-label={tr('Topics', 'Themen')}>
               <button onClick={() => setTopic(null)} aria-pressed={topic === null} className={`glossary-chip ${topic === null ? 'is-active' : ''}`}>
                 {tr('All', 'Alle')}
               </button>

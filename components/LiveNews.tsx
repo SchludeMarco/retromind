@@ -186,7 +186,7 @@ export const LiveNews: React.FC = () => {
       </div>
 
       {playing && usable.length > 1 && (
-        <div className="rm-live-stations" role="group" aria-label={tr('Channel', 'Sender')}>
+        <div className="rm-live-stations" role="group" data-glide aria-label={tr('Channel', 'Sender')}>
           {usable.map((s) => (
             <button
               key={s.id}

@@ -40,6 +40,9 @@ zeigen dürfen.
 
 ### Vor der Tür
 
+- **Animationen wie in RetroMind** – gleitende Reiter auf der Spieleseite,
+  graue Zeilen beim Laden, federnde Schalter, Halten zum Löschen und das Herz,
+  das sich füllt (2026-12-23, [`lib/magicFx.ts`](../lib/magicFx.ts)).
 - **Teil von RetroMind** – aus RetroMind heraus öffnet sich die Halle wie
   Back to the Future direkt über RetroMind, mit einem Zeitsprung zurück in
   die Spielhallen-Jahre; „Zurück zu RetroMind“ springt wieder hinaus, ohne

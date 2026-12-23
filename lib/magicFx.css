@@ -1,0 +1,91 @@
+/* The ten small animations (lib/magicFx.ts, components/fx). */
+
+/* Tab pill glide: while the pill is on its way, the tabs show only their words. */
+.rm-gliding { position: relative; isolation: isolate; }
+.rm-gliding > button { background-color: transparent !important; transition: color 0.2s ease; }
+.rm-glide-pill { position: absolute; z-index: -1; margin: 0 !important; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+
+/* Velocity tilt. */
+[data-tilt].is-tilting { perspective: 900px; }
+[data-tilt='x'].is-tilting > * { rotate: y var(--rm-tilt, 0deg); }
+[data-tilt='y'].is-tilting > * { rotate: x calc(var(--rm-tilt, 0deg) * -1); }
+
+/* Toggle squash (the squash itself: components/fx/ToggleKnob). */
+.rm-toggle { position: relative; display: inline-block; flex-shrink: 0; width: 44px; height: 24px; border-radius: 999px; vertical-align: middle; transition: background-color 0.2s ease; }
+.rm-toggle-knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 999px; background: #f7ecd6; transition: transform 0.2s ease; }
+.rm-toggle.is-on .rm-toggle-knob { transform: translateX(20px); }
+
+/* Hold to confirm. */
+.rm-hold {
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.rm-hold-fill {
+  position: absolute;
+  inset: 0;
+  background: #c0392b;
+  opacity: 0.45;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.25s ease-out;
+  pointer-events: none;
+}
+.rm-hold.is-holding .rm-hold-fill { transform: scaleX(1); transition: transform var(--rm-hold-ms, 1200ms) linear; }
+.rm-hold-label { position: relative; }
+
+/* Button to progress. */
+.rm-progress { position: relative; overflow: hidden; }
+.rm-progress-bar {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+/* Nobody knows how long the server takes: it creeps up and only fills when it is really done. */
+.rm-progress.is-busy { opacity: 1 !important; }
+.rm-progress.is-busy .rm-progress-bar { opacity: 0.3; transform: scaleX(0.9); transition: transform 6s cubic-bezier(0.1, 0.7, 0.2, 1); }
+.rm-progress.is-done .rm-progress-bar { opacity: 0.3; transform: scaleX(1); transition: transform 0.25s ease-out; }
+.rm-progress-label { position: relative; }
+
+/* Skeleton handoff. */
+.rm-skel { display: grid; gap: 0.7rem; }
+.rm-skel-line { height: 0.85rem; border-radius: 6px; background: currentColor; animation: rm-skel 1.3s ease-in-out infinite alternate; }
+.rm-skel-line:nth-child(2n) { animation-delay: 0.2s; }
+.rm-skel-line:nth-child(3n) { animation-delay: 0.4s; }
+@keyframes rm-skel { from { opacity: 0.1; } to { opacity: 0.24; } }
+.rm-handoff { position: relative; }
+.rm-handoff > .rm-skel.is-leaving { position: absolute; inset: 0 0 auto; pointer-events: none; animation: rm-skel-out 0.35s ease-out forwards; }
+@keyframes rm-skel-out { to { opacity: 0; } }
+.rm-handoff-in { animation: rm-handoff-in 0.45s cubic-bezier(0.2, 0.8, 0.25, 1); }
+@keyframes rm-handoff-in { from { opacity: 0; translate: 0 8px; } }
+.rm-skel-cover { position: absolute; inset: 0; background: var(--color-retro-highlight, #e6dac8); transition: opacity 0.45s ease; pointer-events: none; }
+.rm-skel-cover.is-done { opacity: 0; }
+
+/* Search expand. */
+.rm-search { flex: 0 0 auto; width: 100%; max-width: 48px; overflow: hidden; transition: max-width 0.35s cubic-bezier(0.3, 1.1, 0.4, 1); }
+.rm-search.is-open { max-width: 26rem; }
+.rm-search-glass { flex-shrink: 0; width: 46px; height: 44px; margin-left: calc(-1 * var(--rm-space-4)); cursor: pointer; }
+.rm-search input { opacity: 0; transition: opacity 0.2s ease 0.1s; }
+.rm-search:not(.is-open) input { visibility: hidden; }
+.rm-search.is-open input { opacity: 1; }
+.rm-search input:focus { outline: none !important; box-shadow: none !important; }
+
+/* Liquid heart. */
+.rm-heart-level { transform: translateY(26px); transition: transform 0.5s ease-in; }
+.is-full > .rm-heart-level { transform: translateY(0); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.3, 1); }
+.rm-heart-wave.is-moving { animation: rm-heart-wave 0.5s linear 2; }
+@keyframes rm-heart-wave { to { transform: translateX(-12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-skel-line, .rm-handoff-in, .rm-handoff > .rm-skel.is-leaving, .rm-heart-wave.is-moving { animation: none; }
+  .rm-skel-line { opacity: 0.16; }
+  .rm-handoff > .rm-skel.is-leaving { display: none; }
+  .rm-search, .rm-search input, .rm-heart-level, .is-full > .rm-heart-level, .rm-skel-cover { transition: none; }
+}

@@ -1,3 +1,4 @@
+import { Skeleton } from '../components/fx/Skeleton';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArticleSection,
@@ -54,11 +55,7 @@ const Credit: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <p className="text-xs text-retro-tan mt-3 leading-relaxed">{children}</p>
 );
 
-const Loading: React.FC = () => (
-  <p className="italic text-retro-brown animate-pulse" role="status">
-    {tr('Leafing through the old magazines…', 'Blättere in den alten Heften…')}
-  </p>
-);
+const Loading: React.FC = () => <Skeleton lines={5} label={tr('Leafing through the old magazines…', 'Blättere in den alten Heften…')} />;
 
 // --- one hero ----------------------------------------------------------------
 
@@ -179,7 +176,7 @@ const HeroDetail: React.FC<{
           <Loading />
         ) : facts && facts.rows.length ? (
           <>
-            <dl className="hero-facts">
+            <dl className="hero-facts rm-handoff-in">
               {facts.rows.map((r) => (
                 <React.Fragment key={r.id}>
                   <dt>{r.label}</dt>
@@ -203,7 +200,7 @@ const HeroDetail: React.FC<{
       <div className={`${card} p-6`}>
         <h3 className="text-xl font-bold mb-3">{tr('The whole story', 'Die ganze Geschichte')}</h3>
         {langs.length > 1 && (
-          <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label={tr('Article language', 'Sprache des Artikels')}>
+          <div className="flex flex-wrap gap-2 mb-4" role="group" data-glide aria-label={tr('Article language', 'Sprache des Artikels')}>
             {langs.map((l) => (
               <button
                 key={l}
@@ -226,7 +223,7 @@ const HeroDetail: React.FC<{
         ) : article && parts.length ? (
           <>
             {parts.map((c, i) => (
-              <details key={`${i}-${c.head.title}`} className="hero-chapter" open={i < 2}>
+              <details key={`${i}-${c.head.title}`} className="hero-chapter rm-handoff-in" open={i < 2}>
                 <summary>{c.head.title}</summary>
                 {c.head.text && <Paragraphs text={c.head.text} />}
                 {c.kids.map((k) => (

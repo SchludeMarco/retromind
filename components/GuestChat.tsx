@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { HoldButton } from './fx/HoldButton';
 import { tr, getLang } from '../lib/i18n';
 import {
   ChatMessage,
@@ -140,7 +141,7 @@ export const GuestChat: React.FC<{
   };
 
   const remove = async (m: ChatMessage) => {
-    if (!withId || !window.confirm(tr('Delete this message for everyone?', 'Diese Nachricht für alle löschen?'))) return;
+    if (!withId) return;
     try {
       await deleteMessage(withId, m.id);
       setMessages((list) => list.filter((x) => x.id !== m.id));
@@ -200,9 +201,16 @@ export const GuestChat: React.FC<{
                     {!m.mine && withId === ROOM && <b>{m.name} · </b>}
                     {when(m.at)}
                     {(m.mine || (me.admin && withId === ROOM)) && (
-                      <button type="button" className="rm-chat-del" onClick={() => remove(m)} aria-label={tr('Delete message', 'Nachricht löschen')}>
+                      <HoldButton
+                        className="rm-chat-del"
+                        ms={900}
+                        onConfirm={() => remove(m)}
+                        question={tr('Delete this message for everyone?', 'Diese Nachricht für alle löschen?')}
+                        label={tr('Delete message for everyone (hold)', 'Nachricht für alle löschen (gedrückt halten)')}
+                        hint={tr('Hold to delete', 'Zum Löschen halten')}
+                      >
                         ✕
-                      </button>
+                      </HoldButton>
                     )}
                   </span>
                   <p>{m.text}</p>

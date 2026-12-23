@@ -247,7 +247,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
     if (id === 'family') return <FamilyBook warm userName={userName} />;
     if (id === 'archive')
       return (
-        <div className="flex gap-4 overflow-x-auto pb-2 snap-x">
+        <div className="flex gap-4 overflow-x-auto pb-2 snap-x" data-tilt="x">
           {finds.map((item) => (
             <button
               key={item.keyword}
@@ -267,7 +267,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
           <p className="text-retro-brown mb-3">
             {tr('Tap a decade to see what’s waiting for you there.', 'Tippe auf ein Jahrzehnt, um zu sehen, was dich dort erwartet.')}
           </p>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-4">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-4" data-glide>
             {decades.map((d) => (
               <button
                 key={d}

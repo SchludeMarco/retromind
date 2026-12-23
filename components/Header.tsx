@@ -1,4 +1,5 @@
 import React from 'react';
+import { tr } from '../lib/i18n';
 
 // The metal logo (Marco, 2026-12-22: "Metal gefällt mir echt gut!"): a clock
 // with blade wings and lightning hands over the name in chrome and fire. Its
@@ -8,7 +9,8 @@ import React from 'react';
 // above the CrtOverlay, so no scanlines, blur or wash fade it. (The former
 // text headline is kept in _removed_content/Header.tsx.)
 // On the start page the logo is big; once the journey is under way it
-// shrinks to its winged clock, so the memories get the room (Marco, 2026-10-06).
+// shrinks to its winged clock, so the memories get the room (Marco, 2026-10-06),
+// and a tap on it leads back into the Stube (2026-12-23).
 const MetalLogo: React.FC<{ className: string; small?: boolean }> = ({ className, small = false }) => (
   <span className={`rm-logo-metal ${small ? 'rm-logo-metal-small' : ''} ${className}`}>
     {small ? (
@@ -22,10 +24,17 @@ const MetalLogo: React.FC<{ className: string; small?: boolean }> = ({ className
   </span>
 );
 
-export const Header: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
+export const Header: React.FC<{ compact?: boolean; onHome: () => void }> = ({ compact = false, onHome }) =>
   compact ? (
     <header className="pt-5 pb-1 text-center">
-      <MetalLogo small className="mx-auto w-20" />
+      <button
+        type="button"
+        onClick={onHome}
+        aria-label={tr('Back to the living room', 'Zurück in die Stube')}
+        className="inline-block cursor-pointer transition-transform active:scale-95"
+      >
+        <MetalLogo small className="mx-auto w-20" />
+      </button>
     </header>
   ) : (
   <header className="pt-8 pb-6 text-center">
