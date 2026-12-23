@@ -8,6 +8,11 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Auch das 2000er-Wohnzimmer ist doppelt so breit** (2026-12-23, PR #494):
+  Neben dem Fenster geht jetzt auch das Wohnzimmer weiter: Schreibtisch mit PC
+  (Spielhalle), Pinnwand (Helden deiner Jugend), Bücherregal („Damals &
+  heute“) und Modelleisenbahn (Zugfahrt).
+
 - **Das 2000er-Jugendzimmer ist doppelt so breit** (2026-12-23, PR #493):
   Wisch nach rechts, und hinter dem Fenster geht das Zimmer weiter: Am
   Schreibtisch steht ein richtiger PC, über den es in die Spielhalle geht.

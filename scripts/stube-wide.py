@@ -1,7 +1,7 @@
 """Joins a second photo to the right of a Stube room, so the room is twice as
 wide (Marco, 2026-12-23: "der Raum darf ruhig breiter sein und mehr Bereiche
-bieten"). The right half comes from ChatGPT in all four lights, made from the
-left one; a wooden post at its left edge hides the seam.
+bieten"). The right half comes from ChatGPT, made from the left one, in all
+four lights or by day only; a wooden post at its left edge hides the seam.
 
   python3 scripts/stube-wide.py      (needs opencv-python, numpy, scipy, Pillow)
 
@@ -61,6 +61,34 @@ ROOMS = {
             (622, 970, 708, 1058), ((655, 1058), (703, 983), (738, 946), (785, 942), (800, 1058)),
         ],
     ),
+    # Only the day photo is Marco's; the other lights follow from the left half.
+    'wohn2000': dict(
+        match=dict(day=0.6),
+        screen=[(384, 673), (513, 675), (510, 777), (384, 775)],
+        wall=[
+            (box(800, 358, W, 1122), 1.13),
+            (box(104, 868, 278, 1145), 1.17), (box(366, 655, 562, 820), 1.1), (box(314, 730, 360, 822), 1.1), (box(572, 728, 614, 822), 1.1), (box(646, 645, 748, 832), 1.12),
+            (box(272, 1014, 361, 1134), 1.14), (box(648, 948, 778, 1122), 1.14),
+        ],
+        thin=[
+            ([(95, 806), (790, 806), (822, 850), (822, 868), (62, 868), (62, 850)], (806, 1.08, 868, 1.2)),
+            (box(80, 866, 104, 1146), 1.2), (box(778, 866, 802, 1144), 1.2),
+        ],
+        front=[
+            ([(425, 890), (455, 845), (500, 826), (550, 826), (577, 850), (580, 872), (600, 885), (640, 1080), (630, 1160), (598, 1160), (535, 1195), (510, 1195), (375, 1192), (350, 1145), (430, 1105), (440, 1035), (345, 1010), (336, 985), (411, 958)], 1.13),
+            ([(0, 1405), (60, 1395), (170, 1372), (187, 1378), (180, 1445), (290, 1385), (350, 1354), (395, 1360), (413, 1392), (408, H), (0, H)], 2.3),
+        ],
+        post=(0, 37, 2.42, 1400),
+        things=[
+            (56, 405, 346, 558), (363, 343, 596, 508), (605, 405, 748, 548), (420, 515, 549, 607), (563, 556, 651, 625), (665, 572, 760, 636), (36, 570, 94, 658), (110, 566, 365, 738),
+            (63, 670, 106, 729), (350, 512, 418, 608), ((366, 660), (380, 653), (535, 653), (562, 700), (562, 780), (530, 804), (380, 804), (364, 780)), (314, 728, 362, 824), (572, 726, 615, 822), (645, 643, 750, 834),
+            ((754, 760), (784, 760), (784, 820), (796, 850), (712, 850), (752, 818)), (106, 728, 156, 816), (72, 810, 168, 850), (175, 758, 302, 840), (266, 804, 319, 850),
+            ((748, 370), (765, 300), (800, 260), (880, 240), (W, 240), (W, 1058), (800, 1058), (798, 672), (756, 610)),
+            (60, 804, 824, 872), (78, 860, 280, 1058), (270, 1012, 363, 1058), (774, 860, 804, 1058), (748, 860, 774, 960), (0, 0, 40, 1058),
+            ((411, 960), (425, 885), (452, 840), (500, 823), (555, 823), (580, 848), (582, 870), (600, 882), (628, 980), (642, 1058), (446, 1058), (440, 1036), (390, 1030), (334, 1005), (334, 978), (380, 960)),
+            ((646, 1058), (668, 972), (735, 944), (778, 960), (780, 1058)),
+        ],
+    ),
 }
 
 
@@ -82,6 +110,33 @@ def matched(right, left, amount):
     own = cv2.GaussianBlur(own, (0, 0), 4)[..., None]
     g = gain * (1 - own) + (1 - (1 - gain) * 0.25) * own
     return np.uint8(np.clip(b * g, 0, 255))
+
+
+def lin(a):
+    return (a.astype(np.float32) / 255) ** 2.2
+
+
+def in_light(right, day, shot, room, night):
+    """The right photo in another light: broadly what that light does to the left
+    half, mirrored at the seam so both meet. The screen keeps its own light and,
+    at night, throws some of it on the desk and the wall."""
+    free = np.ones((H, W), np.float32)
+    free[300:730, 600:] = 0  # not the window
+    free[640:900, 290:600] = 0  # nor the TV
+
+    def broad(a):
+        return cv2.GaussianBlur(lin(a) * free[..., None], (0, 0), 110) / np.maximum(cv2.GaussianBlur(free, (0, 0), 110), 1e-3)[..., None]
+
+    r = ((broad(shot) + 3e-3) / (broad(day) + 3e-3))[:, ::-1]
+    screen = cv2.GaussianBlur(outline(room['screen']).astype(np.float32), (0, 0), 1.2)[..., None]
+    out = lin(right) * r
+    if night:
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        cx, cy = np.mean(room['screen'], 0)
+        glow = np.exp(-(((x - cx) / 210) ** 2 + ((y - cy) / 170) ** 2))[..., None]
+        out = out + lin(right) * glow * np.float32((0.34, 0.17, 0.05))
+    out = 255 * np.clip(out, 0, 1) ** (1 / 2.2)
+    return np.uint8(np.clip(out * (1 - screen * 0.8) + right * screen * 0.8, 0, 255))
 
 
 def depth_right(photo, room):
@@ -112,12 +167,19 @@ def depth_right(photo, room):
 def build(name, room):
     left, out = f'public/stube/{name}', f'public/stube/{name}/breit'
     os.makedirs(out, exist_ok=True)
-    for shot, amount in room['match'].items():
+    x0, x1, _, foot = room['post']
+    day = cv2.imread(f'{left}/day.webp')
+    by_day = None
+    for shot in ('day', 'morning', 'evening', 'night'):
         a = cv2.imread(f'{left}/{shot}.webp')
-        b = cv2.imread(f'{SRC}/{name}-rechts-{shot}.webp')
-        x0, x1, _, foot = room['post']
-        b[foot:, x0:x1] = b[foot - (H - foot):foot, x0:x1][::-1]
-        b = matched(b, a, amount)
+        if shot in room['match']:
+            b = cv2.imread(f'{SRC}/{name}-rechts-{shot}.webp')
+            b[foot:, x0:x1] = b[foot - (H - foot):foot, x0:x1][::-1]
+            b = matched(b, a, room['match'][shot])
+        else:
+            b = in_light(by_day, day, a, room, shot == 'night')
+        if shot == 'day':
+            by_day = b
         cv2.imwrite(f'{out}/{shot}.webp', np.hstack([a, b]), [cv2.IMWRITE_WEBP_QUALITY, 84])
         # The post once more by itself: it goes over the wall colour, like the lamp.
         os.makedirs(f'{out}/pfosten', exist_ok=True)
