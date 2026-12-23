@@ -6,7 +6,7 @@ import { DecadeGhosts } from './DecadeGhosts';
 import { BLAST_MS, ExhaustSmoke, Tailpipes } from './Exhaust';
 import { ButtonGrime, Sparks, RustAndDirt } from './EngineGrime';
 import { LogoOil } from './LogoOil';
-import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START, GATE_OPEN_MS } from '../lib/clockSounds';
+import { startTicking, introPending, playWarp, playThunder, WARP_SECONDS, INTRO_NAME_AT, INTRO_NAME_END, INTRO_SLOGAN_AT, INTRO_SLOGAN_END, INTRO_START, GATE_OPEN_MS, KEY_MS, KEY_ROAR_MS, turnKey } from '../lib/clockSounds';
 import { setMuted, useMuted } from '../lib/mute';
 import { LoudSign } from './LoudSign';
 import { ToggleKnob } from './fx/ToggleKnob';
@@ -43,7 +43,7 @@ const TIME_SPEED = 88;
 // does it let you start anyway, so nobody is locked out.
 const PRELOAD_STUCK_MS = 30_000;
 // The engine and the jingle after the key: the preloading pauses meanwhile.
-const IGNITION_HOLD_MS = 3000;
+const IGNITION_HOLD_MS = KEY_MS + 3000;
 
 // A time-travel film's look for the welcome screen (Marco, 2026-10-18: "viel
 // mehr dem Thema entsprechend … gerne dem Film zurück in die Zukunft
@@ -329,8 +329,16 @@ export const SplashScreen: React.FC<{
   // The key on it simply turns with the tap (Marco, 2026-12-19: "Schlüssel
   // sollte sich einfach umdrehen"), then the screen opens.
   const [keyTurning, setKeyTurning] = useState(false);
-  // The tap revs the engine: a cloud from the tailpipes and a hard shake that
-  // carry on over the opening gate (Marco, 2026-12-22).
+  // Only when the engine has roared does the gate open (Marco, 2026-12-23:
+  // "Das ist wirklich zu flott"); `roaring` is the cloud and the sparks to it.
+  const [gateOpening, setGateOpening] = useState(false);
+  const [roaring, setRoaring] = useState(false);
+  useEffect(() => {
+    if (!roaring) return;
+    const t = window.setTimeout(() => setRoaring(false), BLAST_MS);
+    return () => window.clearTimeout(t);
+  }, [roaring]);
+  // As the gate opens, the welcome screen behind it still shakes and settles (Marco, 2026-12-22).
   const [revving, setRevving] = useState(false);
   useEffect(() => {
     if (!revving) return;
@@ -614,7 +622,7 @@ export const SplashScreen: React.FC<{
       {gate && createPortal(
         // Above everything else on the page (lights, settings tab), so the
         // button really stands alone.
-        <div className="rm-go-gate rm-night-room fixed inset-0 z-[2147483000] flex flex-col items-center justify-center gap-10 px-6 text-center">
+        <div className={`rm-go-gate ${gateOpening ? 'is-opening' : ''} rm-night-room fixed inset-0 z-[2147483000] flex flex-col items-center justify-center gap-10 px-6 text-center`}>
           {/* The idling engine's tailpipes, behind everything one can press. */}
           {/* The garage door the screen turns into when it opens. */}
           {!reduceMotion && (
@@ -638,7 +646,8 @@ export const SplashScreen: React.FC<{
             <span className="rm-tm-sub">The power of your past</span>
           </div>
           {/* The tap itself lets the browser play sound (lib/clockSounds
-              unlocks on any tap); the engine and the jingle follow at once. */}
+              unlocks on any tap); the key and the engine come first, then the
+              gate opens and the jingle starts. */}
           <button
             type="button"
             className={`rm-flux-start rm-go-button ${keyTurning ? 'is-turning' : ''} ${keyReady ? '' : 'is-warming'}`}
@@ -648,11 +657,16 @@ export const SplashScreen: React.FC<{
               setKeyTurning(true);
               // The phone rattles along with the key (Android; iPhones ignore it).
               // Starter, then the engine revs up and settles (Marco, 2026-12-22).
-              vibrate([60, 40, 50, 40, 50, 40, 350, 30, 220, 40, 120, 50, 80, 60, 50, 70, 30]);
-              setRevving(true);
+              vibrate([60, 40, 60, 40, 60, 40, 60, 40, 60, 40, 60, 40, 60, 40, 60, 40, 60, 540, 900, 40, 300, 50, 150, 60, 80]);
               holdPreload(IGNITION_HOLD_MS);
-              ignitionRef.current?.fire();
-              setTimeout(() => { setGate(false); setKeyTurning(false); }, reduceMotion ? CALM_GATE_MS : GATE_OPEN_MS);
+              turnKey();
+              setTimeout(() => setRoaring(true), KEY_ROAR_MS);
+              setTimeout(() => {
+                setGateOpening(true);
+                setRevving(true);
+                ignitionRef.current?.fire();
+                setTimeout(() => { setGate(false); setGateOpening(false); setKeyTurning(false); }, reduceMotion ? CALM_GATE_MS : GATE_OPEN_MS);
+              }, KEY_MS);
             }}
             data-quiet
             autoFocus
@@ -696,7 +710,7 @@ export const SplashScreen: React.FC<{
         </div>,
         document.body,
       )}
-      {revving && !reduceMotion && createPortal(<><ExhaustSmoke blast /><Sparks blast /></>, document.body)}
+      {roaring && !reduceMotion && createPortal(<><ExhaustSmoke blast /><Sparks blast /></>, document.body)}
       {(stage === 'flash' || stage === 'iris' || (stage === 'warp' && reduceMotion)) && (
         <div
           aria-hidden="true"

@@ -553,10 +553,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   reduzieren“ bleibt alles ruhig.
 - **Zündung und Intro** – beim App-Start wird ein VW Golf 3 angelassen und
   springt an (echte Aufnahme, CC0, Quelle im Impressum), solange der Start-Knopf
-  wartet; der Druck auf „Start“ blendet den Motor aus und startet die
-  Intro-Melodie, und eine halbe Sekunde, nachdem der Startbildschirm weg ist,
+  wartet; nach dem Druck auf „Start“ dreht sich der Schlüssel, der Anlasser
+  rattert, und der Motor heult mit Rauch und Funken auf (`turnKey`, `KEY_MS`,
+  gut 3 Sekunden, `public/audio/retromind-key.mp3`, gemischt mit
+  `scripts/render-key.sh`). Erst dann rollt das Garagentor hoch und die
+  Intro-Melodie startet, und eine halbe Sekunde, nachdem der Startbildschirm weg ist,
   wird „Retro Mind“ gesungen (`ENGINE_URL`, `INTRO_START`, `GATE_OPEN_MS`).
-  Wo der Browser Ton erst mit dem Tippen erlaubt, kommt gleich die Melodie. Lässt der Browser noch
+  Lässt der Browser noch
   keinen Ton zu, steht vorher nur ein Knopf „Los geht’s“ da, dessen
   Schlüssel sich beim Tippen umdreht. Name, Slogan und „Start“ pulsieren
   dort langsam und sanft im Gleichtakt; beim Druck dreht sich der Schlüssel mit Schwung, rüttelt wie
@@ -1117,7 +1120,7 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   [`components/PreloadStatus.tsx`](components/PreloadStatus.tsx)) – Logo und
   Slogan stehen schon fertig in der Seite ([`index.html`](index.html)) und
   sind da, bevor die App geladen ist. Während der Start-Knopf (🔑) zu sehen
-  ist, lädt RetroMind nur die Start-Töne (Motor, Jingle, Zeitreise-Start) und
+  ist, lädt RetroMind nur die Start-Töne (Motor, Zündschlüssel, Jingle, Zeitreise-Start) und
   dekodiert sie; so lange ist der Knopf grau („Lädt noch …“). Kommt das Laden
   30 Sekunden lang gar nicht voran (Verbindung weg), gibt er den Start
   trotzdem frei. Alles andere lädt erst beim Öffnen: die Teile der Zeitreise
