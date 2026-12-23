@@ -1132,6 +1132,12 @@ h1, h2, h3, .retro-serif {
 .rm-logo-metal-small { z-index: auto; }
 /* Under the overlay, which takes away a third of the colour. */
 .rm-logo-metal-small img { filter: saturate(1.5) contrast(1.1) brightness(1.1); }
+/* The name in the top bar: left out where the buttons leave it only a sliver
+   (narrow phones in December, with the Advent button). */
+.rm-bar-name { container-type: inline-size; }
+@container (max-width: 56px) {
+  .rm-bar-name > span { visibility: hidden; }
+}
 .rm-logo-glint {
   position: absolute;
   inset: 0;
