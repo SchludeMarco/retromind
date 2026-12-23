@@ -39,6 +39,10 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'Songs straight to Spotify',
     text: 'The music bar at the bottom now has a green button with a heart and the Spotify mark: one tap puts the current song into your Liked Songs on Spotify, another tap takes it out again. If you are not signed in to Spotify yet, you can do that right there or keep the song in RetroMind only.',
   },
+  'Silberne Flügel auch in der Kopfleiste': {
+    title: 'Silver wings in the top bar too',
+    text: 'The small clock at the top of the app now has the same silver blade wings as the big logo instead of the orange rays. Where the buttons leave no room for the name on narrow phones, it is left out instead of being cut off.',
+  },
   'Das App-Symbol zeigt jetzt das richtige Logo': {
     title: 'The app icon now shows the real logo',
     text: 'On your phone, RetroMind now carries the same logo as on the start screen: the clock with the silver blade wings and the name “RetroMind” below. In the Android app it appears once you install the new version of the app.',

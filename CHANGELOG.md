@@ -20,6 +20,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
   Spotify angemeldet ist, kann das direkt dort tun oder den Song nur in
   RetroMind merken.
 
+- **Silberne Flügel auch in der Kopfleiste** (2026-12-23, PR #501):
+  Die kleine Uhr oben in der App trägt jetzt dieselben silbernen
+  Klingenflügel wie das große Logo, statt der orangen Strahlen. Ist auf
+  schmalen Handys neben den Knöpfen kein Platz für den Namen, bleibt er weg,
+  statt abgeschnitten dazustehen.
+
 - **Das App-Symbol zeigt jetzt das richtige Logo** (2026-12-23, PR #500):
   Auf dem Handy trägt RetroMind jetzt dasselbe Logo wie auf dem
   Startbildschirm: die Uhr mit den silbernen Klingenflügeln und darunter der

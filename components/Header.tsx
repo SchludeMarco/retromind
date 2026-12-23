@@ -12,7 +12,7 @@ import React from 'react';
 const MetalLogo: React.FC<{ className: string; small?: boolean }> = ({ className, small = false }) => (
   <span className={`rm-logo-metal ${small ? 'rm-logo-metal-small' : ''} ${className}`}>
     {small ? (
-      <img src="/retromind-emblem-metal.webp" alt="RetroMind" width={256} height={256} className="block w-full h-auto" />
+      <img src="/retromind-emblem-metal.webp" alt="RetroMind" width={384} height={230} className="block w-full h-auto" />
     ) : (
       <>
         <img src="/retromind-logo-metal.webp" alt="RetroMind" width={1056} height={680} className="block w-full h-auto" />
@@ -25,7 +25,7 @@ const MetalLogo: React.FC<{ className: string; small?: boolean }> = ({ className
 export const Header: React.FC<{ compact?: boolean }> = ({ compact = false }) =>
   compact ? (
     <header className="pt-5 pb-1 text-center">
-      <MetalLogo small className="mx-auto w-14" />
+      <MetalLogo small className="mx-auto w-20" />
     </header>
   ) : (
   <header className="pt-8 pb-6 text-center">
