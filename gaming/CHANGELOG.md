@@ -8,6 +8,11 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Aufgeräumte Ladeanzeige beim Start** (2026-12-23, PR #503):
+  Unter dem Start-Knopf steht jetzt nur noch RetroMind. Die Gaming-Edition und
+  Back to the Future sind aus der Anzeige verschwunden, denn sie laden erst,
+  wenn du sie öffnest.
+
 - **Power-Modus und sparsamere Animationen** (2026-12-23, PR #498):
   RetroMind und die Gaming-Edition laufen jetzt von Haus aus sparsam: Leuchten
   und Unschärfe, die das Handy Bild für Bild neu berechnen müsste, stehen
