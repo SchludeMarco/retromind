@@ -15,8 +15,8 @@ import './stubeHub.css';
 // und lieblos … lieber etwas fotorealistisches, das aber trotzdem noch
 // beweglich und antippbar ist"). Instead of one long scroll, a photo of an
 // early-80s living room in four lights (made with ChatGPT, public/stube/):
-// every thing in it is an area, and a tap zooms into it and shows what it holds (the calendar: the present with today's games and live news, the TV: the
-// arcade, the radio: music, the photo album: your memories and the journey,
+// every thing in it is an area, and a tap zooms into it and shows what it holds (the calendar: the present with today's games and live news, the TV: videos
+// of the time, the computer: the arcade, the radio: music, the photo album: your memories and the journey,
 // the window: Back to the Future, the phone: your friends). The light
 // follows the real sun, hour by hour (lib/daylight.ts).
 
@@ -36,7 +36,7 @@ const LAMP: Rect = [405, 120, 220, 290];
 /** Where the cut-out lamp images sit in the photo; it swings from the ceiling rose at (532, 72). */
 const LAMP_BOX: Rect = [380, 0, 310, 440];
 
-export type StubeArea = 'calendar' | 'tv' | 'radio' | 'album' | 'window' | 'phone';
+export type StubeArea = 'calendar' | 'tv' | 'pc' | 'radio' | 'album' | 'window' | 'phone';
 
 export interface StubePanel {
   title: string;
@@ -69,14 +69,15 @@ const THINGS: Thing[] = [
   { id: 'calendar', label: tr('Present', 'Gegenwart'), color: '#ff6b5b' },
   { id: 'window', label: tr('Future', 'Zukunft'), color: '#7aa7ff' },
   { id: 'phone', label: tr('Friends', 'Freunde'), color: '#ff7aa8' },
-  { id: 'tv', label: tr('Arcade', 'Spielhalle'), color: '#39ff88' },
+  { id: 'tv', label: tr('TV', 'Fernsehen'), color: '#8fd0ff' },
+  { id: 'pc', label: tr('Arcade', 'Spielhalle'), color: '#39ff88' },
   { id: 'radio', label: 'Radio', color: '#ffb347' },
   { id: 'album', label: tr('Memories', 'Erinnerungen'), color: '#ffd36b' },
 ];
 
 /** How near the things are (1 = back wall), so their tap areas move along with
  *  the photo (scripts/stube-depth.py). */
-const THING_NEAR: Record<StubeArea, number> = { calendar: 1, window: 1, phone: 1.12, tv: 1.1, radio: 1.08, album: 1.82 };
+const THING_NEAR: Record<StubeArea, number> = { calendar: 1, window: 1, phone: 1.12, tv: 1.1, pc: 1.1, radio: 1.08, album: 1.82 };
 const LAMP_NEAR = 1.33;
 const TINT_NEAR: Record<keyof StubeTints, number> = { wall: 1, curtain: 1, seat: 2.25 };
 
@@ -87,7 +88,11 @@ interface Room {
   src: Record<RoomShot, string>;
   /** The ceiling lamp cut out of each photo, so it can swing (box LAMP_BOX). */
   lamp: Record<RoomShot, string>;
-  things: Record<StubeArea, Rect>;
+  /** pc: what one plays on, as the time had it (home computer, console, laptop);
+   *  rooms without one reach the arcade through the bar at the bottom. */
+  things: Record<Exclude<StubeArea, 'pc'>, Rect> & { pc?: Rect };
+  /** How near the pc is, where it does not stand at the wall. */
+  pcNear?: number;
   glass: Rect;
   screen: Rect;
   /** A flat screen shines blue, the old tubes green. */
@@ -192,7 +197,8 @@ const ROOMS: Record<StubeRoomId, Room> = {
       calendar: [105, 405, 155, 180],
       window: [630, 310, 394, 415],
       phone: [75, 828, 150, 110],
-      tv: [395, 610, 225, 270],
+      tv: [405, 610, 215, 270],
+      pc: [228, 795, 170, 90],
       radio: [755, 720, 235, 130],
       album: [355, 1100, 255, 95],
     },
@@ -246,9 +252,11 @@ const ROOMS: Record<StubeRoomId, Room> = {
       tv: [362, 685, 250, 198],
       radio: [748, 732, 262, 145],
       album: [330, 1145, 320, 98],
+      pc: [232, 1030, 188, 125],
     },
     glass: [757, 397, 184, 277],
     screen: [386, 706, 202, 127],
+    pcNear: 1.82,
     flat: true,
     notes: [790, 620, 160, 110],
     tints: { wall: '/stube/jugend2000/tapete.webp' },
@@ -270,7 +278,8 @@ const ROOMS: Record<StubeRoomId, Room> = {
       calendar: [108, 400, 160, 180],
       window: [640, 310, 384, 410],
       phone: [55, 812, 145, 105],
-      tv: [345, 690, 180, 190],
+      tv: [345, 690, 180, 140],
+      pc: [385, 832, 175, 62],
       radio: [720, 712, 290, 115],
       album: [378, 1240, 295, 165],
     },
@@ -552,13 +561,15 @@ export const StubeHub: React.FC<{
         {THINGS.map((t) => {
           const p = panels[t.id];
           const b = badges[t.id];
-          const [x, y, w, h] = room.things[t.id];
+          const at = room.things[t.id];
+          if (!at) return null;
+          const near = (t.id === 'pc' && room.pcNear) || THING_NEAR[t.id];
           return (
             <button
               key={t.id}
               type="button"
               className={`rm-stube-thing rm-deep is-${t.id}`}
-              style={{ ...pct(x, y, w, h), ...deepVar(THING_NEAR[t.id]), ['--rm-area' as string]: t.color }}
+              style={{ ...pct(...at), ...deepVar(near), ['--rm-area' as string]: t.color }}
               onClick={(e) => {
                 if (p.go) {
                   playTap();
@@ -578,7 +589,9 @@ export const StubeHub: React.FC<{
         {(['left', 'right'] as const).map((side) => {
           if (view[side] < 0.03) return null;
           const beyond = THINGS.filter((t) => {
-            const [x, , w] = room.things[t.id];
+            const at = room.things[t.id];
+            if (!at) return false;
+            const [x, , w] = at;
             const mid = (x + w / 2) / W;
             return side === 'left' ? mid < view.left + 0.02 : mid > 1 - view.right - 0.02;
           });

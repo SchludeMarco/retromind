@@ -8,6 +8,14 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Fernsehen aus deiner Zeit, Spielhalle am Computer** (2026-12-23, PR #492):
+  Der Fernseher in der Stube zeigt jetzt Videos aus dem Jahr, in das du
+  gereist bist. Es gibt sechs Programme: Das Jahr, Werbung, Musik, Serien,
+  Kinderfernsehen und Kino, und du kannst weiterzappen. In die Spielhalle
+  geht es dafür über den Computer: im 80er-Jugendzimmer über den
+  Heimcomputer, im 90er über die Konsole, im 2000er über den Laptop. Aus den
+  anderen Zimmern führt weiter die Leiste unten hin.
+
 - **Back to the Future im Metal-Look** (2026-12-22, PR #478):
   Jetzt haben alle drei Apps ihr Geschwister-Logo: RetroMind die Uhr, RetroMind
   Gaming den Joystick und Back to the Future einen Blitz, der durch ein

@@ -20,6 +20,7 @@ import { lazyLoad } from '../lib/lazyLoad';
 import { DataNotes } from '../components/DataNotes';
 import { TodayBoard, openTodayCard, useTodayDone, TODAY_EVENT, type TodayId } from '../components/TodayBoard';
 import { LiveNews } from '../components/LiveNews';
+import { StubeTv } from '../components/StubeTv';
 import { StubeHub, StubeAction, openStubeArea, closeStubeArea, type StubeArea, type StubePanel } from '../components/StubeHub';
 import { openGaming } from '../lib/gamingLink';
 import { openTimetravel, timetravelOpened, type TimetravelArea } from '../lib/timetravelLink';
@@ -400,6 +401,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
       { area: 'vermutung', icon: '🔮', title: tr('Guesses and what ifs', 'Vermutungen und Was-wäre-wenn'), text: tr('What could come next.', 'Was als Nächstes kommen könnte.') },
       { area: 'kapsel', icon: '⏳', title: tr('Time capsule', 'Zeitkapsel'), text: tr('A message for later.', 'Eine Nachricht für später.') },
     ];
+    const tvYear = travelYear ?? 1985;
     const panels: Record<StubeArea, StubePanel> = {
       calendar: {
         kicker: tr('Wall calendar', 'Wandkalender'),
@@ -415,11 +417,18 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
         ),
       },
       tv: {
-        kicker: tr('Tube TV', 'Röhrenfernseher'),
+        kicker: tr('Television', 'Fernseher'),
+        title: tr(`TV from ${tvYear}`, `Fernsehen aus ${tvYear}`),
+        intro: tr('Videos from the year you travelled to: pick a channel and zap on.', 'Videos aus dem Jahr, in das du gereist bist: Programm wählen und weiterzappen.'),
+        body: <StubeTv year={tvYear} />,
+      },
+      pc: {
+        kicker: tr('Computer', 'Computer'),
         title: tr('Arcade', 'Spielhalle'),
         intro: tr('RetroMind Gaming: play, crack high scores and challenge your friends.', 'RetroMind Gaming: spielen, Highscores knacken und Freunde herausfordern.'),
-        // A tap on the TV goes straight into the arcade (Marco, 2026-12-21:
-        // "ohne irgendwelche Zwischenschritte"), like the window does for Future.
+        // A tap goes straight into the arcade (Marco, 2026-12-21: "ohne
+        // irgendwelche Zwischenschritte"), like the window does for Future.
+        // Since 2026-12-23 from the computer ("Nicht am Fernseher").
         go: (e) => openGaming(e),
         body: (
           <StubeAction

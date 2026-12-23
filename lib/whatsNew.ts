@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Fernsehen aus deiner Zeit, Spielhalle am Computer': {
+    title: 'TV from your time, arcade at the computer',
+    text: 'The TV in the living room now shows videos from the year you travelled to, on six channels: The year, Commercials, Music, Series, Kids’ TV and Cinema, and you can zap on. The way into the arcade is now the computer: the home computer in the 80s teen room, the console in the 90s one, the laptop in the 2000s one. From the other rooms the bar at the bottom still takes you there.',
+  },
   'Durchs Zimmer wischen': {
     title: 'Swipe through the room',
     text: 'The living room is now larger than the picture: swipe left or right to look around. It glides on softly and stays where you let go. In the rooms of the 2000s, 90s and 80s, near things pass by much faster than far ones. Arrows at the edge show what is waiting there, for example “Present, 4 open”; tap one to go there. This works in every room and on every phone.',
