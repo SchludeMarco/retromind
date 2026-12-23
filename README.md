@@ -65,8 +65,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Jeder Gegenstand ist ein Bereich: der Wandkalender „Gegenwart“
   (Live-Nachrichten, Heute im Spiel und der Brief), der Fernseher (Videos aus dem
   Reisejahr in sechs Programmen, [`components/StubeTv.tsx`](components/StubeTv.tsx)),
-  der Computer (Heimcomputer, Konsole oder Laptop in den Jugendzimmern der
-  80er, 90er und 2000er; öffnet die Spielhalle sofort, ohne Zwischenseite), das Kassettenradio (Radio, Musik
+  der Computer (Heimcomputer im Jugendzimmer der 80er, PC in dem der 90er und in
+  den Zimmern der 2000er; öffnet die Spielhalle sofort, ohne Zwischenseite), das Kassettenradio (Radio, Musik
   meiner Kindheit, Lieblingssongs), das Fotoalbum auf dem Couchtisch
   (Zugfahrt, Buch, dein Jahr, „Mehr von damals“), das Fenster (startet Back to
   the Future sofort mit dem Zeitsprung, ohne Zwischenseite) und das Telefon (Gäste-Chat, RetroMind
@@ -129,7 +129,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/stube-depth.py`](scripts/stube-depth.py)); Lampe, Farben und
   Tippflächen wandern mit. Kinderzimmer und 70er-Jugendzimmer bewegen sich noch
   als ganzes Bild.
-  **Doppelt so breit** sind bisher das Jugend- und das Wohnzimmer der 2000er: Ein zweites Foto
+  **Doppelt so breit** sind bisher das Jugend- und das Wohnzimmer der 2000er und das
+  Jugendzimmer der 90er: Ein zweites Foto
   schließt rechts an ([`scripts/stube-wide.py`](scripts/stube-wide.py), ein
   Holzpfosten verdeckt die Naht), mit PC (Spielhalle), Pinnwand (Helden deiner
   Jugend), Bücherregal („Damals & heute“) und Modelleisenbahn (Zugfahrt).

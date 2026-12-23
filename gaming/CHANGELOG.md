@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Das 90er-Jugendzimmer ist doppelt so breit** (2026-12-23, PR #495):
+  Wisch am Fenster vorbei: Am Schreibtisch steht jetzt ein beiger 90er-PC mit
+  Röhrenmonitor, über den es in die Spielhalle geht (vorher über die Konsole).
+  Dazu Pinnwand (Helden deiner Jugend), Bücherregal („Damals & heute“) und
+  Modelleisenbahn (Zugfahrt). Nachts leuchten auch hier die Sterne an der
+  Decke.
+
 - **Auch das 2000er-Wohnzimmer ist doppelt so breit** (2026-12-23, PR #494):
   Neben dem Fenster geht jetzt auch das Wohnzimmer weiter: Schreibtisch mit PC
   (Spielhalle), Pinnwand (Helden deiner Jugend), Bücherregal („Damals &

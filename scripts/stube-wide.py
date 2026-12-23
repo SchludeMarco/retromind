@@ -89,6 +89,42 @@ ROOMS = {
             ((646, 1058), (668, 972), (735, 944), (778, 960), (780, 1058)),
         ],
     ),
+    '90er': dict(
+        match=dict(day=0.7),
+        paper=True,
+        # A strip of curtain from the 80s room beside the post: wallpaper instead,
+        # from the strip under it, which repeats every 95 pixels.
+        repaper=dict(hole=(30, 292, 124, 745), row=744, repeat=95),
+        screen=[(431, 697), (538, 698), (537, 784), (431, 783)],
+        # The lava lamp's red stays on the left; the stars glow at night here too.
+        skip=(40, 540, 450, 1010),
+        stars=230,
+        # The desk lamp is on in every light.
+        lamp=dict(head=[(196, 712), (258, 698), (264, 712), (238, 728), (202, 738)], light=(205, 760, 170, 150)),
+        wall=[
+            (box(780, 358, 1018, 1123), 1.13),
+            (box(98, 872, 290, 1150), 1.17), (box(414, 680, 582, 830), 1.1), (box(357, 745, 401, 830), 1.1), (box(594, 745, 638, 830), 1.1), (box(644, 673, 746, 838), 1.12),
+            (box(280, 1010, 374, 1136), 1.14), (box(650, 965, 767, 1142), 1.14),
+        ],
+        thin=[
+            ([(102, 825), (788, 825), (809, 852), (809, 874), (82, 874), (82, 852)], (825, 1.1, 874, 1.2)),
+            (box(770, 874, 787, 1152), 1.2),
+        ],
+        front=[
+            ([(432, 1000), (440, 930), (465, 872), (510, 840), (560, 835), (592, 846), (602, 868), (622, 900), (642, 1015), (662, 1110), (640, 1146), (598, 1190), (520, 1196), (376, 1190), (362, 1140), (455, 1115), (460, 1040), (355, 1005), (352, 980), (432, 962)], 1.13),
+            ([(0, 1408), (300, 1409), (400, 1428), (520, 1416), (600, 1424), (690, 1412), (760, 1434), (900, 1408), (W, 1402), (W, H), (0, H)], (1402, 2.15, 1536, 2.4)),
+        ],
+        post=(0, 34, 2.42, 1405),
+        things=[
+            (145, 417, 420, 559), (451, 377, 595, 575), (609, 426, 725, 607), (466, 589, 596, 672), (128, 600, 184, 650), (147, 569, 178, 601), (193, 572, 442, 730), (396, 572, 442, 590),
+            ((186, 650), (212, 646), (268, 708), (262, 726), (202, 742), (194, 700), (148, 730), (170, 808), (198, 820), (198, 840), (124, 840), (152, 806), (126, 738), (128, 716), (182, 684)),
+            (186, 771, 285, 840), (287, 756, 332, 812), (298, 803, 349, 852), (355, 743, 403, 832), (412, 678, 584, 830), (592, 743, 640, 832), (643, 671, 748, 840), (728, 772, 756, 834), (709, 828, 780, 856),
+            ((720, 400), (720, 310), (780, 250), (840, 256), (895, 320), (897, 232), (1000, 232), (1000, 352), (1020, 356), (1020, 1058), (777, 1058), (777, 682), (798, 682), (782, 640), (732, 620), (732, 590), (748, 555), (726, 480)),
+            (80, 824, 811, 897), (96, 872, 292, 1058), (278, 1008, 376, 1058), (762, 872, 790, 1058), (722, 872, 750, 968), (0, 0, 35, 1058),
+            ((428, 1000), (438, 930), (462, 870), (508, 837), (562, 832), (596, 842), (606, 866), (626, 898), (646, 1010), (656, 1058), (455, 1058), (458, 1042), (400, 1032), (350, 1004), (350, 978), (430, 958)),
+            ((648, 1058), (690, 982), (735, 962), (768, 985), (768, 1058)),
+        ],
+    ),
 }
 
 
@@ -116,6 +152,34 @@ def lin(a):
     return (a.astype(np.float32) / 255) ** 2.2
 
 
+def papered(img, hole, row, repeat):
+    """Wallpaper over a hole, repeated from the strip of it that starts at `row`."""
+    x0, y0, x1, y1 = hole
+    strip = img[row:row + repeat, x0:x1].copy()
+    bad = np.zeros(strip.shape[:2], np.uint8)
+    bad[826 - row:, 98 - x0:] = 255  # things on the desk
+    strip = cv2.inpaint(strip, bad, 5, cv2.INPAINT_TELEA).astype(np.float32)
+    # Its light is the lamp's; take that of the wall beside the hole.
+    around = np.pad(np.vstack([strip] * 3), ((0, 0), (60, 60), (0, 0)), 'reflect')
+    strip *= img[y0 + 20:y1 - 60, x1 + 1:x1 + 20].reshape(-1, 3).mean(0) / cv2.GaussianBlur(around, (0, 0), 22)[repeat:2 * repeat, 60:-60]
+    # Its two ends run into each other over a few rows.
+    n = 10
+    after = img[row + repeat:row + repeat + n, x0:x1].astype(np.float32)
+    after *= strip[:n].reshape(-1, 3).mean(0) / after.reshape(-1, 3).mean(0)
+    t = np.linspace(1, 0, n, dtype=np.float32)[:, None, None]
+    ok = np.ones((n, x1 - x0, 1), np.float32)
+    ok[:, 80 - x0:] = 0  # the desk is there
+    t = t * ok
+    strip[:n] = strip[:n] * (1 - t) + after * t
+    rows = (np.arange(y0, y1) - row) % repeat
+    new = img.astype(np.float32)
+    new[y0:y1, x0:x1] = strip[rows]
+    soft = cv2.GaussianBlur(np.pad(np.ones((y1 - y0 - 6, x1 - x0 - 6), np.float32), ((3 + y0, H - y1 + 3), (3 + x0, W - x1 + 3))), (0, 0), 1.5)
+    soft[y0 - 9:y0 + 3, x0:x1 - 3] = 0
+    soft[y0 + 3:y1 - 3, :x0 + 6] = 1
+    return np.uint8(np.clip(new * soft[..., None] + img * (1 - soft[..., None]), 0, 255))
+
+
 def in_light(right, day, shot, room, night):
     """The right photo in another light: broadly what that light does to the left
     half, mirrored at the seam so both meet. The screen keeps its own light and,
@@ -123,6 +187,9 @@ def in_light(right, day, shot, room, night):
     free = np.ones((H, W), np.float32)
     free[300:730, 600:] = 0  # not the window
     free[640:900, 290:600] = 0  # nor the TV
+    if 'skip' in room:
+        x0, y0, x1, y1 = room['skip']
+        free[y0:y1, x0:x1] = 0
 
     def broad(a):
         return cv2.GaussianBlur(lin(a) * free[..., None], (0, 0), 110) / np.maximum(cv2.GaussianBlur(free, (0, 0), 110), 1e-3)[..., None]
@@ -135,6 +202,25 @@ def in_light(right, day, shot, room, night):
         cx, cy = np.mean(room['screen'], 0)
         glow = np.exp(-(((x - cx) / 210) ** 2 + ((y - cy) / 170) ** 2))[..., None]
         out = out + lin(right) * glow * np.float32((0.34, 0.17, 0.05))
+    if night and 'stars' in room:
+        top = right[:room['stars']].astype(np.float32)
+        paint = cv2.GaussianBlur(top, (0, 0), 25)
+        m = np.zeros((H, W), np.float32)
+        # Yellower than the ceiling around them.
+        m[:room['stars']] = np.clip(((top[..., 1] - top[..., 0]) - (paint[..., 1] - paint[..., 0]) - 14) / 14, 0, 1)
+        m[:, :40] = 0
+        halo = cv2.GaussianBlur(m, (0, 0), 6)[..., None] * 0.35
+        m = cv2.GaussianBlur(m, (0, 0), 0.8)[..., None]
+        green = np.float32((0.3, 0.95, 0.12))
+        out = out * (1 - m) + green * m + green * halo * 0.4
+    if 'lamp' in room:
+        # What the lamp lights by day it keeps lighting, the more the darker it gets.
+        x, y = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+        cx, cy, rx, ry = room['lamp']['light']
+        pool = np.exp(-(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2))[..., None]
+        out = out + np.maximum(lin(right) * np.float32((0.45, 0.68, 0.85)) - out, 0) * pool
+        head = cv2.GaussianBlur(outline(room['lamp']['head']).astype(np.float32), (0, 0), 1.5)[..., None]
+        out = out * (1 - head) + lin(right) * head
     out = 255 * np.clip(out, 0, 1) ** (1 / 2.2)
     return np.uint8(np.clip(out * (1 - screen * 0.8) + right * screen * 0.8, 0, 255))
 
@@ -174,6 +260,8 @@ def build(name, room):
         a = cv2.imread(f'{left}/{shot}.webp')
         if shot in room['match']:
             b = cv2.imread(f'{SRC}/{name}-rechts-{shot}.webp')
+            if 'repaper' in room:
+                b = papered(b, **room['repaper'])
             b[foot:, x0:x1] = b[foot - (H - foot):foot, x0:x1][::-1]
             b = matched(b, a, room['match'][shot])
         else:
@@ -191,9 +279,12 @@ def build(name, room):
     right = depth_right(cv2.imread(f'{SRC}/{name}-rechts-day.webp'), room)
     cv2.imwrite(f'{out}/tiefe.webp', np.hstack([cv2.imread(f'{left}/tiefe.webp'), right]), lossless)
     # The wall mask: like plain_wall in stube-colors.py.
-    h, s, v = colors.hsv(f'{SRC}/{name}-rechts-day.webp')
+    cv2.imwrite('/tmp/rechts.png', by_day)
+    h, s, v = colors.hsv('/tmp/rechts.png' if room.get('paper') else f'{SRC}/{name}-rechts-day.webp')
     shade = colors.box(0, 700, W, 1056)  # darker and warmer behind and under the desk
     m = ((h < 46) | (h > 330)) & (((s < 0.42) & (v > 0.4)) | (shade & (s < 0.68) & (v > 0.24))) & colors.box(0, 303, W, 1056)
+    if room.get('paper'):  # like wallpaper in stube-colors.py
+        m = (h > 14) & (h < 48) & (s > 0.1) & (s < 0.75) & (v > np.where(shade, 0.3, 0.42)) & colors.box(0, 298, W, 1070)
     for t in room['things']:
         m &= ~(colors.box(*t) if isinstance(t[0], int) else colors.poly(*t))
     colors.save(colors.clean(m, 500), '/tmp/wand.webp')
