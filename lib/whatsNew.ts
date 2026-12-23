@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Stube schwenkt von selbst': {
+    title: 'The room pans by itself',
+    text: 'The view now wanders through the room very slowly, to one side and back. As soon as you tap something, swipe or use an arrow at the edge, it stops and you steer yourself. The next time you come to the room, it starts again. If your phone is set to reduce motion, the room stays still as before.',
+  },
   'Power-Modus und sparsamere Animationen': {
     title: 'Power mode and lighter animations',
     text: 'RetroMind and the Gaming edition now run light by default: glows and blurs the phone would have to redraw picture by picture stand still, and smoke, sparks, fireworks and the wind in the room take less computing power. With a strong phone, turn on the power mode in the settings to get all effects in full. The switch only applies to the device you set it on.',
