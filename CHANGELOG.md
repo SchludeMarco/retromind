@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Ein Motor brummt in der Stube** (2026-12-23, PR #502):
+  In der Stube läuft jetzt leise ein Motor im Leerlauf mit. Spielt Musik,
+  tritt er noch weiter in den Hintergrund, und bei Fernsehen, Nachrichten und
+  Ansagen ist er still. Mit „Motor an / Motor aus“ unter dem Zimmer schaltest
+  du ihn mit einem Tipp ab, das Gerät merkt sich deine Wahl.
+
+- **Song direkt zu Spotify** (2026-12-23, PR #502):
+  Unten in der Musikleiste sitzt jetzt ein grüner Knopf mit Herz und
+  Spotify-Zeichen: Ein Tipp legt den laufenden Song in deine Lieblingssongs
+  auf Spotify, noch ein Tipp nimmt ihn wieder heraus. Wer noch nicht bei
+  Spotify angemeldet ist, kann das direkt dort tun oder den Song nur in
+  RetroMind merken.
+
 - **Das App-Symbol zeigt jetzt das richtige Logo** (2026-12-23, PR #500):
   Auf dem Handy trägt RetroMind jetzt dasselbe Logo wie auf dem
   Startbildschirm: die Uhr mit den silbernen Klingenflügeln und darunter der

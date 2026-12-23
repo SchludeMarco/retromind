@@ -152,6 +152,16 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Bild quer; die Musik pausiert solange und kommt beim Ausschalten oder
   Schließen zurück. YouTube lädt erst nach Zustimmung (dieselbe wie beim
   Jahresvideo, widerrufbar in den Einstellungen).
+- **Motor in der Stube** ([`lib/stubeEngine.ts`](lib/stubeEngine.ts),
+  [`components/EngineSwitch.tsx`](components/EngineSwitch.tsx)) – leise läuft
+  der Golf vom App-Start im Leerlauf mit (Schleife aus derselben
+  CC0-Aufnahme). Unter Musik wird er leiser, bei Fernsehen, Nachrichten,
+  Ansagen, im Hintergrund und bei „Ton aus“ ist er still. „Motor an / Motor
+  aus“ unter dem Zimmer schaltet ihn ab, gemerkt pro Gerät.
+- **Song zu den Spotify-Lieblingssongs** ([`components/FavoriteSongs.tsx`](components/FavoriteSongs.tsx)
+  `SpotifyLike`) – der grüne Knopf mit Herz und Spotify-Zeichen in der
+  Musikleiste legt den laufenden Song in die Lieblingssongs auf Spotify und
+  nimmt ihn beim zweiten Tipp wieder heraus; ohne Anmeldung bietet er sie an.
 - **Stube als Einstieg mit „Next:“** ([`components/Interview.tsx`](components/Interview.tsx) `NextStep`,
   [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx), [`App.tsx`](App.tsx)) – die App öffnet in der
   Stube, die Zugfahrt startet nur auf Wunsch. Ein grün umrandeter Kasten

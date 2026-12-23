@@ -11,6 +11,7 @@ import {
   useFavoriteSongs,
 } from '../lib/favoriteSongs';
 import { LOCALE, tr } from '../lib/i18n';
+import { beginSpotifyLogin } from '../lib/spotifyAuth';
 import { likesGoToSpotify, removeFromLikedSongs, saveToLikedSongs, useLikedOnSpotify, useSpotifyApi } from '../lib/spotifyApi';
 
 // Saving a song you love, with words of your own if you like (Marco,
@@ -68,7 +69,9 @@ export const FavoriteHeart: React.FC<{
   where: string;
   className?: string;
   size?: number;
-}> = ({ title, uri, spotifyUri, image, where, className = '', size }) => {
+  /** Spotify's mark next to the heart. */
+  mark?: React.ReactNode;
+}> = ({ title, uri, spotifyUri, image, where, className = '', size, mark }) => {
   useFavoriteSongs();
   const signedIn = useSpotifyApi();
   const track = (spotifyUri !== undefined ? spotifyUri : uri) ?? null;
@@ -105,6 +108,7 @@ export const FavoriteHeart: React.FC<{
         title={onSpotify ? tr('In your Spotify Liked Songs', 'In deinen Spotify-Lieblingssongs') : tr('Add to your Spotify Liked Songs', 'Zu deinen Spotify-Lieblingssongs hinzufügen')}
       >
         <HeartIcon filled={!!onSpotify} size={size} />
+        {mark}
       </button>
     );
   }
@@ -124,7 +128,73 @@ export const FavoriteHeart: React.FC<{
       title={saved ? tr('Saved as a favorite', 'Als Lieblingssong gemerkt') : tr('Love this song? Save it', 'Geiler Song? Merken')}
     >
       <HeartIcon filled={!!saved} size={size} />
+      {mark}
     </button>
+  );
+};
+
+const SPOTIFY = 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.6.6 0 0 1-.9.2c-2.4-1.5-5.4-1.8-9-1a.6.6 0 1 1-.3-1.2c3.9-.9 7.2-.5 9.9 1.1.3.2.4.6.3.9zm1.2-2.7a.8.8 0 0 1-1 .3c-2.7-1.7-6.9-2.2-10.1-1.2a.8.8 0 1 1-.5-1.5c3.7-1.1 8.3-.6 11.4 1.4.4.2.5.7.2 1zm.1-2.8C14.7 9 9.4 8.8 6.3 9.7a.9.9 0 1 1-.5-1.8c3.5-1.1 9.4-.9 13.1 1.3a.9.9 0 1 1-1 1.7z';
+
+/**
+ * The button next to the song at the bottom of the Stube (Marco, 2026-12-23:
+ * "unten bei der Musik auch ein Button …, um den Titel zu den Lieblingssongs
+ * auf Spotify"): the same heart, in Spotify's green with its mark, so it is
+ * clear where the song goes. Without a login that may change the Liked Songs
+ * it offers to sign in, or to keep the song in RetroMind only.
+ */
+export const SpotifyLike: React.FC<React.ComponentProps<typeof FavoriteHeart>> = (props) => {
+  const signedIn = useSpotifyApi();
+  const [ask, setAsk] = useState(false);
+  const { title, uri, spotifyUri, image, where } = props;
+  const mark = (
+    <svg viewBox="0 0 24 24" width={16} height={16} fill="currentColor" aria-hidden="true">
+      <path d={SPOTIFY} />
+    </svg>
+  );
+  if (signedIn && likesGoToSpotify()) {
+    // A song Spotify's player has not named yet can only be kept in RetroMind.
+    const onSpotify = (spotifyUri ?? uri ?? '').startsWith('spotify:track:');
+    return onSpotify ? <FavoriteHeart {...props} className="is-spotify-pill" mark={mark} /> : <FavoriteHeart {...props} />;
+  }
+  const label = tr('Add to your Spotify Liked Songs', 'Zu deinen Spotify-Lieblingssongs hinzufügen');
+  return (
+    <>
+      <button type="button" className="rm-fav-heart is-spotify-pill" disabled={!title} onClick={() => setAsk(true)} aria-label={label} title={label}>
+        <HeartIcon filled={false} />
+        {mark}
+      </button>
+      {ask &&
+        title &&
+        createPortal(
+          <div className="rm-fav-card-wrap no-print" onClick={() => setAsk(false)}>
+            <section className="rm-fav-card" role="dialog" aria-label="Spotify" onClick={(e) => e.stopPropagation()}>
+              <p className="rm-fav-card-title">{title}</p>
+              <p>
+                {tr(
+                  'To put songs into your Spotify Liked Songs, sign in with Spotify once.',
+                  'Um Songs in deine Spotify-Lieblingssongs zu legen, melde dich einmal bei Spotify an.'
+                )}
+              </p>
+              <div className="rm-fav-card-buttons">
+                <button
+                  type="button"
+                  className="rm-fav-card-remove"
+                  onClick={() => {
+                    setAsk(false);
+                    openFavoriteCard(saveFavorite({ title, uri, image, where }).id);
+                  }}
+                >
+                  {tr('Only save in RetroMind', 'Nur in RetroMind merken')}
+                </button>
+                <button type="button" className="rm-fav-card-done" onClick={() => beginSpotifyLogin().catch(() => undefined)}>
+                  {tr('Sign in with Spotify', 'Bei Spotify anmelden')}
+                </button>
+              </div>
+            </section>
+          </div>,
+          document.body
+        )}
+    </>
   );
 };
 

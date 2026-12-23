@@ -9,6 +9,7 @@ import { stubeTints, useStubeTime, type StubeTints } from '../lib/stubeStyle';
 import { usePowerMode } from '../lib/powerMode';
 import { StubeWind, deepVar, roomWidth, type WindRoom } from './StubeWind';
 import { useStubePan } from './useStubePan';
+import { EngineSwitch } from './EngineSwitch';
 import './stubeHub.css';
 
 // The Stube as the start page (Marco, 2026-12-20, from the design canvas
@@ -697,6 +698,7 @@ export const StubeHub: React.FC<{
             <span aria-hidden="true">{icon}</span> {name}
           </button>
         ))}
+        <EngineSwitch />
       </div>
       <p className="rm-stube-light">
         <span aria-hidden="true">{shots.from === 'night' || shots.from === 'evening' ? '🌙' : '☀️'}</span> {PHASE[phase]}

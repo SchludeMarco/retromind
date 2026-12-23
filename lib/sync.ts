@@ -49,6 +49,7 @@ const DEVICE_ONLY = new Set([
   'retromind.page',
   // Each device its own (lib/powerMode.ts).
   'retromind.powerMode',
+  'retromind.engine',
   'retromind-gaming.page',
   // Push topics of this browser's subscription (lib/push.ts).
   'retromind.push.topics',

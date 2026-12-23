@@ -31,6 +31,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Ein Motor brummt in der Stube': {
+    title: 'An engine hums in the living room',
+    text: 'An engine now idles quietly in the living room. While music plays it steps back even further, and it is silent during TV, news and announcements. “Engine on / Engine off” below the room switches it off with one tap, and your device remembers the choice.',
+  },
+  'Song direkt zu Spotify': {
+    title: 'Songs straight to Spotify',
+    text: 'The music bar at the bottom now has a green button with a heart and the Spotify mark: one tap puts the current song into your Liked Songs on Spotify, another tap takes it out again. If you are not signed in to Spotify yet, you can do that right there or keep the song in RetroMind only.',
+  },
   'Das App-Symbol zeigt jetzt das richtige Logo': {
     title: 'The app icon now shows the real logo',
     text: 'On your phone, RetroMind now carries the same logo as on the start screen: the clock with the silver blade wings and the name “RetroMind” below. In the Android app it appears once you install the new version of the app.',
