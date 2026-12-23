@@ -7,6 +7,18 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Stube leuchtet, mit Neon und Partylicht** (2026-12-23, PR #504):
+  In allen Zimmern leuchtet und bewegt sich jetzt richtig was. Fernseher und
+  Computer laufen: mit Fahrt in den Sonnenuntergang, Testbild, Farbwirbeln,
+  einem kleinen Weltraumspiel und einem Labyrinth, und ihr Licht färbt die
+  Wand dahinter. Bunte Lichterketten blinken durch, Poster tragen
+  Neonrahmen, die Lautsprecher am Radio pulsieren, dazu ein Equalizer. Im
+  Häuschen der Eisenbahn brennt Licht, das Signal blinkt, und im
+  90er-Zimmer funkeln die Leuchtsterne. Jede Zeit hat ihre eigenen knalligen
+  Farben, nachts strahlt alles am stärksten. Neu unter dem Zimmer ist der
+  Knopf „Party“: Es wird dunkler, bunte Scheinwerfer wandern durch den
+  Raum, und eine Discokugel wirft ihre Punkte.
+
 - **Aufgeräumte Ladeanzeige beim Start** (2026-12-23, PR #503):
   Unter dem Start-Knopf steht jetzt nur noch RetroMind. Die Gaming-Edition und
   Back to the Future sind aus der Anzeige verschwunden, denn sie laden erst,

@@ -10,6 +10,7 @@ import { usePowerMode } from '../lib/powerMode';
 import { StubeWind, deepVar, roomWidth, type WindRoom } from './StubeWind';
 import { useStubePan } from './useStubePan';
 import { EngineSwitch } from './EngineSwitch';
+import { PartySwitch, StubeGlow } from './StubeGlow';
 import './stubeHub.css';
 
 // The Stube as the start page (Marco, 2026-12-20, from the design canvas
@@ -562,6 +563,8 @@ export const StubeHub: React.FC<{
                 style={{ ...deepAt(TINT_NEAR[k]), backgroundColor: tints[k]!, opacity: 0.85 - weight('evening') * 0.25 - weight('night') * 0.45, WebkitMaskImage: `url(${room.tints[k]})`, maskImage: `url(${room.tints[k]})` }} />
             ) : null
           )}
+          {/* Fairy lights, neon, running screens, the radio, party lights. */}
+          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={lit} paused={!!open} />
           {room.post && (
             <div className="rm-stube-post rm-deep" style={{ ...pct(...POST), ...deepAt(POST_NEAR) }} aria-hidden="true">
               {shotsShown.map((s) => (
@@ -699,6 +702,7 @@ export const StubeHub: React.FC<{
           </button>
         ))}
         <EngineSwitch />
+        <PartySwitch />
       </div>
       <p className="rm-stube-light">
         <span aria-hidden="true">{shots.from === 'night' || shots.from === 'evening' ? '🌙' : '☀️'}</span> {PHASE[phase]}

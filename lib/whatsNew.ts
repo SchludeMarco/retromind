@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Stube leuchtet, mit Neon und Partylicht': {
+    title: 'The room glows, with neon and party lights',
+    text: 'Now things really glow and move in every room. The TV and the computer are running, with a drive into the sunset, a test card, swirling colors, a little space game and a maze, and their light colors the wall behind them. Colorful fairy lights chase along the wall, posters wear neon frames, the speakers of the radio pulse, with an equalizer in between. The little station house is lit, the signal blinks, and in the 90s room the glow stars twinkle. Every era has its own bold colors, and everything shines brightest at night. New below the room is the “Party” button: it gets darker, colored spotlights wander through the room, and a disco ball throws its dots.',
+  },
   'Aufgeräumte Ladeanzeige beim Start': {
     title: 'Tidier loading display at the start',
     text: 'Below the start button you now only see RetroMind. The Gaming edition and Back to the Future are gone from the display, because they load only when you open them.',

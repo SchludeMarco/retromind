@@ -1,0 +1,64 @@
+/* What glows and moves in the room (components/StubeGlow.tsx). Only opacity and
+   transform are animated: the phone then moves finished pictures around and
+   does not redraw them. */
+.rm-glow { position: absolute; inset: 0; pointer-events: none; }
+.rm-glow-part, .rm-glow-wall, .rm-glow-bulbs, .rm-glow-halo, .rm-glow-screen, .rm-glow-eq { position: absolute; display: block; }
+.rm-glow svg { overflow: visible; }
+.rm-glow-part > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Fairy lights: four colours take turns. */
+.rm-glow-bulbs { animation: rm-glow-chase 2.4s ease-in-out infinite; }
+.rm-glow-bulbs.is-1 { animation-delay: -1.8s; }
+.rm-glow-bulbs.is-2 { animation-delay: -1.2s; }
+.rm-glow-bulbs.is-3 { animation-delay: -0.6s; }
+@keyframes rm-glow-chase { 0%, 100% { opacity: 0.18; } 35% { opacity: 1; } 60% { opacity: 0.75; } }
+
+/* Neon tubes breathe, and now and then one flickers. */
+.rm-glow-neon { animation: rm-glow-neon 7s linear infinite; }
+.rm-glow-neon.is-1 { animation-duration: 9s; animation-delay: -4s; }
+.rm-glow-neon.is-2 { animation-duration: 11s; animation-delay: -7s; }
+@keyframes rm-glow-neon { 0%, 46%, 100% { opacity: 1; } 22%, 72% { opacity: 0.72; } 47% { opacity: 0.25; } 48% { opacity: 0.95; } 49% { opacity: 0.4; } 50.5% { opacity: 1; } }
+
+.rm-glow-stars { animation: rm-glow-twinkle 4.6s ease-in-out infinite; }
+.rm-glow-stars.is-1 { animation-delay: -2.3s; }
+@keyframes rm-glow-twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+
+/* TV and computer, and their light on the wall. */
+.rm-glow-screen { image-rendering: pixelated; border-radius: 14% / 18%; }
+.rm-glow-screen.is-flat { border-radius: 1%; }
+.rm-glow-halo { background: radial-gradient(closest-side, currentColor 12%, color-mix(in srgb, currentColor 48%, transparent) 42%, color-mix(in srgb, currentColor 14%, transparent) 72%, transparent); transition: color 0.5s linear, opacity var(--rm-fade) ease; }
+
+/* The radio plays. */
+.rm-glow-speaker { position: absolute; inset: 0; }
+.rm-glow-speaker i { position: absolute; inset: 0; border-radius: 50%; animation: rm-glow-pump 0.92s cubic-bezier(0.1, 0.7, 0.3, 1) infinite;
+  background: radial-gradient(closest-side, transparent 34%, currentColor 47%, #fff 50%, currentColor 53%, transparent 100%); }
+.rm-glow-speaker.is-1 i { animation-delay: -0.46s; }
+@keyframes rm-glow-pump { 0% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(0.96); opacity: 0.35; } }
+.rm-glow-eq { display: flex; align-items: flex-end; gap: 3%; background: #06080f; border-radius: 8%; overflow: hidden; }
+.rm-glow-eq i { flex: 1; height: 92%; transform-origin: bottom; animation: rm-glow-eq 0.7s ease-in-out infinite alternate; }
+@keyframes rm-glow-eq { from { transform: scaleY(0.15); } to { transform: scaleY(1); } }
+
+/* The model railway. */
+.rm-glow-dot { position: absolute; width: 5cqi; height: 5cqi; margin: -2.5cqi 0 0 -2.5cqi; border-radius: 50%; background: radial-gradient(closest-side, #fff 6%, currentColor 20%, transparent 100%); opacity: 0.85; }
+.rm-glow-dot.is-signal-0 { animation: rm-glow-signal 3s steps(1) infinite; }
+.rm-glow-dot.is-signal-1 { animation: rm-glow-signal 3s steps(1) -1.5s infinite; }
+@keyframes rm-glow-signal { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.rm-glow-dot.is-loco { width: 11cqi; height: 11cqi; margin: -5.5cqi 0 0 -5.5cqi; animation: rm-glow-twinkle 3.2s ease-in-out infinite; }
+
+/* Party lights */
+.rm-glow-dim { position: absolute; inset: 0; background: #0a0420; animation: rm-glow-in 0.8s ease; }
+.rm-glow-party { position: absolute; inset: 0; overflow: hidden; mix-blend-mode: color-dodge; opacity: 0.8; }
+.rm-glow-party i { position: absolute; width: 64cqi; height: 64cqi; margin: -32cqi 0 0 -32cqi; border-radius: 50%; opacity: 0.85;
+  background: radial-gradient(closest-side, currentColor, color-mix(in srgb, currentColor 45%, transparent) 50%, transparent); animation: rm-glow-roam-a 6s ease-in-out infinite alternate; }
+.rm-glow-party i.is-1 { animation-name: rm-glow-roam-b; }
+.rm-glow-party i.is-2 { animation-name: rm-glow-roam-c; }
+.rm-glow-party b { position: absolute; inset: -30cqi; background: radial-gradient(ellipse 2.6cqi 2cqi, currentColor 55%, transparent) 0 0 / 30cqi 24cqi, radial-gradient(ellipse 2cqi 1.6cqi, #fff 50%, transparent) 15cqi 12cqi / 30cqi 24cqi; opacity: 0.6; animation: rm-glow-ball 9s linear infinite; }
+.rm-glow-party b.is-1 { animation-duration: 13s; animation-direction: reverse; opacity: 0.4; }
+@keyframes rm-glow-ball { to { transform: translate(30cqi, 24cqi); } }
+@keyframes rm-glow-in { from { opacity: 0; } }
+@keyframes rm-glow-roam-a { from { transform: translate(-45%, -30%) scale(0.7); } to { transform: translate(70%, 45%) scale(1.15); } }
+@keyframes rm-glow-roam-b { from { transform: translate(60%, -40%) scale(1.1); } to { transform: translate(-60%, 35%) scale(0.75); } }
+@keyframes rm-glow-roam-c { from { transform: translate(-20%, 60%) scale(0.8); } to { transform: translate(30%, -60%) scale(1.2); } }
+
+.rm-glow.is-paused *, .rm-glow.is-paused { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .rm-glow, .rm-glow * { animation: none !important; } }
