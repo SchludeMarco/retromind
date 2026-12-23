@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Das Öl läuft jetzt am Logo herunter** (2026-12-23, PR #NNN):
+- **Das Öl läuft jetzt am Logo herunter** (2026-12-23, PR #509):
   Auf dem Startbildschirm läuft das Motoröl langsam und zähflüssig über das
   RetroMind-Logo und glänzt dabei, an der Spitze in der Mitte löst sich ab und
   zu ein Tropfen. Die Ölflecken sind weg: die Pfütze am Boden, das Öl am
