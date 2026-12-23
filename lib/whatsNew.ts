@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Stube bekommt Tiefe': {
+    title: 'The living room gets depth',
+    text: 'Tilt your phone, swipe sideways across the picture or move the mouse, and near things now move differently from far ones: armchairs, bed and coffee table drift one way, the wall, the TV and the street outside the window the other. The room feels like a real space instead of a flat photo. Now and then the view also wanders a little by itself. This works in the rooms of the 2000s, 90s and 80s. If your phone cannot keep up, the picture stays as it was.',
+  },
   'Einsteigen und Aussteigen mit Überblendung': {
     title: 'Getting on and off the train with a slow dissolve',
     text: 'When you get back on the train in the living room, the room slowly dissolves into the train ride while the train gives a loud “toot tooooot”. After that it rattles along the whole time, even at a stop, and now and then it toots at random. When you get off, the ride dissolves back into the living room just as slowly and the sounds fade away. The wooden door with the lamp light is gone. And if you start the ride from the photo album, the album no longer covers the train.',

@@ -8,6 +8,11 @@ import type { RoomShot } from '../lib/daylight';
 // and the calendar follow, the ceiling lamp sways along. A small WebGL layer
 // over the photo bends only those spots, guided by wind.webp (made by
 // scripts/stube-window.py). Without WebGL the plain photo stays.
+//
+// Rooms with a depth map (Marco, 2026-12-23: "parallax Effekt in der Stube …
+// für mehr Tiefe") are drawn whole by the same layer: looking around (tilt,
+// swipe, mouse) moves what is near one way and what is far the other. The whole
+// picture is only drawn while the look changes; otherwise just the wind's spots.
 
 export interface WindRoom {
   /** Red: how far it bends, green: lace, blue: its own rhythm. */
@@ -16,7 +21,25 @@ export interface WindRoom {
   lace: [number, number, number, number];
   /** The spots that move at all; only these are drawn (left, top, width, height). */
   spots: [number, number, number, number][];
+  /** How near everything is (scripts/stube-depth.py); without it the room stays flat. */
+  depth?: string;
 }
+
+/** Where one looks: -1 … 1 each way. */
+export interface Look { x: number; y: number }
+/** Set on the room while it is drawn with depth; an attribute, as React rewrites its classes. */
+export const DEEP_ATTR = 'data-deep';
+/** How far something moves per unit of nearness, in photo pixels, and the nearness that stays put. */
+const SHIFT = 34;
+const PIVOT = 1.47;
+/** Up and down moves less than sideways: that is where the photo knows least behind things. */
+const UPDOWN = 0.6;
+const NEAR = 2.5; // white in the depth map, the same number in scripts/stube-depth.py
+/** --rm-deep for things lying over the photo (1 = back wall), so they move along with it. */
+export const deepVar = (near: number): React.CSSProperties =>
+  ({ ['--rm-deep' as string]: ((-SHIFT * (near - PIVOT) * 106) / 1024).toFixed(3) }) as React.CSSProperties;
+/** Wind spots are drawn this much larger, as the look moves them. */
+const ROAM = 36;
 
 interface Shots { from: RoomShot; to: RoomShot; t: number }
 
@@ -30,14 +53,14 @@ const ORDER: RoomShot[] = ['morning', 'day', 'evening', 'night'];
 const VERT = `attribute vec2 a; varying vec2 q;
 void main() { q = a; gl_Position = vec4(a.x / ${W / 2}. - 1., 1. - a.y / ${H / 2}., 0., 1.); }`;
 
-const FRAG = `precision highp float;
+const frag = (deep: boolean) => `precision highp float;
 varying vec2 q;
 uniform sampler2D s0, s1, s2, s3, map;
 uniform vec4 mixw, lace;
 uniform vec3 back;
 uniform float wind, beat;
 const vec2 SIZE = vec2(${W}., ${H}.);
-vec3 photo(vec2 p) {
+${deep ? DEEP : ''}vec3 photo(vec2 p) {
   vec2 u = p / SIZE;
   vec3 c = back;
   if (mixw.x > 0.) c += mixw.x * texture2D(s0, u).rgb;
@@ -47,24 +70,27 @@ vec3 photo(vec2 p) {
   return c;
 }
 void main() {
-  vec4 m = texture2D(map, q / SIZE);
+  // Where in the photo this point is; the lace always hangs at the wall.
+  vec2 p0 = ${deep ? 'seen(q)' : 'q'};
+  vec2 w = ${deep ? 'q - moved(1.)' : 'q'};
+  vec4 m = texture2D(map, p0 / SIZE);
   // Plants, heavy curtains, calendar: lean away from the window and tremble.
   float r = m.b * 20.;
-  float lean = 0.45 + 0.55 * sin(beat * (0.8 + m.b * 0.5) + r + q.y * 0.008);
-  float shiver = sin(beat * 2.6 + r * 2. + (q.x + q.y) * 0.045);
+  float lean = 0.45 + 0.55 * sin(beat * (0.8 + m.b * 0.5) + r + p0.y * 0.008);
+  float shiver = sin(beat * 2.6 + r * 2. + (p0.x + p0.y) * 0.045);
   vec2 d = m.r * wind * vec2(-9.5 * lean - 2.2 * shiver, 2. * shiver);
-  vec4 col = vec4(photo(q - d), 1.) * smoothstep(0., 0.03, m.r);
+  vec4 col = vec4(photo(p0 - d), 1.)${deep ? '' : ' * smoothstep(0., 0.03, m.r)'};
   // Lace: fixed at the rail and the wall, its free edge blows over the opening.
-  bool left = q.x < 0.5 * (lace.y + lace.w);
+  bool left = w.x < 0.5 * (lace.y + lace.w);
   vec2 e = left ? lace.xy : lace.zw;
   float span = e.y - e.x;
-  float u = clamp((q.x - e.x) / span, 0., 1.);
-  float down = pow(clamp((q.y - 325.) / 375., 0., 1.), 1.4);
-  float swell = 0.55 + 0.45 * sin(beat * 0.9 - q.y * 0.011 + (left ? 0. : 1.7));
-  float fold = q.x * 0.17 + q.y * 0.012 - beat * 2.1;
+  float u = clamp((w.x - e.x) / span, 0., 1.);
+  float down = pow(clamp((w.y - 325.) / 375., 0., 1.), 1.4);
+  float swell = 0.55 + 0.45 * sin(beat * 0.9 - w.y * 0.011 + (left ? 0. : 1.7));
+  float fold = w.x * 0.17 + w.y * 0.012 - beat * 2.1;
   float push = u * down * wind;
   vec2 l = vec2(span * 0.52 * push * swell + 1.7 * push * sin(fold), 6. * push * swell);
-  vec2 p = q - l;
+  vec2 p = w - l;
   float cover = texture2D(map, p / SIZE).g;
   if (cover > 0.003) {
     vec3 c = photo(p) * (1. + 0.17 * down * wind * cos(fold) * (0.3 + 0.7 * u));
@@ -72,6 +98,35 @@ void main() {
   }
   gl_FragColor = col;
 }`;
+
+// Finds what one sees at a point from the shifted view: going from near to far,
+// the first surface in the way.
+const DEEP = `uniform sampler2D depth;
+uniform vec2 look;
+vec2 moved(float n) { return -look * ${SHIFT}. * (n - ${PIVOT}); }
+float nearAt(vec2 p) { return texture2D(depth, p / SIZE).r * ${NEAR}; }
+vec2 seen(vec2 q) {
+  float hi = 2.45, lo = 2.45;
+  for (int i = 0; i < 12; i++) {
+    lo = hi - 0.1667;
+    if (nearAt(q - moved(lo)) >= lo) break;
+    hi = lo;
+  }
+  for (int i = 0; i < 4; i++) {
+    float mid = 0.5 * (hi + lo);
+    if (nearAt(q - moved(mid)) >= mid) lo = mid; else hi = mid;
+  }
+  vec2 edge = q - moved(lo);
+  // Uncovered behind something near: the photo knows nothing of it, so what is
+  // beside it is mirrored in instead of smeared.
+  float behind = nearAt(q - moved(hi + 0.12));
+  return lo - behind > 0.14 ? 2. * edge - q + moved(behind) : edge;
+}
+`;
+
+/** Now and then the view wanders a little by itself, so the depth shows without tilting. */
+const WANDER_MS = 5200;
+const WANDER_EVERY = 20000;
 
 /** A new wind strength every few seconds: mostly a breeze, sometimes calm, now and then a gust. */
 function nextWind(stormy: boolean): { strength: number; hold: number } {
@@ -98,7 +153,10 @@ export const StubeWind: React.FC<{
   photosRef: React.RefObject<HTMLDivElement | null>;
   /** Gets --rm-wind-lamp, the sway of the ceiling lamp. */
   lampRef: React.RefObject<HTMLDivElement | null>;
-}> = ({ room, src, shots, paused, stormy, photosRef, lampRef }) => {
+  /** Where one looks right now, and the room that gets it as CSS variables. */
+  lookRef: React.RefObject<Look>;
+  roomRef: React.RefObject<HTMLDivElement | null>;
+}> = ({ room, src, shots, paused, stormy, photosRef, lampRef, lookRef, roomRef }) => {
   const hostRef = useRef<HTMLDivElement>(null);
   const live = useRef({ shots, paused, stormy });
   live.current = { shots, paused, stormy };
@@ -107,12 +165,14 @@ export const StubeWind: React.FC<{
     const host = hostRef.current;
     if (!host || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, powerPreference: 'low-power', preserveDrawingBuffer: !!room.depth });
     if (!gl) return;
     const lamp = lampRef.current;
+    const roomEl = roomRef.current;
+    const deep = !!room.depth;
 
     const prog = gl.createProgram()!;
-    for (const [type, code] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const) {
+    for (const [type, code] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag(deep)]] as const) {
       const s = gl.createShader(type)!;
       gl.shaderSource(s, code);
       gl.compileShader(s);
@@ -121,18 +181,22 @@ export const StubeWind: React.FC<{
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
     gl.useProgram(prog);
-    const corners = room.spots.flatMap(([x, y, w, h]) => [x, y, x + w, y, x, y + h, x, y + h, x + w, y, x + w, y + h]);
+    const spots = deep
+      ? [[0, 0, W, H], ...room.spots.map(([x, y, w, h]) => [x - ROAM, y - ROAM, w + 2 * ROAM, h + 2 * ROAM])]
+      : room.spots;
+    const corners = spots.flatMap(([x, y, w, h]) => [x, y, x + w, y, x, y + h, x, y + h, x + w, y, x + w, y + h]);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(corners), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
     const at = (n: string) => gl.getUniformLocation(prog, n);
-    ['s0', 's1', 's2', 's3', 'map'].forEach((n, i) => gl.uniform1i(at(n), i));
+    ['s0', 's1', 's2', 's3', 'map', 'depth'].forEach((n, i) => gl.uniform1i(at(n), i));
     gl.uniform4f(at('lace'), ...room.lace);
     const uMix = at('mixw');
     const uBack = at('back');
     const uWind = at('wind');
     const uBeat = at('beat');
+    const uLook = at('look');
 
     const upload = (unit: number, img: HTMLImageElement) => {
       const tex = gl.createTexture()!;
@@ -161,22 +225,25 @@ export const StubeWind: React.FC<{
         () => stop()
       );
     };
-    load(room.map).then(
-      (img) => {
+    Promise.all([load(room.map), room.depth ? load(room.depth) : null]).then(
+      ([map, depth]) => {
         if (dead) return;
-        upload(4, img);
+        upload(4, map);
+        if (depth) upload(5, depth);
         mapReady = true;
       },
       () => stop()
     );
 
     let scale = 1;
+    let whole = true; // the whole picture has to be drawn, not only the spots
     const resize = () => {
       const w = Math.min(W, Math.round(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2) * scale));
       if (!w || w === canvas.width) return;
       canvas.width = w;
       canvas.height = Math.round((w * H) / W);
       gl.viewport(0, 0, canvas.width, canvas.height);
+      whole = true;
     };
     canvas.width = 1;
     resize();
@@ -214,19 +281,31 @@ export const StubeWind: React.FC<{
     let beat = Math.random() * 50;
     let last = 0;
     let slow = 0;
+    const look: Look = { x: 0, y: 0 };
+    let moving = false;
+    let wanderAt = 0;
+    let still: Look = { x: 0, y: 0 };
+    const showLook = (l: Look) => {
+      roomEl?.style.setProperty('--rm-look-x', l.x.toFixed(4));
+      roomEl?.style.setProperty('--rm-look-y', l.y.toFixed(4));
+    };
 
     const stop = () => {
       dead = true;
       cancelAnimationFrame(raf);
       canvas.remove();
       lamp?.style.removeProperty('--rm-wind-lamp');
+      if (deep) {
+        roomEl?.removeAttribute(DEEP_ATTR);
+        showLook(lookRef.current);
+      }
     };
 
     const frame = (now: number) => {
       if (dead) return;
       raf = requestAnimationFrame(frame);
       const gap = now - last;
-      if (gap < FRAME_MS - 4) return;
+      if (!moving && gap < FRAME_MS - 4) return;
       last = now;
       if (!visible || live.current.paused || document.hidden) return;
 
@@ -243,8 +322,13 @@ export const StubeWind: React.FC<{
         const ok = mapReady && mix.some(Boolean) && ORDER.every((o, i) => !mix[i] || ready(o));
         canvas.style.visibility = ok ? '' : 'hidden';
         if (!ok) return;
-        if (!shown) host.appendChild(canvas);
+        if (!shown) {
+          host.appendChild(canvas);
+          if (deep) roomEl?.setAttribute(DEEP_ATTR, '');
+          wanderAt = now + 1500;
+        }
         shown = mix;
+        whole = true;
       } else {
         // Lights that are gone free their memory.
         ORDER.forEach((o, i) => {
@@ -274,13 +358,40 @@ export const StubeWind: React.FC<{
       wind += (target - wind) * (1 - Math.exp(-dt / (target > wind ? 0.9 : 2.2)));
       beat += dt * (0.7 + wind * 2);
 
+      if (deep) {
+        const goalLook = lookRef.current;
+        // Someone looking around by hand puts off the wandering.
+        if (Math.hypot(goalLook.x - still.x, goalLook.y - still.y) > 0.12) {
+          still = { ...goalLook };
+          if (now < wanderAt || now > wanderAt + WANDER_MS) wanderAt = now + WANDER_EVERY / 2;
+        }
+        const w = (now - wanderAt) / WANDER_MS;
+        if (w > 1) wanderAt = now + WANDER_EVERY;
+        const way = w > 0 && w < 1 ? Math.sin(w * 2 * Math.PI) * Math.sin(w * Math.PI) : 0;
+        const tx = Math.max(-1, Math.min(1, goalLook.x + way * 0.7));
+        const ty = Math.max(-1, Math.min(1, goalLook.y * UPDOWN + way * 0.12));
+        moving = way !== 0 || Math.abs(tx - look.x) > 0.004 || Math.abs(ty - look.y) > 0.004;
+        if (moving) {
+          const k = 1 - Math.exp(-dt / 0.16);
+          look.x += (tx - look.x) * k;
+          look.y += (ty - look.y) * k;
+          showLook(look);
+          whole = true;
+        }
+        gl.uniform2f(uLook, look.x, look.y);
+      }
+
       gl.uniform4f(uMix, shown[0], shown[1], shown[2], shown[3]);
       const bare = Math.max(0, 1 - shown.reduce((p, n) => p + n, 0));
       gl.uniform3f(uBack, WALL[0] * bare, WALL[1] * bare, WALL[2] * bare);
       gl.uniform1f(uWind, wind);
       gl.uniform1f(uBeat, beat);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, corners.length / 2);
+      if (!deep) {
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, corners.length / 2);
+      } else if (whole) gl.drawArrays(gl.TRIANGLES, 0, 6);
+      else gl.drawArrays(gl.TRIANGLES, 6, corners.length / 2 - 6);
+      whole = false;
       canvas.dataset.wind = wind.toFixed(2);
       lamp?.style.setProperty('--rm-wind-lamp', `${(wind * (0.4 + 0.9 * Math.sin(beat * 1.1))).toFixed(3)}deg`);
     };
@@ -292,7 +403,7 @@ export const StubeWind: React.FC<{
       sight.disconnect();
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, [room, src, photosRef, lampRef]);
+  }, [room, src, photosRef, lampRef, lookRef, roomRef]);
 
   return <div ref={hostRef} className="rm-stube-wind" aria-hidden="true" />;
 };

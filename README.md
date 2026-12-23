@@ -119,6 +119,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Bewegung“, ohne WebGL oder auf überforderten Handys bleibt das Foto still.
   Gekipptes Fenster und Bewegungskarte (`wind.webp`) erzeugt
   [`scripts/stube-window.py`](scripts/stube-window.py).
+  Die Zimmer der 2000er, 90er und 80er haben **Tiefe (Parallax)**: Beim Neigen,
+  seitlichen Wischen oder mit der Maus bewegt sich Nahes gegen Fernes, und
+  etwa alle 20 Sekunden schaut sich die Stube kurz von selbst um. Dieselbe
+  WebGL-Schicht zeichnet dafür das ganze Foto nach einer Tiefenkarte
+  (`tiefe.webp`, eine je Zimmer für alle vier Lichter, aus
+  [`scripts/stube-depth.py`](scripts/stube-depth.py)); Lampe, Farben und
+  Tippflächen wandern mit. Kinderzimmer und 70er-Jugendzimmer bewegen sich noch
+  als ganzes Bild.
 - **Stube als Einstieg mit „Next:“** ([`components/Interview.tsx`](components/Interview.tsx) `NextStep`,
   [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx), [`App.tsx`](App.tsx)) – die App öffnet in der
   Stube, die Zugfahrt startet nur auf Wunsch. Ein grün umrandeter Kasten
