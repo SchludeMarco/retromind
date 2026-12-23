@@ -172,6 +172,7 @@
 }
 .rm-stube-thing.is-window .rm-stube-label, .rm-stube-thing.is-calendar .rm-stube-label { top: auto; bottom: 4%; transform: translate(-50%, 0); }
 .rm-stube-thing.is-album .rm-stube-label { top: auto; bottom: 100%; transform: translate(-50%, -4px); }
+.rm-stube-thing.is-tv .rm-stube-label { top: auto; bottom: 14%; transform: translate(-50%, 0); }
 .rm-stube-badge {
   position: absolute; right: -6%; top: -8%;
   font-size: clamp(11px, 3cqi, 14px); font-weight: 800; line-height: 1; padding: 5px 9px; border-radius: 999px;
@@ -276,6 +277,14 @@
 .rm-live-stations button[aria-pressed='true'] { background: #1f4e5a; border-color: #1f4e5a; color: #fff; }
 .rm-live-stations button:focus-visible { outline: 3px solid #1f4e5a; outline-offset: 2px; }
 .rm-live-missing { margin: 0; font-size: 13px; color: #5a4636; }
+/* The TV (components/StubeTv.tsx): a wooden box around the same player. */
+.rm-tv .rm-live-stage:not(.is-big) { border: 10px solid #5b3a22; border-radius: 22px; box-shadow: inset 0 0 0 2px #2a1a10, 0 6px 16px rgba(31, 22, 14, 0.3); }
+.rm-tv .rm-live-screen { background: radial-gradient(circle at 50% 45%, #33473f, #10191a 75%); }
+.rm-tv .rm-live-screen.is-on:has(.rm-tv-note) { aspect-ratio: auto; min-height: 190px; display: grid; }
+.rm-tv .rm-live-bar button { padding: 0 10px; }
+.rm-tv-title { margin: 0 2px; font-size: 14px; line-height: 1.4; color: #2b211a; }
+.rm-tv .rm-live-stations button:disabled { opacity: 0.55; cursor: default; }
+.rm-tv .rm-live-stations button span { opacity: 0.6; }
 /* The big picture: across the whole screen, turned on an upright phone. */
 .rm-live-stage.is-big { position: fixed; z-index: 5; inset: 0; width: 100vw; width: 100dvw; height: 100vh; height: 100dvh; border: 0; border-radius: 0; display: flex; flex-direction: column; }
 .rm-live-stage.is-big .rm-live-screen { flex: 1; aspect-ratio: auto; min-height: 0; }

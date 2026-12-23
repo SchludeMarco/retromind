@@ -63,8 +63,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   fotorealistisches Wohnzimmer der frühen 80er (mit ChatGPT erzeugt, in vier
   Lichtstimmungen: Sonnenaufgang, Tag, Abend mit Lampe, Nacht mit Mond).
   Jeder Gegenstand ist ein Bereich: der Wandkalender „Gegenwart“
-  (Live-Nachrichten, Heute im Spiel und der Brief), der Röhrenfernseher (öffnet die Spielhalle sofort, ohne
-  Zwischenseite), das Kassettenradio (Radio, Musik
+  (Live-Nachrichten, Heute im Spiel und der Brief), der Fernseher (Videos aus dem
+  Reisejahr in sechs Programmen, [`components/StubeTv.tsx`](components/StubeTv.tsx)),
+  der Computer (Heimcomputer, Konsole oder Laptop in den Jugendzimmern der
+  80er, 90er und 2000er; öffnet die Spielhalle sofort, ohne Zwischenseite), das Kassettenradio (Radio, Musik
   meiner Kindheit, Lieblingssongs), das Fotoalbum auf dem Couchtisch
   (Zugfahrt, Buch, dein Jahr, „Mehr von damals“), das Fenster (startet Back to
   the Future sofort mit dem Zeitsprung, ohne Zwischenseite) und das Telefon (Gäste-Chat, RetroMind

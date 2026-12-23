@@ -1,0 +1,209 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { getLang, isGerman, tr } from '../lib/i18n';
+import { holdMusic } from '../lib/musicDuck';
+import { isMuted } from '../lib/mute';
+import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
+import { playTap } from '../lib/uiSounds';
+
+// The tube TV of the Stube shows videos from the time you travelled to (Marco,
+// 2026-12-23: "Der Fernseher ist zum Anschauen von Videos aus der
+// entsprechenden Zeit"; before, it led into the arcade). Channels instead of a
+// search box: a tap on one looks for videos of the year through /api/youtube
+// and plays the first, "Zap on" the next. Nothing from YouTube loads before
+// the visitor allows it (lib/privacy); the music pauses while the TV runs.
+
+interface Video { id: string; title: string }
+
+interface Channel { id: string; label: string; query: (year: number, decade: string) => string }
+
+const CHANNELS: Channel[] = [
+  { id: 'year', label: tr('The year', 'Das Jahr'), query: (y) => tr(`${y} year in review`, `Jahresrückblick ${y}`) },
+  { id: 'ads', label: tr('Commercials', 'Werbung'), query: (y) => tr(`${y} TV commercials`, `Werbung ${y} Fernsehen`) },
+  { id: 'music', label: tr('Music', 'Musik'), query: (y) => tr(`${y} hits music video`, `Hits ${y} Musikvideo`) },
+  { id: 'shows', label: tr('Series', 'Serien'), query: (_, d) => tr(`${d}s TV series intros`, `${d}er Serien Intro`) },
+  { id: 'kids', label: tr('Kids’ TV', 'Kinderfernsehen'), query: (_, d) => tr(`${d}s cartoon intros`, `${d}er Kinderserien Zeichentrick Intro`) },
+  { id: 'cinema', label: tr('Cinema', 'Kino'), query: (y) => tr(`${y} movie trailer`, `Kinotrailer ${y} deutsch`) },
+];
+
+/** 1996 → "90", 2004 → "2000": the way people say it. */
+const decadeName = (year: number) => {
+  const d = Math.floor(year / 10) * 10;
+  return d < 2000 ? String(d - 1900) : String(d);
+};
+
+const cache = new Map<string, Promise<Video[]>>();
+
+function videosFor(channel: Channel, year: number): Promise<Video[]> {
+  const decade = decadeName(year);
+  const q = channel.query(year, decade);
+  let p = cache.get(q);
+  if (!p) {
+    // Those that name the year come first, then the decade, then the rest.
+    const fits = (t: string) => (t.includes(String(year)) ? 0 : new RegExp(`\\b${decade}(er|s|ies|’s|'s)`, 'i').test(t) ? 1 : 2);
+    p = fetch(`/api/youtube?q=${encodeURIComponent(q)}`)
+      .then((r) => (r.ok ? r.json() : { videos: [] }))
+      .then((d) =>
+        ((d.videos ?? []) as { id?: string; title?: string }[])
+          .filter((v) => v.id)
+          .map((v, i) => ({ id: String(v.id), title: String(v.title ?? ''), i }))
+          .sort((a, b) => fits(a.title) - fits(b.title) || a.i - b.i)
+      )
+      .catch(() => []);
+    p.then((v) => {
+      if (!v.length) cache.delete(q);
+    });
+    cache.set(q, p);
+  }
+  return p;
+}
+
+const YT = 'https://www.youtube-nocookie.com';
+
+/** onNext: the video is over, or may not be shown outside YouTube. */
+const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void }> = ({ video, onNext }) => {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const next = useRef(onNext);
+  next.current = onNext;
+  const [mute] = useState(() => (isMuted() ? 1 : 0));
+  useEffect(() => {
+    let heard = false;
+    let done = false;
+    const hello = () => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: video.id, channel: 'widget' }), YT);
+    const t = window.setInterval(() => (heard ? window.clearInterval(t) : hello()), 500);
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== YT || e.source !== frame.current?.contentWindow || typeof e.data !== 'string') return;
+      try {
+        const d = JSON.parse(e.data);
+        heard = true;
+        const failed = d.event === 'onError';
+        const over = (d.event === 'onStateChange' && d.info === 0) || (d.event === 'infoDelivery' && d.info?.playerState === 0);
+        if (done || (!failed && !over)) return;
+        done = true;
+        next.current(failed);
+      } catch {
+        /* not for us */
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => {
+      window.clearInterval(t);
+      window.removeEventListener('message', onMessage);
+    };
+  }, [video.id]);
+  const src = `${YT}/embed/${encodeURIComponent(video.id)}?autoplay=1&mute=${mute}&playsinline=1&rel=0&fs=0&enablejsapi=1&hl=${getLang()}&origin=${encodeURIComponent(window.location.origin)}`;
+  return <iframe ref={frame} src={src} title={video.title || 'YouTube'} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />;
+};
+
+export const StubeTv: React.FC<{ year: number }> = ({ year }) => {
+  const allowed = useConsent('youtube') === true;
+  const [channel, setChannel] = useState<Channel | null>(null);
+  const [videos, setVideos] = useState<Video[] | null>(null);
+  const [n, setN] = useState(0);
+  const [big, setBig] = useState(false);
+  const misses = useRef(0);
+
+  const on = !!channel && allowed;
+  const video = on ? videos?.[n] : undefined;
+  const isBig = big && !!video;
+
+  useEffect(() => {
+    if (!on) return;
+    let live = true;
+    setVideos(null);
+    setN(0);
+    misses.current = 0;
+    videosFor(channel, year).then((v) => live && setVideos(v));
+    return () => {
+      live = false;
+    };
+  }, [on, channel, year]);
+
+  // The music makes room while the TV runs, and comes back afterwards.
+  const running = !!video;
+  useEffect(() => {
+    if (!running) return;
+    holdMusic(true);
+    return () => holdMusic(false);
+  }, [running]);
+
+  // Esc leaves the big picture first, not the TV.
+  useEffect(() => {
+    if (!isBig) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      setBig(false);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [isBig]);
+
+  const pick = (c: Channel) => {
+    playTap();
+    setChannel(c);
+  };
+  const zap = () => {
+    playTap();
+    misses.current = 0;
+    if (videos?.length) setN((v) => (v + 1) % videos.length);
+  };
+  const onNext = (failed: boolean) => {
+    const count = videos?.length ?? 0;
+    misses.current = failed ? misses.current + 1 : 0;
+    // Nothing of this channel may be shown here: say so instead of going round.
+    if (misses.current >= count) setVideos([]);
+    else setN((v) => (v + 1) % count);
+  };
+
+  return (
+    <section className="rm-live rm-tv" aria-label={tr(`TV from ${year}`, `Fernsehen aus ${year}`)}>
+      <div className={`rm-live-stage${isBig ? ' is-big' : ''}`}>
+        {video && (
+          <div className="rm-live-bar">
+            <button type="button" onClick={() => { playTap(); setChannel(null); setBig(false); }}>{tr('Switch off', 'Ausschalten')}</button>
+            <button type="button" onClick={zap}>{tr('Zap on', 'Weiterzappen')} ›</button>
+            <button type="button" onClick={() => setBig(!big)} aria-pressed={big}>{big ? tr('Smaller', 'Kleiner') : tr('Full screen', 'Großes Bild')}</button>
+          </div>
+        )}
+        <div className="rm-live-screen is-on">
+          {video ? (
+            <Player key={`${channel!.id}-${video.id}`} video={video} onNext={onNext} />
+          ) : (
+            <div className="rm-live-note rm-tv-note" role="status">
+              {!allowed ? (
+                <>
+                  <button type="button" className="rm-live-start" onClick={() => { playTap(); setConsent('youtube', true); setChannel(channel ?? CHANNELS[0]); }}>
+                    <span aria-hidden="true">▶</span> {tr('Switch on the TV', 'Fernseher einschalten')}
+                  </button>
+                  <p className="rm-live-small">
+                    {tr(
+                      'The videos come from YouTube (Google), which then gets your IP address and may store data in your browser. We only ask once; you can undo it in the settings. ',
+                      'Die Videos kommen von YouTube (Google). YouTube bekommt dann deine IP-Adresse und kann Daten im Browser speichern. Wir fragen nur einmal, widerrufen kannst du es in den Einstellungen. '
+                    )}
+                    <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">{tr('Privacy', 'Datenschutz')}</a>
+                  </p>
+                </>
+              ) : !channel ? (
+                <button type="button" className="rm-live-start" onClick={() => pick(CHANNELS[0])}>
+                  <span aria-hidden="true">▶</span> {tr('Switch on the TV', 'Fernseher einschalten')}
+                </button>
+              ) : videos === null ? (
+                <p>{tr('Looking for the signal …', 'Suche den Sender …')}</p>
+              ) : (
+                <p>{tr('Nothing on here right now. Try another channel.', 'Hier läuft gerade nichts. Probier ein anderes Programm.')}</p>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+      {video && <p className="rm-tv-title" lang={isGerman ? 'de' : 'en'}>{video.title}</p>}
+      <div className="rm-live-stations" role="group" aria-label={tr('Channels', 'Programme')}>
+        {CHANNELS.map((c, i) => (
+          <button key={c.id} type="button" aria-pressed={on && c === channel} onClick={() => pick(c)} disabled={!allowed}>
+            <span aria-hidden="true">{i + 1} </span>{c.label}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+};

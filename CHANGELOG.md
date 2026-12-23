@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Fernsehen aus deiner Zeit, Spielhalle am Computer** (2026-12-23, PR #492):
+  Der Fernseher in der Stube zeigt jetzt Videos aus dem Jahr, in das du
+  gereist bist. Es gibt sechs Programme: Das Jahr, Werbung, Musik, Serien,
+  Kinderfernsehen und Kino, und du kannst weiterzappen. In die Spielhalle
+  geht es dafür über den Computer: im 80er-Jugendzimmer über den
+  Heimcomputer, im 90er über die Konsole, im 2000er über den Laptop. Aus den
+  anderen Zimmern führt weiter die Leiste unten hin.
+
 - **Durchs Zimmer wischen** (2026-12-23, PR #491):
   Die Stube ist jetzt größer als das Bild: Wisch nach links oder rechts, und
   du schaust dich im Zimmer um. Es läuft weich nach und bleibt dort stehen, wo
