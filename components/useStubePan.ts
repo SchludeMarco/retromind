@@ -7,6 +7,11 @@ import { DEEP_ATTR, type Look } from './StubeWind';
 // plain CSS transform, so it works on every phone and in every room; in rooms
 // with depth it also is the look (StubeWind), so near things move much more
 // than far ones. Tilting the phone or the mouse adds a little to that.
+//
+// Until someone takes over, the view drifts through the room by itself, very
+// slowly to one side and back (Marco, 2026-12-23: "automatisch hin und her,
+// ganz langsam scrollen. Bis ich selbst … wohin steuere"). A tap, a swipe, an
+// arrow, the keyboard or an open area ends it; scrolling the page past does not.
 
 /** Where the view sits: 0 … 1 across what lies outside the frame. */
 interface Pan { x: number; y: number }
@@ -15,6 +20,11 @@ const START_Y = 0.3;
 const SLOP = 8;
 /** How long a flick runs on (ms). */
 const GLIDE = 320;
+/** The drift: when it starts (ms), how fast it goes (frame widths per second),
+ *  how softly it sets off and turns round (s). */
+const DRIFT_AFTER = 2500;
+const DRIFT_SPEED = 0.03;
+const DRIFT_SOFT = 1.6;
 
 const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v: number, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, v));
@@ -22,10 +32,12 @@ const clamp = (v: number, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, v));
 /** What of the room lies outside the frame: a share of its width on each side. */
 export interface PanView { left: number; right: number }
 
-/** room: a new one starts afresh, with `middle` (a share of its width) in the frame's middle. */
-export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number) {
+/** room: a new one starts afresh, with `middle` (a share of its width) in the frame's middle.
+ *  busy: an area is open, which ends the drift. */
+export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean) {
   const look = useRef<Look>({ x: 0, y: 0 });
   const go = useRef<(way: -1 | 1) => void>(() => {});
+  const settle = useRef<() => void>(() => {});
   // In steps, for the arrows at the edges: no render on every frame.
   const [view, setView] = useState<PanView>({ left: 0, right: 0 });
 
@@ -42,9 +54,13 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     let raf = 0;
     let shown = '';
     let moved = false;
+    let drift: 'on' | 'held' | 'off' = calm ? 'off' : 'on';
+    let driftRaf = 0;
+    let inSight = true;
+    let set: Look = { x: 9, y: 9 }; // the look last given to the page
 
     const update = () => {
-      layer.style.transform = `translate3d(${(-pan.x * spare.x).toFixed(1)}px, ${(-pan.y * spare.y).toFixed(1)}px, 0)`;
+      layer.style.transform = `translate3d(${(-pan.x * spare.x).toFixed(2)}px, ${(-pan.y * spare.y).toFixed(1)}px, 0)`;
       const left = Math.round((pan.x * spare.x * 50) / width) / 50;
       const right = Math.round(((1 - pan.x) * spare.x * 50) / width) / 50;
       if (`${left}|${right}` !== shown) {
@@ -54,8 +70,11 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       const from = (pan.x * spare.x) / width;
       const seen = { from, to: from + el.clientWidth / width };
       if (calm) return;
-      look.current = { ...seen, x: clamp((spare.x ? pan.x * 2 - 1 : 0) + tilt.x + mouse.x), y: clamp(tilt.y + mouse.y) };
+      look.current = { ...seen, drift: drift === 'on', x: clamp((spare.x ? pan.x * 2 - 1 : 0) + tilt.x + mouse.x), y: clamp(tilt.y + mouse.y) };
       if (el.hasAttribute(DEEP_ATTR)) return;
+      // Drifting, tiny steps are enough: the scene eases between them (stubeHub.css).
+      if (drift === 'on' && Math.abs(look.current.x - set.x) + Math.abs(look.current.y - set.y) < 0.02) return;
+      set = look.current;
       el.style.setProperty('--rm-look-x', look.current.x.toFixed(4));
       el.style.setProperty('--rm-look-y', look.current.y.toFixed(4));
     };
@@ -71,8 +90,42 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     measure();
 
     const halt = () => cancelAnimationFrame(raf);
+
+    let way = 1;
+    let pace = 0; // px per second
+    let driftAt = 0;
+    const drifting = (now: number) => {
+      driftRaf = requestAnimationFrame(drifting);
+      const dt = Math.max(0, Math.min(100, now - driftAt)) / 1000;
+      driftAt = now;
+      if (drift !== 'on' || !inSight || spare.x < 1) return;
+      moved = true;
+      const top = DRIFT_SPEED * el.clientWidth;
+      const at = pan.x * spare.x;
+      // Turning takes this much way, so it comes to rest right at the edge.
+      const turn = Math.min(top * DRIFT_SOFT * (1 - Math.LN2), spare.x / 3);
+      if (way > 0 ? at >= spare.x - turn : at <= turn) way = -way;
+      pace += (way * top - pace) * (1 - Math.exp(-dt / DRIFT_SOFT));
+      pan.x = clamp((at + pace * dt) / spare.x, 0, 1);
+      update();
+    };
+    const endDrift = () => {
+      drift = 'off';
+      look.current = { ...look.current, drift: false };
+      window.clearTimeout(driftSoon);
+      cancelAnimationFrame(driftRaf);
+    };
+    const driftSoon = window.setTimeout(() => {
+      driftAt = performance.now();
+      if (drift !== 'off') driftRaf = requestAnimationFrame(drifting);
+    }, DRIFT_AFTER);
+    settle.current = endDrift;
+    const sight = new IntersectionObserver(([e]) => (inSight = e.isIntersecting));
+    sight.observe(el);
+
     const glideTo = (x: number, ms: number) => {
       halt();
+      endDrift();
       moved = true;
       const from = pan.x;
       const to = clamp(x, 0, 1);
@@ -106,6 +159,11 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       if (drag || e.button !== 0) return;
       swiped = false;
       halt();
+      // Held still under the finger, so a tap hits what it aimed at.
+      if (drift === 'on') {
+        drift = 'held';
+        pace = 0;
+      }
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, at: { ...pan }, on: false, trail: [] };
     };
     const onMove = (e: PointerEvent) => {
@@ -135,6 +193,12 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       if (drag?.id !== e.pointerId) return;
       const { on, trail } = drag;
       drag = null;
+      // The page was scrolled past the room, nobody steered in it: go on.
+      if (e.type === 'pointercancel' && !on) {
+        if (drift === 'held') drift = 'on';
+        return;
+      }
+      endDrift();
       const first = trail.find((p) => e.timeStamp - p.t < 100);
       const end = trail[trail.length - 1];
       if (!on || e.type !== 'pointerup' || calm || !spare.x || !first || end.t - first.t < 10) return;
@@ -144,7 +208,10 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     const onLeave = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
       // Let go outside before the swipe had begun.
-      if (drag?.id === e.pointerId && !drag.on) drag = null;
+      if (drag?.id === e.pointerId && !drag.on) {
+        drag = null;
+        if (drift === 'held') drift = 'on';
+      }
       mouse.x = 0;
       mouse.y = 0;
       update();
@@ -160,7 +227,9 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     // With the keyboard: what gets the focus comes into view.
     const onFocus = (e: FocusEvent) => {
       const t = e.target as HTMLElement;
-      if (!layer.contains(t) || !t.matches(':focus-visible') || !spare.x) return;
+      if (!layer.contains(t) || !t.matches(':focus-visible')) return;
+      endDrift();
+      if (!spare.x) return;
       const r = t.getBoundingClientRect();
       const l = layer.getBoundingClientRect();
       glideTo((r.left + r.width / 2 - l.left - el.clientWidth / 2) / spare.x, 170);
@@ -189,6 +258,8 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     el.addEventListener('focusin', onFocus);
     return () => {
       halt();
+      endDrift();
+      sight.disconnect();
       sizes.disconnect();
       window.removeEventListener('deviceorientation', onTilt);
       el.removeEventListener('pointerdown', onDown);
@@ -201,6 +272,9 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       el.removeEventListener('focusin', onFocus);
     };
   }, [roomRef, panRef, room, middle]);
+  useEffect(() => {
+    if (busy) settle.current();
+  }, [busy]);
 
   const step = useCallback((way: -1 | 1) => go.current(way), []);
   return { lookRef: look, view, step };

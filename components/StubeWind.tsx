@@ -30,7 +30,7 @@ export interface WindRoom {
 export const roomWidth = (wide?: boolean) => (wide ? 2 * W : W);
 
 /** Where one looks: -1 … 1 each way. */
-export interface Look { x: number; y: number; /** What of the room's width is in its frame (0 … 1); only that is drawn. */ from?: number; to?: number }
+export interface Look { x: number; y: number; /** What of the room's width is in its frame (0 … 1); only that is drawn. */ from?: number; to?: number; /** The view drifts by itself, very slowly (useStubePan). */ drift?: boolean }
 /** Set on the room while it is drawn with depth; an attribute, as React rewrites its classes. */
 export const DEEP_ATTR = 'data-deep';
 /** How far something moves per unit of nearness, in photo pixels, and the nearness that stays put. */
@@ -293,6 +293,7 @@ export const StubeWind: React.FC<{
     let slow = 0;
     const look: Look = { x: 0, y: 0 };
     let moving = false;
+    const drawn: Look = { x: 0, y: 0 }; // the look the picture was last drawn with
     let wanderAt = 0;
     let still: Look = { x: 0, y: 0 };
     let seenFrom = 0;
@@ -317,7 +318,8 @@ export const StubeWind: React.FC<{
       if (dead) return;
       raf = requestAnimationFrame(frame);
       const gap = now - last;
-      if (!moving && gap < FRAME_MS - 4) return;
+      // The slow drift does not need every frame either.
+      if ((!moving || lookRef.current.drift) && gap < FRAME_MS - 4) return;
       last = now;
       if (!visible || live.current.paused || document.hidden) return;
 
@@ -372,6 +374,7 @@ export const StubeWind: React.FC<{
 
       if (deep) {
         const goalLook = lookRef.current;
+        const drift = !!goalLook.drift;
         // Someone looking around by hand puts off the wandering.
         if (Math.hypot(goalLook.x - still.x, goalLook.y - still.y) > 0.12) {
           still = { ...goalLook };
@@ -387,10 +390,16 @@ export const StubeWind: React.FC<{
           const k = 1 - Math.exp(-dt / 0.16);
           look.x += (tx - look.x) * k;
           look.y += (ty - look.y) * k;
-          showLook(look);
+        }
+        // Drifting, the whole picture is only drawn again once it would show
+        // (a fraction of a pixel): the moving itself is plain CSS.
+        if (Math.abs(look.x - drawn.x) + Math.abs(look.y - drawn.y) > (drift ? 0.005 : 0)) {
+          drawn.x = look.x;
+          drawn.y = look.y;
+          showLook(drawn);
           whole = true;
         }
-        gl.uniform2f(uLook, look.x, look.y);
+        gl.uniform2f(uLook, drawn.x, drawn.y);
       }
 
       // Only what the frame shows is drawn (the canvas reaches 3% over the room).
@@ -399,7 +408,7 @@ export const StubeWind: React.FC<{
         const share = (v: number) => Math.max(0, Math.min(1, (v + 0.03) / 1.06));
         const a = share(from - 0.02);
         const b = share(to + 0.02);
-        if (Math.abs(a - seenFrom) + Math.abs(b - seenTo) > 0.0005) {
+        if (Math.abs(a - seenFrom) + Math.abs(b - seenTo) > (lookRef.current.drift ? 0.015 : 0.0005)) {
           seenFrom = a;
           seenTo = b;
           whole = true;

@@ -140,6 +140,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   stehen; hoch und runter scrollt weiter die Seite. Pfeile am Rand nennen, was
   dort liegt und offen ist, und führen hin. Verschoben wird per CSS, das geht
   auch ohne WebGL, ohne Tiefe und bei „weniger Bewegung“ (dann ohne Nachlaufen).
+  Solange niemand eingreift, **schwenkt der Blick von selbst** ganz langsam
+  durchs Zimmer, hin und her. Tippen, Wischen, die Pfeile, die Tastatur oder ein
+  geöffneter Bereich beenden das, bis man das nächste Mal in die Stube kommt;
+  bei „weniger Bewegung“ bleibt der Blick stehen.
 - **Live-Nachrichten in der „Gegenwart“** ([`components/LiveNews.tsx`](components/LiveNews.tsx)) –
   der Wandkalender der Stube zeigt ganz oben Livestreams von
   Nachrichtensendern über deren eigene YouTube-Streams (bis 2026-12-22 in Back

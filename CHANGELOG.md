@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Stube schwenkt von selbst** (2026-12-23, PR #499):
+  Der Blick wandert jetzt ganz langsam durchs Zimmer, hin und wieder zurück.
+  Sobald du etwas antippst, wischst oder einen Pfeil am Rand nimmst, bleibt er
+  stehen und du steuerst selbst. Beim nächsten Besuch in der Stube geht es
+  wieder los. Wer am Handy „weniger Bewegung“ eingestellt hat, sieht das
+  Zimmer weiterhin ruhig.
+
 - **Power-Modus und sparsamere Animationen** (2026-12-23, PR #498):
   RetroMind und die Gaming-Edition laufen jetzt von Haus aus sparsam: Leuchten
   und Unschärfe, die das Handy Bild für Bild neu berechnen müsste, stehen

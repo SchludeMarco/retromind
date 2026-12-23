@@ -407,7 +407,7 @@ export const StubeHub: React.FC<{
   const openRef = useRef(open);
   openRef.current = open;
   const panRef = useRef<HTMLDivElement>(null);
-  const { lookRef, view, step } = useStubePan(roomRef, panRef, roomId, room.wide ? 0.25 : 0.5);
+  const { lookRef, view, step } = useStubePan(roomRef, panRef, roomId, room.wide ? 0.25 : 0.5, !!open);
   const W = roomWidth(room.wide);
   const pct = place(W);
   const deepAt = (near: number) => deepVar(near, W);
