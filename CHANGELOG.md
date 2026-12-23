@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Erst der Motor, dann geht das Tor auf** (2026-12-23, PR #510):
+  Nach dem Druck auf „Starten“ ging alles viel zu schnell. Jetzt dreht sich
+  erst der Schlüssel, der Anlasser rattert, und der Motor heult mit Rauch und
+  Funken auf. Erst danach rollt das Garagentor hoch, und der
+  RetroMind-Jingle setzt ein.
+
 - **Das Öl läuft jetzt am Logo herunter** (2026-12-23, PR #509):
   Auf dem Startbildschirm läuft das Motoröl langsam und zähflüssig über das
   RetroMind-Logo und glänzt dabei, an der Spitze in der Mitte löst sich ab und

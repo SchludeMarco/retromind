@@ -176,11 +176,11 @@ const INTRO_LOOP_FROM = 14.44;
  * Where the jingle starts after the start button. Marco, 2026-12-20: "Erst
  * wenn man Start drückt soll nach einer halben Sekunde RetroMind gesungen
  * werden", then "RetroMind sollte doch erst kommen wenn ich sicher drin bin"
- * with only the guitar before it: the band plays from the tap on, the start
- * gate has rolled up after GATE_OPEN_MS (a garage door, Marco, 2026-12-22), and half a second later the singer
+ * with only the guitar before it: the band plays once the key has turned
+ * (KEY_MS after the tap, see turnKey), the start gate has rolled up after GATE_OPEN_MS (a garage door, Marco, 2026-12-22), and half a second later the singer
  * shouts "Retro Mind". No engine any more (it is in _removed_content). The
  * times above stay counted from the recording's beginning; subtract
- * INTRO_START for the moment after the tap.
+ * INTRO_START for the moment after the gate starts to open.
  */
 export const GATE_OPEN_MS = 1700;
 export const INTRO_START = INTRO_NAME_AT - (GATE_OPEN_MS / 1000 + 0.5);
@@ -248,10 +248,38 @@ const loadIntro = (c: AudioContext) => loadRecording(c, INTRO_URL);
 export const ENGINE_URL = '/audio/retromind-ignition.mp3';
 const ENGINE_GAIN = 0.8;
 
-/** Plays the failing engine once; returns the function that fades it out. */
-function playEngine(c: AudioContext, buffer: AudioBuffer): () => void {
+// The key (Marco, 2026-12-23: "Wenn ich auf starten klicke kommt direkt der
+// RetroMind Jingle und der Bildschirm wechselt. Das ist wirklich zu flott"):
+// the tap first turns the key, the starter cranks, at KEY_ROAR_MS the engine
+// roars up, and only after KEY_MS the garage door opens and the jingle
+// starts. Mixed by scripts/render-key.sh.
+export const KEY_URL = '/audio/retromind-key.mp3';
+export const KEY_MS = 3400;
+export const KEY_ROAR_MS = 1400;
+const KEY_GAIN = 0.85;
+// Where sound only comes with a tap, that tap is mostly the one on the start
+// button: the idling engine waits a moment, so it doesn't start under the key.
+const ENGINE_AFTER_TAP_MS = 350;
+let keyTurned = false;
+let stopIdling: (() => void) | null = null;
+
+/** The start button's tap: the waiting engine makes way for the key's sound. */
+export function turnKey() {
+  keyTurned = true;
+  stopIdling?.();
+  stopIdling = null;
+  const c = audioContext();
+  if (!c || isMuted()) return;
+  c.resume().catch(() => {});
+  loadRecording(c, KEY_URL).then((buffer) => {
+    if (buffer && !isMuted()) playEngine(c, buffer, KEY_GAIN);
+  });
+}
+
+/** Plays an engine recording once; returns the function that fades it out. */
+function playEngine(c: AudioContext, buffer: AudioBuffer, gain = ENGINE_GAIN): () => void {
   const master = c.createGain();
-  master.gain.value = isMuted() ? 0 : ENGINE_GAIN;
+  master.gain.value = isMuted() ? 0 : gain;
   master.connect(c.destination);
   const src = c.createBufferSource();
   src.buffer = buffer;
@@ -263,7 +291,7 @@ function playEngine(c: AudioContext, buffer: AudioBuffer): () => void {
     master.gain.setValueAtTime(master.gain.value, t);
     master.gain.linearRampToValueAtTime(to, t + 0.15);
   };
-  const unsubscribe = subscribeMuted(() => ramp(isMuted() ? 0 : ENGINE_GAIN));
+  const unsubscribe = subscribeMuted(() => ramp(isMuted() ? 0 : gain));
   src.onended = () => {
     unsubscribe();
     master.disconnect();
@@ -441,13 +469,15 @@ export function startTicking(
     beginning = true;
     // While the start button waits, the engine fails to start (Marco,
     // 2026-12-20: "zum App Start die Zündung und wenn man auf Start klickt
-    // die Intro Melodie"). Where sound only comes with the tap on the start
-    // button itself, the jingle comes straight away instead.
+    // die Intro Melodie"). The button's tap ends it (turnKey).
     let ignited = false;
     if (ignition) {
       loadRecording(c, ENGINE_URL).then((buffer) => {
-        if (!buffer || stopped || clockOn || ignited || isMuted()) return;
-        stopGateEngine = playEngine(c, buffer);
+        window.setTimeout(() => {
+          if (!buffer || stopped || clockOn || ignited || keyTurned || isMuted()) return;
+          stopGateEngine = playEngine(c, buffer);
+          stopIdling = stopGateEngine;
+        }, ENGINE_AFTER_TAP_MS);
       });
     }
     // Given an ignition (the start button), the jingle starts with it.
@@ -476,7 +506,10 @@ export function startTicking(
   // Fetch the recordings right away, so they are ready by the first tap.
   loadIntro(c);
   loadRecording(c, LAUNCH_URL);
-  if (ignition) loadRecording(c, ENGINE_URL);
+  if (ignition) {
+    loadRecording(c, ENGINE_URL);
+    loadRecording(c, KEY_URL);
+  }
   // With sound off there is nothing to wait for: the clock runs (silently).
   if (isMuted()) startClock();
 

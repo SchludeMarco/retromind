@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Erst der Motor, dann geht das Tor auf': {
+    title: 'First the engine, then the door opens',
+    text: 'After you tapped “Start”, everything went by far too fast. Now the key turns first, the starter rattles, and the engine roars up with smoke and sparks. Only then does the garage door roll up and the RetroMind jingle begin.',
+  },
   'Das Öl läuft jetzt am Logo herunter': {
     title: 'The oil now runs down the logo',
     text: 'On the start screen the engine oil runs slowly and thickly over the RetroMind logo, shining as it goes, and now and then a drop falls from the tip in the middle. The oil stains are gone: the puddle on the ground, the oil on the start button and the splashes when you press “Start”.',

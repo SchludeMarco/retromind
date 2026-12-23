@@ -1761,10 +1761,10 @@ html[data-theme="nachtschicht"] .splash-start:active {
   75% { translate: -1px 6px; }
 }
 /* The way from the start screen to the clock is a real change of scene (Marco,
-   2026-12-22: "sollte ein sichtbarer Wechsel stattfinden"): while the engine
-   revs, the screen turns into a steel garage door, jerks loose and rattles up,
+   2026-12-22: "sollte ein sichtbarer Wechsel stattfinden"): once the engine
+   has roared (KEY_MS), the screen turns into a steel garage door, jerks loose and rattles up,
    and the clock stands behind it. Lasts GATE_OPEN_MS (lib/clockSounds). */
-.rm-go-gate:has(.is-turning) { animation: rmDoorUp 1.7s linear both; overflow: hidden; will-change: transform; }
+.rm-go-gate.is-opening { animation: rmDoorUp 1.7s linear both; overflow: hidden; will-change: transform; }
 @keyframes rmDoorUp {
   0%, 30% { transform: translateY(0); animation-timing-function: ease-out; }
   35% { transform: translateY(-5%); animation-timing-function: ease-in; }
@@ -1775,7 +1775,7 @@ html[data-theme="nachtschicht"] .splash-start:active {
   100% { transform: translateY(-101%); }
 }
 .rm-door { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
-.rm-go-gate:has(.is-turning) .rm-door { animation: rmDoorShow 0.3s ease-out 0.1s both; }
+.rm-go-gate.is-opening .rm-door { animation: rmDoorShow 0.3s ease-out 0.1s both; }
 @keyframes rmDoorShow { to { opacity: 1; } }
 /* Its slats, and the striped rail along the bottom. */
 .rm-door-slats {
@@ -1795,7 +1795,7 @@ html[data-theme="nachtschicht"] .splash-start:active {
 @keyframes rmGarageLight { 0%, 30% { opacity: 0.92; } 100% { opacity: 0; } }
 .rm-garage-dark { position: absolute; inset: 0; z-index: 4; background: #050302; pointer-events: none; animation: rmGarageLight 1.9s ease-in both; }
 @media (prefers-reduced-motion: reduce) {
-  .rm-go-gate:has(.is-turning) { animation: rmGoFade 0.65s ease-in forwards; }
+  .rm-go-gate.is-opening { animation: rmGoFade 0.65s ease-in forwards; }
   .rm-door { display: none; }
 }
 @keyframes rmGoFade { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
