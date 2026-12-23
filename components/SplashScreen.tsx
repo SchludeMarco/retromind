@@ -282,7 +282,7 @@ export const SplashScreen: React.FC<{
    */
   onLaunch?: () => void;
   onReveal?: () => void;
-  /** "YYYY-MM-DD" the time circuits travel to (lib/travelDate.ts: chosen date, else birthday, else 30.12.1989). */
+  /** "YYYY-MM-DD" the time circuits travel to (lib/travelDate.ts: chosen date, else today when you were 16, else 30.12.1989). */
   destinationDate?: string;
   /** A new destination picked on the time circuits. */
   onDestinationChange?: (date: string) => void;

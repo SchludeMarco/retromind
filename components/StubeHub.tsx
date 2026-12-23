@@ -4,8 +4,9 @@ import { tr } from '../lib/i18n';
 import { playPop, playTap } from '../lib/uiSounds';
 import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../lib/daylight';
 import { useWindowWeather } from '../lib/weather';
-import { setStubeRoom, useStubeRoom, type StubeRoomId } from '../lib/stubeRoom';
-import { StubeWind, type WindRoom } from './StubeWind';
+import { setStubeRoom, stubeRoomKind, useStubeRoom, type StubeRoomId, type StubeRoomKind } from '../lib/stubeRoom';
+import { stubeTints, useStubeTime, type StubeTints } from '../lib/stubeStyle';
+import { StubeWind, DEEP_ATTR, deepVar, type Look, type WindRoom } from './StubeWind';
 import './stubeHub.css';
 
 // The Stube as the start page (Marco, 2026-12-20, from the design canvas
@@ -72,6 +73,12 @@ const THINGS: Thing[] = [
   { id: 'album', label: tr('Memories', 'Erinnerungen'), color: '#ffd36b' },
 ];
 
+/** How near the things are (1 = back wall), so their tap areas move along with
+ *  the photo (scripts/stube-depth.py). */
+const THING_NEAR: Record<StubeArea, number> = { calendar: 1, window: 1, phone: 1.12, tv: 1.1, radio: 1.08, album: 1.82 };
+const LAMP_NEAR = 1.33;
+const TINT_NEAR: Record<keyof StubeTints, number> = { wall: 1, curtain: 1, seat: 2.25 };
+
 /** One room: its four photos and where things are in them (1024 × 1536: left, top, width, height). */
 interface Room {
   name: string;
@@ -82,9 +89,13 @@ interface Room {
   things: Record<StubeArea, Rect>;
   glass: Rect;
   screen: Rect;
+  /** A flat screen shines blue, the old tubes green. */
+  flat?: boolean;
   notes: Rect;
   /** The lava lamp of the 90s room glows and bubbles. */
   lava?: Rect;
+  /** Cut-outs of what changes colour with the time (scripts/stube-colors.py). */
+  tints: Partial<Record<keyof StubeTints, string>>;
   /** What the wind from the tilted window moves. */
   wind: WindRoom;
 }
@@ -99,7 +110,7 @@ const shotsIn = (dir: string): Record<RoomShot, string> => ({
 const ROOMS: Record<StubeRoomId, Room> = {
   // The early-80s living room (Marco, 2026-12-20).
   wohnzimmer80: {
-    name: tr("80s living room", 'Wohnzimmer 80er'),
+    name: tr('Living room', 'Wohnzimmer'),
     icon: '🛋️',
     src: shotsIn('/stube'),
     lamp: shotsIn('/stube/lampe'),
@@ -114,16 +125,143 @@ const ROOMS: Record<StubeRoomId, Room> = {
     glass: [770, 395, 172, 278],
     screen: [378, 720, 166, 142],
     notes: [800, 640, 160, 110],
+    tints: { wall: '/stube/tapete.webp', curtain: '/stube/vorhang.webp', seat: '/stube/sessel.webp' },
     wind: {
       map: '/stube/wind.webp',
+      depth: '/stube/tiefe.webp',
       lace: [700, 772, 1011, 942],
       spots: [[605, 300, 419, 430], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [265, 770, 110, 90], [585, 730, 180, 150], [770, 875, 254, 215]],
+    },
+  },
+  // The children's room and the teen rooms of the 70s and 80s (Marco,
+  // 2026-12-22, day photos made with ChatGPT; the other lights and the masks
+  // by scripts/stube-rooms.py and scripts/stube-colors.py).
+  kinderzimmer: {
+    name: tr("Children's room", 'Kinderzimmer'),
+    icon: '🧸',
+    src: shotsIn('/stube/kind'),
+    lamp: shotsIn('/stube/kind/lampe'),
+    things: {
+      calendar: [105, 405, 160, 180],
+      window: [630, 310, 394, 400],
+      phone: [80, 825, 170, 115],
+      tv: [350, 590, 250, 290],
+      radio: [760, 730, 230, 120],
+      album: [345, 1095, 345, 115],
+    },
+    glass: [770, 395, 172, 278],
+    screen: [378, 720, 166, 142],
+    notes: [790, 620, 160, 110],
+    tints: { wall: '/stube/kind/tapete.webp' },
+    wind: {
+      map: '/stube/kind/wind.webp',
+      lace: [697, 772, 1008, 942],
+      spots: [[605, 300, 419, 430], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [265, 770, 110, 90], [585, 720, 180, 160]],
+    },
+  },
+  jugendzimmer70: {
+    name: tr('Teen room', 'Jugendzimmer'),
+    icon: '🛏️',
+    src: shotsIn('/stube/70er'),
+    lamp: shotsIn('/stube/kind/lampe'),
+    things: {
+      calendar: [105, 405, 150, 180],
+      window: [630, 310, 394, 415],
+      phone: [80, 830, 170, 110],
+      tv: [350, 590, 250, 290],
+      radio: [760, 725, 230, 125],
+      album: [350, 1100, 300, 110],
+    },
+    glass: [770, 395, 172, 278],
+    screen: [378, 720, 166, 142],
+    notes: [790, 615, 160, 110],
+    tints: { wall: '/stube/70er/tapete.webp' },
+    wind: {
+      map: '/stube/70er/wind.webp',
+      lace: [706, 772, 990, 942],
+      spots: [[605, 300, 419, 440], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [580, 725, 185, 155]],
+    },
+  },
+  jugendzimmer80: {
+    name: tr('Teen room', 'Jugendzimmer'),
+    icon: '🛏️',
+    src: shotsIn('/stube/80er'),
+    lamp: shotsIn('/stube/kind/lampe'),
+    things: {
+      calendar: [105, 405, 155, 180],
+      window: [630, 310, 394, 415],
+      phone: [75, 828, 150, 110],
+      tv: [395, 610, 225, 270],
+      radio: [755, 720, 235, 130],
+      album: [355, 1100, 255, 95],
+    },
+    glass: [770, 395, 172, 278],
+    screen: [426, 726, 140, 122],
+    notes: [790, 610, 160, 110],
+    tints: { wall: '/stube/80er/tapete.webp' },
+    wind: {
+      map: '/stube/80er/wind.webp',
+      depth: '/stube/80er/tiefe.webp',
+      lace: [706, 772, 990, 942],
+      spots: [[605, 300, 419, 435], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [595, 725, 165, 155]],
+    },
+  },
+  // The 2000s (Marco, 2026-12-23, made with ChatGPT; missing lights, lamps and
+  // masks by scripts/stube-rooms-2000.py and scripts/stube-colors.py).
+  wohnzimmer2000: {
+    name: tr('Living room', 'Wohnzimmer'),
+    icon: '🛋️',
+    src: shotsIn('/stube/wohn2000'),
+    lamp: shotsIn('/stube/wohn2000/lampe'),
+    things: {
+      calendar: [105, 405, 160, 180],
+      window: [625, 305, 399, 415],
+      phone: [78, 808, 165, 105],
+      tv: [300, 658, 295, 225],
+      radio: [742, 732, 262, 160],
+      album: [385, 1122, 230, 130],
+    },
+    glass: [757, 397, 184, 277],
+    screen: [326, 676, 246, 149],
+    flat: true,
+    notes: [790, 620, 160, 110],
+    tints: { wall: '/stube/wohn2000/tapete.webp' },
+    wind: {
+      map: '/stube/wohn2000/wind.webp',
+      depth: '/stube/wohn2000/tiefe.webp',
+      lace: [700, 758, 992, 940],
+      spots: [[605, 300, 419, 430], [90, 440, 190, 155], [0, 530, 190, 325], [0, 825, 110, 215], [725, 880, 175, 120]],
+    },
+  },
+  jugendzimmer2000: {
+    name: tr('Teen room', 'Jugendzimmer'),
+    icon: '🛏️',
+    src: shotsIn('/stube/jugend2000'),
+    lamp: shotsIn('/stube/jugend2000/lampe'),
+    things: {
+      calendar: [105, 405, 160, 180],
+      window: [620, 305, 404, 430],
+      phone: [82, 815, 160, 105],
+      tv: [362, 685, 250, 198],
+      radio: [748, 732, 262, 145],
+      album: [330, 1145, 320, 98],
+    },
+    glass: [757, 397, 184, 277],
+    screen: [386, 706, 202, 127],
+    flat: true,
+    notes: [790, 620, 160, 110],
+    tints: { wall: '/stube/jugend2000/tapete.webp' },
+    wind: {
+      map: '/stube/jugend2000/wind.webp',
+      depth: '/stube/jugend2000/tiefe.webp',
+      lace: [694, 758, 1000, 940],
+      spots: [[600, 300, 424, 445], [90, 440, 190, 155], [0, 530, 190, 325], [0, 825, 110, 215], [595, 705, 175, 165]],
     },
   },
   // A 90s teenager's room with the usual mess (Marco, 2026-12-21, photos
   // made with ChatGPT from the living room, so everything stays in place).
   jugendzimmer90: {
-    name: tr("90s teen room", 'Jugendzimmer 90er'),
+    name: tr('Teen room', 'Jugendzimmer'),
     icon: '🛏️',
     src: shotsIn('/stube/90er'),
     lamp: shotsIn('/stube/90er/lampe'),
@@ -138,14 +276,23 @@ const ROOMS: Record<StubeRoomId, Room> = {
     glass: [768, 398, 178, 292],
     screen: [370, 728, 126, 110],
     notes: [780, 625, 170, 110],
+    tints: { wall: '/stube/90er/tapete.webp' },
     lava: [262, 720, 90, 170],
     wind: {
       map: '/stube/90er/wind.webp',
+      depth: '/stube/90er/tiefe.webp',
       lace: [716, 768, 975, 945],
       spots: [[615, 300, 409, 420], [90, 440, 195, 65], [0, 505, 285, 310], [0, 875, 105, 170], [543, 730, 180, 135], [755, 855, 220, 175]],
     },
   },
 };
+
+/** The rooms to pick from; teen and living room look like their time. */
+const KINDS: { kind: StubeRoomKind; name: string; icon: string }[] = [
+  { kind: 'child', name: ROOMS.kinderzimmer.name, icon: '🧸' },
+  { kind: 'teen', name: ROOMS.jugendzimmer90.name, icon: '🛏️' },
+  { kind: 'living', name: ROOMS.wohnzimmer80.name, icon: '🛋️' },
+];
 
 const PHASE: Record<Daylight['phase'], string> = {
   night: tr('Night', 'Nacht'),
@@ -187,38 +334,85 @@ const announce = (id: StubeArea | null) => {
 const HISTORY_KEY = 'rmStube';
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-// The room moves a little with the phone (tilt) or the finger, as if you
-// looked around in it. No permission needed on Android; elsewhere the
-// pointer does it. Set as CSS variables, so React does not re-render.
-function useLookAround(ref: React.RefObject<HTMLDivElement | null>) {
+// The room moves with the phone (tilt), a sideways swipe or the mouse, as if you
+// looked around in it. No permission needed on Android. Rooms with depth take
+// the look from the ref and move near and far things apart (StubeWind);
+// otherwise the photo moves as one, by CSS variables, so React does not re-render.
+function useLookAround(ref: React.RefObject<HTMLDivElement | null>): React.RefObject<Look> {
+  const look = useRef<Look>({ x: 0, y: 0 });
   useEffect(() => {
     const el = ref.current;
     if (!el || reduceMotion()) return;
-    let base: { b: number; g: number } | null = null;
-    const set = (x: number, y: number) => {
-      el.style.setProperty('--rm-look-x', String(Math.max(-1, Math.min(1, x))));
-      el.style.setProperty('--rm-look-y', String(Math.max(-1, Math.min(1, y))));
+    const tilt = { x: 0, y: 0 };
+    const hand = { x: 0, y: 0 };
+    let base: { b: number; g: number; at: number } | null = null;
+    let drag: { id: number; x: number } | null = null;
+    let swiped = false;
+    const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+    const update = () => {
+      look.current = { x: clamp(tilt.x + hand.x), y: clamp(tilt.y + hand.y) };
+      if (el.hasAttribute(DEEP_ATTR)) return;
+      el.style.setProperty('--rm-look-x', String(look.current.x));
+      el.style.setProperty('--rm-look-y', String(look.current.y));
     };
     const onTilt = (e: DeviceOrientationEvent) => {
       if (e.beta == null || e.gamma == null) return;
-      base ??= { b: e.beta, g: e.gamma };
-      set((e.gamma - base.g) / 20, (e.beta - base.b) / 20);
+      base ??= { b: e.beta, g: e.gamma, at: e.timeStamp };
+      // However the phone is held becomes the middle again after a while.
+      const k = 1 - Math.exp(-Math.max(0, Math.min(1000, e.timeStamp - base.at)) / 12000);
+      base = { b: base.b + (e.beta - base.b) * k, g: base.g + (e.gamma - base.g) * k, at: e.timeStamp };
+      tilt.x = clamp((e.gamma - base.g) / 20);
+      tilt.y = clamp((e.beta - base.b) / 20);
+      update();
+    };
+    const onDown = (e: PointerEvent) => {
+      swiped = false;
+      if (e.pointerType === 'touch' && !drag) drag = { id: e.pointerId, x: e.clientX };
     };
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return;
       const r = el.getBoundingClientRect();
-      set(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+      if (e.pointerType === 'touch') {
+        if (drag?.id !== e.pointerId) return;
+        const dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 12) swiped = true;
+        // What is near follows the finger.
+        hand.x = clamp((-dx / r.width) * 2.4);
+      } else {
+        hand.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        hand.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+      }
+      update();
     };
-    const onLeave = () => set(0, 0);
+    const onEnd = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' && drag?.id !== e.pointerId) return;
+      if (e.pointerType !== 'touch' && e.type !== 'pointerleave') return;
+      drag = null;
+      hand.x = 0;
+      hand.y = 0;
+      update();
+    };
+    // A swipe across a thing is no tap on it.
+    const onClick = (e: MouseEvent) => {
+      if (!swiped) return;
+      swiped = false;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    const ends = ['pointerup', 'pointercancel', 'pointerleave'] as const;
     window.addEventListener('deviceorientation', onTilt);
+    el.addEventListener('pointerdown', onDown);
     el.addEventListener('pointermove', onMove);
-    el.addEventListener('pointerleave', onLeave);
+    ends.forEach((n) => el.addEventListener(n, onEnd));
+    el.addEventListener('click', onClick, true);
     return () => {
       window.removeEventListener('deviceorientation', onTilt);
+      el.removeEventListener('pointerdown', onDown);
       el.removeEventListener('pointermove', onMove);
-      el.removeEventListener('pointerleave', onLeave);
+      ends.forEach((n) => el.removeEventListener(n, onEnd));
+      el.removeEventListener('click', onClick, true);
     };
   }, [ref]);
+  return look;
 }
 
 // Deep in the night the room gets a little darker every hour towards 2 a.m.
@@ -236,6 +430,7 @@ export const StubeHub: React.FC<{
   const roomId = useStubeRoom();
   const room = ROOMS[roomId];
   const SHOT_SRC = room.src;
+  const tints = stubeTints(useStubeTime());
   const weather = useWindowWeather();
   const [open, setOpen] = useState<{ id: StubeArea; origin: string } | null>(null);
   const roomRef = useRef<HTMLDivElement>(null);
@@ -243,7 +438,7 @@ export const StubeHub: React.FC<{
   const lampRef = useRef<HTMLDivElement>(null);
   const openRef = useRef(open);
   openRef.current = open;
-  useLookAround(roomRef);
+  const lookRef = useLookAround(roomRef);
   useEffect(() => announce(open?.id ?? null), [open?.id]);
   useEffect(() => () => announce(null), []);
 
@@ -381,8 +576,16 @@ export const StubeHub: React.FC<{
           ))}
           </div>
           {/* Wind from the tilted window, its strength changing at random. */}
-          <StubeWind key={roomId} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} />
-          <div ref={lampRef} className="rm-stube-lamp" style={pct(...LAMP_BOX)} aria-hidden="true">
+          <StubeWind key={roomId} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} />
+          {/* Wallpaper, curtains and armchairs in the colours of the time,
+              paler by lamplight and at night. */}
+          {(Object.keys(room.tints) as (keyof StubeTints)[]).map((k) =>
+            tints[k] ? (
+              <div key={`${roomId}-${k}`} className={`rm-stube-tint rm-deep is-${k}`} aria-hidden="true"
+                style={{ ...deepVar(TINT_NEAR[k]), backgroundColor: tints[k]!, opacity: 0.85 - weight('evening') * 0.25 - weight('night') * 0.45, WebkitMaskImage: `url(${room.tints[k]})`, maskImage: `url(${room.tints[k]})` }} />
+            ) : null
+          )}
+          <div ref={lampRef} className="rm-stube-lamp rm-deep" style={{ ...pct(...LAMP_BOX), ...deepVar(LAMP_NEAR) }} aria-hidden="true">
             <div className={`rm-stube-lamp-swing${swing ? ` is-swing-${swing % 2 ? 'a' : 'b'}` : ''}`}>
               {shotsShown.map((s) => (
                 <img key={`${roomId}-${s}`} src={room.lamp[s]} alt="" className="rm-stube-photo" decoding="async" style={shotStyle(s)} />
@@ -391,23 +594,23 @@ export const StubeHub: React.FC<{
           </div>
           {/* Glass of the window: rain or snow from the window weather. */}
           {(rainy || weather === 'snow') && (
-            <div className={`rm-stube-glass is-${rainy ? 'rain' : 'snow'}`} style={pct(...room.glass)} aria-hidden="true" />
+            <div className={`rm-stube-glass rm-deep is-${rainy ? 'rain' : 'snow'}`} style={{ ...pct(...room.glass), ...deepVar(1) }} aria-hidden="true" />
           )}
           {/* The tube TV flickers and glows, more so in the dark. */}
-          <div className="rm-stube-tv rm-stube-fx" style={{ ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
-          {room.lava && <div className="rm-stube-lava rm-stube-fx" style={{ ...pct(...room.lava), opacity: 0.35 + lit * 0.55 }} aria-hidden="true" />}
+          <div className={`rm-stube-tv rm-deep rm-stube-fx${room.flat ? ' is-flat' : ''}`} style={{ ...deepVar(THING_NEAR.tv), ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
+          {room.lava && <div className="rm-stube-lava rm-deep rm-stube-fx" style={{ ...deepVar(THING_NEAR.tv), ...pct(...room.lava), opacity: 0.35 + lit * 0.55 }} aria-hidden="true" />}
           {/* The lamp breathes when it is on. */}
-          <div className="rm-stube-lampglow rm-stube-fx" style={{ ...pct(330, 130, 400, 420), opacity: lit * 0.55 }} aria-hidden="true" />
+          <div className="rm-stube-lampglow rm-deep rm-stube-fx" style={{ ...deepVar(LAMP_NEAR), ...pct(330, 130, 400, 420), opacity: lit * 0.55 }} aria-hidden="true" />
           {/* Dust dancing in the sunlight. */}
           {(
-            <div className="rm-stube-dust rm-stube-fx" style={{ opacity: sunny > 0.3 ? sunny * 0.9 : 0 }} aria-hidden="true">
+            <div className="rm-stube-dust rm-deep rm-stube-fx" style={{ ...deepVar(2), opacity: sunny > 0.3 ? sunny * 0.9 : 0 }} aria-hidden="true">
               {Array.from({ length: 14 }, (_, i) => (
                 <span key={i} style={{ left: `${8 + ((i * 37) % 84)}%`, top: `${22 + ((i * 53) % 50)}%`, animationDelay: `${-i * 1.7}s`, animationDuration: `${9 + (i % 5) * 2}s` }} />
               ))}
             </div>
           )}
           {/* A note now and then from the radio. */}
-          <div className="rm-stube-notes" style={pct(...room.notes)} aria-hidden="true">
+          <div className="rm-stube-notes rm-deep" style={{ ...pct(...room.notes), ...deepVar(THING_NEAR.radio) }} aria-hidden="true">
             <span>♪</span>
             <span>♫</span>
             <span>♪</span>
@@ -418,8 +621,8 @@ export const StubeHub: React.FC<{
         <div className="rm-stube-hits">
         <button
           type="button"
-          className={`rm-stube-thing is-lamp${pick !== 'auto' ? ' is-picked' : ''}`}
-          style={{ ...pct(...LAMP), ['--rm-area' as string]: '#ffd36b' }}
+          className={`rm-stube-thing rm-deep is-lamp${pick !== 'auto' ? ' is-picked' : ''}`}
+          style={{ ...pct(...LAMP), ...deepVar(LAMP_NEAR), ['--rm-area' as string]: '#ffd36b' }}
           onClick={cycleLight}
           aria-label={tr(`Lamp: time of day ${LIGHT_NAME[pick]}, tap to change`, `Lampe: Tageszeit ${LIGHT_NAME[pick]}, tippen zum Wechseln`)}
         >
@@ -433,8 +636,8 @@ export const StubeHub: React.FC<{
             <button
               key={t.id}
               type="button"
-              className={`rm-stube-thing is-${t.id}`}
-              style={{ ...pct(x, y, w, h), ['--rm-area' as string]: t.color }}
+              className={`rm-stube-thing rm-deep is-${t.id}`}
+              style={{ ...pct(x, y, w, h), ...deepVar(THING_NEAR[t.id]), ['--rm-area' as string]: t.color }}
               onClick={(e) => {
                 if (p.go) {
                   playTap();
@@ -451,20 +654,20 @@ export const StubeHub: React.FC<{
         </div>
       </div>
       <div className="rm-stube-rooms" role="radiogroup" aria-label={tr('Room', 'Raum')}>
-        {(Object.keys(ROOMS) as StubeRoomId[]).map((id) => (
+        {KINDS.map(({ kind, name, icon }) => (
           <button
-            key={id}
+            key={kind}
             type="button"
             role="radio"
-            aria-checked={id === roomId}
-            className={`rm-stube-roombtn${id === roomId ? ' is-on' : ''}`}
+            aria-checked={kind === stubeRoomKind()}
+            className={`rm-stube-roombtn${kind === stubeRoomKind() ? ' is-on' : ''}`}
             onClick={() => {
-              if (id === roomId) return;
+              if (kind === stubeRoomKind()) return;
               playTap();
-              setStubeRoom(id);
+              setStubeRoom(kind);
             }}
           >
-            <span aria-hidden="true">{ROOMS[id].icon}</span> {ROOMS[id].name}
+            <span aria-hidden="true">{icon}</span> {name}
           </button>
         ))}
       </div>

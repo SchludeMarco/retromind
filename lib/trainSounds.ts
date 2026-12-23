@@ -191,7 +191,37 @@ function applyWeather(fade = WEATHER_FADE_S) {
   layer.out.gain.linearRampToValueAtTime(1, t + fade);
 }
 
+// The last ride fading away after getting off: it already belongs to nobody,
+// so a new ride can start fresh meanwhile.
+const fading = new Set<AudioContext>();
+
+function closeFading() {
+  fading.forEach((c) => { try { void c.close(); } catch { /* ignore */ } });
+  fading.clear();
+}
+
+/** Everything sinks away slowly (rails, horn, weather), then the sound ends. */
+function fadeAway(seconds: number) {
+  window.clearTimeout(randomHorn);
+  const c = ctx;
+  if (!c || !master || c.state !== 'running') return stopAll();
+  const t = c.currentTime;
+  master.gain.cancelScheduledValues(t);
+  master.gain.setValueAtTime(master.gain.value, t);
+  master.gain.linearRampToValueAtTime(0, t + seconds);
+  layer?.stop(t + seconds);
+  layer = null;
+  roll = null;
+  ctx = null;
+  master = null;
+  fading.add(c);
+  window.setTimeout(() => {
+    if (fading.delete(c)) void c.close().catch(() => {});
+  }, seconds * 1000 + 200);
+}
+
 function stopAll() {
+  closeFading();
   stopRoll(0.05);
   if (layer && ctx) layer.stop(ctx.currentTime);
   layer = null;
@@ -217,16 +247,18 @@ if (typeof window !== 'undefined') {
   }, { passive: true });
 }
 
-/** The ride window is open (true) or closed (false). */
-export function setTrainSoundActive(on: boolean) {
+/** The ride window is open (true) or closed (false: the sounds sink away over `fade` seconds). */
+export function setTrainSoundActive(on: boolean, fade = 1.2) {
+  if (!on && !active) return;
   active = on;
   if (on) {
     preloadTrainSounds();
+    planRandomHorn();
     applyWeather(1.5);
     applyRunning();
   } else {
     running = false;
-    stopAll();
+    fadeAway(fade);
   }
 }
 
@@ -245,13 +277,16 @@ export function setTrainWeatherSound(kind: WeatherEvent) {
 const RAILS_URL = '/audio/train/rails-loop.mp3';
 const HORN_URL = '/audio/train/horn.mp3';
 const ROLL_LEVEL = 0.45;
-/** At a halt the rails stay faintly audible (Marco: "leise, aber sollte immer da sein"). */
-const ROLL_QUIET = 0.14;
+/** At a halt the rails only step back a little (Marco, 2026-12-23: "die ganze Zeit das Zuggeratter"). */
+const ROLL_QUIET = 0.32;
 const HORN_LEVEL = 1.5;
+/** Boarding: clearly louder than every other horn. */
+const BOARD_LEVEL = 3;
 
 let running = false;
 let roll: { bus: GainNode; src: AudioBufferSourceNode } | null = null;
 let lastHorn = 0;
+let randomHorn = 0;
 const buffers: Record<string, Promise<AudioBuffer | null> | undefined> = {};
 const loaded: Record<string, AudioBuffer | null | undefined> = {};
 
@@ -334,6 +369,50 @@ function horn() {
     src.connect(g).connect(master);
     src.start();
   });
+}
+
+/**
+ * Blasts cut from the one long horn recording (about 1.6 s of steady tone):
+ * each with its start and length in seconds; without a length it rings out.
+ */
+function blasts(level: number, notes: { at: number; len?: number }[]) {
+  const c = active ? audio() : null;
+  const out = master;
+  if (!c || !out) return;
+  lastHorn = performance.now();
+  void load(c, HORN_URL).then((buf) => {
+    if (!buf || master !== out) return;
+    const t = c.currentTime + 0.03;
+    for (const n of notes) {
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      const g = c.createGain();
+      g.gain.setValueAtTime(level, t + n.at);
+      src.connect(g).connect(out);
+      src.start(t + n.at);
+      if (n.len) {
+        g.gain.setValueAtTime(level, t + n.at + n.len);
+        g.gain.linearRampToValueAtTime(0, t + n.at + n.len + 0.12);
+        src.stop(t + n.at + n.len + 0.15);
+      }
+    }
+  });
+}
+
+/** Boarding from the Stube: a loud "tut tuuut". */
+export function playBoarding() {
+  blasts(BOARD_LEVEL, [{ at: 0, len: 0.35 }, { at: 0.65 }]);
+}
+
+/** Now and then, at random, "tut tut" while riding (every 20 to 65 seconds). */
+function planRandomHorn() {
+  window.clearTimeout(randomHorn);
+  randomHorn = window.setTimeout(() => {
+    if (!active) return;
+    // Not right on top of a departure or arrival.
+    if (performance.now() - lastHorn > 6000) blasts(HORN_LEVEL * (0.6 + Math.random() * 0.4), [{ at: 0, len: 0.3 }, { at: 0.55, len: 0.45 }]);
+    planRandomHorn();
+  }, 20000 + Math.random() * 45000);
 }
 
 /** The train rolls (true) or stands at a halt (false); "tut tut" on every change. */

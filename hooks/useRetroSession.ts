@@ -2,15 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AppPhase, CapturedMemory, SessionState, UserProfile } from '../types';
 import { EMPTY_USER, PHASES, clearSession, loadSession, persistSession } from '../lib/session';
 import { computeFocusDecade } from '../lib/format';
-import { destinationOf, isTravelDate, moveToDecade } from '../lib/travelDate';
+import { isTravelDate, todayIso } from '../lib/travelDate';
 
-// The chosen travel date of a stored session. Sessions from before the date
-// picker only had a decade from the settings: that becomes the same day of
-// the birthday (or 30.12.1989) in that decade.
+// The chosen travel date of a stored session. It holds for the day it was
+// picked; after that the default (today when you were 16) takes over again.
 function travelDateOf(s: Partial<SessionState>): string | null {
-  if (isTravelDate(s.travelDate)) return s.travelDate;
-  if (s.manualDecade) return moveToDecade(destinationOf(null, s.user?.birthDate), s.manualDecade);
-  return null;
+  return isTravelDate(s.travelDate) && s.travelDatePickedOn === todayIso() ? s.travelDate : null;
 }
 
 // Bundles the whole journey — profile, captured memories, diary, UI prefs —
@@ -29,7 +26,16 @@ export function useRetroSession(reloadedPhase?: AppPhase | null) {
   const [memories, setMemories] = useState<CapturedMemory[]>(saved.memories ?? []);
   const [diaryEntry, setDiaryEntry] = useState<string>(saved.diaryEntry ?? '');
   const [clickedBuzzwords, setClickedBuzzwords] = useState<string[]>(saved.clickedBuzzwords ?? []);
-  const [travelDate, setTravelDate] = useState<string | null>(() => travelDateOf(saved));
+  const [travel, setTravel] = useState(() => {
+    const date = travelDateOf(saved);
+    return { date, pickedOn: date ? todayIso() : null };
+  });
+  const travelDate = travel.date;
+  const travelDatePickedOn = travel.pickedOn;
+  const setTravelDate = useCallback(
+    (date: string | null) => setTravel({ date, pickedOn: date ? todayIso() : null }),
+    []
+  );
   const [fontScale, setFontScale] = useState<number>(saved.fontScale ?? 1);
   // Set when the last autosave didn't actually make it into localStorage
   // (quota exceeded — photo memories can be large), so the UI can warn
@@ -51,11 +57,12 @@ export function useRetroSession(reloadedPhase?: AppPhase | null) {
       clickedBuzzwords,
       manualDecade: null,
       travelDate,
+      travelDatePickedOn,
       fontScale,
       updatedAt: Date.now(),
     };
     setStorageFull(!persistSession(state));
-  }, [phase, resumeTarget, user, diaryEntry, memories, clickedBuzzwords, travelDate, fontScale]);
+  }, [phase, resumeTarget, user, diaryEntry, memories, clickedBuzzwords, travelDate, travelDatePickedOn, fontScale]);
 
   const memoryFor = useCallback(
     (id: string) => memories.find((m) => m.kind === 'buzzword' && m.id === `bw-${id}`),
@@ -121,9 +128,10 @@ export function useRetroSession(reloadedPhase?: AppPhase | null) {
     clickedBuzzwords,
     manualDecade: null,
     travelDate,
+    travelDatePickedOn,
     fontScale,
     updatedAt: Date.now(),
-  }), [phase, user, diaryEntry, memories, clickedBuzzwords, travelDate, fontScale]);
+  }), [phase, user, diaryEntry, memories, clickedBuzzwords, travelDate, travelDatePickedOn, fontScale]);
 
   return {
     phase, setPhase,

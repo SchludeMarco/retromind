@@ -88,7 +88,19 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   (Klamotten auf dem Boden, Pizzakarton, Konsole mit Kabelsalat,
   durchsichtiges Telefon, Kompaktanlage, Poster, Leuchtsterne an der Decke,
   Freundebuch auf dem Sitzsack). Alle Bereiche, Lichtstimmungen und Effekte
-  gibt es dort genauso, dazu glüht die Lavalampe. Die Wahl merkt sich das Gerät.
+  gibt es dort genauso, dazu glüht die Lavalampe.
+  Welches Zimmer man sieht, entscheidet das Alter am Reiseziel: 0–12 das
+  Kinderzimmer voller Spielzeug, 13–21 das unordentliche Jugendzimmer (je
+  nach Jahr im Stil der 70er, 80er, 90er oder 2000er), sonst das
+  aufgeräumte Wohnzimmer (ab 2000 das moderne); von Hand gewählt gilt es bis zum nächsten Ziel. Von den neuen
+  Zimmern gibt es nur Tagfotos (ChatGPT); Morgen, Abend und Nacht überträgt
+  [`scripts/stube-rooms.py`](scripts/stube-rooms.py) aus den Lichtbildern des
+  Wohnzimmers. Die beiden Zimmer der 2000er baut
+  [`scripts/stube-rooms-2000.py`](scripts/stube-rooms-2000.py), mit eigenen
+  Deckenlampen. Tapeten, im Wohnzimmer auch Vorhänge und Sessel, tragen die
+  Farben von Jahrzehnt und Alter ([`lib/stubeStyle.ts`](lib/stubeStyle.ts));
+  die Flächen schneidet [`scripts/stube-colors.py`](scripts/stube-colors.py)
+  aus den Fotos aus.
   Ein Tipp auf die Deckenlampe stellt die Tageszeit von Hand um: Morgen, Tag,
   Abend, Nacht und wieder „Auto“ (echte Sonne). Das Schild an der Lampe zeigt,
   was gerade gewählt ist, darunter führt „zurück zum echten Tageslicht“
@@ -107,6 +119,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Bewegung“, ohne WebGL oder auf überforderten Handys bleibt das Foto still.
   Gekipptes Fenster und Bewegungskarte (`wind.webp`) erzeugt
   [`scripts/stube-window.py`](scripts/stube-window.py).
+  Die Zimmer der 2000er, 90er und 80er haben **Tiefe (Parallax)**: Beim Neigen,
+  seitlichen Wischen oder mit der Maus bewegt sich Nahes gegen Fernes, und
+  etwa alle 20 Sekunden schaut sich die Stube kurz von selbst um. Dieselbe
+  WebGL-Schicht zeichnet dafür das ganze Foto nach einer Tiefenkarte
+  (`tiefe.webp`, eine je Zimmer für alle vier Lichter, aus
+  [`scripts/stube-depth.py`](scripts/stube-depth.py)); Lampe, Farben und
+  Tippflächen wandern mit. Kinderzimmer und 70er-Jugendzimmer bewegen sich noch
+  als ganzes Bild.
 - **Live-Nachrichten in der „Gegenwart“** ([`components/LiveNews.tsx`](components/LiveNews.tsx)) –
   der Wandkalender der Stube zeigt ganz oben Livestreams von
   Nachrichtensendern über deren eigene YouTube-Streams (bis 2026-12-22 in Back
@@ -132,10 +152,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`components/NextEvent.tsx`](components/NextEvent.tsx), `nextBigEvent` in
   [`lib/sinceThen.ts`](lib/sinceThen.ts)); ein Tipp öffnet Bild, Text und
   Wikipedia-Link dazu.
-- **Heimkehr in die Stube** ([`components/Interview.tsx`](components/Interview.tsx)) –
-  wer die Zugfahrt verlässt, sieht eine Holztür aufgehen, warmes Lampenlicht
-  füllt den Bildschirm, „Endstation – Willkommen zurück in der Stube“, dann
-  blendet es weich in die Stube über.
+- **Einsteigen und Heimkehr** ([`components/Interview.tsx`](components/Interview.tsx),
+  [`lib/trainSounds.ts`](lib/trainSounds.ts)) – Stube und Zugfahrt blenden in
+  beide Richtungen langsam ineinander über: beim Einsteigen mit lautem „tut
+  tuuut“, beim Aussteigen werden die Fahrgeräusche dabei leise.
 - **Station geschafft** ([`components/train/StationStamp.tsx`](components/train/StationStamp.tsx),
   [`components/Interview.tsx`](components/Interview.tsx)) – am Ende jeder
   Station der Zugfahrt landet ein Stempel „Erzählt“ mit Funken, Plopp und
@@ -175,7 +195,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   weiter. **Fahrgeräusche** ([`lib/trainSounds.ts`](lib/trainSounds.ts),
   echte Aufnahmen in `public/audio/train/`, kostenlos von Pixabay): Zughorn
   bei jeder Abfahrt und Ankunft, durchgehendes Schienenrattern solange der
-  Zug rollt (schneller bei der Fahrt, leise beim Halt, nie ganz weg); dazu
+  Zug rollt (schneller bei der Fahrt, etwas leiser beim Halt, nie weg),
+  zufällig alle 20 bis 65 Sekunden „tut tut“; dazu
   hörbares Wetter aus Web Audio. Alles still bei Ton aus. Jedes
   „Weiterfahren“ fährt los: Knopf sinkt ein („🚂 Es geht los …“, kurze
   Vibration), Horn und kurzer Fahrtschub im Fenster, dann gleitet der
@@ -325,13 +346,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 - **Reiseziel-Datum frei wählbar** – auf dem Startbildschirm und unter der
   Stube zeigt die rote Zeile der Zeitschaltkreise die **Zielzeit**: ein Tipp
   darauf öffnet die Datumsauswahl des Handys oder Browsers. Ohne eigene Wahl
-  ist es der eigene Geburtstag, ohne Geburtstag der 30.12.1989. Das Jahrzehnt
+  ist es **das Datum von heute in dem Jahr, in dem man 16 war** (wandert jeden
+  Tag mit; wer noch keine 16 ist, startet am Geburtstag), ohne Geburtstag der
+  30.12.1989. Das Jahrzehnt
   des Datums richtet die Stube ein und wählt die Musik (mit Spotify-Login die
   Hits der Jahre rund um das Datum), Ankunfts-Show, Jahresvideo und
-  Roboterstimme reisen in genau dieses Jahr. „↺ Zurück zu deinem Geburtstag“
+  Roboterstimme reisen in genau dieses Jahr. „↺ Zurück zu heute, als du 16 warst“
   setzt es zurück; das Jahrzehnt in den Einstellungen verschiebt das Datum ins
-  gewählte Jahrzehnt. Das Datum wird mit der Reise gespeichert und
-  synchronisiert ([`lib/travelDate.ts`](lib/travelDate.ts),
+  gewählte Jahrzehnt. Ein selbst gewähltes Datum wird
+  gespeichert und synchronisiert und gilt für den Tag, an dem es gewählt wurde ([`lib/travelDate.ts`](lib/travelDate.ts),
   [`components/TravelDatePicker.tsx`](components/TravelDatePicker.tsx)).
   Der Schalter **„Musik meiner Kindheit“** (unter der Zielzeit und in den
   Einstellungen, standardmäßig aus) lässt die Musik im Jahrzehnt der eigenen
@@ -588,7 +611,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Eiskristalle, alles steht still) und dann in gut 2½ Sekunden von der Mitte
   aus auftaut ([`lib/thaw.ts`](lib/thaw.ts)):
   die große Zeit-Tafel (Gegenwart grün, Ziel rot) rattert von heute zurück bis
-  zur Zielzeit (Geburtstag oder gewähltes Datum), rastet mit Blitz, Druckwellen und Schlag ein, dann steht
+  zur Zielzeit (heute, als man 16 war, oder gewähltes Datum), rastet mit Blitz, Druckwellen und Schlag ein, dann steht
   das Zieljahr riesig da mit dem, wofür das Jahr steht („1989 … das Jahr
   des Mauerfalls“, [`lib/yearFacts.ts`](lib/yearFacts.ts)), Dinge des
   Jahrzehnts und die eigenen Fotos und Begriffe fliegen heraus, und ein paar
@@ -596,7 +619,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   `/api/spotify-preview`) klingen als Fanfare, die langsam ausblendet; läuft
   schon Musik, spielt sie ruhig weiter und der Hit wird nicht eingeblendet
   (die Zeile mit dem Hit steht nur da, solange er wirklich läuft). Ein
-  Tipp überspringt die Show. Beim Einrasten sagt nach einem kurzen Synth-Sog
+  Tipp überspringt die Show. Danach steht über der auftauenden Stube fünf
+  Sekunden lang ein Gruß in einzeln hüpfenden Buchstaben, je nach Alter am
+  Reiseziel: 0–12 bunt „… in deiner Kindheit!“, 13–21 blau „… in deiner
+  Jugend!“, sonst hell „Willkommen zurück!“ ([`components/YouthGreeting.tsx`](components/YouthGreeting.tsx)). Beim Einrasten der Tafel sagt nach einem kurzen Synth-Sog
   eine **klare Männerstimme mit einem Hauch Roboter** „Welcome back“, in beiden Sprachen auf Englisch (aufgenommener Clip aus
   einem freien Sprachmodell, [`public/audio/voice/`](public/audio/voice/README.md));
   währenddessen tritt die Musik kurz zurück (Premium wird leiser, der
@@ -870,8 +896,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   kracht und grollt synthetischer Donner, nah laut, fern leiser und später
   ([`lib/clockSounds.ts`](lib/clockSounds.ts) `playThunder`). „RetroMind“
   steht als Metal-Schriftzug in Chrom und Feuer da, mit einer Feuerspur darunter. Darunter
-  zeigen Zeitschaltkreise die Zielzeit (das gewählte Datum, sonst dein
-  Geburtstag, sonst der 30.12.1989; antippen zum Ändern) und die Gegenwart. Die Uhr hat ihren eigenen Platz
+  zeigen Zeitschaltkreise die Zielzeit (das gewählte Datum, sonst heute,
+  als du 16 warst, sonst der 30.12.1989; antippen zum Ändern) und die Gegenwart. Die Uhr hat ihren eigenen Platz
   zwischen Zeitschaltkreisen und Knopf, ihr Zifferblatt ist auf jedem
   Bildschirm frei zu sehen (`.splash-clock-slot`). Sie zeigt die echte Uhrzeit,
   ein roter Sekundenzeiger springt jede Sekunde; gezeichnet ist sie in Ebenen,

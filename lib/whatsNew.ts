@@ -36,6 +36,26 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'Wall calendar: “Today” becomes “Present”, with live news',
     text: 'The wall calendar in the living room and its button in the bar are now called “Present”. At the top you can switch on live news, with a choice of channels and a big picture; today’s games wait below as usual. The live video is gone from Back to the Future, which only looks ahead again. The music pauses while the video runs.',
   },
+  'Die Stube bekommt Tiefe': {
+    title: 'The living room gets depth',
+    text: 'Tilt your phone, swipe sideways across the picture or move the mouse, and near things now move differently from far ones: armchairs, bed and coffee table drift one way, the wall, the TV and the street outside the window the other. The room feels like a real space instead of a flat photo. Now and then the view also wanders a little by itself. This works in the rooms of the 2000s, 90s and 80s. If your phone cannot keep up, the picture stays as it was.',
+  },
+  'Einsteigen und Aussteigen mit Überblendung': {
+    title: 'Getting on and off the train with a slow dissolve',
+    text: 'When you get back on the train in the living room, the room slowly dissolves into the train ride while the train gives a loud “toot tooooot”. After that it rattles along the whole time, even at a stop, and now and then it toots at random. When you get off, the ride dissolves back into the living room just as slowly and the sounds fade away. The wooden door with the lamp light is gone. And if you start the ride from the photo album, the album no longer covers the train.',
+  },
+  'Die Stube passt zu deinem Alter und zum Jahr': {
+    title: 'The living room fits your age and the year',
+    text: 'If you were 0 to 12 at your destination, you arrive in the new children’s room full of toys, from 13 to 21 in the messy teen room, otherwise in the tidy living room. The teen room now comes in 70s, 80s, 90s and 2000s style, and from 2000 on the living room is modern too. The wallpaper, and in the living room the curtains and armchairs too, wears the colors of the decade. You can still switch the room yourself; that holds until the next destination.',
+  },
+  'Willkommen zurück in deiner Kindheit oder Jugend': {
+    title: 'Welcome back to your childhood or youth',
+    text: 'After the time travel the living room now greets you in big letters while the ice thaws, to match your age at the destination: from 0 to 12 in many colors with “Welcome back to your childhood!”, from 13 to 21 in blues with “Welcome back to your youth!”, otherwise in light tones with “Welcome back!”. Each letter bobs up and down on its own. The greeting goes away by itself after five seconds.',
+  },
+  'Zielzeit: heute, als du 16 warst': {
+    title: 'Destination: today, when you were 16',
+    text: 'Every day the time machine now sets itself to today’s date in the year you were 16, instead of your birthday. The living room, the music and the arrival follow it. You can still pick any other date; it then holds until the end of the day.',
+  },
   'Wind in der Stube': {
     title: 'Wind in the living room',
     text: 'The living room is no longer a still picture: the window is tilted open now, and the wind billows the lace curtains, moves the drapes, the plants and the calendar and makes the ceiling lamp sway a little. How hard it blows changes at random, from almost calm to a strong gust. This goes for the 80s living room and the 90s teen room.',

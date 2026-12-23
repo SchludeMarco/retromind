@@ -15,6 +15,46 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
   geht es wieder nur nach vorn. Die Musik macht Pause, solange das Video
   läuft.
 
+- **Die Stube bekommt Tiefe** (2026-12-23, PR #490):
+  Neigst du das Handy, wischst du seitlich über das Bild oder bewegst du die
+  Maus, bewegt sich Nahes jetzt anders als Fernes: Sessel, Bett und Couchtisch
+  wandern in die eine Richtung, Wand, Fernseher und die Straße vor dem Fenster
+  in die andere. So wirkt das Zimmer räumlich statt wie ein flaches Foto. Ab
+  und zu schaut sich die Stube auch von selbst ein wenig um. Das gibt es in den
+  Zimmern der 2000er, 90er und 80er. Schafft dein Handy das nicht flüssig,
+  bleibt das Bild wie bisher.
+
+- **Einsteigen und Aussteigen mit Überblendung** (2026-12-23, PR #489):
+  Wählst du in der Stube „Wieder einsteigen“, blendet sie langsam in die
+  Zugfahrt über, dazu tutet der Zug laut „tut tuuut“. Danach rattert er
+  die ganze Zeit, auch beim Halt, und zwischendurch tutet er zufällig
+  „tut tut“. Beim Aussteigen blendet die Fahrt genauso langsam zurück in die
+  Stube, und die Geräusche werden dabei leise. Die Holztür mit dem
+  Lampenlicht gibt es nicht mehr. Startest du die Fahrt aus dem Fotoalbum,
+  liegt das Album auch nicht mehr über dem Zug.
+
+- **Die Stube passt zu deinem Alter und zum Jahr** (2026-12-22, PR #488):
+  Warst du am Reiseziel 0 bis 12, landest du im neuen Kinderzimmer voller
+  Spielzeug, mit 13 bis 21 im unordentlichen Jugendzimmer, sonst im
+  aufgeräumten Wohnzimmer. Das Jugendzimmer gibt es jetzt im Stil der
+  70er, 80er, 90er und 2000er, und ab 2000 ist auch das Wohnzimmer modern. Tapeten, im Wohnzimmer auch Vorhänge und Sessel, tragen
+  die Farben des Jahrzehnts. Den Raum kannst du weiter selbst umschalten; das
+  gilt bis zum nächsten Reiseziel.
+
+- **Willkommen zurück in deiner Kindheit oder Jugend** (2026-12-22, PR #488):
+  Nach der Zeitreise begrüßt dich die Stube jetzt groß, während das Eis
+  taut, passend zu deinem Alter am Reiseziel: von 0 bis 12 bunt mit
+  „Willkommen zurück in deiner Kindheit!“, von 13 bis 21 in Blautönen mit
+  „Willkommen zurück in deiner Jugend!“, sonst in hellen Tönen mit
+  „Willkommen zurück!“. Jeder Buchstabe hüpft dabei für sich auf und ab.
+  Nach fünf Sekunden verschwindet der Gruß von selbst.
+
+- **Zielzeit: heute, als du 16 warst** (2026-12-22, PR #487):
+  Die Zeitmaschine stellt sich jetzt jeden Tag von selbst auf das Datum von
+  heute in dem Jahr, in dem du 16 warst, statt auf deinen Geburtstag. Stube,
+  Musik und Ankunft richten sich danach. Du kannst weiter jedes andere Datum
+  wählen; es gilt dann bis zum Ende des Tages.
+
 - **Wind in der Stube** (2026-12-22, PR #485):
   Die Stube ist kein Standbild mehr: Das Fenster ist jetzt gekippt, und der
   Wind bauscht die Spitzengardinen, bewegt Vorhänge, Pflanzen und den

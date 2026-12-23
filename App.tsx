@@ -29,11 +29,14 @@ import { MusicMini } from './components/MusicMini';
 import { openMusicDock } from './components/MusicDock';
 import { YearWelcome } from './components/YearWelcome';
 import { ArrivalShow } from './components/ArrivalShow';
+import { YouthGreeting } from './components/YouthGreeting';
+import { lifeStage, type LifeStage } from './lib/lifeStage';
+import { setStubeTime } from './lib/stubeStyle';
 import { TimeWarp } from './components/TimeWarp';
 import { startThaw } from './lib/thaw';
 import { setRoomEra } from './lib/roomEra';
 import { useChildhoodMusic } from './lib/childhoodMusic';
-import { destinationOf, isTravelDate, moveToDecade, musicDecadeOf, yearOf } from './lib/travelDate';
+import { destinationOf, isTravelDate, moveToDecade, musicDecadeOf, sweetSixteenOf, yearOf } from './lib/travelDate';
 import { announceWelcomeBack, announceYear } from './lib/robotVoice';
 import { playRewind } from './lib/clockSounds';
 import { JourneyBar } from './components/JourneyBar';
@@ -108,7 +111,7 @@ const App: React.FC = () => {
   } = session;
 
   // Where the time machine goes (lib/travelDate.ts): the date picked on the
-  // time circuits, else the birthday, else 30.12.1989. Its decade furnishes
+  // time circuits, else today when you were 16, else 30.12.1989. Its decade furnishes
   // the Stube and picks the music.
   const destinationDate = destinationOf(travelDate, user.birthDate);
   // "Music of my childhood" (lib/childhoodMusic.ts) keeps the music in the
@@ -156,6 +159,8 @@ const App: React.FC = () => {
   const spotify = useSpotifyBackground(currentAudioDecade, !showSplash && greetingDone, childhoodMusic ? birthYear : travelYear - 12, decadeOverXmas);
   const [travel, setTravel] = useState(0);
   const [arrivalShow, setArrivalShow] = useState(false);
+  // The greeting for the age you were then, due as soon as the Stube is in view.
+  const [youthGreeting, setYouthGreeting] = useState<LifeStage | null>(null);
   // The start's show already began in the welcome screen's light.
   const launchedShowRef = useRef(false);
   const muted = useMuted();
@@ -186,6 +191,8 @@ const App: React.FC = () => {
   // (true, or a question id to start with) and the life line.
   // The interview: closed, at the next question, or on its overview.
   const [interviewOpen, setInterviewOpen] = useState<false | 'next' | 'overview'>(false);
+  // Does the train ride cover the Stube fully (not while it fades in or out)?
+  const [trainCovers, setTrainCovers] = useState(false);
   // Just through name and birthday: closing the interview opens the room.
   const freshArrivalRef = useRef(false);
   const [lifeQuiz, setLifeQuiz] = useState<string | true | null>(null);
@@ -689,6 +696,11 @@ const App: React.FC = () => {
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [destinationDate, verified]);
+  // Room and colours of the Stube follow the destination, but only once its
+  // journey has begun (dateSeenRef), so they change behind the time machine.
+  useEffect(() => {
+    if (verified && dateSeenRef.current === destinationDate) setStubeTime(destinationDate, user.birthDate);
+  }, [destinationDate, user.birthDate, verified, showSplash, warping, travel]);
   // A building block of "Wie war's damals?" is a destination: the time machine
   // goes there right away (no settling time like typing a date), on the
   // birthday's day of that year. False if it is already there.
@@ -714,6 +726,8 @@ const App: React.FC = () => {
     // The show of a new destination speaks itself at its lock-in.
     if (showSpeaksRef.current && !atStart) return;
     if (!atStart && !travelYear) return;
+    // Without motion there is no show whose end brings the greeting.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setYouthGreeting(lifeStage(destinationDate, user.birthDate));
     // The start gets its show (components/ArrivalShow), which speaks at its
     // lock-in; without motion, the voice alone.
     if (atStart && birthYear && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -786,8 +800,8 @@ const App: React.FC = () => {
     setInterviewOpen('next');
   };
   const closeInterview = () => {
-    playSFX('click');
     setInterviewOpen(false);
+    setTrainCovers(false);
     refreshInterviewDone();
     if (freshArrivalRef.current) {
       freshArrivalRef.current = false;
@@ -963,8 +977,10 @@ const App: React.FC = () => {
   // Gegenwart and Radio in the bar light up while their area of the Stube is open.
   const albumTabShown: AlbumTab = albumTab !== 'home' ? albumTab : stubeArea === 'calendar' ? 'today' : stubeArea === 'radio' ? 'radio' : 'home';
   // On the Stube the music shows above the bar once a song is loaded (Marco, 2026-12-21).
-  const musicAboveTabs = albumHome && !interviewOpen;
-  const menuInTicker = !album && warm && verified && !showSplash && phase === 'intro' && !interviewOpen;
+  // During the slow dissolve the Stube keeps its bars, so nothing pops.
+  const onTrain = interviewOpen && trainCovers;
+  const musicAboveTabs = albumHome && !onTrain;
+  const menuInTicker = !album && warm && verified && !showSplash && phase === 'intro' && !onTrain;
 
   return (
     <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${albumHome ? (spotify.isPlaying || spotify.songTitle ? 'pt-4 pb-48' : 'pt-4 pb-36') : warm ? 'pt-16 pb-24' : 'pb-16'} ${menuInTicker || albumHome ? 'rm-no-handle' : ''}`}>
@@ -977,7 +993,7 @@ const App: React.FC = () => {
           language can be set before the first note. */}
       {/* While the panel is open the handle stays, docked to its edge, and
           closes it again with one tap (Marco, 2026-12-08). */}
-      {!isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && !interviewOpen) && (
+      {!isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && !onTrain) && (
         <ControlHandle open={isSettingsOpen} hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} onClose={closeSettingsWithSfx} />
       )}
       {warm && !albumHome && !showSplash && verified && <WarmTopBar phase={phase} onAdvent={openAdvent} />}
@@ -1039,11 +1055,18 @@ const App: React.FC = () => {
           }}
           // After the show the Stube is frozen for a moment and thaws (lib/thaw).
           onFade={startThaw}
-          onDone={() => { showSpeaksRef.current = false; setArrivalShow(false); }}
+          onDone={() => {
+            showSpeaksRef.current = false;
+            setArrivalShow(false);
+            setYouthGreeting(lifeStage(destinationDate, user.birthDate));
+          }}
           memories={memories}
           onMusic={handleFanfare}
           musicPlaying={spotify.isPlaying || !greetingDone}
         />
+      )}
+      {youthGreeting && verified && !showSplash && !arrivalShow && !warping && !interviewOpen && phase === 'intro' && (
+        <YouthGreeting stage={youthGreeting} onDone={() => setYouthGreeting(null)} />
       )}
       {toast && (
         <div className="rm-fixed fixed top-16 left-1/2 -translate-x-1/2 z-[95] bg-retro-ink text-white px-5 py-2 font-bold text-sm shadow-lg animate-fadeIn">
@@ -1192,8 +1215,14 @@ const App: React.FC = () => {
       )}
 
       {(!verified || interviewOpen) && (
-        <Suspense fallback={<div className="rm-night-room fixed inset-0 z-[700]" />}>
+        <Suspense fallback={verified && !freshArrivalRef.current ? null : <div className="rm-night-room fixed inset-0 z-[700]" />}>
           <Interview
+            boarding={verified && !freshArrivalRef.current}
+            onCovering={(covers) => {
+              setTrainCovers(covers);
+              // Boarded from the photo album: put it away unseen, so getting off leads into the room.
+              if (covers) closeStubeArea();
+            }}
             key={verified ? 'in' : 'gate'}
             profile={user}
             onProfile={(patch) => setUser((prev) => ({ ...prev, ...patch }))}
@@ -1309,7 +1338,9 @@ const App: React.FC = () => {
                 onChange: (d) => { playSFX('click'); setTravelDate(d); },
                 onReset: () => { playSFX('click'); setTravelDate(null); },
                 childhoodDecade: focusDecade,
-                resetLabel: isTravelDate(user.birthDate)
+                resetLabel: sweetSixteenOf(user.birthDate)
+                  ? tr('Back to today when you were 16', 'Zurück zu heute, als du 16 warst')
+                  : isTravelDate(user.birthDate)
                   ? tr('Back to your birthday', 'Zurück zu deinem Geburtstag')
                   : tr('Back to 30 Dec 1989', 'Zurück zum 30.12.1989'),
               }}
@@ -1398,7 +1429,7 @@ const App: React.FC = () => {
             />
           )}
           </div>
-          {albumHome && !interviewOpen && (
+          {albumHome && !onTrain && (
             <AlbumTabBar
               active={albumTabShown}
               todayLeft={todayLeft}

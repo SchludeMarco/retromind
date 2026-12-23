@@ -115,8 +115,10 @@ export interface SessionState {
   clickedBuzzwords: string[];
   /** Legacy: the decade picked in the settings before the travel date existed (read once, then null). */
   manualDecade: string | null;
-  /** "YYYY-MM-DD" the time machine travels to; null = the birthday (else 30.12.1989), see lib/travelDate.ts. */
+  /** "YYYY-MM-DD" the time machine travels to; null = today when you were 16, see lib/travelDate.ts. */
   travelDate?: string | null;
+  /** "YYYY-MM-DD" the travel date was picked on; it only holds for that day. */
+  travelDatePickedOn?: string | null;
   fontScale: number;
   updatedAt: number;
 }
