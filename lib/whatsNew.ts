@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Aufgeräumte Ladeanzeige beim Start': {
+    title: 'Tidier loading display at the start',
+    text: 'Below the start button you now only see RetroMind. The Gaming edition and Back to the Future are gone from the display, because they load only when you open them.',
+  },
   'Ein Motor brummt in der Stube': {
     title: 'An engine hums in the living room',
     text: 'An engine now idles quietly in the living room. While music plays it steps back even further, and it is silent during TV, news and announcements. “Engine on / Engine off” below the room switches it off with one tap, and your device remembers the choice.',

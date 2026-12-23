@@ -287,3 +287,6 @@ gebaut oder ausgeliefert.
   Holztür, Lampenlicht und „Endstation – Willkommen zurück in der Stube“
   (samt Stilen), entfernt am 2026-12-23, ersetzt durch eine langsame
   Überblendung (Marco: „Die bisherige Animation fliegt raus“).
+- `PreloadStatus-gaming-und-future.tsx.txt`: die Lade-Tafel des Startbildschirms
+  mit den Zeilen „RetroMind Gaming“ und „Back to the Future“, entfernt am
+  2026-12-23, weil beide nicht mehr vorab geladen werden.

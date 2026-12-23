@@ -1097,7 +1097,7 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   30 Sekunden lang gar nicht voran (Verbindung weg), gibt er den Start
   trotzdem frei. Alles andere lädt erst beim Öffnen: die Teile der Zeitreise
   (Quiz, Kochbuch, What's New …) beim Antippen, RetroMind Gaming und Back to
-  the Future während des Zeitsprungs dorthin (in der Tafel „bei Tipp“). Die
+  the Future während des Zeitsprungs dorthin; in der Tafel steht darum nur RetroMind. Die
   Stube lädt nur das Foto der aktuellen Tageszeit. Neue große Fotos macht
   [`scripts/shrink-photos.py`](scripts/shrink-photos.py) kleiner.
   Sind die Töne da, kommen ein kurzer Hinweis und ein „Bling“

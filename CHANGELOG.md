@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Aufgeräumte Ladeanzeige beim Start** (2026-12-23, PR #503):
+  Unter dem Start-Knopf steht jetzt nur noch RetroMind. Die Gaming-Edition und
+  Back to the Future sind aus der Anzeige verschwunden, denn sie laden erst,
+  wenn du sie öffnest.
+
 - **Ein Motor brummt in der Stube** (2026-12-23, PR #502):
   In der Stube läuft jetzt leise ein Motor im Leerlauf mit. Spielt Musik,
   tritt er noch weiter in den Hintergrund, und bei Fernsehen, Nachrichten und

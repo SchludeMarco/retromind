@@ -6,22 +6,20 @@ import { playPreloadAllDone, playPreloadBling } from '../lib/preloadSounds';
 
 // How far the preloading is (lib/preload.ts), shown when the app starts
 // (Marco, 2026-12-20: "eine Anzeige des preload status beim Start der app").
-// On the start button's screen: one row per app with a bar. On the welcome
+// On the start button's screen: RetroMind with a bar (Gaming and Back
+// to the Future load only when opened, so they are not listed). On the welcome
 // screen after it, while something is still loading: one small line.
 
 const NAMES: Record<PreloadGroupId, string> = {
   retromind: 'RetroMind',
-  gaming: 'RetroMind Gaming',
-  future: 'Back to the Future',
 };
-const ORDER: PreloadGroupId[] = ['retromind', 'gaming', 'future'];
+const ORDER: PreloadGroupId[] = ['retromind'];
 
 const percent = (g: PreloadGroup) =>
   g.state === 'done' ? 100 : g.total > 0 ? Math.min(99, Math.floor((g.done / g.total) * 100)) : 0;
 
 function label(g: PreloadGroup): string {
   if (g.state === 'done') return '✓';
-  if (g.state === 'skipped') return tr('on tap', 'bei Tipp');
   if (g.state === 'waiting') return tr('next', 'gleich');
   return g.total > 0 ? `${percent(g)} %` : '…';
 }
@@ -98,7 +96,7 @@ export const PreloadNoteSlot: React.FC = () => <div ref={setNoteSlot} className=
  */
 export const PreloadToast: React.FC = () => {
   const p = usePreload();
-  const seen = React.useRef<Record<PreloadGroupId, boolean>>({ retromind: false, gaming: false, future: false });
+  const seen = React.useRef<Record<PreloadGroupId, boolean>>({ retromind: false });
   const allDone = React.useRef(false);
   const [queue, setQueue] = React.useState<PreloadGroupId[]>([]);
   const [leaving, setLeaving] = React.useState(false);
@@ -111,8 +109,7 @@ export const PreloadToast: React.FC = () => {
       // A "bling" per finished part (Marco, 2026-12-22).
       playPreloadBling();
     }
-    // Once all three are through (one left out counts too), the bigger
-    // confirmation follows.
+    // Once everything is through, the bigger confirmation follows.
     if (!p.started) return;
     if (preloadFinished(p) && !allDone.current) {
       allDone.current = true;

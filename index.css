@@ -1951,7 +1951,7 @@ html[data-theme="nachtschicht"] .splash-start:active {
 }
 .rm-preload-title { margin: 0 0 2px; color: #c9ab78; font-size: 12px; text-align: center; }
 .rm-preload.is-done .rm-preload-title { color: #ffc46b; }
-.rm-preload-row { display: grid; grid-template-columns: 11.5em 1fr 3em; align-items: center; gap: 8px; }
+.rm-preload-row { display: grid; grid-template-columns: auto 1fr 3em; align-items: center; gap: 8px; }
 .rm-preload-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rm-preload-bar { position: relative; height: 6px; border-radius: 3px; background: #5a4630; overflow: hidden; }
 .rm-preload-bar > span {
@@ -1959,9 +1959,8 @@ html[data-theme="nachtschicht"] .splash-start:active {
   background: linear-gradient(90deg, #bf4b28, #e8a838); transition: transform 0.35s ease-out;
 }
 .rm-preload-row.is-done .rm-preload-bar > span { background: #e8a838; }
-.rm-preload-row.is-waiting, .rm-preload-row.is-skipped { opacity: 0.55; }
+.rm-preload-row.is-waiting { opacity: 0.55; }
 .rm-preload-value { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.rm-preload-row.is-skipped { grid-template-columns: 11.5em 1fr auto; }
 .rm-preload-row.is-done .rm-preload-value { color: #ffc46b; }
 /* The one line on the welcome screen while something still loads. */
 .rm-preload-line {
