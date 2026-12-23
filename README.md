@@ -1072,37 +1072,29 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
 
 ### Für alle Module
 
-- **Vorladen beim Start mit Anzeige** ([`lib/preload.ts`](lib/preload.ts),
-  [`components/PreloadStatus.tsx`](components/PreloadStatus.tsx),
-  `preloadPlan` in [`vite.config.ts`](vite.config.ts)) – Während der
-  Start-Knopf (🔑) und der Willkommensbildschirm zu sehen sind, holt RetroMind
-  alles, was später gebraucht wird, leise in den Browser-Cache: zuerst die
-  Start-Töne (Motor, Jingle, Flüstern, Power-up – schon fertig dekodiert),
-  dann die Teile der Zeitreise, die erst später laden (Quiz, Kochbuch, What's
-  New …), Schriften, Bilder und Töne, danach RetroMind Gaming und zuletzt
-  Back to the Future (über dessen `/preload.html` in einem unsichtbaren
-  Rahmen, Repo retromind-back-to-the-future). Immer nur ein bis zwei Dateien
-  gleichzeitig, mit kurzer Pause dazwischen, damit das Handy nicht alles auf
-  einmal stemmen muss. Unter dem Start-Knopf zeigt eine Tafel je App einen
-  Balken mit Prozent bzw. ✓; danach steht auf dem Willkommensbildschirm eine
-  kleine Zeile, solange noch etwas lädt. Der Start-Knopf ist
-  grau und nicht drückbar („Lädt noch …“), bis alle drei Teile geladen sind;
-  nur wenn das Laden 30 Sekunden lang gar nicht vorankommt (Verbindung weg),
-  gibt er den Start trotzdem frei. Pausiert,
-  solange die App im Hintergrund ist und während der großen Animationen
-  (Sog in die Uhr, Zeitsprung nach Gaming oder Back to the Future). Mit
-  Datensparmodus oder sehr langsamer Verbindung laden nur die Start-Töne.
-  Die Liste der Dateien schreibt der Build in die Seite; `/assets/` (Namen
-  mit Prüfsumme) liefert Vercel mit langem Cache aus, so kostet das Vorladen
-  ab dem zweiten Start kaum noch Daten.
-  Ist ein Teil fertig vorgeladen, ploppt überall in der App kurz unten ein
-  kleiner Hinweis auf („✓ RetroMind Gaming ist bereit – läuft jetzt
-  flüssig“), damit man weiß, dass es jetzt losgehen kann. Auf dem
-  Startbildschirm steht er zwischen Start-Knopf und Ladeanzeige.
-  Dazu kommt je fertigem Teil ein kurzes „Bling“ und, wenn alle drei durch
-  sind, ein größerer Bestätigungston (beide im Browser erzeugt,
-  [`lib/preloadSounds.ts`](lib/preloadSounds.ts)); still bei
+- **Schlanker Start mit Anzeige** ([`lib/preload.ts`](lib/preload.ts),
+  [`components/PreloadStatus.tsx`](components/PreloadStatus.tsx)) – Logo und
+  Slogan stehen schon fertig in der Seite ([`index.html`](index.html)) und
+  sind da, bevor die App geladen ist. Während der Start-Knopf (🔑) zu sehen
+  ist, lädt RetroMind nur die Start-Töne (Motor, Jingle, Flüstern) und
+  dekodiert sie; so lange ist der Knopf grau („Lädt noch …“). Kommt das Laden
+  30 Sekunden lang gar nicht voran (Verbindung weg), gibt er den Start
+  trotzdem frei. Alles andere lädt erst beim Öffnen: die Teile der Zeitreise
+  (Quiz, Kochbuch, What's New …) beim Antippen, RetroMind Gaming und Back to
+  the Future während des Zeitsprungs dorthin (in der Tafel „bei Tipp“). Die
+  Stube lädt nur das Foto der aktuellen Tageszeit. Neue große Fotos macht
+  [`scripts/shrink-photos.py`](scripts/shrink-photos.py) kleiner.
+  Sind die Töne da, kommen ein kurzer Hinweis und ein „Bling“
+  ([`lib/preloadSounds.ts`](lib/preloadSounds.ts)); still bei
   ausgeschaltetem Ton und vor dem ersten Tippen.
+
+- **Power-Modus** ([`lib/powerMode.ts`](lib/powerMode.ts),
+  [`lib/lean.css`](lib/lean.css)) – Schalter in den Einstellungen beider
+  Apps, von Haus aus aus: Dann laufen nur Animationen, die der Grafikchip
+  nebenbei schafft (schieben, drehen, blenden), und Rauch, Funken, Feuerwerk
+  und der Wind in der Stube werden gröber gezeichnet. An: alle Effekte in
+  voller Pracht, und die Stube lädt die Fotos aller Tageszeiten vor. Gilt je
+  Gerät und wandert nicht über das Google-Konto mit.
 
 - **Benachrichtigungen an/aus** ([`lib/push.ts`](lib/push.ts),
   [`api/_push.js`](api/_push.js)) – in den Einstellungen beider Apps der

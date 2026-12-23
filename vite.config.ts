@@ -1,7 +1,6 @@
 import path from 'path';
-import { existsSync, readdirSync } from 'fs';
+import { readFileSync } from 'fs';
 import { defineConfig, type Plugin } from 'vite';
-import type { OutputChunk } from 'rollup';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { execSync } from 'child_process';
@@ -66,90 +65,13 @@ function preloadStart(): Plugin {
   };
 }
 
-// The preload plan (Marco, 2026-12-20: "ein preload bei RetroMind und den
-// damit verbundenen Apps … da mein Handy sonst wirklich schnell überfordert
-// ist"). lib/preload.ts fetches, while the start screen is up, every file the
-// Zeitreise may need later (its lazy parts, fonts, pictures, sounds) and
-// everything the Gaming layer needs, one or two at a time, so opening a part
-// or the Gaming layer later comes from the cache instead of loading many files
-// at once. The list is written into the page as JSON: file names change with
-// every build, so it can't live in a file of its own name.
-const PUBLIC_DIR = path.resolve(__dirname, 'public');
-
-/** Files under public/<dir> (recursively) whose name passes `keep`. */
-function publicFiles(dir: string, keep: (name: string) => boolean): string[] {
-  const root = path.join(PUBLIC_DIR, dir);
-  if (!existsSync(root)) return [];
-  const out: string[] = [];
-  for (const entry of readdirSync(root, { withFileTypes: true })) {
-    const rel = dir ? `${dir}/${entry.name}` : entry.name;
-    if (entry.isDirectory()) out.push(...publicFiles(rel, keep));
-    else if (keep(rel)) out.push(`/${rel}`);
-  }
-  return out.sort();
-}
-
-function preloadPlan(): Plugin {
-  return {
-    name: 'retromind-preload-plan',
-    apply: 'build',
-    transformIndexHtml: {
-      order: 'post',
-      handler(_html, ctx) {
-        const bundle = ctx.bundle;
-        // Only the Zeitreise's page (/index.html) carries the plan.
-        if (!bundle || !ctx.chunk || ctx.path !== '/index.html') return;
-        /** Every file a page can reach: its scripts (also those loaded later), styles and assets. */
-        const reach = (entry: OutputChunk) => {
-          const files = new Set<string>();
-          const seen = new Set<string>();
-          const visit = (name: string) => {
-            if (seen.has(name)) return;
-            seen.add(name);
-            const chunk = bundle[name];
-            if (!chunk || chunk.type !== 'chunk') return;
-            files.add(chunk.fileName);
-            chunk.viteMetadata?.importedCss.forEach((f) => files.add(f));
-            chunk.viteMetadata?.importedAssets.forEach((f) => files.add(f));
-            chunk.imports.forEach(visit);
-            chunk.dynamicImports.forEach(visit);
-          };
-          visit(entry.fileName);
-          // Browsers that run RetroMind all take woff2; the .woff copies are only a fallback.
-          return [...files].filter((f) => !f.endsWith('.woff') && !f.endsWith('.map'));
-        };
-        const order = (f: string) => (f.endsWith('.js') ? 0 : f.endsWith('.css') ? 1 : 2);
-        const sorted = (files: string[]) => files.sort((a, b) => order(a) - order(b) || a.localeCompare(b)).map((f) => `/${f}`);
-        const main = reach(ctx.chunk);
-        const gamingEntry = Object.values(bundle).find(
-          (c): c is OutputChunk => c.type === 'chunk' && c.isEntry && /[\\/]gaming[\\/]index\.html$/.test(c.facadeModuleId || '')
-        );
-        const inMain = new Set(main);
-        const gaming = gamingEntry ? reach(gamingEntry).filter((f) => !inMain.has(f)) : [];
-        const plan = {
-          retromind: [
-            ...sorted(main),
-            ...publicFiles('', (f) => /^[\w-]+\.webp$/.test(f)),
-            ...publicFiles('audio/train', (f) => f.endsWith('.mp3')),
-            ...publicFiles('audio/voice', (f) => f.endsWith('.mp3')),
-          ],
-          gaming: [
-            ...sorted(gaming),
-            // Its pictures and the hall's sound; of the guide only the small previews.
-            ...publicFiles('gaming', (f) => /\.(webp|mp3|wav)$/.test(f) && (!f.startsWith('gaming/guide/') || f.endsWith('-thumb.webp'))),
-          ],
-        };
-        return [
-          {
-            tag: 'script',
-            attrs: { type: 'application/json', id: 'rm-preload-plan' },
-            children: JSON.stringify(plan).replace(/</g, '\\u003c'),
-            injectTo: 'body',
-          },
-        ];
-      },
-    },
-  };
+// The newest What's New entry, so the start can light its dot without loading
+// the whole changelog and its translations (lib/newsSeen.ts).
+function newestNews(): string {
+  const changelog = readFileSync(path.resolve(__dirname, 'CHANGELOG.md'), 'utf8');
+  const titles = [...changelog.matchAll(/^- \*\*([\s\S]+?)\*\*/gm)].map((m) => m[1].replace(/\s+/g, ' ').trim());
+  // Entries that only concern the repository are hidden in the app (lib/whatsNew.ts).
+  return titles.find((t) => !/^(Dokumentation|Entwicklung)\b/.test(t)) ?? '';
 }
 
 // The Gemini API key is NOT exposed to the client anymore — all AI calls go
@@ -160,7 +82,7 @@ export default defineConfig({
     port: 3000,
     host: '0.0.0.0',
   },
-  plugins: [react(), tailwindcss(), preloadStart(), preloadPlan()],
+  plugins: [react(), tailwindcss(), preloadStart()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),
@@ -180,5 +102,6 @@ export default defineConfig({
   },
   define: {
     __APP_VERSION__: JSON.stringify(buildVersion()),
+    __NEWEST_NEWS__: JSON.stringify(newestNews()),
   },
 });

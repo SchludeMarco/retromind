@@ -6,6 +6,7 @@ import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../
 import { useWindowWeather } from '../lib/weather';
 import { setStubeRoom, stubeRoomKind, useStubeRoom, type StubeRoomId, type StubeRoomKind } from '../lib/stubeRoom';
 import { stubeTints, useStubeTime, type StubeTints } from '../lib/stubeStyle';
+import { usePowerMode } from '../lib/powerMode';
 import { StubeWind, deepVar, roomWidth, type WindRoom } from './StubeWind';
 import { useStubePan } from './useStubePan';
 import './stubeHub.css';
@@ -395,6 +396,7 @@ export const StubeHub: React.FC<{
   const light = useDaylight();
   const roomId = useStubeRoom();
   const room = ROOMS[roomId];
+  const power = usePowerMode();
   const SHOT_SRC = room.src;
   const tints = stubeTints(useStubeTime());
   const weather = useWindowWeather();
@@ -457,8 +459,11 @@ export const StubeHub: React.FC<{
   const lit = weight('evening') + weight('night');
   const sunny = weight('day') + weight('morning');
 
-  // The other photos come once the room is there, for the next hours.
+  // Only the photos of the current light are loaded; another one comes when
+  // the hour or a tap on the lamp asks for it (each takes 6-12 MB of memory).
+  // In the power mode the others are fetched ahead.
   useEffect(() => {
+    if (!power) return;
     const t = window.setTimeout(() => {
       (Object.keys(SHOT_SRC) as RoomShot[]).forEach((s) => {
         const img = new Image();
@@ -467,7 +472,7 @@ export const StubeHub: React.FC<{
       });
     }, 4000);
     return () => window.clearTimeout(t);
-  }, [SHOT_SRC]);
+  }, [SHOT_SRC, power]);
 
   // The phone's back button leads back into the room: an area is one step
   // in the history (pushed when it opens, like the Back to the Future layer).
@@ -547,7 +552,7 @@ export const StubeHub: React.FC<{
           ))}
           </div>
           {/* Wind from the tilted window, its strength changing at random. */}
-          <StubeWind key={roomId} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />
+          <StubeWind key={`${roomId}-${power}`} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />
           {/* Wallpaper, curtains and armchairs in the colours of the time,
               paler by lamplight and at night. */}
           {(Object.keys(room.tints) as (keyof StubeTints)[]).map((k) =>

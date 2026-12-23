@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Modal } from './Modal';
-import { WHATS_NEW, markNewsSeen } from '../lib/whatsNew';
+import { WHATS_NEW } from '../lib/whatsNew';
+import { markNewsSeen } from '../lib/newsSeen';
 import { tr } from '../lib/i18n';
 
 const FIRST_BATCH = 8;

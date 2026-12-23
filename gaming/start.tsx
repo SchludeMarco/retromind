@@ -13,6 +13,8 @@ import '@fontsource/plus-jakarta-sans/latin-700.css';
 import './gaming.css';
 // The color tint from blue to orange, shared with the Zeitreise (settings).
 import '../lib/colorTint';
+// Lean effects unless the power mode is on (settings).
+import '../lib/powerMode';
 import { countAppStart } from '../lib/usage';
 import { sayReady } from './lib/embedded';
 

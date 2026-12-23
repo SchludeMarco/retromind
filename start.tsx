@@ -29,6 +29,8 @@ import './index.css';
 import './lib/theme';
 // And the color tint from blue to orange (settings).
 import './lib/colorTint';
+// Lean effects unless the power mode is on (settings).
+import './lib/powerMode';
 import { countAppStart } from './lib/usage';
 import { startPreload } from './lib/preload';
 import { PreloadToast } from './components/PreloadStatus';
@@ -115,9 +117,8 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   else window.addEventListener('load', register);
 }
 
-// Fetches what RetroMind, Gaming and Back to the Future need later, a file or
-// two at a time, while the start screen is up (lib/preload.ts); it begins
-// once the first screen has been drawn, so it doesn't compete with it.
+// Fetches the start's sounds while the start screen is up (lib/preload.ts);
+// it begins once the first screen has been drawn, so it doesn't compete with it.
 const beginPreload = () => window.setTimeout(startPreload, 300);
 if (document.readyState === 'complete') beginPreload();
 else window.addEventListener('load', beginPreload, { once: true });

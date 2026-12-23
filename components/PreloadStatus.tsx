@@ -21,7 +21,7 @@ const percent = (g: PreloadGroup) =>
 
 function label(g: PreloadGroup): string {
   if (g.state === 'done') return '✓';
-  if (g.state === 'skipped') return tr('later', 'später');
+  if (g.state === 'skipped') return tr('on tap', 'bei Tipp');
   if (g.state === 'waiting') return tr('next', 'gleich');
   return g.total > 0 ? `${percent(g)} %` : '…';
 }
@@ -35,7 +35,7 @@ export const PreloadStatus: React.FC = () => {
       <p className="rm-preload-title">
         {finished
           ? tr('All set – smooth ride ahead', 'Alles bereit – gute Fahrt')
-          : tr('Preloading for a smooth ride …', 'Wird vorgeladen für eine ruhige Fahrt …')}
+          : tr('Warming up the engine …', 'Der Motor wird vorgewärmt …')}
       </p>
       {ORDER.map((id) => {
         const g = p.groups[id];

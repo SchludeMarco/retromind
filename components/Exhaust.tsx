@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { isPowerMode } from '../lib/powerMode';
 
 // The start screen idles like a real engine (Marco, 2026-12-22: "sollte alles
 // vibrieren wie bei einem richtigen Motor. Gerne auch ein Auspuff aus dem auch
@@ -15,8 +16,11 @@ const BANGS = [60, 330] as const;
 const BANG_MS = 170;
 // The smoke is soft anyway: a small canvas and 30 pictures a second are
 // plenty, and the phone is busy preloading meanwhile.
-const SCALE = 0.5;
-const FRAME_MS = 32;
+const FULL_SCALE = 0.5;
+const FULL_FRAME_MS = 32;
+// Without the power mode still coarser and calmer.
+const LEAN_SCALE = 0.3;
+const LEAN_FRAME_MS = 50;
 
 interface Puff { x: number; y: number; vx: number; vy: number; r: number; grow: number; age: number; life: number; alpha: number; spin: number }
 
@@ -52,6 +56,8 @@ export const ExhaustSmoke: React.FC<{ blast?: boolean }> = ({ blast = false }) =
     const canvas = ref.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
+    const SCALE = isPowerMode() ? FULL_SCALE : LEAN_SCALE;
+    const FRAME_MS = isPowerMode() ? FULL_FRAME_MS : LEAN_FRAME_MS;
     let w = 0;
     let h = 0;
     const fit = () => {

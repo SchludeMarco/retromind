@@ -1,0 +1,20 @@
+/* Power mode off (lib/powerMode.ts): what moves only moves, turns and fades,
+   which the graphics chip does on the side. Glows that breathe by shadow or
+   filter would be redrawn by the processor on every frame: they stand still. */
+html.rm-lean *, html.rm-lean *::before, html.rm-lean *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.rm-lean .crt-overlay { mix-blend-mode: normal; animation: none !important; }
+html.rm-lean .crt-glass, html.rm-lean .crt-glass::after { animation: none; }
+html.rm-lean :is(
+  .retro-photo-live, .splash-start-tilt, .rm-go-button, .rm-phase-nav .rm-next, .rm-cta-breathe,
+  .advent-door-front, .rm-splash-spotify, .rm-nextstep.is-due, .rm-riddle.is-open, .rm-habit.is-open,
+  .rm-poll.is-open, .rm-advent-tree, .rm-stube-tv, .rm-stube-lampglow, .rm-stube-lava,
+  .music-dock-knob.playing, .rm-gaming-corner img
+) { animation: none; }
+html.rm-lean .rm-go-brand .rm-tm-title { animation-name: rmLeanPulse; }
+html.rm-lean :is(.rm-go-brand .rm-tm-sub, .rm-go-button .rm-flux-label) { animation-name: rmLeanPulse; }
+@keyframes rmLeanPulse { 50% { transform: scale(1.05); } }
+/* Fewer specks of dust in the air. */
+html.rm-lean .rm-ambient span:nth-child(2n) { display: none; }
