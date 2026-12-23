@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Schilder in der Stube lassen sich antippen** (2026-12-23, PR #505):
+  Bisher passierte nichts, wenn du auf die Schrift neben oder unter einem
+  Gegenstand getippt hast, zum Beispiel auf „Damals & heute“ neben dem
+  Bücherregal. Jetzt öffnet auch das Schild den Bereich. Und „Damals & heute“
+  und „Helden deiner Jugend“ zeigen sofort ihren Inhalt, statt dass du erst
+  weit nach unten scrollen musst.
+
 - **Die Stube leuchtet, mit Neon und Partylicht** (2026-12-23, PR #504):
   In allen Zimmern leuchtet und bewegt sich jetzt richtig was. Fernseher und
   Computer laufen: mit Fahrt in den Sonnenuntergang, Testbild, Farbwirbeln,

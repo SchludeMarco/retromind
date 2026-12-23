@@ -66,6 +66,7 @@ import {
   BuzzwordModal,
 } from './phases';
 import { Sparte, sparteLabel } from './phases/ExplorationPhase';
+import { bringIntoView } from './lib/bringIntoView';
 import { useRetroSession } from './hooks/useRetroSession';
 import { useAudioPlayer } from './hooks/useAudioPlayer';
 import { useSpotifyBackground } from './hooks/useSpotifyBackground';
@@ -296,6 +297,23 @@ const App: React.FC = () => {
     setResumeTarget(null);
     goTo(p);
   };
+
+  // The bookshelf and the pinboard in the Stube: right to their Sparte, which
+  // starts far down the Explore page (Marco, 2026-12-23: "passiert irgendwie
+  // gar nichts").
+  const toSparte = useRef(false);
+  const openSparte = (s: Sparte) => {
+    setResumeTarget(null);
+    setExploreSparte(s);
+    playSFX('click');
+    toSparte.current = true;
+    setPhase('exploration');
+  };
+  useEffect(() => {
+    if (phase !== 'exploration' || !toSparte.current) return;
+    toSparte.current = false;
+    return bringIntoView('rm-sparte');
+  }, [phase]);
 
   // The tree at the top right (components/AdventCorner): straight into the
   // advent calendar in Explore, from wherever you are.
@@ -1341,7 +1359,7 @@ const App: React.FC = () => {
               onSelectGalleryItem={selectGalleryItem}
               diaryWritten={diaryEntry.trim().length > 0}
               onOpenStage={openStage}
-              onOpenSparte={(s) => { setExploreSparte(s); openStage('exploration'); }}
+              onOpenSparte={openSparte}
               userName={user.name}
               birthYear={birthYear}
               memories={memories}

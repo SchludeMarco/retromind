@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Schilder in der Stube lassen sich antippen': {
+    title: 'The labels in the living room can be tapped',
+    text: 'Until now nothing happened when you tapped the text beside or below a thing, for example “Then & Now” next to the bookshelf. Now the label opens the area as well. And “Then & Now” and “Heroes of your youth” show their content right away instead of making you scroll far down first.',
+  },
   'Die Stube leuchtet, mit Neon und Partylicht': {
     title: 'The room glows, with neon and party lights',
     text: 'Now things really glow and move in every room. The TV and the computer are running, with a drive into the sunset, a test card, swirling colors, a little space game and a maze, and their light colors the wall behind them. Colorful fairy lights chase along the wall, posters wear neon frames, the speakers of the radio pulse, with an equalizer in between. The little station house is lit, the signal blinks, and in the 90s room the glow stars twinkle. Every era has its own bold colors, and everything shines brightest at night. New below the room is the “Party” button: it gets darker, colored spotlights wander through the room, and a disco ball throws its dots.',
