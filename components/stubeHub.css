@@ -18,6 +18,14 @@
   container-type: inline-size;
   --rm-look-x: 0;
   --rm-look-y: 0;
+  /* Swiping sideways looks around, up and down still scrolls the page. */
+  touch-action: pan-y pinch-zoom;
+}
+/* A room with depth (StubeWind draws it): near and far move by themselves, and
+   what lies over the photo moves with its spot (--rm-deep, from deepVar). */
+.rm-stube-room[data-deep] > .rm-stube-scene, .rm-stube-room[data-deep] > .rm-stube-hits { transform: none; transition: none; }
+.rm-stube-room[data-deep] .rm-deep {
+  translate: calc(var(--rm-look-x) * var(--rm-deep) * 1cqi) calc(var(--rm-look-y) * var(--rm-deep) * 1cqi);
 }
 /* Everything that is the picture moves together: a slow breath, and the look around. */
 .rm-stube-scene {

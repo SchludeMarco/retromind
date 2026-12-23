@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Stube bekommt Tiefe** (2026-12-23, PR #490):
+  Neigst du das Handy, wischst du seitlich über das Bild oder bewegst du die
+  Maus, bewegt sich Nahes jetzt anders als Fernes: Sessel, Bett und Couchtisch
+  wandern in die eine Richtung, Wand, Fernseher und die Straße vor dem Fenster
+  in die andere. So wirkt das Zimmer räumlich statt wie ein flaches Foto. Ab
+  und zu schaut sich die Stube auch von selbst ein wenig um. Das gibt es in den
+  Zimmern der 2000er, 90er und 80er. Schafft dein Handy das nicht flüssig,
+  bleibt das Bild wie bisher.
+
 - **Einsteigen und Aussteigen mit Überblendung** (2026-12-23, PR #489):
   Wählst du in der Stube „Wieder einsteigen“, blendet sie langsam in die
   Zugfahrt über, dazu tutet der Zug laut „tut tuuut“. Danach rattert er
