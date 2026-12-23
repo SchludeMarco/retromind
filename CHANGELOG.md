@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Schilder in der Stube lassen sich antippen** (2026-12-23, PR #PRNUM):
+  Bisher passierte nichts, wenn du auf die Schrift neben oder unter einem
+  Gegenstand getippt hast, zum Beispiel auf „Damals & heute“ neben dem
+  Bücherregal. Jetzt öffnet auch das Schild den Bereich. Und „Damals & heute“
+  und „Helden deiner Jugend“ zeigen sofort ihren Inhalt, statt dass du erst
+  weit nach unten scrollen musst.
+
 - **Aufgeräumte Ladeanzeige beim Start** (2026-12-23, PR #503):
   Unter dem Start-Knopf steht jetzt nur noch RetroMind. Die Gaming-Edition und
   Back to the Future sind aus der Anzeige verschwunden, denn sie laden erst,

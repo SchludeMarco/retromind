@@ -383,7 +383,7 @@ export const ExplorationPhase: React.FC<{
   );
 
   return (
-  <div className="py-10 animate-fadeIn space-y-12">
+  <div id="rm-sparte" className="py-10 animate-fadeIn space-y-12 scroll-mt-16">
     <AiNotice aiOff={aiOff} />
     {sparte === null && overview}
     {sparte === 'lab' && (

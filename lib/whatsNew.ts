@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Schilder in der Stube lassen sich antippen': {
+    title: 'The labels in the living room can be tapped',
+    text: 'Until now nothing happened when you tapped the text beside or below a thing, for example “Then & Now” next to the bookshelf. Now the label opens the area as well. And “Then & Now” and “Heroes of your youth” show their content right away instead of making you scroll far down first.',
+  },
   'Aufgeräumte Ladeanzeige beim Start': {
     title: 'Tidier loading display at the start',
     text: 'Below the start button you now only see RetroMind. The Gaming edition and Back to the Future are gone from the display, because they load only when you open them.',

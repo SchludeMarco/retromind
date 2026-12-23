@@ -156,7 +156,8 @@
 @keyframes rm-stube-rain { from { background-position: 0 0; } to { background-position: -6px 40px; } }
 @keyframes rm-stube-snow { from { background-position: 0 0; } to { background-position: 10px 120px; } }
 
-/* The things to tap: invisible, with a label and a soft halo when touched. */
+/* The things to tap: invisible, with a label and a soft halo when touched.
+   The label belongs to the tap area: it often hangs beside its thing. */
 .rm-stube-thing {
   position: absolute; display: block; background: none; border: 0; padding: 0; cursor: pointer;
   border-radius: 14px; -webkit-tap-highlight-color: transparent;
@@ -169,7 +170,7 @@
   position: absolute; left: 50%; top: 100%; transform: translate(-50%, 4px);
   font-size: clamp(11px, 3.3cqi, 15px); font-weight: 700; line-height: 1.2; white-space: nowrap;
   background: rgba(30, 20, 14, 0.78); color: #fbf2df; padding: 3px 10px; border-radius: 999px;
-  backdrop-filter: blur(4px); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); pointer-events: none;
+  backdrop-filter: blur(4px); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 .rm-stube-thing.is-window .rm-stube-label, .rm-stube-thing.is-calendar .rm-stube-label { top: auto; bottom: 4%; transform: translate(-50%, 0); }
 .rm-stube-thing.is-album .rm-stube-label { top: auto; bottom: 100%; transform: translate(-50%, -4px); }
