@@ -71,6 +71,7 @@
    (532, 72 in the photo = 49% / 16.4% of its box) like a real pendulum. */
 .rm-stube-photos { position: absolute; inset: 0; isolation: isolate; }
 .rm-stube-lamp { position: absolute; pointer-events: none; transform-origin: 49% 16.4%; transform: rotate(var(--rm-wind-lamp, 0deg)); }
+.rm-stube-post { position: absolute; pointer-events: none; isolation: isolate; overflow: hidden; }
 /* A new colour for wallpaper, curtains or armchairs: only the hue changes,
    light, shadow and pattern stay the photo's. */
 .rm-stube-tint {
@@ -172,7 +173,9 @@
 }
 .rm-stube-thing.is-window .rm-stube-label, .rm-stube-thing.is-calendar .rm-stube-label { top: auto; bottom: 4%; transform: translate(-50%, 0); }
 .rm-stube-thing.is-album .rm-stube-label { top: auto; bottom: 100%; transform: translate(-50%, -4px); }
-.rm-stube-thing.is-tv .rm-stube-label { top: auto; bottom: 14%; transform: translate(-50%, 0); }
+.rm-stube-thing.is-train .rm-stube-label { top: 0; transform: translate(-50%, -40%); }
+.rm-stube-thing.is-shelf .rm-stube-label { top: auto; bottom: 8%; left: auto; right: 40%; transform: none; }
+.rm-stube-thing.is-board .rm-stube-label, .rm-stube-thing.is-tv .rm-stube-label { top: auto; bottom: 14%; transform: translate(-50%, 0); }
 .rm-stube-badge {
   position: absolute; right: -6%; top: -8%;
   font-size: clamp(11px, 3cqi, 14px); font-weight: 800; line-height: 1; padding: 5px 9px; border-radius: 999px;

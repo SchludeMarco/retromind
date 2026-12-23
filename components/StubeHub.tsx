@@ -6,7 +6,7 @@ import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../
 import { useWindowWeather } from '../lib/weather';
 import { setStubeRoom, stubeRoomKind, useStubeRoom, type StubeRoomId, type StubeRoomKind } from '../lib/stubeRoom';
 import { stubeTints, useStubeTime, type StubeTints } from '../lib/stubeStyle';
-import { StubeWind, deepVar, type WindRoom } from './StubeWind';
+import { StubeWind, deepVar, roomWidth, type WindRoom } from './StubeWind';
 import { useStubePan } from './useStubePan';
 import './stubeHub.css';
 
@@ -36,7 +36,7 @@ const LAMP: Rect = [405, 120, 220, 290];
 /** Where the cut-out lamp images sit in the photo; it swings from the ceiling rose at (532, 72). */
 const LAMP_BOX: Rect = [380, 0, 310, 440];
 
-export type StubeArea = 'calendar' | 'tv' | 'pc' | 'radio' | 'album' | 'window' | 'phone';
+export type StubeArea = 'calendar' | 'tv' | 'pc' | 'shelf' | 'board' | 'train' | 'radio' | 'album' | 'window' | 'phone';
 
 export interface StubePanel {
   title: string;
@@ -56,9 +56,8 @@ interface Thing {
   color: string;
 }
 
-const W = 1024;
 const H = 1536;
-const pct = (x: number, y: number, w: number, h: number): React.CSSProperties => ({
+const place = (W: number) => (x: number, y: number, w: number, h: number): React.CSSProperties => ({
   left: `${(x / W) * 100}%`,
   top: `${(y / H) * 100}%`,
   width: `${(w / W) * 100}%`,
@@ -72,14 +71,24 @@ const THINGS: Thing[] = [
   { id: 'tv', label: tr('TV', 'Fernsehen'), color: '#8fd0ff' },
   { id: 'pc', label: tr('Arcade', 'Spielhalle'), color: '#39ff88' },
   { id: 'radio', label: 'Radio', color: '#ffb347' },
+  { id: 'board', label: tr('Heroes', 'Helden'), color: '#c9a3ff' },
+  { id: 'shelf', label: tr('Then & Now', 'Damals & heute'), color: '#8fe0c0' },
+  { id: 'train', label: tr('Train ride', 'Zugfahrt'), color: '#ff9f6b' },
   { id: 'album', label: tr('Memories', 'Erinnerungen'), color: '#ffd36b' },
 ];
 
 /** How near the things are (1 = back wall), so their tap areas move along with
  *  the photo (scripts/stube-depth.py). */
-const THING_NEAR: Record<StubeArea, number> = { calendar: 1, window: 1, phone: 1.12, tv: 1.1, pc: 1.1, radio: 1.08, album: 1.82 };
+const THING_NEAR: Record<StubeArea, number> = { calendar: 1, window: 1, phone: 1.12, tv: 1.1, pc: 1.1, board: 1, shelf: 1.13, train: 1.6, radio: 1.08, album: 1.82 };
 const LAMP_NEAR = 1.33;
 const TINT_NEAR: Record<keyof StubeTints, number> = { wall: 1, curtain: 1, seat: 2.25 };
+
+/** The post in the middle of a wide room, and how near it is (scripts/stube-wide.py). */
+const POST: Rect = [1024, 0, 37, 1536];
+const POST_NEAR = 2.42;
+
+/** Things only some rooms have. */
+type Extra = 'pc' | 'shelf' | 'board' | 'train';
 
 /** One room: its four photos and where things are in them (1024 × 1536: left, top, width, height). */
 interface Room {
@@ -90,7 +99,10 @@ interface Room {
   lamp: Record<RoomShot, string>;
   /** pc: what one plays on, as the time had it (home computer, console, laptop);
    *  rooms without one reach the arcade through the bar at the bottom. */
-  things: Record<Exclude<StubeArea, 'pc'>, Rect> & { pc?: Rect };
+  things: Record<Exclude<StubeArea, Extra>, Rect> & Partial<Record<Extra, Rect>>;
+  /** Twice as wide, with a second photo joined on the right (scripts/stube-wide.py):
+   *  things there have x from 1024 to 2048. */
+  wide?: boolean;
   /** How near the pc is, where it does not stand at the wall. */
   pcNear?: number;
   glass: Rect;
@@ -102,6 +114,8 @@ interface Room {
   lava?: Rect;
   /** Cut-outs of what changes colour with the time (scripts/stube-colors.py). */
   tints: Partial<Record<keyof StubeTints, string>>;
+  /** The post over the seam of a wide room, cut out of each photo (box POST). */
+  post?: Record<RoomShot, string>;
   /** What the wind from the tilted window moves. */
   wind: WindRoom;
 }
@@ -243,7 +257,9 @@ const ROOMS: Record<StubeRoomId, Room> = {
   jugendzimmer2000: {
     name: tr('Teen room', 'Jugendzimmer'),
     icon: '🛏️',
-    src: shotsIn('/stube/jugend2000'),
+    wide: true,
+    src: shotsIn('/stube/jugend2000/breit'),
+    post: shotsIn('/stube/jugend2000/breit/pfosten'),
     lamp: shotsIn('/stube/jugend2000/lampe'),
     things: {
       calendar: [105, 405, 160, 180],
@@ -252,17 +268,20 @@ const ROOMS: Record<StubeRoomId, Room> = {
       tv: [362, 685, 250, 198],
       radio: [748, 732, 262, 145],
       album: [330, 1145, 320, 98],
-      pc: [232, 1030, 188, 125],
+      pc: [1394, 632, 396, 215],
+      board: [1139, 575, 247, 162],
+      shelf: [1815, 362, 175, 750],
+      train: [1480, 1222, 552, 140],
     },
     glass: [757, 397, 184, 277],
     screen: [386, 706, 202, 127],
-    pcNear: 1.82,
+    pcNear: 1.12,
     flat: true,
     notes: [790, 620, 160, 110],
-    tints: { wall: '/stube/jugend2000/tapete.webp' },
+    tints: { wall: '/stube/jugend2000/breit/tapete.webp' },
     wind: {
-      map: '/stube/jugend2000/wind.webp',
-      depth: '/stube/jugend2000/tiefe.webp',
+      map: '/stube/jugend2000/breit/wind.webp',
+      depth: '/stube/jugend2000/breit/tiefe.webp',
       lace: [694, 758, 1000, 940],
       spots: [[600, 300, 424, 445], [90, 440, 190, 155], [0, 530, 190, 325], [0, 825, 110, 215], [595, 705, 175, 165]],
     },
@@ -367,7 +386,10 @@ export const StubeHub: React.FC<{
   const openRef = useRef(open);
   openRef.current = open;
   const panRef = useRef<HTMLDivElement>(null);
-  const { lookRef, view, panTo } = useStubePan(roomRef, panRef);
+  const { lookRef, view, step } = useStubePan(roomRef, panRef, roomId, room.wide ? 0.25 : 0.5);
+  const W = roomWidth(room.wide);
+  const pct = place(W);
+  const deepAt = (near: number) => deepVar(near, W);
   useEffect(() => announce(open?.id ?? null), [open?.id]);
   useEffect(() => () => announce(null), []);
 
@@ -493,7 +515,7 @@ export const StubeHub: React.FC<{
   return (
     <section aria-label={room.name} className="rm-stube">
       <div ref={roomRef} className={`rm-stube-room is-${phase}`}>
-        <div ref={panRef} className="rm-stube-pan">
+        <div ref={panRef} className="rm-stube-pan" style={{ aspectRatio: `${W} / ${H}` }}>
         <div className="rm-stube-scene">
           <div className="rm-stube-breath">
           <div ref={photosRef} className="rm-stube-photos">
@@ -506,16 +528,23 @@ export const StubeHub: React.FC<{
           ))}
           </div>
           {/* Wind from the tilted window, its strength changing at random. */}
-          <StubeWind key={roomId} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} />
+          <StubeWind key={roomId} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />
           {/* Wallpaper, curtains and armchairs in the colours of the time,
               paler by lamplight and at night. */}
           {(Object.keys(room.tints) as (keyof StubeTints)[]).map((k) =>
             tints[k] ? (
               <div key={`${roomId}-${k}`} className={`rm-stube-tint rm-deep is-${k}`} aria-hidden="true"
-                style={{ ...deepVar(TINT_NEAR[k]), backgroundColor: tints[k]!, opacity: 0.85 - weight('evening') * 0.25 - weight('night') * 0.45, WebkitMaskImage: `url(${room.tints[k]})`, maskImage: `url(${room.tints[k]})` }} />
+                style={{ ...deepAt(TINT_NEAR[k]), backgroundColor: tints[k]!, opacity: 0.85 - weight('evening') * 0.25 - weight('night') * 0.45, WebkitMaskImage: `url(${room.tints[k]})`, maskImage: `url(${room.tints[k]})` }} />
             ) : null
           )}
-          <div ref={lampRef} className="rm-stube-lamp rm-deep" style={{ ...pct(...LAMP_BOX), ...deepVar(LAMP_NEAR) }} aria-hidden="true">
+          {room.post && (
+            <div className="rm-stube-post rm-deep" style={{ ...pct(...POST), ...deepAt(POST_NEAR) }} aria-hidden="true">
+              {shotsShown.map((s) => (
+                <img key={`${roomId}-${s}`} src={room.post![s]} alt="" className="rm-stube-photo" decoding="async" style={shotStyle(s)} />
+              ))}
+            </div>
+          )}
+          <div ref={lampRef} className="rm-stube-lamp rm-deep" style={{ ...pct(...LAMP_BOX), ...deepAt(LAMP_NEAR) }} aria-hidden="true">
             <div className={`rm-stube-lamp-swing${swing ? ` is-swing-${swing % 2 ? 'a' : 'b'}` : ''}`}>
               {shotsShown.map((s) => (
                 <img key={`${roomId}-${s}`} src={room.lamp[s]} alt="" className="rm-stube-photo" decoding="async" style={shotStyle(s)} />
@@ -524,23 +553,23 @@ export const StubeHub: React.FC<{
           </div>
           {/* Glass of the window: rain or snow from the window weather. */}
           {(rainy || weather === 'snow') && (
-            <div className={`rm-stube-glass rm-deep is-${rainy ? 'rain' : 'snow'}`} style={{ ...pct(...room.glass), ...deepVar(1) }} aria-hidden="true" />
+            <div className={`rm-stube-glass rm-deep is-${rainy ? 'rain' : 'snow'}`} style={{ ...pct(...room.glass), ...deepAt(1) }} aria-hidden="true" />
           )}
           {/* The tube TV flickers and glows, more so in the dark. */}
-          <div className={`rm-stube-tv rm-deep rm-stube-fx${room.flat ? ' is-flat' : ''}`} style={{ ...deepVar(THING_NEAR.tv), ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
-          {room.lava && <div className="rm-stube-lava rm-deep rm-stube-fx" style={{ ...deepVar(THING_NEAR.tv), ...pct(...room.lava), opacity: 0.35 + lit * 0.55 }} aria-hidden="true" />}
+          <div className={`rm-stube-tv rm-deep rm-stube-fx${room.flat ? ' is-flat' : ''}`} style={{ ...deepAt(THING_NEAR.tv), ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
+          {room.lava && <div className="rm-stube-lava rm-deep rm-stube-fx" style={{ ...deepAt(THING_NEAR.tv), ...pct(...room.lava), opacity: 0.35 + lit * 0.55 }} aria-hidden="true" />}
           {/* The lamp breathes when it is on. */}
-          <div className="rm-stube-lampglow rm-deep rm-stube-fx" style={{ ...deepVar(LAMP_NEAR), ...pct(330, 130, 400, 420), opacity: lit * 0.55 }} aria-hidden="true" />
+          <div className="rm-stube-lampglow rm-deep rm-stube-fx" style={{ ...deepAt(LAMP_NEAR), ...pct(330, 130, 400, 420), opacity: lit * 0.55 }} aria-hidden="true" />
           {/* Dust dancing in the sunlight. */}
           {(
-            <div className="rm-stube-dust rm-deep rm-stube-fx" style={{ ...deepVar(2), opacity: sunny > 0.3 ? sunny * 0.9 : 0 }} aria-hidden="true">
+            <div className="rm-stube-dust rm-deep rm-stube-fx" style={{ ...deepAt(2), opacity: sunny > 0.3 ? sunny * 0.9 : 0 }} aria-hidden="true">
               {Array.from({ length: 14 }, (_, i) => (
                 <span key={i} style={{ left: `${8 + ((i * 37) % 84)}%`, top: `${22 + ((i * 53) % 50)}%`, animationDelay: `${-i * 1.7}s`, animationDuration: `${9 + (i % 5) * 2}s` }} />
               ))}
             </div>
           )}
           {/* A note now and then from the radio. */}
-          <div className="rm-stube-notes rm-deep" style={{ ...pct(...room.notes), ...deepVar(THING_NEAR.radio) }} aria-hidden="true">
+          <div className="rm-stube-notes rm-deep" style={{ ...pct(...room.notes), ...deepAt(THING_NEAR.radio) }} aria-hidden="true">
             <span>♪</span>
             <span>♫</span>
             <span>♪</span>
@@ -552,7 +581,7 @@ export const StubeHub: React.FC<{
         <button
           type="button"
           className={`rm-stube-thing rm-deep is-lamp${pick !== 'auto' ? ' is-picked' : ''}`}
-          style={{ ...pct(...LAMP), ...deepVar(LAMP_NEAR), ['--rm-area' as string]: '#ffd36b' }}
+          style={{ ...pct(...LAMP), ...deepAt(LAMP_NEAR), ['--rm-area' as string]: '#ffd36b' }}
           onClick={cycleLight}
           aria-label={tr(`Lamp: time of day ${LIGHT_NAME[pick]}, tap to change`, `Lampe: Tageszeit ${LIGHT_NAME[pick]}, tippen zum Wechseln`)}
         >
@@ -569,7 +598,7 @@ export const StubeHub: React.FC<{
               key={t.id}
               type="button"
               className={`rm-stube-thing rm-deep is-${t.id}`}
-              style={{ ...pct(...at), ...deepVar(near), ['--rm-area' as string]: t.color }}
+              style={{ ...pct(...at), ...deepAt(near), ['--rm-area' as string]: t.color }}
               onClick={(e) => {
                 if (p.go) {
                   playTap();
@@ -595,7 +624,14 @@ export const StubeHub: React.FC<{
             const mid = (x + w / 2) / W;
             return side === 'left' ? mid < view.left + 0.02 : mid > 1 - view.right - 0.02;
           });
-          const b = beyond.map((t) => badges[t.id]).find(Boolean);
+          // The ones next to the edge by name, as many as fit.
+          const at = (t: Thing) => room.things[t.id]![0] + room.things[t.id]![2] / 2;
+          const nearest = [...beyond].sort((p, n) => (side === 'left' ? at(n) - at(p) : at(p) - at(n))).slice(0, 2);
+          // … and always the one with a note on it.
+          const noted = beyond.find((t) => badges[t.id]);
+          if (noted && !nearest.includes(noted)) nearest[nearest.length - 1] = noted;
+          else if (noted) nearest.sort((p, n) => Number(p === noted) - Number(n === noted));
+          const b = noted && badges[noted.id];
           return (
             <button
               key={side}
@@ -603,7 +639,7 @@ export const StubeHub: React.FC<{
               className={`rm-stube-more is-${side}`}
               onClick={() => {
                 playTap();
-                panTo(side === 'left' ? 0 : 1);
+                step(side === 'left' ? -1 : 1);
               }}
               aria-label={`${side === 'left' ? tr('Look left', 'Nach links schauen') : tr('Look right', 'Nach rechts schauen')}${beyond.length ? `: ${beyond.map((t) => t.label).join(', ')}` : ''}${b ? ` (${b.text})` : ''}`}
             >
@@ -612,7 +648,7 @@ export const StubeHub: React.FC<{
               </svg>
               {beyond.length > 0 && (
                 <span className="rm-stube-more-text">
-                  {beyond.map((t) => <span key={t.id}>{t.label}</span>)}
+                  {nearest.map((t) => <span key={t.id}>{t.label}</span>)}
                   {b && <b className={`is-${b.tone ?? 'red'}`}>{b.text}</b>}
                 </span>
               )}

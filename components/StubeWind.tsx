@@ -25,19 +25,24 @@ export interface WindRoom {
   depth?: string;
 }
 
+/** A room is 1024 photo pixels wide, a wide one 2048 (scripts/stube-wide.py). */
+export const roomWidth = (wide?: boolean) => (wide ? 2 * W : W);
+
 /** Where one looks: -1 … 1 each way. */
-export interface Look { x: number; y: number }
+export interface Look { x: number; y: number; /** What of the room's width is in its frame (0 … 1); only that is drawn. */ from?: number; to?: number }
 /** Set on the room while it is drawn with depth; an attribute, as React rewrites its classes. */
 export const DEEP_ATTR = 'data-deep';
 /** How far something moves per unit of nearness, in photo pixels, and the nearness that stays put. */
 const SHIFT = 34;
 const PIVOT = 1.47;
+/** One walks further through a wide room, so its depth shows more. */
+const shiftOf = (width: number) => (width > 1024 ? 54 : SHIFT);
 /** Up and down moves less than sideways: that is where the photo knows least behind things. */
 const UPDOWN = 0.6;
 const NEAR = 2.5; // white in the depth map, the same number in scripts/stube-depth.py
 /** --rm-deep for things lying over the photo (1 = back wall), so they move along with it. */
-export const deepVar = (near: number): React.CSSProperties =>
-  ({ ['--rm-deep' as string]: ((-SHIFT * (near - PIVOT) * 106) / 1024).toFixed(3) }) as React.CSSProperties;
+export const deepVar = (near: number, width = 1024): React.CSSProperties =>
+  ({ ['--rm-deep' as string]: ((-shiftOf(width) * (near - PIVOT) * 106) / width).toFixed(3) }) as React.CSSProperties;
 /** Wind spots are drawn this much larger, as the look moves them. */
 const ROAM = 36;
 
@@ -50,17 +55,17 @@ const WALL = [42 / 255, 29 / 255, 20 / 255]; // behind the photos: #2a1d14
 const FRAME_MS = 1000 / 30;
 const ORDER: RoomShot[] = ['morning', 'day', 'evening', 'night'];
 
-const VERT = `attribute vec2 a; varying vec2 q;
+const vert = (W: number) => `attribute vec2 a; varying vec2 q;
 void main() { q = a; gl_Position = vec4(a.x / ${W / 2}. - 1., 1. - a.y / ${H / 2}., 0., 1.); }`;
 
-const frag = (deep: boolean) => `precision highp float;
+const frag = (deep: boolean, W: number) => `precision highp float;
 varying vec2 q;
 uniform sampler2D s0, s1, s2, s3, map;
 uniform vec4 mixw, lace;
 uniform vec3 back;
 uniform float wind, beat;
 const vec2 SIZE = vec2(${W}., ${H}.);
-${deep ? DEEP : ''}vec3 photo(vec2 p) {
+${deep ? deepCode(shiftOf(W)) : ''}vec3 photo(vec2 p) {
   vec2 u = p / SIZE;
   vec3 c = back;
   if (mixw.x > 0.) c += mixw.x * texture2D(s0, u).rgb;
@@ -101,9 +106,9 @@ void main() {
 
 // Finds what one sees at a point from the shifted view: going from near to far,
 // the first surface in the way.
-const DEEP = `uniform sampler2D depth;
+const deepCode = (shift: number) => `uniform sampler2D depth;
 uniform vec2 look;
-vec2 moved(float n) { return -look * ${SHIFT}. * (n - ${PIVOT}); }
+vec2 moved(float n) { return -look * ${shift}. * (n - ${PIVOT}); }
 float nearAt(vec2 p) { return texture2D(depth, p / SIZE).r * ${NEAR}; }
 vec2 seen(vec2 q) {
   float hi = 2.45, lo = 2.45;
@@ -155,8 +160,9 @@ export const StubeWind: React.FC<{
   lampRef: React.RefObject<HTMLDivElement | null>;
   /** Where one looks right now, and the room that gets it as CSS variables. */
   lookRef: React.RefObject<Look>;
+  wide?: boolean;
   roomRef: React.RefObject<HTMLDivElement | null>;
-}> = ({ room, src, shots, paused, stormy, photosRef, lampRef, lookRef, roomRef }) => {
+}> = ({ room, src, shots, paused, stormy, photosRef, lampRef, lookRef, roomRef, wide }) => {
   const hostRef = useRef<HTMLDivElement>(null);
   const live = useRef({ shots, paused, stormy });
   live.current = { shots, paused, stormy };
@@ -170,9 +176,10 @@ export const StubeWind: React.FC<{
     const lamp = lampRef.current;
     const roomEl = roomRef.current;
     const deep = !!room.depth;
+    const W = roomWidth(wide);
 
     const prog = gl.createProgram()!;
-    for (const [type, code] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag(deep)]] as const) {
+    for (const [type, code] of [[gl.VERTEX_SHADER, vert(W)], [gl.FRAGMENT_SHADER, frag(deep, W)]] as const) {
       const s = gl.createShader(type)!;
       gl.shaderSource(s, code);
       gl.compileShader(s);
@@ -239,7 +246,7 @@ export const StubeWind: React.FC<{
     let whole = true; // the whole picture has to be drawn, not only the spots
     // With depth the whole picture is redrawn while swiping: not more pixels than needed.
     const resize = () => {
-      const w = Math.min(deep ? 860 : W, Math.round(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2) * scale));
+      const w = Math.min(deep ? 0.84 * W : W, Math.round(host.clientWidth * Math.min(window.devicePixelRatio || 1, 2) * scale));
       if (!w || w === canvas.width) return;
       canvas.width = w;
       canvas.height = Math.round((w * H) / W);
@@ -286,6 +293,8 @@ export const StubeWind: React.FC<{
     let moving = false;
     let wanderAt = 0;
     let still: Look = { x: 0, y: 0 };
+    let seenFrom = 0;
+    let seenTo = 1;
     const showLook = (l: Look) => {
       roomEl?.style.setProperty('--rm-look-x', l.x.toFixed(4));
       roomEl?.style.setProperty('--rm-look-y', l.y.toFixed(4));
@@ -382,6 +391,21 @@ export const StubeWind: React.FC<{
         gl.uniform2f(uLook, look.x, look.y);
       }
 
+      // Only what the frame shows is drawn (the canvas reaches 3% over the room).
+      if (deep) {
+        const { from = 0, to = 1 } = lookRef.current;
+        const share = (v: number) => Math.max(0, Math.min(1, (v + 0.03) / 1.06));
+        const a = share(from - 0.02);
+        const b = share(to + 0.02);
+        if (Math.abs(a - seenFrom) + Math.abs(b - seenTo) > 0.0005) {
+          seenFrom = a;
+          seenTo = b;
+          whole = true;
+        }
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(Math.floor(a * canvas.width), 0, Math.ceil((b - a) * canvas.width), canvas.height);
+      }
+
       gl.uniform4f(uMix, shown[0], shown[1], shown[2], shown[3]);
       const bare = Math.max(0, 1 - shown.reduce((p, n) => p + n, 0));
       gl.uniform3f(uBack, WALL[0] * bare, WALL[1] * bare, WALL[2] * bare);
@@ -404,7 +428,7 @@ export const StubeWind: React.FC<{
       sight.disconnect();
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, [room, src, photosRef, lampRef, lookRef, roomRef]);
+  }, [room, src, photosRef, lampRef, lookRef, roomRef, wide]);
 
   return <div ref={hostRef} className="rm-stube-wind" aria-hidden="true" />;
 };

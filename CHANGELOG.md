@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Das 2000er-Jugendzimmer ist doppelt so breit** (2026-12-23, PR #493):
+  Wisch nach rechts, und hinter dem Fenster geht das Zimmer weiter: Am
+  Schreibtisch steht ein richtiger PC, über den es in die Spielhalle geht.
+  Die Pinnwand führt zu den Helden deiner Jugend, das Bücherregal zu „Damals
+  & heute“, und die Modelleisenbahn auf dem Boden startet die Zugfahrt durch
+  dein Leben. Morgens, tagsüber, abends und nachts hat auch die neue Hälfte
+  ihr eigenes Licht. Die anderen Zimmer folgen.
+
 - **Fernsehen aus deiner Zeit, Spielhalle am Computer** (2026-12-23, PR #492):
   Der Fernseher in der Stube zeigt jetzt Videos aus dem Jahr, in das du
   gereist bist. Es gibt sechs Programme: Das Jahr, Werbung, Musik, Serien,
