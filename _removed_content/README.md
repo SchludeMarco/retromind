@@ -215,6 +215,10 @@ gebaut oder ausgeliefert.
 - `retromind-whisper-erste-fassung.mp3`: die erste Fassung des Flüsterns
   „The power of your past“ beim Start (entfernt am 2026-12-19, ersetzt durch
   ein leiseres, hauchigeres Flüstern mit mehr Nachhall).
+- `retromind-whisper.mp3`: das Flüstern „The power of your past“ als eigene
+  Datei (entfernt am 2026-12-23; es steckt jetzt zusammen mit Motor und Beamer
+  in `public/audio/retromind-launch.mp3`, und `scripts/render-launch.sh`
+  mischt es von hier aus dazu).
 - `SplashScreen-zuendschluessel.tsx.txt`: der Zündschlüssel „Turn the key“
   vor dem Intro samt CSS (entfernt am 2026-12-19, der Motor startet jetzt
   direkt beim App-Start).

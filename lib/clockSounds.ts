@@ -215,7 +215,7 @@ const INTRO_RISE_SECONDS = 0.6;
 // the clock simply starts.
 const INTRO_WAIT_MS = 4000;
 
-// Recordings fetched once and kept decoded (the intro, the start whisper).
+// Recordings fetched once and kept decoded (the intro, the launch).
 const recordings = new Map<string, Promise<AudioBuffer | null>>();
 export function loadRecording(c: AudioContext, url: string): Promise<AudioBuffer | null> {
   let load = recordings.get(url);
@@ -285,29 +285,25 @@ export function introPending(): boolean {
   return !introPlayed;
 }
 
-// "The power of your past", whispered (Marco, 2026-12-19: "Wenn man ab in
-// die Vergangenheit drückt sollte 'the power of your past' geflüstert
-// kommen"): Marco's own whisper made with Google Flow Music ("Past
-// Whispers", the voice from 3.6 s to 8.0 s), played when the welcome
-// screen's start button is pressed. Second version (Marco, 2026-12-19: "Das
-// sollte wirklich wie so ein leises, mysteriöses Flüstern sein"): the voice
-// is turned into a true breathy whisper (pitch removed, random-phase STFT),
-// slowed a little, wide with a soft echo tail, about 6 dB quieter and fading
-// out over 1.2 s (the first version is in _removed_content). It
-// replaces the metal singer's shout (in _removed_content). While it
-// whispers, the time machine's pull is turned well down, so every word comes
-// through; no gong.
-export const POWER_URL = '/audio/retromind-whisper.mp3';
-const POWER_GAIN = 1;
-// How loud the pull stays under the whisper (a whisper needs more room than
-// the shout did).
-const WARP_UNDER_SHOUT = 0.15;
+// The sound of "Go back in time" (Marco, 2026-12-23: "neue Töne für 'ab in die
+// Vergangenheit' … Ein Beamer und das Aufheulen eines Motors"): the engine
+// roars up while the speedometer races to 88, and the beam strikes with the
+// white light at WARP_SECONDS. Over the engine Marco's own voice (Google Flow
+// Music) still whispers "The power of your past". One file, so everything
+// stays in step; mixed by scripts/render-launch.sh (change WARP_SECONDS and it
+// has to be mixed again). Engine: myeclecticself, freesound.org 585215; beam:
+// qubodup, freesound.org 814049; both CC0. The time machine's own pull stays
+// well below it; no gong.
+export const LAUNCH_URL = '/audio/retromind-launch.mp3';
+const LAUNCH_GAIN = 0.85;
+// How loud the pull stays under it.
+const WARP_UNDER_LAUNCH = 0.15;
 
-function playPowerShout(c: AudioContext) {
-  loadRecording(c, POWER_URL).then((buffer) => {
+function playLaunch(c: AudioContext) {
+  loadRecording(c, LAUNCH_URL).then((buffer) => {
     if (!buffer || isMuted()) return;
     const master = c.createGain();
-    master.gain.value = POWER_GAIN;
+    master.gain.value = LAUNCH_GAIN;
     master.connect(c.destination);
     const src = c.createBufferSource();
     src.buffer = buffer;
@@ -479,7 +475,7 @@ export function startTicking(
   };
   // Fetch the recordings right away, so they are ready by the first tap.
   loadIntro(c);
-  loadRecording(c, POWER_URL);
+  loadRecording(c, LAUNCH_URL);
   if (ignition) loadRecording(c, ENGINE_URL);
   // With sound off there is nothing to wait for: the clock runs (silently).
   if (isMuted()) startClock();
@@ -725,8 +721,8 @@ export function buildWarp(c: BaseAudioContext, dest: AudioNode): GainNode {
 /**
  * The time machine's sound: it pulls you in, and the gong strikes as you
  * arrive (after WARP_SECONDS). With `shout` (the welcome screen's start
- * button) a voice whispers "The power of your past" over a quieter pull,
- * and there is no gong. The welcome screen's bus may
+ * button) the engine roars, a voice whispers "The power of your past" and
+ * the beam strikes, over a quieter pull, and there is no gong. The welcome screen's bus may
  * still be rising from silence (lib/startupFade) when someone presses start
  * early; the pull lifts it to at least a gentle level, since this sound is
  * one the visitor asked for, and it still swells up from quiet.
@@ -749,9 +745,9 @@ export function playWarp({ shout = false }: { shout?: boolean } = {}) {
       bus.gain.linearRampToValueAtTime(1, now + 6);
     }
   }
-  if (shout) playPowerShout(c);
+  if (shout) playLaunch(c);
   const master = buildWarp(c, bus ?? c.destination);
-  if (shout) master.gain.value = WARP_UNDER_SHOUT;
+  if (shout) master.gain.value = WARP_UNDER_LAUNCH;
   const unsubscribe = subscribeMuted(() => {
     if (!isMuted()) return;
     const t = c.currentTime;

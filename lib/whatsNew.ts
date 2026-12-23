@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Motor und Beamer beim Start der Zeitreise': {
+    title: 'Engine and beam at the start of the journey',
+    text: 'When you press “Go back in time”, an engine now roars up while the speedometer races to 88, and a beam strikes with the white light. Over the engine the voice still whispers “The power of your past”.',
+  },
   'Die Schilder in der Stube lassen sich antippen': {
     title: 'The labels in the living room can be tapped',
     text: 'Until now nothing happened when you tapped the text beside or below a thing, for example “Then & Now” next to the bookshelf. Now the label opens the area as well. And “Then & Now” and “Heroes of your youth” show their content right away instead of making you scroll far down first.',
