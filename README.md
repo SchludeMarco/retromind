@@ -1088,6 +1088,14 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   ([`lib/preloadSounds.ts`](lib/preloadSounds.ts)); still bei
   ausgeschaltetem Ton und vor dem ersten Tippen.
 
+- **Power-Modus** ([`lib/powerMode.ts`](lib/powerMode.ts),
+  [`lib/lean.css`](lib/lean.css)) – Schalter in den Einstellungen beider
+  Apps, von Haus aus aus: Dann laufen nur Animationen, die der Grafikchip
+  nebenbei schafft (schieben, drehen, blenden), und Rauch, Funken, Feuerwerk
+  und der Wind in der Stube werden gröber gezeichnet. An: alle Effekte in
+  voller Pracht, und die Stube lädt die Fotos aller Tageszeiten vor. Gilt je
+  Gerät und wandert nicht über das Google-Konto mit.
+
 - **Benachrichtigungen an/aus** ([`lib/push.ts`](lib/push.ts),
   [`api/_push.js`](api/_push.js)) – in den Einstellungen beider Apps der
   Bereich „Benachrichtigungen“: ein Hauptschalter und je ein Schalter für

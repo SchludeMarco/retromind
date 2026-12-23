@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { isPowerMode } from '../lib/powerMode';
 import type { RoomShot } from '../lib/daylight';
 
 // Wind in the Stube (Marco, 2026-12-22: "Die Stube ist einfach ein Standbild.
@@ -242,7 +243,8 @@ export const StubeWind: React.FC<{
       () => stop()
     );
 
-    let scale = 1;
+    // Without the power mode fewer pixels from the start (lib/powerMode.ts).
+    let scale = isPowerMode() ? 1 : 0.7;
     let whole = true; // the whole picture has to be drawn, not only the spots
     // With depth the whole picture is redrawn while swiping: not more pixels than needed.
     const resize = () => {
@@ -352,7 +354,7 @@ export const StubeWind: React.FC<{
       // A phone that cannot keep up gets fewer pixels, then the still photo.
       if (gap < 1000) slow = gap > 90 ? slow + 1 : Math.max(0, slow - 0.5);
       if (slow > 40) {
-        if (scale < 1) return stop();
+        if (scale < 0.65) return stop();
         scale = 0.6;
         slow = 0;
         resize();

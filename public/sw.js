@@ -1,6 +1,6 @@
 // Service worker for the installable RetroMind app at the root of its domain
 // (the Zeitreise, or the Gaming edition on its own domain, where
-// scripts/edition.mjs swaps in the Gaming manifest). Network first, so every
+// scripts/edition.mjs swaps in the Gaming manifest). Pages network first, so every
 // deploy shows up immediately; the last good copy of each page/asset is kept
 // so the app shell still opens offline.
 const CACHE = 'rm-app-v1';
@@ -20,6 +20,24 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   // Only same-origin GETs; AI calls, Wikipedia and the Gaming path (own worker) go straight to the network.
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/gaming/')) return;
+  // Files under /assets/ carry a checksum in their name and never change:
+  // once kept they come straight from the phone, without asking the network.
+  if (url.pathname.startsWith('/assets/')) {
+    e.respondWith(
+      caches.match(req).then(
+        (hit) =>
+          hit ||
+          fetch(req).then((res) => {
+            if (res.ok && !res.redirected) {
+              const copy = res.clone();
+              caches.open(CACHE).then((c) => c.put(req, copy));
+            }
+            return res;
+          })
+      )
+    );
+    return;
+  }
   e.respondWith(
     fetch(req)
       .then((res) => {

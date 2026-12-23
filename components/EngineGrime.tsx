@@ -1,11 +1,13 @@
 import React, { useEffect, useRef } from 'react';
+import { isPowerMode } from '../lib/powerMode';
 import { BLAST_MS } from './Exhaust';
 
 // Engine oil, rust, dirt and sparks for the start screen (Marco, 2026-12-22:
 // "Was auch noch sein sollte: Motorenöl, Rost, Dreck und Funken"). Rust and
 // dirt are still pictures (public/splash); oil and sparks move on one canvas.
 
-const FRAME_MS = 32;
+const FULL_FRAME_MS = 32;
+const LEAN_FRAME_MS = 50;
 const GRAVITY = 900;
 
 interface Spark { x: number; y: number; vx: number; vy: number; age: number; life: number }
@@ -135,6 +137,7 @@ export const OilAndSparks: React.FC<{ blast?: boolean; travel?: boolean }> = ({ 
       ctx.restore();
     };
 
+    const FRAME_MS = isPowerMode() ? FULL_FRAME_MS : LEAN_FRAME_MS;
     const t0 = performance.now();
     let last = t0;
     let frame = 0;

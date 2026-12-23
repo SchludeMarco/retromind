@@ -3,6 +3,7 @@ import { Cloud } from '../lib/useCloudSync';
 import { ArcadeState, Palette } from '../lib/useArcadeState';
 import { toggleMuted, useMuted } from '../../lib/mute';
 import { setMusicVolume, useMusicVolume } from '../../lib/musicVolume';
+import { setPowerMode, usePowerMode } from '../../lib/powerMode';
 import { TINT_TRACK, setColorTint, useColorTint } from '../../lib/colorTint';
 import { TRACKS, trackById } from '../lib/tracks';
 import { isOwned } from '../lib/quests';
@@ -69,6 +70,7 @@ export const Settings: React.FC<Props> = ({ cloud, spotifyAuth, state, set, onCl
   const [unseen, setUnseen] = useState(hasUnseenNews);
   const musicVolume = useMusicVolume();
   const tint = Math.round(useColorTint() * 100);
+  const power = usePowerMode();
   const youtube = useConsent('youtube') === true;
   const onHeadingTap = useSecretAdminTaps();
   const spotify = useConsent('spotify') === true;
@@ -338,6 +340,12 @@ export const Settings: React.FC<Props> = ({ cloud, spotifyAuth, state, set, onCl
               </button>
             </div>
           )}
+          <div className="settings-row">
+            <button className="px-btn" role="switch" aria-checked={power} onClick={() => setPowerMode(!power)} data-nav>
+              ⚡ {tr('POWER MODE', 'POWER-MODUS')}: {power ? tr('ON', 'AN') : tr('OFF', 'AUS')}
+            </button>
+          </div>
+          <p className="dim">{tr('Power mode shows all effects in full. It needs a strong phone and more battery.', 'Der Power-Modus zeigt alle Effekte in voller Pracht. Er braucht ein starkes Handy und mehr Akku.')}</p>
           <p className="dim">{tr('More designs and tracks are waiting at the prize counter under “Quests”.', 'Weitere Designs und Musikstücke gibt es am Preis-Tresen unter „Quests“.')}</p>
         </section>
 

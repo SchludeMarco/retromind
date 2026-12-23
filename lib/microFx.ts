@@ -1,5 +1,6 @@
 import { playTap } from './uiSounds';
 import { vibrate } from './haptics';
+import { isPowerMode } from './powerMode';
 
 // The Zeitreise answers every touch (Marco, 2026-10-14: "Es passiert
 // wirklich nichts die meiste Zeit … es fehlt gänzlich an Responsivität").
@@ -93,7 +94,7 @@ function fwSurface(): CanvasRenderingContext2D | null {
 
 function fwResize() {
   if (!fwCanvas || !fwCtx) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = isPowerMode() ? Math.min(2, window.devicePixelRatio || 1) : 1;
   const w = window.innerWidth;
   const h = window.innerHeight;
   if (fwCanvas.width !== Math.round(w * dpr) || fwCanvas.height !== Math.round(h * dpr)) {
@@ -160,7 +161,7 @@ export function firework(x: number, y: number, scale = 1) {
   if (typeof document === 'undefined' || reducedMotion()) return;
   if (!fwSurface()) return;
   fwResize();
-  const count = Math.round(26 + 22 * scale);
+  const count = Math.round((26 + 22 * scale) * (isPowerMode() ? 1 : 0.5));
   const speed = 170 + 150 * scale;
   const palette = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
   for (let i = 0; i < count; i++) {

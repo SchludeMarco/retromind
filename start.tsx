@@ -29,6 +29,8 @@ import './index.css';
 import './lib/theme';
 // And the color tint from blue to orange (settings).
 import './lib/colorTint';
+// Lean effects unless the power mode is on (settings).
+import './lib/powerMode';
 import { countAppStart } from './lib/usage';
 import { startPreload } from './lib/preload';
 import { PreloadToast } from './components/PreloadStatus';

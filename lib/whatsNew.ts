@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Power-Modus und sparsamere Animationen': {
+    title: 'Power mode and lighter animations',
+    text: 'RetroMind and the Gaming edition now run light by default: glows and blurs the phone would have to redraw picture by picture stand still, and smoke, sparks, fireworks and the wind in the room take less computing power. With a strong phone, turn on the power mode in the settings to get all effects in full. The switch only applies to the device you set it on.',
+  },
   'RetroMind startet schneller': {
     title: 'RetroMind starts faster',
     text: 'The start button now only waits for the start sounds, no longer for the whole app including Gaming and Back to the Future. Those load when you open them, during the time jump. The logo and slogan are there at once, even before the app has loaded. The photos of the room are much smaller but just as sharp, and only the photo of the current time of day is loaded. This mostly helps weaker phones.',

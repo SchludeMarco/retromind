@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Power-Modus und sparsamere Animationen** (2026-12-23, PR #498):
+  RetroMind und die Gaming-Edition laufen jetzt von Haus aus sparsam: Leuchten
+  und Unschärfe, die das Handy Bild für Bild neu berechnen müsste, stehen
+  still, und Rauch, Funken, Feuerwerk und der Wind in der Stube brauchen
+  weniger Rechenkraft. Wer ein starkes Handy hat, schaltet in den
+  Einstellungen den Power-Modus ein und bekommt alle Effekte in voller
+  Pracht. Der Schalter gilt nur für das jeweilige Gerät.
+
 - **RetroMind startet schneller** (2026-12-23, PR #498):
   Der Start-Knopf wartet nur noch auf die Start-Töne und nicht mehr auf die
   ganze App samt Gaming und Back to the Future. Die laden jetzt erst, wenn du
