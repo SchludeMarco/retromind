@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Einsteigen und Aussteigen mit Überblendung** (2026-12-23, PR #NNN):
+- **Einsteigen und Aussteigen mit Überblendung** (2026-12-23, PR #489):
   Wählst du in der Stube „Wieder einsteigen“, blendet sie langsam in die
   Zugfahrt über, dazu tutet der Zug laut „tut tuuut“. Danach rattert er
   die ganze Zeit, auch beim Halt, und zwischendurch tutet er zufällig
