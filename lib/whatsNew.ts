@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Noch einmal drücken zum Beenden': {
+    title: 'Press back again to leave',
+    text: 'If you press the back button in the living room or during the landing, RetroMind no longer closes at once. “Press back again to leave” appears at the bottom, and only the second press leaves the app.',
+  },
   'Großer Rundgang: sicherer und sparsamer': {
     title: 'The big check: safer and leaner',
     text: 'The whole app was checked for mistakes and weak spots. It now clears old program parts off your phone instead of collecting them forever. Larger AI videos can be loaded without running into a size limit. Pale little signs such as “NEW” are easier to read. Several gaps in links and interfaces are closed, and outdated building blocks were renewed.',

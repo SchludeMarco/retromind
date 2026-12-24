@@ -1,0 +1,11 @@
+/* "Press back again to leave" (components/LeaveGuard.tsx), over everything, the landing too. */
+.rm-leave {
+  position: fixed; z-index: 2147483001; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px);
+  width: max-content; max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 999px;
+  background: rgba(30, 20, 14, 0.94); color: #fbf2df; font-size: 16px; font-weight: 700; line-height: 1.35; text-align: center;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+}
+.rm-leave.is-on { opacity: 1; transform: translate(-50%, 0); }
+/* Above the NOS button while the room fills the screen. */
+html.rm-landing .rm-leave { bottom: calc(176px + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) { .rm-leave { transition: none; } }
