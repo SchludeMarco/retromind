@@ -65,8 +65,14 @@ def snapshot(path, x, y):
     return big
 
 
+# The rooms one passes on the way back from today, none much older than the destination.
 ROOMS = [('jugend2000/breit/night.webp', 220, 560), ('90er/breit/night.webp', 180, 560), ('80er/breit/night.webp', 1200, 560), ('90er/breit/evening.webp', 1300, 560),
          ('80er/breit/evening.webp', 200, 560), ('70er/breit/evening.webp', 1300, 560), ('kind/evening.webp', 200, 560), ('evening.webp', 180, 560)]
+FROM = [2000, 1990, 1980, 1990, 1980, 1970, 1970, 1970]
+if decade >= 2010:
+    ROOMS = ROOMS[:1] + [('wohn2000/breit/evening.webp', 200, 560), ('jugend2000/breit/evening.webp', 1300, 560), ('wohn2000/breit/night.webp', 1300, 560)]
+else:
+    ROOMS = [p for p, y in zip(ROOMS, FROM) if y >= decade - 20]
 snaps = [snapshot(*p) for p in ROOMS]
 fly = []
 for i in range(34):

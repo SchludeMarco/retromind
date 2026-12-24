@@ -480,22 +480,6 @@ export const StubeHub: React.FC<{
       );
     };
   }, [full, W]);
-  // In its card the call stays above the bar at the bottom of the screen.
-  const [lift, setLift] = useState(0);
-  useEffect(() => {
-    if (landing.stage !== 'open' || !landing.calling) return setLift(0);
-    const fit = () => {
-      const card = roomRef.current?.getBoundingClientRect();
-      const bar = document.querySelector('.rm-bottom-music, .rm-album-tabs')?.getBoundingClientRect();
-      if (card && bar) setLift(Math.max(0, Math.min(card.height / 2, card.bottom - bar.top)));
-    };
-    const t = window.setTimeout(fit, 700);
-    window.addEventListener('scroll', fit, { passive: true });
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener('scroll', fit);
-    };
-  }, [landing.stage, landing.calling]);
   // The view starts at the TV, whose light strikes first, and travels to the radio.
   const spot = ([x, , w]: Rect) => (x + w / 2) / W;
   useEffect(() => {
@@ -652,7 +636,6 @@ export const StubeHub: React.FC<{
     <section ref={sectionRef} aria-label={room.name} className="rm-stube">
       <div
         ref={roomRef}
-        style={{ ['--land-lift' as string]: `${lift}px` }}
         className={`rm-stube-room${covered ? ' is-covered' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
         data-lights={dark ? landing.lit : undefined}
         // Touching the room while it calls: it is theirs now.

@@ -31,6 +31,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'NOS Injection und „Damals & heute“ reagieren sofort': {
+    title: 'NOS Injection and “Then & Now” react at once',
+    text: 'While music played, the music bar lay unseen over the button and caught your finger. Now it lights on the first press. Once the room is back in its card, the button hangs at the ceiling and covers nothing: the bookshelf with “Then & Now” can be tapped again.',
+  },
+  'Jede Zeitreise ist jetzt ein Film': {
+    title: 'Every time travel is a film now',
+    text: 'Not just the 90s any more: from the 60s to today, every decade has its own neon tunnel with its own colors and things. And in every room you come out of the TV: in the 70s out of colorful swirls, in the children’s room out of the test picture, in the living room out of the sunset, from 2000 on out of glowing waves. Then the lights of that room go on to the beat. Still, only what your trip needs is loaded.',
+  },
   'NOS Injection zündet beim ersten Druck': {
     title: 'NOS Injection fires on the first press',
     text: 'Sometimes you had to press twice: when your finger was already there before the button came up, or landed just beside it. Both count now, and the button lights up and vibrates at once. If you let go for a moment, the gauge falls back more slowly.',

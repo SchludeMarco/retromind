@@ -6,6 +6,8 @@ html.rm-landing, html.rm-landing body { overflow: hidden; }
 /* Everything else steps aside and slides in again afterwards. */
 :is(.rm-album-head, .rm-stube-rooms, .rm-stube-light, .rm-stube-hint) { transition: opacity 0.5s ease; }
 html.rm-landing :is(.rm-album-head, .rm-stube-rooms, .rm-stube-light, .rm-stube-hint, .rm-fixed:not(.rm-stube-sheet-wrap)) { opacity: 0 !important; pointer-events: none !important; }
+/* What is inside too: the music bar takes touches itself and lay unseen over the NOS button. */
+html.rm-landing .rm-fixed:not(.rm-stube-sheet-wrap) * { pointer-events: none !important; }
 html.rm-landed .rm-album-head { animation: rm-land-down 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
 html.rm-landed .rm-album-tabs { animation: rm-land-up 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
 @keyframes rm-land-down { from { translate: 0 -60px; opacity: 0; } }
@@ -54,14 +56,16 @@ html.rm-landed .rm-album-tabs { animation: rm-land-up 0.7s cubic-bezier(0.2, 1.2
 .rm-stube-room.is-calling .rm-stube-thing.is-radio::after { animation-delay: 0.5s; border-color: #ff2fa0; }
 @keyframes rm-land-ring { 0% { transform: scale(0.9); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.45); opacity: 0; } }
 
+/* In the card it hangs at the ceiling, where nothing else can be tapped: at the
+   bottom it covered the bookshelf and hid behind the music bar. */
 .rm-land-call {
-  position: absolute; z-index: 7; left: 50%; bottom: calc(14px + var(--land-lift, 0px)); translate: -50% 0;
+  position: absolute; z-index: 7; left: 50%; top: 12px; translate: -50% 0;
   display: flex; align-items: stretch; border: 2px solid #ffb347; border-radius: 999px; overflow: hidden; white-space: nowrap; color: #fff3dc;
   background: linear-gradient(180deg, #43230f, #1d0e07);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.55), 0 0 26px rgb(255 138 31 / 0.55);
   animation: rm-land-pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both, rm-land-beat 0.96s ease-out 0.4s infinite;
 }
-.is-landing > .rm-land-call { bottom: calc(max(7vh, 36px) + env(safe-area-inset-bottom)); }
+.is-landing > .rm-land-call { top: auto; bottom: calc(max(7vh, 36px) + env(safe-area-inset-bottom)); }
 .rm-land-call.is-held { animation: none; transform: scale(0.96); border-color: #fff2c0; box-shadow: 0 6px 20px rgb(0 0 0 / 0.55), 0 0 44px rgb(255 150 40 / 0.95); }
 /* It fills up with fire while it is held. */
 .rm-land-call::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #ff5a00, #ffb01f 80%, #fff2c0); transform-origin: left; transform: scaleX(var(--k, 0)); opacity: 0.55; pointer-events: none; }

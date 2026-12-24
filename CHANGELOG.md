@@ -7,6 +7,21 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **NOS Injection und „Damals & heute“ reagieren sofort** (2026-12-24, PR #515):
+  Lief Musik, lag die Musikleiste unsichtbar über dem Knopf und fing den Finger
+  ab. Jetzt zündet er gleich beim ersten Druck. Ist die Stube wieder in ihrer
+  Karte, hängt der Knopf oben an der Decke und verdeckt nichts mehr: Das
+  Bücherregal mit „Damals & heute“ lässt sich wieder antippen.
+
+- **Jede Zeitreise ist jetzt ein Film** (2026-12-24, PR #515):
+  Nicht mehr nur in die 90er: Von den 60ern bis heute hat jedes Jahrzehnt
+  seinen eigenen Neon-Tunnel mit seinen Farben und Dingen, von Rakete und
+  Rollschuh bis zur Drohne. Und in jedem Zimmer kommst du aus dem Fernseher
+  heraus: in den 70ern aus bunten Kringeln, im Kinderzimmer aus dem Testbild,
+  im Wohnzimmer aus dem Sonnenuntergang, ab 2000 aus leuchtenden Wellen. Danach
+  gehen die Lichter des jeweiligen Zimmers im Takt an. Geladen wird weiter nur,
+  was deine Reise braucht.
+
 - **NOS Injection zündet beim ersten Druck** (2026-12-24, PR #514):
   Bisher musste man manchmal zweimal drücken: wenn der Finger schon lag, bevor
   der Knopf da war, oder knapp danebenlag. Beides zählt jetzt, und der Knopf
