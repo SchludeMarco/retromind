@@ -33,11 +33,14 @@ const clamp = (v: number, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, v));
 export interface PanView { left: number; right: number }
 
 /** room: a new one starts afresh, with `middle` (a share of its width) in the frame's middle.
- *  busy: an area is open, which ends the drift. */
-export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean) {
+ *  busy: an area is open, which ends the drift.
+ *  led: the landing leads the view (lib/landing.ts), the drift waits. */
+export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false) {
   const look = useRef<Look>({ x: 0, y: 0 });
   const go = useRef<(way: -1 | 1) => void>(() => {});
   const settle = useRef<() => void>(() => {});
+  const lead = useRef<(on: boolean) => void>(() => {});
+  const aim = useRef<(share: number, ms: number, y?: number) => void>(() => {});
   // In steps, for the arrows at the edges: no render on every frame.
   const [view, setView] = useState<PanView>({ left: 0, right: 0 });
 
@@ -153,10 +156,38 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       glideTo(to < step * 0.4 ? 0 : to > 1 - step * 0.4 ? 1 : to, 170);
     };
 
+    // The landing: a spot (a share of the room's width) comes to the middle.
+    aim.current = (share, ms, y) => {
+      if (drag || !spare.x) return;
+      halt();
+      moved = true;
+      if (y !== undefined) pan.y = y;
+      const from = pan.x;
+      const to = clamp((share * width - el.clientWidth / 2) / spare.x, 0, 1);
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const t = ms ? Math.min(1, Math.max(0, now - t0) / ms) : 1;
+        // Sets off and comes to rest softly.
+        pan.x = from + (to - from) * t * t * (3 - 2 * t);
+        update();
+        if (t < 1) raf = requestAnimationFrame(step);
+      };
+      step(t0);
+    };
+    lead.current = (on) => {
+      if (on && drift === 'on') drift = 'held';
+      else if (!on && drift === 'held' && !drag) {
+        halt();
+        pace = 0;
+        drift = 'on';
+      }
+    };
+
     let drag: { id: number; x: number; y: number; at: Pan; on: boolean; trail: { t: number; x: number }[] } | null = null;
     let swiped = false;
     const onDown = (e: PointerEvent) => {
-      if (drag || e.button !== 0) return;
+      // The landing's own buttons lie over the room (components/LandingCall.tsx).
+      if (drag || e.button !== 0 || (e.target as HTMLElement).closest('.rm-land-call, .rm-land-skip')) return;
       swiped = false;
       halt();
       // Held still under the finger, so a tap hits what it aimed at.
@@ -275,7 +306,9 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
   useEffect(() => {
     if (busy) settle.current();
   }, [busy]);
+  useEffect(() => lead.current(led), [led, room]);
 
   const step = useCallback((way: -1 | 1) => go.current(way), []);
-  return { lookRef: look, view, step };
+  const lookAt = useCallback((share: number, ms: number, y?: number) => aim.current(share, ms, y), []);
+  return { lookRef: look, view, step, lookAt };
 }

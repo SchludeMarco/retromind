@@ -6,6 +6,8 @@ import { DECADES_DB } from '../constants';
 import { sharedAudioContext } from '../lib/clockSounds';
 import { isMusicDucked, onMusicDuck } from '../lib/musicDuck';
 import { hitClipUrl, hitOf, yearOf } from '../lib/yearFacts';
+import { startBeat } from '../lib/landingBeat';
+import { TimeStreaks } from './TimeStreaks';
 import type { CapturedMemory } from '../types';
 
 // The "wow" of arriving (Marco, 2026-10-14: "Wenn man in der App angekommen
@@ -18,7 +20,9 @@ import type { CapturedMemory } from '../types';
 // 2. lock-in: a flash, a shockwave ring, a deep boom, and the year in huge
 //    glowing digits with the decade's title, while things of that decade
 //    (cassette, joystick, disco ball …) burst out of the middle;
-// 3. the show fades and leaves the app with "Welcome to the year …".
+// 3. one flies through the year into the room (lib/landing.ts). Since
+//    2026-12-24 the tunnel rushes on behind all of it (TimeStreaks) and a
+//    beat sets in with the year (lib/landingBeat.ts).
 // Since Marco's second wish list (2026-10-14): under the year it says what the
 // year stands for ("1989 … the year of the fall of the Berlin Wall",
 // lib/yearFacts), the visitor's own memories (photos and terms they already
@@ -33,7 +37,7 @@ import type { CapturedMemory } from '../types';
 // isn't shown. Sounds are Web Audio, quiet at first and off when muted.
 
 const RACE_MS = 1900;
-const HOLD_MS = 2600;
+const HOLD_MS = 1700;
 // With the hit playing, the year stays a little longer.
 const HIT_HOLD_MS = 4600;
 const FADE_MS = 700;
@@ -160,7 +164,9 @@ export const ArrivalShow: React.FC<{
   onMusic?: (on: boolean) => void;
   /** The app's music is playing: then it keeps playing and the fanfare stays silent. */
   musicPlaying?: boolean;
-}> = ({ birthDate, year, decade, onLock, onDone, onFade, memories = [], onMusic, musicPlaying = false }) => {
+  /** The app's music really sounds: no beat of ours. */
+  appMusic?: boolean;
+}> = ({ birthDate, year, decade, onLock, onDone, onFade, memories = [], onMusic, musicPlaying = false, appMusic = false }) => {
   const now = new Date();
   const present: Stamp = { month: now.getMonth(), day: now.getDate(), year: now.getFullYear() };
   const [, m, d] = birthDate.split('-').map(Number);
@@ -283,6 +289,8 @@ export const ArrivalShow: React.FC<{
     boom(!hitBuffer.current);
     onLockRef.current();
     startHit();
+    // The beat carries on into the room, unless music plays already.
+    if (!hitPlay.current && !appMusic) startBeat();
   };
 
   useEffect(() => {
@@ -317,6 +325,7 @@ export const ArrivalShow: React.FC<{
       return () => window.clearTimeout(t);
     }
     if (phase === 'fade') {
+      if (!appMusic) startBeat();
       fade();
       const t = window.setTimeout(() => onDoneRef.current(), FADE_MS);
       return () => window.clearTimeout(t);
@@ -369,6 +378,7 @@ export const ArrivalShow: React.FC<{
       aria-label={tr(`Arrived in ${year}`, `Angekommen in ${year}`)}
     >
       <div className="rm-arrival-stars" aria-hidden="true" />
+      <TimeStreaks speed={phase === 'race' ? 2.2 : phase === 'locked' ? 0.5 : 3.4} />
       <div className="rm-tc" aria-hidden={phase !== 'race'}>
         <TimeCircuitRow label={tr('Destination time', 'Zielzeit')} stamp={shown} tone="red" locked={phase !== 'race'} />
         <TimeCircuitRow label={tr('Present time', 'Gegenwart')} stamp={present} tone="green" />

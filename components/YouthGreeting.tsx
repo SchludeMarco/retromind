@@ -3,11 +3,13 @@ import { tr } from '../lib/i18n';
 import type { LifeStage } from '../lib/lifeStage';
 
 // Back from the time machine and standing in the Stube: a big greeting over
-// the thawing room that fits how old you were then (Marco, 2026-12-22): 0-12
+// the room that fits how old you were then (Marco, 2026-12-22): 0-12
 // "Welcome back to your childhood!" in many colours, 13-21 "… to your youth!"
 // in blues, any other time simply "Welcome back!" in light tones. Each letter
 // bobs up and down on its own. It never takes a tap and goes away by itself.
 const SHOW_MS = 5000;
+/** After the landing: shorter, bobbing on the beat, higher up. */
+const QUICK_MS = 2600;
 
 const COLORS: Record<LifeStage, string[]> = {
   childhood: ['#ff5a5f', '#ffa62b', '#ffe14d', '#6be36b', '#4cc9ff', '#b98cff', '#ff7ac8'],
@@ -21,12 +23,13 @@ const LINES: Record<LifeStage, () => [string, string]> = {
   later: () => ['', tr('Welcome back!', 'Willkommen zurück!')],
 };
 
-export const YouthGreeting: React.FC<{ stage: LifeStage; onDone: () => void }> = ({ stage, onDone }) => {
+export const YouthGreeting: React.FC<{ stage: LifeStage; onDone: () => void; quick?: boolean }> = ({ stage, onDone, quick }) => {
   const done = useRef(onDone);
   done.current = onDone;
   useEffect(() => {
-    const t = window.setTimeout(() => done.current(), SHOW_MS);
+    const t = window.setTimeout(() => done.current(), quick ? QUICK_MS : SHOW_MS);
     return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [small, big] = LINES[stage]();
   const colors = COLORS[stage];
@@ -55,7 +58,7 @@ export const YouthGreeting: React.FC<{ stage: LifeStage; onDone: () => void }> =
       </React.Fragment>
     ));
   return (
-    <div className={`rm-youth is-${stage}`} role="status" style={{ animationDuration: `${SHOW_MS}ms` }}>
+    <div className={`rm-youth is-${stage}${quick ? ' is-quick' : ''}`} role="status" style={{ animationDuration: `${quick ? QUICK_MS : SHOW_MS}ms` }}>
       <span className="sr-only">{`${small} ${big}`.trim()}</span>
       <p className="rm-youth-text" aria-hidden="true">
         {small && <span className="rm-youth-small">{letters(small)}</span>}

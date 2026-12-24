@@ -1,0 +1,188 @@
+import { useSyncExternalStore } from 'react';
+import { closeStubeArea } from '../components/StubeHub';
+import { BEAT_S, beatRuns, dropBeat, fadeBeat, msToBeat, strikeLight } from './landingBeat';
+import { vibrate } from './haptics';
+
+// The landing (Marco, 2026-12-24: "direkt nachdem man die Zeitreise gemacht
+// hat flacht der raketenmäßige Start sehr abrupt ab … Die Power vom Anfang
+// der App soll erhalten bleiben und den User zur Handlung bewegen"). It
+// replaces the frost that froze the room after the journey. One flies through
+// the year straight into the dark room, which fills the screen; its lights
+// strike one after another on the beat; then the radio calls "Turn up 1994!",
+// the one thing to do. Held until it is full, the beat drops and the party
+// lights go on. Then, or after a while without a touch, the room becomes its
+// card again and the rest of the page slides in.
+//
+//   dark    under the arrival show, set up unseen
+//   lights  strikes 1 … 5 (LIGHTS)
+//   call    the radio calls, the room still fills the screen
+//   drop    it was turned up
+//   open    the room is its card again; the call stays for a while if unanswered
+//
+// Drawn by components/StubeHub.tsx and components/LandingCall.tsx.
+
+export type LandingStage = 'off' | 'dark' | 'lights' | 'call' | 'drop' | 'open';
+export interface Landing {
+  stage: LandingStage;
+  /** How many lights are on, 0 … LIGHTS. */
+  lit: number;
+  /** The radio still wants to be turned up. */
+  calling: boolean;
+  /** It was just turned up: party lights for a while. */
+  party: boolean;
+}
+
+export const LIGHTS = 5;
+/** From the start of the flight through the year to the first light, at least. */
+const FIRST_LIGHT_MS = 750;
+const STRIKE_MS = BEAT_S * 1000;
+/** From the last light to the call. */
+const CALL_AFTER_MS = 900;
+/** The room fills the screen this long if nobody touches anything. */
+const CALL_MS = 8000;
+const DROP_MS = 2600;
+/** … and in its card the call waits this much longer. */
+const WAIT_MS = 40_000;
+
+let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false };
+const PARTY_MS = 9000;
+let partyTimer: number | undefined;
+let dropping = false;
+const listeners = new Set<() => void>();
+let timers: number[] = [];
+const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+const clearTimers = () => {
+  timers.forEach((t) => window.clearTimeout(t));
+  timers = [];
+};
+
+/** The room fills the screen and everything else steps aside. */
+export const landingFull = (s: LandingStage) => s === 'dark' || s === 'lights' || s === 'call' || s === 'drop';
+
+function set(next: Partial<Landing>) {
+  const was = landingFull(state.stage);
+  state = { ...state, ...next };
+  const full = landingFull(state.stage);
+  document.documentElement.classList.toggle('rm-landing', full);
+  if (was && !full) {
+    document.documentElement.classList.add('rm-landed');
+    window.setTimeout(() => document.documentElement.classList.remove('rm-landed'), 900);
+  }
+  listeners.forEach((fn) => fn());
+}
+
+export const getLanding = () => state;
+export function useLanding(): Landing {
+  return useSyncExternalStore(
+    (fn) => {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+    getLanding,
+    getLanding
+  );
+}
+
+// Only a room that is on the page can be landed in.
+let rooms = 0;
+export function roomMounted(): () => void {
+  rooms++;
+  return () => {
+    rooms--;
+    if (!rooms) endLanding();
+  };
+}
+
+/** Behind the arrival show: the room takes the whole screen, still dark. */
+export function prepareLanding() {
+  if (!rooms || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // An open area of the room is put away; anything else in front (the train
+  // ride, a quiz, the settings) stays, and the room lands without a show.
+  if (document.querySelector('.rm-stube-sheet')) closeStubeArea();
+  if (document.querySelector('[aria-modal="true"]:not(.rm-stube-sheet), .rm-iv')) return;
+  clearTimers();
+  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  set({ stage: 'dark', lit: 0, calling: false });
+  // Should the show never come to its end, nobody stays in the dark.
+  later(startLights, 9000);
+}
+
+function strike(n: number) {
+  set({ stage: 'lights', lit: n });
+  strikeLight(n);
+  vibrate(n === LIGHTS ? 60 : 18);
+  if (n < LIGHTS) later(() => strike(n + 1), msToBeat(STRIKE_MS * 0.6, STRIKE_MS));
+  else later(call, CALL_AFTER_MS);
+}
+
+/** The flight through the year begins: the lights strike on the beat. */
+export function startLights() {
+  if (state.stage !== 'dark') return;
+  clearTimers();
+  later(() => strike(1), msToBeat(FIRST_LIGHT_MS, FIRST_LIGHT_MS));
+}
+
+function call() {
+  clearTimers();
+  set({ stage: 'call', lit: LIGHTS, calling: true });
+  later(settle, CALL_MS);
+}
+
+/** A tap while the lights go on: all of them at once. */
+export function skipLights() {
+  if (state.stage !== 'dark' && state.stage !== 'lights') return;
+  clearTimers();
+  strike(LIGHTS);
+}
+
+/** The room becomes its card again. */
+export function settle() {
+  if (!landingFull(state.stage)) return;
+  const { calling } = state;
+  clearTimers();
+  set({ stage: 'open', lit: LIGHTS });
+  if (calling) {
+    fadeBeat(4);
+    later(endLanding, WAIT_MS);
+  } else endLanding();
+}
+
+/** Someone is steering the room: no more waiting for the call to time out. */
+export function holdCall(on: boolean) {
+  if (!state.calling || dropping) return;
+  clearTimers();
+  if (!on) later(state.stage === 'call' ? settle : endLanding, state.stage === 'call' ? CALL_MS : WAIT_MS);
+}
+
+/** Turned up all the way. */
+export function dropLanding() {
+  if (!state.calling || dropping) return;
+  dropping = true;
+  clearTimers();
+  // Room and lights go off together with the chorus, on the beat.
+  const wait = dropBeat();
+  if (wait) later(drop, wait);
+  else drop();
+}
+
+function drop() {
+  clearTimers();
+  dropping = false;
+  vibrate([60, 40, 60, 40, 180]);
+  const full = state.stage === 'call';
+  set({ stage: full ? 'drop' : 'open', calling: false, party: true });
+  window.clearTimeout(partyTimer);
+  partyTimer = window.setTimeout(() => set({ party: false }), PARTY_MS);
+  // The chorus plays on for a while, unless the visitor's own music takes over before (App.tsx).
+  if (beatRuns()) fadeBeat(3, 15);
+  later(full ? settle : endLanding, DROP_MS);
+}
+
+export function endLanding() {
+  if (state.stage === 'off') return;
+  const { calling } = state;
+  clearTimers();
+  dropping = false;
+  set({ stage: 'off', lit: LIGHTS, calling: false });
+  if (calling) fadeBeat(2);
+}

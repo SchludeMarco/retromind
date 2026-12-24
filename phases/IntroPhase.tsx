@@ -66,6 +66,7 @@ export const IntroPhase: React.FC<{
   /** The chat with the other guests (the phone in the Stube). */
   onGuestChat?: () => void;
   chatUnread?: boolean;
+  musicPlaying?: boolean;
 }> = (props) => {
   const warm = useWarmChrome();
   const album = useAlbum();
@@ -542,7 +543,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
     };
     return (
       <div className="max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
-        <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} />
+        <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} music={!!props.musicPlaying} />
         <React.Suspense fallback={null}>
           <AlbumNextStep
             profile={profile}
@@ -583,7 +584,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
 // news on the phone, the window until Back to the Future was opened once.
 // Today's cards live inside the calendar now, so a call for one of them
 // (the green box, the side panel) first opens the calendar.
-const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: CapturedMemory[]; chatUnread: boolean }> = ({ panels, memories, chatUnread }) => {
+const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: CapturedMemory[]; chatUnread: boolean; music: boolean }> = ({ panels, memories, chatUnread, music }) => {
   const { left } = useTodayDone(memories);
   React.useEffect(() => {
     let again: number | undefined;
@@ -603,6 +604,7 @@ const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: Cap
   }, []);
   return (
     <StubeHub
+      music={music}
       panels={panels}
       badges={{
         calendar: left > 0 ? { text: tr(`${left} open`, `${left} offen`) } : undefined,

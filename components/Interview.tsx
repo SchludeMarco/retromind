@@ -6,7 +6,6 @@ import { playChime } from '../lib/uiSounds';
 import { doorWaiting } from '../lib/advent';
 import { tapFeel } from '../lib/roomSounds';
 import { playRewind, REWIND_SECONDS } from '../lib/clockSounds';
-import { thawLeftMs } from '../lib/thaw';
 import { FavoriteBands } from './FavoriteBands';
 import { AnswerBack, QuestionCard } from './LifeQuestions';
 import { decadeOfYear, questionById as lifeById } from '../lib/lifeQuestions';
@@ -153,18 +152,9 @@ export const Interview: React.FC<InterviewProps> = (props) => {
       };
       raf = requestAnimationFrame(step);
     };
-    // Boarding: first the frost over the Stube has to thaw away (lib/thaw),
-    // then the picture stays. At a new station: the ride and the "Ding-dong"
+    // Boarding: the picture stays for a moment. At a new station: the ride and the "Ding-dong"
     // first, then the picture stays.
-    let delay = 0;
-    const wait = (ms: number) => {
-      delay = window.setTimeout(() => {
-        const frost = thawLeftMs();
-        if (frost > 0) return wait(frost + ARRIVE_PAUSE_MS);
-        begin();
-      }, ms);
-    };
-    wait(!arrived ? 0 : first ? ARRIVE_PAUSE_MS + (boarding ? FADE_MS : 0) : TRAVEL_MS + 1800 + ARRIVE_PAUSE_MS);
+    const delay = window.setTimeout(begin, !arrived ? 0 : first ? ARRIVE_PAUSE_MS + (boarding ? FADE_MS : 0) : TRAVEL_MS + 1800 + ARRIVE_PAUSE_MS);
     const stop = () => { window.clearTimeout(delay); cancelAnimationFrame(raf); };
     box.addEventListener('touchstart', stop, { once: true, passive: true });
     box.addEventListener('wheel', stop, { once: true, passive: true });

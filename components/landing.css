@@ -1,0 +1,95 @@
+/* The landing after the time travel (lib/landing.ts): the room fills the
+   screen in the dark, its lights strike on the beat, the radio calls. Only
+   opacity and transform move, so a phone keeps up. */
+
+html.rm-landing, html.rm-landing body { overflow: hidden; }
+/* Everything else steps aside and slides in again afterwards. */
+:is(.rm-album-head, .rm-stube-rooms, .rm-stube-light, .rm-stube-hint) { transition: opacity 0.5s ease; }
+html.rm-landing :is(.rm-album-head, .rm-stube-rooms, .rm-stube-light, .rm-stube-hint, .rm-fixed:not(.rm-stube-sheet-wrap)) { opacity: 0 !important; pointer-events: none !important; }
+html.rm-landed .rm-album-head { animation: rm-land-down 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+html.rm-landed .rm-album-tabs { animation: rm-land-up 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+@keyframes rm-land-down { from { translate: 0 -60px; opacity: 0; } }
+@keyframes rm-land-up { from { translate: 0 80px; opacity: 0; } }
+
+.rm-stube { position: relative; }
+.rm-stube-room.is-landing {
+  position: absolute; z-index: 30; left: var(--land-x); top: var(--land-y); width: var(--land-w); height: var(--land-h);
+  max-width: none; margin: 0; border-radius: 0; box-shadow: none; touch-action: none;
+}
+
+/* The dark, one step lighter with every light. */
+.rm-land-dark { position: absolute; inset: -2%; background: #06030f; pointer-events: none; transition: opacity 0.14s linear; }
+.rm-stube-room[data-lights] :is(.rm-stube-post, .rm-stube-lamp) { filter: brightness(0.5); }
+.rm-stube-room:is([data-lights='0'], [data-lights='1'], [data-lights='2']) :is(.rm-stube-post, .rm-stube-lamp) { filter: brightness(0.16); }
+.rm-stube-room[data-lights='5'] :is(.rm-stube-post, .rm-stube-lamp) { filter: none; }
+/* 1 TV, computer and lava lamp · 2 neon · 3 fairy lights, stars, railway · 4 radio · 5 ceiling lamp. */
+.rm-stube-room[data-lights='0'] :is(.rm-glow-screen, .rm-glow-halo, .rm-stube-tv, .rm-stube-lava),
+.rm-stube-room:is([data-lights='0'], [data-lights='1']) .rm-glow-neon,
+.rm-stube-room:is([data-lights='0'], [data-lights='1'], [data-lights='2']) :is(.rm-glow-wall, .rm-glow-bulbs, .rm-glow-stars, .rm-glow-dot),
+.rm-stube-room:is([data-lights='0'], [data-lights='1'], [data-lights='2'], [data-lights='3']) :is(.rm-glow-speaker, .rm-glow-eq),
+.rm-stube-room[data-lights]:not([data-lights='5']) :is(.rm-stube-lampglow, .rm-stube-dust, .rm-glow-dim, .rm-glow-party) { visibility: hidden; }
+.rm-stube-room[data-lights] .rm-stube-notes { visibility: hidden; }
+/* While it fills the screen there is one thing to do: no signs, no arrows. */
+.rm-stube-room.is-landing :is(.rm-stube-label, .rm-stube-badge, .rm-stube-more) { opacity: 0; }
+/* A touch on the room only takes it over (StubeHub's onClick), it opens nothing yet. */
+.rm-stube-room.is-landing :is(.rm-stube-more, .rm-stube-hits > *) { pointer-events: none; }
+:is(.rm-stube-label, .rm-stube-badge) { transition: opacity 0.5s ease; }
+
+.rm-land-flash { position: absolute; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; color: #19f0ff;
+  background: radial-gradient(closest-side, #fff 2%, currentColor 16%, color-mix(in srgb, currentColor 35%, transparent) 48%, transparent);
+  animation: rm-land-flash 0.6s cubic-bezier(0.1, 0.6, 0.3, 1) both; }
+.rm-land-flash.is-2 { color: #ff2fa0; }
+.rm-land-flash.is-3 { color: #ffc21f; }
+.rm-land-flash.is-4 { color: #39ff88; }
+.rm-land-flash.is-5 { color: #ffdf9a; animation-duration: 0.9s; }
+@keyframes rm-land-flash { 0% { opacity: 1; transform: scale(0.35); } 100% { opacity: 0; transform: scale(1.1); } }
+.rm-land-skip { position: absolute; inset: 0; z-index: 5; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* The radio calls: rings run out from it. */
+.rm-stube-room.is-calling .rm-stube-thing.is-radio::before,
+.rm-stube-room.is-calling .rm-stube-thing.is-radio::after {
+  content: ''; position: absolute; inset: 0; border-radius: 22px; border: 4px solid #ffb347; pointer-events: none;
+  animation: rm-land-ring 1.5s ease-out infinite;
+}
+.rm-stube-room.is-calling .rm-stube-thing.is-radio::after { animation-delay: 0.5s; border-color: #ff2fa0; }
+@keyframes rm-land-ring { 0% { transform: scale(0.9); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.45); opacity: 0; } }
+
+.rm-land-call {
+  position: absolute; z-index: 6; left: 50%; bottom: calc(14px + var(--land-lift, 0px)); translate: -50% 0;
+  display: flex; align-items: center; gap: 12px; padding: 8px 22px 8px 8px; border: 2px solid #ffb347; border-radius: 999px;
+  background: linear-gradient(180deg, #43230f, #1d0e07); color: #fff3dc; text-align: left; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.55), 0 0 26px rgb(255 138 31 / 0.55);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  animation: rm-land-pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both, rm-land-beat 0.96s ease-out 0.6s infinite;
+}
+.is-landing > .rm-land-call { bottom: calc(max(7vh, 36px) + env(safe-area-inset-bottom)); padding: 12px 30px 12px 12px; gap: 16px; }
+.rm-land-call:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.rm-land-call:active { animation-play-state: paused; }
+@keyframes rm-land-pop { from { transform: scale(0.3); opacity: 0; } }
+@keyframes rm-land-beat { 0% { transform: scale(1.05); } 40%, 100% { transform: scale(1); } }
+.rm-land-dial { flex: none; width: 56px; height: 56px; }
+.is-landing > .rm-land-call .rm-land-dial { width: 84px; height: 84px; }
+.rm-land-arc { stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--k, 0) * 100); }
+.rm-land-knob { transform-origin: 50px 50px; transform: rotate(calc(-128deg + var(--k, 0) * 256deg)); }
+.rm-land-text { display: flex; flex-direction: column; }
+.rm-land-text strong { font: 900 clamp(18px, 5cqi, 24px)/1.15 'Epilogue', system-ui, sans-serif; }
+.is-landing > .rm-land-call strong { font-size: clamp(22px, 6.4cqi, 34px); }
+.rm-land-text small { font: 700 14px/1.35 'Plus Jakarta Sans', system-ui, sans-serif; color: #ffcf8a; }
+
+/* The further it is turned up, the more the room shakes; then it drops. */
+.rm-stube-room.is-calling > .rm-stube-pan > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-shake 0.11s linear infinite; }
+@keyframes rm-land-shake {
+  0%, 100% { translate: 0 0; }
+  25% { translate: calc(var(--rm-crank, 0) * 1.1cqi) calc(var(--rm-crank, 0) * -0.7cqi); }
+  50% { translate: calc(var(--rm-crank, 0) * -0.9cqi) calc(var(--rm-crank, 0) * 0.8cqi); }
+  75% { translate: calc(var(--rm-crank, 0) * 0.6cqi) calc(var(--rm-crank, 0) * 0.9cqi); }
+}
+.rm-stube-room.is-drop > .rm-stube-pan > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-thump 0.48s cubic-bezier(0.1, 0.7, 0.3, 1) 5; }
+@keyframes rm-land-thump { 0% { scale: 1.045; } 100% { scale: 1; } }
+.rm-land-drop { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle at 50% 45%, #fff, #ffd36b 30%, rgb(255 47 160 / 0.7) 65%, transparent); animation: rm-land-drop 0.8s ease-out both; }
+@keyframes rm-land-drop { from { opacity: 0.95; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-land-call, .rm-stube-room.is-calling .rm-stube-thing.is-radio::before, .rm-stube-room.is-calling .rm-stube-thing.is-radio::after,
+  .rm-stube-room > .rm-stube-pan > *, .rm-land-flash, .rm-land-drop, html.rm-landed :is(.rm-album-head, .rm-album-tabs) { animation: none !important; }
+}

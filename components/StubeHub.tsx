@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { tr } from '../lib/i18n';
 import { playPop, playTap } from '../lib/uiSounds';
@@ -11,7 +11,10 @@ import { StubeWind, deepVar, roomWidth, type WindRoom } from './StubeWind';
 import { useStubePan } from './useStubePan';
 import { EngineSwitch } from './EngineSwitch';
 import { PartySwitch, StubeGlow } from './StubeGlow';
+import { LandingCall } from './LandingCall';
+import { endLanding, landingFull, roomMounted, settle, skipLights, useLanding } from '../lib/landing';
 import './stubeHub.css';
+import './landing.css';
 
 // The Stube as the start page (Marco, 2026-12-20, from the design canvas
 // "RetroMind Stube": "Sehr cool! Bauen bitte"; the same evening: "zu künstlich
@@ -89,6 +92,9 @@ const TINT_NEAR: Record<keyof StubeTints, number> = { wall: 1, curtain: 1, seat:
 /** The post in the middle of a wide room, and how near it is (scripts/stube-wide.py). */
 const POST: Rect = [1024, 0, 37, 1536];
 const POST_NEAR = 2.42;
+
+/** The ceiling lamp is the last light of the landing. */
+const LANDING_LAMP = 5;
 
 /** Things only some rooms have. */
 type Extra = 'pc' | 'shelf' | 'board' | 'train';
@@ -403,7 +409,9 @@ function nightDepth(d: Daylight): number {
 export const StubeHub: React.FC<{
   panels: Record<StubeArea, StubePanel>;
   badges?: Partial<Record<StubeArea, { text: string; tone?: 'red' | 'green' }>>;
-}> = ({ panels, badges = {} }) => {
+  /** The visitor's own music plays. */
+  music?: boolean;
+}> = ({ panels, badges = {}, music = false }) => {
   const light = useDaylight();
   const roomId = useStubeRoom();
   const room = ROOMS[roomId];
@@ -418,10 +426,90 @@ export const StubeHub: React.FC<{
   const openRef = useRef(open);
   openRef.current = open;
   const panRef = useRef<HTMLDivElement>(null);
-  const { lookRef, view, step } = useStubePan(roomRef, panRef, roomId, room.wide ? 0.25 : 0.5, !!open);
+  const landing = useLanding();
+  const full = landingFull(landing.stage);
+  const dark = landing.stage === 'dark' || landing.stage === 'lights';
+  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, room.wide ? 0.25 : 0.5, !!open, full);
   const W = roomWidth(room.wide);
   const pct = place(W);
   const deepAt = (near: number) => deepVar(near, W);
+
+  // The landing (lib/landing.ts): the room fills the screen from where it sits
+  // in the page, whose layout stays as it is, and shrinks back into its card.
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(roomMounted, []);
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const el = roomRef.current;
+    if (!full || !section || !el) return;
+    section.style.height = `${section.offsetHeight}px`;
+    const fit = () => {
+      const r = section.getBoundingClientRect();
+      const w = document.documentElement.clientWidth;
+      const h = window.innerHeight;
+      el.style.setProperty('--land-x', `${-r.left}px`);
+      el.style.setProperty('--land-y', `${-r.top}px`);
+      el.style.setProperty('--land-w', `${w}px`);
+      el.style.setProperty('--land-h', `${h}px`);
+      // The whole room, a little higher than the screen and never narrower.
+      el.style.setProperty('--rm-room-h', `${Math.ceil(Math.max(h * 1.12, (w * 1.02 * H) / W))}px`);
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    // The page may still be sliding in: measured again, unseen behind the show.
+    const again = [120, 400, 900, 1500].map((ms) => window.setTimeout(fit, ms));
+    return () => {
+      again.forEach((t) => window.clearTimeout(t));
+      window.removeEventListener('resize', fit);
+      const from = el.getBoundingClientRect();
+      section.style.height = '';
+      ['--land-x', '--land-y', '--land-w', '--land-h', '--rm-room-h'].forEach((p) => el.style.removeProperty(p));
+      el.classList.remove('is-landing');
+      const to = el.getBoundingClientRect();
+      if (!to.width || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const dx = from.left + from.width / 2 - to.left - to.width / 2;
+      const dy = from.top + from.height / 2 - to.top - to.height / 2;
+      el.animate(
+        [{ transform: `translate(${dx}px, ${dy}px) scale(${Math.min(1.6, from.height / to.height)})`, zIndex: 30 }, { transform: 'none', zIndex: 30 }],
+        { duration: 650, easing: 'cubic-bezier(0.3, 0, 0.15, 1)' }
+      );
+    };
+  }, [full, W]);
+  // In its card the call stays above the bar at the bottom of the screen.
+  const [lift, setLift] = useState(0);
+  useEffect(() => {
+    if (landing.stage !== 'open' || !landing.calling) return setLift(0);
+    const fit = () => {
+      const card = roomRef.current?.getBoundingClientRect();
+      const bar = document.querySelector('.rm-bottom-music, .rm-album-tabs')?.getBoundingClientRect();
+      if (card && bar) setLift(Math.max(0, Math.min(card.height / 2, card.bottom - bar.top)));
+    };
+    const t = window.setTimeout(fit, 700);
+    window.addEventListener('scroll', fit, { passive: true });
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('scroll', fit);
+    };
+  }, [landing.stage, landing.calling]);
+  // The view starts at the TV, whose light strikes first, and travels to the radio.
+  const spot = ([x, , w]: Rect) => (x + w / 2) / W;
+  useEffect(() => {
+    if (landing.stage === 'off') return;
+    const radio = spot(room.things.radio);
+    // Once the room has its new size.
+    const raf = requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (landing.stage === 'dark') lookAt(spot(room.screen), 0, 0.5);
+        else if (landing.stage === 'lights') lookAt(radio, 2300);
+        else if (landing.stage === 'open') lookAt(radio, 0, 0.3);
+      })
+    );
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [landing.stage, roomId]);
+  useEffect(() => {
+    if (open) endLanding();
+  }, [open]);
   useEffect(() => announce(open?.id ?? null), [open?.id]);
   useEffect(() => () => announce(null), []);
 
@@ -532,6 +620,14 @@ export const StubeHub: React.FC<{
     return () => window.removeEventListener(STUBE_EVENT, on);
   }, []);
 
+  // Where the lights of the landing are: TV, neon, fairy lights, radio, ceiling lamp.
+  const flashAt = (n: number): React.CSSProperties => {
+    const at = [room.screen, [200, 400, 400, 200], [300, 260, 500, 120], room.things.radio, LAMP][n - 1] as Rect;
+    const size = n === LANDING_LAMP ? 3200 : 1300;
+    return pct(at[0] + at[2] / 2 - size / 2, at[1] + at[3] / 2 - size / 2, size, size);
+  };
+  const stubeYear = useStubeTime()?.year ?? null;
+
   const rainy = weather === 'rain' || weather === 'storm';
   // The photo of the current light on top, the next one fading over it, the
   // old ones staying until the fade is done.
@@ -548,8 +644,17 @@ export const StubeHub: React.FC<{
     (v, i, a) => a.indexOf(v) === i
   );
   return (
-    <section aria-label={room.name} className="rm-stube">
-      <div ref={roomRef} className={`rm-stube-room is-${phase}`}>
+    <section ref={sectionRef} aria-label={room.name} className="rm-stube">
+      <div
+        ref={roomRef}
+        style={{ ['--land-lift' as string]: `${lift}px` }}
+        className={`rm-stube-room is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.stage === 'drop' ? ' is-drop' : ''}`}
+        data-lights={dark ? landing.lit : undefined}
+        // Touching the room while it calls: it is theirs now.
+        onClick={(e) => {
+          if (landing.stage === 'call' && !(e.target as HTMLElement).closest('.rm-land-call')) settle();
+        }}
+      >
         <div ref={panRef} className="rm-stube-pan" style={{ aspectRatio: `${W} / ${H}` }}>
         <div className="rm-stube-scene">
           <div className="rm-stube-breath">
@@ -572,8 +677,9 @@ export const StubeHub: React.FC<{
                 style={{ ...deepAt(TINT_NEAR[k]), backgroundColor: tints[k]!, opacity: 0.85 - weight('evening') * 0.25 - weight('night') * 0.45, WebkitMaskImage: `url(${room.tints[k]})`, maskImage: `url(${room.tints[k]})` }} />
             ) : null
           )}
+          {full && <div className="rm-land-dark" style={{ opacity: dark ? [0.93, 0.82, 0.7, 0.58, 0.42, 0][landing.lit] : 0 }} aria-hidden="true" />}
           {/* Fairy lights, neon, running screens, the radio, party lights. */}
-          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={lit} paused={!!open} />
+          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open} />
           {room.post && (
             <div className="rm-stube-post rm-deep" style={{ ...pct(...POST), ...deepAt(POST_NEAR) }} aria-hidden="true">
               {shotsShown.map((s) => (
@@ -611,6 +717,10 @@ export const StubeHub: React.FC<{
             <span>♫</span>
             <span>♪</span>
           </div>
+          {/* The landing: every light that strikes flashes over the room. */}
+          {landing.stage === 'lights' && landing.lit > 0 && (
+            <div key={landing.lit} className={`rm-land-flash is-${landing.lit}`} style={flashAt(landing.lit)} aria-hidden="true" />
+          )}
           <div className="rm-stube-shade rm-stube-fx" style={{ opacity: shade }} aria-hidden="true" />
           </div>
         </div>
@@ -651,6 +761,9 @@ export const StubeHub: React.FC<{
         })}
         </div>
         </div>
+        {dark && <button type="button" className="rm-land-skip" onClick={skipLights} aria-label={tr('Switch all lights on', 'Alle Lichter an')} />}
+        {landing.stage === 'drop' && <div className="rm-land-drop" aria-hidden="true" />}
+        {landing.calling && <LandingCall year={stubeYear} roomRef={roomRef} music={music} />}
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {
           if (view[side] < 0.03) return null;

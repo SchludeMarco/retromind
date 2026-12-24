@@ -2824,10 +2824,16 @@ html[data-theme="nachtschicht"] .splash-start:active {
   animation: rmArrivalIn 260ms ease-out both;
 }
 .rm-arrival-show.is-fade {
-  animation: rmArrivalOut 700ms ease-in forwards;
+  animation: rmArrivalOut 700ms linear forwards;
 }
 @keyframes rmArrivalIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rmArrivalOut { to { opacity: 0; transform: scale(1.06); filter: blur(4px); } }
+/* Not a fade but a flight: the year comes at you and you go right through it. */
+@keyframes rmArrivalOut { 0%, 35% { opacity: 1; } 100% { opacity: 0; } }
+.rm-arrival-show.is-fade .rm-arrival-year { animation: rmYearThrough 700ms cubic-bezier(0.6, 0, 0.9, 0.5) forwards; }
+.rm-arrival-show.is-fade .rm-arrival-digits { animation: none; filter: none; }
+.rm-arrival-show.is-fade :is(.rm-arrival-eyebrow, .rm-arrival-title, .rm-tc, .rm-arrival-skip) { opacity: 0; transition: opacity 150ms linear; }
+@keyframes rmYearThrough { from { transform: scale(1); opacity: 1; } 70% { opacity: 1; } to { transform: scale(9); opacity: 0; } }
+.rm-arrival-streaks { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* Stars rushing past while the counter races. */
 .rm-arrival-stars {
@@ -2950,10 +2956,11 @@ html[data-theme="nachtschicht"] .splash-start:active {
   line-height: 1;
   margin: -0.5em 0 0 -0.5em;
   opacity: 0;
-  animation: rmBurst 2.6s cubic-bezier(0.15, 0.7, 0.3, 1) var(--d) forwards;
+  animation: rmArrivalBurst 2.6s cubic-bezier(0.15, 0.7, 0.3, 1) var(--d) forwards;
   filter: drop-shadow(0 0 10px rgb(255 220 150 / 0.6));
 }
-@keyframes rmBurst {
+/* Not "rmBurst": that is the confetti's, further down, and the later one wins. */
+@keyframes rmArrivalBurst {
   0% { transform: rotate(var(--a)) translateX(0) rotate(calc(-1 * var(--a))) scale(0.2); opacity: 0; }
   12% { opacity: 1; }
   70% { opacity: 1; }
@@ -4216,27 +4223,17 @@ html[data-ticker] .rm-bottom-music {
 }
 @media (prefers-reduced-motion: reduce) { .rm-decade-ghosts { display: none; } }
 
-/* ------------------------------------------------------------------
-   Frozen Stube after the time travel (components/ThawOverlay.tsx):
-   frost and ice crystals over the whole screen, everything beneath
-   stands still, then the ice thaws from the middle outwards.
-   ------------------------------------------------------------------ */
-@property --thaw {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: -25%;
-}
-html.rm-frozen body *:not(.rm-thaw):not(.rm-thaw *):not(.rm-arrival-show):not(.rm-arrival-show *):not(.rm-youth):not(.rm-youth *) {
-  animation-play-state: paused !important;
-}
 /* "Welcome back to your childhood / youth" over the Stube after the journey
-   (components/YouthGreeting.tsx), above the thawing frost. */
+   (components/YouthGreeting.tsx). */
 .rm-youth {
   position: fixed; inset: 0; z-index: 1060; pointer-events: none;
   display: flex; align-items: center; justify-content: center; padding: 0 16px 12vh; text-align: center;
   background: radial-gradient(ellipse 85% 34% at 50% 44%, rgb(10 5 2 / 0.78) 0%, rgb(10 5 2 / 0.5) 55%, transparent 100%);
   animation: rmYouth 5s ease-in-out both;
 }
+/* After the landing it is shorter, higher up and lets the room shine through. */
+.rm-youth.is-quick { padding-bottom: 34vh; background: radial-gradient(ellipse 90% 30% at 50% 33%, rgb(10 5 2 / 0.6) 0%, rgb(10 5 2 / 0.35) 55%, transparent 100%); }
+.rm-youth.is-quick .rm-youth-letter { animation-duration: 0.48s; }
 @keyframes rmYouth { 0% { opacity: 0; } 12%, 80% { opacity: 1; } 100% { opacity: 0; } }
 .rm-youth-text { margin: 0; animation: rmYouthIn 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
 @keyframes rmYouthIn { from { transform: scale(0.7); } to { transform: scale(1); } }
@@ -4253,72 +4250,6 @@ html.rm-frozen body *:not(.rm-thaw):not(.rm-thaw *):not(.rm-arrival-show):not(.r
 }
 @keyframes rmYouthBob { 0%, 100% { transform: translateY(0.12em); } 50% { transform: translateY(-0.16em); } }
 @media (prefers-reduced-motion: reduce) { .rm-youth, .rm-youth-text, .rm-youth-letter { animation: none; } }
-.rm-thaw {
-  position: fixed;
-  inset: 0;
-  z-index: 1050;
-  pointer-events: none;
-  overflow: hidden;
-  --thaw: -25%;
-  -webkit-mask-image: radial-gradient(circle farthest-corner at 50% 50%, transparent var(--thaw), #000 calc(var(--thaw) + 25%));
-  mask-image: radial-gradient(circle farthest-corner at 50% 50%, transparent var(--thaw), #000 calc(var(--thaw) + 25%));
-  animation: rmFreezeIn 250ms ease-out both;
-}
-.rm-thaw.is-thaw {
-  animation: rmThaw var(--thaw-ms, 2000ms) cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
-}
-@keyframes rmFreezeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rmThaw {
-  0% { --thaw: -25%; opacity: 1; }
-  85% { opacity: 1; }
-  100% { --thaw: 100%; opacity: 0; }
-}
-/* The cold: colours drained, a blue chill. */
-.rm-thaw-chill {
-  position: absolute;
-  inset: 0;
-  background: rgb(150 195 255 / 0.32);
-  -webkit-backdrop-filter: saturate(0.15) brightness(1.1) contrast(0.85) blur(1px);
-  backdrop-filter: saturate(0.15) brightness(1.1) contrast(0.85) blur(1px);
-}
-/* Frost on the glass, thickest at the edges and in the corners. */
-.rm-thaw-frost {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 75% at 50% 50%, rgb(225 240 255 / 0.22) 20%, rgb(215 235 255 / 0.65) 70%, rgb(240 248 255 / 0.95) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.98 0 0 0 0 1 0 0 0 1.6 -0.6'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.95;
-}
-/* Ice crystals: little six-armed stars scattered over the frost. */
-.rm-thaw-crystals {
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-opacity='0.75'%3E%3Cg transform='translate(40 46)' stroke-width='1.4'%3E%3Cpath d='M0-16V16M-13.9-8L13.9 8M-13.9 8L13.9-8M0-10l-4-4M0-10l4-4M0 10l-4 4M0 10l4 4'/%3E%3C/g%3E%3Cg transform='translate(132 30) scale(.6)' stroke-width='1.8'%3E%3Cpath d='M0-16V16M-13.9-8L13.9 8M-13.9 8L13.9-8'/%3E%3C/g%3E%3Cg transform='translate(120 128) scale(.85)' stroke-width='1.5'%3E%3Cpath d='M0-16V16M-13.9-8L13.9 8M-13.9 8L13.9-8M0-10l-4-4M0-10l4-4M0 10l-4 4M0 10l4 4M8.7-5l1-5.5M-8.7 5l-1 5.5'/%3E%3C/g%3E%3Cg transform='translate(30 140) scale(.45)' stroke-width='2'%3E%3Cpath d='M0-16V16M-13.9-8L13.9 8M-13.9 8L13.9-8'/%3E%3C/g%3E%3Cpath d='M70 90l14-6 10 8 12-4M150 80l10 10M92 160l8-12 10 4' stroke-width='.8' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, rgb(0 0 0 / 0.45) 10%, #000 70%);
-  mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, rgb(0 0 0 / 0.45) 10%, #000 70%);
-  filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.8));
-}
-/* Melt water running down the glass. */
-.rm-thaw-drop {
-  position: absolute;
-  top: -2vh;
-  width: 6px;
-  height: 9px;
-  border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-  background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 0.95), rgb(170 210 255 / 0.55) 60%, rgb(120 170 230 / 0.35));
-  box-shadow: 0 -14px 0 -2px rgb(200 230 255 / 0.35);
-  animation: rmDrop 1.2s cubic-bezier(0.5, 0, 0.9, 0.6) both;
-}
-@keyframes rmDrop {
-  from { transform: translateY(8vh); opacity: 0; }
-  15% { opacity: 1; }
-  to { transform: translateY(calc(8vh + var(--fall, 30vh))); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rm-thaw { display: none; }
-}
 
 /* Welcome screen: is the Spotify app ready for full songs? (SplashScreen
    SpotifyAppCheck, Marco 2026-11-29, same notice as at the gaming door). */

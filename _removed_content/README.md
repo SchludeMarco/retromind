@@ -298,3 +298,7 @@ gebaut oder ausgeliefert.
   Boden, Tropfen und Ölkante am Startknopf, Spritzer auf dem Glas beim Druck auf
   „Start“), entfernt am 2026-12-23, ersetzt durch Öl, das am Logo herunterläuft
   (Marco: „Die Ölflecken können weg“).
+- `thaw.ts.txt`: der Frost über der Stube nach der Zeitreise (Eiskristalle,
+  Auftauen von der Mitte aus, samt Stilen), entfernt am 2026-12-24, ersetzt
+  durch die Landung im dunklen Zimmer (Marco: der Schwung nach der Zeitreise
+  soll nicht so plötzlich abreißen).

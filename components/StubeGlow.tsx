@@ -3,6 +3,7 @@ import { deepVar } from './StubeWind';
 import { isPowerMode } from '../lib/powerMode';
 import { playTap } from '../lib/uiSounds';
 import { tr } from '../lib/i18n';
+import { useLanding } from '../lib/landing';
 import type { StubeRoomId } from '../lib/stubeRoom';
 import './stubeGlow.css';
 
@@ -372,7 +373,9 @@ export const StubeGlow: React.FC<{
   paused: boolean;
 }> = ({ roomId, W, screen, flat, tvNear, radioNear, trainNear, lit, paused }) => {
   const g = GLOWS[roomId];
-  const on = useParty();
+  const picked = useParty();
+  // Turning up the radio after the landing lights the party for a while.
+  const on = useLanding().party || picked;
   const pct = (x: number, y: number, w: number, h: number): React.CSSProperties => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%`, width: `${(w / W) * 100}%`, height: `${(h / H) * 100}%` });
   const halo = ([x, y, w, h]: Rect) => pct(x - w * 1.1, y - h * 1.5, w * 3.2, h * 3.9);
   const deep = (near: number) => deepVar(near, W);
