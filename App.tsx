@@ -5,6 +5,7 @@ import {
   VideoStatus,
   GalleryItem,
   BuzzwordCategory,
+  CapturedMemory,
 } from './types';
 import {
   generateDeepQuestion,
@@ -35,6 +36,7 @@ import { setStubeTime } from './lib/stubeStyle';
 import { TimeWarp } from './components/TimeWarp';
 import { getLanding, landingFull, prepareLanding, startLights, useLanding } from './lib/landing';
 import { wantFilms } from './lib/films';
+import { gas, pickNextYear, speedoAt } from './lib/speedo';
 import { beatRuns, fadeBeat } from './lib/landingBeat';
 import { setRoomEra } from './lib/roomEra';
 import { useChildhoodMusic } from './lib/childhoodMusic';
@@ -106,7 +108,7 @@ const App: React.FC = () => {
     phase, setPhase,
     resumeTarget, setResumeTarget,
     user, setUser,
-    memories, setMemories, memoryFor, perspectiveFor, upsertMemory,
+    memories, setMemories, memoryFor, perspectiveFor, upsertMemory: putMemory,
     diaryEntry, setDiaryEntry,
     clickedBuzzwords, setClickedBuzzwords,
     travelDate, setTravelDate,
@@ -115,6 +117,11 @@ const App: React.FC = () => {
     resetJourney, importSession, exportSession,
     storageFull,
   } = session;
+  // A new memory steps on the gas in the Stube (lib/speedo.ts).
+  const upsertMemory = useCallback((memory: CapturedMemory) => {
+    if (!memories.some((m) => m.id === memory.id)) gas('memory');
+    putMemory(memory);
+  }, [memories, putMemory]);
 
   // Where the time machine goes (lib/travelDate.ts): the date picked on the
   // time circuits, else today when you were 16, else 30.12.1989. Its decade furnishes
@@ -745,14 +752,19 @@ const App: React.FC = () => {
   // Room and colours of the Stube follow the destination, but only once its
   // journey has begun (dateSeenRef), so they change behind the time machine.
   useEffect(() => {
-    if (verified && dateSeenRef.current === destinationDate) setStubeTime(destinationDate, user.birthDate);
+    if (!verified || dateSeenRef.current !== destinationDate) return;
+    setStubeTime(destinationDate, user.birthDate);
+    speedoAt(destinationDate, travelYear);
   }, [destinationDate, user.birthDate, verified, showSplash, warping, travel]);
   // A building block of "Wie war's damals?" is a destination: the time machine
   // goes there right away (no settling time like typing a date), on the
   // birthday's day of that year. False if it is already there.
-  const travelToYear = (year: number): boolean => {
+  const dateIn = (year: number) => {
     const day = /^\d{4}-\d{2}-\d{2}$/.test(user.birthDate) ? user.birthDate.slice(5) : '06-15';
-    const date = `${year}-${day === '02-29' ? '02-28' : day}`;
+    return `${year}-${day === '02-29' ? '02-28' : day}`;
+  };
+  const travelToYear = (year: number): boolean => {
+    const date = dateIn(year);
     if (date === destinationDate) return false;
     dateSeenRef.current = date;
     setTravelDate(date);
@@ -1386,6 +1398,11 @@ const App: React.FC = () => {
               memories={memories}
               onSaveMemory={upsertMemory}
               onTravelYear={(y) => { playSFX('click'); travelToYear(y); }}
+              // The speedometer in the Stube at 88: a surprise year, its films loaded ahead.
+              jump={{
+                ready: () => wantFilms(dateIn(pickNextYear(birthYear, travelYear)), user.birthDate),
+                go: () => travelToYear(pickNextYear(birthYear, travelYear)),
+              }}
               onOpenLifeLine={() => { playSFX('click'); setLifeLineOpen(true); }}
               showTimetravel={verified && !showSplash}
               onGuestChat={verified ? () => { playSFX('click'); setChatWith(null); setIsGuestChatOpen(true); } : undefined}

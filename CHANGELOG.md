@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der Tacho in der Stube: Gib Gas bis 88 MPH** (2026-12-24, PR #516):
+  Oben im Zimmer hängt jetzt der Tacho vom Start. Er zeigt immer genau einen
+  nächsten Schritt, ein Tipp darauf bringt dich hin. NOS Injection, Jahresrätsel,
+  Erinnerung, Umfrage, alte Gewohnheit und Spielhalle bringen je 22 MPH, ein
+  Blick auf Fernseher, Radio, Helden und die anderen Dinge 11. Funken fliegen
+  zum Tacho, der Motor heult auf, das Zimmer bebt. Bei 88 zündet der Zeitsprung
+  in ein Überraschungsjahr aus deinem Leben, und die nächste Runde beginnt.
+  Wer lieber in Ruhe schaut, tippt auf den Tacho, dann wird er klein.
+
 - **NOS Injection und „Damals & heute“ reagieren sofort** (2026-12-24, PR #515):
   Lief Musik, lag die Musikleiste unsichtbar über dem Knopf und fing den Finger
   ab. Jetzt zündet er gleich beim ersten Druck. Ist die Stube wieder in ihrer
