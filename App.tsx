@@ -34,7 +34,7 @@ import { YouthGreeting } from './components/YouthGreeting';
 import { lifeStage, type LifeStage } from './lib/lifeStage';
 import { setStubeTime } from './lib/stubeStyle';
 import { TimeWarp } from './components/TimeWarp';
-import { getLanding, landingFull, prepareLanding, startLights, useLanding } from './lib/landing';
+import { getLanding, landingFull, prepareLanding, startedToday, startLights, useLanding } from './lib/landing';
 import { wantFilms } from './lib/films';
 import { useBackStep } from './lib/backStep';
 import { gas, pickNextYear, speedoAt } from './lib/speedo';
@@ -713,6 +713,7 @@ const App: React.FC = () => {
   const launchFromSplash = useCallback(() => {
     if (!verified || !birthYear) return;
     launchedShowRef.current = true;
+    setQuickShow(startedToday());
     showSpeaksRef.current = false;
     setArrivalKey((k) => k + 1);
     setArrivalShow(true);
@@ -728,7 +729,9 @@ const App: React.FC = () => {
   const showSpeaksRef = useRef(false);
   const [arrivalKey, setArrivalKey] = useState(0);
   const [warping, setWarping] = useState(0);
+  const [quickShow, setQuickShow] = useState(false);
   const arriveFromWarp = useCallback(() => {
+    setQuickShow(false);
     showSpeaksRef.current = true;
     setArrivalKey((k) => k + 1);
     setArrivalShow(true);
@@ -1128,7 +1131,7 @@ const App: React.FC = () => {
           decade={String(Math.min(2020, Math.max(1960, Math.floor(travelYear / 10) * 10)))}
           onLock={() => {
             // The room takes the screen behind the show, if it is what comes next.
-            if (album && verified && phase === 'intro' && albumTab === 'home' && !interviewOpen && !lifeLineOpen && !lifeQuiz && !albumMenuOpen && !isSettingsOpen && !isChatOpen && !isGuestChatOpen) prepareLanding();
+            if (album && verified && phase === 'intro' && albumTab === 'home' && !interviewOpen && !lifeLineOpen && !lifeQuiz && !albumMenuOpen && !isSettingsOpen && !isChatOpen && !isGuestChatOpen) prepareLanding(quickShow);
             if (showSpeaksRef.current) announceYear(travelYear);
             else announceWelcomeBack(finishGreeting);
           }}
@@ -1142,6 +1145,7 @@ const App: React.FC = () => {
           onMusic={handleFanfare}
           musicPlaying={spotify.isPlaying || !greetingDone}
           appMusic={spotify.isPlaying}
+          quick={quickShow}
         />
       )}
       {youthGreeting && verified && !showSplash && !arrivalShow && !warping && !interviewOpen && phase === 'intro' && landing.stage !== 'dark' && landing.stage !== 'lights' && (

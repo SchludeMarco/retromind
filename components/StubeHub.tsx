@@ -7,6 +7,8 @@ import { useWindowWeather } from '../lib/weather';
 import { setStubeRoom, stubeRoomKind, useStubeRoom, type StubeRoomId, type StubeRoomKind } from '../lib/stubeRoom';
 import { stubeTints, useStubeTime, type StubeTints } from '../lib/stubeStyle';
 import { usePowerMode } from '../lib/powerMode';
+import { WallThings } from './WallThings';
+import { wallOf } from '../lib/wallThings';
 import { StubeWind, deepVar, roomWidth, type WindRoom } from './StubeWind';
 import { useStubePan } from './useStubePan';
 import { EngineSwitch } from './EngineSwitch';
@@ -19,7 +21,9 @@ import { gas, useSpeedo, type GasId } from '../lib/speedo';
 import { loadThingFilms, playThingFilm, warmThingFilm } from '../lib/thingFilms';
 import { BURN_MS, callAgain, endLanding, landingFull, roomMounted, settle, skipLights, useLanding } from '../lib/landing';
 import './stubeHub.css';
+import { useRoomCall, type Caller } from './useRoomCall';
 import './landing.css';
+import './roomCall.css';
 
 // The Stube as the start page (Marco, 2026-12-20, from the design canvas
 // "RetroMind Stube": "Sehr cool! Bauen bitte"; the same evening: "zu künstlich
@@ -411,6 +415,12 @@ function nightDepth(d: Daylight): number {
   return Math.max(0, 1 - away / 4) * 0.3;
 }
 
+const CALL_TEXT: Record<Caller, string> = {
+  phone: tr('☎️ Ring, ring!', '☎️ Ring, ring!'),
+  tv: tr('📺 Switch me on!', '📺 Schalt mich ein!'),
+  train: tr('🚂 All aboard!', '🚂 Alle einsteigen!'),
+};
+
 /** Having a look at a thing gives a little gas; calendar and album are only doors. */
 const look = (id: StubeArea) => {
   if (id === 'pc') gas('arcade');
@@ -432,7 +442,8 @@ export const StubeHub: React.FC<{
   const room = ROOMS[roomId];
   const power = usePowerMode();
   const SHOT_SRC = room.src;
-  const tints = stubeTints(useStubeTime());
+  const stubeTime = useStubeTime();
+  const tints = stubeTints(stubeTime);
   const weather = useWindowWeather();
   const [open, setOpen] = useState<{ id: StubeArea; origin: string } | null>(null);
   const roomRef = useRef<HTMLDivElement>(null);
@@ -447,7 +458,13 @@ export const StubeHub: React.FC<{
   // While the rendered landing covers the room, the phone draws nothing under
   // it; shortly before the last light the room wakes up.
   const covered = dark && !!landing.film && landing.lit < 4;
-  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, room.wide ? 0.25 : 0.5, !!open, full);
+  // After a while without a touch something calls: first a phone with news, else what gives gas.
+  const spun = useSpeedo().done;
+  const callers = ([badges.phone ? 'phone' : null, 'train', 'tv', 'phone'] as (Caller | null)[])
+    .filter((id): id is Caller => !!id && !!room.things[id])
+    .sort((a, b) => Number(!(a === 'phone' && badges.phone) && spun.includes(a)) - Number(!(b === 'phone' && badges.phone) && spun.includes(b)));
+  const caller = useRoomCall(roomRef, !open && !full && !landing.calling && !landing.party, callers);
+  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, room.wide ? 0.25 : 0.5, !!open, full || !!caller);
   const W = roomWidth(room.wide);
   const pct = place(W);
   const deepAt = (near: number) => deepVar(near, W);
@@ -502,13 +519,17 @@ export const StubeHub: React.FC<{
     const raf = requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         if (landing.stage === 'dark') lookAt(landing.film ? radio : spot(room.screen), 0, 0.5);
-        else if (landing.stage === 'lights') lookAt(radio, 2300);
+        else if (landing.stage === 'lights') lookAt(radio, landing.quick ? 1150 : 2300);
         else if (landing.stage === 'open') lookAt(radio, 0, 0.3);
       })
     );
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [landing.stage, roomId]);
+  useEffect(() => {
+    if (caller) lookAt(spot(room.things[caller]!), 1600);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [caller]);
   useEffect(() => {
     if (open) endLanding();
   }, [open]);
@@ -724,9 +745,11 @@ export const StubeHub: React.FC<{
                 style={{ ...deepAt(TINT_NEAR[k]), backgroundColor: tints[k]!, opacity: 0.85 - weight('evening') * 0.25 - weight('night') * 0.45, WebkitMaskImage: `url(${room.tints[k]})`, maskImage: `url(${room.tints[k]})` }} />
             ) : null
           )}
+          {/* Things typical of the decade. */}
+          <WallThings key={roomId} roomId={roomId} year={stubeTime?.year ?? 1985} weight={weight} pct={pct} deep={deepAt(1)} tint={tints.wall} tinted={0.85 - weight('evening') * 0.25 - weight('night') * 0.45} />
           {full && <div className="rm-land-dark" style={{ opacity: dark ? [0.93, 0.82, 0.7, 0.58, 0.42, 0][landing.lit] : 0 }} aria-hidden="true" />}
           {/* Fairy lights, neon, running screens, the radio, party lights. */}
-          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered} />
+          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered} sign={!!wallOf(roomId, stubeTime?.year ?? 1985).sign} />
           {room.post && (
             <div className="rm-stube-post rm-deep" style={{ ...pct(...POST), ...deepAt(POST_NEAR) }} aria-hidden="true">
               {shotsShown.map((s) => (
@@ -791,13 +814,14 @@ export const StubeHub: React.FC<{
             <button
               key={t.id}
               type="button"
-              className={`rm-stube-thing rm-deep is-${t.id}${speedoOn && task?.at === t.id ? ' is-next' : ''}`}
+              className={`rm-stube-thing rm-deep is-${t.id}${speedoOn && task?.at === t.id ? ' is-next' : ''}${caller === t.id ? ' is-caller' : ''}`}
               style={{ ...pct(...at), ...deepAt(near), ['--rm-area' as string]: t.color }}
               onPointerDown={() => warmThingFilm(t.id)}
               onClick={go(t.id)}
               aria-label={`${t.label}: ${p.title}${b ? ` (${b.text})` : ''}`}
             >
               <span className="rm-stube-label">{t.label}</span>
+              {caller === t.id && <span className="rm-stube-bubble" aria-hidden="true">{CALL_TEXT[t.id as Caller]}</span>}
               {b && <span className={`rm-stube-badge is-${b.tone ?? 'red'}`}>{b.text}</span>}
             </button>
           );

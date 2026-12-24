@@ -371,7 +371,9 @@ export const StubeGlow: React.FC<{
   /** 0 by day … 1 by lamplight and at night. */
   lit: number;
   paused: boolean;
-}> = ({ roomId, W, screen, flat, tvNear, radioNear, trainNear, lit, paused }) => {
+  /** Whether the neon sign hangs (lib/wallThings.ts). */
+  sign?: boolean;
+}> = ({ roomId, W, screen, flat, tvNear, radioNear, trainNear, lit, paused, sign = true }) => {
   const g = GLOWS[roomId];
   const picked = useParty();
   // Turning up the radio after the landing lights the party for a while.
@@ -428,7 +430,7 @@ export const StubeGlow: React.FC<{
           </svg>
         </div>
       ))}
-      {g.sign && (
+      {g.sign && sign && (
         <div className="rm-stube-fx rm-glow-part" style={{ ...pct(g.sign === 'moon' ? 245 : 260, g.sign === 'moon' ? 340 : 415, g.sign === 'moon' ? 140 : 200, g.sign === 'moon' ? 130 : 170), ...strength }}>
           {g.sign === 'moon' ? (
             <svg className="rm-glow-neon rm-deep is-1" style={deep(1)} viewBox="0 0 140 130">
