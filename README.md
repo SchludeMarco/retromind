@@ -717,6 +717,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   das nicht reicht, als Laufschrift durch. In der Gaming-Halle steht oben
   links in kleiner Schrift, welcher Song gerade spielt; ein Tipp darauf
   öffnet ebenfalls die Musiksteuerung.
+- **Tacho in der Stube:** Jede Aktion gibt Gas (22 MPH fürs Mitmachen, 11 fürs
+  Anschauen), der Tacho zeigt immer nur einen nächsten Schritt. Bei 88 MPH
+  startet der Zeitsprung in ein Überraschungsjahr aus dem eigenen Leben, dessen
+  Filme dann schon geladen sind. Ein Tipp auf den Tacho macht ihn klein
+  (`lib/speedo.ts`, `components/Speedometer.tsx`).
 - **Nostalgie-Begleiter** – Chat auf Gemini-Basis, mit echtem Gesprächsverlauf.
 - **Perspektivwechsel** – nach einer gespeicherten Erinnerung lässt sich eine
   Frage erzeugen, die denselben Moment aus Sicht einer anderen Person von
@@ -1634,9 +1639,7 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
-- **Schwung nach der Landung, nächste Etappen:** ein Tacho in der
-  Stube, der mit jeder Aktion bis 88 steigt und dann den nächsten Zeitsprung
-  zündet, kurze Filme beim Öffnen der Gegenstände, und Rufe aus dem Zimmer,
+- **Schwung nach der Landung, nächste Etappen:** kurze Filme beim Öffnen der Gegenstände, und Rufe aus dem Zimmer,
   wenn lange nichts passiert.
 - **Jahresrätsel ausbauen:** abends eine Erinnerung per Mitteilung, wenn das
   Rätsel noch offen ist (wie bei der Tages-Challenge der Spielhalle), eine

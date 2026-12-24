@@ -5,6 +5,7 @@ import { ignite } from './afterburner';
 import { FILM_FIRST_LIGHT_MS, readyFilm } from './films';
 import { getStubeRoom } from './stubeRoom';
 import { vibrate } from './haptics';
+import { gas } from './speedo';
 
 // The landing (Marco, 2026-12-24: "direkt nachdem man die Zeitreise gemacht
 // hat flacht der raketenmäßige Start sehr abrupt ab … Die Power vom Anfang
@@ -184,6 +185,7 @@ export function dropLanding() {
 function drop() {
   clearTimers();
   dropping = false;
+  gas('nos');
   vibrate([90, 30, 90, 30, 500]);
   ignite(BURN_MS / 1000);
   const full = state.stage === 'call';
@@ -194,6 +196,14 @@ function drop() {
   // The chorus plays on for a while, unless the visitor's own music takes over before (App.tsx).
   if (beatRuns()) fadeBeat(3, 15);
   later(full ? settle : endLanding, BURN_MS);
+}
+
+/** Called back by the speedometer (components/Speedometer.tsx), in the card. */
+export function callAgain() {
+  if (!rooms || state.calling || state.burning || landingFull(state.stage)) return;
+  clearTimers();
+  set({ stage: 'open', lit: LIGHTS, calling: true, film: null });
+  later(endLanding, WAIT_MS);
 }
 
 /** The X: put away, back to the room as it always is. */

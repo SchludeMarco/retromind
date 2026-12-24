@@ -23,6 +23,7 @@ import { LiveNews } from '../components/LiveNews';
 import { StubeTv } from '../components/StubeTv';
 import { StubeHub, StubeAction, openStubeArea, closeStubeArea, type StubeArea, type StubePanel } from '../components/StubeHub';
 import { openGaming } from '../lib/gamingLink';
+import { gas } from '../lib/speedo';
 import { openTimetravel, timetravelOpened, type TimetravelArea } from '../lib/timetravelLink';
 import { openMusicDock } from '../components/MusicDock';
 import { FavoriteSongsList } from '../components/FavoriteSongs';
@@ -67,6 +68,8 @@ export const IntroPhase: React.FC<{
   onGuestChat?: () => void;
   chatUnread?: boolean;
   musicPlaying?: boolean;
+  /** The time jump of the speedometer in the Stube (lib/speedo.ts). */
+  jump?: { ready: () => void; go: () => void };
 }> = (props) => {
   const warm = useWarmChrome();
   const album = useAlbum();
@@ -543,7 +546,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
     };
     return (
       <div className="max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
-        <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} music={!!props.musicPlaying} />
+        <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} music={!!props.musicPlaying} jump={props.jump} />
         <React.Suspense fallback={null}>
           <AlbumNextStep
             profile={profile}
@@ -584,8 +587,14 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
 // news on the phone, the window until Back to the Future was opened once.
 // Today's cards live inside the calendar now, so a call for one of them
 // (the green box, the side panel) first opens the calendar.
-const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: CapturedMemory[]; chatUnread: boolean; music: boolean }> = ({ panels, memories, chatUnread, music }) => {
-  const { left } = useTodayDone(memories);
+const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: CapturedMemory[]; chatUnread: boolean; music: boolean; jump?: { ready: () => void; go: () => void } }> = ({ panels, memories, chatUnread, music, jump }) => {
+  const { left, done } = useTodayDone(memories);
+  // A card done here and now steps on the gas; the question of the day counts as a memory (App.tsx).
+  const before = React.useRef(done);
+  React.useEffect(() => {
+    for (const id of ['riddle', 'poll', 'habit'] as const) if (done[id] && !before.current[id]) gas(id);
+    before.current = done;
+  });
   React.useEffect(() => {
     let again: number | undefined;
     const on = (e: Event) => {
@@ -605,6 +614,13 @@ const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: Cap
   return (
     <StubeHub
       music={music}
+      jump={jump}
+      today={[
+        ...(done.riddle ? [] : [{ id: 'riddle' as const, icon: '🕰️', text: tr('Crack the year riddle', 'Knack das Jahresrätsel'), run: () => openTodayCard('riddle') }]),
+        ...(done.daily ? [] : [{ id: 'memory' as const, icon: '💬', text: tr('Keep a memory', 'Halt eine Erinnerung fest'), run: () => openTodayCard('daily') }]),
+        ...(done.poll ? [] : [{ id: 'poll' as const, icon: '🗳️', text: tr('Vote in the poll', 'Stimm in der Umfrage ab'), run: () => openTodayCard('poll') }]),
+        ...(done.habit ? [] : [{ id: 'habit' as const, icon: '☕', text: tr('Try an old habit', 'Alte Gewohnheit testen'), run: () => openTodayCard('habit') }]),
+      ]}
       panels={panels}
       badges={{
         calendar: left > 0 ? { text: tr(`${left} open`, `${left} offen`) } : undefined,

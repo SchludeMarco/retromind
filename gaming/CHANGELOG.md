@@ -8,6 +8,15 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Der Tacho in der Stube: Gib Gas bis 88 MPH** (2026-12-24, PR #516):
+  Oben im Zimmer hängt jetzt der Tacho vom Start. Er zeigt immer genau einen
+  nächsten Schritt, ein Tipp darauf bringt dich hin. NOS Injection, Jahresrätsel,
+  Erinnerung, Umfrage, alte Gewohnheit und Spielhalle bringen je 22 MPH, ein
+  Blick auf Fernseher, Radio, Helden und die anderen Dinge 11. Funken fliegen
+  zum Tacho, der Motor heult auf, das Zimmer bebt. Bei 88 zündet der Zeitsprung
+  in ein Überraschungsjahr aus deinem Leben, und die nächste Runde beginnt.
+  Wer lieber in Ruhe schaut, tippt auf den Tacho, dann wird er klein.
+
 - **Das 70er-Jugendzimmer ist doppelt so breit** (2026-12-24, PR #511):
   Wisch am Fenster vorbei: Am Schreibtisch läuft auf dem kleinen Fernseher
   ein Telespiel mit zwei Schlägern, darüber geht es in die Spielhalle. Dazu

@@ -14,7 +14,9 @@ import { PartySwitch, StubeGlow } from './StubeGlow';
 import { FilmLayer } from './FilmLayer';
 import { Afterburner } from './Afterburner';
 import { LandingCall } from './LandingCall';
-import { BURN_MS, endLanding, landingFull, roomMounted, settle, skipLights, useLanding } from '../lib/landing';
+import { Speedometer, type SpeedTask } from './Speedometer';
+import { gas, useSpeedo, type GasId } from '../lib/speedo';
+import { BURN_MS, callAgain, endLanding, landingFull, roomMounted, settle, skipLights, useLanding } from '../lib/landing';
 import './stubeHub.css';
 import './landing.css';
 
@@ -408,12 +410,22 @@ function nightDepth(d: Daylight): number {
   return Math.max(0, 1 - away / 4) * 0.3;
 }
 
+/** Having a look at a thing gives a little gas; calendar and album are only doors. */
+const look = (id: StubeArea) => {
+  if (id === 'pc') gas('arcade');
+  else if (id !== 'calendar' && id !== 'album') gas(id);
+};
+
 export const StubeHub: React.FC<{
   panels: Record<StubeArea, StubePanel>;
   badges?: Partial<Record<StubeArea, { text: string; tone?: 'red' | 'green' }>>;
   /** The visitor's own music plays. */
   music?: boolean;
-}> = ({ panels, badges = {}, music = false }) => {
+  /** Today's cards that are still open, for the speedometer. */
+  today?: { id: 'riddle' | 'memory' | 'poll' | 'habit'; icon: string; text: string; run: () => void }[];
+  /** The next time jump (at 88 MPH): choose it, then go. */
+  jump?: { ready: () => void; go: () => void };
+}> = ({ panels, badges = {}, music = false, today = [], jump }) => {
   const light = useDaylight();
   const roomId = useStubeRoom();
   const room = ROOMS[roomId];
@@ -565,6 +577,7 @@ export const StubeHub: React.FC<{
   // The phone's back button leads back into the room: an area is one step
   // in the history (pushed when it opens, like the Back to the Future layer).
   const openAt = (id: StubeArea, origin: string) => {
+    look(id);
     if (!window.history.state?.[HISTORY_KEY]) {
       try {
         window.history.pushState({ ...(window.history.state || {}), [HISTORY_KEY]: true }, '');
@@ -616,6 +629,37 @@ export const StubeHub: React.FC<{
     return pct(at[0] + at[2] / 2 - size / 2, at[1] + at[3] / 2 - size / 2, size, size);
   };
   const burnLevel = useRef(0);
+
+  // The speedometer (lib/speedo.ts): the one next thing to do. First what one
+  // does, then what one has a look at; the last one that gave gas sends the sparks.
+  const round = useSpeedo();
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = (id: StubeArea) => (e: React.MouseEvent<HTMLElement>) => {
+    const p = panels[id];
+    if (!p.go) return show(id, e.currentTarget);
+    playTap();
+    look(id);
+    p.go(e);
+  };
+  const tasks: (SpeedTask & { id: GasId; at: StubeArea })[] = [
+    ...(reduced ? [] : [{ id: 'nos' as const, at: 'radio' as const, icon: '🔥', text: tr('Fire the NOS Injection', 'NOS Injection zünden'), run: callAgain }]),
+    ...today.map((t) => ({ ...t, at: 'calendar' as const })),
+    { id: 'arcade', at: 'pc', icon: '🕹️', text: tr('Play in the arcade', 'Spiel in der Spielhalle'), run: go('pc') },
+    { id: 'tv', at: 'tv', icon: '📺', text: tr('Switch the TV on', 'Schalt den Fernseher an'), run: go('tv') },
+    { id: 'board', at: 'board', icon: '🌟', text: tr('Meet your heroes', 'Triff deine Helden'), run: go('board') },
+    { id: 'shelf', at: 'shelf', icon: '📚', text: tr('Then & now', 'Damals & heute'), run: go('shelf') },
+    { id: 'radio', at: 'radio', icon: '📻', text: tr('Look at the radio', 'Schau ins Radio'), run: go('radio') },
+    { id: 'train', at: 'train', icon: '🚂', text: tr('Board the train', 'Steig in den Zug'), run: go('train') },
+    { id: 'window', at: 'window', icon: '⚡', text: tr('Look into the future', 'Schau in die Zukunft'), run: go('window') },
+    { id: 'phone', at: 'phone', icon: '☎️', text: tr('Pick up the phone', 'Geh ans Telefon'), run: go('phone') },
+  ];
+  const task = tasks.find((t) => !round.done.includes(t.id) && (t.id === 'arcade' || !!room.things[t.at])) ?? null;
+  const sparkFrom = () => {
+    const last = round.done[round.done.length - 1];
+    const at = last === 'arcade' ? 'pc' : last === 'nos' ? 'radio' : last in room.things ? last : 'calendar';
+    return roomRef.current?.querySelector<HTMLElement>(`.rm-stube-thing.is-${at}`) ?? null;
+  };
+  const speedoOn = !!jump && !full && !landing.calling && !landing.burning;
 
   const rainy = weather === 'rain' || weather === 'storm';
   // The photo of the current light on top, the next one fading over it, the
@@ -732,14 +776,9 @@ export const StubeHub: React.FC<{
             <button
               key={t.id}
               type="button"
-              className={`rm-stube-thing rm-deep is-${t.id}`}
+              className={`rm-stube-thing rm-deep is-${t.id}${speedoOn && task?.at === t.id ? ' is-next' : ''}`}
               style={{ ...pct(...at), ...deepAt(near), ['--rm-area' as string]: t.color }}
-              onClick={(e) => {
-                if (p.go) {
-                  playTap();
-                  p.go(e);
-                } else show(t.id, e.currentTarget);
-              }}
+              onClick={go(t.id)}
               aria-label={`${t.label}: ${p.title}${b ? ` (${b.text})` : ''}`}
             >
               <span className="rm-stube-label">{t.label}</span>
@@ -755,6 +794,7 @@ export const StubeHub: React.FC<{
         {landing.burning && <div className="rm-land-drop" aria-hidden="true" />}
         {(landing.calling || landing.burning) && <Afterburner level={burnLevel} lit={landing.burning} ms={BURN_MS} />}
         {landing.calling && <LandingCall roomRef={roomRef} level={burnLevel} music={music} />}
+        {speedoOn && <Speedometer roomRef={roomRef} task={task} source={sparkFrom} onReady={jump.ready} onJump={jump.go} />}
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {
           if (view[side] < 0.03) return null;

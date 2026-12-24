@@ -1,0 +1,48 @@
+/* The speedometer in the Stube (components/Speedometer.tsx). It hangs where
+   the NOS button hangs, at the ceiling, where nothing else can be tapped. */
+.rm-speedo {
+  position: absolute; z-index: 6; left: 50%; top: 10px; translate: -50% 0; display: flex; align-items: center; width: max-content; max-width: calc(100% - 20px);
+  border: 2px solid #c9ab78; border-radius: 999px; background: linear-gradient(180deg, #2b1a10, #140b06); color: #fff3dc;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.45); animation: rm-speedo-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes rm-speedo-in { from { transform: translateY(-90px); } }
+.rm-speedo button { border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rm-speedo button:focus-visible { outline: 3px solid #ffd36b; outline-offset: 2px; border-radius: 999px; }
+.rm-speedo-dial { position: relative; flex: none; width: 66px; height: 66px; padding: 2px; }
+.rm-speedo-dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.rm-speedo-arc { stroke-dasharray: 100; transition: stroke-dashoffset 1.2s cubic-bezier(0.3, 0, 0.15, 1); }
+.rm-speedo-needle { transform-origin: 50px 50px; transition: transform 1.2s cubic-bezier(0.3, 0, 0.1, 1.25); }
+.rm-speedo-mph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; line-height: 1; }
+.rm-speedo-mph b { font: 700 18px/1.1 'Space Mono', 'Courier New', monospace; color: #ff5c52; text-shadow: 0 0 6px #ff3b30; }
+.rm-speedo-mph i { font: 700 8px/1 'Space Mono', 'Courier New', monospace; letter-spacing: 0.1em; color: #c9ab78; }
+.rm-speedo-go { display: flex; flex-direction: column; min-width: 0; min-height: 56px; justify-content: center; padding: 4px 20px 4px 8px; text-align: left; }
+.rm-speedo-go strong { font: 800 16px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; }
+.rm-speedo-go small { font: 700 13px/1.3 'Plus Jakarta Sans', system-ui, sans-serif; color: #ffcf8a; }
+.rm-speedo.is-small { left: 10px; translate: none; }
+
+/* 88: it glows and becomes the button of the jump. */
+.rm-speedo.is-88 { border-color: #fff2c0; background: linear-gradient(180deg, #ff9a1f, #d92f0f); animation: rm-speedo-hot 0.96s ease-in-out infinite; }
+.rm-speedo.is-88 .rm-speedo-dial { width: 78px; height: 78px; }
+.rm-speedo.is-88 .rm-speedo-mph b { font-size: 24px; color: #fff; text-shadow: 0 0 6px #fff, 0 0 18px #ffd23f; }
+.rm-speedo.is-88 .rm-speedo-go strong { font: italic 900 clamp(22px, 6.6cqi, 30px)/1.1 'Epilogue', system-ui, sans-serif; text-shadow: 0 2px 0 rgb(90 10 0 / 0.6); }
+.rm-speedo.is-88 .rm-speedo-go small { color: #fff; font-weight: 800; }
+@keyframes rm-speedo-hot {
+  0%, 100% { box-shadow: 0 8px 22px rgb(0 0 0 / 0.45), 0 0 18px rgb(255 138 31 / 0.6); transform: scale(1); }
+  50% { box-shadow: 0 8px 22px rgb(0 0 0 / 0.45), 0 0 46px rgb(255 190 60 / 1); transform: scale(1.035); }
+}
+
+.rm-stube-room.is-revving > .rm-stube-pan > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-shake 0.11s linear infinite; }
+.rm-speedo-spark {
+  position: absolute; z-index: 7; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #fff, #ffd23f 40%, rgb(255 90 20 / 0.6) 70%, transparent); box-shadow: 0 0 14px 3px rgb(255 160 40 / 0.8);
+}
+/* The thing in the room that the speedometer means. */
+.rm-stube-thing.is-next::before {
+  content: ''; position: absolute; inset: 0; border: 3px solid #ffd36b; border-radius: 22px; pointer-events: none;
+  animation: rm-land-ring 1.6s ease-out 3 both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-speedo, .rm-speedo.is-88, .rm-stube-thing.is-next::before { animation: none; }
+  .rm-stube-thing.is-next::before { opacity: 0; }
+  .rm-speedo-arc, .rm-speedo-needle { transition: none; }
+}
