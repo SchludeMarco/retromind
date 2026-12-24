@@ -15,7 +15,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 - **Jede Zeitreise ist jetzt ein Film** (2026-12-24, PR #515):
   Nicht mehr nur in die 90er: Von den 60ern bis heute hat jedes Jahrzehnt
-  seinen eigenen Neon-Tunnel mit seinen Farben und Dingen, von Schallplatte und
+  seinen eigenen Neon-Tunnel mit seinen Farben und Dingen, von Rakete und
   Rollschuh bis zur Drohne. Und in jedem Zimmer kommst du aus dem Fernseher
   heraus: in den 70ern aus bunten Kringeln, im Kinderzimmer aus dem Testbild,
   im Wohnzimmer aus dem Sonnenuntergang, ab 2000 aus leuchtenden Wellen. Danach
