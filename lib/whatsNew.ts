@@ -31,6 +31,18 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Ruhigerer Tacho': {
+    title: 'A calmer speedometer',
+    text: 'The “Step on the gas” hint and the NOS button now lie firmly on a layer of their own above the room, to stop the flickering. The red boxes behind the digits are gone.',
+  },
+  'Sparmodus für schwächere Handys': {
+    title: 'Eco mode for weaker phones',
+    text: 'At the bottom of the start screen there is now an “Eco mode” button. With it nothing in the room is computed live any more and the decoration stands still; the films and NOS Injection stay. If RetroMind notices that your phone can’t keep up, it switches on by itself. The settings offer three steps: Eco, Normal and Full. “Normal” runs much smoother too: the room behind the start screen is no longer drawn, and the wind rests during NOS Injection.',
+  },
+  'Aufgeräumt rund um NOS Injection': {
+    title: 'Tidied up around NOS Injection',
+    text: 'The greeting and the signs disappear as soon as you hold the button. It fills up cleanly to the X. The flames are no longer distorted, and in the small card they stand above the bar at the bottom instead of behind it. The party lights no longer drown the room. The ragged strip at the wooden post in the 90s room is gone as well.',
+  },
   'Noch einmal drücken zum Beenden': {
     title: 'Press back again to leave',
     text: 'If you press the back button in the living room or during the landing, RetroMind no longer closes at once. “Press back again to leave” appears at the bottom, and only the second press leaves the app.',

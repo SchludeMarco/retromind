@@ -1168,13 +1168,17 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   ([`lib/preloadSounds.ts`](lib/preloadSounds.ts)); still bei
   ausgeschaltetem Ton und vor dem ersten Tippen.
 
-- **Power-Modus** ([`lib/powerMode.ts`](lib/powerMode.ts),
-  [`lib/lean.css`](lib/lean.css)) – Schalter in den Einstellungen beider
-  Apps, von Haus aus aus: Dann laufen nur Animationen, die der Grafikchip
-  nebenbei schafft (schieben, drehen, blenden), und Rauch, Funken, Feuerwerk
-  und der Wind in der Stube werden gröber gezeichnet. An: alle Effekte in
-  voller Pracht, und die Stube lädt die Fotos aller Tageszeiten vor. Gilt je
-  Gerät und wandert nicht über das Google-Konto mit.
+- **Effekte in drei Stufen** ([`lib/powerMode.ts`](lib/powerMode.ts),
+  [`lib/lean.css`](lib/lean.css)) – in den Einstellungen beider Apps, der
+  **Sparmodus** auch als Knopf auf der Startseite. *Sparen*: Die Stube ist das
+  reine Foto, nichts wird live berechnet (kein Wind, keine Tiefe, kein Rauch,
+  kein laufendes Öl), die Deko steht still; die vorab gerechneten Filme
+  bleiben. *Normal* (Vorgabe): Wind und Tiefe laufen gröber und ruhen während
+  Landung und NOS Injection. *Voll*: alle Effekte, und die Stube lädt die
+  Fotos aller Tageszeiten vor. Schafft ein Handy auf der Startseite weniger
+  als 24 Bilder pro Sekunde oder kommt es später in der Stube nicht mit,
+  schaltet sich der Sparmodus selbst ein, außer man hat schon selbst gewählt.
+  Gilt je Gerät und wandert nicht über das Google-Konto mit.
 
 - **Benachrichtigungen an/aus** ([`lib/push.ts`](lib/push.ts),
   [`api/_push.js`](api/_push.js)) – in den Einstellungen beider Apps der

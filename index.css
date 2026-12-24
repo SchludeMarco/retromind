@@ -1936,11 +1936,22 @@ html[data-theme="nachtschicht"] .splash-start:active {
   border: 2px solid rgb(201 171 120 / 0.6); background: rgb(0 0 0 / 0.45); color: #f1dfb8;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.5); cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.rm-go-toggle:active { transform: scale(0.92); }
+.rm-go-toggle:active, .rm-go-eco:active { transform: scale(0.92); }
+.rm-go-eco {
+  display: inline-flex; align-items: center; gap: 9px; height: 52px; padding: 0 16px 0 13px; border-radius: 999px; text-align: left; font-size: 1.3rem; line-height: 1;
+  border: 2px solid rgb(201 171 120 / 0.6); background: rgb(0 0 0 / 0.6); color: #f1dfb8;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.5); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.rm-go-eco > span:last-child { display: flex; flex-direction: column; gap: 3px; }
+.rm-go-eco b { font: 700 14px/1.1 'Plus Jakarta Sans', system-ui, sans-serif; }
+.rm-go-eco small { font: 600 12px/1.1 'Plus Jakarta Sans', system-ui, sans-serif; color: #d9bd8c; }
+.rm-go-eco.is-on { border-color: #6fcf7c; background: rgb(18 58 28 / 0.85); color: #eaffe6; }
+.rm-go-eco.is-on small { color: #b9efbd; }
+.rm-go-eco:focus-visible { outline: 3px solid #ff9a3c; outline-offset: 3px; }
 .rm-go-toggle:focus-visible { outline: 3px solid #ff9a3c; outline-offset: 3px; }
 .rm-go-toggle.is-off { border-color: rgb(191 75 40 / 0.85); opacity: 0.85; }
 /* Vibration off: the phone is struck through. */
-.rm-go-toggle.is-off:nth-child(2)::after {
+.rm-go-toggle.is-off:last-child::after {
   content: ''; position: absolute; left: 11px; right: 11px; top: 50%; height: 3px; border-radius: 2px;
   background: #bf4b28; transform: rotate(-45deg); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6);
 }

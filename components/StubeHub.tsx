@@ -6,7 +6,7 @@ import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../
 import { useWindowWeather } from '../lib/weather';
 import { setStubeRoom, stubeRoomKind, useStubeRoom, type StubeRoomId, type StubeRoomKind } from '../lib/stubeRoom';
 import { stubeTints, useStubeTime, type StubeTints } from '../lib/stubeStyle';
-import { usePowerMode } from '../lib/powerMode';
+import { useEffectLevel } from '../lib/powerMode';
 import { WallThings } from './WallThings';
 import { wallOf } from '../lib/wallThings';
 import { StubeWind, deepVar, roomWidth, type WindRoom } from './StubeWind';
@@ -440,7 +440,9 @@ export const StubeHub: React.FC<{
   const light = useDaylight();
   const roomId = useStubeRoom();
   const room = ROOMS[roomId];
-  const power = usePowerMode();
+  const level = useEffectLevel();
+  const power = level === 'power';
+  const eco = level === 'eco';
   const SHOT_SRC = room.src;
   const stubeTime = useStubeTime();
   const tints = stubeTints(stubeTime);
@@ -464,7 +466,7 @@ export const StubeHub: React.FC<{
     .filter((id): id is Caller => !!id && !!room.things[id])
     .sort((a, b) => Number(!(a === 'phone' && badges.phone) && spun.includes(a)) - Number(!(b === 'phone' && badges.phone) && spun.includes(b)));
   const caller = useRoomCall(roomRef, !open && !full && !landing.calling && !landing.party, callers);
-  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, room.wide ? 0.25 : 0.5, !!open, full || !!caller);
+  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, room.wide ? 0.25 : 0.5, !!open, full || !!caller, eco);
   const W = roomWidth(room.wide);
   const pct = place(W);
   const deepAt = (near: number) => deepVar(near, W);
@@ -736,7 +738,7 @@ export const StubeHub: React.FC<{
           ))}
           </div>
           {/* Wind from the tilted window, its strength changing at random. */}
-          <StubeWind key={`${roomId}-${power}`} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open || covered} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />
+          {!eco && <StubeWind key={`${roomId}-${power}`} resting={full || landing.calling || landing.burning} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open || covered} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />}
           {/* Wallpaper, curtains and armchairs in the colours of the time,
               paler by lamplight and at night. */}
           {(Object.keys(room.tints) as (keyof StubeTints)[]).map((k) =>
@@ -749,7 +751,7 @@ export const StubeHub: React.FC<{
           <WallThings key={roomId} roomId={roomId} year={stubeTime?.year ?? 1985} weight={weight} pct={pct} deep={deepAt(1)} tint={tints.wall} tinted={0.85 - weight('evening') * 0.25 - weight('night') * 0.45} />
           {full && <div className="rm-land-dark" style={{ opacity: dark ? [0.93, 0.82, 0.7, 0.58, 0.42, 0][landing.lit] : 0 }} aria-hidden="true" />}
           {/* Fairy lights, neon, running screens, the radio, party lights. */}
-          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered} sign={!!wallOf(roomId, stubeTime?.year ?? 1985).sign} />
+          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered || eco} sign={!!wallOf(roomId, stubeTime?.year ?? 1985).sign} />
           {room.post && (
             <div className="rm-stube-post rm-deep" style={{ ...pct(...POST), ...deepAt(POST_NEAR) }} aria-hidden="true">
               {shotsShown.map((s) => (
