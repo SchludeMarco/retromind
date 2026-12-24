@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Dinge in der Stube erwachen': {
+    title: 'The things in the living room wake up',
+    text: 'Tap something and a short film grows out of it: the TV comes on with snow and pulls you into the sunset, the radio booms, the days tear off the calendar, the engine with the 88 rushes out of the tunnel, and the pictures fly out of the photo album. A tap skips the film, and from the second time on it runs faster. The window and the arcade keep their own time tunnel.',
+  },
   'Die Zurück-Taste führt in die Stube': {
     title: 'The back button leads into the living room',
     text: 'Pressing back in “Then & Now”, with your heroes or at any other station used to throw you out of the app. Now it takes you back into the living room, right at the top. The back button leads out of the train ride into the room, too.',

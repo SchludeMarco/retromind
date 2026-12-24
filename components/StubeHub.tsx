@@ -16,6 +16,7 @@ import { Afterburner } from './Afterburner';
 import { LandingCall } from './LandingCall';
 import { Speedometer, type SpeedTask } from './Speedometer';
 import { gas, useSpeedo, type GasId } from '../lib/speedo';
+import { loadThingFilms, playThingFilm, warmThingFilm } from '../lib/thingFilms';
 import { BURN_MS, callAgain, endLanding, landingFull, roomMounted, settle, skipLights, useLanding } from '../lib/landing';
 import './stubeHub.css';
 import './landing.css';
@@ -634,8 +635,22 @@ export const StubeHub: React.FC<{
   // does, then what one has a look at; the last one that gave gas sends the sparks.
   const round = useSpeedo();
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Its film grows out of the thing itself, also when the speedometer was tapped.
+  const film = (id: StubeArea) => playThingFilm(id, roomRef.current?.querySelector(`.rm-stube-thing.is-${id}`)?.getBoundingClientRect(), music);
+  useEffect(() => {
+    if (landing.stage !== 'off' && landing.stage !== 'open') return;
+    // Only once one really stands in the room: nothing lies over it, no journey runs.
+    const t = window.setInterval(() => {
+      const r = roomRef.current?.getBoundingClientRect();
+      if (!r || document.hidden || !roomRef.current!.contains(document.elementFromPoint(r.left + r.width / 2, Math.min(window.innerHeight * 0.6, r.top + r.height / 2)))) return;
+      window.clearInterval(t);
+      void loadThingFilms();
+    }, 1500);
+    return () => window.clearInterval(t);
+  }, [landing.stage]);
   const go = (id: StubeArea) => (e: React.MouseEvent<HTMLElement>) => {
     const p = panels[id];
+    film(id);
     if (!p.go) return show(id, e.currentTarget);
     playTap();
     look(id);
@@ -778,6 +793,7 @@ export const StubeHub: React.FC<{
               type="button"
               className={`rm-stube-thing rm-deep is-${t.id}${speedoOn && task?.at === t.id ? ' is-next' : ''}`}
               style={{ ...pct(...at), ...deepAt(near), ['--rm-area' as string]: t.color }}
+              onPointerDown={() => warmThingFilm(t.id)}
               onClick={go(t.id)}
               aria-label={`${t.label}: ${p.title}${b ? ` (${b.text})` : ''}`}
             >

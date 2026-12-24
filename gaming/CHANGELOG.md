@@ -8,6 +8,14 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Die Dinge in der Stube erwachen** (2026-12-24, PR #518):
+  Tippst du etwas an, wächst ein kurzer Film daraus hervor: Der Fernseher
+  springt mit Rauschen an und zieht dich in den Sonnenuntergang, das Radio
+  wummert, am Kalender reißen die Tage ab, die Lok mit der 88 rauscht aus dem
+  Tunnel, und aus dem Fotoalbum fliegen die Bilder. Ein Tipp überspringt den
+  Film, und ab dem zweiten Mal läuft er schneller. Fenster und Spielhalle
+  behalten ihren eigenen Zeittunnel.
+
 - **Der Tacho in der Stube: Gib Gas bis 88 MPH** (2026-12-24, PR #516):
   Oben im Zimmer hängt jetzt der Tacho vom Start. Er zeigt immer genau einen
   nächsten Schritt, ein Tipp darauf bringt dich hin. NOS Injection, Jahresrätsel,
