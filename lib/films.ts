@@ -10,8 +10,8 @@ import { lifeStage } from './lifeStage';
 // button waits for them: a film that isn't there in time is not shown, and the
 // app draws the tunnel and the lights itself, as before.
 
-const TUNNELS: number[] = [1990];
-const LANDINGS: StubeRoomId[] = ['jugendzimmer90'];
+const TUNNELS: number[] = [1960, 1970, 1980, 1990, 2000, 2010, 2020];
+const LANDINGS: StubeRoomId[] = ['wohnzimmer80', 'kinderzimmer', 'jugendzimmer70', 'jugendzimmer80', 'jugendzimmer90', 'wohnzimmer2000', 'jugendzimmer2000'];
 
 /** When the lights strike in the landing's film (s): the first, then one a beat. */
 export const FILM_FIRST_LIGHT_MS = 1000;

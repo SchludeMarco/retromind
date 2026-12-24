@@ -662,8 +662,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`lib/landingBeat.ts`](lib/landingBeat.ts)) ist aus Marcos Song „Iron
   House“ (Google Flow Music) vorab geschnitten
   ([`scripts/render-beat.py`](scripts/render-beat.py)) und macht der eigenen
-  Spotify-Musik Platz, sobald sie spielt. Für Reisen in die 90er sind Tunnel
-  und Landung (Jugendzimmer) vorab gerechnete Filme
+  Spotify-Musik Platz, sobald sie spielt. Der Tunnel jedes
+  Jahrzehnts und die Landung in jedem Zimmer sind vorab gerechnete Filme
   ([`scripts/film/`](scripts/film/README.md)); [`lib/films.ts`](lib/films.ts)
   lädt nur die beiden des gewählten Ziels, nach den Start-Tönen. Fehlt der Film,
   zeichnet die App alles selbst. So läuft die Ankunfts-Show:
@@ -1634,8 +1634,7 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
-- **Schwung nach der Landung, nächste Etappen:** die Filme auch für die
-  übrigen Jahrzehnte und Zimmer, ein Tacho in der
+- **Schwung nach der Landung, nächste Etappen:** ein Tacho in der
   Stube, der mit jeder Aktion bis 88 steigt und dann den nächsten Zeitsprung
   zündet, kurze Filme beim Öffnen der Gegenstände, und Rufe aus dem Zimmer,
   wenn lange nichts passiert.

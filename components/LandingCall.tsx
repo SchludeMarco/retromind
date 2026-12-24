@@ -137,9 +137,11 @@ export const LandingCall: React.FC<{
     };
     const onDown = (e: PointerEvent) => {
       if (!e.isPrimary || e.button !== 0) return;
-      // In the card its neighbours can be tapped too: there only the button itself.
+      // In the card its neighbours can be tapped too: there only the button
+      // itself. While the room fills the screen nothing else counts but the X.
       const t = e.target as HTMLElement;
-      if (!t.closest?.('.rm-land-hold') && (t.closest?.('button, a, input') || !t.closest?.('.rm-stube-room'))) return;
+      const full = roomRef.current?.classList.contains('is-landing');
+      if (full ? t.closest?.('.rm-land-x') : !t.closest?.('.rm-land-hold') && (t.closest?.('button, a, input') || !t.closest?.('.rm-stube-room'))) return;
       take(e.pointerId, e.clientX, e.clientY);
     };
     const onUp = (e: PointerEvent) => by.current === e.pointerId && releaseRef.current();
