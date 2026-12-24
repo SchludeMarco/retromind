@@ -306,3 +306,6 @@
   .rm-stube-dust, .rm-stube-notes { display: none; }
   .rm-stube-scene, .rm-stube-hits, .rm-stube-photo, .rm-stube-fx { transition: none; animation: none; }
 }
+/* What hangs on the walls (components/WallThings.tsx). */
+.rm-wall-things { position: absolute; inset: 0; pointer-events: none; }
+.rm-wall-thing { position: absolute; display: block; max-width: none; transition: filter var(--rm-fade) ease, opacity var(--rm-fade) ease; }

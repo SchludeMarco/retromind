@@ -719,6 +719,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   öffnet ebenfalls die Musiksteuerung.
 - **Zurück-Taste:** Von jeder Station und aus der Zugfahrt führt die Zurück-Taste
   des Handys in die Stube statt aus der App (`lib/backStep.ts`).
+- **Typisches an den Wänden:** Jedes Jahrzehnt von 1960 bis heute hat eigene
+  Gegenstände an den Wänden, je für Wohnstube, Jugend- und Kinderzimmer
+  (`lib/wallThings.ts`). Modelliert und gerechnet mit Blender
+  (`scripts/stube-wall.py`, danach `scripts/stube-wall-webp.py`).
 - **Das Zimmer ruft:** Nach 20 Sekunden ohne Tipp klingelt das Telefon, flackert
   der Fernseher oder pfeift die Eisenbahn, höchstens dreimal pro Besuch
   (`components/useRoomCall.ts`). Beim zweiten Start am selben Tag läuft die

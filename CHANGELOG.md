@@ -7,7 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Ruhe mit Leben: das Zimmer ruft** (2026-12-24, PR #PRNUM):
+- **Typisches an den Wänden, für jedes Jahrzehnt** (2026-12-24, PR #519):
+  In der Stube hängt jetzt, was zur Zeit passt: Sonnenuhr und Single in den
+  60ern, orange Uhr, Prilblumen und Discokugel in den 70ern, Mixtape,
+  Riesen-Armbanduhr und Neonblitz in den 80ern, CDs, Traumfänger und
+  Basketballkorb in den 90ern, Dartscheibe und Bahnhofsuhr nach 2000, dann
+  Fotoleine, Pennyboard und HOME, und heute leuchtende LED-Waben. Im
+  Kinderzimmer hängen Rakete, Drachen, Pixelherz und mehr. Alles passt sich dem
+  Licht im Zimmer an, und was leuchtet, leuchtet auch nachts.
+
+- **Ruhe mit Leben: das Zimmer ruft** (2026-12-24, PR #519):
   Tust du eine Weile nichts, meldet sich etwas in der Stube: Das Telefon
   klingelt, der Fernseher flackert, oder die Eisenbahn pfeift. Höchstens dreimal
   pro Besuch, nie beim Lesen, Schreiben oder Spielen, und jeder Tipp beendet es.

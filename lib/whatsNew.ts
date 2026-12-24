@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Typisches an den Wänden, für jedes Jahrzehnt': {
+    title: 'Things typical of each decade on the walls',
+    text: 'The living room now shows what belongs to the time: a sunburst clock and a 45 in the 60s, an orange clock, flower stickers and a disco ball in the 70s, a mixtape, a giant wristwatch and a neon bolt in the 80s, CDs, a dreamcatcher and a basketball hoop in the 90s, a dartboard and a station clock after 2000, then a photo line, a penny board and HOME, and glowing LED panels today. In the children’s room hang a rocket, a kite, a pixel heart and more. Everything follows the light in the room, and what glows also glows at night.',
+  },
   'Ruhe mit Leben: das Zimmer ruft': {
     title: 'Calm that is alive: the room calls',
     text: 'If you do nothing for a while, something in the living room makes itself heard: the phone rings, the TV flickers or the railway whistles. At most three times a visit, never while you read, write or play, and any tap ends it. And if you start the app again on the same day, you land in the room twice as fast.',
