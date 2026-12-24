@@ -6,6 +6,7 @@ import { FILM_FIRST_LIGHT_MS, readyFilm } from './films';
 import { getStubeRoom } from './stubeRoom';
 import { vibrate } from './haptics';
 import { gas } from './speedo';
+import { dayKey } from './dailyQuestion';
 
 // The landing (Marco, 2026-12-24: "direkt nachdem man die Zeitreise gemacht
 // hat flacht der raketenmäßige Start sehr abrupt ab … Die Power vom Anfang
@@ -38,6 +39,8 @@ export interface Landing {
   burning: boolean;
   /** The rendered landing (lib/films.ts); without one the room does it live. */
   film: HTMLVideoElement | null;
+  /** Not the first start today: everything twice as fast. */
+  quick: boolean;
 }
 
 export const LIGHTS = 5;
@@ -53,7 +56,7 @@ export const BURN_MS = 4600;
 /** … and in its card the call waits this much longer. */
 const WAIT_MS = 40_000;
 
-let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, burning: false, film: null };
+let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, burning: false, film: null, quick: false };
 const PARTY_MS = 11_000;
 let partyTimer: number | undefined;
 let dropping = false;
@@ -102,8 +105,21 @@ export function roomMounted(): () => void {
   };
 }
 
+const LANDED_KEY = 'retromind.visit.landed';
+/** Whether the app was started today already; from now on it was. */
+export function startedToday(): boolean {
+  try {
+    const today = dayKey();
+    const before = localStorage.getItem(LANDED_KEY) === today;
+    localStorage.setItem(LANDED_KEY, today);
+    return before;
+  } catch {
+    return false;
+  }
+}
+
 /** Behind the arrival show: the room takes the whole screen, still dark. */
-export function prepareLanding() {
+export function prepareLanding(quick = false) {
   if (!rooms || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // An open area of the room is put away; anything else in front (the train
   // ride, a quiz, the settings) stays, and the room lands without a show.
@@ -113,30 +129,38 @@ export function prepareLanding() {
   window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   // The film is upright; on a wide screen the room lights up by itself.
   const film = window.innerWidth / window.innerHeight < 0.72 ? readyFilm('landing', getStubeRoom()) : null;
-  set({ stage: 'dark', lit: 0, calling: false, film });
+  set({ stage: 'dark', lit: 0, calling: false, film, quick });
   // Should the show never come to its end, nobody stays in the dark.
   later(startLights, 9000);
 }
 
+let firstAt = 0;
 function strike(n: number) {
   set({ stage: 'lights', lit: n });
   strikeLight(n);
   vibrate(n === LIGHTS ? 60 : 18);
-  if (n < LIGHTS) later(() => strike(n + 1), msToBeat(STRIKE_MS * 0.6, STRIKE_MS));
-  else later(call, CALL_AFTER_MS);
+  const { quick } = state;
+  if (n === 1) firstAt = performance.now();
+  if (n === LIGHTS) later(call, quick ? CALL_AFTER_MS / 2 : CALL_AFTER_MS);
+  // Quick: on every half beat, counted from the first light.
+  else if (quick) later(() => strike(n + 1), firstAt + (n * STRIKE_MS) / 2 - performance.now());
+  else later(() => strike(n + 1), msToBeat(STRIKE_MS * 0.6, STRIKE_MS));
 }
 
 /** The flight through the year begins: the lights strike on the beat. */
 export function startLights() {
   if (state.stage !== 'dark') return;
   clearTimers();
-  const { film } = state;
+  const { film, quick } = state;
+  const speed = quick ? 2 : 1;
   if (film) {
     // Its first light has to fall on a beat too, so it may wait a moment.
-    const wait = msToBeat(FILM_FIRST_LIGHT_MS, FILM_FIRST_LIGHT_MS);
-    later(() => film.play().catch(() => set({ film: null })), wait - FILM_FIRST_LIGHT_MS);
+    const run = FILM_FIRST_LIGHT_MS / speed;
+    const wait = msToBeat(run, run);
+    film.playbackRate = speed;
+    later(() => film.play().catch(() => set({ film: null })), wait - run);
     later(() => strike(1), wait);
-  } else later(() => strike(1), msToBeat(FIRST_LIGHT_MS, FIRST_LIGHT_MS));
+  } else later(() => strike(1), msToBeat(FIRST_LIGHT_MS / speed, FIRST_LIGHT_MS / speed));
 }
 
 function call() {

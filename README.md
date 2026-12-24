@@ -719,6 +719,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   öffnet ebenfalls die Musiksteuerung.
 - **Zurück-Taste:** Von jeder Station und aus der Zugfahrt führt die Zurück-Taste
   des Handys in die Stube statt aus der App (`lib/backStep.ts`).
+- **Das Zimmer ruft:** Nach 20 Sekunden ohne Tipp klingelt das Telefon, flackert
+  der Fernseher oder pfeift die Eisenbahn, höchstens dreimal pro Besuch
+  (`components/useRoomCall.ts`). Beim zweiten Start am selben Tag läuft die
+  Ankunft doppelt so schnell (`lib/landing.ts`, `quick`).
 - **Die Dinge erwachen:** Fernseher, Radio, Kalender, Eisenbahn und Fotoalbum
   öffnen sich mit einem kurzen, vorab gerechneten Film, der aus ihnen
   herauswächst (`lib/thingFilms.ts`, `scripts/film/things.py`, zusammen rund
@@ -1646,8 +1650,6 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
-- **Schwung nach der Landung, nächste Etappe:** Rufe aus dem Zimmer,
-  wenn lange nichts passiert.
 - **Jahresrätsel ausbauen:** abends eine Erinnerung per Mitteilung, wenn das
   Rätsel noch offen ist (wie bei der Tages-Challenge der Spielhalle), eine
   Wochen- oder Monatswertung mit Pokal im Profil, und ein Hörhinweis mit dem

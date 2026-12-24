@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Ruhe mit Leben: das Zimmer ruft** (2026-12-24, PR #PRNUM):
+  Tust du eine Weile nichts, meldet sich etwas in der Stube: Das Telefon
+  klingelt, der Fernseher flackert, oder die Eisenbahn pfeift. Höchstens dreimal
+  pro Besuch, nie beim Lesen, Schreiben oder Spielen, und jeder Tipp beendet es.
+  Und wer die App am selben Tag noch einmal startet, landet doppelt so schnell
+  im Zimmer.
+
 - **Die Dinge in der Stube erwachen** (2026-12-24, PR #518):
   Tippst du etwas an, wächst ein kurzer Film daraus hervor: Der Fernseher
   springt mit Rauschen an und zieht dich in den Sonnenuntergang, das Radio

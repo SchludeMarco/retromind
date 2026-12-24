@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Ruhe mit Leben: das Zimmer ruft': {
+    title: 'Calm that is alive: the room calls',
+    text: 'If you do nothing for a while, something in the living room makes itself heard: the phone rings, the TV flickers or the railway whistles. At most three times a visit, never while you read, write or play, and any tap ends it. And if you start the app again on the same day, you land in the room twice as fast.',
+  },
   'Die Dinge in der Stube erwachen': {
     title: 'The things in the living room wake up',
     text: 'Tap something and a short film grows out of it: the TV comes on with snow and pulls you into the sunset, the radio booms, the days tear off the calendar, the engine with the 88 rushes out of the tunnel, and the pictures fly out of the photo album. A tap skips the film, and from the second time on it runs faster. The window and the arcade keep their own time tunnel.',

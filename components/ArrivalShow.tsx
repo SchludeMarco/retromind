@@ -169,7 +169,12 @@ export const ArrivalShow: React.FC<{
   musicPlaying?: boolean;
   /** The app's music really sounds: no beat of ours. */
   appMusic?: boolean;
-}> = ({ birthDate, year, decade, onLock, onDone, onFade, memories = [], onMusic, musicPlaying = false, appMusic = false }) => {
+  /** Not the first start today: twice as fast, without the hit. */
+  quick?: boolean;
+}> = ({ birthDate, year, decade, onLock, onDone, onFade, memories = [], onMusic, musicPlaying = false, appMusic = false, quick = false }) => {
+  const speed = quick ? 2 : 1;
+  const raceMs = RACE_MS / speed;
+  const holdMs = HOLD_MS / speed;
   const now = new Date();
   const present: Stamp = { month: now.getMonth(), day: now.getDate(), year: now.getFullYear() };
   const [, m, d] = birthDate.split('-').map(Number);
@@ -198,7 +203,7 @@ export const ArrivalShow: React.FC<{
   const hitBuffer = useRef<AudioBuffer | null>(null);
   const hitPlay = useRef<{ gain: GainNode; duck: GainNode; src: AudioBufferSourceNode } | null>(null);
   const lockedAt = useRef(0);
-  const holdRef = useRef(HOLD_MS);
+  const holdRef = useRef(holdMs);
 
   const startHit = () => {
     const c = audio();
@@ -248,7 +253,7 @@ export const ArrivalShow: React.FC<{
   useEffect(() => {
     // The clip is a piece of someone else's recording, so like the Spotify
     // music it only plays once the visitor allowed music (lib/privacy).
-    if (!hit || isMuted() || getConsent('spotify') !== true || musicPlayingRef.current) return;
+    if (!hit || quick || isMuted() || getConsent('spotify') !== true || musicPlayingRef.current) return;
     let live = true;
     fetch(hitClipUrl(hit))
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
@@ -294,12 +299,13 @@ export const ArrivalShow: React.FC<{
     let even: number | undefined;
     const onPlaying = () => {
       // Set off late: a little faster until it has caught up.
-      const late = (performance.now() - t0) / 1000 - film.currentTime;
+      const late = ((performance.now() - t0) / 1000) * speed - film.currentTime;
       if (late < 0.08 || late > 1) return;
-      film.playbackRate = 1.2;
-      even = window.setTimeout(() => (film.playbackRate = 1), late * 5000);
+      film.playbackRate = 1.2 * speed;
+      even = window.setTimeout(() => (film.playbackRate = speed), (late * 5000) / speed);
     };
     film.addEventListener('playing', onPlaying, { once: true });
+    film.playbackRate = speed;
     film.play().catch(() => setFilm(null));
     return () => {
       window.clearTimeout(even);
@@ -315,14 +321,14 @@ export const ArrivalShow: React.FC<{
     // Tapped before the dials were there.
     if (film.currentTime < RACE_MS / 1000 - 0.3) film.currentTime = RACE_MS / 1000;
     // The year stands longer while a hit plays: the film waits before its flight.
-    if (holdRef.current <= HOLD_MS) return;
+    if (holdRef.current <= holdMs) return;
     const t = window.setTimeout(() => film.pause(), HOLD_MS - 100);
     return () => window.clearTimeout(t);
   }, [film, phase]);
 
   const lockIn = () => {
     lockedAt.current = performance.now();
-    holdRef.current = hitBuffer.current && !musicPlayingRef.current ? HIT_HOLD_MS : HOLD_MS;
+    holdRef.current = hitBuffer.current && !musicPlayingRef.current ? HIT_HOLD_MS : holdMs;
     setPhase('locked');
     boom(!hitBuffer.current);
     onLockRef.current();
@@ -336,7 +342,7 @@ export const ArrivalShow: React.FC<{
     let raf = 0;
     let lastYear = present.year;
     const step = () => {
-      const p = Math.min(1, (performance.now() - started) / RACE_MS);
+      const p = Math.min(1, (performance.now() - started) / raceMs);
       // Fast at first, then slowing down onto the target, like a dial.
       const e = 1 - Math.pow(1 - p, 3);
       const y = Math.round(present.year + (target.year - present.year) * e);
