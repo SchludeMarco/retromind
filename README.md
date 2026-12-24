@@ -127,12 +127,12 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   WebGL-Schicht zeichnet dafür das ganze Foto nach einer Tiefenkarte
   (`tiefe.webp`, eine je Zimmer für alle vier Lichter, aus
   [`scripts/stube-depth.py`](scripts/stube-depth.py)); Lampe, Farben und
-  Tippflächen wandern mit. Kinderzimmer und 70er-Jugendzimmer bewegen sich noch
+  Tippflächen wandern mit. Nur das Kinderzimmer bewegt sich noch
   als ganzes Bild.
   **Doppelt so breit** sind bisher das Jugend- und das Wohnzimmer der 2000er und die
-  Jugendzimmer der 80er und 90er: Ein zweites Foto
+  Jugendzimmer der 70er, 80er und 90er: Ein zweites Foto
   schließt rechts an ([`scripts/stube-wide.py`](scripts/stube-wide.py), ein
-  Holzpfosten verdeckt die Naht), mit PC (Spielhalle), Pinnwand (Helden deiner
+  Holzpfosten verdeckt die Naht), mit PC, in den 70ern einem Telespiel (Spielhalle), Pinnwand (Helden deiner
   Jugend), Bücherregal („Damals & heute“) und Modelleisenbahn (Zugfahrt).
   **Durchs Zimmer wischen** ([`components/useStubePan.ts`](components/useStubePan.ts)):
   Das Zimmer ist gut 1,4-mal so breit wie sein Rahmen. Seitliches Wischen (oder
