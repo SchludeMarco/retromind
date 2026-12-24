@@ -717,6 +717,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   das nicht reicht, als Laufschrift durch. In der Gaming-Halle steht oben
   links in kleiner Schrift, welcher Song gerade spielt; ein Tipp darauf
   öffnet ebenfalls die Musiksteuerung.
+- **Zurück-Taste:** Von jeder Station und aus der Zugfahrt führt die Zurück-Taste
+  des Handys in die Stube statt aus der App (`lib/backStep.ts`).
 - **Tacho in der Stube:** Jede Aktion gibt Gas (22 MPH fürs Mitmachen, 11 fürs
   Anschauen), der Tacho zeigt immer nur einen nächsten Schritt. Bei 88 MPH
   startet der Zeitsprung in ein Überraschungsjahr aus dem eigenen Leben, dessen

@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Zurück-Taste führt in die Stube': {
+    title: 'The back button leads into the living room',
+    text: 'Pressing back in “Then & Now”, with your heroes or at any other station used to throw you out of the app. Now it takes you back into the living room, right at the top. The back button leads out of the train ride into the room, too.',
+  },
   'Der Tacho in der Stube: Gib Gas bis 88 MPH': {
     title: 'The speedometer in the living room: step on the gas to 88 MPH',
     text: 'The speedometer from the start now hangs at the top of the room. It always shows exactly one next thing to do, and a tap takes you there. NOS Injection, year riddle, memory, poll, old habit and arcade give 22 MPH each, a look at the TV, the radio, your heroes and the other things 11. Sparks fly to the dial, the engine howls, the room shakes. At 88 the time jump lights, into a surprise year of your life, and the next round begins. If you would rather look around in peace, tap the dial and it gets small.',

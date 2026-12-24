@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { StationCorner } from './components/StationCorner';
 import {
   AppPhase,
@@ -36,6 +36,7 @@ import { setStubeTime } from './lib/stubeStyle';
 import { TimeWarp } from './components/TimeWarp';
 import { getLanding, landingFull, prepareLanding, startLights, useLanding } from './lib/landing';
 import { wantFilms } from './lib/films';
+import { useBackStep } from './lib/backStep';
 import { gas, pickNextYear, speedoAt } from './lib/speedo';
 import { beatRuns, fadeBeat } from './lib/landingBeat';
 import { setRoomEra } from './lib/roomEra';
@@ -392,6 +393,12 @@ const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // The Stube starts at its top, however far down the station was.
+  const phaseBefore = useRef(phase);
+  useLayoutEffect(() => {
+    if (phase === 'intro' && phaseBefore.current !== 'intro') window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    phaseBefore.current = phase;
+  }, [phase]);
   // The logo at the top always leads back into the Stube itself (Marco,
   // 2026-12-23), not to whatever area or tab was open there last.
   const goToStube = () => {
@@ -870,6 +877,9 @@ const App: React.FC = () => {
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setArrival(true);
     }
   };
+  // The phone's back button: from a station into the Stube, out of the train.
+  useBackStep('rmPage', verified && !showSplash && phase !== 'intro', goHome);
+  useBackStep('rmTrain', verified && !showSplash && !!interviewOpen, closeInterview);
   const openInterview = (where: 'next' | 'overview' = 'next') => {
     playSFX('click');
     setIsSettingsOpen(false);
