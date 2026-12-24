@@ -18,3 +18,35 @@ html.rm-lean :is(.rm-go-brand .rm-tm-sub, .rm-go-button .rm-flux-label) { animat
 @keyframes rmLeanPulse { 50% { transform: scale(1.05); } }
 /* Fewer specks of dust in the air. */
 html.rm-lean .rm-ambient span:nth-child(2n) { display: none; }
+/* Mixing colours with what lies beneath makes the phone read the whole room
+   back on every frame, and some phones flicker: the party lights just lie on top. */
+html.rm-lean .rm-glow-party { mix-blend-mode: normal; opacity: 0.4; }
+html.rm-lean .rm-glow-dim { background: rgb(10 4 32 / 0.62); }
+/* Clear spots with room between them instead of one milky veil. */
+html.rm-lean .rm-glow-party i { width: 40cqi; height: 40cqi; margin: -20cqi 0 0 -20cqi; background: radial-gradient(closest-side, currentColor 30%, color-mix(in srgb, currentColor 55%, transparent) 60%, transparent); }
+html.rm-lean .rm-glow-party i:nth-of-type(3n) { display: none; }
+
+/* The slow breath of the whole room moved some sixty layers on every frame. */
+html.rm-lean .rm-stube-breath { animation: none; }
+
+/* The room behind the start screen: nobody sees it, so it is not drawn at all. */
+html.rm-splash-up .rm-stube-room { content-visibility: hidden; }
+
+/* Eco: decoration stands still, only what answers a finger or tells something moves. */
+html.rm-eco :is(
+  .rm-go-brand, .rm-go-gate .rm-preload, .rm-go-toggles, .rm-exhaust, .splash-content .rm-tc-mini, .rm-tc-row,
+  .rm-tm-title, .rm-tm-sub, .rm-flux-label, .rm-flux-core, .rm-ring-light *, .rm-sky-flash, .mc-flash,
+  .rm-stube-breath, .rm-stube-glass, .rm-stube-badge, .rm-glow, .rm-glow *,
+  .xmas-bulbs span, .rm-logo-glint, .rm-land-call:not(.is-held), .rm-youth-letter, .rm-flicker, .rm-preload-slot *
+):not(.is-turning):not(.is-warping *) { animation: none !important; }
+html.rm-eco .rm-land-call { animation: none !important; }
+html.rm-eco .crt-overlay { animation: none !important; mix-blend-mode: normal; }
+html.rm-eco :is(.xmas-snow, .xmas-sparks, .rm-ambient, .rm-stube-dust, .rm-stube-notes, .rm-logo-glint, .rm-glow-party b, .rm-glow-speaker, .rm-ring-light) { display: none !important; }
+html.rm-eco :is(.rm-stube-lampglow, .rm-stube-lava, .rm-land-flash) { mix-blend-mode: normal; }
+html.rm-eco :is(.rm-stube-scene, .rm-stube-hits) { transition: none; transform: none; }
+/* The room itself stays still while the engine roars; the flames and the button tell it. */
+html.rm-eco .rm-stube-room:is(.is-calling, .is-revving, .is-drop) > .rm-stube-pan > :is(.rm-stube-scene, .rm-stube-hits) { animation: none; }
+/* The equalizer frozen in the middle of a song, not at full height. */
+html.rm-eco .rm-glow-eq i { transform: scaleY(0.75); }
+html.rm-eco .rm-glow-eq i:nth-child(3n) { transform: scaleY(0.4); }
+html.rm-eco .rm-glow-eq i:nth-child(4n) { transform: scaleY(0.95); }

@@ -1,61 +1,118 @@
 import { useSyncExternalStore } from 'react';
 import './lean.css';
 
-// Power mode (Marco, 2026-12-23: "in den Optionen sowas wie ein Power-Modus …
-// dass eben viel mehr gerechnet wird vom Handy, wenn man das will"). Off, the
-// normal case, both apps run lean: the page carries the class rm-lean, and
-// lean.css leaves out what a phone has to redraw picture by picture (glowing
-// shadows, colour filters, blurred panes); smoke, sparks, fireworks and the
-// wind in the room are drawn coarser. On, everything runs in full. It belongs
-// to the device, not the account (lib/sync.ts DEVICE_ONLY): a strong tablet
-// and a weak phone each keep their own.
+// How much the phone has to draw, in three steps. It belongs to the device, not
+// the account (lib/sync.ts DEVICE_ONLY): a strong tablet and a weak phone each
+// keep their own.
+//
+//   eco     Marco, 2026-12-24: "Die App ist doch zu hardwarehungrig für mein
+//           Handy … button um die App auf Sparmodus einstellen auf der
+//           Startseite". The room is the plain photo, nothing is computed live
+//           (no wind, no depth, no smoke, no running oil), the decoration
+//           stands still. The films stay: the phone only plays them.
+//   normal  the class rm-lean: no glowing shadows and colour filters redrawn
+//           picture by picture, coarser smoke, and the room's live layer rests
+//           while the landing and NOS Injection need the phone.
+//   power   everything in full (Marco, 2026-12-23).
+//
+// A phone that turns out too slow, on the start screen or in the room, goes to
+// eco by itself, unless someone has picked a step.
+
+export type EffectLevel = 'eco' | 'normal' | 'power';
 
 const KEY = 'retromind.powerMode';
+/** '0' is from before there were three steps: "power off", not a pick of normal. */
+const STORED: Record<string, EffectLevel> = { '1': 'power', '0': 'normal', normal: 'normal', eco: 'eco', 'eco-auto': 'eco' };
 const listeners = new Set<() => void>();
-let on = read();
 
-function read(): boolean {
+function readRaw(): string | null {
   try {
-    return localStorage.getItem(KEY) === '1';
+    return localStorage.getItem(KEY);
   } catch {
-    return false;
+    return null;
   }
 }
+let raw = readRaw();
+let level: EffectLevel = STORED[raw ?? ''] ?? 'normal';
 
-const apply = () => document.documentElement.classList.toggle('rm-lean', !on);
+const apply = () => {
+  document.documentElement.classList.toggle('rm-lean', level !== 'power');
+  document.documentElement.classList.toggle('rm-eco', level === 'eco');
+};
+
+function change(next: string) {
+  raw = next;
+  level = STORED[next] ?? 'normal';
+  apply();
+  listeners.forEach((fn) => fn());
+}
 
 if (typeof window !== 'undefined') {
   apply();
   // Switched in the other app, or another tab.
   window.addEventListener('storage', (e) => {
-    if (e.key !== KEY && e.key !== null) return;
-    on = read();
-    apply();
-    listeners.forEach((fn) => fn());
+    if (e.key === KEY || e.key === null) change(readRaw() ?? '');
   });
 }
 
-export const isPowerMode = (): boolean => on;
-
-export function setPowerMode(next: boolean) {
-  if (next === on) return;
-  on = next;
+function store(next: string) {
   try {
-    localStorage.setItem(KEY, on ? '1' : '0');
+    localStorage.setItem(KEY, next);
   } catch {
     /* not kept, still applies for this visit */
   }
-  apply();
-  listeners.forEach((fn) => fn());
+  change(next);
 }
 
-export function usePowerMode(): boolean {
-  return useSyncExternalStore(
-    (fn) => {
-      listeners.add(fn);
-      return () => listeners.delete(fn);
-    },
-    isPowerMode,
-    () => false
-  );
+export const effectLevel = (): EffectLevel => level;
+export const isPowerMode = (): boolean => level === 'power';
+export const isEco = (): boolean => level === 'eco';
+/** Eco came by itself, because the phone was too slow. */
+export const isEcoAuto = (): boolean => raw === 'eco-auto';
+
+export function setEffectLevel(next: EffectLevel) {
+  store(next === 'power' ? '1' : next);
+}
+
+/** Someone measured that this phone can't keep up. */
+export function phoneTooSlow() {
+  if (level === 'normal' && raw !== 'normal') store('eco-auto');
+}
+
+const subscribe = (fn: () => void) => {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+};
+export const useEffectLevel = (): EffectLevel => useSyncExternalStore(subscribe, effectLevel, () => 'normal' as const);
+
+/** Fewer than this many pictures a second is too slow. */
+const TOO_SLOW_FPS = 24;
+const WATCH_FRAMES = 45;
+const WATCH_MS = 1800;
+
+/** Watches the start screen for a moment; returns how to stop. The middle gap counts, so a single hitch does no harm. */
+export function watchSpeed(): () => void {
+  let raf = 0;
+  let last = 0;
+  let gaps: number[] = [];
+  let since = 0;
+  const step = (now: number) => {
+    raf = requestAnimationFrame(step);
+    const gap = now - last;
+    last = now;
+    // Back from the background: start over.
+    if (document.hidden || gap > 2000) {
+      gaps = [];
+      since = now;
+      return;
+    }
+    // A very slow phone never gets to that many: a few in that time tell enough.
+    if (gaps.push(gap) < WATCH_FRAMES && (now - since < WATCH_MS || gaps.length < 5)) return;
+    cancelAnimationFrame(raf);
+    if (gaps.sort((a, b) => a - b)[gaps.length >> 1] > 1000 / TOO_SLOW_FPS) phoneTooSlow();
+  };
+  raf = requestAnimationFrame(step);
+  return () => cancelAnimationFrame(raf);
 }

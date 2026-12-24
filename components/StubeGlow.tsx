@@ -273,7 +273,7 @@ const Screen: React.FC<{ at: React.CSSProperties; halo: React.CSSProperties; dee
     if (paused || still) return;
     const fps = isPowerMode() ? 20 : 12;
     const id = window.setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || document.documentElement.classList.contains('rm-splash-up')) return;
       clock.current += 1 / fps;
       draw();
     }, 1000 / fps);

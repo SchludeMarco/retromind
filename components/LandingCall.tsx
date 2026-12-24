@@ -89,6 +89,8 @@ export const LandingCall: React.FC<{
     // Felt and seen at once.
     level.current = Math.max(level.current, 0.05);
     dock.current?.classList.add('is-held');
+    // The greeting makes room: it lay over the flames.
+    document.documentElement.classList.add('rm-nos');
     vibrate(20);
     showRef.current();
     setHint(false);
@@ -112,6 +114,7 @@ export const LandingCall: React.FC<{
       cancelAnimationFrame(raf.current);
       level.current = 0;
       windDown();
+      document.documentElement.classList.remove('rm-nos');
       room?.style.removeProperty('--rm-crank');
     };
   }, [roomRef, level]);

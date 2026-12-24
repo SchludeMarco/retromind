@@ -1,3 +1,4 @@
+import { isEcoAuto, setEffectLevel, useEffectLevel, watchSpeed } from '../lib/powerMode';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MantelClock } from './MantelClock';
@@ -364,10 +365,21 @@ export const SplashScreen: React.FC<{
     return () => window.clearInterval(t);
   }, [gate, loaded, preload]);
   const keyReady = loaded || stuck;
+  // Everything is loaded and the engine idles: does the phone keep up?
+  useEffect(() => {
+    if (!gate || !keyReady || keyTurning) return;
+    let stop = () => {};
+    const t = window.setTimeout(() => (stop = watchSpeed()), 600);
+    return () => {
+      window.clearTimeout(t);
+      stop();
+    };
+  }, [gate, keyReady, keyTurning]);
   const [beat, setBeat] = useState(0);
   const wasWaiting = useRef(false);
   const heardRef = useRef(false);
   const muted = useMuted();
+  const eco = useEffectLevel() === 'eco';
   const vibrationOff = useVibrationOff();
   // The music question lives here, before the journey starts, instead of
   // popping up later in the middle of the form (MusicConsentBanner stays as
@@ -633,14 +645,14 @@ export const SplashScreen: React.FC<{
           )}
           <RustAndDirt />
           <Tailpipes />
-          {!reduceMotion && <ExhaustSmoke />}
-          {!reduceMotion && <Sparks />}
+          {!reduceMotion && !eco && <ExhaustSmoke />}
+          {!reduceMotion && !eco && <Sparks />}
           {/* RetroMind's own name and slogan, so the gate looks like the app. */}
           <div aria-hidden="true" className="rm-go-brand">
             <span className="rm-tm-title">
               <span className="rm-tm-logo is-full">
                 <img src="/retromind-logo-metal.webp" alt="" width={1056} height={680} fetchPriority="high" />
-                <LogoOil still={reduceMotion} />
+                <LogoOil still={reduceMotion || eco} />
               </span>
             </span>
             <span className="rm-tm-sub">The power of your past</span>
@@ -680,6 +692,22 @@ export const SplashScreen: React.FC<{
           {/* Sound and vibration, switched off and on at once (Marco,
               2026-12-21: "unten rechts … sollen sofort arbeiten"). */}
           <div className="rm-go-toggles">
+            {/* Eco (Marco, 2026-12-24: "button um die App auf Sparmodus
+                einstellen auf der Startseite"), see lib/powerMode.ts. */}
+            <button
+              type="button"
+              role="switch"
+              aria-checked={eco}
+              className={`rm-go-eco ${eco ? 'is-on' : ''}`}
+              onClick={() => setEffectLevel(eco ? 'normal' : 'eco')}
+              data-quiet
+            >
+              <span aria-hidden="true">🍃</span>
+              <span>
+                <b>{tr('Eco mode', 'Sparmodus')}</b>
+                <small>{!eco ? tr('off', 'aus') : isEcoAuto() ? tr('on, for your phone', 'an, für dein Handy') : tr('on, runs smoother', 'an, läuft flüssiger')}</small>
+              </span>
+            </button>
             <button
               type="button"
               className={`rm-go-toggle ${muted ? 'is-off' : ''}`}
@@ -710,7 +738,7 @@ export const SplashScreen: React.FC<{
         </div>,
         document.body,
       )}
-      {roaring && !reduceMotion && createPortal(<><ExhaustSmoke blast /><Sparks blast /></>, document.body)}
+      {roaring && !reduceMotion && createPortal(<>{!eco && <ExhaustSmoke blast />}<Sparks blast /></>, document.body)}
       {(stage === 'flash' || stage === 'iris' || (stage === 'warp' && reduceMotion)) && (
         <div
           aria-hidden="true"

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { DEEP_ATTR, type Look } from './StubeWind';
+import { isPowerMode } from '../lib/powerMode';
 
 // Swiping through the Stube (Marco, 2026-12-23: "ich dachte ich kann im Raum
 // rumswipen"). The room is larger than its frame: a sideways swipe moves the
@@ -34,8 +35,9 @@ export interface PanView { left: number; right: number }
 
 /** room: a new one starts afresh, with `middle` (a share of its width) in the frame's middle.
  *  busy: an area is open, which ends the drift.
+ *  still: no drifting (eco).
  *  led: the landing leads the view (lib/landing.ts), the drift waits. */
-export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false) {
+export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false) {
   const look = useRef<Look>({ x: 0, y: 0 });
   const go = useRef<(way: -1 | 1) => void>(() => {});
   const settle = useRef<() => void>(() => {});
@@ -57,7 +59,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     let raf = 0;
     let shown = '';
     let moved = false;
-    let drift: 'on' | 'held' | 'off' = calm ? 'off' : 'on';
+    let drift: 'on' | 'held' | 'off' = calm || still ? 'off' : 'on';
     let driftRaf = 0;
     let inSight = true;
     let set: Look = { x: 9, y: 9 }; // the look last given to the page
@@ -99,6 +101,8 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     let driftAt = 0;
     const drifting = (now: number) => {
       driftRaf = requestAnimationFrame(drifting);
+      // So slow that half the pictures are plenty.
+      if (!isPowerMode() && now - driftAt < 30) return;
       const dt = Math.max(0, Math.min(100, now - driftAt)) / 1000;
       driftAt = now;
       if (drift !== 'on' || !inSight || spare.x < 1) return;
@@ -302,7 +306,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       el.removeEventListener('dragstart', noDrag);
       el.removeEventListener('focusin', onFocus);
     };
-  }, [roomRef, panRef, room, middle]);
+  }, [roomRef, panRef, room, middle, still]);
   useEffect(() => {
     if (busy) settle.current();
   }, [busy]);

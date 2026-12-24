@@ -7,6 +7,27 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Ruhigerer Tacho** (2026-12-24, PR #522):
+  Der Hinweis „Gib Gas“ und der NOS-Knopf liegen jetzt fest auf einer eigenen
+  Ebene über dem Zimmer, gegen das Flackern. Die roten Kästchen
+  hinter den Tachoziffern sind weg.
+
+- **Sparmodus für schwächere Handys** (2026-12-24, PR #522):
+  Unten auf der Startseite sitzt jetzt der Knopf
+  „Sparmodus“. Damit wird im Zimmer nichts mehr live berechnet, und die Deko
+  steht still; die Filme und NOS Injection bleiben. Merkt RetroMind, dass dein
+  Handy nicht mitkommt, schaltet er sich selbst ein. In den Einstellungen gibt
+  es dafür drei Stufen: Sparen, Normal und Voll. Auch „Normal“ läuft deutlich
+  flüssiger: Das Zimmer hinter der Startseite wird nicht mehr mitgezeichnet, und
+  während NOS Injection ruht der Wind.
+
+- **Aufgeräumt rund um NOS Injection** (2026-12-24, PR #522):
+  Die Begrüßung und die Schilder verschwinden, sobald
+  du den Knopf hältst. Er füllt sich sauber bis zum X. Die Flammen werden nicht
+  mehr verzerrt und stehen in der kleinen Karte über der unteren Leiste statt
+  dahinter. Die Partylichter überstrahlen das Zimmer nicht mehr. Außerdem ist
+  der ausgefranste Streifen am Holzpfosten im 90er-Zimmer weg.
+
 - **Noch einmal drücken zum Beenden** (2026-12-24, PR #521):
   Drückst du in der Stube oder während der Landung die Zurück-Taste, schließt
   sich RetroMind nicht mehr sofort. Unten steht dann „Noch einmal drücken zum

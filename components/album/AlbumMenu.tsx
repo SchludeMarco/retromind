@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LANG, setLang, tr } from '../../lib/i18n';
 import { toggleMuted, useMuted } from '../../lib/mute';
-import { setPowerMode, usePowerMode } from '../../lib/powerMode';
+import { setEffectLevel, useEffectLevel, type EffectLevel } from '../../lib/powerMode';
+import { EFFECT_LEVELS } from '../PowerModeControl';
 import { THEMES, useTheme } from '../../lib/theme';
 import { useNotifySettings } from '../../lib/push';
 import { installSteps, promptInstall, useInstall } from '../../lib/install';
@@ -79,7 +80,7 @@ const Seg: React.FC<{ label: string; options: { id: string; label: string; aria?
 export const AlbumMenu: React.FC<AlbumMenuProps> = (p) => {
   const ref = useRef<HTMLDivElement>(null);
   const muted = useMuted();
-  const power = usePowerMode();
+  const effects = useEffectLevel();
   const theme = useTheme();
   const notify = useNotifySettings();
   const install = useInstall();
@@ -150,8 +151,8 @@ export const AlbumMenu: React.FC<AlbumMenuProps> = (p) => {
             />
           </Row>
           <Row icon="◐" label={tr('Look', 'Aussehen')} note={themeName} onClick={p.onAllSettings} />
-          <Row icon="⚡" label={tr('Power mode', 'Power-Modus')}>
-            <Seg label={tr('Power mode', 'Power-Modus')} value={power ? 'on' : 'off'} onChange={(v) => setPowerMode(v === 'on')} options={[{ id: 'on', label: tr('On', 'An') }, { id: 'off', label: tr('Off', 'Aus') }]} />
+          <Row icon="⚡" label={tr('Effects', 'Effekte')}>
+            <Seg label={tr('Effects', 'Effekte')} value={effects} onChange={(v) => setEffectLevel(v as EffectLevel)} options={EFFECT_LEVELS.map(({ id, label }) => ({ id, label: label.replace(/^\S+ (?=\S)/, ''), aria: label }))} />
           </Row>
         </Group>
 

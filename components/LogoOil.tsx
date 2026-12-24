@@ -13,7 +13,7 @@ const LOGO_H = 680;
 // Room below the logo for the drop that falls off its tip.
 const BELOW = 50;
 const FULL_FRAME_MS = 32;
-const LEAN_FRAME_MS = 50;
+const LEAN_FRAME_MS = 100;
 // The oil has already started to run when the screen appears.
 const HEAD_START_S = 3;
 // With reduced motion: one still picture of the oil, this far along.
@@ -192,7 +192,7 @@ export const LogoOil: React.FC<{ still?: boolean }> = ({ still = false }) => {
         const w = shown.offsetWidth;
         if (!w) return;
         const h = (w * (LOGO_H + BELOW)) / LOGO_W;
-        const sharp = Math.min(window.devicePixelRatio || 1, power ? 2 : 1.5);
+        const sharp = Math.min(window.devicePixelRatio || 1, power ? 2 : 1);
         Object.assign(canvas.style, { left: `${shown.offsetLeft}px`, top: `${shown.offsetTop}px`, width: `${w}px`, height: `${h}px` });
         canvas.width = Math.round(w * sharp);
         canvas.height = Math.round(h * sharp);

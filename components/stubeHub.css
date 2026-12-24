@@ -35,7 +35,7 @@
 .rm-stube-more {
   position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px;
   min-width: 44px; min-height: 48px; padding: 6px 10px; border: 0; cursor: pointer;
-  background: rgba(30, 20, 14, 0.72); color: #fbf2df; font-size: 12px; font-weight: 700; line-height: 1.35;
+  background: rgba(30, 20, 14, 0.94); color: #fbf2df; font-size: 12px; font-weight: 700; line-height: 1.35;
   -webkit-tap-highlight-color: transparent; animation: rm-stube-more-in 0.3s ease;
 }
 .rm-stube-more.is-left { left: 0; border-radius: 0 16px 16px 0; }
@@ -71,7 +71,8 @@
    (532, 72 in the photo = 49% / 16.4% of its box) like a real pendulum. */
 .rm-stube-photos { position: absolute; inset: 0; isolation: isolate; }
 .rm-stube-lamp { position: absolute; pointer-events: none; transform-origin: 49% 16.4%; transform: rotate(var(--rm-wind-lamp, 0deg)); }
-.rm-stube-post { position: absolute; pointer-events: none; isolation: isolate; overflow: hidden; }
+/* Its cut-out carries a few pixels of what stood beside it: a ragged light line. */
+.rm-stube-post { position: absolute; pointer-events: none; isolation: isolate; overflow: hidden; clip-path: inset(0 11% 0 0); }
 /* A new colour for wallpaper, curtains or armchairs: only the hue changes,
    light, shadow and pattern stay the photo's. */
 .rm-stube-tint {

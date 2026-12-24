@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { isPowerMode } from '../lib/powerMode';
+import { isPowerMode, phoneTooSlow } from '../lib/powerMode';
 import type { RoomShot } from '../lib/daylight';
 
 // Wind in the Stube (Marco, 2026-12-22: "Die Stube ist einfach ein Standbild.
@@ -54,6 +54,7 @@ const H = 1536;
 const FADE_MS = 5200; // twice --rm-fade in stubeHub.css (the old photos leave after the new ones came)
 const WALL = [42 / 255, 29 / 255, 20 / 255]; // behind the photos: #2a1d14
 const FRAME_MS = 1000 / 30;
+const LEAN_FRAME_MS = 1000 / 20;
 const ORDER: RoomShot[] = ['morning', 'day', 'evening', 'night'];
 
 const vert = (W: number) => `attribute vec2 a; varying vec2 q;
@@ -155,6 +156,9 @@ export const StubeWind: React.FC<{
   shots: Shots;
   paused: boolean;
   stormy: boolean;
+  /** The landing or NOS Injection runs: the phone is needed there, the room
+   *  is drawn once in full width and then rests (not in the power mode). */
+  resting: boolean;
   /** The photos underneath (img data-shot), to fade exactly like them. */
   photosRef: React.RefObject<HTMLDivElement | null>;
   /** Gets --rm-wind-lamp, the sway of the ceiling lamp. */
@@ -163,10 +167,10 @@ export const StubeWind: React.FC<{
   lookRef: React.RefObject<Look>;
   wide?: boolean;
   roomRef: React.RefObject<HTMLDivElement | null>;
-}> = ({ room, src, shots, paused, stormy, photosRef, lampRef, lookRef, roomRef, wide }) => {
+}> = ({ room, src, shots, paused, stormy, resting, photosRef, lampRef, lookRef, roomRef, wide }) => {
   const hostRef = useRef<HTMLDivElement>(null);
-  const live = useRef({ shots, paused, stormy });
-  live.current = { shots, paused, stormy };
+  const live = useRef({ shots, paused, stormy, resting });
+  live.current = { shots, paused, stormy, resting };
 
   useEffect(() => {
     const host = hostRef.current;
@@ -244,7 +248,10 @@ export const StubeWind: React.FC<{
     );
 
     // Without the power mode fewer pixels from the start (lib/powerMode.ts).
-    let scale = isPowerMode() ? 1 : 0.7;
+    const power = isPowerMode();
+    const frameMs = power ? FRAME_MS : LEAN_FRAME_MS;
+    let scale = power ? 1 : 0.65;
+    let rests = false; // drawn once in full, nothing more to do
     let whole = true; // the whole picture has to be drawn, not only the spots
     // With depth the whole picture is redrawn while swiping: not more pixels than needed.
     const resize = () => {
@@ -303,10 +310,13 @@ export const StubeWind: React.FC<{
       roomEl?.style.setProperty('--rm-look-y', l.y.toFixed(4));
     };
 
-    const stop = () => {
+    const stop = (softly = false) => {
+      if (dead) return;
       dead = true;
       cancelAnimationFrame(raf);
-      canvas.remove();
+      // The still photo beneath comes through instead of popping in.
+      if (softly) canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }).onfinish = () => canvas.remove();
+      else canvas.remove();
       lamp?.style.removeProperty('--rm-wind-lamp');
       if (deep) {
         roomEl?.removeAttribute(DEEP_ATTR);
@@ -319,9 +329,14 @@ export const StubeWind: React.FC<{
       raf = requestAnimationFrame(frame);
       const gap = now - last;
       // The slow drift does not need every frame either.
-      if ((!moving || lookRef.current.drift) && gap < FRAME_MS - 4) return;
+      if ((!moving || lookRef.current.drift) && gap < frameMs - 4) return;
       last = now;
-      if (!visible || live.current.paused || document.hidden) return;
+      if (!visible || live.current.paused || document.hidden || document.documentElement.classList.contains('rm-splash-up')) return;
+      const rest = live.current.resting && !power;
+      if (!rest && rests) {
+        rests = false;
+        seenFrom = -1; // all of it once more
+      }
 
       const { shots: s } = live.current;
       const key = `${s.from}${s.to}${s.t.toFixed(3)}`;
@@ -341,8 +356,8 @@ export const StubeWind: React.FC<{
           if (deep) roomEl?.setAttribute(DEEP_ATTR, '');
           wanderAt = now + 1500;
         }
+        if (!shown || mix.some((v, i) => v !== shown![i])) whole = true;
         shown = mix;
-        whole = true;
       } else {
         // Lights that are gone free their memory.
         ORDER.forEach((o, i) => {
@@ -353,10 +368,15 @@ export const StubeWind: React.FC<{
         });
       }
 
+      if (rest && rests && !whole) return;
+
       // A phone that cannot keep up gets fewer pixels, then the still photo.
       if (gap < 1000) slow = gap > 90 ? slow + 1 : Math.max(0, slow - 0.5);
       if (slow > 40) {
-        if (scale < 0.65) return stop();
+        if (scale < 0.65) {
+          phoneTooSlow();
+          return stop(true);
+        }
         scale = 0.6;
         slow = 0;
         resize();
@@ -382,18 +402,18 @@ export const StubeWind: React.FC<{
         }
         const w = (now - wanderAt) / WANDER_MS;
         if (w > 1) wanderAt = now + WANDER_EVERY;
-        const way = w > 0 && w < 1 ? Math.sin(w * 2 * Math.PI) * Math.sin(w * Math.PI) : 0;
+        const way = power && w > 0 && w < 1 ? Math.sin(w * 2 * Math.PI) * Math.sin(w * Math.PI) : 0;
         const tx = Math.max(-1, Math.min(1, goalLook.x + way * 0.7));
         const ty = Math.max(-1, Math.min(1, goalLook.y * UPDOWN + way * 0.12));
         moving = way !== 0 || Math.abs(tx - look.x) > 0.004 || Math.abs(ty - look.y) > 0.004;
-        if (moving) {
+        if (moving && !rest) {
           const k = 1 - Math.exp(-dt / 0.16);
           look.x += (tx - look.x) * k;
           look.y += (ty - look.y) * k;
         }
         // Drifting, the whole picture is only drawn again once it would show
         // (a fraction of a pixel): the moving itself is plain CSS.
-        if (Math.abs(look.x - drawn.x) + Math.abs(look.y - drawn.y) > (drift ? 0.005 : 0)) {
+        if (Math.abs(look.x - drawn.x) + Math.abs(look.y - drawn.y) > (drift ? (power ? 0.005 : 0.012) : 0)) {
           drawn.x = look.x;
           drawn.y = look.y;
           showLook(drawn);
@@ -406,8 +426,8 @@ export const StubeWind: React.FC<{
       if (deep) {
         const { from = 0, to = 1 } = lookRef.current;
         const share = (v: number) => Math.max(0, Math.min(1, (v + 0.03) / 1.06));
-        const a = share(from - 0.02);
-        const b = share(to + 0.02);
+        const a = rest ? 0 : share(from - 0.02);
+        const b = rest ? 1 : share(to + 0.02);
         if (Math.abs(a - seenFrom) + Math.abs(b - seenTo) > (lookRef.current.drift ? 0.015 : 0.0005)) {
           seenFrom = a;
           seenTo = b;
@@ -428,10 +448,11 @@ export const StubeWind: React.FC<{
       } else if (whole) gl.drawArrays(gl.TRIANGLES, 0, 6);
       else gl.drawArrays(gl.TRIANGLES, 6, corners.length / 2 - 6);
       whole = false;
+      rests = rest;
       canvas.dataset.wind = wind.toFixed(2);
       lamp?.style.setProperty('--rm-wind-lamp', `${(wind * (0.4 + 0.9 * Math.sin(beat * 1.1))).toFixed(3)}deg`);
     };
-    canvas.addEventListener('webglcontextlost', stop);
+    canvas.addEventListener('webglcontextlost', () => stop());
     raf = requestAnimationFrame(frame);
     return () => {
       stop();

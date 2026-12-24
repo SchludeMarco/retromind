@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { isPowerMode } from '../lib/powerMode';
+import { effectLevel } from '../lib/powerMode';
 import { tr } from '../lib/i18n';
 
 // The fire of the afterburner over the room (lib/landing.ts): while the button
@@ -8,7 +8,8 @@ import { tr } from '../lib/i18n';
 // speed fly out of the middle and sparks rain. Drawn small and added on top of
 // the room from a few ready-made spots of light, so a phone keeps up.
 
-const SCALE = 0.5;
+const SCALE = { eco: 0.25, normal: 0.36, power: 0.5 };
+const MANY = { eco: 0.45, normal: 0.8, power: 1.8 };
 interface Bit { x: number; y: number; vx: number; vy: number; r: number; life: number; age: number; hot: number }
 
 function spot(stops: [number, string][]): HTMLCanvasElement {
@@ -32,14 +33,36 @@ export const Afterburner: React.FC<{ level: React.RefObject<number>; lit: boolea
     const canvas = ref.current;
     const c = canvas?.getContext('2d');
     if (!canvas || !c) return;
-    const w = (canvas.width = Math.max(1, Math.round(canvas.clientWidth * SCALE)));
-    const h = (canvas.height = Math.max(1, Math.round(canvas.clientHeight * SCALE)));
+    const level_ = effectLevel();
+    const scale = SCALE[level_];
+    const px = scale / 0.5; // the sizes below are meant for half size
+    let w = 1;
+    let h = 1;
+    // The room shrinks back into its card while it burns: measured again, or
+    // the flames were squeezed.
+    const fit = () => {
+      // The card reaches below the bar at the bottom: the fire stands on what one sees of it.
+      const room = canvas.parentElement!.getBoundingClientRect();
+      const bar = document.documentElement.classList.contains('rm-landing') ? null : document.querySelector('.rm-album-tabs')?.getBoundingClientRect();
+      const floor = Math.min(window.innerHeight, bar?.height ? bar.top : window.innerHeight);
+      const cut = Math.max(0, room.bottom - floor);
+      canvas.style.height = cut > 0 && cut < room.height * 0.6 ? `${Math.round(room.height - cut)}px` : '';
+      const [nw, nh] = [Math.max(1, Math.round(canvas.clientWidth * scale)), Math.max(1, Math.round(canvas.clientHeight * scale))];
+      if (nw === w && nh === h) return;
+      bits = bits.map((b) => ({ ...b, x: (b.x * nw) / w, y: (b.y * nh) / h }));
+      canvas.width = w = nw;
+      canvas.height = h = nh;
+    };
+    let bits: Bit[] = [];
+    fit();
+    const sizes = new ResizeObserver(fit);
+    sizes.observe(canvas.parentElement!);
+    window.addEventListener('scroll', fit, { passive: true });
     const fire = spot([[0, 'rgba(255,240,190,.95)'], [0.25, 'rgba(255,170,50,.7)'], [0.6, 'rgba(255,70,10,.28)'], [1, 'rgba(160,10,0,0)']]);
     const blue = spot([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(120,200,255,.8)'], [0.6, 'rgba(50,90,255,.3)'], [1, 'rgba(40,20,200,0)']]);
     // The jet itself is deep blue, so the white diamonds in it stand out.
     const jet = spot([[0, 'rgba(120,190,255,.75)'], [0.3, 'rgba(40,110,255,.6)'], [0.65, 'rgba(70,40,255,.28)'], [1, 'rgba(90,10,200,0)']]);
-    const many = isPowerMode() ? 1.8 : 1;
-    let bits: Bit[] = [];
+    const many = MANY[level_];
     let last = performance.now();
     let owed = 0;
     let raf = 0;
@@ -72,9 +95,9 @@ export const Afterburner: React.FC<{ level: React.RefObject<number>; lit: boolea
         if (power > 0) {
           // Sparks out of the jets.
           const side = Math.random() < 0.5 ? 0.16 : 0.84;
-          bits.push({ x: w * side, y: h * (0.55 + Math.random() * 0.4), vx: (Math.random() - 0.5) * w * 1.5, vy: -h * (0.3 + Math.random() * 1.1), r: 2 + Math.random() * 4, life: 0.5 + Math.random() * 0.6, age: 0, hot: Math.random() < 0.5 ? 1 : 0 });
+          bits.push({ x: w * side, y: h * (0.55 + Math.random() * 0.4), vx: (Math.random() - 0.5) * w * 1.5, vy: -h * (0.3 + Math.random() * 1.1), r: (2 + Math.random() * 4) * px, life: 0.5 + Math.random() * 0.6, age: 0, hot: Math.random() < 0.5 ? 1 : 0 });
         } else {
-          bits.push({ x: Math.random() * w, y: h + 8, vx: (Math.random() - 0.5) * w * 0.12, vy: -h * (0.16 + 0.95 * k * k) * (0.6 + Math.random() * 0.8), r: w * (0.06 + 0.1 * Math.random() + 0.06 * k), life: 0.55 + Math.random() * 0.45, age: 0, hot: k > 0.85 && Math.random() < 0.4 ? 1 : 0 });
+          bits.push({ x: Math.random() * w, y: h + 8, vx: (Math.random() - 0.5) * w * 0.12, vy: -h * (0.16 + 0.95 * k * k) * (0.6 + Math.random() * 0.8), r: Math.min(w, h * 0.55) * (0.06 + 0.1 * Math.random() + 0.06 * k), life: 0.55 + Math.random() * 0.45, age: 0, hot: k > 0.85 && Math.random() < 0.4 ? 1 : 0 });
         }
       }
       bits = bits.filter((b) => (b.age += dt) < b.life);
@@ -89,7 +112,7 @@ export const Afterburner: React.FC<{ level: React.RefObject<number>; lit: boolea
       if (power > 0) {
         // Speed: streaks out of the middle.
         c.strokeStyle = '#cfe6ff';
-        c.lineWidth = 1.2;
+        c.lineWidth = 1.2 * px;
         const reach = Math.hypot(w, h) / 2;
         c.beginPath();
         for (let i = 0; i < 46; i++) {
@@ -124,7 +147,7 @@ export const Afterburner: React.FC<{ level: React.RefObject<number>; lit: boolea
           if (q <= 0 || q >= 1) continue;
           c.globalAlpha = (1 - q) ** 1.5;
           c.strokeStyle = color;
-          c.lineWidth = 4 + 26 * q;
+          c.lineWidth = (4 + 26 * q) * px;
           c.beginPath();
           c.arc(w / 2, h * 0.8, reach * 1.7 * q ** 0.6, 0, Math.PI * 2);
           c.stroke();
@@ -132,7 +155,11 @@ export const Afterburner: React.FC<{ level: React.RefObject<number>; lit: boolea
       }
     };
     raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      sizes.disconnect();
+      window.removeEventListener('scroll', fit);
+    };
   }, [level, ms]);
   return (
     <>
