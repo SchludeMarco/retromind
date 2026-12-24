@@ -9,6 +9,7 @@ import { hitClipUrl, hitOf, yearOf } from '../lib/yearFacts';
 import { startBeat } from '../lib/landingBeat';
 import { readyFilm } from '../lib/films';
 import { FilmLayer } from './FilmLayer';
+import { Decode } from './fx/Decode';
 import { TimeStreaks } from './TimeStreaks';
 import type { CapturedMemory } from '../types';
 
@@ -444,7 +445,7 @@ export const ArrivalShow: React.FC<{
           <div className="rm-arrival-year">
             <p className="rm-arrival-eyebrow">{tr('Welcome back', 'Willkommen zurück')}</p>
             <p className="rm-arrival-digits">{year}</p>
-            {line ? <p className="rm-arrival-title">… {line}</p> : title && <p className="rm-arrival-title">{title}</p>}
+            {line ? <p className="rm-arrival-title">… <Decode text={line} ms={700} delay={250} /></p> : title && <p className="rm-arrival-title">{title}</p>}
           </div>
         </>
       )}

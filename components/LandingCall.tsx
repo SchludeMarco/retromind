@@ -13,9 +13,26 @@ import { setBeatDrive, startBeat } from '../lib/landingBeat';
 // and it falls back. Enter and Space can be held too; a screen reader's tap,
 // which can't hold, lights it at once. The X puts it away.
 
+//
+// The first press has to count (Marco, 2026-12-24: "Ich muss da zweimal drauf
+// drücken"): a finger that already lies there when the button comes up is
+// taken, and so is one that lands just beside it.
+
 const UP_MS = 3000;
-const DOWN_MS = 600;
+const DOWN_MS = 1200;
 const NOTCHES = 15;
+/** How far beside the button still counts (px), and how wide the X is. */
+const BESIDE = 30;
+const X_WIDE = 56;
+
+/** The finger (or mouse button) that is down right now, wherever it went down. */
+let finger: { id: number; x: number; y: number } | null = null;
+if (typeof window !== 'undefined') {
+  const opts = { capture: true, passive: true };
+  window.addEventListener('pointerdown', (e) => e.isPrimary && e.button === 0 && (finger = { id: e.pointerId, x: e.clientX, y: e.clientY }), opts);
+  window.addEventListener('pointermove', (e) => finger?.id === e.pointerId && (finger = { id: e.pointerId, x: e.clientX, y: e.clientY }), opts);
+  for (const type of ['pointerup', 'pointercancel'] as const) window.addEventListener(type, (e) => finger?.id === e.pointerId && (finger = null), opts);
+}
 
 export const LandingCall: React.FC<{
   roomRef: React.RefObject<HTMLDivElement | null>;
@@ -26,6 +43,9 @@ export const LandingCall: React.FC<{
 }> = ({ roomRef, level, music }) => {
   const dock = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  /** The pointer that holds it, or 'key'. */
+  const by = useRef<number | 'key' | null>(null);
   const held = useRef(false);
   const pressed = useRef(false);
   const raf = useRef(0);
@@ -47,7 +67,8 @@ export const LandingCall: React.FC<{
     let notch = Math.floor(level.current * NOTCHES);
     cancelAnimationFrame(raf.current);
     const step = (now: number) => {
-      const dt = Math.min(100, Math.max(0, now - last));
+      // A slow phone skips pictures, but three seconds stay three seconds.
+      const dt = Math.min(600, Math.max(0, now - last));
       last = now;
       level.current = Math.max(0, Math.min(1, level.current + (held.current ? dt / UP_MS : -dt / DOWN_MS)));
       showRef.current();
@@ -65,6 +86,11 @@ export const LandingCall: React.FC<{
   const press = () => {
     if (held.current) return;
     held.current = pressed.current = true;
+    // Felt and seen at once.
+    level.current = Math.max(level.current, 0.05);
+    dock.current?.classList.add('is-held');
+    vibrate(20);
+    showRef.current();
     setHint(false);
     holdCall(true);
     if (!music) startBeat();
@@ -73,7 +99,9 @@ export const LandingCall: React.FC<{
   const release = () => {
     if (!held.current) return;
     held.current = false;
-    window.setTimeout(() => (pressed.current = false), 50);
+    by.current = null;
+    dock.current?.classList.remove('is-held');
+    window.setTimeout(() => (pressed.current = false), 80);
     if (level.current >= 1) return;
     setHint(true);
     holdCall(false);
@@ -88,28 +116,75 @@ export const LandingCall: React.FC<{
     };
   }, [roomRef, level]);
 
+  const pressRef = useRef(press);
+  pressRef.current = press;
+  const releaseRef = useRef(release);
+  releaseRef.current = release;
+  useEffect(() => {
+    const near = (x: number, y: number) => {
+      const el = dock.current;
+      if (!el) return false;
+      // Its real size, also while it is still popping up.
+      const r = el.getBoundingClientRect();
+      const dx = x - (r.left + r.width / 2);
+      const dy = Math.abs(y - (r.top + r.height / 2));
+      return dx > -el.offsetWidth / 2 - BESIDE && dx < el.offsetWidth / 2 - X_WIDE && dy < el.offsetHeight / 2 + BESIDE;
+    };
+    const take = (id: number, x: number, y: number) => {
+      if (held.current || !near(x, y)) return;
+      by.current = id;
+      pressRef.current();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      // In the card its neighbours can be tapped too: there only the button itself.
+      const t = e.target as HTMLElement;
+      if (!t.closest?.('.rm-land-hold') && (t.closest?.('button, a, input') || !t.closest?.('.rm-stube-room'))) return;
+      take(e.pointerId, e.clientX, e.clientY);
+    };
+    const onUp = (e: PointerEvent) => by.current === e.pointerId && releaseRef.current();
+    // The click at the end of a hold is not a tap on what lies beneath.
+    const onClick = (e: MouseEvent) => {
+      if (!pressed.current || e.detail === 0) return;
+      e.stopPropagation();
+      e.preventDefault();
+    };
+    // No long-press menu, no selecting, no scrolling that would take the finger away.
+    const el = button.current;
+    const keep = (e: TouchEvent) => e.preventDefault();
+    el?.addEventListener('touchstart', keep, { passive: false });
+    window.addEventListener('pointerdown', onDown, true);
+    window.addEventListener('pointerup', onUp, true);
+    window.addEventListener('pointercancel', onUp, true);
+    window.addEventListener('click', onClick, true);
+    if (finger) take(finger.id, finger.x, finger.y);
+    return () => {
+      el?.removeEventListener('touchstart', keep);
+      window.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('pointerup', onUp, true);
+      window.removeEventListener('pointercancel', onUp, true);
+      window.removeEventListener('click', onClick, true);
+    };
+  }, []);
+
   return (
     <div ref={dock} className="rm-land-call">
       <button
+        ref={button}
         type="button"
         className="rm-land-hold"
-        onPointerDown={(e) => {
-          if (e.button !== 0) return;
-          e.currentTarget.setPointerCapture?.(e.pointerId);
-          press();
-        }}
-        onPointerUp={release}
-        onPointerCancel={release}
         onContextMenu={(e) => e.preventDefault()}
         onKeyDown={(e) => {
           if (e.key !== 'Enter' && e.key !== ' ') return;
           e.preventDefault();
-          if (!e.repeat) press();
+          if (e.repeat || held.current) return;
+          by.current = 'key';
+          press();
         }}
         onKeyUp={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') release();
+          if ((e.key === 'Enter' || e.key === ' ') && by.current === 'key') release();
         }}
-        onBlur={release}
+        onBlur={() => by.current === 'key' && release()}
         onClick={() => {
           if (!pressed.current) dropLanding();
         }}

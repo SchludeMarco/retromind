@@ -1,3 +1,4 @@
+import { DrawnCheck } from './fx/DrawnCheck';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CapturedMemory } from '../types';
@@ -117,7 +118,7 @@ export const TodayBoard: React.FC<{
             aria-label={`${t.kicker}: ${t.title}. ${done[t.id] ? tr('Done', 'Erledigt') : tr('Still open', 'Noch offen')}`}
           >
             <span className="rm-games-badge" aria-hidden="true">
-              {done[t.id] ? '✓' : fresh[t.id] ? tr('New', 'Neu') : tr('Open', 'Offen')}
+              {done[t.id] ? <DrawnCheck /> : fresh[t.id] ? tr('New', 'Neu') : tr('Open', 'Offen')}
             </span>
             <span className="rm-games-icon" aria-hidden="true">{t.icon}</span>
             <span className="rm-games-kicker">{t.kicker}</span>
