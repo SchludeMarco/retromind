@@ -79,7 +79,7 @@ const signingKey = () =>
 export const signId = (id) => crypto.createHmac("sha256", signingKey()).update(id).digest("hex").slice(0, 32);
 
 export const validSignature = (id, sig) => {
-  if (typeof id !== "string" || typeof sig !== "string" || sig.length !== 32) return false;
+  if (typeof id !== "string" || !/^[0-9a-f]{32}$/.test(String(sig))) return false;
   return crypto.timingSafeEqual(Buffer.from(signId(id)), Buffer.from(sig));
 };
 

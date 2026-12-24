@@ -5,6 +5,7 @@
 // feedback into the README as a To Do once Marco agrees.
 // Secrets live only here (Vercel env vars) and never reach the browser.
 
+import { HANDOFF_ORIGINS } from "./_guests.js";
 import {
   CATEGORY_LABELS,
   FEEDBACK_PATH,
@@ -145,10 +146,12 @@ export default async function handler(req, res) {
   // 2) mail, with the approve link when the entry was stored
   let mailed = false;
   if (mailConfigured) {
-    const host = req.headers["x-forwarded-host"] || req.headers.host;
+    // Never a host taken over blindly from the request: the link approves.
+    const asked = `https://${req.headers["x-forwarded-host"] || req.headers.host}`;
+    const origin = HANDOFF_ORIGINS.includes(asked) ? asked : HANDOFF_ORIGINS[0];
     const approveUrl =
-      stored && host
-        ? `https://${host}/api/feedback-approve?id=${encodeURIComponent(id)}&sig=${signId(id)}`
+      stored
+        ? `${origin}/api/feedback-approve?id=${encodeURIComponent(id)}&sig=${signId(id)}`
         : "";
     try {
       await sendMail({ apiKey, toEmail, categoryLabel, text, contact, approveUrl });

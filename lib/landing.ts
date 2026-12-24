@@ -126,6 +126,7 @@ export function prepareLanding(quick = false) {
   if (document.querySelector('.rm-stube-sheet')) closeStubeArea();
   if (document.querySelector('[aria-modal="true"]:not(.rm-stube-sheet), .rm-iv')) return;
   clearTimers();
+  dropping = false;
   window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   // The film is upright; on a wide screen the room lights up by itself.
   const film = window.innerWidth / window.innerHeight < 0.72 ? readyFilm('landing', getStubeRoom()) : null;

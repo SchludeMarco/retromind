@@ -67,7 +67,7 @@
 
     var params = new URLSearchParams(location.search);
     var target = params.get('next') || '/';
-    if (!/^\/(?!\/)/.test(target) || target.indexOf('/gate.html') === 0) target = '/';
+    if (!/^\/(?![\/\\])[^\\\x00-\x1f]*$/.test(target) || target.indexOf('/gate.html') === 0) target = '/';
 
     // Coming from one of Marco's other apps (api/admin.js ?view=pass): same
     // guest list, so say so instead of naming only RetroMind.
@@ -218,7 +218,7 @@
           var code = u.searchParams.get('code') || '';
           if (!/^[0-9a-f]{48}$/.test(code)) return;
           var next = u.searchParams.get('next') || '/';
-          if (!/^\/(?!\/)/.test(next) || next.indexOf('/gate.html') === 0) next = '/';
+          if (!/^\/(?![\/\\])[^\\\x00-\x1f]*$/.test(next) || next.indexOf('/gate.html') === 0) next = '/';
           var g = u.searchParams.get('g');
           say(t('Welcome! Opening RetroMind …', 'Willkommen! RetroMind öffnet sich …'));
           location.replace(next + (next.indexOf('?') < 0 ? '?' : '&') + 'rm_handoff=' + code + '&google=1' +

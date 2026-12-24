@@ -4704,7 +4704,7 @@ button.rm-menu-row:active { background: #f6eedf; }
   box-shadow: 0 0 0 2px #06702a, 0 0 26px rgba(10, 154, 60, 0.7);
   display: flex; flex-direction: column; gap: 8px;
 }
-.rm-nextstep-kicker { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: #0a9a3c; color: #fff !important; font-size: 15px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.rm-nextstep-kicker { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: #077a2e; color: #fff !important; font-size: 15px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
 .rm-nextstep-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.2; color: #2b211a; }
 .rm-nextstep-text { font-size: 17px; line-height: 1.4; color: #4a3a2c; }
 .rm-nextstep .rm-album-cta { margin-top: 4px; justify-content: center; }
@@ -4730,7 +4730,7 @@ button.rm-menu-row:active { background: #f6eedf; }
 .rm-nextevent-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .rm-nextevent-kicker { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #06702a; }
 .rm-nextevent-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 18px; line-height: 1.25; }
-.rm-nextevent-more { font-size: 14px; font-weight: 700; color: #0a9a3c; }
+.rm-nextevent-more { font-size: 14px; font-weight: 700; color: #077a2e; }
 .rm-nextstep-slot { max-width: 42rem; margin: 0 auto 12px; }
 /* The green frame blinks very slowly (Marco, 2026-12-08: "ganz langsam blinken"). */
 @keyframes rm-nextstep-blink {
@@ -4827,7 +4827,7 @@ html[data-album] .rm-album-tab-count { box-shadow: 0 0 0 2px #3d2215; }
 .rm-riddle-kicker { font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ffcf3f; }
 .rm-riddle-new {
   font-size: 13px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 3px 10px; border-radius: 999px; background: #ff3d7f; color: #fff;
+  padding: 3px 10px; border-radius: 999px; background: #cf1558; color: #fff;
   animation: rm-riddle-pulse 1.2s ease-in-out infinite;
 }
 @keyframes rm-riddle-pulse { 50% { transform: scale(1.12); } }
@@ -4900,7 +4900,7 @@ html[data-album] .rm-album-tab-count { box-shadow: 0 0 0 2px #3d2215; }
 .rm-habit-kicker { font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #9a4a0c; }
 .rm-habit-new {
   font-size: 13px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 3px 10px; border-radius: 999px; background: #ff3d7f; color: #fff;
+  padding: 3px 10px; border-radius: 999px; background: #cf1558; color: #fff;
   animation: rm-riddle-pulse 1.2s ease-in-out infinite;
 }
 .rm-habit-count { margin-left: auto; font-weight: 800; font-size: 15px; padding: 3px 10px; border-radius: 999px; background: rgba(10, 154, 60, 0.15); color: #06702a; }
@@ -4951,7 +4951,7 @@ html[data-album] .rm-album-tab-count { box-shadow: 0 0 0 2px #3d2215; }
 @media (prefers-reduced-motion: reduce) { .rm-poll.is-open, .rm-poll-new { animation: none; } }
 .rm-poll-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .rm-poll-kicker { font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #0b6b6d; }
-.rm-poll-new { font-size: 13px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: #ff3d7f; color: #fff; animation: rm-riddle-pulse 1.2s ease-in-out infinite; }
+.rm-poll-new { font-size: 13px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: #cf1558; color: #fff; animation: rm-riddle-pulse 1.2s ease-in-out infinite; }
 .rm-poll-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.15; color: #04262a; }
 .rm-poll-sub, .rm-poll-note { font-size: 16px; line-height: 1.4; color: #134e52; }
 .rm-poll-options { display: flex; flex-direction: column; gap: 8px; }
@@ -4988,7 +4988,7 @@ html[data-album] .rm-album-tab-count { box-shadow: 0 0 0 2px #3d2215; }
 .rm-today-list button.is-done > span:nth-child(2) { text-decoration: line-through; text-decoration-thickness: 2px; }
 .rm-today-check { width: 24px; height: 24px; border-radius: 999px; border: 2px solid #0a9a3c; display: inline-grid; place-items: center; font-size: 15px; font-weight: 900; color: #fff; }
 .rm-today-list button.is-done .rm-today-check { background: #0a9a3c; }
-.rm-today-new { font-size: 12px; font-weight: 900; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; background: #ff3d7f; color: #fff; }
+.rm-today-new { font-size: 12px; font-weight: 900; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; background: #cf1558; color: #fff; }
 
 /* ===== "Heute im Spiel" (components/TodayBoard.tsx, Marco 2026-12-19):
    the four daily cards as tiles on a board, each opens in a sheet. */
@@ -5051,7 +5051,7 @@ html[data-album] .rm-album-tab-count { box-shadow: 0 0 0 2px #3d2215; }
   text-transform: uppercase;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #ff3d7f;
+  background: #cf1558;
   color: #fff;
 }
 .rm-games-tile.is-done .rm-games-badge { background: #1fbf5a; color: #06260f; font-size: 15px; padding: 1px 8px; }

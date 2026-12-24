@@ -44,7 +44,7 @@
 .rm-stube-more-text { display: flex; flex-direction: column; }
 .rm-stube-more b { align-self: flex-start; margin-top: 2px; padding: 2px 7px; border-radius: 999px; font-weight: 800; }
 .rm-stube-more.is-right b { align-self: flex-end; }
-.rm-stube-more b.is-red { background: #d9483b; color: #fff; }
+.rm-stube-more b.is-red { background: #c2372b; color: #fff; }
 .rm-stube-more b.is-green { background: #39ff88; color: #10241a; }
 @keyframes rm-stube-more-in { from { opacity: 0; } }
 /* A room with depth (StubeWind draws it): near and far move by themselves, and
@@ -183,7 +183,7 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   animation: rm-stube-pulse 1.8s ease-in-out infinite;
 }
-.rm-stube-badge.is-red { background: #d9483b; color: #fff; }
+.rm-stube-badge.is-red { background: #c2372b; color: #fff; }
 .rm-stube-badge.is-green { background: #39ff88; color: #10241a; }
 .rm-stube-thing.is-window .rm-stube-badge { right: 14%; top: 8%; }
 @keyframes rm-stube-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }

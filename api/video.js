@@ -1,6 +1,9 @@
 // Streams a generated Veo video through the server so the API key (needed as a
 // query parameter on the download endpoint) never appears in the browser.
 
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+
 export default async function handler(req, res) {
   const apiKey = process.env.GEMINI_API_KEY;
   const uri = typeof req.query.uri === "string" ? req.query.uri : "";
@@ -17,9 +20,10 @@ export default async function handler(req, res) {
     res.status(400).end("Invalid URL.");
     return;
   }
-  // Only allow Google's own media hosts — prevents this route from being an
-  // open proxy.
-  if (target.protocol !== "https:" || !/(^|\.)googleapis\.com$/.test(target.hostname)) {
+  // Only the Gemini API's own files. Other googleapis.com hosts (Cloud Storage
+  // for one) serve anybody's content, and their owners could read our key in
+  // their access logs.
+  if (target.origin !== "https://generativelanguage.googleapis.com" || !/^\/[\w.]+\/files\//.test(target.pathname)) {
     res.status(400).end("Source not allowed.");
     return;
   }
@@ -37,10 +41,12 @@ export default async function handler(req, res) {
       "Content-Disposition",
       'attachment; filename="retromind-ki-video.mp4"'
     );
-    const buf = Buffer.from(await upstream.arrayBuffer());
-    res.status(200).send(buf);
+    // Passed on piece by piece: in one piece Vercel allows only 4.5 MB.
+    res.status(200);
+    await pipeline(Readable.fromWeb(upstream.body), res);
   } catch (e) {
     console.error("video proxy error:", e?.message || e);
-    res.status(502).end("Video proxy error.");
+    if (res.headersSent) res.destroy();
+    else res.status(502).end("Video proxy error.");
   }
 }
