@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Noch einmal drücken zum Beenden** (2026-12-24, PR #521):
+  Drückst du in der Stube oder während der Landung die Zurück-Taste, schließt
+  sich RetroMind nicht mehr sofort. Unten steht dann „Noch einmal drücken zum
+  Beenden“, und erst der zweite Druck verlässt die App.
+
 - **Großer Rundgang: sicherer und sparsamer** (2026-12-24, PR #520):
   Die ganze App wurde auf Fehler und Schwachstellen geprüft. Sie räumt jetzt
   alte Programmteile vom Handy, statt sie für immer zu sammeln. Größere

@@ -718,7 +718,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   links in kleiner Schrift, welcher Song gerade spielt; ein Tipp darauf
   öffnet ebenfalls die Musiksteuerung.
 - **Zurück-Taste:** Von jeder Station und aus der Zugfahrt führt die Zurück-Taste
-  des Handys in die Stube statt aus der App (`lib/backStep.ts`).
+  des Handys in die Stube statt aus der App (`lib/backStep.ts`). In der Stube und
+  während der Landung fragt sie erst nach: „Noch einmal drücken zum Beenden“
+  (`components/LeaveGuard.tsx`).
 - **Typisches an den Wänden:** Jedes Jahrzehnt von 1960 bis heute hat eigene
   Gegenstände an den Wänden, je für Wohnstube, Jugend- und Kinderzimmer
   (`lib/wallThings.ts`). Modelliert und gerechnet mit Blender

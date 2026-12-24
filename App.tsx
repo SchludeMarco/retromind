@@ -37,6 +37,7 @@ import { TimeWarp } from './components/TimeWarp';
 import { getLanding, landingFull, prepareLanding, startedToday, startLights, useLanding } from './lib/landing';
 import { wantFilms } from './lib/films';
 import { useBackStep } from './lib/backStep';
+import { LeaveGuard } from './components/LeaveGuard';
 import { gas, pickNextYear, speedoAt } from './lib/speedo';
 import { beatRuns, fadeBeat } from './lib/landingBeat';
 import { setRoomEra } from './lib/roomEra';
@@ -1065,6 +1066,7 @@ const App: React.FC = () => {
   return (
     <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${albumHome ? (spotify.isPlaying || spotify.songTitle ? 'pt-4 pb-48' : 'pt-4 pb-36') : warm ? 'pt-16 pb-24' : 'pb-16'} ${menuInTicker || albumHome ? 'rm-no-handle' : ''}`}>
       <BootOverlay />
+      <LeaveGuard active={phase === 'intro' && !interviewOpen} />
       <CrtOverlay />
       <ChristmasDeco />
       {verified && !showSplash && <AmbientLife />}
