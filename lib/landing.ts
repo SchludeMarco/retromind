@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react';
 import { closeStubeArea } from '../components/StubeHub';
 import { BEAT_S, beatRuns, dropBeat, fadeBeat, msToBeat, strikeLight } from './landingBeat';
+import { FILM_FIRST_LIGHT_MS, readyFilm } from './films';
+import { getStubeRoom } from './stubeRoom';
 import { vibrate } from './haptics';
 
 // The landing (Marco, 2026-12-24: "direkt nachdem man die Zeitreise gemacht
@@ -30,6 +32,8 @@ export interface Landing {
   calling: boolean;
   /** It was just turned up: party lights for a while. */
   party: boolean;
+  /** The rendered landing (lib/films.ts); without one the room does it live. */
+  film: HTMLVideoElement | null;
 }
 
 export const LIGHTS = 5;
@@ -44,7 +48,7 @@ const DROP_MS = 2600;
 /** … and in its card the call waits this much longer. */
 const WAIT_MS = 40_000;
 
-let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false };
+let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, film: null };
 const PARTY_MS = 9000;
 let partyTimer: number | undefined;
 let dropping = false;
@@ -102,7 +106,9 @@ export function prepareLanding() {
   if (document.querySelector('[aria-modal="true"]:not(.rm-stube-sheet), .rm-iv')) return;
   clearTimers();
   window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  set({ stage: 'dark', lit: 0, calling: false });
+  // The film is upright; on a wide screen the room lights up by itself.
+  const film = window.innerWidth / window.innerHeight < 0.72 ? readyFilm('landing', getStubeRoom()) : null;
+  set({ stage: 'dark', lit: 0, calling: false, film });
   // Should the show never come to its end, nobody stays in the dark.
   later(startLights, 9000);
 }
@@ -119,12 +125,18 @@ function strike(n: number) {
 export function startLights() {
   if (state.stage !== 'dark') return;
   clearTimers();
-  later(() => strike(1), msToBeat(FIRST_LIGHT_MS, FIRST_LIGHT_MS));
+  const { film } = state;
+  if (film) {
+    // Its first light has to fall on a beat too, so it may wait a moment.
+    const wait = msToBeat(FILM_FIRST_LIGHT_MS, FILM_FIRST_LIGHT_MS);
+    later(() => film.play().catch(() => set({ film: null })), wait - FILM_FIRST_LIGHT_MS);
+    later(() => strike(1), wait);
+  } else later(() => strike(1), msToBeat(FIRST_LIGHT_MS, FIRST_LIGHT_MS));
 }
 
 function call() {
   clearTimers();
-  set({ stage: 'call', lit: LIGHTS, calling: true });
+  set({ stage: 'call', lit: LIGHTS, calling: true, film: null });
   later(settle, CALL_MS);
 }
 
@@ -183,6 +195,6 @@ export function endLanding() {
   const { calling } = state;
   clearTimers();
   dropping = false;
-  set({ stage: 'off', lit: LIGHTS, calling: false });
+  set({ stage: 'off', lit: LIGHTS, calling: false, film: null });
   if (calling) fadeBeat(2);
 }

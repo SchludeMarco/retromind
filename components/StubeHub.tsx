@@ -11,6 +11,7 @@ import { StubeWind, deepVar, roomWidth, type WindRoom } from './StubeWind';
 import { useStubePan } from './useStubePan';
 import { EngineSwitch } from './EngineSwitch';
 import { PartySwitch, StubeGlow } from './StubeGlow';
+import { FilmLayer } from './FilmLayer';
 import { LandingCall } from './LandingCall';
 import { endLanding, landingFull, roomMounted, settle, skipLights, useLanding } from '../lib/landing';
 import './stubeHub.css';
@@ -429,6 +430,9 @@ export const StubeHub: React.FC<{
   const landing = useLanding();
   const full = landingFull(landing.stage);
   const dark = landing.stage === 'dark' || landing.stage === 'lights';
+  // While the rendered landing covers the room, the phone draws nothing under
+  // it; shortly before the last light the room wakes up.
+  const covered = dark && !!landing.film && landing.lit < 4;
   const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, room.wide ? 0.25 : 0.5, !!open, full);
   const W = roomWidth(room.wide);
   const pct = place(W);
@@ -499,7 +503,7 @@ export const StubeHub: React.FC<{
     // Once the room has its new size.
     const raf = requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        if (landing.stage === 'dark') lookAt(spot(room.screen), 0, 0.5);
+        if (landing.stage === 'dark') lookAt(landing.film ? radio : spot(room.screen), 0, 0.5);
         else if (landing.stage === 'lights') lookAt(radio, 2300);
         else if (landing.stage === 'open') lookAt(radio, 0, 0.3);
       })
@@ -648,7 +652,7 @@ export const StubeHub: React.FC<{
       <div
         ref={roomRef}
         style={{ ['--land-lift' as string]: `${lift}px` }}
-        className={`rm-stube-room is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.stage === 'drop' ? ' is-drop' : ''}`}
+        className={`rm-stube-room${covered ? ' is-covered' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.stage === 'drop' ? ' is-drop' : ''}`}
         data-lights={dark ? landing.lit : undefined}
         // Touching the room while it calls: it is theirs now.
         onClick={(e) => {
@@ -668,7 +672,7 @@ export const StubeHub: React.FC<{
           ))}
           </div>
           {/* Wind from the tilted window, its strength changing at random. */}
-          <StubeWind key={`${roomId}-${power}`} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />
+          <StubeWind key={`${roomId}-${power}`} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open || covered} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />
           {/* Wallpaper, curtains and armchairs in the colours of the time,
               paler by lamplight and at night. */}
           {(Object.keys(room.tints) as (keyof StubeTints)[]).map((k) =>
@@ -679,7 +683,7 @@ export const StubeHub: React.FC<{
           )}
           {full && <div className="rm-land-dark" style={{ opacity: dark ? [0.93, 0.82, 0.7, 0.58, 0.42, 0][landing.lit] : 0 }} aria-hidden="true" />}
           {/* Fairy lights, neon, running screens, the radio, party lights. */}
-          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open} />
+          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered} />
           {room.post && (
             <div className="rm-stube-post rm-deep" style={{ ...pct(...POST), ...deepAt(POST_NEAR) }} aria-hidden="true">
               {shotsShown.map((s) => (
@@ -761,6 +765,8 @@ export const StubeHub: React.FC<{
         })}
         </div>
         </div>
+        {dark && landing.film && <FilmLayer film={landing.film} className={landing.lit === LANDING_LAMP ? 'is-over' : ''} />}
+        {landing.stage === 'lights' && landing.film && landing.lit === LANDING_LAMP && <div className="rm-land-lamp" aria-hidden="true" />}
         {dark && <button type="button" className="rm-land-skip" onClick={skipLights} aria-label={tr('Switch all lights on', 'Alle Lichter an')} />}
         {landing.stage === 'drop' && <div className="rm-land-drop" aria-hidden="true" />}
         {landing.calling && <LandingCall year={stubeYear} roomRef={roomRef} music={music} />}

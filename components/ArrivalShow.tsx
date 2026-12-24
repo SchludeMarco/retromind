@@ -7,6 +7,8 @@ import { sharedAudioContext } from '../lib/clockSounds';
 import { isMusicDucked, onMusicDuck } from '../lib/musicDuck';
 import { hitClipUrl, hitOf, yearOf } from '../lib/yearFacts';
 import { startBeat } from '../lib/landingBeat';
+import { readyFilm } from '../lib/films';
+import { FilmLayer } from './FilmLayer';
 import { TimeStreaks } from './TimeStreaks';
 import type { CapturedMemory } from '../types';
 
@@ -282,6 +284,41 @@ export const ArrivalShow: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The tunnel behind it all: rendered ahead for the decade (lib/films.ts),
+  // or drawn here if the film isn't there. Its times are the show's own.
+  const [film, setFilm] = useState(() => readyFilm('tunnel', decade));
+  useEffect(() => {
+    if (!film) return;
+    const t0 = performance.now();
+    let even: number | undefined;
+    const onPlaying = () => {
+      // Set off late: a little faster until it has caught up.
+      const late = (performance.now() - t0) / 1000 - film.currentTime;
+      if (late < 0.08 || late > 1) return;
+      film.playbackRate = 1.2;
+      even = window.setTimeout(() => (film.playbackRate = 1), late * 5000);
+    };
+    film.addEventListener('playing', onPlaying, { once: true });
+    film.play().catch(() => setFilm(null));
+    return () => {
+      window.clearTimeout(even);
+      film.removeEventListener('playing', onPlaying);
+    };
+  }, [film]);
+  useEffect(() => {
+    if (!film || phase === 'race') return;
+    if (phase === 'fade') {
+      film.play().catch(() => {});
+      return;
+    }
+    // Tapped before the dials were there.
+    if (film.currentTime < RACE_MS / 1000 - 0.3) film.currentTime = RACE_MS / 1000;
+    // The year stands longer while a hit plays: the film waits before its flight.
+    if (holdRef.current <= HOLD_MS) return;
+    const t = window.setTimeout(() => film.pause(), HOLD_MS - 100);
+    return () => window.clearTimeout(t);
+  }, [film, phase]);
+
   const lockIn = () => {
     lockedAt.current = performance.now();
     holdRef.current = hitBuffer.current && !musicPlayingRef.current ? HIT_HOLD_MS : HOLD_MS;
@@ -378,7 +415,7 @@ export const ArrivalShow: React.FC<{
       aria-label={tr(`Arrived in ${year}`, `Angekommen in ${year}`)}
     >
       <div className="rm-arrival-stars" aria-hidden="true" />
-      <TimeStreaks speed={phase === 'race' ? 2.2 : phase === 'locked' ? 0.5 : 3.4} />
+      {film ? <FilmLayer film={film} /> : <TimeStreaks speed={phase === 'race' ? 2.2 : phase === 'locked' ? 0.5 : 3.4} />}
       <div className="rm-tc" aria-hidden={phase !== 'race'}>
         <TimeCircuitRow label={tr('Destination time', 'Zielzeit')} stamp={shown} tone="red" locked={phase !== 'race'} />
         <TimeCircuitRow label={tr('Present time', 'Gegenwart')} stamp={present} tone="green" />

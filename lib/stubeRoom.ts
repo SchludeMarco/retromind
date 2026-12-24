@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { getStubeTime, onStubeTime } from './stubeStyle';
+import { getStubeTime, onStubeTime, type StubeTime } from './stubeStyle';
 
 // Which room the Stube shows. Marco, 2026-12-21: "dass man das Aussehen auf
 // Jugendzimmer 90er stellen kann mit der typischen Sauerei"; since 2026-12-22
@@ -31,15 +31,15 @@ let pick: Pick | null = read();
 
 const KIND_OF_STAGE = { childhood: 'child', youth: 'teen', later: 'living' } as const;
 
-export function stubeRoomKind(): StubeRoomKind {
-  const time = getStubeTime();
+/** `time`: another destination than the one the room stands in (lib/films.ts). */
+export function stubeRoomKind(time: StubeTime | null = getStubeTime()): StubeRoomKind {
   if (pick && pick.destination === (time?.destination ?? '')) return pick.room;
   return time ? KIND_OF_STAGE[time.stage] : 'living';
 }
 
-export function getStubeRoom(): StubeRoomId {
-  const kind = stubeRoomKind();
-  const year = getStubeTime()?.year ?? 1990;
+export function getStubeRoom(time: StubeTime | null = getStubeTime()): StubeRoomId {
+  const kind = stubeRoomKind(time);
+  const year = time?.year ?? 1990;
   if (kind === 'living') return year < 2000 ? 'wohnzimmer80' : 'wohnzimmer2000';
   if (kind === 'child') return 'kinderzimmer';
   return year < 1980 ? 'jugendzimmer70' : year < 1990 ? 'jugendzimmer80' : year < 2000 ? 'jugendzimmer90' : 'jugendzimmer2000';
