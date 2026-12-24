@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Zurück-Taste führt in die Stube** (2026-12-24, PR #517):
+  Wer von „Damals & heute“, den Helden oder einer anderen Station aus auf
+  Zurück drückte, flog aus der App. Jetzt geht es zurück in die Stube, ganz
+  oben am Zimmer. Auch aus der Zugfahrt führt die Zurück-Taste ins Zimmer.
+
 - **Der Tacho in der Stube: Gib Gas bis 88 MPH** (2026-12-24, PR #516):
   Oben im Zimmer hängt jetzt der Tacho vom Start. Er zeigt immer genau einen
   nächsten Schritt, ein Tipp darauf bringt dich hin. NOS Injection, Jahresrätsel,
