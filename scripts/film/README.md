@@ -17,3 +17,12 @@ vorab gerechnet und liegen fertig in `public/film/`. Das Handy spielt sie nur ab
 Ein neuer Film muss in `lib/films.ts` in `TUNNELS` oder `LANDINGS` stehen. Mit
 `--sheet` legt das Skript einen Bilderbogen in `/tmp` ab. Bitte zusammen unter
 3 MB je Reise bleiben.
+
+## Die Dinge in der Stube
+
+    python3 scripts/film/things.py              # alle fünf
+    python3 scripts/film/things.py train --sheet
+
+`oeffnen-<Ding>.mp4` (1,2 Sekunden) wächst beim Antippen aus dem Ding heraus
+(`lib/thingFilms.ts`) und endet im Licht, aus dem dann der Bereich erscheint.
+`--sheet` legt einen Bilderbogen nach `/tmp/oeffnen-<Ding>.jpg`.

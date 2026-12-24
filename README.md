@@ -719,6 +719,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   öffnet ebenfalls die Musiksteuerung.
 - **Zurück-Taste:** Von jeder Station und aus der Zugfahrt führt die Zurück-Taste
   des Handys in die Stube statt aus der App (`lib/backStep.ts`).
+- **Die Dinge erwachen:** Fernseher, Radio, Kalender, Eisenbahn und Fotoalbum
+  öffnen sich mit einem kurzen, vorab gerechneten Film, der aus ihnen
+  herauswächst (`lib/thingFilms.ts`, `scripts/film/things.py`, zusammen rund
+  2 MB). Geladen werden die Filme erst, wenn man im Zimmer steht; bei „weniger
+  Bewegung“, im Datensparmodus und auf breiten Bildschirmen entfallen sie.
 - **Tacho in der Stube:** Jede Aktion gibt Gas (22 MPH fürs Mitmachen, 11 fürs
   Anschauen), der Tacho zeigt immer nur einen nächsten Schritt. Bei 88 MPH
   startet der Zeitsprung in ein Überraschungsjahr aus dem eigenen Leben, dessen
@@ -1641,7 +1646,7 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
-- **Schwung nach der Landung, nächste Etappen:** kurze Filme beim Öffnen der Gegenstände, und Rufe aus dem Zimmer,
+- **Schwung nach der Landung, nächste Etappe:** Rufe aus dem Zimmer,
   wenn lange nichts passiert.
 - **Jahresrätsel ausbauen:** abends eine Erinnerung per Mitteilung, wenn das
   Rätsel noch offen ist (wie bei der Tages-Challenge der Spielhalle), eine

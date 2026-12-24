@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Dinge in der Stube erwachen** (2026-12-24, PR #518):
+  Tippst du etwas an, wächst ein kurzer Film daraus hervor: Der Fernseher
+  springt mit Rauschen an und zieht dich in den Sonnenuntergang, das Radio
+  wummert, am Kalender reißen die Tage ab, die Lok mit der 88 rauscht aus dem
+  Tunnel, und aus dem Fotoalbum fliegen die Bilder. Ein Tipp überspringt den
+  Film, und ab dem zweiten Mal läuft er schneller. Fenster und Spielhalle
+  behalten ihren eigenen Zeittunnel.
+
 - **Die Zurück-Taste führt in die Stube** (2026-12-24, PR #517):
   Wer von „Damals & heute“, den Helden oder einer anderen Station aus auf
   Zurück drückte, flog aus der App. Jetzt geht es zurück in die Stube, ganz

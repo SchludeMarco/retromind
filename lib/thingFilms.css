@@ -1,0 +1,10 @@
+/* The film of a thing in the Stube that is being opened (lib/thingFilms.ts),
+   over the area that opens underneath. */
+.rm-thing-film { position: fixed; inset: 0; z-index: 1250; overflow: hidden; touch-action: none; transition: opacity 0.28s ease-out; }
+.rm-thing-film.is-over { opacity: 0; }
+.rm-thing-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Behind the film the train is there at once instead of slowly dissolving in. */
+html.rm-thing-opening .rmt.is-boarding { animation-duration: 0.9s; }
+/* The area's sheet waits unseen until the film covers the screen. */
+html.rm-thing-opening .rm-stube-sheet-wrap { animation: rm-thing-wait 0.3s steps(1, end); }
+@keyframes rm-thing-wait { from { opacity: 0; } }
