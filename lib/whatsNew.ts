@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Das 70er-Jugendzimmer ist doppelt so breit': {
+    title: 'The 70s teen room is twice as wide',
+    text: 'Swipe past the window: on the desk, a little TV runs a video game with two paddles, your way into the arcade. There is also a pinboard (heroes of your youth), a bookshelf (“Then & now”) and a model railway (train ride), with neon frames and fairy lights. The room now also has real depth when you swipe or tilt. And in all wide rooms, the gray strip beside the wooden post is gone.',
+  },
   'Erst der Motor, dann geht das Tor auf': {
     title: 'First the engine, then the door opens',
     text: 'After you tapped “Start”, everything went by far too fast. Now the key turns first, the starter rattles, and the engine roars up with smoke and sparks. Only then does the garage door roll up and the RetroMind jingle begin.',

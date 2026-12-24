@@ -185,7 +185,9 @@ const ROOMS: Record<StubeRoomId, Room> = {
   jugendzimmer70: {
     name: tr('Teen room', 'Jugendzimmer'),
     icon: '🛏️',
-    src: shotsIn('/stube/70er'),
+    wide: true,
+    src: shotsIn('/stube/70er/breit'),
+    post: shotsIn('/stube/70er/breit/pfosten'),
     lamp: shotsIn('/stube/kind/lampe'),
     things: {
       calendar: [105, 405, 150, 180],
@@ -194,13 +196,20 @@ const ROOMS: Record<StubeRoomId, Room> = {
       tv: [350, 590, 250, 290],
       radio: [760, 725, 230, 125],
       album: [350, 1100, 300, 110],
+      // No computer yet: a portable TV with a paddle game.
+      pc: [1386, 694, 350, 146],
+      board: [1093, 594, 262, 160],
+      shelf: [1805, 367, 185, 780],
+      train: [1300, 1200, 632, 195],
     },
+    pcNear: 1.12,
     glass: [770, 395, 172, 278],
     screen: [378, 720, 166, 142],
     notes: [790, 615, 160, 110],
-    tints: { wall: '/stube/70er/tapete.webp' },
+    tints: { wall: '/stube/70er/breit/tapete.webp' },
     wind: {
-      map: '/stube/70er/wind.webp',
+      map: '/stube/70er/breit/wind.webp',
+      depth: '/stube/70er/breit/tiefe.webp',
       lace: [706, 772, 990, 942],
       spots: [[605, 300, 419, 440], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [580, 725, 185, 155]],
     },

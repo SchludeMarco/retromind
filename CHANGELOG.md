@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Das 70er-Jugendzimmer ist doppelt so breit** (2026-12-24, PR #511):
+  Wisch am Fenster vorbei: Am Schreibtisch läuft auf dem kleinen Fernseher
+  ein Telespiel mit zwei Schlägern, darüber geht es in die Spielhalle. Dazu
+  Pinnwand (Helden deiner Jugend), Bücherregal („Damals & heute“) und
+  Modelleisenbahn (Zugfahrt), mit Neonrahmen und Lichterkette. Beim Wischen
+  und Neigen hat das Zimmer jetzt auch räumliche Tiefe. In allen breiten
+  Zimmern ist außerdem der graue Streifen neben dem Holzpfosten weg.
+
 - **Erst der Motor, dann geht das Tor auf** (2026-12-23, PR #510):
   Nach dem Druck auf „Starten“ ging alles viel zu schnell. Jetzt dreht sich
   erst der Schlüssel, der Anlasser rattert, und der Motor heult mit Rauch und

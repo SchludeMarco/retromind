@@ -3,7 +3,7 @@ wide (Marco, 2026-12-23: "der Raum darf ruhig breiter sein und mehr Bereiche
 bieten"). The right half comes from ChatGPT, made from the left one, in all
 four lights or by day only; a wooden post at its left edge hides the seam.
 
-  python3 scripts/stube-wide.py      (needs opencv-python, numpy, scipy, Pillow)
+  python3 scripts/stube-wide.py [room …]      (needs opencv-python, numpy, scipy, Pillow)
 
 Reads public/stube/<room>/ and _removed_content/stube-vorlagen/, writes
 public/stube/<room>/breit/: the four photos (2048 x 1536), wind and depth maps
@@ -11,6 +11,7 @@ and the wall mask, all twice as wide. Coordinates are those of the right photo.
 """
 import importlib.util
 import os
+import sys
 
 import cv2
 import numpy as np
@@ -125,6 +126,38 @@ ROOMS = {
             ((648, 1058), (690, 982), (735, 962), (768, 985), (768, 1058)),
         ],
     ),
+    '70er': dict(
+        match=dict(day=0.7),
+        # Still a little pink and bright beside the left half (blue, green, red;
+        # at the ceiling and down on the floor).
+        tone=((0.93, 0.967, 0.97), (0.78, 0.86, 0.89)),
+        paper=True,
+        level=(294, 1112, 1075),
+        borrow='80er',
+        # A small portable TV with a paddle game, off in the photo.
+        screen=[(381, 722), (392, 715), (480, 715), (489, 722), (491, 790), (480, 799), (392, 799), (381, 792)],
+        wall=[
+            (box(766, 367, 1006, 1160), 1.13),
+            (box(47, 861, 240, 1160), 1.17), (box(733, 861, 782, 1158), 1.17), (box(366, 698, 533, 833), 1.1), (box(108, 813, 222, 844), 1.12), (box(249, 756, 289, 831), 1.1), (box(584, 772, 708, 834), 1.12),
+            (box(244, 1013, 326, 1136), 1.14), (box(597, 970, 768, 1160), 1.14),
+        ],
+        thin=[
+            ([(85, 817), (750, 817), (783, 853), (783, 861), (47, 861), (47, 853)], (817, 1.1, 861, 1.2)),
+        ],
+        front=[
+            ([(410, 954), (418, 887), (440, 861), (590, 850), (606, 863), (592, 1001), (572, 1011), (508, 1018), (510, 1116), (592, 1156), (585, 1178), (430, 1203), (335, 1173), (322, 1149), (325, 997), (320, 968), (340, 958)], 1.13),
+            ([(0, 1441), (60, 1441), (250, 1438), (460, 1438), (700, 1436), (900, 1432), (W, 1434), (W, H), (0, H)], (1432, 2.15, 1536, 2.4)),
+        ],
+        post=(0, 34, 2.42, 1405),
+        things=[
+            (54, 409, 322, 583), (340, 373, 504, 607), (518, 377, 707, 629), (66, 592, 332, 754),
+            (105, 810, 225, 846), (240, 750, 294, 835), (362, 694, 537, 836), ((530, 822), (560, 806), (584, 800), (584, 812), (534, 832)), (581, 786, 712, 836), (612, 766, 654, 790),
+            ((748, 1070), (762, 575), (750, 560), (745, 500), (728, 392), (735, 368), (760, 330), (800, 270), (850, 180), (890, 180), (905, 262), (962, 330), (952, 365), (1010, 365), (1010, 1070)),
+            (43, 814, 787, 931), (43, 860, 244, 1070), (240, 1008, 330, 1070), (729, 860, 786, 1070), (0, 0, 35, 1070),
+            ((407, 958), (415, 885), (438, 857), (592, 846), (610, 862), (596, 1004), (574, 1015), (512, 1020), (512, 1070), (494, 1070), (494, 1022), (410, 1026), (340, 1003), (338, 1070), (320, 1070), (322, 998), (317, 968), (338, 955)),
+            ((594, 1070), (612, 998), (640, 985), (650, 966), (700, 966), (722, 998), (752, 1010), (772, 1070)),
+        ],
+    ),
     '80er': dict(
         match=dict(day=0.7),
         paper=True,
@@ -188,6 +221,9 @@ def source(name, room, shot):
     height they have on the left."""
     img = cv2.imread(f'{SRC}/{name}-rechts-{shot}.webp')
     if 'level' in room:
+        # A photo without a post of its own takes the one of another room.
+        if 'borrow' in room:
+            img[:, :33] = cv2.imread(f'{SRC}/{room["borrow"]}-rechts-day.webp')[:, :33]
         top, was, now = room['level']
         y = np.interp(np.arange(H), [0, top, now, H - 1], [0, top, was, H - 1]).astype(np.float32)
         x = np.arange(W, dtype=np.float32)
@@ -299,6 +335,15 @@ def depth_right(photo, room):
     return cv2.merge([np.uint8(np.clip(small / NEAR * 255 + 0.5, 0, 255))] * 3)
 
 
+def under_post(wall):
+    """The wall mask fades out at the edge of each photo. The post is so near
+    that it moves away from there: carry the wall on behind it (half size)."""
+    wall = wall.copy()
+    wall[:, 509:521] = wall[:, 508:509]
+    wall[:, 521:534] = wall[:, 534:535]
+    return wall
+
+
 def build(name, room):
     left, out = f'public/stube/{name}', f'public/stube/{name}/breit'
     os.makedirs(out, exist_ok=True)
@@ -313,6 +358,10 @@ def build(name, room):
                 b = papered(b, **room['repaper'])
             b[foot:, x0:x1] = b[foot - (H - foot):foot, x0:x1][::-1]
             b = matched(b, a, room['match'][shot])
+            if 'tone' in room:
+                t = np.clip((np.arange(H, dtype=np.float32) - 300) / 900, 0, 1)[:, None, None]
+                top, bottom = np.float32(room['tone'])
+                b = np.uint8(np.clip(b * (top * (1 - t) + bottom * t), 0, 255))
         else:
             b = in_light(by_day, day, a, room, shot == 'night', shot != 'morning')
         if shot == 'day':
@@ -338,9 +387,10 @@ def build(name, room):
         m &= ~(colors.box(*t) if isinstance(t[0], int) else colors.poly(*t))
     colors.save(colors.clean(m, 500), '/tmp/wand.webp')
     a, b = (np.asarray(Image.open(p).convert('RGBA')) for p in (f'{left}/tapete.webp', '/tmp/wand.webp'))
-    Image.fromarray(np.hstack([a, b])).save(f'{out}/tapete.webp', quality=60, alpha_quality=70, method=6)
+    Image.fromarray(under_post(np.hstack([a, b]))).save(f'{out}/tapete.webp', quality=60, alpha_quality=70, method=6)
 
 
 if __name__ == '__main__':
-    for name, room in ROOMS.items():
-        build(name, room)
+    # All rooms, or only those named.
+    for name in sys.argv[1:] or ROOMS:
+        build(name, ROOMS[name])

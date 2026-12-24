@@ -8,6 +8,14 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Das 70er-Jugendzimmer ist doppelt so breit** (2026-12-24, PR #511):
+  Wisch am Fenster vorbei: Am Schreibtisch läuft auf dem kleinen Fernseher
+  ein Telespiel mit zwei Schlägern, darüber geht es in die Spielhalle. Dazu
+  Pinnwand (Helden deiner Jugend), Bücherregal („Damals & heute“) und
+  Modelleisenbahn (Zugfahrt), mit Neonrahmen und Lichterkette. Beim Wischen
+  und Neigen hat das Zimmer jetzt auch räumliche Tiefe. In allen breiten
+  Zimmern ist außerdem der graue Streifen neben dem Holzpfosten weg.
+
 - **Zehn neue Animationen in RetroMind und Gaming** (2026-12-23, PR #507):
   Schalterknöpfe stauchen sich beim Umlegen und federn zurück, große Knöpfe
   folgen ein Stück deinem Finger, und in Reiterleisten gleitet die Markierung

@@ -36,7 +36,7 @@ interface Glow {
   stars?: Dot[];
 }
 
-type Scene = 'drive' | 'stars' | 'plasma' | 'bars' | 'shooter' | 'maze' | 'waves';
+type Scene = 'drive' | 'stars' | 'plasma' | 'bars' | 'shooter' | 'maze' | 'waves' | 'paddles';
 
 const H = 1536;
 
@@ -59,10 +59,12 @@ const GLOWS: Record<StubeRoomId, Glow> = {
   jugendzimmer70: {
     colors: ['#ff7a1a', '#ff2f7d', '#ffd21f', '#8be02b'],
     tv: ['plasma', 'bars', 'stars'],
-    garlands: [[8, 640]],
-    frames: [[[341, 385, 139, 190], 0], [[500, 429, 112, 164], 1]],
+    pc: { at: [1402, 715, 112, 84], scenes: ['paddles'], near: 1.12 },
+    garlands: [[8, 640], [1066, 1730]],
+    frames: [[[341, 385, 139, 190], 0], [[500, 429, 112, 164], 1], [[1081, 412, 262, 168], 2], [[1367, 377, 158, 227], 1], [[1545, 380, 184, 247], 0]],
     speakers: { at: [[814, 802], [930, 802]], r: 25 },
     display: [842, 755, 59, 12],
+    train: { windows: [[1562, 1286], [1621, 1286]], signal: [[1692, 1217], [1692, 1240]], loco: [1540, 1352] },
   },
   jugendzimmer80: {
     colors: ['#ff2fa0', '#19f0ff', '#ffb01f', '#9a4bff'],
@@ -178,6 +180,19 @@ function paint(c: CanvasRenderingContext2D, scene: Scene, t: number, col: string
       const h = Math.max(0, e * 9 * (0.6 + 0.4 * Math.sin(x / 3 + Math.floor(t * 2) * 0.4)));
       R(x, 26 - h, 1, Math.ceil(h), '#1c0838');
     }
+  } else if (scene === 'paddles') {
+    // The TV game of the 70s: two paddles, one ball, a dotted line. Both play
+    // well, so the ball always meets them.
+    R(0, 0, SW, SH, '#0c1a12');
+    const tri = (v: number, n: number) => Math.abs((((v % (2 * n)) + 2 * n) % (2 * n)) - n);
+    const x = 5 + tri(t * 30, 52);
+    const y = 3 + tri(t * 19 + 9, 40);
+    const paddle = (at: number) => Math.max(1, Math.min(SH - 11, at + Math.sin(t * 1.7) * 3 - 4));
+    for (let i = 0; i < 8; i++) R(31, 1 + i * 6, 2, 3, '#5f7a68');
+    const left = x < 32;
+    R(2, paddle(left ? y : 24 + (y - 24) * 0.4), 3, 10, col[0]);
+    R(SW - 5, paddle(left ? 24 + (y - 24) * 0.4 : y), 3, 10, col[2]);
+    R(x, y, 3, 3, '#ffffff');
   } else if (scene === 'shooter') {
     R(0, 0, SW, SH, '#04021a');
     const s = Math.floor(t * 2);
