@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { tr } from '../lib/i18n';
 import type { LifeStage } from '../lib/lifeStage';
 
@@ -23,7 +23,9 @@ const LINES: Record<LifeStage, () => [string, string]> = {
   later: () => ['', tr('Welcome back!', 'Willkommen zurück!')],
 };
 
-export const YouthGreeting: React.FC<{ stage: LifeStage; onDone: () => void; quick?: boolean }> = ({ stage, onDone, quick }) => {
+export const YouthGreeting: React.FC<{ stage: LifeStage; onDone: () => void; quick?: boolean }> = ({ stage, onDone, quick: quickNow }) => {
+  // It stays as it came, even if the landing ends meanwhile.
+  const [quick] = useState(quickNow);
   const done = useRef(onDone);
   done.current = onDone;
   useEffect(() => {

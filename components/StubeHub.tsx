@@ -12,8 +12,9 @@ import { useStubePan } from './useStubePan';
 import { EngineSwitch } from './EngineSwitch';
 import { PartySwitch, StubeGlow } from './StubeGlow';
 import { FilmLayer } from './FilmLayer';
+import { Afterburner } from './Afterburner';
 import { LandingCall } from './LandingCall';
-import { endLanding, landingFull, roomMounted, settle, skipLights, useLanding } from '../lib/landing';
+import { BURN_MS, endLanding, landingFull, roomMounted, settle, skipLights, useLanding } from '../lib/landing';
 import './stubeHub.css';
 import './landing.css';
 
@@ -630,7 +631,7 @@ export const StubeHub: React.FC<{
     const size = n === LANDING_LAMP ? 3200 : 1300;
     return pct(at[0] + at[2] / 2 - size / 2, at[1] + at[3] / 2 - size / 2, size, size);
   };
-  const stubeYear = useStubeTime()?.year ?? null;
+  const burnLevel = useRef(0);
 
   const rainy = weather === 'rain' || weather === 'storm';
   // The photo of the current light on top, the next one fading over it, the
@@ -652,7 +653,7 @@ export const StubeHub: React.FC<{
       <div
         ref={roomRef}
         style={{ ['--land-lift' as string]: `${lift}px` }}
-        className={`rm-stube-room${covered ? ' is-covered' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.stage === 'drop' ? ' is-drop' : ''}`}
+        className={`rm-stube-room${covered ? ' is-covered' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
         data-lights={dark ? landing.lit : undefined}
         // Touching the room while it calls: it is theirs now.
         onClick={(e) => {
@@ -768,8 +769,9 @@ export const StubeHub: React.FC<{
         {dark && landing.film && <FilmLayer film={landing.film} className={landing.lit === LANDING_LAMP ? 'is-over' : ''} />}
         {landing.stage === 'lights' && landing.film && landing.lit === LANDING_LAMP && <div className="rm-land-lamp" aria-hidden="true" />}
         {dark && <button type="button" className="rm-land-skip" onClick={skipLights} aria-label={tr('Switch all lights on', 'Alle Lichter an')} />}
-        {landing.stage === 'drop' && <div className="rm-land-drop" aria-hidden="true" />}
-        {landing.calling && <LandingCall year={stubeYear} roomRef={roomRef} music={music} />}
+        {landing.burning && <div className="rm-land-drop" aria-hidden="true" />}
+        {(landing.calling || landing.burning) && <Afterburner level={burnLevel} lit={landing.burning} ms={BURN_MS} />}
+        {landing.calling && <LandingCall roomRef={roomRef} level={burnLevel} music={music} />}
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {
           if (view[side] < 0.03) return null;

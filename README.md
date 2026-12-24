@@ -652,10 +652,12 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   **Ankunfts-Show** ([`components/ArrivalShow.tsx`](components/ArrivalShow.tsx)),
   danach fliegt man durch die Jahreszahl ins dunkle Zimmer, das den ganzen
   Bildschirm füllt: **die Landung** ([`lib/landing.ts`](lib/landing.ts)). Im
-  Takt springen fünf Lichter an, dann ruft das Radio „Dreh 1994 auf!“
-  ([`components/LandingCall.tsx`](components/LandingCall.tsx)). Gedrückt
-  gehalten bebt das Zimmer, bis der Refrain einsetzt und das Partylicht
-  angeht; ohne Berührung wird es nach 8 Sekunden wieder zur Karte. Der Beat
+  Takt springen fünf Lichter an, dann wartet **NOS Injection**, der Afterburner
+  ([`components/LandingCall.tsx`](components/LandingCall.tsx),
+  [`components/Afterburner.tsx`](components/Afterburner.tsx),
+  [`lib/afterburner.ts`](lib/afterburner.ts)). Drei Sekunden gehalten schlagen
+  Flammen hoch, dann zündet Stufe 2 mit Düsenstrahlen, Refrain und Partylicht;
+  das X rechts schließt ihn; ohne Berührung wird es nach 8 Sekunden wieder zur Karte. Der Beat
   ([`lib/landingBeat.ts`](lib/landingBeat.ts)) ist aus Marcos Song „Iron
   House“ (Google Flow Music) vorab geschnitten
   ([`scripts/render-beat.py`](scripts/render-beat.py)) und macht der eigenen

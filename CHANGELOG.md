@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **NOS Injection: 3 Sekunden halten, dann zündet Stufe 2** (2026-12-24, PR #513):
+  Nach der Landung wartet in der Stube jetzt „NOS Injection“. Hältst du den
+  Knopf drei Sekunden, schlagen Flammen hoch, ein Triebwerk läuft an, und das
+  Zimmer bebt immer stärker. Dann zündet Stufe 2: Druckwelle, zwei blaue
+  Düsenstrahlen, Funken, Partylicht und der Refrain. Keine Lust? Das X ganz
+  rechts schließt den Knopf.
+
 - **Reise in die 90er: mitten durch den Neon-Tunnel** (2026-12-24, PR #513):
   Die Zeitreise in die 90er ist jetzt ein richtiger Film. Du rast durch einen
   Neon-Tunnel, Tamagotchi, CD, Diskette und Schnappschüsse der Zimmer fliegen

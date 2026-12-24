@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { closeStubeArea } from '../components/StubeHub';
 import { BEAT_S, beatRuns, dropBeat, fadeBeat, msToBeat, strikeLight } from './landingBeat';
+import { ignite } from './afterburner';
 import { FILM_FIRST_LIGHT_MS, readyFilm } from './films';
 import { getStubeRoom } from './stubeRoom';
 import { vibrate } from './haptics';
@@ -10,9 +11,9 @@ import { vibrate } from './haptics';
 // der App soll erhalten bleiben und den User zur Handlung bewegen"). It
 // replaces the frost that froze the room after the journey. One flies through
 // the year straight into the dark room, which fills the screen; its lights
-// strike one after another on the beat; then the radio calls "Turn up 1994!",
-// the one thing to do. Held until it is full, the beat drops and the party
-// lights go on. Then, or after a while without a touch, the room becomes its
+// strike one after another on the beat; then the afterburner waits, the one
+// thing to do. Held for three seconds, stage 2 lights: the chorus drops, jets
+// of fire shoot up and the party lights go on. An X puts it away. Then, or after a while without a touch, the room becomes its
 // card again and the rest of the page slides in.
 //
 //   dark    under the arrival show, set up unseen
@@ -32,6 +33,8 @@ export interface Landing {
   calling: boolean;
   /** It was just turned up: party lights for a while. */
   party: boolean;
+  /** Stage 2 of the afterburner burns. */
+  burning: boolean;
   /** The rendered landing (lib/films.ts); without one the room does it live. */
   film: HTMLVideoElement | null;
 }
@@ -44,12 +47,13 @@ const STRIKE_MS = BEAT_S * 1000;
 const CALL_AFTER_MS = 900;
 /** The room fills the screen this long if nobody touches anything. */
 const CALL_MS = 8000;
-const DROP_MS = 2600;
+/** How long stage 2 burns. */
+export const BURN_MS = 4600;
 /** … and in its card the call waits this much longer. */
 const WAIT_MS = 40_000;
 
-let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, film: null };
-const PARTY_MS = 9000;
+let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, burning: false, film: null };
+const PARTY_MS = 11_000;
 let partyTimer: number | undefined;
 let dropping = false;
 const listeners = new Set<() => void>();
@@ -180,14 +184,25 @@ export function dropLanding() {
 function drop() {
   clearTimers();
   dropping = false;
-  vibrate([60, 40, 60, 40, 180]);
+  vibrate([90, 30, 90, 30, 500]);
+  ignite(BURN_MS / 1000);
   const full = state.stage === 'call';
-  set({ stage: full ? 'drop' : 'open', calling: false, party: true });
+  set({ stage: full ? 'drop' : 'open', calling: false, party: true, burning: true });
+  window.setTimeout(() => set({ burning: false }), BURN_MS);
   window.clearTimeout(partyTimer);
   partyTimer = window.setTimeout(() => set({ party: false }), PARTY_MS);
   // The chorus plays on for a while, unless the visitor's own music takes over before (App.tsx).
   if (beatRuns()) fadeBeat(3, 15);
-  later(full ? settle : endLanding, DROP_MS);
+  later(full ? settle : endLanding, BURN_MS);
+}
+
+/** The X: put away, back to the room as it always is. */
+export function dismissCall() {
+  if (!state.calling || dropping) return;
+  set({ calling: false });
+  fadeBeat(2);
+  if (landingFull(state.stage)) settle();
+  else endLanding();
 }
 
 export function endLanding() {
