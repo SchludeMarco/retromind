@@ -1,3 +1,5 @@
+import { Decode } from './fx/Decode';
+import { Odometer } from './fx/Odometer';
 import React, { useEffect, useState } from 'react';
 import { tr } from '../lib/i18n';
 import { dayKey } from '../lib/dailyQuestion';
@@ -103,7 +105,7 @@ export const YearRiddle: React.FC = () => {
             ? tr('Solved! It was', 'Gelöst! Es war')
             : tr('So close. It was', 'Knapp daneben. Es war')
           : tr('Which year is this?', 'Welches Jahr ist das?')}
-        {finished && <span className="rm-riddle-year"> {year}</span>}
+        {finished && <span className="rm-riddle-year"> <Decode text={String(year)} ms={900} /></span>}
       </h2>
       {!finished && (
         <p className="rm-riddle-sub">
@@ -150,7 +152,7 @@ export const YearRiddle: React.FC = () => {
           <div className="rm-riddle-row">
             <button type="button" onClick={() => nudge(-10)} aria-label={tr('10 years earlier', '10 Jahre früher')}>−10</button>
             <button type="button" onClick={() => nudge(-1)} aria-label={tr('One year earlier', 'Ein Jahr früher')}>−1</button>
-            <output className="rm-riddle-pick" aria-live="polite">{pick}</output>
+            <output className="rm-riddle-pick" aria-live="polite"><Odometer value={pick} /></output>
             <button type="button" onClick={() => nudge(1)} aria-label={tr('One year later', 'Ein Jahr später')}>+1</button>
             <button type="button" onClick={() => nudge(10)} aria-label={tr('10 years later', '10 Jahre später')}>+10</button>
           </div>

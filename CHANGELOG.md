@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **NOS Injection zündet beim ersten Druck** (2026-12-24, PR #514):
+  Bisher musste man manchmal zweimal drücken: wenn der Finger schon lag, bevor
+  der Knopf da war, oder knapp danebenlag. Beides zählt jetzt, und der Knopf
+  leuchtet und vibriert sofort. Lässt du kurz los, fällt die Anzeige langsamer
+  zurück.
+
+- **Vier neue kleine Animationen** (2026-12-24, PR #514):
+  Bei der Ankunft entziffert sich die Zeile zum Jahr Buchstabe für Buchstabe,
+  genauso die Lösung im Jahresrätsel. Beim Jahreswählen im Rätsel rollen die
+  Ziffern wie bei einem alten Kilometerzähler. Was erledigt ist, bekommt einen
+  Haken, der sich von selbst zeichnet. Und gelöschte Nachrichten im Chat
+  gleiten weg, statt einfach zu verschwinden.
+
 - **NOS Injection: 3 Sekunden halten, dann zündet Stufe 2** (2026-12-24, PR #513):
   Nach der Landung wartet in der Stube jetzt „NOS Injection“. Hältst du den
   Knopf drei Sekunden, schlagen Flammen hoch, ein Triebwerk läuft an, und das

@@ -31,6 +31,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'NOS Injection zündet beim ersten Druck': {
+    title: 'NOS Injection fires on the first press',
+    text: 'Sometimes you had to press twice: when your finger was already there before the button came up, or landed just beside it. Both count now, and the button lights up and vibrates at once. If you let go for a moment, the gauge falls back more slowly.',
+  },
+  'Vier neue kleine Animationen': {
+    title: 'Four new little animations',
+    text: 'On arrival, the line about the year is deciphered letter by letter, and so is the answer of the year riddle. When you pick a year in the riddle, the digits roll like an old mileage counter. What is done gets a check mark that draws itself. And deleted chat messages slide away instead of just vanishing.',
+  },
   'NOS Injection: 3 Sekunden halten, dann zündet Stufe 2': {
     title: 'NOS Injection: hold for 3 seconds, then stage 2 lights',
     text: 'After the landing, “NOS Injection” now waits for you in the living room. Hold the button for three seconds: flames shoot up, an engine winds up, and the room shakes harder and harder. Then stage 2 lights: a blast wave, two blue jets, sparks, party lights and the chorus. Not in the mood? The X on the far right closes it.',

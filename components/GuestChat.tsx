@@ -1,3 +1,4 @@
+import { collapse } from './fx/collapse';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { HoldButton } from './fx/HoldButton';
 import { tr, getLang } from '../lib/i18n';
@@ -144,6 +145,7 @@ export const GuestChat: React.FC<{
     if (!withId) return;
     try {
       await deleteMessage(withId, m.id);
+      await collapse(logRef.current?.querySelector<HTMLElement>(`[data-msg="${CSS.escape(String(m.id))}"]`));
       setMessages((list) => list.filter((x) => x.id !== m.id));
     } catch {
       setNote(tr('Couldn’t delete it right now.', 'Konnte sie gerade nicht löschen.'));
@@ -196,7 +198,7 @@ export const GuestChat: React.FC<{
                 </p>
               )}
               {messages.map((m) => (
-                <div key={m.id} className={`rm-chat-msg ${m.mine ? 'is-mine' : 'is-theirs'}`}>
+                <div key={m.id} data-msg={m.id} className={`rm-chat-msg ${m.mine ? 'is-mine' : 'is-theirs'}`}>
                   <span className="rm-chat-meta">
                     {!m.mine && withId === ROOM && <b>{m.name} · </b>}
                     {when(m.at)}

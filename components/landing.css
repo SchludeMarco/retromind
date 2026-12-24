@@ -59,10 +59,10 @@ html.rm-landed .rm-album-tabs { animation: rm-land-up 0.7s cubic-bezier(0.2, 1.2
   display: flex; align-items: stretch; border: 2px solid #ffb347; border-radius: 999px; overflow: hidden; white-space: nowrap; color: #fff3dc;
   background: linear-gradient(180deg, #43230f, #1d0e07);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.55), 0 0 26px rgb(255 138 31 / 0.55);
-  animation: rm-land-pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both, rm-land-beat 0.96s ease-out 0.6s infinite;
+  animation: rm-land-pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both, rm-land-beat 0.96s ease-out 0.4s infinite;
 }
 .is-landing > .rm-land-call { bottom: calc(max(7vh, 36px) + env(safe-area-inset-bottom)); }
-.rm-land-call:active { animation-play-state: paused; }
+.rm-land-call.is-held { animation: none; transform: scale(0.96); border-color: #fff2c0; box-shadow: 0 6px 20px rgb(0 0 0 / 0.55), 0 0 44px rgb(255 150 40 / 0.95); }
 /* It fills up with fire while it is held. */
 .rm-land-call::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #ff5a00, #ffb01f 80%, #fff2c0); transform-origin: left; transform: scaleX(var(--k, 0)); opacity: 0.55; pointer-events: none; }
 .rm-land-hold, .rm-land-x { position: relative; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -74,7 +74,7 @@ html.rm-landed .rm-album-tabs { animation: rm-land-up 0.7s cubic-bezier(0.2, 1.2
 .rm-land-x { display: grid; place-items: center; width: 52px; padding-right: 6px; border-left: 1px solid rgb(255 179 71 / 0.4); color: #ffcf8a; }
 .is-landing > .rm-land-call .rm-land-x { width: 60px; }
 :is(.rm-land-hold, .rm-land-x):focus-visible { outline: 3px solid #fff; outline-offset: -5px; border-radius: 999px; }
-@keyframes rm-land-pop { from { transform: scale(0.3); opacity: 0; } }
+@keyframes rm-land-pop { from { transform: scale(0.8); opacity: 0; } }
 @keyframes rm-land-beat { 0% { transform: scale(1.05); } 40%, 100% { transform: scale(1); } }
 .rm-land-dial { flex: none; width: 54px; height: 54px; }
 .is-landing > .rm-land-call .rm-land-dial { width: 76px; height: 76px; }

@@ -657,7 +657,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`components/Afterburner.tsx`](components/Afterburner.tsx),
   [`lib/afterburner.ts`](lib/afterburner.ts)). Drei Sekunden gehalten schlagen
   Flammen hoch, dann zündet Stufe 2 mit Düsenstrahlen, Refrain und Partylicht;
-  das X rechts schließt ihn; ohne Berührung wird es nach 8 Sekunden wieder zur Karte. Der Beat
+  das X rechts schließt ihn (kleine Animationen wie Zählwerk, Entziffern und
+  gezeichneter Haken: [`components/fx/`](components/fx/)); ohne Berührung wird es nach 8 Sekunden wieder zur Karte. Der Beat
   ([`lib/landingBeat.ts`](lib/landingBeat.ts)) ist aus Marcos Song „Iron
   House“ (Google Flow Music) vorab geschnitten
   ([`scripts/render-beat.py`](scripts/render-beat.py)) und macht der eigenen

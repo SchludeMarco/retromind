@@ -89,3 +89,15 @@
   .rm-handoff > .rm-skel.is-leaving { display: none; }
   .rm-search, .rm-search input, .rm-heart-level, .is-full > .rm-heart-level, .rm-skel-cover { transition: none; }
 }
+
+/* Odometer digits (components/fx/Odometer). */
+.rm-odo { display: inline-flex; line-height: 1.1; vertical-align: bottom; }
+.rm-odo-digit { display: inline-block; height: 1.1em; overflow: hidden; }
+.rm-odo-strip { display: block; transition: transform 0.45s cubic-bezier(0.2, 1.25, 0.4, 1); }
+.rm-odo-strip > span { display: block; height: 1.1em; }
+
+/* A tick drawn by hand (components/fx/DrawnCheck). */
+.rm-check { display: inline-block; vertical-align: -0.12em; }
+.rm-check path { stroke-dasharray: 1; animation: rm-check 0.45s cubic-bezier(0.5, 0, 0.2, 1) 0.1s both; }
+@keyframes rm-check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .rm-odo-strip { transition: none; } .rm-check path { animation: none; } }

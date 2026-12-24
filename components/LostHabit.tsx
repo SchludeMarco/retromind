@@ -1,3 +1,4 @@
+import { DrawnCheck } from './fx/DrawnCheck';
 import React, { useEffect, useState } from 'react';
 import { tr } from '../lib/i18n';
 import { dayKey, weekKey } from '../lib/dailyQuestion';
@@ -66,7 +67,7 @@ export const LostHabit: React.FC = () => {
         <b>🎯 {tr('Your challenge:', 'Deine Challenge:')}</b> {say(h.try)}
       </p>
       <button type="button" className={`rm-habit-go${done ? ' is-done' : ''}`} onClick={toggle} aria-pressed={done}>
-        {done ? tr('✔ Done! Tap to undo', '✔ Geschafft! Antippen zum Zurücknehmen') : tr('I did it', 'Hab ich gemacht')}
+        {done ? <><DrawnCheck /> {tr('Done! Tap to undo', 'Geschafft! Antippen zum Zurücknehmen')}</> : tr('I did it', 'Hab ich gemacht')}
       </button>
       <WeekTable week={week} count={count} />
       <p className="rm-habit-tomorrow">⏰ {tr('Tomorrow another old habit comes back.', 'Morgen kommt die nächste alte Gewohnheit zurück.')}</p>
