@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Großer Rundgang: sicherer und sparsamer': {
+    title: 'The big check: safer and leaner',
+    text: 'The whole app was checked for mistakes and weak spots. It now clears old program parts off your phone instead of collecting them forever. Larger AI videos can be loaded without running into a size limit. Pale little signs such as “NEW” are easier to read. Several gaps in links and interfaces are closed, and outdated building blocks were renewed.',
+  },
   'Typisches an den Wänden, für jedes Jahrzehnt': {
     title: 'Things typical of each decade on the walls',
     text: 'The living room now shows what belongs to the time: a sunburst clock and a 45 in the 60s, an orange clock, flower stickers and a disco ball in the 70s, a mixtape, a giant wristwatch and a neon bolt in the 80s, CDs, a dreamcatcher and a basketball hoop in the 90s, a dartboard and a station clock after 2000, then a photo line, a penny board and HOME, and glowing LED panels today. In the children’s room hang a rocket, a kite, a pixel heart and more. Everything follows the light in the room, and what glows also glows at night.',

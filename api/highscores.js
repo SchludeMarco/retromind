@@ -112,7 +112,7 @@ const pollKey = (day) => `rm:poll:${day}`;
 // Every catalog game or archive find that has had a like, so a GET knows which sets to count.
 const LIKED_KEY = "rm:hs:liked";
 const LIKED_MAX = 1000;
-const likeable = (g) => g in GAMES || /^g:[a-z0-9-]{1,60}$/.test(g);
+const likeable = (g) => Object.hasOwn(GAMES, g) || /^g:[a-z0-9-]{1,60}$/.test(g);
 // The weekly duel's week is the Monday it starts on; at most a day or two ahead (time zones).
 const validWeek = (w) =>
   typeof w === "string" &&
@@ -306,7 +306,7 @@ export default async function handler(req, res) {
       const game = String(body.like || "");
       if (!likeable(game)) return res.status(400).json({ error: "unknown_game" });
       if (!me) return res.status(200).json({ ok: false, ready: true });
-      if (!(game in GAMES) && body.on !== false) {
+      if (!Object.hasOwn(GAMES, game) && body.on !== false) {
         // The catalog is the app's, not the server's: cap the list so made-up ids cannot grow it for good.
         const [known, size] = await redis([["SISMEMBER", LIKED_KEY, game], ["SCARD", LIKED_KEY]]);
         if (!Number(known) && Number(size) >= LIKED_MAX) return res.status(200).json({ ok: false, ready: true });
@@ -361,7 +361,7 @@ export default async function handler(req, res) {
   }
 
   const game = String((req.method === "POST" ? body.game : req.query?.game) || "");
-  if (!(game in GAMES)) return res.status(400).json({ error: "unknown_game" });
+  if (!Object.hasOwn(GAMES, game)) return res.status(400).json({ error: "unknown_game" });
   if (!configured()) return res.status(200).json({ scores: [], ready: false });
   const { low, max, min = 1 } = GAMES[game];
 

@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Großer Rundgang: sicherer und sparsamer** (2026-12-24, PR #520):
+  Die ganze App wurde auf Fehler und Schwachstellen geprüft. Sie räumt jetzt
+  alte Programmteile vom Handy, statt sie für immer zu sammeln. Größere
+  KI-Videos lassen sich laden, ohne an einer Größengrenze zu scheitern. Blasse
+  Schildchen wie „NEU“ sind besser lesbar. Außerdem sind mehrere Lücken bei
+  Links und Schnittstellen geschlossen und veraltete Bausteine erneuert.
+
 - **Typisches an den Wänden, für jedes Jahrzehnt** (2026-12-24, PR #519):
   In der Stube hängt jetzt, was zur Zeit passt: Sonnenuhr und Single in den
   60ern, orange Uhr, Prilblumen und Discokugel in den 70ern, Mixtape,

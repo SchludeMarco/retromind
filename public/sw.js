@@ -5,6 +5,23 @@
 // so the app shell still opens offline.
 const CACHE = 'rm-app-v1';
 
+// Files under /assets/ get new names with every deploy; without a limit the
+// old ones would pile up on the phone for ever. Oldest first out.
+const MAX_ASSETS = 160;
+async function keep(req, res) {
+  // A piece of a film (206) can't be kept, and a full phone is no reason to fail.
+  if (res.status !== 200 || res.redirected) return;
+  try {
+    const cache = await caches.open(CACHE);
+    await cache.put(req, res);
+    if (!new URL(req.url).pathname.startsWith('/assets/')) return;
+    const old = (await cache.keys()).filter((k) => new URL(k.url).pathname.startsWith('/assets/'));
+    await Promise.all(old.slice(0, Math.max(0, old.length - MAX_ASSETS)).map((k) => cache.delete(k)));
+  } catch {
+    /* kept next time */
+  }
+}
+
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
   e.waitUntil(
@@ -28,10 +45,7 @@ self.addEventListener('fetch', (e) => {
         (hit) =>
           hit ||
           fetch(req).then((res) => {
-            if (res.ok && !res.redirected) {
-              const copy = res.clone();
-              caches.open(CACHE).then((c) => c.put(req, copy));
-            }
+            e.waitUntil(keep(req, res.clone()));
             return res;
           })
       )
@@ -41,13 +55,15 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok && !res.redirected) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
+        e.waitUntil(keep(req, res.clone()));
         return res;
       })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match('/')))
+      .catch(async () => {
+        // Offline: only a page may fall back to the start page. A picture or a
+        // film that isn't there must fail, not turn into HTML.
+        const hit = (await caches.match(req)) || (req.mode === 'navigate' ? await caches.match('/') : null);
+        return hit || Response.error();
+      })
   );
 });
 

@@ -46,8 +46,16 @@ const DEPART_MS = 3800;
 /** The slow dissolve between the Stube and the train, both ways (same length in train.css). */
 const FADE_MS = 2800;
 
+const storedAnswers = () => {
+  try {
+    return localStorage.getItem('retromind.interview') || '{}';
+  } catch {
+    return '{}'; // the browser keeps nothing
+  }
+};
+
 export function useInterviewAnswers() {
-  const raw = useSyncExternalStore(onAnswers, () => localStorage.getItem('retromind.interview') || '{}');
+  const raw = useSyncExternalStore(onAnswers, storedAnswers);
   return useMemo(() => readAnswers(), [raw]);
 }
 

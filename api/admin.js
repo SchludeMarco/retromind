@@ -287,7 +287,8 @@ async function appApi(req, body, res) {
 // Gast-Link ohne E-Mail (api/_guests.js): the link sets the guest cookie.
 async function guestPass(req, res) {
   const next = String(req.query?.next || "/");
-  const target = /^\/(?!\/)/.test(next) ? next : "/";
+  // Only a path of this site: browsers read "/\\host" and "/<tab>/host" as another one.
+  const target = /^\/(?![\/\\])[^\\\x00-\x1f]*$/.test(next) ? next : "/";
   try {
     const email = guestsConfigured() ? await readPassCode(req.query?.code) : null;
     if (email && (await isGuest(email))) {
