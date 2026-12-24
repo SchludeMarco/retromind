@@ -14,7 +14,7 @@
       ]
     },
     {
-      "source": "/(stube|audio|splash|gaming/guide)/(.*)",
+      "source": "/(stube|audio|film|splash|gaming/guide)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

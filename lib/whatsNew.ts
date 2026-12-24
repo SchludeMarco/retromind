@@ -31,6 +31,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'NOS Injection: 3 Sekunden halten, dann zündet Stufe 2': {
+    title: 'NOS Injection: hold for 3 seconds, then stage 2 lights',
+    text: 'After the landing, “NOS Injection” now waits for you in the living room. Hold the button for three seconds: flames shoot up, an engine winds up, and the room shakes harder and harder. Then stage 2 lights: a blast wave, two blue jets, sparks, party lights and the chorus. Not in the mood? The X on the far right closes it.',
+  },
+  'Reise in die 90er: mitten durch den Neon-Tunnel': {
+    title: 'Trip to the 90s: right through the neon tunnel',
+    text: 'The time travel to the 90s is a real film now. You race through a neon tunnel while a virtual pet, a CD, a floppy disk and snapshots of the rooms fly past. Then you come backwards out of the TV into the dark teen room, the lights go on to the beat, and the camera turns to the radio. All of it is rendered ahead, your phone only plays it. Only the film for your destination is loaded, while the engine and the jingle play. If it isn’t there yet, or you travel to another time, you get the landing as before.',
+  },
   'Die Landung hält den Schwung': {
     title: 'The landing keeps the momentum',
     text: 'Nothing slows down after the time travel any more. The tunnel keeps rushing behind the time circuits, you fly right through the year and land in a dark room that fills the whole screen. Its lights come on to the beat: TV, neon, fairy lights, radio, ceiling lamp. Then the radio calls “Turn up 1994!”: hold the button until the room shakes, the chorus drops and the party lights go on. The beat is Marco’s song “Iron House”. If you touch nothing, the room turns back into its card after a few seconds. The frost on arrival is gone. And the cassette, the joystick and the other things of the decade fly out of the year again; lately they were stuck in the middle.',

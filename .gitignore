@@ -29,3 +29,5 @@ dist-ssr
 
 # Android app (generated in CI by .github/workflows/android.yml)
 android-app/android
+
+__pycache__/

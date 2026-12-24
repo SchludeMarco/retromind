@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { freeFilms } from './films';
 import { preloadBeat } from './landingBeat';
 import { ENGINE_URL, INTRO_URL, KEY_URL, LAUNCH_URL, loadRecording, sharedAudioContext } from './clockSounds';
 
@@ -116,5 +117,7 @@ export function startPreload() {
     // What the landing needs (lib/landingBeat.ts), while the engine and the
     // jingle play: the start button doesn't wait for it.
     .then(whenFree)
-    .then(preloadBeat);
+    .then(preloadBeat)
+    // Then the films of the chosen destination (lib/films.ts).
+    .then(() => freeFilms(whenFree));
 }

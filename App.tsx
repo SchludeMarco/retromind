@@ -34,6 +34,7 @@ import { lifeStage, type LifeStage } from './lib/lifeStage';
 import { setStubeTime } from './lib/stubeStyle';
 import { TimeWarp } from './components/TimeWarp';
 import { getLanding, landingFull, prepareLanding, startLights, useLanding } from './lib/landing';
+import { wantFilms } from './lib/films';
 import { beatRuns, fadeBeat } from './lib/landingBeat';
 import { setRoomEra } from './lib/roomEra';
 import { useChildhoodMusic } from './lib/childhoodMusic';
@@ -737,6 +738,10 @@ const App: React.FC = () => {
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [destinationDate, verified]);
+  // The films of the way there load ahead (lib/films.ts).
+  useEffect(() => {
+    if (verified) wantFilms(destinationDate, user.birthDate);
+  }, [verified, destinationDate, user.birthDate]);
   // Room and colours of the Stube follow the destination, but only once its
   // journey has begun (dateSeenRef), so they change behind the time machine.
   useEffect(() => {

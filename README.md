@@ -652,14 +652,20 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   **Ankunfts-Show** ([`components/ArrivalShow.tsx`](components/ArrivalShow.tsx)),
   danach fliegt man durch die Jahreszahl ins dunkle Zimmer, das den ganzen
   Bildschirm füllt: **die Landung** ([`lib/landing.ts`](lib/landing.ts)). Im
-  Takt springen fünf Lichter an, dann ruft das Radio „Dreh 1994 auf!“
-  ([`components/LandingCall.tsx`](components/LandingCall.tsx)). Gedrückt
-  gehalten bebt das Zimmer, bis der Refrain einsetzt und das Partylicht
-  angeht; ohne Berührung wird es nach 8 Sekunden wieder zur Karte. Der Beat
+  Takt springen fünf Lichter an, dann wartet **NOS Injection**, der Afterburner
+  ([`components/LandingCall.tsx`](components/LandingCall.tsx),
+  [`components/Afterburner.tsx`](components/Afterburner.tsx),
+  [`lib/afterburner.ts`](lib/afterburner.ts)). Drei Sekunden gehalten schlagen
+  Flammen hoch, dann zündet Stufe 2 mit Düsenstrahlen, Refrain und Partylicht;
+  das X rechts schließt ihn; ohne Berührung wird es nach 8 Sekunden wieder zur Karte. Der Beat
   ([`lib/landingBeat.ts`](lib/landingBeat.ts)) ist aus Marcos Song „Iron
   House“ (Google Flow Music) vorab geschnitten
   ([`scripts/render-beat.py`](scripts/render-beat.py)) und macht der eigenen
-  Spotify-Musik Platz, sobald sie spielt. So läuft die Ankunfts-Show:
+  Spotify-Musik Platz, sobald sie spielt. Für Reisen in die 90er sind Tunnel
+  und Landung (Jugendzimmer) vorab gerechnete Filme
+  ([`scripts/film/`](scripts/film/README.md)); [`lib/films.ts`](lib/films.ts)
+  lädt nur die beiden des gewählten Ziels, nach den Start-Tönen. Fehlt der Film,
+  zeichnet die App alles selbst. So läuft die Ankunfts-Show:
   die große Zeit-Tafel (Gegenwart grün, Ziel rot) rattert von heute zurück bis
   zur Zielzeit (heute, als man 16 war, oder gewähltes Datum), rastet mit Blitz, Druckwellen und Schlag ein, dann steht
   das Zieljahr riesig da mit dem, wofür das Jahr steht („1989 … das Jahr
@@ -1627,8 +1633,8 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
-- **Schwung nach der Landung, nächste Etappen:** vorab gerechnete Filme für
-  Tunnel und Landung (nur für das gewählte Ziel vorgeladen), ein Tacho in der
+- **Schwung nach der Landung, nächste Etappen:** die Filme auch für die
+  übrigen Jahrzehnte und Zimmer, ein Tacho in der
   Stube, der mit jeder Aktion bis 88 steigt und dann den nächsten Zeitsprung
   zündet, kurze Filme beim Öffnen der Gegenstände, und Rufe aus dem Zimmer,
   wenn lange nichts passiert.
