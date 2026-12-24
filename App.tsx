@@ -33,7 +33,8 @@ import { YouthGreeting } from './components/YouthGreeting';
 import { lifeStage, type LifeStage } from './lib/lifeStage';
 import { setStubeTime } from './lib/stubeStyle';
 import { TimeWarp } from './components/TimeWarp';
-import { startThaw } from './lib/thaw';
+import { getLanding, landingFull, prepareLanding, startLights, useLanding } from './lib/landing';
+import { beatRuns, fadeBeat } from './lib/landingBeat';
 import { setRoomEra } from './lib/roomEra';
 import { useChildhoodMusic } from './lib/childhoodMusic';
 import { setEngineScene } from './lib/stubeEngine';
@@ -161,9 +162,18 @@ const App: React.FC = () => {
   // no start, so the music may play right away.
   const [greetingDone, setGreetingDone] = useState(!showSplash);
   const finishGreeting = useCallback(() => setGreetingDone(true), []);
-  const spotify = useSpotifyBackground(currentAudioDecade, !showSplash && greetingDone, childhoodMusic ? birthYear : travelYear - 12, decadeOverXmas);
+  // At the start the visitor's music also waits for the landing (lib/landing.ts):
+  // it comes in when the radio is turned up, or once the room is its card again.
+  const landing = useLanding();
+  const landed = !landingFull(landing.stage) || landing.stage === 'drop';
+  const [musicFree, setMusicFree] = useState(!showSplash);
+  const spotify = useSpotifyBackground(currentAudioDecade, !showSplash && musicFree, childhoodMusic ? birthYear : travelYear - 12, decadeOverXmas);
   const [travel, setTravel] = useState(0);
   const [arrivalShow, setArrivalShow] = useState(false);
+  useEffect(() => {
+    if (showSplash) setMusicFree(false);
+    else if (greetingDone && landed && !arrivalShow) setMusicFree(true);
+  }, [showSplash, greetingDone, landed, arrivalShow]);
   // The greeting for the age you were then, due as soon as the Stube is in view.
   const [youthGreeting, setYouthGreeting] = useState<LifeStage | null>(null);
   // The start's show already began in the welcome screen's light.
@@ -799,6 +809,10 @@ const App: React.FC = () => {
   musicRef.current = spotify;
   const [quietFor, setQuietFor] = useState<{ video: boolean; fanfare: boolean }>({ video: false, fanfare: false });
   const videoOn = quietFor.video || quietFor.fanfare;
+  // Once the visitor's own music sounds, the landing's beat makes way for it.
+  useEffect(() => {
+    if (spotify.isPlaying && beatRuns()) fadeBeat(2);
+  }, [spotify.isPlaying]);
   const handleYearVideo = useCallback((on: boolean) => setQuietFor((q) => (q.video === on ? q : { ...q, video: on })), []);
   const handleFanfare = useCallback((on: boolean) => setQuietFor((q) => (q.fanfare === on ? q : { ...q, fanfare: on })), []);
   // A moment's grace: the music comes back while the fanfare is still fading
@@ -1014,7 +1028,7 @@ const App: React.FC = () => {
   // The idling engine in the Stube (lib/stubeEngine.ts): only in the room
   // itself, after the start is over, and quieter while music plays.
   const engineRuns = albumHome && albumTab === 'home' && !onTrain && greetingDone && !arrivalShow && !warping;
-  useEffect(() => setEngineScene(engineRuns, spotify.isPlaying), [engineRuns, spotify.isPlaying]);
+  useEffect(() => setEngineScene(engineRuns, spotify.isPlaying || landing.stage !== 'off'), [engineRuns, spotify.isPlaying, landing.stage]);
   useEffect(() => () => setEngineScene(false, false), []);
   const menuInTicker = !album && warm && verified && !showSplash && phase === 'intro' && !onTrain;
 
@@ -1086,11 +1100,12 @@ const App: React.FC = () => {
           year={travelYear}
           decade={String(Math.min(2020, Math.max(1960, Math.floor(travelYear / 10) * 10)))}
           onLock={() => {
+            // The room takes the screen behind the show, if it is what comes next.
+            if (album && verified && phase === 'intro' && albumTab === 'home' && !interviewOpen && !lifeLineOpen && !lifeQuiz && !albumMenuOpen && !isSettingsOpen && !isChatOpen && !isGuestChatOpen) prepareLanding();
             if (showSpeaksRef.current) announceYear(travelYear);
             else announceWelcomeBack(finishGreeting);
           }}
-          // After the show the Stube is frozen for a moment and thaws (lib/thaw).
-          onFade={startThaw}
+          onFade={startLights}
           onDone={() => {
             showSpeaksRef.current = false;
             setArrivalShow(false);
@@ -1099,10 +1114,11 @@ const App: React.FC = () => {
           memories={memories}
           onMusic={handleFanfare}
           musicPlaying={spotify.isPlaying || !greetingDone}
+          appMusic={spotify.isPlaying}
         />
       )}
-      {youthGreeting && verified && !showSplash && !arrivalShow && !warping && !interviewOpen && phase === 'intro' && (
-        <YouthGreeting stage={youthGreeting} onDone={() => setYouthGreeting(null)} />
+      {youthGreeting && verified && !showSplash && !arrivalShow && !warping && !interviewOpen && phase === 'intro' && landing.stage !== 'dark' && landing.stage !== 'lights' && (
+        <YouthGreeting quick={getLanding().stage !== 'off'} stage={youthGreeting} onDone={() => setYouthGreeting(null)} />
       )}
       {toast && (
         <div className="rm-fixed fixed top-16 left-1/2 -translate-x-1/2 z-[95] bg-retro-ink text-white px-5 py-2 font-bold text-sm shadow-lg animate-fadeIn">
@@ -1369,6 +1385,7 @@ const App: React.FC = () => {
               showTimetravel={verified && !showSplash}
               onGuestChat={verified ? () => { playSFX('click'); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
               chatUnread={chatUnread}
+              musicPlaying={spotify.isPlaying}
               travel={{
                 value: destinationDate,
                 chosen: isTravelDate(travelDate),

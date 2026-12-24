@@ -650,9 +650,16 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   außer man ist im selben Browser bei Spotify angemeldet.
   Nach der Zeitreise-Animation kommt aus dem weißen Licht direkt die
   **Ankunfts-Show** ([`components/ArrivalShow.tsx`](components/ArrivalShow.tsx)),
-  erst danach öffnet sich die Stube, die zuerst eingefroren ist (Frost,
-  Eiskristalle, alles steht still) und dann in gut 2½ Sekunden von der Mitte
-  aus auftaut ([`lib/thaw.ts`](lib/thaw.ts)):
+  danach fliegt man durch die Jahreszahl ins dunkle Zimmer, das den ganzen
+  Bildschirm füllt: **die Landung** ([`lib/landing.ts`](lib/landing.ts)). Im
+  Takt springen fünf Lichter an, dann ruft das Radio „Dreh 1994 auf!“
+  ([`components/LandingCall.tsx`](components/LandingCall.tsx)). Gedrückt
+  gehalten bebt das Zimmer, bis der Refrain einsetzt und das Partylicht
+  angeht; ohne Berührung wird es nach 8 Sekunden wieder zur Karte. Der Beat
+  ([`lib/landingBeat.ts`](lib/landingBeat.ts)) ist aus Marcos Song „Iron
+  House“ (Google Flow Music) vorab geschnitten
+  ([`scripts/render-beat.py`](scripts/render-beat.py)) und macht der eigenen
+  Spotify-Musik Platz, sobald sie spielt. So läuft die Ankunfts-Show:
   die große Zeit-Tafel (Gegenwart grün, Ziel rot) rattert von heute zurück bis
   zur Zielzeit (heute, als man 16 war, oder gewähltes Datum), rastet mit Blitz, Druckwellen und Schlag ein, dann steht
   das Zieljahr riesig da mit dem, wofür das Jahr steht („1989 … das Jahr
@@ -1620,6 +1627,11 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
+- **Schwung nach der Landung, nächste Etappen:** vorab gerechnete Filme für
+  Tunnel und Landung (nur für das gewählte Ziel vorgeladen), ein Tacho in der
+  Stube, der mit jeder Aktion bis 88 steigt und dann den nächsten Zeitsprung
+  zündet, kurze Filme beim Öffnen der Gegenstände, und Rufe aus dem Zimmer,
+  wenn lange nichts passiert.
 - **Jahresrätsel ausbauen:** abends eine Erinnerung per Mitteilung, wenn das
   Rätsel noch offen ist (wie bei der Tages-Challenge der Spielhalle), eine
   Wochen- oder Monatswertung mit Pokal im Profil, und ein Hörhinweis mit dem

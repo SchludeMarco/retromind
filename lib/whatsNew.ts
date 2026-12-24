@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Landung hält den Schwung': {
+    title: 'The landing keeps the momentum',
+    text: 'Nothing slows down after the time travel any more. The tunnel keeps rushing behind the time circuits, you fly right through the year and land in a dark room that fills the whole screen. Its lights come on to the beat: TV, neon, fairy lights, radio, ceiling lamp. Then the radio calls “Turn up 1994!”: hold the button until the room shakes, the chorus drops and the party lights go on. The beat is Marco’s song “Iron House”. If you touch nothing, the room turns back into its card after a few seconds. The frost on arrival is gone. And the cassette, the joystick and the other things of the decade fly out of the year again; lately they were stuck in the middle.',
+  },
   'Das 70er-Jugendzimmer ist doppelt so breit': {
     title: 'The 70s teen room is twice as wide',
     text: 'Swipe past the window: on the desk, a little TV runs a video game with two paddles, your way into the arcade. There is also a pinboard (heroes of your youth), a bookshelf (“Then & now”) and a model railway (train ride), with neon frames and fairy lights. The room now also has real depth when you swipe or tilt. And in all wide rooms, the gray strip beside the wooden post is gone.',

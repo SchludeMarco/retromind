@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { preloadBeat } from './landingBeat';
 import { ENGINE_URL, INTRO_URL, KEY_URL, LAUNCH_URL, loadRecording, sharedAudioContext } from './clockSounds';
 
 // Preloading. Since 2026-12-23 only what the start itself plays: Marco, "das
@@ -110,5 +111,10 @@ export function startPreload() {
       retromind: { done: 0, total: SOUNDS.length, state: 'loading' },
     },
   });
-  void loadSounds().then(() => setGroup('retromind', { state: 'done' }));
+  void loadSounds()
+    .then(() => setGroup('retromind', { state: 'done' }))
+    // What the landing needs (lib/landingBeat.ts), while the engine and the
+    // jingle play: the start button doesn't wait for it.
+    .then(whenFree)
+    .then(preloadBeat);
 }

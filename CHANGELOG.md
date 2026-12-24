@@ -7,6 +7,18 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Landung hält den Schwung** (2026-12-24, PR #512):
+  Nach der Zeitreise bremst nichts mehr ab. Der Tunnel rast hinter der
+  Zeit-Tafel weiter, du fliegst mitten durch die Jahreszahl und landest im
+  dunklen Zimmer, das den ganzen Bildschirm füllt. Dort springen im Takt die
+  Lichter an: Fernseher, Neon, Lichterkette, Radio, Deckenlampe. Dann ruft das
+  Radio „Dreh 1994 auf!“: Halte den Knopf gedrückt, bis das Zimmer bebt, der
+  Refrain einsetzt und das Partylicht angeht. Der Beat ist Marcos Song „Iron
+  House“. Fasst du nichts an, wird das Zimmer nach ein paar Sekunden von selbst
+  wieder zur Karte. Der Frost bei der Ankunft ist weg. Außerdem fliegen
+  Kassette, Joystick und die anderen Dinge des Jahrzehnts wieder aus der
+  Jahreszahl heraus, sie klebten zuletzt in der Mitte fest.
+
 - **Das 70er-Jugendzimmer ist doppelt so breit** (2026-12-24, PR #511):
   Wisch am Fenster vorbei: Am Schreibtisch läuft auf dem kleinen Fernseher
   ein Telespiel mit zwei Schlägern, darüber geht es in die Spielhalle. Dazu
