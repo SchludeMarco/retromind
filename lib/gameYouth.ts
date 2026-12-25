@@ -24,9 +24,14 @@ export interface Played {
   who?: number | number[];
 }
 export interface OwnGame {
+  /** Its article, or freeKey() for one written down by hand. */
   wiki: string;
   title: string;
+  /** 0: not known. */
   year: number;
+  genre?: Genre;
+  /** Id of a catalog series, or the name of one's own. */
+  series?: string;
 }
 interface State {
   games: Record<string, Played>;
@@ -100,8 +105,39 @@ export function answerRound(shown: YouthGame[], tapped: string[]) {
   for (const g of shown) games[g.id] = { ...games[g.id], s: tapped.includes(g.id) ? 1 : 0 };
   set({ ...state, games });
 }
-export function addOwn(game: OwnGame) {
-  if (!state.own.some((o) => o.wiki === game.wiki)) set({ ...state, own: [...state.own, game] });
+const flat = (t: string) => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’'`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const catalogSeries = (name: string) => YOUTH_GAMES.find((g) => flat(g.title) === flat(name));
+
+/** A game nobody has an article about: written down by hand. */
+export const freeKey = (title: string) => `free:${flat(title)}`;
+export const isFree = (wiki: string) => wiki.startsWith('free:');
+/** What a stored series is called: a catalog id, or one's own name. */
+export const seriesTitle = (series?: string) => (series ? YOUTH_GAMES.find((g) => g.id === series)?.title ?? series : '');
+/** Series to choose from: one's own first, then the catalog. */
+export const seriesNames = (s: State) => [...new Set([...s.own.map((o) => seriesTitle(o.series)).filter(Boolean), ...YOUTH_GAMES.map((g) => g.title).sort((x, y) => x.localeCompare(y))])];
+/** "Burnout Crash!" → Burnout. */
+export function guessSeries(title: string, s: State): string {
+  const t = `${flat(title)} `;
+  return seriesNames(s).filter((n) => t.startsWith(`${flat(n)} `)).sort((x, y) => y.length - x.length)[0] ?? '';
+}
+
+/** Puts one's own game on the shelf or changes it; `series` as it was typed. */
+export function saveOwn(game: OwnGame, series = '') {
+  const known = series.trim() ? catalogSeries(series) : undefined;
+  const same = state.own.find((o) => o.series && !YOUTH_GAMES.some((g) => g.id === o.series) && flat(o.series) === flat(series));
+  const own = { ...game, series: known?.id ?? (series.trim() ? same?.series ?? series.trim() : undefined) };
+  const at = state.own.findIndex((o) => o.wiki === game.wiki);
+  const games = { ...state.games };
+  if (known) {
+    games[known.id] = { ...games[known.id], s: 1 };
+    // The catalog has this very part: ticked there instead of listed twice.
+    const part = known.parts.findIndex(([name]) => (typeof name === 'string' ? [name] : name).some((n) => [flat(n), flat(`${known.title} ${n}`)].includes(flat(game.title))));
+    if (part >= 0) {
+      games[known.id] = { ...games[known.id], had: [...new Set([...(games[known.id].had ?? []), part])] };
+      return set({ games, own: state.own.filter((o) => o.wiki !== game.wiki) });
+    }
+  }
+  set({ games, own: at < 0 ? [...state.own, own] : state.own.map((o, i) => (i === at ? own : o)) });
 }
 export function removeOwn(wiki: string) {
   const { [`own:${wiki}`]: _gone, ...games } = state.games;
@@ -226,16 +262,31 @@ export interface ShelfGame {
   genre?: Genre;
   fav: boolean;
   game?: YouthGame;
+  /** One's own games in it: further parts, or all there is. */
+  own: OwnGame[];
 }
 
+const byYear = (a: OwnGame, b: OwnGame) => (a.year || 9999) - (b.year || 9999);
 export const ownId = (wiki: string) => `own:${wiki}`;
 export function shelfOf(birthYear: number | null, s: State): ShelfGame[] {
   const born = birthYear ?? 1987;
   const list: ShelfGame[] = YOUTH_GAMES.filter((g) => s.games[g.id]?.s === 1).map((g) => ({
-    id: g.id, title: g.title, wiki: g.wiki, genre: g.genre, game: g, fav: !!s.games[g.id].fav,
+    id: g.id, title: g.title, wiki: g.wiki, genre: g.genre, game: g, fav: !!s.games[g.id].fav, own: s.own.filter((o) => o.series === g.id).sort(byYear),
     year: g.parts[Math.min(...picks(s.games[g.id].part))]?.[1] ?? coverYear(g, born),
   }));
-  for (const o of s.own) list.push({ id: ownId(o.wiki), title: o.title, wiki: o.wiki, year: o.year, fav: !!s.games[ownId(o.wiki)]?.fav });
+  const groups = new Map<string, OwnGame[]>();
+  for (const o of s.own) {
+    // Its catalog series was taken off the shelf: it stands on its own.
+    const shelved = o.series && list.some((g) => g.id === o.series);
+    if (shelved) continue;
+    const id = o.series ? `ser:${o.series}` : ownId(o.wiki);
+    groups.set(id, [...(groups.get(id) ?? []), o]);
+  }
+  for (const [id, own] of groups) {
+    own.sort(byYear);
+    const face = own.find((o) => !isFree(o.wiki)) ?? own[0];
+    list.push({ id, title: id.startsWith('ser:') ? own[0].series! : own[0].title, wiki: face.wiki, year: own[0].year, genre: own.find((o) => o.genre)?.genre, fav: !!s.games[id]?.fav, own });
+  }
   return list.sort((a, b) => (a.year || 9999) - (b.year || 9999) || Number(b.fav) - Number(a.fav));
 }
 

@@ -64,7 +64,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Frage, dann die Blitz-Mission (die auch nach den eigenen Spielen fragt). Der
   Bereich hinter der Spielkonsole im Jugendzimmer und der pinken Karte zeigt das
   Regal nach Jahren, die Sammlung EA Sports BIG, alle Teile einer Reihe zum
-  Abhaken, Videos und Platz für die eigene Geschichte. Der Katalog ist von Hand
+  Abhaken, Videos und Platz für die eigene Geschichte. Eigene Spiele
+  ([`components/AddGame.tsx`](components/AddGame.tsx)) kommen einzeln, in eine
+  bekannte oder in eine eigene Reihe dazu, auch ohne Treffer im Archiv. Der Katalog ist von Hand
   für eine Jugend zwischen etwa 1990 und 2010 gebaut; wer in einer anderen Zeit
   jung war, sieht den Bereich nicht.
 - **Foto-Stube als Startseite** ([`components/StubeHub.tsx`](components/StubeHub.tsx),

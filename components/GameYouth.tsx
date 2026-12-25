@@ -7,14 +7,13 @@ import { playChime, playPop, playTap } from '../lib/uiSounds';
 import { vibrate } from '../lib/haptics';
 import { celebrate } from '../lib/microFx';
 import {
-  GENRE, addOwn, answer, answerRound, bigGames, gamerType, gamesFor, picks, playCoin, primePart, questionOf, removeOwn, say, shelfOf, togglePart, togglePick, useGameYouth,
+  GENRE, answer, answerRound, bigGames, gamerType, gamesFor, picks, playCoin, isFree, primePart, questionOf, removeOwn, say, shelfOf, togglePart, togglePick, useGameYouth,
   type AskKind, type ShelfGame,
 } from '../lib/gameYouth';
 import type { Genre, YouthGame } from '../lib/youthGames';
-import type { Game } from '../gaming/data/games';
-import { searchArchive } from '../gaming/lib/archive';
 import { fetchSummary, type WikiSummary } from '../gaming/lib/wiki';
 import { fetchVideos, type VideoKind, type YouTubeVideo } from '../gaming/lib/youtube';
+import { AddFold, AddGame, OwnParts } from './AddGame';
 import { GameCover } from './GameCover';
 import { CoverPick, LittleQuestion, useRound } from './GameRound';
 import { Player } from './StubeTv';
@@ -75,6 +74,12 @@ export const GameYouth: React.FC<Props> = ({ birthYear, memories, onSave }) => {
     setOpen(id);
   };
   const close = () => (window.history.state?.rmGame ? window.history.back() : setOpen(null));
+
+  // The open game is gone (removed, or moved into a series): back to the shelf.
+  const gone = !!open && !current;
+  useEffect(() => {
+    if (gone) close();
+  }, [gone]);
 
   return (
     <div className="rm-gy">
@@ -155,7 +160,10 @@ export const GameYouth: React.FC<Props> = ({ birthYear, memories, onSave }) => {
 
       {shelf.length > 0 && (
         <section aria-labelledby="rm-gy-shelf">
-          <h3 id="rm-gy-shelf" className="rm-gy-title">{tr('Your shelf', 'Dein Regal')}</h3>
+          <div className="rm-gy-head">
+            <h3 id="rm-gy-shelf" className="rm-gy-title">{tr('Your shelf', 'Dein Regal')}</h3>
+            <button type="button" onClick={() => document.getElementById('rm-gy-addown')?.scrollIntoView({ block: 'center', behavior: 'smooth' })}>＋ {tr('Add a game', 'Hinzufügen')}</button>
+          </div>
           {years.map(([year, list]) => (
             <div key={year} className="rm-gy-year">
               <h4>
@@ -219,7 +227,11 @@ export const GameYouth: React.FC<Props> = ({ birthYear, memories, onSave }) => {
         </section>
       )}
 
-      <OwnSearch have={s.own.map((o) => o.wiki)} />
+      <section aria-labelledby="rm-gy-own" id="rm-gy-addown">
+        <h3 id="rm-gy-own" className="rm-gy-title">{tr('Add a game', 'Game hinzufügen')}</h3>
+        <p className="rm-gy-note">{tr('Any game that comes to mind, on its own or as part of a series.', 'Jedes Spiel, das dir einfällt, einzeln oder als Teil einer Reihe.')}</p>
+        <AddGame />
+      </section>
 
       {current && (
         <TodaySheet label={current.title} onClose={close}>
@@ -227,64 +239,6 @@ export const GameYouth: React.FC<Props> = ({ birthYear, memories, onSave }) => {
         </TodaySheet>
       )}
     </div>
-  );
-};
-
-/** Any other game: searched in the arcade's live archive. */
-const OwnSearch: React.FC<{ have: string[] }> = ({ have }) => {
-  const [text, setText] = useState('');
-  const [hits, setHits] = useState<Game[] | null>(null);
-  const [busy, setBusy] = useState(false);
-  const run = useRef(0);
-  const search = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (text.trim().length < 2) return;
-    const mine = ++run.current;
-    setBusy(true);
-    const page = await searchArchive(text);
-    if (mine !== run.current) return;
-    setBusy(false);
-    setHits(page.games.slice(0, 9));
-  };
-  return (
-    <section aria-labelledby="rm-gy-own">
-      <h3 id="rm-gy-own" className="rm-gy-title">{tr('Something missing?', 'Fehlt was?')}</h3>
-      <form className="rm-gy-search" onSubmit={search}>
-        <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={tr('Name of the game', 'Name des Spiels')} aria-label={tr('Name of the game', 'Name des Spiels')} enterKeyHint="search" />
-        <button type="submit" disabled={busy}>{busy ? '…' : tr('Search', 'Suchen')}</button>
-      </form>
-      <div role="status">
-        {hits && !hits.length && <p className="rm-gy-note">{tr('Nothing found. Try the English title.', 'Nichts gefunden. Probier den englischen Titel.')}</p>}
-      </div>
-      {!!hits?.length && (
-        <div className="rm-gy-grid">
-          {hits.map((g) => {
-            const on = have.includes(g.wiki);
-            return (
-              <button
-                key={g.wiki}
-                type="button"
-                data-quiet
-                className={`rm-gy-game${on ? ' is-on' : ''}`}
-                aria-pressed={on}
-                onClick={() => {
-                  if (on) {
-                    playPop();
-                    removeOwn(g.wiki);
-                  } else {
-                    playCoin();
-                    addOwn({ wiki: g.wiki, title: g.title, year: g.year });
-                  }
-                }}
-              >
-                <GameCover wiki={g.wiki} title={g.title} />
-                <strong>{g.title}{g.year ? ` (${g.year})` : ''}</strong>
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </section>
   );
 };
 
@@ -385,6 +339,7 @@ const GameDetail: React.FC<{ item: ShelfGame; birthYear: number | null; memory?:
   const saved = !!memory && memory.answer === text.trim();
   useEffect(() => {
     let live = true;
+    if (isFree(item.wiki)) return;
     fetchSummary(item.wiki).then((a) => live && setAbout(a));
     return () => {
       live = false;
@@ -394,7 +349,7 @@ const GameDetail: React.FC<{ item: ShelfGame; birthYear: number | null; memory?:
   const [watch, setWatch] = useState<string | null>(null);
   const kinds = g ? (['ask', 'who'] as AskKind[]).map((k) => questionOf(g, k)).filter((q) => !!q) : [];
   // "Colin McRae Rally 2.0", not "(video game)".
-  const name = item.wiki.replace(/ \([^)]*\)$/, '');
+  const name = isFree(item.wiki) ? item.title : item.wiki.replace(/ \([^)]*\)$/, '');
 
   return (
     <article className="rm-gy-detail" style={{ ['--gy' as string]: item.genre ? GENRE[item.genre].color : '#8fd0ff' }}>
@@ -464,6 +419,20 @@ const GameDetail: React.FC<{ item: ShelfGame; birthYear: number | null; memory?:
         </section>
       )}
 
+      <section>
+        {item.own.length > 0 && <h3>{g ? tr('Added by you', 'Von dir ergänzt') : item.own[0].series ? tr('Your series', 'Deine Reihe') : tr('Your game', 'Dein Spiel')}</h3>}
+        <OwnParts
+          list={item.own}
+          was={(y) => wasAge(y, birthYear)}
+          onWatch={setWatch}
+          onRemove={(o) => {
+            playPop();
+            removeOwn(o.wiki);
+          }}
+        />
+        {(g || item.own[0]?.series) && <AddFold label={tr('A part is missing', 'Ein Teil fehlt')} series={g?.id ?? item.own[0].series} />}
+      </section>
+
       {kinds.map((q) => (
         <section key={q!.kind}>
           <h3>{q!.text}</h3>
@@ -512,8 +481,8 @@ const GameDetail: React.FC<{ item: ShelfGame; birthYear: number | null; memory?:
         className="rm-gy-more"
         onClick={() => {
           onGone();
+          item.own.forEach((o) => removeOwn(o.wiki));
           if (g) answer(item.id, { s: 0, fav: false });
-          else removeOwn(item.wiki);
         }}
       >
         {tr('Take it off the shelf', 'Aus dem Regal nehmen')}
