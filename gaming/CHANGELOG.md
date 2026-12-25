@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Deine Gaming-Jugend: Was hast du früher gezockt?** (2026-12-25, PR #531):
+  Einmal am Tag fragt RetroMind gleich nach der Ankunft nach den Spielen deiner
+  Jugend. Sechs Cover zum Antippen, eine kleine Frage dazu, dann geht es zur
+  Blitz-Mission. Alles landet in deinem Regal, nach Jahren sortiert und mit
+  deinem Alter von damals. Den neuen Bereich öffnest du über die Spielkonsole
+  im Jugendzimmer oder die pinke Karte unter dem Zimmer.
+
 - **Der Player zeigt wieder, was wirklich läuft** (2026-12-25, PR #526):
   Manchmal lief Musik, obwohl im Player „Pausiert“ und ein anderer Song stand.
   Jetzt hört der Beat der Landung immer auf, wenn die Landung vorbei ist. Nach

@@ -7,6 +7,20 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Deine Gaming-Jugend: Was hast du früher gezockt?** (2026-12-25, PR #531):
+  Einmal am Tag fragt RetroMind gleich nach der Ankunft nach den Spielen deiner
+  Jugend. Sechs Cover zum Antippen, eine kleine Frage dazu, dann geht es zur
+  Blitz-Mission. Alles landet in deinem Regal, nach Jahren sortiert und mit
+  deinem Alter von damals. Den neuen Bereich öffnest du über die Spielkonsole
+  im Jugendzimmer oder die pinke Karte unter dem Zimmer.
+
+- **EA Sports BIG und ganze Spielereihen** (2026-12-25, PR #531):
+  SSX, NBA Street, Def Jam und die anderen BIG-Reihen haben eine eigene
+  Sammelecke mit dem Knopf „Hatte ich alle!“. Bei jeder Reihe, etwa Need for
+  Speed oder Burnout, hakst du die Teile ab, die du gezockt hast, siehst Videos
+  dazu und kannst deine Geschichte ins Erinnerungsbuch schreiben. Fehlt ein
+  Spiel, suchst du es dazu.
+
 - **Du siehst, in welcher Zeit du gerade bist** (2026-12-25, PR #530):
   Unter „In eine andere Zeit“ steht jetzt das Jahr, in dem du gerade bist.
 

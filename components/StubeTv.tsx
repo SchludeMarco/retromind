@@ -12,7 +12,7 @@ import { playTap } from '../lib/uiSounds';
 // and plays the first, "Zap on" the next. Nothing from YouTube loads before
 // the visitor allows it (lib/privacy); the music pauses while the TV runs.
 
-interface Video { id: string; title: string }
+export interface Video { id: string; title: string }
 
 interface Channel { id: string; label: string; query: (year: number, decade: string) => string }
 
@@ -60,7 +60,7 @@ function videosFor(channel: Channel, year: number): Promise<Video[]> {
 const YT = 'https://www.youtube-nocookie.com';
 
 /** onNext: the video is over, or may not be shown outside YouTube. */
-const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void }> = ({ video, onNext }) => {
+export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void }> = ({ video, onNext }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const next = useRef(onNext);
   next.current = onNext;
