@@ -22,6 +22,7 @@
 /* 88: it glows and opens the choice of the next stop. */
 .rm-speedo.is-88 { border-color: #fff2c0; background: linear-gradient(180deg, #d9601a, #b3260c); animation: rm-speedo-hot 1.8s ease-in-out infinite; }
 .rm-speedo.is-88 .rm-speedo-mph b { color: #fff; }
+.rm-speedo.is-88 .rm-speedo-go small { color: #fff3dc; }
 @keyframes rm-speedo-hot {
   0%, 100% { box-shadow: 0 3px 10px rgb(31 22 14 / 0.3), 0 0 6px rgb(255 138 31 / 0.4); }
   50% { box-shadow: 0 3px 10px rgb(31 22 14 / 0.3), 0 0 20px rgb(255 150 40 / 0.95); }
