@@ -18,6 +18,8 @@ import { Afterburner } from './Afterburner';
 import { LandingCall } from './LandingCall';
 import { BlitzMission } from './BlitzMission';
 import { Speedometer, type SpeedTask } from './Speedometer';
+import { useBackStep } from '../lib/backStep';
+import { YearPicker, type JumpProps } from './YearPicker';
 import { gas, useSpeedo, type GasId } from '../lib/speedo';
 import { loadThingFilms, playThingFilm, warmThingFilm } from '../lib/thingFilms';
 import { BURN_MS, endLanding, fireNos, landingFull, roomMounted, settle, skipLights, startMission, useLanding } from '../lib/landing';
@@ -435,8 +437,8 @@ export const StubeHub: React.FC<{
   music?: boolean;
   /** Today's cards that are still open, for the speedometer. */
   today?: { id: 'riddle' | 'memory' | 'poll' | 'habit'; icon: string; text: string; run: () => void }[];
-  /** The next time jump (at 88 MPH): choose it, then go. */
-  jump?: { ready: () => void; go: () => void };
+  /** The next time jump (at 88 MPH): choose a year, then go. */
+  jump?: JumpProps;
 }> = ({ panels, badges = {}, music = false, today = [], jump }) => {
   const light = useDaylight();
   const roomId = useStubeRoom();
@@ -702,6 +704,8 @@ export const StubeHub: React.FC<{
     const at = last === 'arcade' ? 'pc' : last === 'nos' ? 'radio' : last in room.things ? last : 'calendar';
     return roomRef.current?.querySelector<HTMLElement>(`.rm-stube-thing.is-${at}`) ?? null;
   };
+  const [choosing, setChoosing] = useState(false);
+  useBackStep('rmYear', choosing, () => setChoosing(false));
   const speedoOn = !!jump && !full && !landing.burning;
   // The small NOS button always hangs in the card.
   const nosOn = !reduced && !full && !landing.burning;
@@ -845,7 +849,6 @@ export const StubeHub: React.FC<{
         {full && landing.calling && <LandingCall roomRef={roomRef} level={burnLevel} music={music} />}
         {nosOn && <LandingCall mini roomRef={roomRef} level={burnLevel} music={music} />}
         {landing.stage === 'mission' && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
-        {speedoOn && <Speedometer roomRef={roomRef} task={task} source={sparkFrom} onReady={jump.ready} onJump={jump.go} />}
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {
           if (view[side] < 0.03) return null;
@@ -888,6 +891,12 @@ export const StubeHub: React.FC<{
           );
         })}
       </div>
+      {jump && (
+        <div className="rm-speedo-dock">
+          {speedoOn && <Speedometer roomRef={roomRef} task={task} source={sparkFrom} onJump={() => { playTap(); setChoosing(true); }} />}
+        </div>
+      )}
+      {jump && choosing && <YearPicker {...jump} onClose={() => setChoosing(false)} />}
       <div className="rm-stube-rooms" role="radiogroup" aria-label={tr('Room', 'Raum')}>
         {KINDS.map(({ kind, name, icon }) => (
           <button

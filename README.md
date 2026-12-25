@@ -748,9 +748,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Bewegung“, im Datensparmodus und auf breiten Bildschirmen entfallen sie.
 - **Tacho in der Stube:** Jede Aktion gibt Gas (22 MPH fürs Mitmachen, 11 fürs
   Anschauen), der Tacho zeigt immer nur einen nächsten Schritt. Bei 88 MPH
-  startet der Zeitsprung in ein Überraschungsjahr aus dem eigenen Leben, dessen
-  Filme dann schon geladen sind. Ein Tipp auf den Tacho macht ihn klein
-  (`lib/speedo.ts`, `components/Speedometer.tsx`).
+  heißt er „In eine andere Zeit“: Jahrzehnt und Jahr wählen (oder „Überrasch
+  mich“), dann startet der Zeitsprung. Er sitzt als schmale Leiste unter dem
+  Zimmer (`lib/speedo.ts`, `components/Speedometer.tsx`,
+  `components/YearPicker.tsx`).
 - **Nostalgie-Begleiter** – Chat auf Gemini-Basis, mit echtem Gesprächsverlauf.
 - **Perspektivwechsel** – nach einer gespeicherten Erinnerung lässt sich eine
   Frage erzeugen, die denselben Moment aus Sicht einer anderen Person von

@@ -4,7 +4,7 @@ import { dayKey } from './dailyQuestion';
 // The speedometer of the Stube (Marco, 2026-12-24, plan "Der Schwung bleibt":
 // "den User zur Handlung bewegen"). The one from the start button lives on in
 // the room: whatever one does steps on the gas, and at 88 MPH the next time
-// jump lights, into a surprise year of one's own life. Everything counts once
+// jump lights, into a time one chooses (components/YearPicker.tsx). Everything counts once
 // per round; a jump or a new day starts the next one.
 // Shown by components/Speedometer.tsx.
 
@@ -25,12 +25,10 @@ interface Round {
   shown: number;
   /** Years already visited, for the surprise. */
   years: number[];
-  /** The next stop, picked as soon as it is earned, so its films can load. */
-  next: number | null;
 }
 
 const KEY = 'retromind.speedo';
-const EMPTY: Round = { key: '', done: [], shown: 0, years: [], next: null };
+const EMPTY: Round = { key: '', done: [], shown: 0, years: [] };
 
 function read(): Round {
   try {
@@ -73,7 +71,7 @@ export function useSpeedo(): Round {
 export function speedoAt(destination: string, year: number) {
   const key = `${dayKey()}|${destination}`;
   if (round.key === key) return;
-  set({ key, done: [], shown: 0, next: null, years: [...round.years.filter((y) => y !== year), year].slice(-60) });
+  set({ key, done: [], shown: 0, years: [...round.years.filter((y) => y !== year), year].slice(-60) });
 }
 
 export function gas(id: GasId) {
@@ -84,9 +82,8 @@ export function gas(id: GasId) {
 /** The needle has arrived. */
 export const speedShown = (mph: number) => round.shown !== mph && set({ shown: mph });
 
-/** A year of one's own life not visited yet, rather from another decade. */
+/** "Surprise me": a year of one's own life not visited yet, rather from another decade. */
 export function pickNextYear(birthYear: number | null, now: number, today = new Date().getFullYear()): number {
-  if (round.next && round.next !== now) return round.next;
   const from = Math.max(1960, (birthYear ?? 1970) + 4);
   const all: number[] = [];
   for (let y = Math.min(from, today - 1); y < today; y++) if (y !== now) all.push(y);
@@ -94,7 +91,5 @@ export function pickNextYear(birthYear: number | null, now: number, today = new 
   const fresh = all.filter((y) => !round.years.includes(y));
   const far = fresh.filter((y) => decade(y) !== decade(now));
   const pool = far.length ? far : fresh.length ? fresh : all;
-  const next = pool[Math.floor(Math.random() * pool.length)] ?? now - 1;
-  set({ next });
-  return next;
+  return pool[Math.floor(Math.random() * pool.length)] ?? now - 1;
 }

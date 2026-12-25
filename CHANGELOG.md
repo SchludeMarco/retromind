@@ -7,6 +7,17 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **In eine andere Zeit: du bestimmst, wohin** (2026-12-25, PR #528):
+  Bei 88 MPH geht es nicht mehr blind in ein Überraschungsjahr. Du tippst auf
+  „In eine andere Zeit“, wählst Jahrzehnt und Jahr, siehst, wie alt du damals
+  wurdest, und los. Wer sich trotzdem überraschen lassen will, tippt auf
+  „Überrasch mich“.
+
+- **Der Tacho sitzt jetzt klein unter dem Zimmer** (2026-12-25, PR #528):
+  Er hing oben im Bild und war im Weg. Jetzt ist er eine schmale Leiste direkt
+  unter dem Zimmer und verdeckt nichts mehr. Der runde NOS-Knopf ist dafür
+  ganz nach oben gerückt.
+
 - **Spotify lädt nicht mehr endlos** (2026-12-25, PR #527):
   Antwortet Spotify nicht, versucht es RetroMind von selbst noch einmal. Klappt
   auch das nicht, sagt der Player es, und ein Tipp auf Play startet einen neuen

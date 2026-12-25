@@ -1423,10 +1423,13 @@ const App: React.FC = () => {
               memories={memories}
               onSaveMemory={upsertMemory}
               onTravelYear={(y) => { playSFX('click'); travelToYear(y); }}
-              // The speedometer in the Stube at 88: a surprise year, its films loaded ahead.
+              // The speedometer in the Stube at 88: a year of one's choice, its films loaded ahead.
               jump={{
-                ready: () => wantFilms(dateIn(pickNextYear(birthYear, travelYear)), user.birthDate),
-                go: () => travelToYear(pickNextYear(birthYear, travelYear)),
+                now: travelYear,
+                birthYear,
+                surprise: () => pickNextYear(birthYear, travelYear),
+                ready: (y) => wantFilms(dateIn(y), user.birthDate),
+                go: travelToYear,
               }}
               onOpenLifeLine={() => { playSFX('click'); setLifeLineOpen(true); }}
               showTimetravel={verified && !showSplash}

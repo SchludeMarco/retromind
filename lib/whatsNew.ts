@@ -39,6 +39,14 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'The player shows what really plays again',
     text: 'Sometimes music played although the player said “Paused” and named another song. Now the beat of the landing always ends when the landing is over. After the arcade your own song comes back instead of the last one from the hall, the next fitting song follows right at the end of a song, and pause means pause even if the connection to Spotify was gone for a moment. In the Android app the bar for the position in the song now moves along too.',
   },
+  'In eine andere Zeit: du bestimmst, wohin': {
+    title: 'To another time: you decide where to',
+    text: 'At 88 MPH you no longer jump blindly into a surprise year. Tap “To another time”, pick a decade and a year, see how old you turned back then, and off you go. If you would still like to be surprised, tap “Surprise me”.',
+  },
+  'Der Tacho sitzt jetzt klein unter dem Zimmer': {
+    title: 'The speedometer is now small and below the room',
+    text: 'It used to hang at the top of the picture and was in the way. Now it is a slim bar right below the room and covers nothing any more. The round NOS button has moved up to the top in return.',
+  },
   'Future ist jetzt immer einen Tipp entfernt': {
     title: 'Future is now always one tap away',
     text: 'The “Future” button glows larger out of the bar at the bottom. After the lightning mission “Off into the future” leads straight on, and below the living room a card opens the new think lab. There you ask your own “What if …”, follow the consequences step by step, or turn the dials of big theories yourself.',

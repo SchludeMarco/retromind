@@ -6,8 +6,9 @@ import { FULL_SPEED, speedOf, speedShown, useSpeedo } from '../lib/speedo';
 import { Odometer } from './fx/Odometer';
 import './speedometer.css';
 
-// The speedometer in the room (lib/speedo.ts). It names one next thing to do;
-// at 88 it turns into the button of the next time jump. The needle only climbs
+// The speedometer below the room (lib/speedo.ts), a slim bar: up at the ceiling
+// it was in the way (Marco, 2026-12-25). It names one next thing to do; at 88 it
+// opens the choice of the next stop (components/YearPicker.tsx). The needle only climbs
 // when someone sees it: after a sheet, the arcade or the train ride has closed.
 
 export interface SpeedTask {
@@ -17,7 +18,6 @@ export interface SpeedTask {
 }
 
 const CLIMB_MS = 1300;
-const SMALL_KEY = 'retromind.speedo.small';
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Runs `then` once nothing lies over the dial any more; returns how to call it off. */
@@ -65,30 +65,14 @@ export const Speedometer: React.FC<{
   task: SpeedTask | null;
   /** The thing in the room that gave the last gas. */
   source: () => HTMLElement | null;
-  /** 88 is reached: the next stop is chosen and its films load. */
-  onReady: () => void;
+  /** At 88: choose another time. */
   onJump: () => void;
-}> = ({ roomRef, task, source, onReady, onJump }) => {
+}> = ({ roomRef, task, source, onJump }) => {
   const round = useSpeedo();
   const target = speedOf(round);
   const [mph, setMph] = useState(round.shown);
-  const [small, setSmall] = useState(() => {
-    try {
-      return localStorage.getItem(SMALL_KEY) === '1';
-    } catch {
-      return false;
-    }
-  });
-  const dial = useRef<HTMLButtonElement>(null);
-  const jumping = useRef(false);
-  const ready = target >= FULL_SPEED;
-  const at88 = ready && mph >= FULL_SPEED;
-
-  const readyRef = useRef(onReady);
-  readyRef.current = onReady;
-  useEffect(() => {
-    if (ready) return whenSeen(dial, () => readyRef.current());
-  }, [ready]);
+  const dial = useRef<HTMLSpanElement>(null);
+  const at88 = target >= FULL_SPEED && mph >= FULL_SPEED;
 
   const sourceRef = useRef(source);
   sourceRef.current = source;
@@ -137,25 +121,9 @@ export const Speedometer: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target, roomRef]);
 
-  const fold = () => {
-    const next = !small;
-    setSmall(next);
-    try {
-      localStorage.setItem(SMALL_KEY, next ? '1' : '0');
-    } catch {
-      /* only for now */
-    }
-  };
-  const jump = () => {
-    if (jumping.current) return;
-    jumping.current = true;
-    vibrate([60, 30, 200]);
-    onJump();
-  };
-
   const k = mph / FULL_SPEED;
   const face = (
-    <>
+    <span ref={dial} className="rm-speedo-dial">
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <circle cx="50" cy="50" r="47" fill="#0c0806" stroke="#c9ab78" strokeWidth="3" />
         <path d="M22 78A40 40 0 1 1 78 78" fill="none" stroke="#4a382a" strokeWidth="7" strokeLinecap="round" />
@@ -174,34 +142,29 @@ export const Speedometer: React.FC<{
         <b><Odometer value={mph} /></b>
         <i aria-hidden="true">MPH</i>
       </span>
-    </>
+    </span>
   );
 
   return (
-    <div className={`rm-speedo${at88 ? ' is-88' : ''}${small && !at88 ? ' is-small' : ''}`}>
-      <button
-        ref={dial}
-        type="button"
-        className="rm-speedo-dial"
-        onClick={at88 ? jump : fold}
-        aria-expanded={at88 ? undefined : !small}
-        aria-label={at88 ? tr('88 miles per hour: on to a surprise year', '88 Meilen pro Stunde: weiter in ein Überraschungsjahr') : tr(`Speedometer: ${mph} of 88 miles per hour`, `Tacho: ${mph} von 88 Meilen pro Stunde`)}
-      >
-        {face}
-      </button>
-      {at88 ? (
-        <button type="button" className="rm-speedo-go" onClick={jump}>
-          <strong>{tr('Time jump!', 'Zeitsprung!')}</strong>
-          <small>{tr('Into a surprise year', 'In ein Überraschungsjahr')}</small>
-        </button>
-      ) : (
-        task && !small && (
-          <button type="button" className="rm-speedo-go" onClick={task.run}>
-            <small>{tr('Step on the gas', 'Gib Gas')}</small>
-            <strong><span aria-hidden="true">{task.icon}</span> {task.text}</strong>
-          </button>
-        )
-      )}
-    </div>
+    <button
+      type="button"
+      className={`rm-speedo${at88 ? ' is-88' : ''}`}
+      disabled={!at88 && !task}
+      onClick={at88 ? onJump : task?.run}
+    >
+      {face}
+      <span className="rm-speedo-go">
+        {at88 ? (
+          <strong>{tr('To another time', 'In eine andere Zeit')}</strong>
+        ) : (
+          task && (
+            <>
+              <small>{tr('Step on the gas', 'Gib Gas')}</small>
+              <strong><span aria-hidden="true">{task.icon}</span> {task.text}</strong>
+            </>
+          )
+        )}
+      </span>
+    </button>
   );
 };

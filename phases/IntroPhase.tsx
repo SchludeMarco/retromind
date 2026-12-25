@@ -24,6 +24,7 @@ import { StubeTv } from '../components/StubeTv';
 import { StubeHub, StubeAction, openStubeArea, closeStubeArea, type StubeArea, type StubePanel } from '../components/StubeHub';
 import { openGaming } from '../lib/gamingLink';
 import { gas } from '../lib/speedo';
+import type { JumpProps } from '../components/YearPicker';
 import { openTimetravel, timetravelLinkProps, timetravelOpened, type TimetravelArea } from '../lib/timetravelLink';
 import { openMusicDock } from '../components/MusicDock';
 import { FavoriteSongsList } from '../components/FavoriteSongs';
@@ -69,7 +70,7 @@ export const IntroPhase: React.FC<{
   chatUnread?: boolean;
   musicPlaying?: boolean;
   /** The time jump of the speedometer in the Stube (lib/speedo.ts). */
-  jump?: { ready: () => void; go: () => void };
+  jump?: JumpProps;
 }> = (props) => {
   const warm = useWarmChrome();
   const album = useAlbum();
@@ -598,7 +599,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
 // news on the phone, the window until Back to the Future was opened once.
 // Today's cards live inside the calendar now, so a call for one of them
 // (the green box, the side panel) first opens the calendar.
-const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: CapturedMemory[]; chatUnread: boolean; music: boolean; jump?: { ready: () => void; go: () => void } }> = ({ panels, memories, chatUnread, music, jump }) => {
+const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: CapturedMemory[]; chatUnread: boolean; music: boolean; jump?: JumpProps }> = ({ panels, memories, chatUnread, music, jump }) => {
   const { left, done, settled } = useTodayDone(memories);
   // A card done here and now steps on the gas; the question of the day counts as a memory (App.tsx).
   const before = React.useRef(done);
