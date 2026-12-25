@@ -8,7 +8,7 @@ import { hasGameYouth, playCoin } from '../lib/gameYouth';
 import { catalogFor, guessYear, questionText, type LifeQuestion } from '../lib/lifeQuestions';
 import { playChime, playPop } from '../lib/uiSounds';
 import { TOPICS, personalMemory, personalQuestion, quizFor, setTopic, skipPersonal, topicById, useTopic, type Place, type QuizQuestion, type Topic, type TopicId } from '../lib/topics';
-import { CoverPick, LittleQuestion, useRound } from './GameRound';
+import { CoverPick, LittleQuestion, OwnAnswer, SkipButton, useRound } from './GameRound';
 import './blitzMission.css';
 import './topicCheck.css';
 
@@ -63,7 +63,7 @@ export const TopicCheck: React.FC<Props> = ({ start, onClose, ...rest }) => {
   return (
     <div ref={frame} className={`rm-mission rm-topic${topic?.id === 'gaming' ? ' rm-gy-check' : ''}`} role="group" aria-label={topic?.name ?? tr('Your topic', 'Dein Thema')} style={{ ['--tc' as string]: topic?.color ?? '#ff4fd8' }}>
       <div className="rm-mission-head">
-        <span className="rm-mission-kicker">{topic ? `${topic.icon} ${topic.name}` : `✨ ${tr('Your topic', 'Dein Thema')}`}</span>
+        <span className="rm-mission-kicker">{topic?.icon ?? '✨'} <span>{topic?.name ?? tr('Your topic', 'Dein Thema')}</span></span>
         {hot && (
           <button type="button" className="rm-topic-hot" onClick={(e) => rest.onVisit(hot, e)}>
             <span aria-hidden="true">{hot.icon}</span> {hot.label}
@@ -137,13 +137,13 @@ const Round: React.FC<Omit<Props, 'start'> & { topic: Topic; score: (boolean | n
   }, [over]);
   const guessed = score.filter((s) => s !== null);
   const right = guessed.filter(Boolean).length;
-  const verdict = right === guessed.length ? tr('Full throttle!', 'Volle Power!') : right > 0 ? tr('Good run!', 'Guter Lauf!') : tr('Hang in there!', 'Dranbleiben!');
+  const verdict = !guessed.length ? tr('Pit stop!', 'Boxenstopp!') : right === guessed.length ? tr('Full throttle!', 'Volle Power!') : right > 0 ? tr('Good run!', 'Guter Lauf!') : tr('Hang in there!', 'Dranbleiben!');
 
   return (
     <>
       {!over && (
         <span className="rm-mission-lamps" role="img" aria-label={tr(`Question ${at + 1} of ${steps.length}`, `Frage ${at + 1} von ${steps.length}`)}>
-          {steps.map((_, i) => <i key={i} className={i < at ? (score[i] === false ? 'is-wrong' : 'is-right') : i === at ? 'is-now' : ''} />)}
+          {steps.map((_, i) => <i key={i} className={i < at ? (score[i] === false ? 'is-wrong' : score[i] ? 'is-right' : 'is-done') : i === at ? 'is-now' : ''} />)}
         </span>
       )}
       {step?.kind === 'covers' && (games.round.games.length > 0
@@ -154,7 +154,7 @@ const Round: React.FC<Omit<Props, 'start'> & { topic: Topic; score: (boolean | n
       {over && (
         <div className="rm-mission-card is-end" role="status">
           <h2>{verdict}</h2>
-          <p>{tr(`${right} of ${guessed.length} right`, `${right} von ${guessed.length} richtig`)}</p>
+          {guessed.length > 0 && <p>{tr(`${right} of ${guessed.length} right`, `${right} von ${guessed.length} richtig`)}</p>}
           <button type="button" className="rm-mission-next" onClick={onAgain}>
             <small>{tr('Keep going', 'Weiter geht’s')}</small>
             <strong><span aria-hidden="true">{topic.icon}</span> {tr(`More ${topic.name}`, `Mehr ${topic.name}`)}</strong>
@@ -177,11 +177,14 @@ const Round: React.FC<Omit<Props, 'start'> & { topic: Topic; score: (boolean | n
 const Personal: React.FC<{ q: LifeQuestion; birthYear: number | null; onDone: (picks: string[]) => void }> = ({ q, birthYear, onDone }) => {
   const options = useMemo(() => catalogFor(q, guessYear(q, birthYear), false, 8), [q, birthYear]);
   const [picks, setPicks] = useState<string[]>([]);
+  const [own, setOwn] = useState('');
+  const all = [...picks, own.trim()].filter(Boolean);
   const toggle = (o: string) => {
     const on = !picks.includes(o);
     if (on) playCoin(picks.length);
     else playPop();
     vibrate(on ? 25 : 10);
+    if (on && !q.multi) setOwn('');
     setPicks(!on ? picks.filter((p) => p !== o) : q.multi ? [...picks, o] : [o]);
   };
   return (
@@ -192,23 +195,33 @@ const Personal: React.FC<{ q: LifeQuestion; birthYear: number | null; onDone: (p
           <button key={o} type="button" data-quiet aria-pressed={picks.includes(o)} onClick={() => toggle(o)}>{o}</button>
         ))}
       </div>
-      <button
-        type="button"
-        data-quiet
-        className="rm-topic-go"
-        onClick={() => {
-          if (picks.length) celebrate();
-          playPop();
-          onDone(picks);
+      <OwnAnswer
+        value={own}
+        onChange={(text) => {
+          setOwn(text);
+          // One answer only: one's own words take the place of the pick.
+          if (text.trim() && !q.multi) setPicks([]);
         }}
-      >
-        {picks.length ? tr('Into my memory book', 'Ins Erinnerungsbuch') : tr('None of these', 'Nichts davon')}
-      </button>
+      />
+      {!all.length ? <SkipButton onSkip={() => onDone([])} /> : (
+        <button
+          type="button"
+          data-quiet
+          className="rm-topic-go"
+          onClick={() => {
+            celebrate();
+            playPop();
+            onDone(all);
+          }}
+        >
+          {tr('Into my memory book', 'Ins Erinnerungsbuch')}
+        </button>
+      )}
     </div>
   );
 };
 
-const Quiz: React.FC<{ q: QuizQuestion; last: boolean; onDone: (hit: boolean) => void }> = ({ q, last, onDone }) => {
+const Quiz: React.FC<{ q: QuizQuestion; last: boolean; onDone: (hit: boolean | null) => void }> = ({ q, last, onDone }) => {
   const [tapped, setTapped] = useState<number | null>(null);
   const hit = tapped === q.right;
   const tap = (i: number) => {
@@ -242,7 +255,7 @@ const Quiz: React.FC<{ q: QuizQuestion; last: boolean; onDone: (hit: boolean) =>
       <div role="status">
         {tapped !== null && <p className="rm-topic-fact"><b>{hit ? tr('Right!', 'Richtig!') : tr('Not quite.', 'Knapp daneben.')}</b> {q.fact}</p>}
       </div>
-      {tapped !== null && (
+      {tapped === null ? <SkipButton onSkip={() => onDone(null)} /> : (
         <button type="button" className="rm-topic-go" onClick={() => onDone(hit)}>{last ? tr('To the finish', 'Ab ins Ziel') : tr('Next question', 'Nächste Frage')} ›</button>
       )}
     </div>

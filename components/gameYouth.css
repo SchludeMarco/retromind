@@ -175,3 +175,15 @@
 .rm-gy-parts .is-edit { display: block; }
 /* One button at a time: while a game is written down, the round waits. */
 .rm-gy-pick:has(.rm-gy-form) > .rm-gy-go { display: none; }
+/* An answer in one's own words, and past the question. */
+.rm-gy-ownanswer { width: 100%; min-height: 52px; box-sizing: border-box; margin-top: 10px; padding: 0 16px; border: 2px solid #7a6bb5 !important; border-radius: 16px; background: #150c33 !important; color: #fff !important; font: 600 17px/1.3 'Plus Jakarta Sans', system-ui, sans-serif; }
+.rm-gy-ownanswer::placeholder { color: #c3b9ec; opacity: 1; }
+.rm-gy-ownanswer:focus { outline: 3px solid #fff; outline-offset: 1px; }
+.rm-gy-skip { width: 100%; min-height: 52px; margin-top: 10px; border: 2px solid #cfc6f5; border-radius: 18px; background: #150c33; color: #fff !important; font: 800 17px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; transition: transform 0.12s ease; }
+.rm-gy-skip:active { transform: scale(0.97); }
+.rm-mission-card > :is(.rm-gy-ownanswer, .rm-gy-skip) { margin-top: 0; }
+/* Long series scroll; the way on stays in sight. */
+.rm-gy-check .rm-gy-little > :is(.rm-gy-go, .rm-gy-skip) { position: sticky; bottom: 0; z-index: 1; box-shadow: 0 0 0 8px #0b0719; }
+.rm-gy-check .rm-gy-pick .rm-gy-go { position: static; }
+.rm-gy-check { scroll-padding: 60px 0 96px; }
+.rm-gy-ownanswer:has(+ .rm-gy-options) { margin: 0 0 12px; }

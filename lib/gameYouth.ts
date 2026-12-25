@@ -21,6 +21,8 @@ export interface Played {
   had?: number[];
   ask?: number | number[];
   who?: number | number[];
+  /** An answer in one's own words, by question. */
+  own?: Partial<Record<AskKind, string>>;
 }
 export interface OwnGame {
   /** Its article, or freeKey() for one written down by hand. */
@@ -81,6 +83,11 @@ export function answer(id: string, next: Partial<Played>) {
 }
 /** Several favourites fit (Marco, 2026-12-25); answers from the first day are a single number. */
 export const picks = (v?: number | number[]): number[] => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
+/** Answered in one's own words, or skipped (no picks, no words): either way it is not asked again, the game's page still has it. */
+export function answerOwn(id: string, kind: AskKind, text: string) {
+  const own = { ...state.games[id]?.own, [kind]: text.trim() || undefined };
+  answer(id, { own, [kind]: state.games[id]?.[kind] ?? [] });
+}
 /** Answers a question; a favourite part was played, too. */
 export function answerPicks(id: string, kind: AskKind, list: number[]) {
   const had = kind === 'part' ? { had: [...new Set([...(state.games[id]?.had ?? []), ...list])] } : {};
@@ -207,11 +214,21 @@ export function questionOf(game: YouthGame, kind: AskKind): Question | null {
   if (kind === 'ask') return game.ask ? { game, kind, text: tr(game.ask.q[0], game.ask.q[1]), options: game.ask.a.map(say) } : null;
   if (kind === 'who') return { game, kind, text: tr(`Who did you play ${game.title} with?`, `Mit wem hast du ${game.title} gezockt?`), options: WHO.map(say) };
   if (game.parts.length < 2) return null;
-  return { game, kind, text: tr(`Your favorites from ${game.title}?`, `Deine Lieblinge bei ${game.title}?`), options: game.parts.map(([name]) => say(name)) };
+  return { game, kind, text: tr(`Your favorites from ${game.title}?`, `Deine Lieblinge bei ${game.title}?`), options: game.parts.map(([name]) => {
+    // "II" alone says nothing: with the name of the series.
+    const part = say(name);
+    return /^(\d+|[IVX]+)\b/.test(part) ? `${game.title} ${part}` : part;
+  }) };
 }
 
 /** Covers nobody has asked about yet. */
-export const openCovers = (birthYear: number | null, s = state) => gamesFor(birthYear).filter((g) => !(g.id in s.games));
+export const openCovers = (birthYear: number | null, s = state) => {
+  const open = gamesFor(birthYear).filter((g) => !(g.id in s.games));
+  return [...open.filter((g) => !later.has(g.id)), ...open.filter((g) => later.has(g.id))];
+};
+/** Skipped covers come back at the very end. */
+const later = new Set<string>();
+export const skipCovers = (games: YouthGame[]) => games.forEach((g) => later.add(g.id));
 
 /** The next little question about a game from the shelf; `prefer`: ones just tapped. */
 export function nextQuestion(birthYear: number | null, prefer: string[] = [], s = state): Question | null {

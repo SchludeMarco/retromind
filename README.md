@@ -61,7 +61,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`components/TopicTeaser.tsx`](components/TopicTeaser.tsx)) – bei jedem Start nach
   der Landung: „Was interessiert dich gerade am meisten?“ mit zwölf Themen. Dann
   drei Fragen dazu, eine über einen selbst (die Antwort kommt ins
-  Erinnerungsbuch) und zwei zum Raten mit einer kleinen Geschichte. Oben rechts
+  Erinnerungsbuch) und zwei zum Raten mit einer kleinen Geschichte. Fragen über
+  einen selbst haben Antworten zum Antippen und ein Feld für eigene Worte,
+  überspringen lässt sich jede. Oben rechts
   führt ein Knopf in den passenden Bereich, bei Gaming in RetroMind Gaming. Die
   Karte unter dem Zimmer merkt sich das Thema.
 - **Deine Gaming-Jugend** ([`lib/youthGames.ts`](lib/youthGames.ts),

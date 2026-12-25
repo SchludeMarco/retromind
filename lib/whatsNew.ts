@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Jede Frage: auswählen, selbst schreiben oder überspringen': {
+    title: 'Every question: pick, write your own or skip',
+    text: 'If nothing comes to mind, tap “Skip this question”. If none of the answers fits, write your own. That goes for all questions about you; the quiz questions can be skipped. Game series now show the full name too: “Knights of the Old Republic II” instead of just “II”.',
+  },
   'Was interessiert dich gerade am meisten?': {
     title: 'What are you into right now?',
     text: 'At every start, right after you arrive, RetroMind asks what you feel like: gaming, music, film & TV, cars, sports, food, toys, fashion, tech, friends, the world or the future. One tap, and three questions about just that follow, one about you and two to guess. A glowing button at the top right takes you straight to where the topic lives; for gaming that is RetroMind Gaming. Your topic also sits under the room, with new questions and a way to change it. The daily gaming question is now part of the gaming topic.',

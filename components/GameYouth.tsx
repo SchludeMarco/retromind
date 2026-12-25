@@ -7,7 +7,7 @@ import { playChime, playPop, playTap } from '../lib/uiSounds';
 import { vibrate } from '../lib/haptics';
 import { celebrate } from '../lib/microFx';
 import {
-  GENRE, answer, answerRound, bigGames, gamerType, gamesFor, picks, playCoin, isFree, primePart, questionOf, removeOwn, say, shelfOf, togglePart, togglePick, useGameYouth,
+  GENRE, answer, answerOwn, answerRound, bigGames, gamerType, gamesFor, picks, playCoin, isFree, primePart, questionOf, removeOwn, say, shelfOf, togglePart, togglePick, useGameYouth,
   type AskKind, type ShelfGame,
 } from '../lib/gameYouth';
 import type { Genre, YouthGame } from '../lib/youthGames';
@@ -432,6 +432,17 @@ const GameDetail: React.FC<{ item: ShelfGame; birthYear: number | null; memory?:
         />
         {(g || item.own[0]?.series) && <AddFold label={tr('A part is missing', 'Ein Teil fehlt')} series={g?.id ?? item.own[0].series} />}
       </section>
+
+      {Object.entries(mine?.own ?? {}).some(([, t]) => t) && (
+        <section>
+          <h3>{tr('In your words', 'In deinen Worten')}</h3>
+          <div className="rm-gy-options is-row">
+            {(Object.entries(mine!.own!) as [AskKind, string | undefined][]).map(([k, t]) => t && (
+              <button key={k} type="button" data-quiet className="is-on" aria-label={tr(`Remove: ${t}`, `Entfernen: ${t}`)} onClick={() => { playPop(); answerOwn(item.id, k, ''); }}>✎ {t} ✕</button>
+            ))}
+          </div>
+        </section>
+      )}
 
       {kinds.map((q) => (
         <section key={q!.kind}>

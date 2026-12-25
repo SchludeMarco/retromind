@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Jede Frage: auswählen, selbst schreiben oder überspringen** (2026-12-25, PR #536):
+  Fällt dir zu einer Frage nichts ein, tippst du auf „Frage überspringen“. Passt
+  keine der Antworten, schreibst du deine eigene. Das gilt für alle Fragen über
+  dich, bei den Ratefragen gibt es das Überspringen. Bei Spielereihen steht jetzt
+  auch der volle Name, also „Knights of the Old Republic II“ statt nur „II“.
+
 - **Was interessiert dich gerade am meisten?** (2026-12-25, PR #535):
   Bei jedem Start fragt RetroMind gleich nach der Ankunft, worauf du Lust hast:
   Gaming, Musik, Film & TV, Autos, Sport, Essen, Spielzeug, Mode, Technik,
