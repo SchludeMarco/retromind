@@ -81,7 +81,7 @@ export function ignite(seconds: number) {
   if (!c) return;
   const t = c.currentTime;
   const out = c.createGain();
-  out.gain.value = isMuted() ? 0 : 0.85;
+  out.gain.value = isMuted() ? 0 : 0.45;
   out.connect(c.destination);
   const boom = c.createOscillator();
   const bg = c.createGain();

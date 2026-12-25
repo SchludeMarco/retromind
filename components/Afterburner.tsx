@@ -7,7 +7,9 @@ import { tr } from '../lib/i18n';
 // lights, two blue-white jets with their shock diamonds shoot up, streaks of
 // speed fly out of the middle and sparks rain. Drawn small and added on top of
 // the room from a few ready-made spots of light, so a phone keeps up.
+// TAME: smaller flames and jets since 2026-12-25 (Marco: "nicht mehr so brutal").
 
+const TAME = 0.55;
 const SCALE = { eco: 0.25, normal: 0.36, power: 0.5 };
 const MANY = { eco: 0.45, normal: 0.8, power: 1.8 };
 interface Bit { x: number; y: number; vx: number; vy: number; r: number; life: number; age: number; hot: number }
@@ -82,7 +84,7 @@ export const Afterburner: React.FC<{ level: React.RefObject<number>; lit: boolea
       c.globalCompositeOperation = 'lighter';
       // A glow from below.
       if (k > 0 || power > 0) {
-        const up = h * (0.12 + 0.4 * k + 0.5 * power);
+        const up = h * (0.12 + 0.4 * k + 0.5 * power) * TAME;
         const g = c.createLinearGradient(0, h, 0, h - up);
         g.addColorStop(0, power ? `rgba(90,150,255,${0.55 * power})` : `rgba(255,110,20,${0.55 * k})`);
         g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -95,9 +97,9 @@ export const Afterburner: React.FC<{ level: React.RefObject<number>; lit: boolea
         if (power > 0) {
           // Sparks out of the jets.
           const side = Math.random() < 0.5 ? 0.16 : 0.84;
-          bits.push({ x: w * side, y: h * (0.55 + Math.random() * 0.4), vx: (Math.random() - 0.5) * w * 1.5, vy: -h * (0.3 + Math.random() * 1.1), r: (2 + Math.random() * 4) * px, life: 0.5 + Math.random() * 0.6, age: 0, hot: Math.random() < 0.5 ? 1 : 0 });
+          bits.push({ x: w * side, y: h * (0.75 + Math.random() * 0.22), vx: (Math.random() - 0.5) * w, vy: -h * TAME * (0.3 + Math.random() * 1.1), r: (2 + Math.random() * 4) * px, life: 0.5 + Math.random() * 0.6, age: 0, hot: Math.random() < 0.5 ? 1 : 0 });
         } else {
-          bits.push({ x: Math.random() * w, y: h + 8, vx: (Math.random() - 0.5) * w * 0.12, vy: -h * (0.16 + 0.95 * k * k) * (0.6 + Math.random() * 0.8), r: Math.min(w, h * 0.55) * (0.06 + 0.1 * Math.random() + 0.06 * k), life: 0.55 + Math.random() * 0.45, age: 0, hot: k > 0.85 && Math.random() < 0.4 ? 1 : 0 });
+          bits.push({ x: Math.random() * w, y: h + 8, vx: (Math.random() - 0.5) * w * 0.12, vy: -h * TAME * (0.16 + 0.95 * k * k) * (0.6 + Math.random() * 0.8), r: Math.min(w, h * 0.55) * (0.06 + 0.1 * Math.random() + 0.06 * k), life: 0.55 + Math.random() * 0.45, age: 0, hot: k > 0.85 && Math.random() < 0.4 ? 1 : 0 });
         }
       }
       bits = bits.filter((b) => (b.age += dt) < b.life);
@@ -123,13 +125,13 @@ export const Afterburner: React.FC<{ level: React.RefObject<number>; lit: boolea
           c.moveTo(w / 2 + Math.cos(a) * r0, h * 0.45 + Math.sin(a) * r0);
           c.lineTo(w / 2 + Math.cos(a) * r1, h * 0.45 + Math.sin(a) * r1);
         }
-        c.globalAlpha = 0.6 * power;
+        c.globalAlpha = 0.25 * power;
         c.stroke();
         // The two jets, thrown up from the bottom, with their diamonds.
         const grow = Math.min(1, t / 0.18);
         for (const side of [0.16, 0.84]) {
           const x = w * side;
-          const tall = h * 0.92 * grow * (0.35 + 0.65 * power) * (0.96 + 0.04 * Math.sin(now / 17));
+          const tall = h * 0.92 * TAME * grow * (0.35 + 0.65 * power) * (0.96 + 0.04 * Math.sin(now / 17));
           const wide = w * 0.17 * (0.5 + 0.5 * power);
           c.globalAlpha = 0.4 * power;
           c.drawImage(fire, x - wide * 1.6, h - tall * 0.55, wide * 3.2, tall);
@@ -145,9 +147,9 @@ export const Afterburner: React.FC<{ level: React.RefObject<number>; lit: boolea
         for (const [late, color] of [[0, '#ffffff'], [0.12, '#7fc4ff'], [0.26, '#ff8a1f']] as const) {
           const q = (t - late) / 0.8;
           if (q <= 0 || q >= 1) continue;
-          c.globalAlpha = (1 - q) ** 1.5;
+          c.globalAlpha = 0.45 * (1 - q) ** 1.5;
           c.strokeStyle = color;
-          c.lineWidth = (4 + 26 * q) * px;
+          c.lineWidth = (3 + 12 * q) * px;
           c.beginPath();
           c.arc(w / 2, h * 0.8, reach * 1.7 * q ** 0.6, 0, Math.PI * 2);
           c.stroke();

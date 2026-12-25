@@ -21,10 +21,12 @@ export const BlitzMission: React.FC<{
   year: number;
   /** What the big button at the end leads to. */
   next: SpeedTask | null;
+  /** Straight on into Back to the Future. */
+  onFuture: (e: React.MouseEvent<HTMLElement>) => void;
   /** All questions are answered. */
   onDone: () => void;
   onClose: () => void;
-}> = ({ year, next, onDone, onClose }) => {
+}> = ({ year, next, onFuture, onDone, onClose }) => {
   const [questions] = useState(() => missionQuestions(year));
   const [at, setAt] = useState(0);
   const [tapped, setTapped] = useState<number | null>(null);
@@ -117,6 +119,17 @@ export const BlitzMission: React.FC<{
               <strong><span aria-hidden="true">{next.icon}</span> {next.text}</strong>
             </button>
           )}
+          <button
+            type="button"
+            className="rm-mission-future"
+            onClick={(e) => {
+              onClose();
+              onFuture(e);
+            }}
+          >
+            <img src="/bttf-emblem-metal.webp" alt="" width={34} height={34} />
+            {tr('Off into the future', 'Ab in die Zukunft')}
+          </button>
           <button type="button" className="rm-mission-room" onClick={onClose}>{tr('Look around the room', 'Im Zimmer umsehen')}</button>
         </div>
       )}

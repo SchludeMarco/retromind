@@ -24,7 +24,7 @@ import { StubeTv } from '../components/StubeTv';
 import { StubeHub, StubeAction, openStubeArea, closeStubeArea, type StubeArea, type StubePanel } from '../components/StubeHub';
 import { openGaming } from '../lib/gamingLink';
 import { gas } from '../lib/speedo';
-import { openTimetravel, timetravelOpened, type TimetravelArea } from '../lib/timetravelLink';
+import { openTimetravel, timetravelLinkProps, timetravelOpened, type TimetravelArea } from '../lib/timetravelLink';
 import { openMusicDock } from '../components/MusicDock';
 import { FavoriteSongsList } from '../components/FavoriteSongs';
 
@@ -403,6 +403,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
     // waits inside the things in the room (components/StubeHub.tsx).
     const future: { area: TimetravelArea; icon: string; title: string; text: string }[] = [
       { area: 'sprung', icon: '⚡', title: tr('Time jump', 'Zeitsprung'), text: tr('Straight into the future, with sound and light.', 'Direkt in die Zukunft, mit Licht und Ton.') },
+      { area: 'labor', icon: '🧪', title: tr('Think lab', 'Denklabor'), text: tr('Think a “What if …” through, or turn the dials of big theories.', 'Denk ein „Was wäre, wenn …“ zu Ende oder dreh an den Reglern großer Theorien.') },
       { area: 'fest', icon: '📰', title: tr('What is happening now', 'Was gerade passiert'), text: tr('What has just arrived and what is certain.', 'Was gerade gekommen ist und was schon feststeht.') },
       { area: 'vermutung', icon: '🔮', title: tr('Guesses and what ifs', 'Vermutungen und Was-wäre-wenn'), text: tr('What could come next.', 'Was als Nächstes kommen könnte.') },
       { area: 'kapsel', icon: '⏳', title: tr('Time capsule', 'Zeitkapsel'), text: tr('A message for later.', 'Eine Nachricht für später.') },
@@ -547,6 +548,16 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
     return (
       <div className="max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
         <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} music={!!props.musicPlaying} jump={props.jump} />
+        {/* Straight into the think lab of Back to the Future (Marco, 2026-12-25). */}
+        <a {...timetravelLinkProps('labor')} className="rm-za-teaser no-underline">
+          <img src="/bttf-emblem-metal.webp" alt="" width={48} height={48} className="rm-za-teaser-icon" />
+          <span className="rm-za-teaser-text">
+            <span className="rm-za-teaser-kicker">Back to the Future</span>
+            <strong>{tr('Think lab: what if …?', 'Denklabor: Was wäre, wenn …?')}</strong>
+            <span className="rm-za-teaser-note">{tr('Think your own question about the future through.', 'Denk deine eigene Frage an die Zukunft zu Ende.')}</span>
+          </span>
+          <span className="rm-za-teaser-go" aria-hidden="true">›</span>
+        </a>
         <React.Suspense fallback={null}>
           <AlbumNextStep
             profile={profile}

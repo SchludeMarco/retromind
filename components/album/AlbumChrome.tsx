@@ -81,11 +81,16 @@ export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => v
           type="button"
           onClick={() => onTab(t.id)}
           aria-current={active === t.id ? 'page' : undefined}
-          className={`rm-album-tab ${active === t.id ? 'is-active' : ''}`}
+          className={`rm-album-tab ${active === t.id ? 'is-active' : ''}${t.id === 'timetravel' ? ' is-future' : ''}`}
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {ICONS[t.id]}
-          </svg>
+          {t.id === 'timetravel' ? (
+            // Its own glowing emblem, raised out of the bar (Marco, 2026-12-25: easier to get to).
+            <img src="/bttf-emblem-metal.webp" alt="" width={46} height={46} />
+          ) : (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {ICONS[t.id]}
+            </svg>
+          )}
           {t.label}
           {t.id === 'today' && todayLeft > 0 && (
             <span className="rm-album-tab-count" aria-label={tr(`${todayLeft} open`, `${todayLeft} offen`)}>
@@ -102,11 +107,12 @@ export const AlbumTabBar: React.FC<{ active: AlbumTab; onTab: (t: AlbumTab) => v
 /** The area "Timetravel" (Marco, 2026-12-11), since 2026-12-16 the doorway
  *  to Back to the Future (before: RetroMind Horizon), its own app like Gaming.
  *  It opens over this page with the time jump (TimetravelPortal), so the music
- *  keeps playing; the four rows jump straight into its areas. */
+ *  keeps playing; the rows jump straight into its areas. */
 export const AlbumTimetravel: React.FC = () => {
   const link = (area?: TimetravelArea) => timetravelLinkProps(area);
   const rows: { area: TimetravelArea; tint: string; icon: React.ReactNode; label: string; note: string }[] = [
     { area: 'sprung', tint: '#f7d9c4', icon: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />, label: tr('Time jump', 'Zeitsprung'), note: tr('+1 to +50 years: what waits there?', '+1 bis +50 Jahre: was wartet dort?') },
+    { area: 'labor', tint: '#dcd3fa', icon: <path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9" />, label: tr('Think lab', 'Denklabor'), note: tr('think a “What if …” through', 'ein „Was wäre, wenn …“ zu Ende denken') },
     { area: 'fest', tint: '#cdeee8', icon: <path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" />, label: tr('Already set', 'Steht fest'), note: tr('confirmed dates and clear trends', 'feste Termine und klare Trends') },
     { area: 'vermutung', tint: '#f5d3e6', icon: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" />, label: tr('Guesses & what if', 'Vermutungen & Was wäre wenn'), note: tr('believe it or never?', 'glaubst du dran oder niemals?') },
     { area: 'kapsel', tint: '#e5dcf5', icon: <path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3" />, label: tr('Time capsule', 'Zeitkapsel'), note: tr('your own predictions', 'deine eigenen Prognosen') },

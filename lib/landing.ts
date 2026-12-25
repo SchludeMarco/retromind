@@ -24,7 +24,9 @@ import { dayKey } from './dailyQuestion';
 //   drop    it was turned up
 //   mission three quick questions to tap (components/BlitzMission.tsx), however the
 //           call ended: nobody stands in the room looking for something to do
-//   open    the room is its card again; only the speedometer calls the button back there
+//   open    the room is its card again; there the small NOS button always hangs
+//           (Marco, 2026-12-25: "nicht mehr so brutal, aber trotzdem immer
+//           aktivierbar"), and this stage lasts while it is held or burns
 //
 // Drawn by components/StubeHub.tsx and components/LandingCall.tsx.
 
@@ -52,14 +54,14 @@ const STRIKE_MS = BEAT_S * 1000;
 /** From the last light to the call. */
 const CALL_AFTER_MS = 900;
 /** The room fills the screen this long if nobody touches anything. */
-const CALL_MS = 8000;
+const CALL_MS = 5000;
 /** How long stage 2 burns. */
-export const BURN_MS = 4600;
-/** … and in its card the call waits this much longer. */
-const WAIT_MS = 40_000;
+export const BURN_MS = 3000;
+/** In its card: let go too early, and the needle falls back this long. */
+const BACK_MS = 1400;
 
 let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, burning: false, film: null, quick: false };
-const PARTY_MS = 11_000;
+const PARTY_MS = 7000;
 let partyTimer: number | undefined;
 let dropping = false;
 const listeners = new Set<() => void>();
@@ -198,7 +200,7 @@ export function startMission() {
 export function holdCall(on: boolean) {
   if (!state.calling || dropping) return;
   clearTimers();
-  if (!on) later(state.stage === 'call' ? settle : endLanding, state.stage === 'call' ? CALL_MS : WAIT_MS);
+  if (!on) later(state.stage === 'call' ? settle : endLanding, state.stage === 'call' ? CALL_MS : BACK_MS);
 }
 
 /** Turned up all the way. */
@@ -216,7 +218,7 @@ function drop() {
   clearTimers();
   dropping = false;
   gas('nos');
-  vibrate([90, 30, 90, 30, 500]);
+  vibrate([40, 30, 120]);
   ignite(BURN_MS / 1000);
   const full = state.stage === 'call';
   set({ stage: full ? 'drop' : 'open', calling: false, party: true, burning: true });
@@ -224,16 +226,21 @@ function drop() {
   window.clearTimeout(partyTimer);
   partyTimer = window.setTimeout(() => set({ party: false }), PARTY_MS);
   // The chorus plays on for a while, unless the visitor's own music takes over before (App.tsx).
-  if (beatRuns()) fadeBeat(3, 15);
+  if (beatRuns()) fadeBeat(3, 9);
   later(full ? settle : endLanding, BURN_MS);
 }
 
-/** Called back by the speedometer (components/Speedometer.tsx), in the card. */
+/** The small button in the card is pressed. */
 export function callAgain() {
   if (!rooms || state.calling || state.burning || landingFull(state.stage)) return;
   clearTimers();
   set({ stage: 'open', lit: LIGHTS, calling: true, film: null });
-  later(endLanding, WAIT_MS);
+}
+
+/** Straight away, without holding: the speedometer's task. */
+export function fireNos() {
+  callAgain();
+  dropLanding();
 }
 
 /** The X: put away, back to the room as it always is. */

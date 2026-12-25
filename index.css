@@ -4525,6 +4525,11 @@ body:has(:is(input:not([type='checkbox']):not([type='radio']):not([type='range']
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
+.rm-album-tab.is-future { justify-content: flex-end; padding-bottom: 7px; }
+.rm-album-tab.is-future img {
+  width: 46px; height: 46px; margin-top: -22px; border-radius: 50%; background: #12081f;
+  box-shadow: 0 0 0 2px #ff3ea5, 0 0 14px 2px rgb(255 62 165 / 0.6);
+}
 .rm-album-tab.is-active {
   background: #f7e3b5;
   color: #2b211a;
@@ -4796,6 +4801,7 @@ html[data-album] .rm-album-tab-count { box-shadow: 0 0 0 2px #3d2215; }
   .rm-bottom-music.is-above-tabs { bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
 .rm-album-tab-dot { position: absolute; top: 8px; right: calc(50% - 18px); width: 9px; height: 9px; border-radius: 50%; background: #0e7c6b; box-shadow: 0 0 0 2px #fffaf0; }
+.is-future .rm-album-tab-dot { top: -10px; right: calc(50% - 26px); }
 .rm-album-tt-card { display: flex; flex-direction: column; gap: 14px; padding: 1.25rem; border-radius: 1.25rem; background: linear-gradient(180deg, #120b22, #2a0b24); border: 1px solid #2e2150; color: #f2f0ea; text-decoration: none; }
 .rm-album-tt-card:hover { border-color: #ff3ea5; color: #f2f0ea; }
 .rm-album-tt-line { position: relative; display: block; height: 20px; }

@@ -19,8 +19,8 @@ import { getTheme } from './theme';
 export const TIMETRAVEL_URL = 'https://retromind-back-to-the-future.vercel.app/';
 export const TIMETRAVEL_ORIGIN = new URL(TIMETRAVEL_URL).origin;
 
-/** The app's areas: time jump, confirmed, guesses & what if, time capsule. */
-export type TimetravelArea = 'sprung' | 'fest' | 'vermutung' | 'kapsel';
+/** The app's areas: time jump, think lab, confirmed, guesses & what if, time capsule. */
+export type TimetravelArea = 'sprung' | 'labor' | 'fest' | 'vermutung' | 'kapsel';
 
 /** The door for a new tab (fallback, middle click). */
 export function timetravelHref(area?: TimetravelArea): string {
