@@ -1,0 +1,57 @@
+/* "What are you into right now?" (components/TopicCheck.tsx, TopicTeaser.tsx), in the frame of
+   the lightning mission. --tc is the colour of the topic; only opacity and transform move. */
+.rm-topic { overscroll-behavior: contain; border-color: var(--tc); background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 20%, #140d2e), #0b0719); box-shadow: 0 14px 40px rgb(0 0 0 / 0.65), 0 0 38px color-mix(in srgb, var(--tc) 60%, transparent); }
+.rm-topic .rm-mission-kicker { min-width: 0; color: color-mix(in srgb, var(--tc) 65%, #fff); }
+.rm-topic :is(h2, strong) { font-family: 'Epilogue', system-ui, sans-serif !important; }
+.rm-topic .rm-mission-head { gap: 8px; }
+.rm-topic > .rm-mission-lamps { margin: 4px 0 10px; }
+.rm-topic-hot {
+  flex: none; min-height: 46px; max-width: 62%; padding: 6px 13px; border: 2px solid #fff; border-radius: 23px;
+  background: color-mix(in srgb, var(--tc) 48%, #120a2a); font: 800 15px/1.15 'Plus Jakarta Sans', system-ui, sans-serif; color: #fff !important;
+  box-shadow: 0 0 18px var(--tc); animation: rm-topic-hot 1.6s ease-in-out infinite;
+}
+@keyframes rm-topic-hot { 50% { transform: scale(1.05); } }
+.rm-topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.rm-topic-tile {
+  position: relative; display: grid; place-content: center; justify-items: center; gap: 5px; min-height: 88px; padding: 8px 3px; border: 2px solid var(--tc); border-radius: 18px;
+  background: radial-gradient(110% 90% at 50% 0%, color-mix(in srgb, var(--tc) 48%, #150d30), #150d30 80%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tc) 45%, transparent);
+  animation: rm-topic-in 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) calc(var(--i) * 45ms) backwards; transition: transform 0.12s ease;
+}
+@keyframes rm-topic-in { from { transform: scale(0.4); opacity: 0; } }
+.rm-topic-tile:active { transform: scale(0.93); }
+.rm-topic-tile i { font: normal 32px/1 system-ui, sans-serif; animation: rm-topic-bob 2.6s ease-in-out calc(var(--i) * -310ms) infinite; }
+@keyframes rm-topic-bob { 50% { transform: translateY(-4px) rotate(4deg); } }
+.rm-topic-tile strong { max-width: 100%; font-weight: 800; font-size: clamp(13px, 3.8vw, 16px); line-height: 1.15; color: #fff; hyphens: auto; overflow-wrap: anywhere; }
+.rm-topic-tile.is-last { border-color: #fff; box-shadow: 0 0 22px var(--tc); }
+.rm-topic-tile small { position: absolute; top: -8px; right: -3px; padding: 3px 8px; border-radius: 10px; background: #fff; color: #150d30; font: 800 12px/1.1 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+.rm-topic .rm-mission-option { border-color: color-mix(in srgb, var(--tc) 55%, #3a2f63); background: #231a45; }
+.rm-topic .rm-mission-option > :first-child { width: 32px; font: 900 21px/1 'Epilogue', system-ui, sans-serif; text-align: center; color: color-mix(in srgb, var(--tc) 60%, #fff); }
+.rm-topic .rm-mission-option.is-right { border-color: #39ff88; background: #0d5a31; }
+.rm-topic .rm-mission-option.is-wrong { border-color: #ff4b3e; background: #6e1a12; }
+.rm-topic .rm-mission-option:is(.is-right, .is-wrong) > :first-child { color: #fff; }
+.rm-topic-fact { margin: 2px 0; font: 600 16px/1.45 'Plus Jakarta Sans', system-ui, sans-serif; color: #e9e2ff; animation: rm-mission-card 0.3s ease-out backwards; }
+.rm-topic-fact b { color: #fff; }
+.rm-topic-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.rm-topic-chips button { flex: 1 1 auto; min-height: 50px; padding: 6px 15px; border: 2px solid color-mix(in srgb, var(--tc) 55%, #3a2f63); border-radius: 25px; background: #231a45; font: 700 16px/1.25 'Plus Jakarta Sans', system-ui, sans-serif; transition: transform 0.12s ease; }
+.rm-topic-chips button:active { transform: scale(0.95); }
+.rm-topic-chips button[aria-pressed='true'] { border-color: #39ff88; background: #0d5a31; }
+.rm-topic-go { width: 100%; min-height: 56px; margin-top: 4px; border: 2px solid #fff; border-radius: 18px; background: color-mix(in srgb, var(--tc) 48%, #120a2a); font: 900 18px/1.2 'Epilogue', system-ui, sans-serif; }
+.rm-topic-go:active { transform: scale(0.98); }
+.rm-topic .rm-mission-card.is-end p { color: #e9e2ff; }
+.rm-topic .rm-mission-next { background: color-mix(in srgb, var(--tc) 48%, #120a2a); border-color: #fff; }
+.rm-topic-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.rm-topic-doors button { min-height: 54px; padding: 6px 8px; border: 2px solid color-mix(in srgb, var(--tc) 60%, #3a2f63); border-radius: 16px; background: #1c1240; font: 800 15px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; }
+.rm-topic-doors button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Under the room. */
+.rm-topic-teaser { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border: 2px solid var(--tc); border-radius: 20px; color: #fff; background: linear-gradient(100deg, color-mix(in srgb, var(--tc) 30%, #150d30), #150d30 75%); box-shadow: 0 0 22px color-mix(in srgb, var(--tc) 40%, transparent); }
+.rm-topic-teaser button { cursor: pointer; color: #fff; -webkit-tap-highlight-color: transparent; }
+.rm-topic-teaser button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.rm-topic-teaser-main { flex: 1; min-width: 0; min-height: 60px; display: flex; align-items: center; gap: 13px; border: 0; background: none; text-align: left; }
+.rm-topic-teaser-main i { --i: 0; flex: none; font: normal 34px/1 system-ui, sans-serif; animation: rm-topic-bob 2.6s ease-in-out infinite; }
+.rm-topic-teaser-main small { display: block; font: 700 14px/1.3 'Plus Jakarta Sans', system-ui, sans-serif; color: color-mix(in srgb, var(--tc) 55%, #fff); }
+.rm-topic-teaser-main strong { display: block; font: 900 18px/1.2 'Epilogue', system-ui, sans-serif !important; }
+.rm-topic-teaser-swap { flex: none; min-height: 48px; padding: 0 13px; border: 2px solid color-mix(in srgb, var(--tc) 60%, #3a2f63); border-radius: 24px; background: #150d30; font: 800 14px/1 'Plus Jakarta Sans', system-ui, sans-serif; }
+@media (prefers-reduced-motion: reduce) { .rm-topic-hot, .rm-topic-tile, .rm-topic-tile i, .rm-topic-fact, .rm-topic-teaser-main i { animation: none !important; transition: none; } }

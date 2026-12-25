@@ -66,7 +66,13 @@ function build(text: string, options: MissionOption[], isRight: (o: MissionOptio
   return { text, options: mixed, right: mixed.findIndex(isRight) };
 }
 
-export function missionQuestions(destination: number, today = new Date().getFullYear()): MissionQuestion[] {
+type Kind = 'moment' | 'hit' | 'games';
+/** Three questions of a mission. */
+export const missionQuestions = (destination: number): MissionQuestion[] => make(destination);
+/** One of a kind, for a topic (lib/topics.ts). */
+export const missionQuestion = (kind: Kind, destination: number): MissionQuestion | null => make(destination, kind)[0] ?? null;
+
+function make(destination: number, only?: Kind, today = new Date().getFullYear()): MissionQuestion[] {
   const last = today - 1;
   const year = Math.min(last, Math.max(FROM, destination));
   const asked = readAsked();
@@ -115,14 +121,14 @@ export function missionQuestions(destination: number, today = new Date().getFull
   const games = (): MissionQuestion | null => {
     const picked: MissionOption[] = [];
     const all = playedForQuiz();
-    if (all.length < 5 || Math.random() < 0.3) return null;
+    if (all.length < 5 || (!only && Math.random() < 0.3)) return null;
     for (const g of shuffle(all)) if (picked.length < 3 && picked.every((p) => p.year !== g.year)) picked.push(g);
     if (picked.length < 3) return null;
     const earliest = Math.min(...picked.map((p) => p.year));
     return build(tr('Which series started first?', 'Was kam zuerst raus?'), picked, (o) => o.year === earliest);
   };
 
-  const list = [moment(), hit(), games() ?? first()].filter((q): q is MissionQuestion => !!q);
+  const list = (only ? [{ moment, hit, games }[only]()] : [moment(), hit(), games() ?? first()]).filter((q): q is MissionQuestion => !!q);
   try {
     localStorage.setItem(KEY, JSON.stringify([...used, ...asked].slice(0, KEEP)));
   } catch {

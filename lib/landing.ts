@@ -7,6 +7,7 @@ import { getStubeRoom } from './stubeRoom';
 import { vibrate } from './haptics';
 import { gas } from './speedo';
 import { dayKey } from './dailyQuestion';
+import type { TopicId } from './topics';
 
 // The landing (Marco, 2026-12-24: "direkt nachdem man die Zeitreise gemacht
 // hat flacht der raketenmäßige Start sehr abrupt ab … Die Power vom Anfang
@@ -19,14 +20,18 @@ import { dayKey } from './dailyQuestion';
 //
 //   dark    under the arrival show, set up unseen
 //   lights  strikes 1 … 5 (LIGHTS)
-//   mission three quick questions to tap (components/BlitzMission.tsx): nobody
-//           stands in the room looking for something to do
+//   mission at a start "What are you into right now?" and the questions of that
+//           topic (components/TopicCheck.tsx), else three quick questions
+//           (components/BlitzMission.tsx): nobody stands in the room looking
+//           for something to do
 //   open    the room is its card again; there the small NOS button always hangs
 //           (Marco, 2026-12-25: "nicht mehr so brutal, aber trotzdem immer
 //           aktivierbar"), and this stage lasts while it is held or burns
 //
 // Drawn by components/StubeHub.tsx and components/LandingCall.tsx.
 
+/** What the stage "mission" asks: the topics, one topic right away, or the lightning mission. */
+export type LandingAsk = 'mission' | 'topics' | TopicId;
 export type LandingStage = 'off' | 'dark' | 'lights' | 'mission' | 'open';
 export interface Landing {
   stage: LandingStage;
@@ -42,6 +47,7 @@ export interface Landing {
   film: HTMLVideoElement | null;
   /** Not the first start today: everything twice as fast. */
   quick: boolean;
+  ask: LandingAsk;
 }
 
 export const LIGHTS = 5;
@@ -55,7 +61,7 @@ export const BURN_MS = 3000;
 /** Let go too early, and the needle falls back this long. */
 const BACK_MS = 1400;
 
-let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, burning: false, film: null, quick: false };
+let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, burning: false, film: null, quick: false, ask: 'mission' };
 const PARTY_MS = 7000;
 let partyTimer: number | undefined;
 let dropping = false;
@@ -117,8 +123,8 @@ export function startedToday(): boolean {
   }
 }
 
-/** Behind the arrival show: the room takes the whole screen, still dark. */
-export function prepareLanding(quick = false) {
+/** Behind the arrival show: the room takes the whole screen, still dark. `start`: the app starts, no time jump. */
+export function prepareLanding(quick = false, start = false) {
   if (!rooms || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // An open area of the room is put away; anything else in front (the train
   // ride, a quiz, the settings) stays, and the room lands without a show.
@@ -129,7 +135,7 @@ export function prepareLanding(quick = false) {
   window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   // The film is upright; on a wide screen the room lights up by itself.
   const film = window.innerWidth / window.innerHeight < 0.72 ? readyFilm('landing', getStubeRoom()) : null;
-  set({ stage: 'dark', lit: 0, calling: false, film, quick });
+  set({ stage: 'dark', lit: 0, calling: false, film, quick, ask: start ? 'topics' : 'mission' });
   // Should the show never come to its end, nobody stays in the dark.
   later(startLights, 9000);
 }
@@ -165,7 +171,7 @@ export function startLights() {
 
 function landed() {
   fadeBeat(4);
-  startMission();
+  startAsking(state.ask);
 }
 
 /** A tap while the lights go on: all of them at once. */
@@ -176,11 +182,14 @@ export function skipLights() {
 }
 
 /** Three quick questions, the room still filling the screen. Also from the speedometer. */
-export function startMission() {
+export const startMission = () => startAsking('mission');
+/** The topics, or straight on with one of them. */
+export const startTopics = (topic?: TopicId) => startAsking(topic ?? 'topics');
+function startAsking(ask: LandingAsk) {
   if (!rooms || state.burning) return;
   clearTimers();
   if (!landingFull(state.stage)) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  set({ stage: 'mission', lit: LIGHTS, calling: false, film: null });
+  set({ stage: 'mission', lit: LIGHTS, calling: false, film: null, ask });
 }
 
 /** The button is held, or let go too early. */

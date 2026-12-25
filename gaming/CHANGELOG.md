@@ -8,6 +8,19 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Was interessiert dich gerade am meisten?** (2026-12-25, PR #535):
+  Bei jedem Start fragt RetroMind gleich nach der Ankunft, worauf du Lust hast:
+  Gaming, Musik, Film & TV, Autos, Sport, Essen, Spielzeug, Mode, Technik,
+  Freunde, Welt oder Zukunft. Ein Tipp, und es kommen drei Fragen genau dazu,
+  eine über dich und zwei zum Raten. Oben rechts bringt dich ein leuchtender
+  Knopf direkt dorthin, wo das Thema zu Hause ist, bei Gaming in RetroMind
+  Gaming. Unter dem Zimmer steht dein Thema auch, mit neuen Fragen und zum
+  Wechseln. Die tägliche Gaming-Frage steckt jetzt im Thema Gaming.
+
+- **Sieben neue Programme im Fernseher** (2026-12-25, PR #535):
+  Autos, Sport, Gaming, Spielzeug, Naschen, Mode und Technik, immer aus dem
+  Jahr, in das du gereist bist.
+
 - **Deine Gaming-Jugend: Was hast du früher gezockt?** (2026-12-25, PR #531):
   Einmal am Tag fragt RetroMind gleich nach der Ankunft nach den Spielen deiner
   Jugend. Sechs Cover zum Antippen, eine kleine Frage dazu, dann geht es zur

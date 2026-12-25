@@ -1,5 +1,4 @@
 import { useSyncExternalStore } from 'react';
-import { dayKey } from './dailyQuestion';
 import { sharedAudioContext } from './clockSounds';
 import { isMuted } from './mute';
 import { tr } from './i18n';
@@ -8,7 +7,7 @@ import { YOUTH_GAMES, isMore, type Genre, type Say, type YouthGame } from './you
 // "Your gaming youth" (Marco, 2026-12-25: "das Thema Gaming … sollte viel näher
 // beleuchtet werden und auch abgefragt, zum Beispiel beim Programmstart …
 // ein größeres Element sogar"). What someone played back then, asked bit by
-// bit: six covers from their own years a day (components/GameCheck.tsx), then
+// bit: six covers from their own years at a time (components/TopicCheck.tsx), then
 // little questions about the ones they tapped. The answers fill the shelf in
 // the area "games" of the Stube (components/GameYouth.tsx). Tuned to Marco's
 // own youth for now; whoever's youth lies outside the catalog doesn't see it.
@@ -39,8 +38,6 @@ interface State {
 }
 
 const KEY = 'retromind.gameYouth';
-/** Per device: the question comes once a day at the start. */
-const DAY_KEY = 'retromind.visit.gameCheck';
 /** Fewer than this, and it was not their time. */
 const ENOUGH = 12;
 export const PER_ROUND = 6;
@@ -235,22 +232,6 @@ export function nextQuestion(birthYear: number | null, prefer: string[] = [], s 
 }
 
 export const anythingToAsk = (birthYear: number | null, s = state) => openCovers(birthYear, s).length > 0 || !!nextQuestion(birthYear, [], s);
-
-/** Once a day after the landing. */
-export function checkDue(birthYear: number | null): boolean {
-  try {
-    return localStorage.getItem(DAY_KEY) !== dayKey() && anythingToAsk(birthYear);
-  } catch {
-    return false;
-  }
-}
-export function checkShown() {
-  try {
-    localStorage.setItem(DAY_KEY, dayKey());
-  } catch {
-    /* then it comes again */
-  }
-}
 
 // --- the shelf ---------------------------------------------------------------------
 

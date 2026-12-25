@@ -31,6 +31,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Was interessiert dich gerade am meisten?': {
+    title: 'What are you into right now?',
+    text: 'At every start, right after you arrive, RetroMind asks what you feel like: gaming, music, film & TV, cars, sports, food, toys, fashion, tech, friends, the world or the future. One tap, and three questions about just that follow, one about you and two to guess. A glowing button at the top right takes you straight to where the topic lives; for gaming that is RetroMind Gaming. Your topic also sits under the room, with new questions and a way to change it. The daily gaming question is now part of the gaming topic.',
+  },
+  'Sieben neue Programme im Fernseher': {
+    title: 'Seven new channels on the TV',
+    text: 'Cars, sports, gaming, toys, snacks, fashion and tech, always from the year you travelled to.',
+  },
   'Dein Zimmer ist jetzt ein Raum aus einem Guss': {
     title: 'Your room is now all of a piece',
     text: 'The wooden post in the middle of the room is gone. Wall, floor and blanket run through as you swipe, and the light of the desk lamp reaches over to the other side. In the 2000s teen room the sweater and jeans lie there only once now. This goes for all five wide rooms, at any time of day, and for the landing too.',

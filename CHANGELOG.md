@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Was interessiert dich gerade am meisten?** (2026-12-25, PR #535):
+  Bei jedem Start fragt RetroMind gleich nach der Ankunft, worauf du Lust hast:
+  Gaming, Musik, Film & TV, Autos, Sport, Essen, Spielzeug, Mode, Technik,
+  Freunde, Welt oder Zukunft. Ein Tipp, und es kommen drei Fragen genau dazu,
+  eine über dich und zwei zum Raten. Oben rechts bringt dich ein leuchtender
+  Knopf direkt dorthin, wo das Thema zu Hause ist, bei Gaming in RetroMind
+  Gaming. Unter dem Zimmer steht dein Thema auch, mit neuen Fragen und zum
+  Wechseln. Die tägliche Gaming-Frage steckt jetzt im Thema Gaming.
+
+- **Sieben neue Programme im Fernseher** (2026-12-25, PR #535):
+  Autos, Sport, Gaming, Spielzeug, Naschen, Mode und Technik, immer aus dem
+  Jahr, in das du gereist bist.
+
 - **Dein Zimmer ist jetzt ein Raum aus einem Guss** (2026-12-25, PR #534):
   Der Holzbalken mitten im Zimmer ist weg. Wand, Boden und Bettdecke laufen
   beim Wischen durch, und das Licht der Schreibtischlampe reicht bis auf die

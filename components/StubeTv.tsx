@@ -23,7 +23,20 @@ const CHANNELS: Channel[] = [
   { id: 'shows', label: tr('Series', 'Serien'), query: (_, d) => tr(`${d}s TV series intros`, `${d}er Serien Intro`) },
   { id: 'kids', label: tr('Kids’ TV', 'Kinderfernsehen'), query: (_, d) => tr(`${d}s cartoon intros`, `${d}er Kinderserien Zeichentrick Intro`) },
   { id: 'cinema', label: tr('Cinema', 'Kino'), query: (y) => tr(`${y} movie trailer`, `Kinotrailer ${y} deutsch`) },
+  // For the topics (lib/topics.ts), which switch the TV on right there.
+  { id: 'cars', label: tr('Cars', 'Autos'), query: (y) => tr(`${y} new cars commercial`, `Autowerbung ${y}`) },
+  { id: 'sport', label: tr('Sports', 'Sport'), query: (y) => tr(`${y} sports highlights of the year`, `Sport Höhepunkte ${y}`) },
+  { id: 'games', label: 'Gaming', query: (y) => tr(`${y} video games trailer`, `Videospiele ${y} Trailer`) },
+  { id: 'toys', label: tr('Toys', 'Spielzeug'), query: (y) => tr(`${y} toy commercials`, `Spielzeug Werbung ${y}`) },
+  { id: 'food', label: tr('Snacks', 'Naschen'), query: (y) => tr(`${y} candy and snack commercials`, `Süßigkeiten Werbung ${y}`) },
+  { id: 'fashion', label: tr('Fashion', 'Mode'), query: (_, d) => tr(`${d}s fashion trends`, `Mode der ${d}er`) },
+  { id: 'tech', label: tr('Tech', 'Technik'), query: (y) => tr(`${y} computer and phone commercials`, `Computer Handy Werbung ${y}`) },
 ];
+let tuned: string | null = null;
+/** The next time the TV is opened it runs on this channel. */
+export const tuneTv = (channel: string) => {
+  tuned = channel;
+};
 
 /** 1996 → "90", 2004 → "2000": the way people say it. */
 const decadeName = (year: number) => {
@@ -96,7 +109,10 @@ export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void 
 
 export const StubeTv: React.FC<{ year: number }> = ({ year }) => {
   const allowed = useConsent('youtube') === true;
-  const [channel, setChannel] = useState<Channel | null>(null);
+  const [channel, setChannel] = useState<Channel | null>(() => CHANNELS.find((c) => c.id === tuned) ?? null);
+  useEffect(() => {
+    tuned = null;
+  }, []);
   const [videos, setVideos] = useState<Video[] | null>(null);
   const [n, setN] = useState(0);
   const [big, setBig] = useState(false);

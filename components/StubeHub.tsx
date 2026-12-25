@@ -17,14 +17,18 @@ import { FilmLayer } from './FilmLayer';
 import { Afterburner } from './Afterburner';
 import { LandingCall } from './LandingCall';
 import { BlitzMission } from './BlitzMission';
-import { GameCheck } from './GameCheck';
-import { anythingToAsk, checkDue, hasGameYouth, useGameYouth } from '../lib/gameYouth';
+import { TopicCheck } from './TopicCheck';
+import { tuneTv } from './StubeTv';
+import { useTopic, type Place } from '../lib/topics';
+import type { Sparte } from '../phases/ExplorationPhase';
+import type { CapturedMemory } from '../types';
+import { anythingToAsk, hasGameYouth, useGameYouth } from '../lib/gameYouth';
 import { Speedometer, type SpeedTask } from './Speedometer';
 import { useBackStep } from '../lib/backStep';
 import { YearPicker, type JumpProps } from './YearPicker';
 import { gas, useSpeedo, type GasId } from '../lib/speedo';
 import { loadThingFilms, playThingFilm, warmThingFilm } from '../lib/thingFilms';
-import { BURN_MS, endLanding, fireNos, landingFull, roomMounted, skipLights, startMission, useLanding } from '../lib/landing';
+import { BURN_MS, endLanding, fireNos, landingFull, roomMounted, skipLights, startMission, startTopics, useLanding } from '../lib/landing';
 import './stubeHub.css';
 import { useRoomCall, type Caller } from './useRoomCall';
 import './landing.css';
@@ -436,7 +440,11 @@ export const StubeHub: React.FC<{
   today?: { id: 'riddle' | 'memory' | 'poll' | 'habit'; icon: string; text: string; run: () => void }[];
   /** The next time jump (at 88 MPH): choose a year, then go. */
   jump?: JumpProps;
-}> = ({ panels, badges = {}, music = false, today = [], jump }) => {
+  memories: CapturedMemory[];
+  onSave: (memory: CapturedMemory) => void;
+  /** Into a section of Explore. */
+  onSparte: (s: Sparte) => void;
+}> = ({ panels, badges = {}, music = false, today = [], jump, memories, onSave, onSparte }) => {
   const light = useDaylight();
   const roomId = useStubeRoom();
   const birthYear = jump?.birthYear ?? null;
@@ -660,12 +668,6 @@ export const StubeHub: React.FC<{
   };
   const burnLevel = useRef(0);
 
-  // Once a day the games of one's youth come first, then the lightning mission.
-  const [checking, setChecking] = useState(false);
-  useLayoutEffect(() => {
-    setChecking(landing.stage === 'mission' && checkDue(birthYear));
-  }, [landing.stage, birthYear]);
-
   // The speedometer (lib/speedo.ts): the one next thing to do. First what one
   // does, then what one has a look at; the last one that gave gas sends the sparks.
   const round = useSpeedo();
@@ -691,7 +693,18 @@ export const StubeHub: React.FC<{
     look(id);
     p.go(e);
   };
+  // The topic one is into right now (lib/topics.ts) and the doors it leads to.
+  const topic = useTopic();
+  const visit = (p: Place, e: React.MouseEvent<HTMLElement>) => {
+    endLanding();
+    if ('sparte' in p) return onSparte(p.sparte);
+    if (p.channel) tuneTv(p.channel);
+    go(p.area)(e);
+  };
   const tasks: (SpeedTask & { id: GasId; at: StubeArea })[] = [
+    topic
+      ? { id: 'topic', at: 'calendar', icon: topic.icon, text: tr(`3 questions: ${topic.name}`, `3 Fragen: ${topic.name}`), run: () => startTopics(topic.id) }
+      : { id: 'topic', at: 'calendar', icon: '✨', text: tr('Pick your topic', 'Such dir dein Thema aus'), run: () => startTopics() },
     { id: 'mission', at: 'calendar', icon: '🎯', text: tr('Start the lightning mission', 'Starte die Blitz-Mission'), run: startMission },
     ...today.map((t) => ({ ...t, at: 'calendar' as const })),
     ...(gamesOn && anythingToAsk(birthYear, youth) ? [{ id: 'games' as const, at: 'games' as const, icon: '🎮', text: tr('Your gaming youth', 'Deine Gaming-Jugend'), run: go('games') }] : []),
@@ -847,8 +860,20 @@ export const StubeHub: React.FC<{
         {landing.burning && <div className="rm-land-drop" aria-hidden="true" />}
         {(landing.calling || landing.burning) && <Afterburner level={burnLevel} lit={landing.burning} ms={BURN_MS} />}
         {nosOn && <LandingCall roomRef={roomRef} level={burnLevel} music={music} />}
-        {landing.stage === 'mission' && checking && <GameCheck birthYear={birthYear} onNext={() => setChecking(false)} onClose={endLanding} onShelf={() => { endLanding(); show('games'); }} />}
-        {landing.stage === 'mission' && !checking && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
+        {landing.stage === 'mission' && landing.ask !== 'mission' && (
+          <TopicCheck
+            key={landing.ask}
+            start={landing.ask === 'topics' ? null : landing.ask}
+            birthYear={birthYear}
+            year={stubeTime?.year ?? 1985}
+            memories={memories}
+            onSave={onSave}
+            onVisit={visit}
+            onMission={startMission}
+            onClose={endLanding}
+          />
+        )}
+        {landing.stage === 'mission' && landing.ask === 'mission' && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {
           if (view[side] < 0.03) return null;
