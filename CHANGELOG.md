@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Blitz-Mission gleich nach der Landung** (2026-12-25, PR #523):
+  Kaum bist du in der Stube angekommen, gibt es etwas zu tun: drei schnelle
+  Fragen zu deinem Reisejahr, jede mit einem Tipp beantwortet. Sie kommen direkt
+  nach NOS Injection, auch wenn du es wegklickst oder nicht drückst. Die Mission
+  gibt 22 MPH auf den Tacho, und danach führt ein großer Knopf direkt zur
+  nächsten Aufgabe. Mit dem X geht es sofort ins Zimmer.
+
+- **Metal Christmas statt Weihnachtslieder** (2026-12-25, PR #523):
+  Heiligabend ist vorbei: Ab dem 25. Dezember läuft im Radio
+  dieselbe Musik wie in der Spielhalle, „Metal Christmas“. Glöckchen und
+  „Ho ho ho“ schweigen dann. Ab dem 1. November kommen die normalen
+  Weihnachtslieder wieder.
+
 - **Ruhigerer Tacho** (2026-12-24, PR #522):
   Der Hinweis „Gib Gas“ und der NOS-Knopf liegen jetzt fest auf einer eigenen
   Ebene über dem Zimmer, gegen das Flackern. Die roten Kästchen

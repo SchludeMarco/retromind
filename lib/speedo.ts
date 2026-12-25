@@ -12,7 +12,7 @@ export const FULL_SPEED = 88;
 
 /** What gives gas, and how much: doing something 22, having a look 11. */
 export const GAS = {
-  nos: 22, riddle: 22, memory: 22, poll: 22, habit: 22, arcade: 22,
+  nos: 22, mission: 22, riddle: 22, memory: 22, poll: 22, habit: 22, arcade: 22,
   tv: 11, radio: 11, board: 11, shelf: 11, window: 11, train: 11, phone: 11,
 } as const;
 export type GasId = keyof typeof GAS;
