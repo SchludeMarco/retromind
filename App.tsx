@@ -175,7 +175,7 @@ const App: React.FC = () => {
   // At the start the visitor's music also waits for the landing (lib/landing.ts):
   // it comes in when the radio is turned up, or once the room is its card again.
   const landing = useLanding();
-  const landed = !landingFull(landing.stage) || landing.stage === 'drop' || landing.stage === 'mission';
+  const landed = !landingFull(landing.stage) || landing.stage === 'mission';
   const [musicFree, setMusicFree] = useState(!showSplash);
   const spotify = useSpotifyBackground(currentAudioDecade, !showSplash && musicFree, childhoodMusic ? birthYear : travelYear - 12, decadeOverXmas);
   const [travel, setTravel] = useState(0);

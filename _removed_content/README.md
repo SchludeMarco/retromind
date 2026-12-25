@@ -308,3 +308,6 @@ gebaut oder ausgeliefert.
   ersetzt durch die Farbe der Stube).
 - `AlbumMenu.tsx.txt`, `album-menu.css.txt`: das Menü hinter dem runden „M“ oben
   rechts (entfernt am 2026-12-25, die Einstellungen öffnet der Griff am Rand).
+- `LandingCall-nach-der-landung.tsx.txt`: der große NOS-Knopf mit X, der nach der
+  Landung wartete (entfernt am 2026-12-25, Marco: „Das nervt“; der kleine runde
+  Knopf im Zimmer bleibt).

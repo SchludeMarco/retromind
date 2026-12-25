@@ -2,49 +2,27 @@ import React, { useEffect, useRef, useState } from 'react';
 import { windDown, windUp } from '../lib/afterburner';
 import { tr } from '../lib/i18n';
 import { vibrate } from '../lib/haptics';
-import { callAgain, dismissCall, dropLanding, fireNos, holdCall } from '../lib/landing';
+import { callAgain, dropLanding, fireNos, holdCall } from '../lib/landing';
 import { setBeatDrive, startBeat } from '../lib/landingBeat';
 
-// "NOS Injection" (Marco's name for it), the afterburner: the one thing to do after the landing (lib/landing.ts;
-// Marco, 2026-12-24: "Afterburner, 3 Sekunden halten … Zündung Stufe 2 …
-// ansonsten sollte ein X ganz rechts sein"). While it is held the needle
-// climbs, an engine winds up, the beat opens, the room shakes (--rm-crank) and
-// flames rise (components/Afterburner.tsx), until it lights. Let go too early
-// and it falls back. Enter and Space can be held too; a screen reader's tap,
-// which can't hold, lights it at once. The X puts it away.
-// Since 2026-12-25 it is small and gentler, and in the room's card a round one
-// (`mini`) always hangs under the ceiling, ready to be held.
-
-//
-// The first press has to count (Marco, 2026-12-24: "Ich muss da zweimal drauf
-// drücken"): a finger that already lies there when the button comes up is
-// taken, and so is one that lands just beside it.
+// "NOS Injection" (Marco's name for it), the afterburner: a small round button
+// that always hangs under the ceiling of the room's card (lib/landing.ts). While
+// it is held the needle climbs, an engine winds up, the beat opens, the room
+// shakes (--rm-crank) and flames rise (components/Afterburner.tsx), until after
+// three seconds stage 2 lights. Let go too early and it falls back. Enter and
+// Space can be held too; a screen reader's tap, which can't hold, lights it at
+// once. It no longer waits on its own after the landing (Marco, 2026-12-25).
 
 const UP_MS = 3000;
 const DOWN_MS = 1200;
 const NOTCHES = 15;
-/** How far beside the button still counts (px), and how wide the X is. */
-const BESIDE = 30;
-const X_WIDE = 56;
-
-/** The finger (or mouse button) that is down right now, wherever it went down. */
-let finger: { id: number; x: number; y: number } | null = null;
-if (typeof window !== 'undefined') {
-  const opts = { capture: true, passive: true };
-  window.addEventListener('pointerdown', (e) => e.isPrimary && e.button === 0 && (finger = { id: e.pointerId, x: e.clientX, y: e.clientY }), opts);
-  window.addEventListener('pointermove', (e) => finger?.id === e.pointerId && (finger = { id: e.pointerId, x: e.clientX, y: e.clientY }), opts);
-  for (const type of ['pointerup', 'pointercancel'] as const) window.addEventListener(type, (e) => finger?.id === e.pointerId && (finger = null), opts);
-}
-
 export const LandingCall: React.FC<{
   roomRef: React.RefObject<HTMLDivElement | null>;
   /** How far it is, 0 … 1, for the flames. */
   level: React.RefObject<number>;
   /** The visitor's own music plays: no beat of ours under it. */
   music: boolean;
-  /** The round one in the room's card. */
-  mini?: boolean;
-}> = ({ roomRef, level, music, mini = false }) => {
+}> = ({ roomRef, level, music }) => {
   const dock = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -89,7 +67,7 @@ export const LandingCall: React.FC<{
   };
   const press = () => {
     if (held.current) return;
-    if (mini) callAgain();
+    callAgain();
     held.current = pressed.current = true;
     // Felt and seen at once.
     level.current = Math.max(level.current, 0.05);
@@ -128,90 +106,41 @@ export const LandingCall: React.FC<{
   pressRef.current = press;
   const releaseRef = useRef(release);
   releaseRef.current = release;
-  // The hint of the round one goes away again.
+  // The hint goes away again.
   useEffect(() => {
-    if (!mini || !hint) return;
+    if (!hint) return;
     const t = window.setTimeout(() => setHint(false), 2500);
     return () => window.clearTimeout(t);
-  }, [mini, hint]);
+  }, [hint]);
 
   useEffect(() => {
-    // Nobody aims at the round one by accident: only itself counts.
-    if (mini) {
-      const el = button.current;
-      const keep = (e: TouchEvent) => e.preventDefault();
-      const onDown = (e: PointerEvent) => {
-        if (!e.isPrimary || e.button !== 0 || held.current) return;
-        by.current = e.pointerId;
-        pressRef.current();
-      };
-      const onUp = (e: PointerEvent) => by.current === e.pointerId && releaseRef.current();
-      el?.addEventListener('touchstart', keep, { passive: false });
-      el?.addEventListener('pointerdown', onDown);
-      window.addEventListener('pointerup', onUp, true);
-      window.addEventListener('pointercancel', onUp, true);
-      return () => {
-        el?.removeEventListener('touchstart', keep);
-        el?.removeEventListener('pointerdown', onDown);
-        window.removeEventListener('pointerup', onUp, true);
-        window.removeEventListener('pointercancel', onUp, true);
-      };
-    }
-    const near = (x: number, y: number) => {
-      const el = dock.current;
-      if (!el) return false;
-      // Its real size, also while it is still popping up.
-      const r = el.getBoundingClientRect();
-      const dx = x - (r.left + r.width / 2);
-      const dy = Math.abs(y - (r.top + r.height / 2));
-      return dx > -el.offsetWidth / 2 - BESIDE && dx < el.offsetWidth / 2 - X_WIDE && dy < el.offsetHeight / 2 + BESIDE;
-    };
-    const take = (id: number, x: number, y: number) => {
-      if (held.current || !near(x, y)) return;
-      by.current = id;
-      pressRef.current();
-    };
-    const onDown = (e: PointerEvent) => {
-      if (!e.isPrimary || e.button !== 0) return;
-      // In the card its neighbours can be tapped too: there only the button
-      // itself. While the room fills the screen nothing else counts but the X.
-      const t = e.target as HTMLElement;
-      const full = roomRef.current?.classList.contains('is-landing');
-      if (full ? t.closest?.('.rm-land-x') : !t.closest?.('.rm-land-hold') && (t.closest?.('button, a, input') || !t.closest?.('.rm-stube-room'))) return;
-      take(e.pointerId, e.clientX, e.clientY);
-    };
-    const onUp = (e: PointerEvent) => by.current === e.pointerId && releaseRef.current();
-    // The click at the end of a hold is not a tap on what lies beneath.
-    const onClick = (e: MouseEvent) => {
-      if (!pressed.current || e.detail === 0) return;
-      e.stopPropagation();
-      e.preventDefault();
-    };
-    // No long-press menu, no selecting, no scrolling that would take the finger away.
     const el = button.current;
     const keep = (e: TouchEvent) => e.preventDefault();
+    const onDown = (e: PointerEvent) => {
+      if (!e.isPrimary || e.button !== 0 || held.current) return;
+      by.current = e.pointerId;
+      pressRef.current();
+    };
+    const onUp = (e: PointerEvent) => by.current === e.pointerId && releaseRef.current();
     el?.addEventListener('touchstart', keep, { passive: false });
-    window.addEventListener('pointerdown', onDown, true);
+    el?.addEventListener('pointerdown', onDown);
     window.addEventListener('pointerup', onUp, true);
     window.addEventListener('pointercancel', onUp, true);
-    window.addEventListener('click', onClick, true);
-    if (finger) take(finger.id, finger.x, finger.y);
     return () => {
       el?.removeEventListener('touchstart', keep);
-      window.removeEventListener('pointerdown', onDown, true);
+      el?.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerup', onUp, true);
       window.removeEventListener('pointercancel', onUp, true);
-      window.removeEventListener('click', onClick, true);
     };
-  }, [mini]);
+  }, []);
 
   return (
-    <div ref={dock} className={`rm-land-call${mini ? ' is-mini' : ''}${hint ? ' is-hint' : ''}`}>
+    <div ref={dock} className={`rm-land-call is-mini${hint ? ' is-hint' : ''}`}>
       <button
         ref={button}
         type="button"
         className="rm-land-hold"
-        aria-label={mini ? tr('NOS Injection: hold for 3 seconds', 'NOS Injection: 3 Sekunden halten') : undefined}
+        aria-label={tr('NOS Injection: hold for 3 seconds', 'NOS Injection: 3 Sekunden halten')}
         onContextMenu={(e) => e.preventDefault()}
         onKeyDown={(e) => {
           if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -226,8 +155,7 @@ export const LandingCall: React.FC<{
         onBlur={() => by.current === 'key' && release()}
         onClick={() => {
           if (pressed.current) return;
-          if (mini) fireNos();
-          else dropLanding();
+          fireNos();
         }}
       >
         <svg className="rm-land-dial" viewBox="0 0 100 100" aria-hidden="true">
@@ -242,11 +170,6 @@ export const LandingCall: React.FC<{
           <small ref={line}>{idle}</small>
         </span>
       </button>
-      {!mini && <button type="button" className="rm-land-x" onClick={dismissCall} aria-label={tr('Close NOS Injection', 'NOS Injection schließen')}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-          <path d="M5 5l14 14M19 5L5 19" />
-        </svg>
-      </button>}
     </div>
   );
 };

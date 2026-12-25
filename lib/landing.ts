@@ -13,31 +13,28 @@ import { dayKey } from './dailyQuestion';
 // der App soll erhalten bleiben und den User zur Handlung bewegen"). It
 // replaces the frost that froze the room after the journey. One flies through
 // the year straight into the dark room, which fills the screen; its lights
-// strike one after another on the beat; then the afterburner waits, the one
-// thing to do. Held for three seconds, stage 2 lights: the chorus drops, jets
-// of fire shoot up and the party lights go on. An X puts it away. Then, or after a while without a touch, the room becomes its
-// card again and the rest of the page slides in.
+// strike one after another on the beat, then the lightning mission begins. The
+// NOS Injection that waited in between is gone ("Das nervt", Marco,
+// 2026-12-25); it only hangs as a small button in the room's card.
 //
 //   dark    under the arrival show, set up unseen
 //   lights  strikes 1 … 5 (LIGHTS)
-//   call    the radio calls, the room still fills the screen
-//   drop    it was turned up
-//   mission three quick questions to tap (components/BlitzMission.tsx), however the
-//           call ended: nobody stands in the room looking for something to do
+//   mission three quick questions to tap (components/BlitzMission.tsx): nobody
+//           stands in the room looking for something to do
 //   open    the room is its card again; there the small NOS button always hangs
 //           (Marco, 2026-12-25: "nicht mehr so brutal, aber trotzdem immer
 //           aktivierbar"), and this stage lasts while it is held or burns
 //
 // Drawn by components/StubeHub.tsx and components/LandingCall.tsx.
 
-export type LandingStage = 'off' | 'dark' | 'lights' | 'call' | 'drop' | 'mission' | 'open';
+export type LandingStage = 'off' | 'dark' | 'lights' | 'mission' | 'open';
 export interface Landing {
   stage: LandingStage;
   /** How many lights are on, 0 … LIGHTS. */
   lit: number;
-  /** The radio still wants to be turned up. */
+  /** The NOS button is held. */
   calling: boolean;
-  /** It was just turned up: party lights for a while. */
+  /** NOS has just lit: party lights for a while. */
   party: boolean;
   /** Stage 2 of the afterburner burns. */
   burning: boolean;
@@ -51,13 +48,11 @@ export const LIGHTS = 5;
 /** From the start of the flight through the year to the first light, at least. */
 const FIRST_LIGHT_MS = 750;
 const STRIKE_MS = BEAT_S * 1000;
-/** From the last light to the call. */
-const CALL_AFTER_MS = 900;
-/** The room fills the screen this long if nobody touches anything. */
-const CALL_MS = 5000;
+/** From the last light to the mission. */
+const MISSION_AFTER_MS = 900;
 /** How long stage 2 burns. */
 export const BURN_MS = 3000;
-/** In its card: let go too early, and the needle falls back this long. */
+/** Let go too early, and the needle falls back this long. */
 const BACK_MS = 1400;
 
 let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, burning: false, film: null, quick: false };
@@ -73,7 +68,7 @@ const clearTimers = () => {
 };
 
 /** The room fills the screen and everything else steps aside. */
-export const landingFull = (s: LandingStage) => s === 'dark' || s === 'lights' || s === 'call' || s === 'drop' || s === 'mission';
+export const landingFull = (s: LandingStage) => s === 'dark' || s === 'lights' || s === 'mission';
 
 function set(next: Partial<Landing>) {
   const was = landingFull(state.stage);
@@ -146,7 +141,7 @@ function strike(n: number) {
   vibrate(n === LIGHTS ? 60 : 18);
   const { quick } = state;
   if (n === 1) firstAt = performance.now();
-  if (n === LIGHTS) later(call, quick ? CALL_AFTER_MS / 2 : CALL_AFTER_MS);
+  if (n === LIGHTS) later(landed, quick ? MISSION_AFTER_MS / 2 : MISSION_AFTER_MS);
   // Quick: on every half beat, counted from the first light.
   else if (quick) later(() => strike(n + 1), firstAt + (n * STRIKE_MS) / 2 - performance.now());
   else later(() => strike(n + 1), msToBeat(STRIKE_MS * 0.6, STRIKE_MS));
@@ -168,10 +163,9 @@ export function startLights() {
   } else later(() => strike(1), msToBeat(FIRST_LIGHT_MS / speed, FIRST_LIGHT_MS / speed));
 }
 
-function call() {
-  clearTimers();
-  set({ stage: 'call', lit: LIGHTS, calling: true, film: null });
-  later(settle, CALL_MS);
+function landed() {
+  fadeBeat(4);
+  startMission();
 }
 
 /** A tap while the lights go on: all of them at once. */
@@ -179,13 +173,6 @@ export function skipLights() {
   if (state.stage !== 'dark' && state.stage !== 'lights') return;
   clearTimers();
   strike(LIGHTS);
-}
-
-/** The call is over, answered or not: straight on to the mission. */
-export function settle() {
-  if (state.stage !== 'call' && state.stage !== 'drop') return;
-  if (state.calling) fadeBeat(4);
-  startMission();
 }
 
 /** Three quick questions, the room still filling the screen. Also from the speedometer. */
@@ -196,11 +183,11 @@ export function startMission() {
   set({ stage: 'mission', lit: LIGHTS, calling: false, film: null });
 }
 
-/** Someone is steering the room: no more waiting for the call to time out. */
+/** The button is held, or let go too early. */
 export function holdCall(on: boolean) {
   if (!state.calling || dropping) return;
   clearTimers();
-  if (!on) later(state.stage === 'call' ? settle : endLanding, state.stage === 'call' ? CALL_MS : BACK_MS);
+  if (!on) later(endLanding, BACK_MS);
 }
 
 /** Turned up all the way. */
@@ -220,14 +207,13 @@ function drop() {
   gas('nos');
   vibrate([40, 30, 120]);
   ignite(BURN_MS / 1000);
-  const full = state.stage === 'call';
-  set({ stage: full ? 'drop' : 'open', calling: false, party: true, burning: true });
+  set({ stage: 'open', calling: false, party: true, burning: true });
   window.setTimeout(() => set({ burning: false }), BURN_MS - 50);
   window.clearTimeout(partyTimer);
   partyTimer = window.setTimeout(() => set({ party: false }), PARTY_MS);
   // The chorus plays on for a while, unless the visitor's own music takes over before (App.tsx).
   if (beatRuns()) fadeBeat(3, 9);
-  later(full ? settle : endLanding, BURN_MS);
+  later(endLanding, BURN_MS);
 }
 
 /** The small button in the card is pressed. */
@@ -241,15 +227,6 @@ export function callAgain() {
 export function fireNos() {
   callAgain();
   dropLanding();
-}
-
-/** The X: put away, back to the room as it always is. */
-export function dismissCall() {
-  if (!state.calling || dropping) return;
-  set({ calling: false });
-  fadeBeat(2);
-  if (landingFull(state.stage)) settle();
-  else endLanding();
 }
 
 export function endLanding() {

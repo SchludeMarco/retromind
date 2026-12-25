@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Start ohne NOS Injection** (2026-12-25, PR #529):
+  Nach der Ankunft wartet kein NOS-Knopf mehr auf dich. Sobald die Lichter an
+  sind, geht es direkt mit der Blitz-Mission weiter, und auch der Tacho schlägt
+  NOS erst ganz zum Schluss vor. Wer trotzdem zünden will: Der kleine runde
+  Knopf hängt weiter oben rechts im Zimmer.
+
 - **Einstellungen: am Griff rechts, in jedem Raum** (2026-12-25, PR #528):
   Auch im Zuhause sitzt jetzt der Griff am rechten Rand. Ein Tipp öffnet alle
   Einstellungen, ein roter Punkt meldet Neues. Der runde Buchstabe oben rechts

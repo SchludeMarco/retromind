@@ -48,13 +48,6 @@ html.rm-landed .rm-album-tabs { animation: rm-land-up 0.7s cubic-bezier(0.2, 1.2
 @keyframes rm-land-flash { 0% { opacity: 1; transform: scale(0.35); } 100% { opacity: 0; transform: scale(1.1); } }
 .rm-land-skip { position: absolute; inset: 0; z-index: 5; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
-/* The radio calls: rings run out from it. */
-.rm-stube-room.is-landing.is-calling .rm-stube-thing.is-radio::before,
-.rm-stube-room.is-landing.is-calling .rm-stube-thing.is-radio::after {
-  content: ''; position: absolute; inset: 0; border-radius: 22px; border: 4px solid #ffb347; pointer-events: none;
-  animation: rm-land-ring 1.5s ease-out infinite;
-}
-.rm-stube-room.is-landing.is-calling .rm-stube-thing.is-radio::after { animation-delay: 0.5s; border-color: #ff2fa0; }
 @keyframes rm-land-ring { 0% { transform: scale(0.9); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.45); opacity: 0; } }
 
 .rm-land-call {
@@ -74,13 +67,12 @@ html.rm-landed .rm-album-tabs { animation: rm-land-up 0.7s cubic-bezier(0.2, 1.2
 html.rm-nos .rm-youth { opacity: 0 !important; transition: opacity 0.2s ease; }
 /* While it is held and burns, no signs and arrows lie over the fire. */
 html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-room.is-drop :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label) { visibility: hidden; }
-.rm-land-hold, .rm-land-x { position: relative; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rm-land-hold { position: relative; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .rm-land-hold {
   display: flex; align-items: center; gap: 12px; padding: 7px 14px 7px 7px; text-align: left;
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
-.rm-land-x { display: grid; place-items: center; width: 52px; padding-right: 6px; border-left: 1px solid rgb(255 179 71 / 0.4); color: #ffcf8a; }
-:is(.rm-land-hold, .rm-land-x):focus-visible { outline: 3px solid #fff; outline-offset: -5px; border-radius: 999px; }
+.rm-land-hold:focus-visible { outline: 3px solid #fff; outline-offset: -5px; border-radius: 999px; }
 @keyframes rm-land-pop { from { transform: scale(0.8); opacity: 0; } }
 @keyframes rm-land-beat { 0% { transform: scale(1.05); } 40%, 100% { transform: scale(1); } }
 .rm-land-dial { flex: none; width: 44px; height: 44px; }
@@ -121,7 +113,7 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
 @keyframes rm-land-drop { from { opacity: 0.95; } to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .rm-land-call, .rm-stube-room.is-landing.is-calling .rm-stube-thing.is-radio::before, .rm-stube-room.is-landing.is-calling .rm-stube-thing.is-radio::after,
+  .rm-land-call,
   .rm-stube-room > .rm-stube-pan > *, .rm-land-flash, .rm-land-drop, .rm-burner-stage, html.rm-landed :is(.rm-album-head, .rm-album-tabs) { animation: none !important; }
 }
 

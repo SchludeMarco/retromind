@@ -22,7 +22,7 @@ import { useBackStep } from '../lib/backStep';
 import { YearPicker, type JumpProps } from './YearPicker';
 import { gas, useSpeedo, type GasId } from '../lib/speedo';
 import { loadThingFilms, playThingFilm, warmThingFilm } from '../lib/thingFilms';
-import { BURN_MS, endLanding, fireNos, landingFull, roomMounted, settle, skipLights, startMission, useLanding } from '../lib/landing';
+import { BURN_MS, endLanding, fireNos, landingFull, roomMounted, skipLights, startMission, useLanding } from '../lib/landing';
 import './stubeHub.css';
 import { useRoomCall, type Caller } from './useRoomCall';
 import './landing.css';
@@ -683,7 +683,6 @@ export const StubeHub: React.FC<{
     p.go(e);
   };
   const tasks: (SpeedTask & { id: GasId; at: StubeArea })[] = [
-    ...(reduced ? [] : [{ id: 'nos' as const, at: 'radio' as const, icon: '🔥', text: tr('Fire the NOS Injection', 'NOS Injection zünden'), run: fireNos }]),
     { id: 'mission', at: 'calendar', icon: '🎯', text: tr('Start the lightning mission', 'Starte die Blitz-Mission'), run: startMission },
     ...today.map((t) => ({ ...t, at: 'calendar' as const })),
     { id: 'window', at: 'window', icon: '⚡', text: tr('Look into the future', 'Schau in die Zukunft'), run: go('window') },
@@ -694,6 +693,8 @@ export const StubeHub: React.FC<{
     { id: 'radio', at: 'radio', icon: '📻', text: tr('Look at the radio', 'Schau ins Radio'), run: go('radio') },
     { id: 'train', at: 'train', icon: '🚂', text: tr('Board the train', 'Steig in den Zug'), run: go('train') },
     { id: 'phone', at: 'phone', icon: '☎️', text: tr('Pick up the phone', 'Geh ans Telefon'), run: go('phone') },
+    // Last: it should not push itself forward (Marco, 2026-12-25).
+    ...(reduced ? [] : [{ id: 'nos' as const, at: 'radio' as const, icon: '🔥', text: tr('Fire the NOS Injection', 'NOS Injection zünden'), run: fireNos }]),
   ];
   const task = tasks.find((t) => !round.done.includes(t.id) && (t.id === 'arcade' || !!room.things[t.at])) ?? null;
   // What the mission leads on to: never itself, not the button that was just there,
@@ -731,10 +732,6 @@ export const StubeHub: React.FC<{
         ref={roomRef}
         className={`rm-stube-room${covered ? ' is-covered' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
         data-lights={dark ? landing.lit : undefined}
-        // Touching the room while it calls: it is theirs now.
-        onClick={(e) => {
-          if (landing.stage === 'call' && !(e.target as HTMLElement).closest('.rm-land-call')) settle();
-        }}
       >
         <div ref={panRef} className="rm-stube-pan" style={{ aspectRatio: `${W} / ${H}` }}>
         <div className="rm-stube-scene">
@@ -846,8 +843,7 @@ export const StubeHub: React.FC<{
         {dark && <button type="button" className="rm-land-skip" onClick={skipLights} aria-label={tr('Switch all lights on', 'Alle Lichter an')} />}
         {landing.burning && <div className="rm-land-drop" aria-hidden="true" />}
         {(landing.calling || landing.burning) && <Afterburner level={burnLevel} lit={landing.burning} ms={BURN_MS} />}
-        {full && landing.calling && <LandingCall roomRef={roomRef} level={burnLevel} music={music} />}
-        {nosOn && <LandingCall mini roomRef={roomRef} level={burnLevel} music={music} />}
+        {nosOn && <LandingCall roomRef={roomRef} level={burnLevel} music={music} />}
         {landing.stage === 'mission' && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {
