@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Der Player zeigt wieder, was wirklich läuft': {
+    title: 'The player shows what really plays again',
+    text: 'Sometimes music played although the player said “Paused” and named another song. Now the beat of the landing always ends when the landing is over. After the arcade your own song comes back instead of the last one from the hall, the next fitting song follows right at the end of a song, and pause means pause even if the connection to Spotify was gone for a moment. In the Android app the bar for the position in the song now moves along too.',
+  },
   'Future ist jetzt immer einen Tipp entfernt': {
     title: 'Future is now always one tap away',
     text: 'The “Future” button glows larger out of the bar at the bottom. After the lightning mission “Off into the future” leads straight on, and below the living room a card opens the new think lab. There you ask your own “What if …”, follow the consequences step by step, or turn the dials of big theories yourself.',

@@ -39,7 +39,7 @@ import { wantFilms } from './lib/films';
 import { useBackStep } from './lib/backStep';
 import { LeaveGuard } from './components/LeaveGuard';
 import { gas, pickNextYear, speedoAt } from './lib/speedo';
-import { beatRuns, fadeBeat } from './lib/landingBeat';
+import { endBeat, fadeBeat } from './lib/landingBeat';
 import { setRoomEra } from './lib/roomEra';
 import { useChildhoodMusic } from './lib/childhoodMusic';
 import { setEngineScene } from './lib/stubeEngine';
@@ -839,8 +839,15 @@ const App: React.FC = () => {
   const videoOn = quietFor.video || quietFor.fanfare;
   // Once the visitor's own music sounds, the landing's beat makes way for it.
   useEffect(() => {
-    if (spotify.isPlaying && beatRuns()) fadeBeat(2);
+    if (spotify.isPlaying) fadeBeat(2);
   }, [spotify.isPlaying]);
+  // It never outlives the landing: with the visitor's music paused, or without
+  // a landing after the show, it looped on for good while the player said
+  // "paused" and named another song (Marco, 2026-12-25).
+  const beatOver = !arrivalShow && !warping && landing.stage === 'off';
+  useEffect(() => {
+    if (beatOver) endBeat();
+  }, [beatOver]);
   const handleYearVideo = useCallback((on: boolean) => setQuietFor((q) => (q.video === on ? q : { ...q, video: on })), []);
   const handleFanfare = useCallback((on: boolean) => setQuietFor((q) => (q.fanfare === on ? q : { ...q, fanfare: on })), []);
   // A moment's grace: the music comes back while the fanfare is still fading

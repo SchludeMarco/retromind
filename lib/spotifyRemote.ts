@@ -2,6 +2,7 @@ import { registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 import { SpotifyEmbedController } from './spotifyEmbed';
 import { isNativeApp } from './nativeApp';
 import { getRedirectUri, getSpotifyClientId } from './spotifyAuth';
+import { isMusicHeld } from './musicDuck';
 
 // Spotify in the background, only in the RetroMind Android app (Marco,
 // 2026-12-20: "Jetzt sollte es doch auch möglich sein Spotify im Hintergrund
@@ -124,24 +125,66 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
   // A new song or playlist was chosen but not yet sent to the app.
   let pending = true;
   let destroyed = false;
+  // Whether music should play right now (play/resume), or not (pause).
+  let want = false;
+  let stoppedAt = 0;
+  let stops = 0;
+  let pausedAt = 0;
+  let starts = 0;
   // After play() the app may still report the song before for a moment.
   let waitingFor: string | null = null;
   let waitingSince = 0;
   let arrived = false;
+  // What Spotify said last. It only speaks up when something changes, so the
+  // running position in between is counted on here (tick).
+  let last: { state: RemoteState; at: number } | null = null;
   const updateListeners = new Set<(e: any) => void>();
   const emit = (data: any) => updateListeners.forEach((cb) => cb({ data }));
 
+  // An order to Spotify. When the connection broke unnoticed, it is made
+  // again: a pause that got lost left the music running while the player
+  // said "paused" (Marco, 2026-12-25).
+  const order = (send: () => Promise<void>, stillWanted: () => boolean = () => true): Promise<boolean> =>
+    send().then(
+      () => true,
+      async () => {
+        connected = false;
+        if (!(await connectSpotifyRemote()) || destroyed || !stillWanted()) return false;
+        return send().then(
+          () => true,
+          () => false
+        );
+      }
+    );
+
+  const foreign = (t: RemoteTrack | undefined) => uri.startsWith('spotify:track:') && !!t && t.uri !== uri;
+
+  const stop = () => {
+    stoppedAt = Date.now();
+    void order(() => SpotifyRemote.pause(), () => !want);
+  };
+
+  const show = (s: RemoteState, position = s.position) => {
+    const t = s.track;
+    emit({
+      isPaused: s.isPaused,
+      position,
+      duration: t?.duration ?? 0,
+      track: t ? { name: t.name, artists: t.artists, uri: t.uri, image: imageUrl(t.image) } : null,
+    });
+  };
+
   const onState = (s: RemoteState) => {
     if (destroyed) return;
+    last = { state: s, at: Date.now() };
     const t = s.track;
-    const single = uri.startsWith('spotify:track:');
     if (waitingFor) {
       if (t?.uri === waitingFor) {
         waitingFor = null;
         arrived = true;
       } else {
         // Spotify played another version of the song (other country):
-        // after a while take what plays.
+        // after a while take what plays (tick asks again).
         if (Date.now() - waitingSince < 6000) return;
         waitingFor = null;
         arrived = true;
@@ -149,50 +192,102 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
       }
     }
     if (!arrived) return;
-    // A single song that is over: Spotify moved on by itself (autoplay).
-    if (single && t && t.uri !== uri) {
-      SpotifyRemote.pause().catch(() => undefined);
-      emit({ isPaused: true, position: 0, duration: t.duration, track: null });
+    if (foreign(t)) {
+      // Gaming is open and plays on the same Spotify: hands off.
+      if (isMusicHeld()) return;
+      // A single song that is over: Spotify moved on by itself (autoplay).
+      if (stops < 3 && !s.isPaused && !document.hidden) {
+        stops++;
+        stop();
+      }
+      // It won't stop: then the player shows what really plays.
+      if (stops >= 3 && !s.isPaused) return show(s);
+      emit({ isPaused: true, position: 0, duration: t!.duration, track: null });
       return;
     }
-    emit({
-      isPaused: s.isPaused,
-      position: s.position,
-      duration: t?.duration ?? 0,
-      track: t ? { name: t.name, artists: t.artists, uri: t.uri, image: imageUrl(t.image) } : null,
-    });
+    show(s);
   };
   const stateHandle = SpotifyRemote.addListener('playerState', onState).catch(() => null);
+
+  // Once a second, like the other players: the position runs on, the end of
+  // the song is noticed, and nothing plays on behind a "paused" player.
+  const tick = () => {
+    if (destroyed || !last || document.hidden) return;
+    const { state: s, at } = last;
+    if (waitingFor) {
+      if (Date.now() - waitingSince < 6000) return;
+      if (s.isPaused && s.track?.uri !== waitingFor) {
+        // Our song never came: play sends it again.
+        waitingFor = null;
+        pending = true;
+        emit({ isPaused: true, position: 1, duration: 0, track: null });
+      } else onState(s.isPaused ? s : { ...s, position: s.position + Date.now() - at });
+      return;
+    }
+    if (s.isPaused || isMusicHeld()) return;
+    // Paused here, but started again elsewhere later (headphones, Spotify
+    // itself): that is the visitor's wish, and the player shows it.
+    const swallowed = !want && Date.now() - pausedAt < 8000;
+    if (swallowed || foreign(s.track)) {
+      if (Date.now() - stoppedAt < 1200) return;
+      if (stops < 3) {
+        stops++;
+        stop();
+      } else show(s, s.position + Date.now() - at);
+      return;
+    }
+    if (!arrived) return;
+    const duration = s.track?.duration ?? 0;
+    const position = s.position + Date.now() - at;
+    show(s, duration ? Math.min(position, duration) : position);
+  };
+  const ticker = window.setInterval(tick, 1000);
 
   const startUri = async () => {
     pending = false;
     ownMusic = true;
-    const ok = await SpotifyRemote.play({ uri })
-      .then(() => true)
-      .catch(async () => (await connectSpotifyRemote()) && SpotifyRemote.play({ uri }).then(() => true, () => false));
-    if (destroyed) return;
+    want = true;
+    stops = 0;
+    const mine = uri;
+    const n = ++starts;
+    waitingFor = mine.startsWith('spotify:track:') ? mine : null;
+    waitingSince = Date.now();
+    arrived = !waitingFor;
+    const current = () => want && !pending && n === starts;
+    const ok = await order(() => SpotifyRemote.play({ uri: mine }), current);
+    // Another song, or a pause, came in the meantime.
+    if (destroyed || pending || n !== starts) return;
     if (!ok) {
       pending = true;
+      waitingFor = null;
       emit({ isPaused: true, position: 1, duration: 0, track: null });
       return;
     }
-    waitingFor = uri.startsWith('spotify:track:') ? uri : null;
-    waitingSince = Date.now();
-    arrived = !waitingFor;
     // Show "playing" right away; the app's report follows.
-    emit({ isPaused: false, position: 0, duration: 0, track: null });
+    if (want && (waitingFor || !mine.startsWith('spotify:track:'))) emit({ isPaused: false, position: 0, duration: 0, track: null });
   };
 
   const resume = () => {
-    if (pending || !arrived) {
-      startUri();
+    // Something else ran on this Spotify meanwhile (the gaming hall's music):
+    // resuming would bring back that song instead of ours.
+    if (pending || !arrived || foreign(last?.state.track)) {
+      void startUri();
       return;
     }
     ownMusic = true;
-    SpotifyRemote.resume().catch(() => startUri());
+    want = true;
+    stops = 0;
+    void order(() => SpotifyRemote.resume(), () => want).then((ok) => {
+      if (!ok && !destroyed && want) void startUri();
+    });
   };
   const pause = () => {
-    if (!pending) SpotifyRemote.pause().catch(() => undefined);
+    want = false;
+    pausedAt = Date.now();
+    stops = 0;
+    // Nothing of ours was ever sent, and nothing plays.
+    if (pending && (!last || last.state.isPaused)) return;
+    stop();
   };
   // Leaving the page: Spotify would otherwise keep playing on its own.
   window.addEventListener('pagehide', pause);
@@ -206,6 +301,10 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
       pending = true;
       arrived = false;
       waitingFor = null;
+      // Until it is started: the song before must not play on under its name.
+      want = false;
+      stops = 0;
+      stoppedAt = pausedAt = Date.now();
     },
     seek: (seconds: number) => {
       SpotifyRemote.seekTo({ positionMs: Math.round(seconds * 1000) }).catch(() => undefined);
@@ -230,6 +329,7 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
     destroy: () => {
       pause();
       destroyed = true;
+      window.clearInterval(ticker);
       window.removeEventListener('pagehide', pause);
       stateHandle.then((h) => h?.remove());
       updateListeners.clear();
