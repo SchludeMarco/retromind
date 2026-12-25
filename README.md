@@ -56,6 +56,16 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Aufleuchten ([`lib/microFx.ts`](lib/microFx.ts),
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
+- **Deine Gaming-Jugend** ([`lib/youthGames.ts`](lib/youthGames.ts),
+  [`lib/gameYouth.ts`](lib/gameYouth.ts), [`components/GameCheck.tsx`](components/GameCheck.tsx),
+  [`components/GameYouth.tsx`](components/GameYouth.tsx)) – einmal am Tag nach
+  der Landung sechs Cover aus der eigenen Jugend zum Antippen und eine kleine
+  Frage, dann die Blitz-Mission (die auch nach den eigenen Spielen fragt). Der
+  Bereich hinter der Spielkonsole im Jugendzimmer und der pinken Karte zeigt das
+  Regal nach Jahren, die Sammlung EA Sports BIG, alle Teile einer Reihe zum
+  Abhaken, Videos und Platz für die eigene Geschichte. Der Katalog ist von Hand
+  für eine Jugend zwischen etwa 1990 und 2010 gebaut; wer in einer anderen Zeit
+  jung war, sieht den Bereich nicht.
 - **Foto-Stube als Startseite** ([`components/StubeHub.tsx`](components/StubeHub.tsx),
   [`lib/daylight.ts`](lib/daylight.ts), [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx),
   Fotos in [`public/stube/`](public/stube/)) –
@@ -1650,6 +1660,8 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
+- **Gaming-Jugend für alle:** Katalog um die 70er/80er und die Zeit nach 2010
+  erweitern und die Regale der Gäste vergleichen („Das hattet ihr beide“).
 - **Jahresrätsel ausbauen:** abends eine Erinnerung per Mitteilung, wenn das
   Rätsel noch offen ist (wie bei der Tages-Challenge der Spielhalle), eine
   Wochen- oder Monatswertung mit Pokal im Profil, und ein Hörhinweis mit dem

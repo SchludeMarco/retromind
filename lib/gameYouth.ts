@@ -1,0 +1,276 @@
+import { useSyncExternalStore } from 'react';
+import { dayKey } from './dailyQuestion';
+import { sharedAudioContext } from './clockSounds';
+import { isMuted } from './mute';
+import { tr } from './i18n';
+import { YOUTH_GAMES, type Genre, type Say, type YouthGame } from './youthGames';
+
+// "Your gaming youth" (Marco, 2026-12-25: "das Thema Gaming … sollte viel näher
+// beleuchtet werden und auch abgefragt, zum Beispiel beim Programmstart …
+// ein größeres Element sogar"). What someone played back then, asked bit by
+// bit: six covers from their own years a day (components/GameCheck.tsx), then
+// little questions about the ones they tapped. The answers fill the shelf in
+// the area "games" of the Stube (components/GameYouth.tsx). Tuned to Marco's
+// own youth for now; whoever's youth lies outside the catalog doesn't see it.
+
+/** One answer: s 1 played, 0 not. The numbers are places in the question's list. */
+export interface Played {
+  s: 0 | 1;
+  fav?: boolean;
+  /** The part played the most, and all that were played. */
+  part?: number;
+  had?: number[];
+  ask?: number;
+  who?: number;
+}
+export interface OwnGame {
+  wiki: string;
+  title: string;
+  year: number;
+}
+interface State {
+  games: Record<string, Played>;
+  own: OwnGame[];
+}
+
+const KEY = 'retromind.gameYouth';
+/** Per device: the question comes once a day at the start. */
+const DAY_KEY = 'retromind.visit.gameCheck';
+/** Fewer than this, and it was not their time. */
+const ENOUGH = 12;
+export const PER_ROUND = 6;
+
+function read(): State {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (raw && typeof raw.games === 'object' && raw.games && Array.isArray(raw.own)) return { games: raw.games, own: raw.own };
+  } catch {
+    /* no storage: it lasts for this visit */
+  }
+  return { games: {}, own: [] };
+}
+
+let state = read();
+const listeners = new Set<() => void>();
+function set(next: State) {
+  state = next;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    /* lasts for this visit */
+  }
+  listeners.forEach((fn) => fn());
+}
+export function useGameYouth(): State {
+  return useSyncExternalStore(
+    (fn) => {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+    () => state,
+    () => state
+  );
+}
+
+export const say = (s: Say) => (typeof s === 'string' ? s : tr(s[0], s[1]));
+
+export function answer(id: string, next: Partial<Played>) {
+  set({ ...state, games: { ...state.games, [id]: { ...(state.games[id] ?? { s: 1 }), ...next } } });
+}
+/** The part one played the most was played, too. */
+export function answerPart(id: string, part: number) {
+  answer(id, { part, had: [...new Set([...(state.games[id]?.had ?? []), part])] });
+}
+export function togglePart(id: string, part: number) {
+  const { had = [], part: most } = state.games[id] ?? {};
+  const off = had.includes(part);
+  answer(id, { had: off ? had.filter((p) => p !== part) : [...had, part], part: off && most === part ? undefined : most });
+}
+/** One round of covers: the tapped ones were played, the others not. */
+export function answerRound(shown: YouthGame[], tapped: string[]) {
+  const games = { ...state.games };
+  for (const g of shown) games[g.id] = { ...games[g.id], s: tapped.includes(g.id) ? 1 : 0 };
+  set({ ...state, games });
+}
+export function addOwn(game: OwnGame) {
+  if (!state.own.some((o) => o.wiki === game.wiki)) set({ ...state, own: [...state.own, game] });
+}
+export function removeOwn(wiki: string) {
+  const { [`own:${wiki}`]: _gone, ...games } = state.games;
+  set({ games, own: state.own.filter((o) => o.wiki !== wiki) });
+}
+
+// --- whose youth ---------------------------------------------------------------
+
+const FROM_AGE = 7;
+const TO_AGE = 22;
+/** The age that counts most. */
+const PRIME = 14;
+
+/** The part of a series nearest to one's prime. */
+export function primePart(g: YouthGame, birthYear: number): number {
+  let best = 0;
+  g.parts.forEach(([, y], i) => {
+    if (Math.abs(y - birthYear - PRIME) < Math.abs(g.parts[best][1] - birthYear - PRIME)) best = i;
+  });
+  return best;
+}
+
+/** The year it stands under until one says which part it was: the one on the cover, if that was one's time. */
+function coverYear(g: YouthGame, birthYear: number): number {
+  const on = g.parts.filter(([name, y]) => {
+    const n = typeof name === 'string' ? name : name[0];
+    return g.wiki.replace(/ \([^)]*\)$/, '').endsWith(n) && y >= birthYear + FROM_AGE && y <= birthYear + TO_AGE;
+  });
+  return (on[on.length - 1] ?? g.parts[primePart(g, birthYear)])[1];
+}
+
+let cacheFor: number | null = null;
+let cached: YouthGame[] = [];
+/** The games of one's own youth: the big ones first, then by how near they were, the genres taking turns. */
+export function gamesFor(birthYear: number | null): YouthGame[] {
+  if (!birthYear) return [];
+  if (cacheFor === birthYear) return cached;
+  const turn: Partial<Record<Genre, number>> = {};
+  const ranked = YOUTH_GAMES.map((g) => ({ g, off: Math.abs(g.parts[primePart(g, birthYear)][1] - birthYear - PRIME) }))
+    .filter(({ g }) => g.parts.some(([, y]) => y >= birthYear + FROM_AGE && y <= birthYear + TO_AGE))
+    .sort((a, b) => a.off - b.off)
+    .map((r) => {
+      const n = (turn[r.g.genre] ?? 0) + 1;
+      turn[r.g.genre] = n;
+      // The other games of the label EA Sports BIG right behind the big ones.
+      return { g: r.g, rank: r.g.first ? -1 : r.g.big ? 0 : n * 2 + r.off };
+    })
+    .sort((a, b) => a.rank - b.rank)
+    .map((r) => r.g);
+  cacheFor = birthYear;
+  cached = ranked.length >= ENOUGH ? ranked : [];
+  return cached;
+}
+/** The label EA Sports BIG, a collection of its own. */
+export const bigGames = (birthYear: number | null) => gamesFor(birthYear).filter((g) => g.big);
+export const hasGameYouth = (birthYear: number | null) => gamesFor(birthYear).length > 0;
+
+// --- what is asked next ----------------------------------------------------------
+
+export const WHO: Say[] = [['On my own', 'Allein'], ['With my brother or sister', 'Mit Bruder oder Schwester'], ['With friends on the couch', 'Mit Freunden auf der Couch'], ['LAN party or online', 'LAN-Party oder online']];
+export type AskKind = 'part' | 'ask' | 'who';
+export interface Question {
+  game: YouthGame;
+  kind: AskKind;
+  text: string;
+  options: string[];
+}
+
+export function questionOf(game: YouthGame, kind: AskKind): Question | null {
+  if (kind === 'ask') return game.ask ? { game, kind, text: tr(game.ask.q[0], game.ask.q[1]), options: game.ask.a.map(say) } : null;
+  if (kind === 'who') return { game, kind, text: tr(`Who did you play ${game.title} with?`, `Mit wem hast du ${game.title} gezockt?`), options: WHO.map(say) };
+  if (game.parts.length < 2) return null;
+  return { game, kind, text: tr(`Which ${game.title} did you play the most?`, `Welches ${game.title} hast du am meisten gezockt?`), options: game.parts.map(([name]) => say(name)) };
+}
+
+/** Covers nobody has asked about yet. */
+export const openCovers = (birthYear: number | null, s = state) => gamesFor(birthYear).filter((g) => !(g.id in s.games));
+
+/** The next little question about a game from the shelf; `prefer`: ones just tapped. */
+export function nextQuestion(birthYear: number | null, prefer: string[] = [], s = state): Question | null {
+  const played = gamesFor(birthYear).filter((g) => s.games[g.id]?.s === 1);
+  const order = [...played.filter((g) => prefer.includes(g.id)), ...played.filter((g) => !prefer.includes(g.id))];
+  // First every game's best question, then the second one, so no game is grilled.
+  for (let round = 0; round < 3; round++) {
+    for (const g of order) {
+      const a = s.games[g.id];
+      const kinds = (['part', 'ask', 'who'] as AskKind[]).filter((k) => questionOf(g, k));
+      const done = kinds.filter((k) => a[k] !== undefined).length;
+      if (done > round) continue;
+      const kind = kinds.find((k) => a[k] === undefined);
+      if (kind) return questionOf(g, kind);
+    }
+  }
+  return null;
+}
+
+export const anythingToAsk = (birthYear: number | null, s = state) => openCovers(birthYear, s).length > 0 || !!nextQuestion(birthYear, [], s);
+
+/** Once a day after the landing. */
+export function checkDue(birthYear: number | null): boolean {
+  try {
+    return localStorage.getItem(DAY_KEY) !== dayKey() && anythingToAsk(birthYear);
+  } catch {
+    return false;
+  }
+}
+export function checkShown() {
+  try {
+    localStorage.setItem(DAY_KEY, dayKey());
+  } catch {
+    /* then it comes again */
+  }
+}
+
+// --- the shelf ---------------------------------------------------------------------
+
+export interface ShelfGame {
+  id: string;
+  title: string;
+  wiki: string;
+  year: number;
+  genre?: Genre;
+  fav: boolean;
+  game?: YouthGame;
+}
+
+export const ownId = (wiki: string) => `own:${wiki}`;
+export function shelfOf(birthYear: number | null, s: State): ShelfGame[] {
+  const born = birthYear ?? 1987;
+  const list: ShelfGame[] = YOUTH_GAMES.filter((g) => s.games[g.id]?.s === 1).map((g) => ({
+    id: g.id, title: g.title, wiki: g.wiki, genre: g.genre, game: g, fav: !!s.games[g.id].fav,
+    year: g.parts[s.games[g.id].part ?? -1]?.[1] ?? coverYear(g, born),
+  }));
+  for (const o of s.own) list.push({ id: ownId(o.wiki), title: o.title, wiki: o.wiki, year: o.year, fav: !!s.games[ownId(o.wiki)]?.fav });
+  return list.sort((a, b) => (a.year || 9999) - (b.year || 9999) || Number(b.fav) - Number(a.fav));
+}
+
+/** For "What came first?" in the lightning mission: the first part of each series. */
+export const playedForQuiz = () =>
+  YOUTH_GAMES.filter((g) => state.games[g.id]?.s === 1).map((g) => ({ icon: GENRE[g.genre].icon, text: g.title, year: g.parts[0][1] }));
+
+export const GENRE: Record<Genre, { icon: string; color: string; type: string }> = {
+  race: { icon: '🏁', color: '#ff7a1a', type: tr('King of the Road', 'König der Straße') },
+  sport: { icon: '🏀', color: '#ffb52e', type: tr('Street Pro', 'Straßenprofi') },
+  fight: { icon: '🥊', color: '#ff3b4e', type: tr('Combo Master', 'Combo-Meister') },
+  action: { icon: '💥', color: '#ff4fd8', type: tr('Action Hero', 'Actionheld') },
+  shooter: { icon: '🎯', color: '#39ff88', type: tr('LAN Party Veteran', 'LAN-Party-Veteran') },
+  adventure: { icon: '🗡️', color: '#a386ff', type: tr('Saver of Worlds', 'Weltenretter') },
+  jump: { icon: '🦘', color: '#3fd0ff', type: tr('Jump Artist', 'Sprungkünstler') },
+  strategy: { icon: '🏰', color: '#7fe0b8', type: tr('Bedroom General', 'Feldherr im Jugendzimmer') },
+  party: { icon: '🎉', color: '#ff8ac2', type: tr('Couch Legend', 'Couch-Legende') },
+};
+
+/** What kind of gamer one was, from five games on; favourites count double. */
+export function gamerType(shelf: ShelfGame[]): Genre | null {
+  const known = shelf.filter((g) => g.genre);
+  if (known.length < 5) return null;
+  const n: Partial<Record<Genre, number>> = {};
+  for (const g of known) n[g.genre!] = (n[g.genre!] ?? 0) + (g.fav ? 2 : 1);
+  return (Object.keys(n) as Genre[]).sort((a, b) => n[b]! - n[a]!)[0];
+}
+
+/** A coin drops: one more game found. Higher with every one of a round. */
+export function playCoin(step = 0) {
+  const c = isMuted() ? null : sharedAudioContext();
+  if (!c || c.state !== 'running') return;
+  const up = 2 ** (Math.min(step, 7) / 12);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.09, c.currentTime);
+  g.gain.setValueAtTime(0.09, c.currentTime + 0.09);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.42);
+  g.connect(c.destination);
+  const o = c.createOscillator();
+  o.type = 'square';
+  o.frequency.setValueAtTime(988 * up, c.currentTime);
+  o.frequency.setValueAtTime(1319 * up, c.currentTime + 0.08);
+  o.connect(g);
+  o.start();
+  o.stop(c.currentTime + 0.45);
+}

@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { tr } from '../lib/i18n';
 import { playPop, playTap } from '../lib/uiSounds';
@@ -17,6 +17,8 @@ import { FilmLayer } from './FilmLayer';
 import { Afterburner } from './Afterburner';
 import { LandingCall } from './LandingCall';
 import { BlitzMission } from './BlitzMission';
+import { GameCheck } from './GameCheck';
+import { anythingToAsk, checkDue, hasGameYouth, useGameYouth } from '../lib/gameYouth';
 import { Speedometer, type SpeedTask } from './Speedometer';
 import { useBackStep } from '../lib/backStep';
 import { YearPicker, type JumpProps } from './YearPicker';
@@ -54,7 +56,7 @@ const LAMP: Rect = [405, 120, 220, 290];
 /** Where the cut-out lamp images sit in the photo; it swings from the ceiling rose at (532, 72). */
 const LAMP_BOX: Rect = [380, 0, 310, 440];
 
-export type StubeArea = 'calendar' | 'tv' | 'pc' | 'shelf' | 'board' | 'train' | 'radio' | 'album' | 'window' | 'phone';
+export type StubeArea = 'calendar' | 'tv' | 'games' | 'pc' | 'shelf' | 'board' | 'train' | 'radio' | 'album' | 'window' | 'phone';
 
 export interface StubePanel {
   title: string;
@@ -87,6 +89,8 @@ const THINGS: Thing[] = [
   { id: 'window', label: tr('Future', 'Zukunft'), color: '#7aa7ff' },
   { id: 'phone', label: tr('Friends', 'Freunde'), color: '#ff7aa8' },
   { id: 'tv', label: tr('TV', 'Fernsehen'), color: '#8fd0ff' },
+  // After the TV: the console stands in front of it.
+  { id: 'games', label: tr('My games', 'Meine Games'), color: '#ff4fd8' },
   { id: 'pc', label: tr('Arcade', 'Spielhalle'), color: '#39ff88' },
   { id: 'radio', label: 'Radio', color: '#ffb347' },
   { id: 'board', label: tr('Heroes', 'Helden'), color: '#c9a3ff' },
@@ -97,7 +101,7 @@ const THINGS: Thing[] = [
 
 /** How near the things are (1 = back wall), so their tap areas move along with
  *  the photo (scripts/stube-depth.py). */
-const THING_NEAR: Record<StubeArea, number> = { calendar: 1, window: 1, phone: 1.12, tv: 1.1, pc: 1.1, board: 1, shelf: 1.13, train: 1.6, radio: 1.08, album: 1.82 };
+const THING_NEAR: Record<StubeArea, number> = { calendar: 1, window: 1, phone: 1.12, tv: 1.1, games: 1.12, pc: 1.1, board: 1, shelf: 1.13, train: 1.6, radio: 1.08, album: 1.82 };
 const LAMP_NEAR = 1.33;
 const TINT_NEAR: Record<keyof StubeTints, number> = { wall: 1, curtain: 1, seat: 2.25 };
 
@@ -109,7 +113,7 @@ const POST_NEAR = 2.42;
 const LANDING_LAMP = 5;
 
 /** Things only some rooms have. */
-type Extra = 'pc' | 'shelf' | 'board' | 'train';
+type Extra = 'games' | 'pc' | 'shelf' | 'board' | 'train';
 
 /** One room: its four photos and where things are in them (1024 × 1536: left, top, width, height). */
 interface Room {
@@ -309,6 +313,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
       window: [620, 305, 404, 430],
       phone: [82, 815, 160, 105],
       tv: [362, 685, 250, 198],
+      games: [238, 818, 150, 74],
       radio: [748, 732, 262, 145],
       album: [330, 1145, 320, 98],
       pc: [1394, 632, 396, 215],
@@ -342,7 +347,8 @@ const ROOMS: Record<StubeRoomId, Room> = {
       calendar: [108, 400, 160, 180],
       window: [640, 310, 384, 410],
       phone: [55, 812, 145, 105],
-      tv: [345, 690, 180, 190],
+      tv: [345, 690, 180, 150],
+      games: [366, 834, 184, 62],
       radio: [720, 712, 290, 115],
       album: [378, 1240, 295, 165],
       pc: [1436, 670, 368, 190],
@@ -427,7 +433,8 @@ const CALL_TEXT: Record<Caller, string> = {
 /** Having a look at a thing gives a little gas; calendar and album are only doors. */
 const look = (id: StubeArea) => {
   if (id === 'pc') gas('arcade');
-  else if (id !== 'calendar' && id !== 'album') gas(id);
+  // My games count once a question is answered (components/GameRound.tsx).
+  else if (id !== 'calendar' && id !== 'album' && id !== 'games') gas(id);
 };
 
 export const StubeHub: React.FC<{
@@ -442,7 +449,13 @@ export const StubeHub: React.FC<{
 }> = ({ panels, badges = {}, music = false, today = [], jump }) => {
   const light = useDaylight();
   const roomId = useStubeRoom();
-  const room = ROOMS[roomId];
+  const birthYear = jump?.birthYear ?? null;
+  const gamesOn = hasGameYouth(birthYear);
+  const room = useMemo(() => {
+    const r = ROOMS[roomId];
+    return gamesOn ? r : { ...r, things: { ...r.things, games: undefined } };
+  }, [roomId, gamesOn]);
+  const youth = useGameYouth();
   const level = useEffectLevel();
   const power = level === 'power';
   const eco = level === 'eco';
@@ -657,6 +670,12 @@ export const StubeHub: React.FC<{
   };
   const burnLevel = useRef(0);
 
+  // Once a day the games of one's youth come first, then the lightning mission.
+  const [checking, setChecking] = useState(false);
+  useLayoutEffect(() => {
+    setChecking(landing.stage === 'mission' && checkDue(birthYear));
+  }, [landing.stage, birthYear]);
+
   // The speedometer (lib/speedo.ts): the one next thing to do. First what one
   // does, then what one has a look at; the last one that gave gas sends the sparks.
   const round = useSpeedo();
@@ -685,6 +704,7 @@ export const StubeHub: React.FC<{
   const tasks: (SpeedTask & { id: GasId; at: StubeArea })[] = [
     { id: 'mission', at: 'calendar', icon: '🎯', text: tr('Start the lightning mission', 'Starte die Blitz-Mission'), run: startMission },
     ...today.map((t) => ({ ...t, at: 'calendar' as const })),
+    ...(gamesOn && anythingToAsk(birthYear, youth) ? [{ id: 'games' as const, at: 'games' as const, icon: '🎮', text: tr('Your gaming youth', 'Deine Gaming-Jugend'), run: go('games') }] : []),
     { id: 'window', at: 'window', icon: '⚡', text: tr('Look into the future', 'Schau in die Zukunft'), run: go('window') },
     { id: 'arcade', at: 'pc', icon: '🕹️', text: tr('Play in the arcade', 'Spiel in der Spielhalle'), run: go('pc') },
     { id: 'tv', at: 'tv', icon: '📺', text: tr('Switch the TV on', 'Schalt den Fernseher an'), run: go('tv') },
@@ -696,13 +716,13 @@ export const StubeHub: React.FC<{
     // Last: it should not push itself forward (Marco, 2026-12-25).
     ...(reduced ? [] : [{ id: 'nos' as const, at: 'radio' as const, icon: '🔥', text: tr('Fire the NOS Injection', 'NOS Injection zünden'), run: fireNos }]),
   ];
-  const task = tasks.find((t) => !round.done.includes(t.id) && (t.id === 'arcade' || !!room.things[t.at])) ?? null;
+  const task = tasks.find((t) => !round.done.includes(t.id) && (t.id === 'arcade' || t.id === 'games' || !!room.things[t.at])) ?? null;
   // What the mission leads on to: never itself, not the button that was just there,
   // and not the future, which has its own button there.
-  const afterMission = tasks.find((t) => t.id !== 'nos' && t.id !== 'mission' && t.id !== 'window' && !round.done.includes(t.id) && (t.id === 'arcade' || !!room.things[t.at])) ?? null;
+  const afterMission = tasks.find((t) => t.id !== 'nos' && t.id !== 'mission' && t.id !== 'window' && !round.done.includes(t.id) && (t.id === 'arcade' || t.id === 'games' || !!room.things[t.at])) ?? null;
   const sparkFrom = () => {
     const last = round.done[round.done.length - 1];
-    const at = last === 'arcade' ? 'pc' : last === 'nos' ? 'radio' : last in room.things ? last : 'calendar';
+    const at = last === 'arcade' ? 'pc' : last === 'games' ? 'games' : last === 'nos' ? 'radio' : last in room.things ? last : 'calendar';
     return roomRef.current?.querySelector<HTMLElement>(`.rm-stube-thing.is-${at}`) ?? null;
   };
   const [choosing, setChoosing] = useState(false);
@@ -844,7 +864,8 @@ export const StubeHub: React.FC<{
         {landing.burning && <div className="rm-land-drop" aria-hidden="true" />}
         {(landing.calling || landing.burning) && <Afterburner level={burnLevel} lit={landing.burning} ms={BURN_MS} />}
         {nosOn && <LandingCall roomRef={roomRef} level={burnLevel} music={music} />}
-        {landing.stage === 'mission' && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
+        {landing.stage === 'mission' && checking && <GameCheck birthYear={birthYear} onNext={() => setChecking(false)} onClose={endLanding} onShelf={() => { endLanding(); show('games'); }} />}
+        {landing.stage === 'mission' && !checking && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {
           if (view[side] < 0.03) return null;

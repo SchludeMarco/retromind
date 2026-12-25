@@ -172,7 +172,7 @@ export const TodayBoard: React.FC<{
 
 // A sheet that slides up from the bottom, with the card inside and a close
 // button (and "Skip", while the card is open) that stays on top while you scroll.
-const TodaySheet: React.FC<{ label: string; onClose: () => void; onSkip?: () => void; children: React.ReactNode }> = ({ label, onClose, onSkip, children }) => {
+export const TodaySheet: React.FC<{ label: string; onClose: () => void; onSkip?: () => void; children: React.ReactNode }> = ({ label, onClose, onSkip, children }) => {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;

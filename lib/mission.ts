@@ -1,6 +1,7 @@
 import { tr } from './i18n';
 import { sensationsOfYear, type Sensation } from './sinceThen';
 import { hitOf } from './yearFacts';
+import { playedForQuiz } from './gameYouth';
 
 // The questions of the lightning mission (components/BlitzMission.tsx): three
 // per mission, one tap each, about the year one has just landed in. No AI and
@@ -110,7 +111,18 @@ export function missionQuestions(destination: number, today = new Date().getFull
     return build(tr('What came first?', 'Was war zuerst da?'), years.map(pickOf).map((o) => ({ icon: o.emoji, text: o.text, year: o.year })), (o) => o.year === earliest);
   };
 
-  const list = [moment(), hit(), first()].filter((q): q is MissionQuestion => !!q);
+  // 3b. The same with games one played oneself (lib/gameYouth.ts), once there are a few.
+  const games = (): MissionQuestion | null => {
+    const picked: MissionOption[] = [];
+    const all = playedForQuiz();
+    if (all.length < 5 || Math.random() < 0.3) return null;
+    for (const g of shuffle(all)) if (picked.length < 3 && picked.every((p) => p.year !== g.year)) picked.push(g);
+    if (picked.length < 3) return null;
+    const earliest = Math.min(...picked.map((p) => p.year));
+    return build(tr('Which series started first?', 'Was kam zuerst raus?'), picked, (o) => o.year === earliest);
+  };
+
+  const list = [moment(), hit(), games() ?? first()].filter((q): q is MissionQuestion => !!q);
   try {
     localStorage.setItem(KEY, JSON.stringify([...used, ...asked].slice(0, KEEP)));
   } catch {

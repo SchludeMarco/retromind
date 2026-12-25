@@ -31,6 +31,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Deine Gaming-Jugend: Was hast du früher gezockt?': {
+    title: 'Your gaming youth: what did you play back then?',
+    text: 'Once a day, right after you arrive, RetroMind asks about the games of your youth. Six covers to tap, one little question, then on to the lightning mission. Everything lands on your shelf, sorted by year and with the age you were. Open the new area through the games console in the teen room or the pink card below the room.',
+  },
+  'EA Sports BIG und ganze Spielereihen': {
+    title: 'EA Sports BIG and whole game series',
+    text: 'SSX, NBA Street, Def Jam and the other BIG series have a collection of their own with the button “I had them all!”. For every series, such as Need for Speed or Burnout, you tick the parts you played, watch videos and can write your story into the memory book. If a game is missing, you can search for it and add it.',
+  },
   'Spotify lädt nicht mehr endlos': {
     title: 'Spotify no longer loads forever',
     text: 'If Spotify doesn’t respond, RetroMind tries once more by itself. If that fails too, the player says so, and a tap on play starts another try. If Spotify’s one-time permission is missing in the Android app, there is now just one short sentence with the button “Allow in Spotify” instead of a long error message.',

@@ -21,6 +21,7 @@ import { DataNotes } from '../components/DataNotes';
 import { TodayBoard, openTodayCard, useTodayDone, TODAY_EVENT, type TodayId } from '../components/TodayBoard';
 import { LiveNews } from '../components/LiveNews';
 import { StubeTv } from '../components/StubeTv';
+import { GameYouth, GameYouthTeaser } from '../components/GameYouth';
 import { StubeHub, StubeAction, openStubeArea, closeStubeArea, type StubeArea, type StubePanel } from '../components/StubeHub';
 import { openGaming } from '../lib/gamingLink';
 import { gas } from '../lib/speedo';
@@ -430,6 +431,11 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
         intro: tr('Videos from the year you travelled to: pick a channel and zap on.', 'Videos aus dem Jahr, in das du gereist bist: Programm wählen und weiterzappen.'),
         body: <StubeTv year={tvYear} />,
       },
+      games: {
+        kicker: tr('Your gaming youth', 'Deine Gaming-Jugend'),
+        title: tr('Your games', 'Deine Games'),
+        body: <GameYouth birthYear={birthYear} memories={memories} onSave={onSaveMemory} />,
+      },
       pc: {
         kicker: tr('Computer', 'Computer'),
         title: tr('Arcade', 'Spielhalle'),
@@ -549,6 +555,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
     return (
       <div className="max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
         <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} music={!!props.musicPlaying} jump={props.jump} />
+        <GameYouthTeaser birthYear={birthYear} onOpen={() => openStubeArea('games')} />
         {/* Straight into the think lab of Back to the Future (Marco, 2026-12-25). */}
         <a {...timetravelLinkProps('labor')} className="rm-za-teaser no-underline">
           <img src="/bttf-emblem-metal.webp" alt="" width={48} height={48} className="rm-za-teaser-icon" />
