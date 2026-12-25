@@ -22,9 +22,9 @@ html.rm-landed .rm-album-tabs { animation: rm-land-up 0.7s cubic-bezier(0.2, 1.2
 
 /* The dark, one step lighter with every light. */
 .rm-land-dark { position: absolute; inset: -2%; background: #06030f; pointer-events: none; transition: opacity 0.14s linear; }
-.rm-stube-room[data-lights] :is(.rm-stube-post, .rm-stube-lamp) { filter: brightness(0.5); }
-.rm-stube-room:is([data-lights='0'], [data-lights='1'], [data-lights='2']) :is(.rm-stube-post, .rm-stube-lamp) { filter: brightness(0.16); }
-.rm-stube-room[data-lights='5'] :is(.rm-stube-post, .rm-stube-lamp) { filter: none; }
+.rm-stube-room[data-lights] .rm-stube-lamp { filter: brightness(0.5); }
+.rm-stube-room:is([data-lights='0'], [data-lights='1'], [data-lights='2']) .rm-stube-lamp { filter: brightness(0.16); }
+.rm-stube-room[data-lights='5'] .rm-stube-lamp { filter: none; }
 /* 1 TV, computer and lava lamp · 2 neon · 3 fairy lights, stars, railway · 4 radio · 5 ceiling lamp. */
 .rm-stube-room[data-lights='0'] :is(.rm-glow-screen, .rm-glow-halo, .rm-stube-tv, .rm-stube-lava),
 .rm-stube-room:is([data-lights='0'], [data-lights='1']) .rm-glow-neon,

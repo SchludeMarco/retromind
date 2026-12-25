@@ -72,7 +72,6 @@
 .rm-stube-photos { position: absolute; inset: 0; isolation: isolate; }
 .rm-stube-lamp { position: absolute; pointer-events: none; transform-origin: 49% 16.4%; transform: rotate(var(--rm-wind-lamp, 0deg)); }
 /* Its cut-out carries a few pixels of what stood beside it: a ragged light line. */
-.rm-stube-post { position: absolute; pointer-events: none; isolation: isolate; overflow: hidden; clip-path: inset(0 11% 0 0); }
 /* A new colour for wallpaper, curtains or armchairs: only the hue changes,
    light, shadow and pattern stay the photo's. */
 .rm-stube-tint {

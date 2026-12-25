@@ -144,8 +144,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   als ganzes Bild.
   **Doppelt so breit** sind bisher das Jugend- und das Wohnzimmer der 2000er und die
   Jugendzimmer der 70er, 80er und 90er: Ein zweites Foto
-  schließt rechts an ([`scripts/stube-wide.py`](scripts/stube-wide.py), ein
-  Holzpfosten verdeckt die Naht), mit PC, in den 70ern einem Telespiel (Spielhalle), Pinnwand (Helden deiner
+  schließt rechts an ([`scripts/stube-wide.py`](scripts/stube-wide.py)), und
+  [`scripts/stube-join.py`](scripts/stube-join.py) macht daraus einen Raum ohne
+  sichtbare Naht. Darin stehen ein PC, in den 70ern ein Telespiel (Spielhalle), Pinnwand (Helden deiner
   Jugend), Bücherregal („Damals & heute“) und Modelleisenbahn (Zugfahrt).
   **Durchs Zimmer wischen** ([`components/useStubePan.ts`](components/useStubePan.ts)):
   Das Zimmer ist gut 1,4-mal so breit wie sein Rahmen. Seitliches Wischen (oder

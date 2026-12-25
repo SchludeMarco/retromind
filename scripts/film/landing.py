@@ -23,15 +23,15 @@ ROOMS = {
     # second: what strikes after the TV: a lamp (x, y, colour, size of its glow),
     # neon frames round posters (x, y, w, h, colour) or a neon sign.
     'jugendzimmer90': dict(
-        photos='90er/breit', depth='90er/breit/tiefe.webp', lamp='90er/lampe', post='90er/breit/pfosten', screen=(370, 728, 126, 110), radio=(735, 725, 292, 97),
+        photos='90er/raum', depth='90er/raum/tiefe.webp', lamp='90er/lampe', screen=(370, 728, 126, 110), radio=(735, 725, 292, 97),
         glass=(768, 398, 178, 292), second=dict(lamp=(307, 805, '#ff4a1f', 95)), speakers=((768, 783), (905, 783)), garlands=((8, 640), (1066, 1730)),
         colors=('#ff3b4e', '#39ff6a', '#3f7bff', '#ffe11f'), tv='drive'),
     'jugendzimmer80': dict(
-        photos='80er/breit', depth='80er/breit/tiefe.webp', lamp='kind/lampe', post='80er/breit/pfosten', screen=(426, 726, 140, 122), radio=(755, 720, 235, 130),
+        photos='80er/raum', depth='80er/raum/tiefe.webp', lamp='kind/lampe', screen=(426, 726, 140, 122), radio=(755, 720, 235, 130),
         glass=(770, 395, 172, 278), second=dict(frames=((283, 434, 171, 191, '#19f0ff'), (489, 432, 118, 165, '#ff2fa0'))), speakers=((808, 803), (940, 803)), garlands=((8, 640), (1066, 1730)),
         colors=('#ff2fa0', '#19f0ff', '#ffb01f', '#9a4bff'), tv='drive'),
     'jugendzimmer70': dict(
-        photos='70er/breit', depth='70er/breit/tiefe.webp', lamp='kind/lampe', post='70er/breit/pfosten', screen=(378, 720, 166, 142), radio=(760, 725, 230, 125),
+        photos='70er/raum', depth='70er/raum/tiefe.webp', lamp='kind/lampe', screen=(378, 720, 166, 142), radio=(760, 725, 230, 125),
         glass=(770, 395, 172, 278), second=dict(frames=((341, 385, 139, 190, '#ff7a1a'), (500, 429, 112, 164, '#ff2f7d'))), speakers=((814, 802), (930, 802)), garlands=((8, 640), (1066, 1730)),
         colors=('#ff7a1a', '#ff2f7d', '#ffd21f', '#8be02b'), tv='plasma'),
     'wohnzimmer80': dict(
@@ -44,11 +44,11 @@ ROOMS = {
         glass=(770, 395, 172, 278), second=dict(sign='moon'), speakers=((823, 802), (925, 802)), garlands=((8, 640),),
         colors=('#ff4d4d', '#ffd21f', '#37e36b', '#3fa2ff'), tv='bars', dim=0.6),
     'wohnzimmer2000': dict(
-        photos='wohn2000/breit', depth='wohn2000/breit/tiefe.webp', lamp='wohn2000/lampe', post='wohn2000/breit/pfosten', screen=(326, 676, 246, 149), radio=(742, 732, 262, 160), flat=True,
+        photos='wohn2000/raum', depth='wohn2000/raum/tiefe.webp', lamp='wohn2000/lampe', screen=(326, 676, 246, 149), radio=(742, 732, 262, 160), flat=True,
         glass=(757, 397, 184, 277), second=dict(lamp=(161, 975, '#ffb050', 120)), speakers=((803, 797), (948, 797)), garlands=((1066, 1730),),
         colors=('#2f8bff', '#b14bff', '#19f0c8', '#ff4fb0'), tv='waves'),
     'jugendzimmer2000': dict(
-        photos='jugend2000/breit', depth='jugend2000/breit/tiefe.webp', lamp='jugend2000/lampe', post='jugend2000/breit/pfosten', screen=(386, 706, 202, 127), radio=(748, 732, 262, 145), flat=True,
+        photos='jugend2000/raum', depth='jugend2000/raum/tiefe.webp', lamp='jugend2000/lampe', screen=(386, 706, 202, 127), radio=(748, 732, 262, 145), flat=True,
         glass=(757, 397, 184, 277), second=dict(lamp=(310, 1094, '#3f9bff', 110)), speakers=((802, 799), (957, 799)), garlands=((1066, 1730),),
         bulbs=((39, 386), (91, 361), (143, 329), (187, 355), (243, 363), (298, 383), (352, 361), (399, 348), (441, 352), (488, 338)),
         colors=('#2f8bff', '#ff3f9e', '#39ff88', '#ffc21f'), tv='waves'),
@@ -78,8 +78,6 @@ def paste(img, path, x, y, w, h):
 
 for img, light in ((night, 'night'), (day, 'day')):
     lamp = paste(img, f'{room["lamp"]}/{light}.webp', 380, 0, 310, 440)
-    if room.get('post'):
-        paste(img, f'{room["post"]}/{light}.webp', 1024, 0, 37, 1536)
 near = cv2.resize(photo(room['depth'], cv2.IMREAD_GRAYSCALE), (PW, PH), interpolation=cv2.INTER_LINEAR).copy()
 if lamp is not None:
     near[0:440, 380:690] = np.where(lamp[:, :, 0] > 0.5, int(1.33 * 102), near[0:440, 380:690])

@@ -457,9 +457,9 @@ def album(i):
         inside = np.full((720, 560, 4), 255, np.uint8)
         inside[:, :, :3] = hexa('#f3e3c2')
         ALBUM['page'] = inside
-        spots = [('kind/day.webp', (330, 560, 300, 300)), ('80er/breit/day.webp', (640, 320, 380, 380)), ('70er/breit/evening.webp', (320, 560, 320, 320)),
-                 ('90er/breit/day.webp', (1100, 540, 380, 380)), ('evening.webp', (330, 560, 320, 320)), ('kind/day.webp', (600, 700, 380, 380)),
-                 ('90er/breit/night.webp', (300, 600, 320, 320)), ('80er/breit/day.webp', (1380, 600, 380, 380)), ('day.webp', (300, 960, 380, 380))]
+        spots = [('kind/day.webp', (330, 560, 300, 300)), ('80er/raum/day.webp', (640, 320, 380, 380)), ('70er/raum/evening.webp', (320, 560, 320, 320)),
+                 ('90er/raum/day.webp', (1100, 540, 380, 380)), ('evening.webp', (330, 560, 320, 320)), ('kind/day.webp', (600, 700, 380, 380)),
+                 ('90er/raum/night.webp', (300, 600, 320, 320)), ('80er/raum/day.webp', (1380, 600, 380, 380)), ('day.webp', (300, 960, 380, 380))]
         ALBUM['pics'] = [(polaroid(p, b), rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)) for p, b in spots]
     t = i / (N - 1)
     img = np.full((H, W, 3), hexa('#2a1710'), np.uint8)
