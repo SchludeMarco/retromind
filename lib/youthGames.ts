@@ -4,6 +4,8 @@
 // is one entry with its parts. Which ones someone gets to see follows from the
 // year of birth (lib/gameYouth.ts); what they answer is kept there too.
 
+import { MORE_GAMES } from './youthGamesMore';
+
 export type Genre = 'race' | 'sport' | 'fight' | 'action' | 'shooter' | 'adventure' | 'jump' | 'strategy' | 'party';
 export type Say = string | [en: string, de: string];
 
@@ -29,7 +31,7 @@ export interface YouthGame {
 
 const PS2 = 'PS2 · Xbox · GameCube';
 
-export const YOUTH_GAMES: YouthGame[] = [
+const MAIN_GAMES: YouthGame[] = [
   // --- Racing ---
   {
     id: 'burnout', title: 'Burnout', genre: 'race', wiki: 'Burnout 3: Takedown', on: 'PS2 · Xbox · PSP', first: true,
@@ -461,3 +463,7 @@ export const YOUTH_GAMES: YouthGame[] = [
     line: ['Boxed yourself in with your own bomb. Again.', 'Mit der eigenen Bombe eingesperrt. Schon wieder.'],
   },
 ];
+
+/** The best known ones first, then every other series of the time. */
+export const YOUTH_GAMES: YouthGame[] = [...MAIN_GAMES, ...MORE_GAMES];
+export const isMore = (g: YouthGame) => MORE_GAMES.includes(g);

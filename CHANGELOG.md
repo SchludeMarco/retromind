@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Noch viel mehr Spielereihen aus deiner Jugend** (2026-12-25, PR #532):
+  Bei „Deine Games“ gibt es jetzt rund 170 Spiele und Reihen, von Splinter Cell
+  und Dragon Ball Z: Budokai über Stronghold bis Snake auf dem Nokia. Damit du
+  schnell findest, was du gezockt hast, filterst du nach Rennen, Sport, Action
+  und mehr.
+
+- **Mehrere Lieblinge pro Spielereihe** (2026-12-25, PR #532):
+  Bei den kleinen Fragen zu deinen Games tippst du jetzt so viele Antworten an,
+  wie du willst. Auch der Stern geht an mehrere Teile einer Reihe.
+
 - **Deine Gaming-Jugend: Was hast du früher gezockt?** (2026-12-25, PR #531):
   Einmal am Tag fragt RetroMind gleich nach der Ankunft nach den Spielen deiner
   Jugend. Sechs Cover zum Antippen, eine kleine Frage dazu, dann geht es zur

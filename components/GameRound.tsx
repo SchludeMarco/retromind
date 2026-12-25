@@ -4,7 +4,7 @@ import { vibrate } from '../lib/haptics';
 import { celebrate } from '../lib/microFx';
 import { playPop } from '../lib/uiSounds';
 import { gas } from '../lib/speedo';
-import { PER_ROUND, answer, answerPart, answerRound, nextQuestion, openCovers, playCoin, useGameYouth, type Question } from '../lib/gameYouth';
+import { PER_ROUND, answerPicks, answerRound, nextQuestion, openCovers, playCoin, useGameYouth, type Question } from '../lib/gameYouth';
 import type { YouthGame } from '../lib/youthGames';
 import { GameCover } from './GameCover';
 import './gameYouth.css';
@@ -54,41 +54,46 @@ export const CoverPick: React.FC<{ games: YouthGame[]; first: boolean; onDone: (
 };
 
 export const LittleQuestion: React.FC<{ q: Question; onDone: () => void }> = ({ q, onDone }) => {
-  const [picked, setPicked] = useState<number | null>(null);
+  const [picked, setPicked] = useState<number[]>([]);
+  const toggle = (i: number) => {
+    const on = !picked.includes(i);
+    if (on) playCoin(picked.length);
+    else playPop();
+    vibrate(on ? 25 : 10);
+    setPicked(on ? [...picked, i] : picked.filter((p) => p !== i));
+  };
   return (
     <div className="rm-gy-little">
       <div className="rm-gy-little-top">
         <GameCover wiki={q.game.wiki} title={q.game.title} genre={q.game.genre} />
         <div>
-          <span>{q.game.title}</span>
           <h2>{q.text}</h2>
+          <span>{tr('More than one is fine.', 'Mehrere sind erlaubt.')}</span>
         </div>
       </div>
       <div className="rm-gy-options" role="group">
         {q.options.map((o, i) => (
-          <button
-            key={i}
-            type="button"
-            data-quiet
-            className={picked === i ? 'is-on' : ''}
-            onClick={() => {
-              if (picked !== null) return;
-              setPicked(i);
-              playCoin(i);
-              vibrate(25);
-              window.setTimeout(() => {
-                if (q.kind === 'part') answerPart(q.game.id, i);
-                else answer(q.game.id, { [q.kind]: i });
-                gas('games');
-                onDone();
-              }, 550);
-            }}
-          >
+          <button key={i} type="button" data-quiet aria-pressed={picked.includes(i)} className={picked.includes(i) ? 'is-on' : ''} onClick={() => toggle(i)}>
             {o}
             {q.kind === 'part' && <small>{q.game.parts[i][1]}</small>}
           </button>
         ))}
       </div>
+      <button
+        type="button"
+        data-quiet
+        className="rm-gy-go"
+        disabled={!picked.length}
+        onClick={() => {
+          answerPicks(q.game.id, q.kind, picked);
+          gas('games');
+          celebrate();
+          playPop();
+          onDone();
+        }}
+      >
+        {picked.length ? tr(`Done (${picked.length})`, `Fertig (${picked.length})`) : tr('Tap your answers', 'Tipp deine Antworten an')}
+      </button>
     </div>
   );
 };

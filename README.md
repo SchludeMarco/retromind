@@ -57,6 +57,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
 - **Deine Gaming-Jugend** ([`lib/youthGames.ts`](lib/youthGames.ts),
+  [`lib/youthGamesMore.ts`](lib/youthGamesMore.ts) mit zusammen rund 170 Spielen und Reihen,
   [`lib/gameYouth.ts`](lib/gameYouth.ts), [`components/GameCheck.tsx`](components/GameCheck.tsx),
   [`components/GameYouth.tsx`](components/GameYouth.tsx)) – einmal am Tag nach
   der Landung sechs Cover aus der eigenen Jugend zum Antippen und eine kleine

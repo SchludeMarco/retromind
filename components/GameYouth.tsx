@@ -7,10 +7,10 @@ import { playChime, playPop, playTap } from '../lib/uiSounds';
 import { vibrate } from '../lib/haptics';
 import { celebrate } from '../lib/microFx';
 import {
-  GENRE, addOwn, answer, answerPart, answerRound, bigGames, gamerType, gamesFor, playCoin, primePart, questionOf, removeOwn, say, shelfOf, togglePart, useGameYouth,
+  GENRE, addOwn, answer, answerRound, bigGames, gamerType, gamesFor, picks, playCoin, primePart, questionOf, removeOwn, say, shelfOf, togglePart, togglePick, useGameYouth,
   type AskKind, type ShelfGame,
 } from '../lib/gameYouth';
-import type { YouthGame } from '../lib/youthGames';
+import type { Genre, YouthGame } from '../lib/youthGames';
 import type { Game } from '../gaming/data/games';
 import { searchArchive } from '../gaming/lib/archive';
 import { fetchSummary, type WikiSummary } from '../gaming/lib/wiki';
@@ -44,7 +44,8 @@ export const GameYouth: React.FC<Props> = ({ birthYear, memories, onSave }) => {
   const s = useGameYouth();
   const { round, n, next } = useRound(birthYear);
   const [open, setOpen] = useState<string | null>(null);
-  const [all, setAll] = useState(false);
+  const [many, setMany] = useState(9);
+  const [only, setOnly] = useState<Genre | null>(null);
   const shelf = shelfOf(birthYear, s);
   const type = gamerType(shelf);
   const years = useMemo(() => {
@@ -54,6 +55,9 @@ export const GameYouth: React.FC<Props> = ({ birthYear, memories, onSave }) => {
   }, [shelf]);
   const big = bigGames(birthYear);
   const rest = gamesFor(birthYear).filter((g) => !g.big && s.games[g.id]?.s !== 1);
+  const genres = (Object.keys(GENRE) as Genre[]).filter((k) => rest.some((g) => g.genre === k));
+  const kind = only && genres.includes(only) ? only : null;
+  const listed = kind ? rest.filter((g) => g.genre === kind) : rest;
   const dated = shelf.filter((g) => g.year);
   const current = shelf.find((g) => g.id === open);
 
@@ -175,8 +179,23 @@ export const GameYouth: React.FC<Props> = ({ birthYear, memories, onSave }) => {
         <section aria-labelledby="rm-gy-rest">
           <h3 id="rm-gy-rest" className="rm-gy-title">{tr('That was out there too', 'Das gab’s damals auch')}</h3>
           <p className="rm-gy-note">{tr('A tap puts it on your shelf.', 'Ein Tipp stellt es in dein Regal.')}</p>
+          <div className="rm-gy-chips" role="group" aria-label={tr('Kind of game', 'Art des Spiels')}>
+            {[null, ...genres].map((k) => (
+              <button
+                key={k ?? 'all'}
+                type="button"
+                aria-pressed={kind === k}
+                onClick={() => {
+                  setOnly(k);
+                  setMany(9);
+                }}
+              >
+                {k ? `${GENRE[k].icon} ${GENRE[k].name}` : tr('All', 'Alle')}
+              </button>
+            ))}
+          </div>
           <div className="rm-gy-grid">
-            {(all ? rest : rest.slice(0, 9)).map((g) => (
+            {listed.slice(0, many).map((g) => (
               <button
                 key={g.id}
                 type="button"
@@ -194,8 +213,8 @@ export const GameYouth: React.FC<Props> = ({ birthYear, memories, onSave }) => {
               </button>
             ))}
           </div>
-          {!all && rest.length > 9 && (
-            <button type="button" className="rm-gy-more" onClick={() => setAll(true)}>{tr(`Show all ${rest.length}`, `Alle ${rest.length} zeigen`)}</button>
+          {listed.length > many && (
+            <button type="button" className="rm-gy-more" onClick={() => setMany(many + 18)}>{tr(`Show more (${listed.length - many} left)`, `Mehr zeigen (noch ${listed.length - many})`)}</button>
           )}
         </section>
       )}
@@ -410,12 +429,12 @@ const GameDetail: React.FC<{ item: ShelfGame; birthYear: number | null; memory?:
       {g && g.parts.length > 1 && (
         <section>
           <h3>{tr('The whole series', 'Die ganze Reihe')}: {tr(`${had.length} of ${g.parts.length}`, `${had.length} von ${g.parts.length}`)}</h3>
-          <p className="rm-gy-note">{tr('Tap the parts you played. The star marks the one you played the most.', 'Tipp die Teile an, die du gezockt hast. Der Stern markiert den, den du am meisten gezockt hast.')}</p>
+          <p className="rm-gy-note">{tr('Tap the parts you played. The star marks your favorites, as many as you like.', 'Tipp die Teile an, die du gezockt hast. Der Stern markiert deine Lieblinge, so viele du willst.')}</p>
           <ol className="rm-gy-parts">
             {g.parts.map(([name, year], i) => {
               const part = say(name);
               const on = had.includes(i);
-              const most = mine?.part === i;
+              const best = picks(mine?.part).includes(i);
               return (
                 <li key={i}>
                   <button
@@ -433,8 +452,8 @@ const GameDetail: React.FC<{ item: ShelfGame; birthYear: number | null; memory?:
                     <span>{part}<small>{wasAge(year, birthYear)}</small></span>
                   </button>
                   {on && (
-                    <button type="button" data-quiet className="rm-gy-icon" aria-pressed={most} aria-label={tr(`${part}: played the most`, `${part}: am meisten gezockt`)} onClick={() => { playCoin(6); if (most) answer(item.id, { part: undefined }); else answerPart(item.id, i); }}>
-                      {most ? '⭐' : '☆'}
+                    <button type="button" data-quiet className="rm-gy-icon" aria-pressed={best} aria-label={tr(`${part}: favorite`, `${part}: Liebling`)} onClick={() => { if (best) playPop(); else playCoin(6); togglePick(item.id, 'part', i); }}>
+                      {best ? '⭐' : '☆'}
                     </button>
                   )}
                   <button type="button" className="rm-gy-icon" aria-label={tr(`Watch ${part}`, `${part} ansehen`)} onClick={() => setWatch(partName(g, i))}>▶</button>
@@ -450,7 +469,7 @@ const GameDetail: React.FC<{ item: ShelfGame; birthYear: number | null; memory?:
           <h3>{q!.text}</h3>
           <div className="rm-gy-options is-row" role="group">
             {q!.options.map((o, i) => (
-              <button key={i} type="button" data-quiet aria-pressed={mine?.[q!.kind] === i} className={mine?.[q!.kind] === i ? 'is-on' : ''} onClick={() => { playCoin(i); answer(item.id, { [q!.kind]: i }); }}>
+              <button key={i} type="button" data-quiet aria-pressed={picks(mine?.[q!.kind]).includes(i)} className={picks(mine?.[q!.kind]).includes(i) ? 'is-on' : ''} onClick={() => { playCoin(i); togglePick(item.id, q!.kind, i); }}>
                 {o}
               </button>
             ))}
