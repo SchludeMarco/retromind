@@ -276,7 +276,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   „x/4“, Fortschrittsbalken und Serie. Offene Kacheln tragen „Neu“ oder
   „Offen“ und wackeln ab und zu, erledigte bekommen einen grünen Haken. Ein
   Tipp öffnet die Karte in einem Fenster, das von unten hereingleitet; ist sie
-  erledigt, führt „Weiter: …“ direkt zur nächsten offenen. Die Startseite ist
+  erledigt, führt „Weiter: …“ direkt zur nächsten offenen. „Überspringen“ oben
+  links legt eine Karte für heute beiseite ([`lib/todaySkip.ts`](lib/todaySkip.ts)):
+  Sie zählt nicht mehr als offen, aber auch nicht als erledigt, und lässt sich
+  am selben Tag nachholen. Die Startseite ist
   dadurch etwa ein Drittel kürzer. Die Sprünge zum Jahresrätsel und zur Frage
   des Tages (grüner Kasten, Seitenleiste) öffnen jetzt dieses Fenster.
 - **Jahresrätsel „Welches Jahr ist das?“** ([`lib/yearRiddle.ts`](lib/yearRiddle.ts),

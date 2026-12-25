@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Tägliche Karten überspringen': {
+    title: 'Skip the daily cards',
+    text: 'Not in the mood for the lost habit, the riddle, the poll or the question of the day? There is now a “Skip” button at the top left of the card. It takes you straight to the next open card, and the skipped one no longer counts as open today. It doesn’t earn a tick, but you can still do it later the same day.',
+  },
   'Blitz-Mission gleich nach der Landung': {
     title: 'A lightning mission right after the landing',
     text: 'As soon as you arrive in the living room there is something to do: three quick questions about the year you travelled to, one tap each. They come right after NOS Injection, even if you close it or don’t press it. The mission puts 22 MPH on the speedometer, and then a big button leads straight to the next task. The X takes you into the room at once.',
