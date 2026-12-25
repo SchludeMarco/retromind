@@ -49,6 +49,21 @@ let connected = false;
 /** Why the last connection failed (Spotify's own words), or null. */
 export let lastRemoteError: string | null = null;
 let connecting: Promise<boolean> | null = null;
+/** Spotify's own permission screen is open (or about to be). */
+let asking = false;
+// Spotify wants its one-time permission: only a tap can bring that, so the
+// quiet attempts stop until then instead of holding the music up each time.
+let permissionMissing = false;
+export const needsSpotifyPermission = () => permissionMissing;
+// Spotify sometimes never answers; nobody waits for it for good (Marco,
+// 2026-12-25: "Jetzt ladts unendlich lang").
+const QUIET_MS = 8000;
+const ASK_MS = 120000;
+const within = (p: Promise<void>, ms: number): Promise<void> =>
+  new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('timeout')), ms);
+    p.then(resolve, reject).finally(() => clearTimeout(t));
+  });
 let watching = false;
 
 // Waking Spotify in the background can make it carry on with whatever it
@@ -88,21 +103,31 @@ export function connectSpotifyRemote(askPermission = false): Promise<boolean> {
   if (connected) return Promise.resolve(true);
   const clientId = getSpotifyClientId();
   if (!clientId) return Promise.resolve(false);
+  if (!askPermission && (asking || permissionMissing)) return Promise.resolve(false);
+  // A quiet attempt still runs: it can't ask, so the tap asks after it.
+  if (askPermission && connecting && !asking) return connecting.then((ok) => ok || connectSpotifyRemote(true));
   if (!connecting) {
     watchDisconnect();
-    connecting = SpotifyRemote.connect({ clientId, redirectUri: getRedirectUri(), showAuthView: askPermission })
+    asking = askPermission;
+    connecting = within(
+      SpotifyRemote.connect({ clientId, redirectUri: getRedirectUri(), showAuthView: askPermission }),
+      askPermission ? ASK_MS : QUIET_MS
+    )
       .then(() => {
         lastRemoteError = null;
+        permissionMissing = false;
         guardStart();
         if (!ownMusic) SpotifyRemote.pause().catch(() => undefined);
         return (connected = true);
       })
       .catch((e: unknown) => {
         lastRemoteError = String((e as { message?: string })?.message ?? e);
+        permissionMissing = /NotAuthorized|Explicit user authorization/i.test(lastRemoteError);
         return false;
       })
       .finally(() => {
         connecting = null;
+        asking = false;
       });
   }
   return connecting;

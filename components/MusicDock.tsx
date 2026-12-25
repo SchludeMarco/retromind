@@ -6,7 +6,7 @@ import { setMusicVolume, useMusicVolume } from '../lib/musicVolume';
 import { searchSpotify, setAutoTheme, SpotifyHit, useAutoTheme } from '../lib/spotifyApi';
 import { tr } from '../lib/i18n';
 import { openSpotifyApp, retryConnect, useConnectState } from '../lib/spotifyConnect';
-import { lastRemoteError } from '../lib/spotifyRemote';
+import { lastRemoteError, needsSpotifyPermission } from '../lib/spotifyRemote';
 import { beginSpotifyLogin } from '../lib/spotifyAuth';
 import { FavoriteCard, FavoriteHeart, FavoriteSongsList, HeartIcon } from './FavoriteSongs';
 import { useFavoriteSongs } from '../lib/favoriteSongs';
@@ -37,6 +37,9 @@ export interface MusicDockProps {
   source: string;
   playing: boolean;
   ready: boolean;
+  /** The player never got ready: says so, and the play button tries again. */
+  stalled?: boolean;
+  onRetry?: () => void;
   /** false while there is no song list to jump around in. */
   canSkip: boolean;
   onPrev: () => void;
@@ -264,6 +267,22 @@ const RemoteNote: React.FC = () =>
 // to do when the app isn't found or the login is from before.
 const ConnectNote: React.FC = () => {
   const { state, device } = useConnectState();
+  // Android app: Spotify's one-time permission is missing. That is the one
+  // thing to do, so nothing else is explained (Marco, 2026-12-25).
+  if (state !== 'app' && needsSpotifyPermission())
+    return (
+      <div className="music-dock-volume-note">
+        <p>
+          {tr(
+            'Spotify wants your OK once, so RetroMind may play full songs through it.',
+            'Spotify braucht einmal dein Okay, damit RetroMind ganze Songs darüber abspielen darf.'
+          )}
+        </p>
+        <button type="button" className="music-dock-mute" onClick={openSpotifyApp}>
+          {tr('Allow in Spotify', 'In Spotify erlauben')}
+        </button>
+      </div>
+    );
   if (state === 'off')
     return lastRemoteError ? (
       <div className="music-dock-volume-note">
@@ -339,6 +358,8 @@ export const MusicDock: React.FC<MusicDockProps> = ({
   source,
   playing,
   ready,
+  stalled = false,
+  onRetry,
   canSkip,
   onPrev,
   onToggle,
@@ -445,10 +466,10 @@ export const MusicDock: React.FC<MusicDockProps> = ({
                 <Svg d={symbol} size={34} />
               </div>
             )}
-            <p className="music-dock-label">{playing ? tr('Now playing', 'Läuft gerade') : tr('Paused', 'Pausiert')}</p>
+            <p className="music-dock-label">{stalled ? tr('Tap play to try again', 'Tippe auf Play für einen neuen Versuch') : !ready ? tr('One moment', 'Einen Moment') : playing ? tr('Now playing', 'Läuft gerade') : tr('Paused', 'Pausiert')}</p>
             <div className="music-dock-title-row">
               <p className="music-dock-title" aria-live="polite">
-                <FitMarquee text={ready ? shownTitle ?? 'Spotify' : tr('Spotify is loading …', 'Spotify lädt …')} maxSize={22} minSize={14} />
+                <FitMarquee text={ready ? shownTitle ?? 'Spotify' : stalled ? tr('Spotify is not responding', 'Spotify antwortet nicht') : tr('Spotify is loading …', 'Spotify lädt …')} maxSize={22} minSize={14} />
               </p>
               <FavoriteHeart title={ready ? shownTitle : null} uri={favUri} spotifyUri={spotifyUri} image={live?.image ?? null} where={source} className="music-dock-heart" size={22} />
             </div>
@@ -468,8 +489,8 @@ export const MusicDock: React.FC<MusicDockProps> = ({
               <button
                 type="button"
                 className="music-dock-play"
-                onClick={onToggle}
-                disabled={!ready}
+                onClick={stalled ? onRetry : onToggle}
+                disabled={!ready && !stalled}
                 aria-label={playing ? 'Pause' : tr('Play', 'Abspielen')}
                 title={playing ? 'Pause' : tr('Play', 'Abspielen')}
               >

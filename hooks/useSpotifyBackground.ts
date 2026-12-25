@@ -13,7 +13,7 @@ import {
 } from '../lib/spotifyEmbed';
 import { DECADES_DB } from '../constants';
 import { createSpotifyController, useConnectPlayback, usePremiumPlayback } from '../lib/spotifyPremium';
-import { useConnectAttempt } from '../lib/spotifyConnect';
+import { retryConnect, useConnectAttempt } from '../lib/spotifyConnect';
 import { isMuted, setMuted, useMuted } from '../lib/mute';
 import { useConsent } from '../lib/privacy';
 import { createMusicStatus, reportPlayback } from '../lib/musicStatus';
@@ -62,6 +62,8 @@ const playlistOf = (key: string): string | undefined =>
 /** Music fading out when Gaming opens, and back in afterwards (ms). */
 const HOLD_FADE_MS = 2500;
 const HOLD_RETURN_MS = 2500;
+/** Spotify's player gets this long to report ready (ms). */
+const READY_MS = 25000;
 
 export function useSpotifyBackground(decade: string, enabled = true, birthYear: number | null = null, decadeOverXmas = false) {
   // `decadeOverXmas`: a destination was picked, so its decade plays even in the Christmas season.
@@ -71,6 +73,10 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
   const controllerRef = useRef<SpotifyEmbedController | null>(null);
   const unlockedRef = useRef(false);
   const [isReady, setIsReady] = useState(false);
+  // Spotify's player never got ready: the panel says so and offers another
+  // try instead of loading for good (Marco, 2026-12-25).
+  const [stalled, setStalled] = useState(false);
+  const triedAgainRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const playingRef = useRef(false);
   playingRef.current = isPlaying;
@@ -218,6 +224,18 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
     const playlistId = playlistOf(currentDecade);
     if (!playlistId) return;
     let cancelled = false;
+    let gotReady = false;
+    setStalled(false);
+    const giveUp = () => {
+      window.clearTimeout(readyTimer);
+      if (cancelled || gotReady) return;
+      // Once by itself, then only when asked to.
+      if (!triedAgainRef.current) {
+        triedAgainRef.current = true;
+        retryConnect();
+      } else setStalled(true);
+    };
+    const readyTimer = window.setTimeout(giveUp, READY_MS);
     const host = containerRef.current;
     // The first song is already a random one: wait (briefly) for the list.
     playlistTracksWithin(playlistId, 3000)
@@ -241,6 +259,10 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
         controllerRef.current = controller;
         statusRef.current.set({ volume: controller.getVolume?.() ?? null, track: null });
         controller.addListener('ready', () => {
+          gotReady = true;
+          window.clearTimeout(readyTimer);
+          triedAgainRef.current = false;
+          setStalled(false);
           setIsReady(true);
           // play() before the player was ready gets lost: try again now.
           if (startedRef.current && !userPausedRef.current) start();
@@ -264,9 +286,11 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
           if (single && !userPausedRef.current && songEnded(data, heardRef.current)) playDecade();
         });
         start();
-      });
+      })
+      .catch(giveUp);
     return () => {
       cancelled = true;
+      window.clearTimeout(readyTimer);
       controllerRef.current?.destroy();
       controllerRef.current = null;
       setIsReady(false);
@@ -440,6 +464,9 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
   return {
     containerRef,
     isReady,
+    /** Spotify doesn't answer; `retry` builds the player anew. */
+    stalled,
+    retry: retryConnect,
     isPlaying,
     togglePlay,
     allowed,

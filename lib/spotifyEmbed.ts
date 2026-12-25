@@ -51,11 +51,23 @@ let apiPromise: Promise<SpotifyIFrameAPI> | null = null;
 // many controllers end up being created.
 function loadSpotifyIframeApi(): Promise<SpotifyIFrameAPI> {
   if (!apiPromise) {
-    apiPromise = new Promise((resolve) => {
-      window.onSpotifyIframeApiReady = (IFrameAPI) => resolve(IFrameAPI);
+    apiPromise = new Promise((resolve, reject) => {
+      // Not loaded (no connection, a blocker): say so, and load it anew next time.
+      const fail = () => {
+        window.clearTimeout(timer);
+        apiPromise = null;
+        script.remove();
+        reject(new Error('Spotify embed not loaded'));
+      };
+      const timer = window.setTimeout(fail, 12000);
+      window.onSpotifyIframeApiReady = (IFrameAPI) => {
+        window.clearTimeout(timer);
+        resolve(IFrameAPI);
+      };
       const script = document.createElement('script');
       script.src = 'https://open.spotify.com/embed/iframe-api/v1';
       script.async = true;
+      script.onerror = fail;
       document.head.appendChild(script);
     });
   }
