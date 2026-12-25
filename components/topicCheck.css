@@ -55,3 +55,7 @@
 .rm-topic-teaser-main strong { display: block; font: 900 18px/1.2 'Epilogue', system-ui, sans-serif !important; }
 .rm-topic-teaser-swap { flex: none; min-height: 48px; padding: 0 13px; border: 2px solid color-mix(in srgb, var(--tc) 60%, #3a2f63); border-radius: 24px; background: #150d30; font: 800 14px/1 'Plus Jakarta Sans', system-ui, sans-serif; }
 @media (prefers-reduced-motion: reduce) { .rm-topic-hot, .rm-topic-tile, .rm-topic-tile i, .rm-topic-fact, .rm-topic-teaser-main i { animation: none !important; transition: none; } }
+.rm-topic .rm-mission-lamps .is-done { background: #cfc6f5; }
+/* A narrow phone: the button beside it says it already. */
+.rm-topic .rm-mission-kicker { white-space: nowrap; }
+@media (max-width: 385px) { .rm-topic.rm-gy-check .rm-mission-kicker span { display: none; } .rm-topic.rm-gy-check .rm-mission-kicker { font-size: 24px; } }
