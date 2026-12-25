@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Spotify lädt nicht mehr endlos** (2026-12-25, PR #527):
+  Antwortet Spotify nicht, versucht es RetroMind von selbst noch einmal. Klappt
+  auch das nicht, sagt der Player es, und ein Tipp auf Play startet einen neuen
+  Versuch. Fehlt in der Android-App die einmalige Erlaubnis von Spotify, steht
+  dort jetzt nur noch ein kurzer Satz mit dem Knopf „In Spotify erlauben“ statt
+  einer langen Fehlermeldung.
+
 - **Der Player zeigt wieder, was wirklich läuft** (2026-12-25, PR #526):
   Manchmal lief Musik, obwohl im Player „Pausiert“ und ein anderer Song stand.
   Jetzt hört der Beat der Landung immer auf, wenn die Landung vorbei ist. Nach

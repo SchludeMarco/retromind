@@ -1033,6 +1033,8 @@ const App: React.FC = () => {
       source={decadeMusicName}
       playing={spotify.isPlaying}
       ready={spotify.isReady}
+      stalled={spotify.stalled}
+      onRetry={() => { playSFX('click'); spotify.retry(); }}
       canSkip={spotify.canSkip}
       onPrev={() => { playSFX('click'); spotify.playPrevious(); }}
       onToggle={() => { playSFX('click'); spotify.togglePlay(); }}

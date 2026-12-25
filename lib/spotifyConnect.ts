@@ -60,26 +60,38 @@ const WATCH_MS = 15000;
 let lastSource: TokenSource | null = null;
 let watchTimer: number | null = null;
 let looking = false;
+// The device the look-out found, for the player built right after it: asking
+// Spotify again could come back empty, and the music started over every
+// WATCH_MS without ever getting going (Marco, 2026-12-25).
+let spotted: { device: Device; at: number } | null = null;
+// The app didn't take the music although it was listed: leave the embed alone
+// for a while, unless the visitor comes back from the Spotify app.
+const REST_MS = 120000;
+let goneAt = 0;
 
-async function lookForApp() {
+async function lookForApp(back = false) {
   if (looking || state !== 'no-device' || !lastSource || document.hidden) return;
+  if (!back && Date.now() - goneAt < REST_MS) return;
   looking = true;
   try {
     const found = await pickDevice(lastSource);
-    if (found && state === 'no-device') retryConnect();
+    if (found && state === 'no-device') {
+      spotted = { device: found, at: Date.now() };
+      retryConnect();
+    }
   } finally {
     looking = false;
   }
 }
 
 function onBack() {
-  if (!document.hidden) lookForApp();
+  if (!document.hidden) void lookForApp(true);
 }
 
 function watchForApp(on: boolean) {
   if (typeof window === 'undefined') return;
   if (on && watchTimer === null) {
-    watchTimer = window.setInterval(lookForApp, WATCH_MS);
+    watchTimer = window.setInterval(() => void lookForApp(), WATCH_MS);
     document.addEventListener('visibilitychange', onBack);
     window.addEventListener('focus', onBack);
   } else if (!on && watchTimer !== null) {
@@ -146,6 +158,7 @@ async function call(source: TokenSource, method: string, path: string, body?: un
     keepalive,
     headers: { Authorization: `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
+    signal: typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(8000) : undefined,
   }).catch(() => null);
 }
 
@@ -228,7 +241,8 @@ export async function createConnectController(source: TokenSource, scope: string
     setState('login', null);
     return null;
   }
-  let device = await pickDevice(source);
+  let device = spotted && Date.now() - spotted.at < 20000 ? spotted.device : await pickDevice(source);
+  spotted = null;
   if (!device) {
     setState('no-device', null);
     return null;
@@ -253,6 +267,7 @@ export async function createConnectController(source: TokenSource, scope: string
 
   const gone = () => {
     if (destroyed) return;
+    goneAt = Date.now();
     setState('no-device', null);
     // The hook builds a new player: the embed, until the app is back.
     attempt++;
