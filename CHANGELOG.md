@@ -7,6 +7,9 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Du siehst, in welcher Zeit du gerade bist** (2026-12-25, PR #530):
+  Unter „In eine andere Zeit“ steht jetzt das Jahr, in dem du gerade bist.
+
 - **Start ohne NOS Injection** (2026-12-25, PR #529):
   Nach der Ankunft wartet kein NOS-Knopf mehr auf dich. Sobald die Lichter an
   sind, geht es direkt mit der Blitz-Mission weiter, und auch der Tacho schlägt

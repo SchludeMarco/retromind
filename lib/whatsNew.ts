@@ -39,6 +39,10 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'The player shows what really plays again',
     text: 'Sometimes music played although the player said “Paused” and named another song. Now the beat of the landing always ends when the landing is over. After the arcade your own song comes back instead of the last one from the hall, the next fitting song follows right at the end of a song, and pause means pause even if the connection to Spotify was gone for a moment. In the Android app the bar for the position in the song now moves along too.',
   },
+  'Du siehst, in welcher Zeit du gerade bist': {
+    title: 'You can see which time you are in',
+    text: 'Below “To another time” it now says which year you are in.',
+  },
   'Start ohne NOS Injection': {
     title: 'Starting without NOS Injection',
     text: 'No NOS button waits for you after the arrival any more. Once the lights are on, the lightning mission begins right away, and the speedometer suggests NOS only at the very end. If you still want to light it: the small round button keeps hanging at the top right of the room.',

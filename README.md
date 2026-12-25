@@ -746,7 +746,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Bewegung“, im Datensparmodus und auf breiten Bildschirmen entfallen sie.
 - **Tacho in der Stube:** Jede Aktion gibt Gas (22 MPH fürs Mitmachen, 11 fürs
   Anschauen), der Tacho zeigt immer nur einen nächsten Schritt. Bei 88 MPH
-  heißt er „In eine andere Zeit“: Jahrzehnt und Jahr wählen (oder „Überrasch
+  heißt er „In eine andere Zeit“ (darunter das Jahr, in dem man gerade ist): Jahrzehnt und Jahr wählen (oder „Überrasch
   mich“), dann startet der Zeitsprung. Er sitzt als schmale Leiste unter dem
   Zimmer (`lib/speedo.ts`, `components/Speedometer.tsx`,
   `components/YearPicker.tsx`).

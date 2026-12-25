@@ -65,9 +65,11 @@ export const Speedometer: React.FC<{
   task: SpeedTask | null;
   /** The thing in the room that gave the last gas. */
   source: () => HTMLElement | null;
+  /** The year one is in now. */
+  year: number;
   /** At 88: choose another time. */
   onJump: () => void;
-}> = ({ roomRef, task, source, onJump }) => {
+}> = ({ roomRef, task, source, year, onJump }) => {
   const round = useSpeedo();
   const target = speedOf(round);
   const [mph, setMph] = useState(round.shown);
@@ -155,7 +157,10 @@ export const Speedometer: React.FC<{
       {face}
       <span className="rm-speedo-go">
         {at88 ? (
-          <strong>{tr('To another time', 'In eine andere Zeit')}</strong>
+          <>
+            <strong>{tr('To another time', 'In eine andere Zeit')}</strong>
+            <small>{tr(`You are in ${year}`, `Du bist im Jahr ${year}`)}</small>
+          </>
         ) : (
           task && (
             <>

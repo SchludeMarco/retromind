@@ -889,7 +889,7 @@ export const StubeHub: React.FC<{
       </div>
       {jump && (
         <div className="rm-speedo-dock">
-          {speedoOn && <Speedometer roomRef={roomRef} task={task} source={sparkFrom} onJump={() => { playTap(); setChoosing(true); }} />}
+          {speedoOn && <Speedometer roomRef={roomRef} task={task} source={sparkFrom} year={jump.now} onJump={() => { playTap(); setChoosing(true); }} />}
         </div>
       )}
       {jump && choosing && <YearPicker {...jump} onClose={() => setChoosing(false)} />}
