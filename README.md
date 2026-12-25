@@ -56,12 +56,20 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Aufleuchten ([`lib/microFx.ts`](lib/microFx.ts),
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
+- **Dein Thema** ([`lib/topics.ts`](lib/topics.ts), [`lib/topicQuiz.ts`](lib/topicQuiz.ts),
+  [`components/TopicCheck.tsx`](components/TopicCheck.tsx),
+  [`components/TopicTeaser.tsx`](components/TopicTeaser.tsx)) – bei jedem Start nach
+  der Landung: „Was interessiert dich gerade am meisten?“ mit zwölf Themen. Dann
+  drei Fragen dazu, eine über einen selbst (die Antwort kommt ins
+  Erinnerungsbuch) und zwei zum Raten mit einer kleinen Geschichte. Oben rechts
+  führt ein Knopf in den passenden Bereich, bei Gaming in RetroMind Gaming. Die
+  Karte unter dem Zimmer merkt sich das Thema.
 - **Deine Gaming-Jugend** ([`lib/youthGames.ts`](lib/youthGames.ts),
   [`lib/youthGamesMore.ts`](lib/youthGamesMore.ts) mit zusammen rund 170 Spielen und Reihen,
-  [`lib/gameYouth.ts`](lib/gameYouth.ts), [`components/GameCheck.tsx`](components/GameCheck.tsx),
-  [`components/GameYouth.tsx`](components/GameYouth.tsx)) – einmal am Tag nach
-  der Landung sechs Cover aus der eigenen Jugend zum Antippen und eine kleine
-  Frage, dann die Blitz-Mission (die auch nach den eigenen Spielen fragt). Der
+  [`lib/gameYouth.ts`](lib/gameYouth.ts), [`components/GameRound.tsx`](components/GameRound.tsx),
+  [`components/GameYouth.tsx`](components/GameYouth.tsx)) – im Thema Gaming
+  sechs Cover aus der eigenen Jugend zum Antippen und eine kleine
+  Frage (auch die Blitz-Mission fragt nach den eigenen Spielen). Der
   Bereich hinter der Spielkonsole im Jugendzimmer und der pinken Karte zeigt das
   Regal nach Jahren, die Sammlung EA Sports BIG, alle Teile einer Reihe zum
   Abhaken, Videos und Platz für die eigene Geschichte. Eigene Spiele
@@ -77,7 +85,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Lichtstimmungen: Sonnenaufgang, Tag, Abend mit Lampe, Nacht mit Mond).
   Jeder Gegenstand ist ein Bereich: der Wandkalender „Gegenwart“
   (Live-Nachrichten, Heute im Spiel und der Brief), der Fernseher (Videos aus dem
-  Reisejahr in sechs Programmen, [`components/StubeTv.tsx`](components/StubeTv.tsx)),
+  Reisejahr in dreizehn Programmen, [`components/StubeTv.tsx`](components/StubeTv.tsx)),
   der Computer (Heimcomputer im Jugendzimmer der 80er, PC in dem der 90er und in
   den Zimmern der 2000er; öffnet die Spielhalle sofort, ohne Zwischenseite), das Kassettenradio (Radio, Musik
   meiner Kindheit, Lieblingssongs), das Fotoalbum auf dem Couchtisch
@@ -1664,6 +1672,8 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
+- **Themen ausbauen:** mehr Fragen je Thema, auf Wunsch von der KI, und zeigen,
+  welches Thema die Freunde gerade gewählt haben.
 - **Gaming-Jugend für alle:** Katalog um die 70er/80er und die Zeit nach 2010
   erweitern und die Regale der Gäste vergleichen („Das hattet ihr beide“).
 - **Jahresrätsel ausbauen:** abends eine Erinnerung per Mitteilung, wenn das

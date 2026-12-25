@@ -27,6 +27,8 @@ import { openGaming } from '../lib/gamingLink';
 import { gas } from '../lib/speedo';
 import type { JumpProps } from '../components/YearPicker';
 import { openTimetravel, timetravelLinkProps, timetravelOpened, type TimetravelArea } from '../lib/timetravelLink';
+import type { Sparte } from './ExplorationPhase';
+import { TopicTeaser } from '../components/TopicTeaser';
 import { openMusicDock } from '../components/MusicDock';
 import { FavoriteSongsList } from '../components/FavoriteSongs';
 
@@ -45,7 +47,7 @@ export const IntroPhase: React.FC<{
   diaryWritten: boolean;
   onOpenStage: (phase: AppPhase) => void;
   /** Straight into one section of Explore (from a thing in the Stube). */
-  onOpenSparte: (s: 'heroes' | 'glossary') => void;
+  onOpenSparte: (s: Sparte) => void;
   userName: string;
   birthYear: number | null;
   memories: CapturedMemory[];
@@ -554,7 +556,8 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
     };
     return (
       <div className="max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
-        <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} music={!!props.musicPlaying} jump={props.jump} />
+        <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} music={!!props.musicPlaying} jump={props.jump} onSparte={props.onOpenSparte} onSave={onSaveMemory} />
+        <TopicTeaser />
         <GameYouthTeaser birthYear={birthYear} onOpen={() => openStubeArea('games')} />
         {/* Straight into the think lab of Back to the Future (Marco, 2026-12-25). */}
         <a {...timetravelLinkProps('labor')} className="rm-za-teaser no-underline">
@@ -606,7 +609,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
 // news on the phone, the window until Back to the Future was opened once.
 // Today's cards live inside the calendar now, so a call for one of them
 // (the green box, the side panel) first opens the calendar.
-const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: CapturedMemory[]; chatUnread: boolean; music: boolean; jump?: JumpProps }> = ({ panels, memories, chatUnread, music, jump }) => {
+const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: CapturedMemory[]; chatUnread: boolean; music: boolean; jump?: JumpProps; onSparte: (s: Sparte) => void; onSave: (m: CapturedMemory) => void }> = ({ panels, memories, chatUnread, music, jump, onSparte, onSave }) => {
   const { left, done, settled } = useTodayDone(memories);
   // A card done here and now steps on the gas; the question of the day counts as a memory (App.tsx).
   const before = React.useRef(done);
@@ -634,6 +637,9 @@ const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: Cap
     <StubeHub
       music={music}
       jump={jump}
+      memories={memories}
+      onSparte={onSparte}
+      onSave={onSave}
       today={[
         ...(settled.riddle ? [] : [{ id: 'riddle' as const, icon: '🕰️', text: tr('Crack the year riddle', 'Knack das Jahresrätsel'), run: () => openTodayCard('riddle') }]),
         ...(settled.daily ? [] : [{ id: 'memory' as const, icon: '💬', text: tr('Keep a memory', 'Halt eine Erinnerung fest'), run: () => openTodayCard('daily') }]),

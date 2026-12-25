@@ -12,7 +12,7 @@ import './gameYouth.css';
 
 // One round of "What did you play back then?": six covers to tap, or, when all
 // covers are through, a little question about one from the shelf. Asked after
-// the landing (components/GameCheck.tsx) and in the area (components/GameYouth.tsx).
+// the landing (components/TopicCheck.tsx) and in the area (components/GameYouth.tsx).
 
 export const CoverPick: React.FC<{ games: YouthGame[]; first: boolean; onDone: (tapped: string[]) => void }> = ({ games, first, onDone }) => {
   const [touched, setTapped] = useState<string[]>([]);

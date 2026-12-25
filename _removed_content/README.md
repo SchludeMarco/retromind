@@ -316,3 +316,7 @@ gebaut oder ausgeliefert.
   2026-12-25, ersetzt durch Fotos ohne Balken (Marco: „Die Bilder sind nicht
   korrekt, um für einen nahtlosen Übergang zu sorgen“). Vorlagen für
   `scripts/stube-join.py`.
+- `GameCheck-taegliche-gaming-frage.tsx.txt`: die Frage nach den Spielen der
+  Jugend, die einmal am Tag nach der Landung kam (entfernt am 2026-12-25,
+  steckt jetzt im Thema Gaming von `components/TopicCheck.tsx`). `checkDue()` und
+  `checkShown()` dazu standen in `lib/gameYouth.ts` vor PR #535.
