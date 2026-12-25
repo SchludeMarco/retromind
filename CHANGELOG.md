@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Eigene Games hinzufügen, mit oder ohne Reihe** (2026-12-25, PR #533):
+  Fällt dir ein Spiel ein, das fehlt, trägst du es jetzt selbst ein, auch wenn
+  das Archiv es nicht kennt. Du stellst es einzeln ins Regal, ergänzt damit eine
+  bekannte Reihe wie Burnout oder machst eine eigene Reihe auf. Das geht direkt
+  bei der Frage nach der Ankunft, im Regal und in jeder Reihe.
+
 - **Noch viel mehr Spielereihen aus deiner Jugend** (2026-12-25, PR #532):
   Bei „Deine Games“ gibt es jetzt rund 170 Spiele und Reihen, von Splinter Cell
   und Dragon Ball Z: Budokai über Stronghold bis Snake auf dem Nokia. Damit du

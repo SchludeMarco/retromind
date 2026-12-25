@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Eigene Games hinzufügen, mit oder ohne Reihe': {
+    title: 'Add games of your own, in a series or not',
+    text: 'If a game comes to mind that is missing, you can now write it down yourself, even if the archive doesn’t know it. Put it on the shelf on its own, add it to a known series such as Burnout, or start a series of your own. It works right at the question after you arrive, on the shelf and inside every series.',
+  },
   'Mehrere Lieblinge pro Spielereihe': {
     title: 'Several favorites per game series',
     text: 'In the little questions about your games you now tap as many answers as you like. The star can go to several parts of a series, too.',

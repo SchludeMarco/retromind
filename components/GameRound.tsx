@@ -6,6 +6,7 @@ import { playPop } from '../lib/uiSounds';
 import { gas } from '../lib/speedo';
 import { PER_ROUND, answerPicks, answerRound, nextQuestion, openCovers, playCoin, useGameYouth, type Question } from '../lib/gameYouth';
 import type { YouthGame } from '../lib/youthGames';
+import { AddFold } from './AddGame';
 import { GameCover } from './GameCover';
 import './gameYouth.css';
 
@@ -35,6 +36,7 @@ export const CoverPick: React.FC<{ games: YouthGame[]; first: boolean; onDone: (
           </button>
         ))}
       </div>
+      <AddFold label={tr('I remember another one', 'Mir fällt noch eins ein')} />
       <button
         type="button"
         data-quiet
