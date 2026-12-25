@@ -10,11 +10,10 @@ import { FavoriteBands } from './FavoriteBands';
 import { TreasureChest } from './TreasureChest';
 import type { UserProfile } from '../types';
 import { FontSizeControl } from './FontSizeControl';
-import { ColorTintControl } from './ColorTintControl';
+import { StubeColorControl } from './StubeColorControl';
 import { PowerModeControl } from './PowerModeControl';
 import { DECADES_DB } from '../constants';
 import { toggleMuted, useMuted } from '../lib/mute';
-import { THEMES, setTheme, useTheme } from '../lib/theme';
 import { IMPRINT_URL, PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
 import { deleteMyData, downloadMyData } from '../lib/myData';
 import { useSecretAdminTaps } from '../lib/admin';
@@ -98,7 +97,6 @@ export const SettingsModal: React.FC<{
   const muted = useMuted();
   const xmasMode = useXmasMode();
   const xmasSounds = useXmasSounds();
-  const theme = useTheme();
   const onHeadingTap = useSecretAdminTaps();
   // Was on the Google pill at the bottom left until 2026-10-18.
   const sync = useSyncStatus();
@@ -125,7 +123,7 @@ export const SettingsModal: React.FC<{
       {controls}
 
       <FontSizeControl scale={fontScale} onChange={onFontScaleChange} />
-      <ColorTintControl />
+      <StubeColorControl />
       <PowerModeControl />
 
       <div className="mt-6 pt-5 border-t border-retro-ink/20">
@@ -273,34 +271,6 @@ export const SettingsModal: React.FC<{
           )}
         </div>
       )}
-
-      <div className="mt-6 pt-5 border-t border-retro-ink/20">
-        <span className="block text-xs uppercase font-bold text-retro-brown mb-2">{tr('Design & Atmosphere', 'Design & Atmosphäre')}</span>
-        <div role="radiogroup" aria-label={tr('App design', 'Design der App')} className="grid gap-2">
-          {THEMES.map((t) => (
-            <button
-              key={t.id}
-              role="radio"
-              aria-checked={theme === t.id}
-              onClick={() => setTheme(t.id)}
-              className={`retro-button flex items-center gap-3 px-3 py-2 border-2 border-retro-ink text-left ${
-                theme === t.id ? 'bg-retro-highlight' : 'bg-white'
-              }`}
-            >
-              <span className="flex flex-shrink-0" aria-hidden="true">
-                {t.swatches.map((c) => (
-                  <span key={c} className="w-4 h-8 first:rounded-l last:rounded-r" style={{ background: c }} />
-                ))}
-              </span>
-              <span className="flex-grow">
-                <span className="block font-bold text-sm">{theme === t.id ? '● ' : ''}{t.name}</span>
-                <span className="block text-[13px] text-retro-tan">{t.description}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-        <p className="text-[13px] text-retro-tan mt-2">{tr('Takes effect right away and stays saved in this browser.', 'Gilt sofort und bleibt in diesem Browser gespeichert.')}</p>
-      </div>
 
       <div className="mt-6 pt-5 border-t border-retro-ink/20">
         <span className="block text-xs uppercase font-bold text-retro-brown mb-2">{tr('Language', 'Sprache')}</span>

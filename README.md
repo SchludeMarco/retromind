@@ -789,18 +789,18 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Begleiter, ein Knopf „Spielhalle“ direkt in die Gaming-Edition und
   Feedback, „Fragen zur App“ (die KI-Hilfe, früher das runde „?“) und
   darunter alle Einstellungen samt „Wie RetroMind mit deinen Daten umgeht“.
-  In der Stube (Retro Warm) sitzt derselbe Zugang als „Menü“ rechts im
-  Laufband statt am Rand, damit nichts über den Karten liegt. „Nach oben“
-  gibt es nur noch auf großen Bildschirmen. Ein roter Punkt am Griff bzw.
-  am Menü meldet Neues unter „Was ist neu?“. Ist das Fenster offen, bleibt
+  Seit 2026-12-25 sitzt er auch im Zuhause am Rand; das runde „M“ oben rechts
+  und sein eigenes Menü sind weg. „Nach oben“
+  gibt es nur noch auf großen Bildschirmen. Ein roter Punkt am Griff
+  meldet Neues unter „Was ist neu?“. Ist das Fenster offen, bleibt
   der Griff an seinem linken Rand sichtbar und schließt es mit einem Tipp;
   das ✕ oben rechts bleibt beim Scrollen stehen.
-- **Neues Design „Fotoalbum“** (Standard, [`components/album/`](components/album/AlbumChrome.tsx),
+- **Design „Fotoalbum“** (das einzige seit 2026-12-25, [`components/album/`](components/album/AlbumChrome.tsx),
   [`lib/theme.ts`](lib/theme.ts)) – ein durchgehender Look wie ein Fotoalbum
   aus dem Wohnzimmerschrank: cremefarbenes Papier, Petrol, 70er-Orange und
   Senfgelb, Überschriften in Fraunces, Text in Atkinson Hyperlegible (für
-  gute Lesbarkeit gemacht). Oben eine Begrüßung mit Datum, Reiseziel,
-  Adventskalender und dem runden „M“ für das Menü; unten eine feste Leiste
+  gute Lesbarkeit gemacht). Oben eine Begrüßung mit Datum, Reiseziel und
+  Adventskalender; unten eine feste Leiste
   mit fünf Bereichen für das, was man fast jeden Tag öffnet (seit 2026-12-21):
   Zuhause (die Stube), Gegenwart (öffnet den Wandkalender, eine rote Zahl zeigt,
   wie viele Tagesspiele noch offen sind), Radio (öffnet das Kassettenradio),
@@ -810,24 +810,16 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Erinnerungen liegen im Fotoalbum auf dem Couchtisch. Läuft Musik, sitzt
   der Musik-Streifen (Zurück, Play/Pause, Weiter, Titel) direkt über der
   Leiste. Kein Schnee über dem
-  Text. Die alten Designs bleiben in den Einstellungen wählbar; wer bisher
-  Retro Warm hatte, bekommt einmalig das neue Design.
+  Text.
   An ein paar Stellen ist es edel: die Leiste unten aus genarbtem Leder mit
-  Naht und Messingknopf für den aktiven Bereich, das „M“ als glänzende
-  Goldmedaille, die orangen Knöpfe in Hochglanz mit Lichtreflex und die
+  Naht und Messingknopf für den aktiven Bereich, die orangen Knöpfe in Hochglanz mit Lichtreflex und die
   Spielhallen-Karte in Klavierlack ([`index.css`](index.css), Ende).
   Auch die Zugfahrt trägt den Album-Look
   ([`components/train/trainAlbum.css`](components/train/trainAlbum.css)):
   helles Papier statt dunklem Holz, Fenster im Petrol-Rahmen wie ein Foto,
   ruhige gerade Antwortkarten (gewählt = Petrol) und ein klarer orangefarbener
   „Weiterfahren“-Knopf.
-  Das runde „M“ öffnet ein eigenes Menü
-  ([`components/album/AlbumMenu.tsx`](components/album/AlbumMenu.tsx)) mit
-  klaren Gruppen: Profil mit Sicherungsstand, „Hören und Sehen“ (Musik, Ton,
-  Schriftgröße, Aussehen), „Unterwegs“ (Benachrichtigungen, Sprache, als App
-  installieren), „Deine Reise“ (Fahrplan, Lebensleiste, Plauderecke) und
-  „Hilfe“ (Was ist neu?, Fragen zur App, Feedback, Deine Daten); alles Weitere
-  unter „Alle Einstellungen“. Die Spielhalle zeigt im Dezember die Adventstür
+  Die Spielhalle zeigt im Dezember die Adventstür
   des Tages.
 - **Aufgeräumte Stube** (Retro Warm, [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx)) –
   oben der nächste Schritt (die Zugfahrt mit „Wieder einsteigen“), darunter
@@ -930,10 +922,12 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   (`GET /v1/me/library/contains`, Erlaubnis `user-library-read`; ältere
   Logins sehen das erst nach der nächsten Anmeldung). Eine kurze Zeile
   unten bestätigt es. Ohne Login bleibt alles wie oben.
-- **Bildschirmfarbe von Blau bis Orange** – ein Regler in den Einstellungen
-  unter der Schriftgröße färbt die ganze App wärmer (Richtung Orange, wie das
-  Nachtlicht am Handy) oder kühler (Richtung Blau), in allen Designs und in
-  der Gaming-Edition gleich; die Einstellung wird mit synchronisiert
+- **Farbe der Stube** – in den Einstellungen unter der Schriftgröße: acht
+  Farben für die Tapete oder „Wie die Zeit“. Sie gilt bis zum nächsten
+  Zeitsprung, denn jede Zeit bringt ihre eigene Farbe und Dekoration mit
+  ([`lib/stubeStyle.ts`](lib/stubeStyle.ts),
+  [`components/StubeColorControl.tsx`](components/StubeColorControl.tsx)).
+  Den Regler von Blau bis Orange gibt es nur noch in der Gaming-Edition
   ([`lib/colorTint.ts`](lib/colorTint.ts)).
 - **Barrierefreiheit** – Schriftgrößen-Umschalter (A / A+ / A++), größere Grund-
   schrift, Fokus-Ringe, Tastatur-/Esc-Bedienung und Fokus-Falle in Dialogen,
@@ -1043,24 +1037,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   liegen auch die für
   das Geschwister-Logo von RetroMind Gaming; die von Back to the Future liegen
   in dessen eigenem Repo.
-- **Design wählbar** – in den Einstellungen unter „Design & Atmosphäre“:
-  - **Retro Warm** (Standard, entworfen mit Google Stitch, Vorlage in
-    [`docs/stitch/DESIGN.md`](docs/stitch/DESIGN.md)): Pergament und
-    Terrakotta, Schriften Epilogue und Plus Jakarta Sans, runde Karten und
-    Knöpfe, kein Flimmern. Eigener App-Aufbau: schlanke Kopfleiste mit Logo
-    und dem aktuellen Halt (die Bedienung liegt wie überall hinter dem Griff),
-    Startseite mit Jahrzehnt-Überblick (sechs gleich große Knöpfe in zwei
-    Reihen, auf dem Handy drei pro Reihe) und Archiv-Fundstücken, „Erkunden“ als
-    Karten pro Jahrzehnt ([`components/WarmChrome.tsx`](components/WarmChrome.tsx)).
-  - **Klassisch**: vergilbtes Papier mit Röhrenbildschirm-Look.
-  - **Nachtschicht**: dunkel mit warmem Röhrenglühen.
-
-  Weiße Schrift auf Orange/Terrakotta ist in allen Designs gut lesbar
-  (Kontrast mindestens 4,5 : 1), und die Kopfleiste passt auch auf schmale
-  Handys (320 px).
-
-  Die Wahl gilt sofort und bleibt im Browser gespeichert
-  ([`lib/theme.ts`](lib/theme.ts)); Farben stehen in [`index.css`](index.css).
+- **Ein Design: Fotoalbum** – Retro Warm, Klassisch und Nachtschicht sind seit
+  2026-12-25 nicht mehr wählbar ([`lib/theme.ts`](lib/theme.ts)); Farben stehen
+  in [`index.css`](index.css).
   Das gedruckte Erinnerungs-Buch bleibt immer im klassischen Papier-Look.
 
 ### Back to the Future (eigene App)

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { tr } from './i18n';
 import { eraStyle } from './roomEra';
 import { lifeStage, type LifeStage } from './lifeStage';
 
@@ -68,4 +69,53 @@ export function onStubeTime(l: () => void) {
 
 export function useStubeTime(): StubeTime | null {
   return useSyncExternalStore(onStubeTime, getStubeTime, () => null);
+}
+
+// The colour of the Stube, picked by hand in the settings (Marco, 2026-12-25:
+// the only thing about the look one can still change). Like a room picked by
+// hand (lib/stubeRoom.ts) it holds until the next journey: another time brings
+// its own colours and decoration.
+export const STUBE_COLORS = [
+  { id: 'sky', color: '#64b4ea', name: tr('Sky blue', 'Himmelblau') },
+  { id: 'petrol', color: '#3f9aa6', name: tr('Petrol', 'Petrol') },
+  { id: 'green', color: '#86bd48', name: tr('Apple green', 'Apfelgrün') },
+  { id: 'yellow', color: '#f0c02e', name: tr('Sunny yellow', 'Sonnengelb') },
+  { id: 'orange', color: '#dd742a', name: tr('70s orange', '70er-Orange') },
+  { id: 'pink', color: '#f192ab', name: tr('Pink', 'Rosa') },
+  { id: 'violet', color: '#a386e2', name: tr('Violet', 'Violett') },
+  { id: 'sand', color: '#c4b8a6', name: tr('Sand', 'Sand') },
+] as const;
+export type StubeColorId = (typeof STUBE_COLORS)[number]['id'];
+
+const COLOR_KEY = 'retromind.stubeColor.pick';
+let colorPick: { color: StubeColorId; destination: string } | null = (() => {
+  try {
+    const p = JSON.parse(localStorage.getItem(COLOR_KEY) || 'null');
+    return STUBE_COLORS.some((c) => c.id === p?.color) ? p : null;
+  } catch {
+    return null;
+  }
+})();
+
+const getStubeColor = (): StubeColorId | null => (colorPick && colorPick.destination === (current?.destination ?? '') ? colorPick.color : null);
+
+/** null: the colour of the time again. */
+export function setStubeColor(color: StubeColorId | null) {
+  colorPick = color && { color, destination: current?.destination ?? '' };
+  try {
+    if (colorPick) localStorage.setItem(COLOR_KEY, JSON.stringify(colorPick));
+    else localStorage.removeItem(COLOR_KEY);
+  } catch {
+    /* private mode: the choice lasts until reload */
+  }
+  listeners.forEach((l) => l());
+}
+
+export const useStubeColor = (): StubeColorId | null => useSyncExternalStore(onStubeTime, getStubeColor, () => null);
+
+/** The colours the room wears now. */
+export function useStubeTints(): StubeTints {
+  const own = stubeTints(useStubeTime());
+  const id = useStubeColor();
+  return id ? { ...own, wall: STUBE_COLORS.find((c) => c.id === id)!.color } : own;
 }

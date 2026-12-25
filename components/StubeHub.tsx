@@ -5,7 +5,7 @@ import { playPop, playTap } from '../lib/uiSounds';
 import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../lib/daylight';
 import { useWindowWeather } from '../lib/weather';
 import { setStubeRoom, stubeRoomKind, useStubeRoom, type StubeRoomId, type StubeRoomKind } from '../lib/stubeRoom';
-import { stubeTints, useStubeTime, type StubeTints } from '../lib/stubeStyle';
+import { useStubeTime, useStubeTints, type StubeTints } from '../lib/stubeStyle';
 import { useEffectLevel } from '../lib/powerMode';
 import { WallThings } from './WallThings';
 import { wallOf } from '../lib/wallThings';
@@ -448,7 +448,7 @@ export const StubeHub: React.FC<{
   const eco = level === 'eco';
   const SHOT_SRC = room.src;
   const stubeTime = useStubeTime();
-  const tints = stubeTints(stubeTime);
+  const tints = useStubeTints();
   const weather = useWindowWeather();
   const [open, setOpen] = useState<{ id: StubeArea; origin: string } | null>(null);
   const roomRef = useRef<HTMLDivElement>(null);

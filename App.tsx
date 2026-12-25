@@ -38,6 +38,7 @@ import { getLanding, landingFull, prepareLanding, startedToday, startLights, use
 import { wantFilms } from './lib/films';
 import { useBackStep } from './lib/backStep';
 import { LeaveGuard } from './components/LeaveGuard';
+import { wantWall } from './lib/wallThings';
 import { gas, pickNextYear, speedoAt } from './lib/speedo';
 import { endBeat, fadeBeat } from './lib/landingBeat';
 import { setRoomEra } from './lib/roomEra';
@@ -59,7 +60,6 @@ import { AlbumHeader, AlbumTabBar, AlbumTimetravel, type AlbumTab } from './comp
 import { openTimetravel } from './lib/timetravelLink';
 import { openGaming } from './lib/gamingLink';
 import { TimetravelPortal } from './components/TimetravelPortal';
-import { AlbumMenu } from './components/album/AlbumMenu';
 import {
   IntroPhase,
   OnboardingPhase,
@@ -239,8 +239,6 @@ const App: React.FC = () => {
     setIsGuestChatOpen(true);
   });
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  // The photo album's own menu (components/album/AlbumMenu); "Alle Einstellungen" opens the old panel.
-  const [albumMenuOpen, setAlbumMenuOpen] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [isWhatsNewOpen, setIsWhatsNewOpen] = useState(false);
   // Lights the dot; What's New itself (the whole CHANGELOG) loads when opened.
@@ -1056,8 +1054,8 @@ const App: React.FC = () => {
       }}
     />
   ) : null;
-  // On the Stube the menu sits in the ticker at the bottom instead of the
-  // handle at the right edge, so nothing lies over the cards (2026-12-06).
+  // The handle at the right edge opens the settings here too, instead of the
+  // letter at the top right (Marco, 2026-12-25).
   const albumHome = album && verified && !showSplash && phase === 'intro';
   // Gegenwart and Radio in the bar light up while their area of the Stube is open.
   const albumTabShown: AlbumTab = albumTab !== 'home' ? albumTab : stubeArea === 'calendar' ? 'today' : stubeArea === 'radio' ? 'radio' : 'home';
@@ -1084,7 +1082,7 @@ const App: React.FC = () => {
           language can be set before the first note. */}
       {/* While the panel is open the handle stays, docked to its edge, and
           closes it again with one tap (Marco, 2026-12-08). */}
-      {!isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && !onTrain) && (
+      {!isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && warping > 0) && (
         <ControlHandle open={isSettingsOpen} hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} onClose={closeSettingsWithSfx} />
       )}
       {warm && !albumHome && !showSplash && verified && <WarmTopBar phase={phase} onHome={goToStube} onAdvent={openAdvent} />}
@@ -1109,8 +1107,6 @@ const App: React.FC = () => {
         <AlbumHeader
           name={user.name}
           year={travelYear}
-          hasNews={unseenNews || chatUnread}
-          onMenu={() => { playSFX('click'); setAlbumMenuOpen(true); }}
           onAdvent={openAdvent}
         />
       )}
@@ -1142,7 +1138,7 @@ const App: React.FC = () => {
           decade={String(Math.min(2020, Math.max(1960, Math.floor(travelYear / 10) * 10)))}
           onLock={() => {
             // The room takes the screen behind the show, if it is what comes next.
-            if (album && verified && phase === 'intro' && albumTab === 'home' && !interviewOpen && !lifeLineOpen && !lifeQuiz && !albumMenuOpen && !isSettingsOpen && !isChatOpen && !isGuestChatOpen) prepareLanding(quickShow);
+            if (album && verified && phase === 'intro' && albumTab === 'home' && !interviewOpen && !lifeLineOpen && !lifeQuiz && !isSettingsOpen && !isChatOpen && !isGuestChatOpen) prepareLanding(quickShow);
             if (showSpeaksRef.current) announceYear(travelYear);
             else announceWelcomeBack(finishGreeting);
           }}
@@ -1191,29 +1187,6 @@ const App: React.FC = () => {
         />
       )}
 
-      {albumMenuOpen && (
-        <AlbumMenu
-          name={user.name}
-          googleStatus={googleAuth.status}
-          googleUser={googleAuth.user}
-          onGoogleSignIn={handleGoogleSignIn}
-          fontScale={fontScale}
-          onFontScale={(n) => { playSFX('click'); setFontScale(n); }}
-          musicPlaying={spotify.isPlaying}
-          onOpenMusic={() => { playSFX('click'); setAlbumMenuOpen(false); openMusicDock(); }}
-          hasNews={unseenNews}
-          onWhatsNew={() => { playSFX('click'); setAlbumMenuOpen(false); setIsWhatsNewOpen(true); setUnseenNews(false); }}
-          onHelp={() => { playSFX('click'); setAlbumMenuOpen(false); setIsChatOpen(false); setIsGuestChatOpen(false); setIsHelpOpen(true); }}
-          onFeedback={() => { playSFX('click'); setAlbumMenuOpen(false); setIsFeedbackOpen(true); }}
-          onTimetable={verified ? () => { setAlbumMenuOpen(false); openInterview('overview'); } : undefined}
-          onLifeLine={verified ? () => { playSFX('click'); setAlbumMenuOpen(false); setLifeLineOpen(true); } : undefined}
-          onTimetravel={verified ? () => { playSFX('click'); setAlbumMenuOpen(false); openTimetravel(); } : undefined}
-          onGuestChat={verified ? () => { playSFX('click'); setAlbumMenuOpen(false); setIsHelpOpen(false); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
-          chatNews={chatUnread}
-          onAllSettings={() => { playSFX('click'); setAlbumMenuOpen(false); setIsSettingsOpen(true); }}
-          onClose={() => { playSFX('click'); setAlbumMenuOpen(false); }}
-        />
-      )}
       {isSettingsOpen && (
         <SettingsModal
           fontScale={fontScale}
@@ -1428,7 +1401,10 @@ const App: React.FC = () => {
                 now: travelYear,
                 birthYear,
                 surprise: () => pickNextYear(birthYear, travelYear),
-                ready: (y) => wantFilms(dateIn(y), user.birthDate),
+                ready: (y) => {
+                  wantFilms(dateIn(y), user.birthDate);
+                  wantWall(dateIn(y), user.birthDate);
+                },
                 go: travelToYear,
               }}
               onOpenLifeLine={() => { playSFX('click'); setLifeLineOpen(true); }}

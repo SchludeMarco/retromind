@@ -4,8 +4,8 @@ import { AdventCorner } from '../AdventCorner';
 import { timetravelLinkProps, timetravelOpened, type TimetravelArea } from '../../lib/timetravelLink';
 
 // The photo album look's frame (Marco, 2026-12-06, the new surface he chose
-// from the design canvas): a greeting with the menu "M" on top, five areas in
-// a bar at the bottom. Since 2026-12-21 (Marco: "Echt bequem muss das sein")
+// from the design canvas): a greeting on top, five areas in a bar at the
+// bottom; the settings behind the handle at the right edge (ControlHandle). Since 2026-12-21 (Marco: "Echt bequem muss das sein")
 // only what friends open nearly every day: Zuhause, Gegenwart (with the red
 // count of what is still open), Radio, Spielhalle and Future. The train ride
 // and the memories wait in the photo album on the coffee table. Shown on
@@ -24,10 +24,8 @@ const greeting = () => {
 export const AlbumHeader: React.FC<{
   name: string;
   year: number;
-  hasNews: boolean;
-  onMenu: () => void;
   onAdvent: () => void;
-}> = ({ name, year, hasNews, onMenu, onAdvent }) => {
+}> = ({ name, year, onAdvent }) => {
   const first = name.trim().split(/\s+/)[0] || '';
   const today = new Date().toLocaleDateString(getLang() === 'de' ? 'de-DE' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long' });
   return (
@@ -43,15 +41,6 @@ export const AlbumHeader: React.FC<{
       </div>
       <div className="flex items-center gap-2 shrink-0">
         <AdventCorner inBar onOpen={onAdvent} />
-        <button
-          type="button"
-          onClick={onMenu}
-          className="rm-album-avatar"
-          aria-label={hasNews ? tr('Menu (something new)', 'Menü (etwas Neues)') : tr('Menu', 'Menü')}
-        >
-          {(first[0] || 'R').toUpperCase()}
-          {hasNews && <span className="rm-album-avatar-dot" aria-hidden="true" />}
-        </button>
       </div>
     </header>
   );

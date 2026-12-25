@@ -39,6 +39,18 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'The player shows what really plays again',
     text: 'Sometimes music played although the player said “Paused” and named another song. Now the beat of the landing always ends when the landing is over. After the arcade your own song comes back instead of the last one from the hall, the next fitting song follows right at the end of a song, and pause means pause even if the connection to Spotify was gone for a moment. In the Android app the bar for the position in the song now moves along too.',
   },
+  'Einstellungen: am Griff rechts, in jedem Raum': {
+    title: 'Settings: at the handle on the right, in every room',
+    text: 'The handle at the right edge is now there at home, too. One tap opens all settings, and a red dot tells you about news. The round letter at the top right is gone.',
+  },
+  'Nur noch Fotoalbum, dafür die Farbe der Stube wählen': {
+    title: 'Photo album only, but you pick the color of the living room',
+    text: 'RetroMind now always wears the photo album. The other designs and the slider from blue to orange have left the settings. Instead you pick the color of the living room there. It holds until your next time jump.',
+  },
+  'Jede Zeit bringt ihre eigene Dekoration mit': {
+    title: 'Every time brings its own decoration',
+    text: 'When you travel to another time, the right things hang on the wall as soon as you arrive. The 50s now have decoration of their own and no longer the rocket and the peace sign of the 60s.',
+  },
   'In eine andere Zeit: du bestimmst, wohin': {
     title: 'To another time: you decide where to',
     text: 'At 88 MPH you no longer jump blindly into a surprise year. Tap “To another time”, pick a decade and a year, see how old you turned back then, and off you go. If you would still like to be surprised, tap “Surprise me”.',
