@@ -1,5 +1,5 @@
-/* The speedometer in the Stube (components/Speedometer.tsx). It hangs where
-   the NOS button hangs, at the ceiling, where nothing else can be tapped. */
+/* The speedometer in the Stube (components/Speedometer.tsx). It hangs at the
+   ceiling, where nothing else can be tapped; the round NOS button below it. */
 .rm-speedo {
   position: absolute; z-index: 6; left: 50%; top: 10px; translate: -50% 0; display: flex; align-items: center; width: max-content; max-width: calc(100% - 20px);
   border: 2px solid #c9ab78; border-radius: 999px; background: linear-gradient(180deg, #2b1a10, #140b06); color: #fff3dc;

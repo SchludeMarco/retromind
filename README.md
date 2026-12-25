@@ -663,11 +663,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`lib/afterburner.ts`](lib/afterburner.ts)). Drei Sekunden gehalten schlagen
   Flammen hoch, dann zündet Stufe 2 mit Düsenstrahlen, Refrain und Partylicht;
   das X rechts schließt ihn (kleine Animationen wie Zählwerk, Entziffern und
-  gezeichneter Haken: [`components/fx/`](components/fx/)); ohne Berührung geht es nach 8 Sekunden weiter. Danach kommt sofort die
+  gezeichneter Haken: [`components/fx/`](components/fx/)); ohne Berührung geht es nach 5 Sekunden weiter. Seit 2026-12-25
+  ist alles daran kleiner und sanfter, und im Zimmer hängt immer ein runder NOS-Knopf
+  unter dem Tacho, der sich jederzeit halten lässt. Danach kommt sofort die
   **Blitz-Mission** ([`components/BlitzMission.tsx`](components/BlitzMission.tsx),
   [`lib/mission.ts`](lib/mission.ts)): drei Fragen rund ums Reisejahr mit je einem
   Tipp (Was geschah? Welcher Hit? Was war zuerst da?), 22 MPH für den Tacho und
-  ein großer Knopf zur nächsten Aufgabe; erst dann wird das Zimmer wieder zur
+  ein großer Knopf zur nächsten Aufgabe, darunter „Ab in die Zukunft“; erst dann wird das Zimmer wieder zur
   Karte. Der Beat
   ([`lib/landingBeat.ts`](lib/landingBeat.ts)) ist aus Marcos Song „Iron
   House“ (Google Flow Music) vorab geschnitten
@@ -802,7 +804,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Zuhause (die Stube), Gegenwart (öffnet den Wandkalender, eine rote Zahl zeigt,
   wie viele Tagesspiele noch offen sind), Radio (öffnet das Kassettenradio),
   Spielhalle (springt sofort in RetroMind Gaming, ohne Zwischenseite) und Future (startet die Reise nach Back to the Future sofort, mit
-  dem Zeitsprung über der Stube). Gegenwart und Radio leuchten in der
+  dem Zeitsprung über der Stube; ihr Emblem ragt leuchtend aus der Leiste). Gegenwart und Radio leuchten in der
   Leiste, solange ihr Bereich in der Stube offen ist. Zugfahrt und
   Erinnerungen liegen im Fotoalbum auf dem Couchtisch. Läuft Musik, sitzt
   der Musik-Streifen (Zurück, Play/Pause, Weiter, Titel) direkt über der
@@ -1075,7 +1077,7 @@ Code-Namen hier (`Timetravel…`) sind geblieben. RetroMind verlinkt die App
 ([`lib/timetravelLink.ts`](lib/timetravelLink.ts)) über die eigene Tür
 (`/api/admin?view=pass`), die den Gast mit einem Einmal-Code hinüberreicht;
 die Sprache reist als `?lang=` mit, ein Bereich als `area=` (`sprung`,
-`fest`, `vermutung`, `kapsel`).
+`labor`, `fest`, `vermutung`, `kapsel`).
 
 **Wie eine App** ([`components/TimetravelPortal.tsx`](components/TimetravelPortal.tsx)):
 Die App öffnet sich über dieser Seite (Iframe), mit einem Zeitsprung als
@@ -1105,7 +1107,7 @@ ruhiges Überblenden.
 - **Fotoalbum-Look:** eigener Bereich „Future“ in der Leiste unten
   (`AlbumTimetravel` in
   [`components/album/AlbumChrome.tsx`](components/album/AlbumChrome.tsx)) mit
-  Karte und Sprüngen in die vier Bereiche; ein Punkt, bis sie einmal offen
+  Karte und Sprüngen in die Bereiche; unter der Stube eine Karte direkt ins Denklabor; ein Punkt, bis sie einmal offen
   war; dazu „⚡ Back to the Future“ im Menü.
 - **Klassisch und Nachtschicht:** das Symbol mit „Future“ oben rechts, Gaming
   gegenüber; in Retro Warm oben in der Leiste

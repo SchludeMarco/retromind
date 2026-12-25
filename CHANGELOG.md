@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Future ist jetzt immer einen Tipp entfernt** (2026-12-25, PR #525):
+  Der Knopf „Future“ leuchtet größer aus der unteren Leiste heraus. Nach der
+  Blitz-Mission geht es mit „Ab in die Zukunft“ direkt weiter, und unter der
+  Stube wartet eine Karte zum neuen Denklabor. Dort stellst du dein eigenes
+  „Was wäre, wenn …“, folgst den Folgen Schritt für Schritt oder drehst selbst
+  an den Reglern großer Theorien.
+
+- **NOS Injection: kleiner, sanfter, immer da** (2026-12-25, PR #525):
+  Der Knopf nach der Landung ist kleiner. Das Zimmer wackelt nur noch leicht,
+  Flammen, Blitz, Knall und Vibration sind deutlich zahmer, und Stufe 2 brennt
+  kürzer. Dafür hängt im Zimmer jetzt immer ein kleiner runder Knopf mit
+  Flamme: 3 Sekunden halten, und NOS zündet, so oft du willst.
+
 - **Tägliche Karten überspringen** (2026-12-25, PR #524):
   Keine Lust auf die Gewohnheit, das Rätsel, die Umfrage oder die Frage des
   Tages? Oben links in der Karte steht jetzt „Überspringen“. Dann geht es gleich

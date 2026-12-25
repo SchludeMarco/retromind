@@ -20,7 +20,7 @@ import { BlitzMission } from './BlitzMission';
 import { Speedometer, type SpeedTask } from './Speedometer';
 import { gas, useSpeedo, type GasId } from '../lib/speedo';
 import { loadThingFilms, playThingFilm, warmThingFilm } from '../lib/thingFilms';
-import { BURN_MS, callAgain, endLanding, landingFull, roomMounted, settle, skipLights, startMission, useLanding } from '../lib/landing';
+import { BURN_MS, endLanding, fireNos, landingFull, roomMounted, settle, skipLights, startMission, useLanding } from '../lib/landing';
 import './stubeHub.css';
 import { useRoomCall, type Caller } from './useRoomCall';
 import './landing.css';
@@ -523,7 +523,7 @@ export const StubeHub: React.FC<{
       requestAnimationFrame(() => {
         if (landing.stage === 'dark') lookAt(landing.film ? radio : spot(room.screen), 0, 0.5);
         else if (landing.stage === 'lights') lookAt(radio, landing.quick ? 1150 : 2300);
-        else if (landing.stage === 'open' || landing.stage === 'mission') lookAt(radio, 0, 0.3);
+        else if (landing.stage === 'mission') lookAt(radio, 0, 0.3);
       })
     );
     return () => cancelAnimationFrame(raf);
@@ -681,27 +681,30 @@ export const StubeHub: React.FC<{
     p.go(e);
   };
   const tasks: (SpeedTask & { id: GasId; at: StubeArea })[] = [
-    ...(reduced ? [] : [{ id: 'nos' as const, at: 'radio' as const, icon: '🔥', text: tr('Fire the NOS Injection', 'NOS Injection zünden'), run: callAgain }]),
+    ...(reduced ? [] : [{ id: 'nos' as const, at: 'radio' as const, icon: '🔥', text: tr('Fire the NOS Injection', 'NOS Injection zünden'), run: fireNos }]),
     { id: 'mission', at: 'calendar', icon: '🎯', text: tr('Start the lightning mission', 'Starte die Blitz-Mission'), run: startMission },
     ...today.map((t) => ({ ...t, at: 'calendar' as const })),
+    { id: 'window', at: 'window', icon: '⚡', text: tr('Look into the future', 'Schau in die Zukunft'), run: go('window') },
     { id: 'arcade', at: 'pc', icon: '🕹️', text: tr('Play in the arcade', 'Spiel in der Spielhalle'), run: go('pc') },
     { id: 'tv', at: 'tv', icon: '📺', text: tr('Switch the TV on', 'Schalt den Fernseher an'), run: go('tv') },
     { id: 'board', at: 'board', icon: '🌟', text: tr('Meet your heroes', 'Triff deine Helden'), run: go('board') },
     { id: 'shelf', at: 'shelf', icon: '📚', text: tr('Then & now', 'Damals & heute'), run: go('shelf') },
     { id: 'radio', at: 'radio', icon: '📻', text: tr('Look at the radio', 'Schau ins Radio'), run: go('radio') },
     { id: 'train', at: 'train', icon: '🚂', text: tr('Board the train', 'Steig in den Zug'), run: go('train') },
-    { id: 'window', at: 'window', icon: '⚡', text: tr('Look into the future', 'Schau in die Zukunft'), run: go('window') },
     { id: 'phone', at: 'phone', icon: '☎️', text: tr('Pick up the phone', 'Geh ans Telefon'), run: go('phone') },
   ];
   const task = tasks.find((t) => !round.done.includes(t.id) && (t.id === 'arcade' || !!room.things[t.at])) ?? null;
-  // What the mission leads on to: never itself, and not the button that was just there.
-  const afterMission = tasks.find((t) => t.id !== 'nos' && t.id !== 'mission' && !round.done.includes(t.id) && (t.id === 'arcade' || !!room.things[t.at])) ?? null;
+  // What the mission leads on to: never itself, not the button that was just there,
+  // and not the future, which has its own button there.
+  const afterMission = tasks.find((t) => t.id !== 'nos' && t.id !== 'mission' && t.id !== 'window' && !round.done.includes(t.id) && (t.id === 'arcade' || !!room.things[t.at])) ?? null;
   const sparkFrom = () => {
     const last = round.done[round.done.length - 1];
     const at = last === 'arcade' ? 'pc' : last === 'nos' ? 'radio' : last in room.things ? last : 'calendar';
     return roomRef.current?.querySelector<HTMLElement>(`.rm-stube-thing.is-${at}`) ?? null;
   };
-  const speedoOn = !!jump && !full && !landing.calling && !landing.burning;
+  const speedoOn = !!jump && !full && !landing.burning;
+  // The small NOS button always hangs in the card.
+  const nosOn = !reduced && !full && !landing.burning;
 
   const rainy = weather === 'rain' || weather === 'storm';
   // The photo of the current light on top, the next one fading over it, the
@@ -839,8 +842,9 @@ export const StubeHub: React.FC<{
         {dark && <button type="button" className="rm-land-skip" onClick={skipLights} aria-label={tr('Switch all lights on', 'Alle Lichter an')} />}
         {landing.burning && <div className="rm-land-drop" aria-hidden="true" />}
         {(landing.calling || landing.burning) && <Afterburner level={burnLevel} lit={landing.burning} ms={BURN_MS} />}
-        {landing.calling && <LandingCall roomRef={roomRef} level={burnLevel} music={music} />}
-        {landing.stage === 'mission' && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onDone={() => gas('mission')} onClose={endLanding} />}
+        {full && landing.calling && <LandingCall roomRef={roomRef} level={burnLevel} music={music} />}
+        {nosOn && <LandingCall mini roomRef={roomRef} level={burnLevel} music={music} />}
+        {landing.stage === 'mission' && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
         {speedoOn && <Speedometer roomRef={roomRef} task={task} source={sparkFrom} onReady={jump.ready} onJump={jump.go} />}
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {

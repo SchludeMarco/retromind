@@ -49,30 +49,26 @@ html.rm-landed .rm-album-tabs { animation: rm-land-up 0.7s cubic-bezier(0.2, 1.2
 .rm-land-skip { position: absolute; inset: 0; z-index: 5; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* The radio calls: rings run out from it. */
-.rm-stube-room.is-calling .rm-stube-thing.is-radio::before,
-.rm-stube-room.is-calling .rm-stube-thing.is-radio::after {
+.rm-stube-room.is-landing.is-calling .rm-stube-thing.is-radio::before,
+.rm-stube-room.is-landing.is-calling .rm-stube-thing.is-radio::after {
   content: ''; position: absolute; inset: 0; border-radius: 22px; border: 4px solid #ffb347; pointer-events: none;
   animation: rm-land-ring 1.5s ease-out infinite;
 }
-.rm-stube-room.is-calling .rm-stube-thing.is-radio::after { animation-delay: 0.5s; border-color: #ff2fa0; }
+.rm-stube-room.is-landing.is-calling .rm-stube-thing.is-radio::after { animation-delay: 0.5s; border-color: #ff2fa0; }
 @keyframes rm-land-ring { 0% { transform: scale(0.9); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.45); opacity: 0; } }
 
-/* In the card it hangs at the ceiling, where nothing else can be tapped: at the
-   bottom it covered the bookshelf and hid behind the music bar. */
 .rm-land-call {
-  position: absolute; z-index: 7; left: 50%; top: 12px; translate: -50% 0;
+  position: absolute; z-index: 7; left: 50%; bottom: calc(max(5vh, 28px) + env(safe-area-inset-bottom)); translate: -50% 0;
   display: flex; align-items: stretch; border: 2px solid #ffb347; border-radius: 999px; white-space: nowrap; color: #fff3dc;
   background: linear-gradient(180deg, #43230f, #1d0e07);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.55), 0 0 26px rgb(255 138 31 / 0.55);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
   will-change: transform; isolation: isolate;
-  animation: rm-land-pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) backwards, rm-land-beat 0.96s ease-out 0.4s infinite;
+  animation: rm-land-pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
 }
-.is-landing > .rm-land-call { top: auto; bottom: calc(max(7vh, 36px) + env(safe-area-inset-bottom)); }
-.rm-land-call.is-held { animation: none; transform: scale(0.96); border-color: #fff2c0; box-shadow: 0 6px 20px rgb(0 0 0 / 0.55), 0 0 44px rgb(255 150 40 / 0.95); }
+.rm-land-call.is-held { animation: none; transform: scale(0.96); border-color: #fff2c0; box-shadow: 0 6px 20px rgb(0 0 0 / 0.55), 0 0 20px rgb(255 150 40 / 0.6); }
 /* It fills up with fire while it is held. */
 /* Cut to its own round shape, not by the button: some phones let the corners show. */
 .rm-land-call::before { content: ''; position: absolute; inset: 0 var(--land-x-wide, 52px) 0 0; background: linear-gradient(90deg, #d43c00, #ff8a1f); clip-path: inset(0 calc(100% - var(--k, 0) * 100%) 0 0 round 999px 12px 12px 999px); pointer-events: none; }
-.is-landing > .rm-land-call { --land-x-wide: 60px; }
 .rm-land-call.is-held .rm-land-text { text-shadow: 0 1px 3px rgb(60 15 0 / 0.9); }
 .rm-land-call.is-held .rm-land-text small { color: #fff3dc; }
 html.rm-nos .rm-youth { opacity: 0 !important; transition: opacity 0.2s ease; }
@@ -83,18 +79,21 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
   display: flex; align-items: center; gap: 12px; padding: 7px 14px 7px 7px; text-align: left;
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
-.is-landing > .rm-land-call .rm-land-hold { gap: 14px; padding: 10px 16px 10px 10px; }
 .rm-land-x { display: grid; place-items: center; width: 52px; padding-right: 6px; border-left: 1px solid rgb(255 179 71 / 0.4); color: #ffcf8a; }
-.is-landing > .rm-land-call .rm-land-x { width: 60px; }
 :is(.rm-land-hold, .rm-land-x):focus-visible { outline: 3px solid #fff; outline-offset: -5px; border-radius: 999px; }
 @keyframes rm-land-pop { from { transform: scale(0.8); opacity: 0; } }
 @keyframes rm-land-beat { 0% { transform: scale(1.05); } 40%, 100% { transform: scale(1); } }
-.rm-land-dial { flex: none; width: 54px; height: 54px; }
-.is-landing > .rm-land-call .rm-land-dial { width: 76px; height: 76px; }
+.rm-land-dial { flex: none; width: 44px; height: 44px; }
+/* The round one in the card: under the ceiling at the right, below the
+   speedometer, where nothing else can be tapped. Held, it says how long. */
+.rm-land-call.is-mini { left: auto; right: 10px; top: 92px; bottom: auto; translate: none; border-width: 1px; animation: none; }
+.is-mini::before { --land-x-wide: 0px; border-radius: 999px; }
+.is-mini .rm-land-hold { flex-direction: row-reverse; gap: 10px; padding: 2px; }
+.is-mini .rm-land-text { display: none; }
+.is-mini:is(.is-held, .is-hint) .rm-land-text { display: flex; padding-left: 16px; }
 .rm-land-arc { stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--k, 0) * 100); }
 .rm-land-text { display: flex; flex-direction: column; }
-.rm-land-text strong { font: 900 clamp(18px, 5cqi, 24px)/1.15 'Epilogue', system-ui, sans-serif; }
-.is-landing > .rm-land-call strong { font-size: clamp(19px, 5.7vw, 30px); }
+.rm-land-text strong { font: 900 17px/1.15 'Epilogue', system-ui, sans-serif; }
 .rm-land-text small { font: 700 14px/1.35 'Plus Jakarta Sans', system-ui, sans-serif; color: #ffdca8; font-variant-numeric: tabular-nums; }
 
 /* The further it is turned up, the more the room shakes; then it drops. */
@@ -102,24 +101,27 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
 /* --u: a hundredth of a room of normal width. In the wide rooms 1cqi is twice
    that, which threw them so far that the bare edge showed. */
 .rm-stube-pan { --u: calc(var(--rm-room-h) / 150); }
+/* Stage 2 only nudges the room (Marco, 2026-12-25: "nicht mehr so brutal"). */
+.rm-stube-room.is-drop > .rm-stube-pan { --u: calc(var(--rm-room-h) / 500); }
 @keyframes rm-land-shake {
   0%, 100% { translate: 0 0; }
   25% { translate: calc(var(--rm-crank, 0) * calc(var(--u) * 1.7)) calc(var(--rm-crank, 0) * calc(var(--u) * -1.1)); }
   50% { translate: calc(var(--rm-crank, 0) * calc(var(--u) * -1.5)) calc(var(--rm-crank, 0) * calc(var(--u) * 1.3)); }
   75% { translate: calc(var(--rm-crank, 0) * calc(var(--u) * 1)) calc(var(--rm-crank, 0) * calc(var(--u) * 1.4)); }
 }
-.rm-stube-room.is-drop > .rm-stube-pan > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-thump 0.48s cubic-bezier(0.1, 0.7, 0.3, 1) 9, rm-land-thrust 4.6s ease-out both; }
-@keyframes rm-land-thump { 0% { scale: 1.07; } 100% { scale: 1; } }
+.rm-stube-room.is-drop > .rm-stube-pan > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-thump 0.48s cubic-bezier(0.1, 0.7, 0.3, 1) 4, rm-land-thrust 3s ease-out both; }
+@keyframes rm-land-thump { 0% { scale: 1.02; } 100% { scale: 1; } }
 /* Thrown back by the thrust, trembling, then slowly at rest. */
 @keyframes rm-land-thrust {
   0% { translate: 0 0; } 4% { translate: 0 calc(var(--u) * 5); } 7% { translate: calc(var(--u) * -1.6) calc(var(--u) * 3); } 10% { translate: calc(var(--u) * 1.6) calc(var(--u) * 4); } 13% { translate: calc(var(--u) * -1.4) calc(var(--u) * 2.4); } 16% { translate: calc(var(--u) * 1.3) calc(var(--u) * 3); }
   20% { translate: calc(var(--u) * -1.1) calc(var(--u) * 1.8); } 24% { translate: calc(var(--u) * 1) calc(var(--u) * 2.2); } 29% { translate: calc(var(--u) * -0.8) calc(var(--u) * 1.3); } 34% { translate: calc(var(--u) * 0.7) calc(var(--u) * 1.5); } 40% { translate: calc(var(--u) * -0.5) calc(var(--u) * 0.9); } 47% { translate: calc(var(--u) * 0.4) calc(var(--u) * 1); } 56% { translate: calc(var(--u) * -0.25) calc(var(--u) * 0.5); } 68% { translate: calc(var(--u) * 0.15) calc(var(--u) * 0.3); } 100% { translate: 0 0; }
 }
-.rm-land-drop { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle at 50% 45%, #fff, #ffd36b 30%, rgb(255 47 160 / 0.7) 65%, transparent); animation: rm-land-drop 0.8s ease-out both; }
+.rm-land-drop { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle at 50% 45%, #fff, #ffd36b 30%, rgb(255 47 160 / 0.7) 65%, transparent); opacity: 0; animation: rm-land-puff 0.6s ease-out; }
+@keyframes rm-land-puff { from { opacity: 0.35; } to { opacity: 0; } }
 @keyframes rm-land-drop { from { opacity: 0.95; } to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .rm-land-call, .rm-stube-room.is-calling .rm-stube-thing.is-radio::before, .rm-stube-room.is-calling .rm-stube-thing.is-radio::after,
+  .rm-land-call, .rm-stube-room.is-landing.is-calling .rm-stube-thing.is-radio::before, .rm-stube-room.is-landing.is-calling .rm-stube-thing.is-radio::after,
   .rm-stube-room > .rm-stube-pan > *, .rm-land-flash, .rm-land-drop, .rm-burner-stage, html.rm-landed :is(.rm-album-head, .rm-album-tabs) { animation: none !important; }
 }
 
@@ -133,11 +135,10 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
 .rm-land-lamp { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle at 12% 12%, #fff, #ffe9b8 35%, #ffcf7a 75%); animation: rm-land-drop 0.75s ease-out both; }
 
 /* The afterburner (components/Afterburner.tsx). */
-.rm-burner { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+.rm-burner { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; opacity: 0.75; }
 .rm-burner-stage {
-  position: absolute; z-index: 6; left: 0; right: 0; top: 30%; margin: 0; text-align: center; pointer-events: none;
-  font: italic 900 clamp(48px, 19vw, 150px)/1 'Epilogue', system-ui, sans-serif; letter-spacing: -0.03em; text-transform: uppercase; color: #fff;
+  position: absolute; z-index: 6; left: 0; right: 0; top: 34%; margin: 0; text-align: center; pointer-events: none;
+  font: italic 900 clamp(32px, 11vw, 72px)/1 'Epilogue', system-ui, sans-serif; letter-spacing: -0.03em; text-transform: uppercase; color: #fff;
   text-shadow: 0 0 18px #7fc4ff, 0 0 46px #2f6bff, 0 6px 0 rgb(10 20 80 / 0.7); animation: rm-burner-stage 1.9s cubic-bezier(0.1, 0.9, 0.2, 1) both;
 }
-.rm-stube-room:not(.is-landing) > .rm-burner-stage { font-size: clamp(36px, 15vw, 80px); }
-@keyframes rm-burner-stage { 0% { transform: scale(5); opacity: 0; } 14% { transform: scale(1); opacity: 1; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes rm-burner-stage { 0% { transform: scale(1.5); opacity: 0; } 14% { transform: scale(1); opacity: 1; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1.15); opacity: 0; } }

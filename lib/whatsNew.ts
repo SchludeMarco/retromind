@@ -31,6 +31,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Future ist jetzt immer einen Tipp entfernt': {
+    title: 'Future is now always one tap away',
+    text: 'The “Future” button glows larger out of the bar at the bottom. After the lightning mission “Off into the future” leads straight on, and below the living room a card opens the new think lab. There you ask your own “What if …”, follow the consequences step by step, or turn the dials of big theories yourself.',
+  },
+  'NOS Injection: kleiner, sanfter, immer da': {
+    title: 'NOS Injection: smaller, gentler, always there',
+    text: 'The button after the landing is smaller. The room only shakes a little, flames, flash, blast and vibration are much tamer, and stage 2 burns shorter. In return a small round button with a flame now always hangs in the room: hold it for 3 seconds and NOS lights, as often as you like.',
+  },
   'Tägliche Karten überspringen': {
     title: 'Skip the daily cards',
     text: 'Not in the mood for the lost habit, the riddle, the poll or the question of the day? There is now a “Skip” button at the top left of the card. It takes you straight to the next open card, and the skipped one no longer counts as open today. It doesn’t earn a tick, but you can still do it later the same day.',
