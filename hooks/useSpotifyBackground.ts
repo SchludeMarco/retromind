@@ -19,16 +19,20 @@ import { useConsent } from '../lib/privacy';
 import { createMusicStatus, reportPlayback } from '../lib/musicStatus';
 import { SpotifyHit, useSpotifyApi } from '../lib/spotifyApi';
 import { youthPool } from '../lib/youthMusic';
-import { useChristmas } from '../lib/season';
+import { afterChristmasEve, METAL_XMAS_PLAYLIST, useChristmas } from '../lib/season';
 import { tr } from '../lib/i18n';
 import { isMusicHeld, onMusicDuck, onMusicHold } from '../lib/musicDuck';
 
 // In the Christmas season (lib/season.ts, Marco 2026-10-14: "im Radio soll
 // automatisch Weihnachtsmusik laufen") the radio plays Spotify's editorial
-// "Christmas Hits" instead of the decade's playlist.
+// "Christmas Hits" instead of the decade's playlist, and once Christmas Eve is
+// over "Metal Christmas", the same as in the arcade (Marco, 2026-12-25).
 const XMAS_MUSIC = 'xmas';
 const XMAS_PLAYLIST = '37i9dQZF1DX0Yxoavh5qJV';
-const playlistOf = (key: string): string | undefined => (key === XMAS_MUSIC ? XMAS_PLAYLIST : DECADES_DB[key]?.spotifyPlaylistId);
+const METAL_XMAS_MUSIC = 'xmas-metal';
+const isXmasMusic = (key: string) => key === XMAS_MUSIC || key === METAL_XMAS_MUSIC;
+const playlistOf = (key: string): string | undefined =>
+  key === XMAS_MUSIC ? XMAS_PLAYLIST : key === METAL_XMAS_MUSIC ? METAL_XMAS_PLAYLIST : DECADES_DB[key]?.spotifyPlaylistId;
 
 // Auto-plays the current decade's official Spotify playlist in the
 // background, starting the moment the visitor's first tap/click/keypress
@@ -62,7 +66,7 @@ const HOLD_RETURN_MS = 2500;
 export function useSpotifyBackground(decade: string, enabled = true, birthYear: number | null = null, decadeOverXmas = false) {
   // `decadeOverXmas`: a destination was picked, so its decade plays even in the Christmas season.
   const christmas = useChristmas() && !decadeOverXmas;
-  const currentDecade = christmas ? XMAS_MUSIC : decade;
+  const currentDecade = christmas ? (afterChristmasEve() ? METAL_XMAS_MUSIC : XMAS_MUSIC) : decade;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const controllerRef = useRef<SpotifyEmbedController | null>(null);
   const unlockedRef = useRef(false);
@@ -288,7 +292,7 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
   // The person's own years, once signed in: their songs take over from the
   // next song on (the one playing keeps going).
   useEffect(() => {
-    if (!allowed || !signedIn || currentDecade === XMAS_MUSIC) {
+    if (!allowed || !signedIn || isXmasMusic(currentDecade)) {
       youthRef.current = {};
       setYouthLabel(null);
       return;
@@ -446,7 +450,7 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
     /** spotify:track:… of that song, when one single song plays. */
     songUri: special ? (special.kind === 'track' ? special.uri : null) : song ? `spotify:track:${song}` : null,
     /** "Hits von 1983–1989" while the songs come from the person's own years. */
-    youthLabel: christmas ? tr('Christmas songs', 'Weihnachtslieder') : youthLabel,
+    youthLabel: currentDecade === METAL_XMAS_MUSIC ? 'Metal Christmas' : christmas ? tr('Christmas songs', 'Weihnachtslieder') : youthLabel,
     /** A single random song plays, so next/back can switch songs. */
     canSkip: !!song || !!special,
     status: statusRef.current,

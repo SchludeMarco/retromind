@@ -17,6 +17,17 @@ export function isChristmasTime(d = new Date()): boolean {
   return m === 10 || m === 11 || (m === 0 && d.getDate() <= 6);
 }
 
+/** Christmas Eve is over (Marco, 2026-12-25: "Die normale Weihnachtsmusik kann
+ *  jetzt auch weg. Heiligabend war gestern"): from December 25 to the end of
+ *  the season the radio plays "Metal Christmas" like the arcade, and the
+ *  jingles and "Ho ho ho" are silent. */
+export function afterChristmasEve(d = new Date()): boolean {
+  return isChristmasTime(d) && (d.getMonth() === 0 || (d.getMonth() === 11 && d.getDate() > 24));
+}
+
+/** Spotify's "Metal Christmas", in the arcade all season long. */
+export const METAL_XMAS_PLAYLIST = '37i9dQZF1DX0LctmTPNQ3v';
+
 /** Days until the next November 1 (0 while the season runs). */
 export function daysUntilChristmasTime(d = new Date()): number {
   if (isChristmasTime(d)) return 0;

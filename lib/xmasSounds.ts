@@ -1,5 +1,5 @@
 import { isMuted } from './mute';
-import { xmasSoundsOn } from './season';
+import { afterChristmasEve, xmasSoundsOn } from './season';
 
 // Christmas sounds (Marco, 2026-10-14: "Während der Weihnachtszeit sollten
 // viele kleine blinkende Lichter leuchten und ein entsprechender Ton
@@ -8,12 +8,12 @@ import { xmasSoundsOn } from './season';
 // "Jingle Bells" on a glockenspiel, and every few jingles Santa's deep
 // "Ho ho ho". Synthesized with Web Audio and the browser's speech, silent
 // while the sound is off (lib/mute.ts). components/ChristmasDeco.tsx
-// decides when.
+// decides when. After Christmas Eve they are silent (lib/season.ts).
 
 let ctx: AudioContext | null = null;
 
 function audio(): AudioContext | null {
-  if (isMuted() || !xmasSoundsOn()) return null;
+  if (isMuted() || !xmasSoundsOn() || afterChristmasEve()) return null;
   try {
     if (!ctx || ctx.state === 'closed') {
       const AC = window.AudioContext || (window as any).webkitAudioContext;
@@ -90,7 +90,7 @@ export function playJingle() {
 
 /** Santa's deep "Ho ho ho" in the browser's own voice. */
 export function playHoHoHo() {
-  if (isMuted() || !xmasSoundsOn()) return;
+  if (isMuted() || !xmasSoundsOn() || afterChristmasEve()) return;
   const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
   // Never over the time machine's announcer.
   if (!synth || synth.speaking) return;

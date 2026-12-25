@@ -8,6 +8,12 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Metal Christmas statt Weihnachtslieder** (2026-12-25, PR #523):
+  Heiligabend ist vorbei: Ab dem 25. Dezember läuft im Radio
+  dieselbe Musik wie in der Spielhalle, „Metal Christmas“. Glöckchen und
+  „Ho ho ho“ schweigen dann. Ab dem 1. November kommen die normalen
+  Weihnachtslieder wieder.
+
 - **Die Dinge in der Stube erwachen** (2026-12-24, PR #518):
   Tippst du etwas an, wächst ein kurzer Film daraus hervor: Der Fernseher
   springt mit Rauschen an und zieht dich in den Sonnenuntergang, das Radio

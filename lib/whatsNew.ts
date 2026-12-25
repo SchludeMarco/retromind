@@ -31,6 +31,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Blitz-Mission gleich nach der Landung': {
+    title: 'A lightning mission right after the landing',
+    text: 'As soon as you arrive in the living room there is something to do: three quick questions about the year you travelled to, one tap each. They come right after NOS Injection, even if you close it or don’t press it. The mission puts 22 MPH on the speedometer, and then a big button leads straight to the next task. The X takes you into the room at once.',
+  },
+  'Metal Christmas statt Weihnachtslieder': {
+    title: 'Metal Christmas instead of Christmas songs',
+    text: 'Christmas Eve is over: from December 25 the radio plays the same music as the arcade, “Metal Christmas”. The jingles and “Ho ho ho” are silent then. The usual Christmas songs return on November 1.',
+  },
   'Ruhigerer Tacho': {
     title: 'A calmer speedometer',
     text: 'The “Step on the gas” hint and the NOS button now lie firmly on a layer of their own above the room, to stop the flickering. The red boxes behind the digits are gone.',

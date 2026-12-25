@@ -342,8 +342,8 @@ export const SettingsModal: React.FC<{
         </div>
         <p className="text-[13px] text-retro-tan mt-2">
           {tr(
-            'Fairy lights, snow, Christmas songs on the radio, jingles, the advent calendar and Grandma’s Christmas bakery in the cookbook. Automatic means November 1 to January 6; Off turns all of it off.',
-            'Lichterkette, Schnee, Weihnachtslieder im Radio, Glöckchen, Adventskalender und Omas Weihnachtsbäckerei im Kochbuch. Automatisch heißt vom 1. November bis 6. Januar; Aus schaltet alles ab.'
+            'Fairy lights, snow, Christmas songs on the radio, jingles, the advent calendar and Grandma’s Christmas bakery in the cookbook. Automatic means November 1 to January 6; from December 25 the radio plays Metal Christmas and the jingles are silent. Off turns all of it off.',
+            'Lichterkette, Schnee, Weihnachtslieder im Radio, Glöckchen, Adventskalender und Omas Weihnachtsbäckerei im Kochbuch. Automatisch heißt vom 1. November bis 6. Januar; ab dem 25. Dezember läuft im Radio Metal Christmas, und die Glöckchen schweigen. Aus schaltet alles ab.'
           )}
         </p>
         <label className="mt-2 flex items-center gap-3 py-1.5 text-sm font-bold cursor-pointer">

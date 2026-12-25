@@ -18,7 +18,7 @@ import { useConsent } from '../../lib/privacy';
 import { createMusicStatus, reportPlayback } from '../../lib/musicStatus';
 import { SpotifyHit } from '../../lib/spotifyApi';
 import { tr } from '../../lib/i18n';
-import { useChristmas } from '../../lib/season';
+import { METAL_XMAS_PLAYLIST, useChristmas } from '../../lib/season';
 import { chip } from './chiptune';
 
 // 80s heavy metal from Spotify as the hall's background music (Marco,
@@ -41,7 +41,7 @@ export const HALL_PLAYLIST_ID = '1E2hgVebCef1A0yXos0aQP';
 // Spotify's "Metal Christmas" instead (Marco, 2026-11-23: "Bei RetroMind
 // gaming sollte als Musik zur Weihnachtszeit die Playlist 'Metal Christmas'
 // laufen"). Same random order, same watchdog and chiptune fallback.
-export const XMAS_HALL_PLAYLIST_ID = '37i9dQZF1DX0LctmTPNQ3v';
+export const XMAS_HALL_PLAYLIST_ID = METAL_XMAS_PLAYLIST;
 
 // Signed in with Premium, the song that plays inside is already heard in
 // front of the door (Marco, 2026-10-07 and 2026-10-08), muffled and bassy as

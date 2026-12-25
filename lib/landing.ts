@@ -22,11 +22,13 @@ import { dayKey } from './dailyQuestion';
 //   lights  strikes 1 … 5 (LIGHTS)
 //   call    the radio calls, the room still fills the screen
 //   drop    it was turned up
-//   open    the room is its card again; the call stays for a while if unanswered
+//   mission three quick questions to tap (components/BlitzMission.tsx), however the
+//           call ended: nobody stands in the room looking for something to do
+//   open    the room is its card again; only the speedometer calls the button back there
 //
 // Drawn by components/StubeHub.tsx and components/LandingCall.tsx.
 
-export type LandingStage = 'off' | 'dark' | 'lights' | 'call' | 'drop' | 'open';
+export type LandingStage = 'off' | 'dark' | 'lights' | 'call' | 'drop' | 'mission' | 'open';
 export interface Landing {
   stage: LandingStage;
   /** How many lights are on, 0 … LIGHTS. */
@@ -69,7 +71,7 @@ const clearTimers = () => {
 };
 
 /** The room fills the screen and everything else steps aside. */
-export const landingFull = (s: LandingStage) => s === 'dark' || s === 'lights' || s === 'call' || s === 'drop';
+export const landingFull = (s: LandingStage) => s === 'dark' || s === 'lights' || s === 'call' || s === 'drop' || s === 'mission';
 
 function set(next: Partial<Landing>) {
   const was = landingFull(state.stage);
@@ -177,16 +179,19 @@ export function skipLights() {
   strike(LIGHTS);
 }
 
-/** The room becomes its card again. */
+/** The call is over, answered or not: straight on to the mission. */
 export function settle() {
-  if (!landingFull(state.stage)) return;
-  const { calling } = state;
+  if (state.stage !== 'call' && state.stage !== 'drop') return;
+  if (state.calling) fadeBeat(4);
+  startMission();
+}
+
+/** Three quick questions, the room still filling the screen. Also from the speedometer. */
+export function startMission() {
+  if (!rooms || state.burning) return;
   clearTimers();
-  set({ stage: 'open', lit: LIGHTS });
-  if (calling) {
-    fadeBeat(4);
-    later(endLanding, WAIT_MS);
-  } else endLanding();
+  if (!landingFull(state.stage)) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  set({ stage: 'mission', lit: LIGHTS, calling: false, film: null });
 }
 
 /** Someone is steering the room: no more waiting for the call to time out. */
@@ -215,7 +220,7 @@ function drop() {
   ignite(BURN_MS / 1000);
   const full = state.stage === 'call';
   set({ stage: full ? 'drop' : 'open', calling: false, party: true, burning: true });
-  window.setTimeout(() => set({ burning: false }), BURN_MS);
+  window.setTimeout(() => set({ burning: false }), BURN_MS - 50);
   window.clearTimeout(partyTimer);
   partyTimer = window.setTimeout(() => set({ party: false }), PARTY_MS);
   // The chorus plays on for a while, unless the visitor's own music takes over before (App.tsx).

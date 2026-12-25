@@ -472,8 +472,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Kochbuch die Weihnachtsbäckerei (Plätzchen, Bratäpfel, Kinderpunsch), und
   die Zeitreise trägt Weihnachtslook: Lichterkette oben, viele kleine
   blinkende Lichter und Schnee hinter den Seiten, Weihnachtsrot als Akzent,
-  und im Radio laufen Weihnachtslieder (Spotify „Christmas Hits“). Alle ein
-  bis zwei Minuten klingt leise ein Schlittenglocken-Jingle, jedes dritte
+  und im Radio laufen Weihnachtslieder (Spotify „Christmas Hits“),
+  ab dem 25. Dezember stattdessen „Metal Christmas“ wie in der Spielhalle. Bis
+  Heiligabend klingt alle ein
+  bis zwei Minuten leise ein Schlittenglocken-Jingle, jedes dritte
   Mal mit „Ho ho ho“ (stumm bei ausgeschaltetem Ton, einzeln abschaltbar,
   [`lib/xmasSounds.ts`](lib/xmasSounds.ts)). In den Einstellungen „Weihnachtslook“:
   Automatisch, jetzt an oder aus
@@ -658,7 +660,12 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`lib/afterburner.ts`](lib/afterburner.ts)). Drei Sekunden gehalten schlagen
   Flammen hoch, dann zündet Stufe 2 mit Düsenstrahlen, Refrain und Partylicht;
   das X rechts schließt ihn (kleine Animationen wie Zählwerk, Entziffern und
-  gezeichneter Haken: [`components/fx/`](components/fx/)); ohne Berührung wird es nach 8 Sekunden wieder zur Karte. Der Beat
+  gezeichneter Haken: [`components/fx/`](components/fx/)); ohne Berührung geht es nach 8 Sekunden weiter. Danach kommt sofort die
+  **Blitz-Mission** ([`components/BlitzMission.tsx`](components/BlitzMission.tsx),
+  [`lib/mission.ts`](lib/mission.ts)): drei Fragen rund ums Reisejahr mit je einem
+  Tipp (Was geschah? Welcher Hit? Was war zuerst da?), 22 MPH für den Tacho und
+  ein großer Knopf zur nächsten Aufgabe; erst dann wird das Zimmer wieder zur
+  Karte. Der Beat
   ([`lib/landingBeat.ts`](lib/landingBeat.ts)) ist aus Marcos Song „Iron
   House“ (Google Flow Music) vorab geschnitten
   ([`scripts/render-beat.py`](scripts/render-beat.py)) und macht der eigenen
