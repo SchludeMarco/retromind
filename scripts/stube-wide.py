@@ -1,13 +1,15 @@
 """Joins a second photo to the right of a Stube room, so the room is twice as
 wide (Marco, 2026-12-23: "der Raum darf ruhig breiter sein und mehr Bereiche
 bieten"). The right half comes from ChatGPT, made from the left one, in all
-four lights or by day only; a wooden post at its left edge hides the seam.
+four lights or by day only, with a wooden post at its left edge. That post and the
+seam then go in scripts/stube-join.py, which has to run after this one.
 
   python3 scripts/stube-wide.py [room …]      (needs opencv-python, numpy, scipy, Pillow)
 
 Reads public/stube/<room>/ and _removed_content/stube-vorlagen/, writes
-public/stube/<room>/breit/: the four photos (2048 x 1536), wind and depth maps
-and the wall mask, all twice as wide. Coordinates are those of the right photo.
+_removed_content/stube-breit/<room>/: the four photos (2048 x 1536), depth map
+and wall mask, all twice as wide, and the wind map in public/stube/<room>/raum/.
+Coordinates are those of the right photo.
 """
 import importlib.util
 import os
@@ -345,7 +347,7 @@ def under_post(wall):
 
 
 def build(name, room):
-    left, out = f'public/stube/{name}', f'public/stube/{name}/breit'
+    left, out = f'public/stube/{name}', f'_removed_content/stube-breit/{name}'
     os.makedirs(out, exist_ok=True)
     x0, x1, _, foot = room['post']
     day = cv2.imread(f'{left}/day.webp')
@@ -373,7 +375,7 @@ def build(name, room):
     lossless = [cv2.IMWRITE_WEBP_QUALITY, 101]
     # Nothing on the right moves in the wind.
     wind = cv2.imread(f'{left}/wind.webp')
-    cv2.imwrite(f'{out}/wind.webp', np.hstack([wind, np.zeros_like(wind)]), lossless)
+    cv2.imwrite(f'{left}/raum/wind.webp', np.hstack([wind, np.zeros_like(wind)]), lossless)
     right = depth_right(source(name, room, 'day'), room)
     cv2.imwrite(f'{out}/tiefe.webp', np.hstack([cv2.imread(f'{left}/tiefe.webp'), right]), lossless)
     # The wall mask: like plain_wall in stube-colors.py.

@@ -34,7 +34,7 @@ const urlsOf = (destination: string, birthDate: string) => {
   const room = getStubeRoom({ destination, year, stage: lifeStage(destination, birthDate) });
   return {
     tunnel: TUNNELS.includes(decade) ? `/film/tunnel-${decade}.mp4` : null,
-    landing: LANDINGS.includes(room) ? `/film/landung-${room}.mp4` : null,
+    landing: LANDINGS.includes(room) ? `/film/landung-${room}.mp4?v=2` : null,
   };
 };
 
@@ -109,7 +109,7 @@ export function freeFilms(whenFree: () => Promise<void>) {
 /** The film, if it is loaded and ready to play; wound back to its start. */
 export function readyFilm(kind: 'tunnel' | 'landing', key: string | number): HTMLVideoElement | null {
   const film = films[kind];
-  const url = kind === 'tunnel' ? `/film/tunnel-${key}.mp4` : `/film/landung-${key}.mp4`;
+  const url = kind === 'tunnel' ? `/film/tunnel-${key}.mp4` : `/film/landung-${key}.mp4?v=2`;
   if (film?.url !== url || !film.video || film.video.readyState < 3) return null;
   film.video.pause();
   film.video.playbackRate = 1;

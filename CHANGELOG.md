@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Dein Zimmer ist jetzt ein Raum aus einem Guss** (2026-12-25, PR #534):
+  Der Holzbalken mitten im Zimmer ist weg. Wand, Boden und Bettdecke laufen
+  beim Wischen durch, und das Licht der Schreibtischlampe reicht bis auf die
+  andere Seite. Pulli und Jeans liegen im 2000er-Jugendzimmer nur noch einmal
+  da. Das gilt für alle fünf breiten Zimmer, zu jeder Tageszeit und auch bei
+  der Landung.
+
 - **Eigene Games hinzufügen, mit oder ohne Reihe** (2026-12-25, PR #533):
   Fällt dir ein Spiel ein, das fehlt, trägst du es jetzt selbst ein, auch wenn
   das Archiv es nicht kennt. Du stellst es einzeln ins Regal, ergänzt damit eine

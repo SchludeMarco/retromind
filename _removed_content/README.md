@@ -285,7 +285,7 @@ gebaut oder ausgeliefert.
   `jugend2000` für `scripts/stube-rooms-2000.py` (`public/stube/wohn2000/`,
   `jugend2000/`).
   `jugend2000-rechts-*`: die rechte Zimmerhälfte in vier Lichtern (2026-12-23)
-  für `scripts/stube-wide.py` (`public/stube/jugend2000/breit/`); `wohn2000-rechts-day` und
+  für `scripts/stube-wide.py` (`public/stube/jugend2000/raum/`); `wohn2000-rechts-day` und
   `90er-rechts-day`, `80er-rechts-day`, `70er-rechts-day` (2026-12-24) ebenso für diese Zimmer, nur bei Tag.
 - `Interview-heimkehr-holztuer.tsx.txt`: die Heimkehr aus der Zugfahrt mit
   Holztür, Lampenlicht und „Endstation – Willkommen zurück in der Stube“
@@ -311,3 +311,8 @@ gebaut oder ausgeliefert.
 - `LandingCall-nach-der-landung.tsx.txt`: der große NOS-Knopf mit X, der nach der
   Landung wartete (entfernt am 2026-12-25, Marco: „Das nervt“; der kleine runde
   Knopf im Zimmer bleibt).
+- `stube-breit/`: die fünf doppelt breiten Zimmer mit dem Holzbalken über der
+  Naht (Fotos, Tiefenkarte, Wandmaske, der Balken einzeln), entfernt am
+  2026-12-25, ersetzt durch Fotos ohne Balken (Marco: „Die Bilder sind nicht
+  korrekt, um für einen nahtlosen Übergang zu sorgen“). Vorlagen für
+  `scripts/stube-join.py`.

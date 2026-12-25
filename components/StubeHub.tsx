@@ -105,9 +105,6 @@ const THING_NEAR: Record<StubeArea, number> = { calendar: 1, window: 1, phone: 1
 const LAMP_NEAR = 1.33;
 const TINT_NEAR: Record<keyof StubeTints, number> = { wall: 1, curtain: 1, seat: 2.25 };
 
-/** The post in the middle of a wide room, and how near it is (scripts/stube-wide.py). */
-const POST: Rect = [1024, 0, 37, 1536];
-const POST_NEAR = 2.42;
 
 /** The ceiling lamp is the last light of the landing. */
 const LANDING_LAMP = 5;
@@ -125,7 +122,7 @@ interface Room {
   /** pc: what one plays on, as the time had it (home computer, console, laptop);
    *  rooms without one reach the arcade through the bar at the bottom. */
   things: Record<Exclude<StubeArea, Extra>, Rect> & Partial<Record<Extra, Rect>>;
-  /** Twice as wide, with a second photo joined on the right (scripts/stube-wide.py):
+  /** Twice as wide, with a second photo joined on the right (scripts/stube-wide.py, scripts/stube-join.py):
    *  things there have x from 1024 to 2048. */
   wide?: boolean;
   /** How near the pc is, where it does not stand at the wall. */
@@ -139,8 +136,6 @@ interface Room {
   lava?: Rect;
   /** Cut-outs of what changes colour with the time (scripts/stube-colors.py). */
   tints: Partial<Record<keyof StubeTints, string>>;
-  /** The post over the seam of a wide room, cut out of each photo (box POST). */
-  post?: Record<RoomShot, string>;
   /** What the wind from the tilted window moves. */
   wind: WindRoom;
 }
@@ -208,8 +203,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
     name: tr('Teen room', 'Jugendzimmer'),
     icon: '🛏️',
     wide: true,
-    src: shotsIn('/stube/70er/breit'),
-    post: shotsIn('/stube/70er/breit/pfosten'),
+    src: shotsIn('/stube/70er/raum'),
     lamp: shotsIn('/stube/kind/lampe'),
     things: {
       calendar: [105, 405, 150, 180],
@@ -228,10 +222,10 @@ const ROOMS: Record<StubeRoomId, Room> = {
     glass: [770, 395, 172, 278],
     screen: [378, 720, 166, 142],
     notes: [790, 615, 160, 110],
-    tints: { wall: '/stube/70er/breit/tapete.webp' },
+    tints: { wall: '/stube/70er/raum/tapete.webp' },
     wind: {
-      map: '/stube/70er/breit/wind.webp',
-      depth: '/stube/70er/breit/tiefe.webp',
+      map: '/stube/70er/raum/wind.webp',
+      depth: '/stube/70er/raum/tiefe.webp',
       lace: [706, 772, 990, 942],
       spots: [[605, 300, 419, 440], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [580, 725, 185, 155]],
     },
@@ -240,8 +234,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
     name: tr('Teen room', 'Jugendzimmer'),
     icon: '🛏️',
     wide: true,
-    src: shotsIn('/stube/80er/breit'),
-    post: shotsIn('/stube/80er/breit/pfosten'),
+    src: shotsIn('/stube/80er/raum'),
     lamp: shotsIn('/stube/kind/lampe'),
     things: {
       calendar: [105, 405, 155, 180],
@@ -259,10 +252,10 @@ const ROOMS: Record<StubeRoomId, Room> = {
     glass: [770, 395, 172, 278],
     screen: [426, 726, 140, 122],
     notes: [790, 610, 160, 110],
-    tints: { wall: '/stube/80er/breit/tapete.webp' },
+    tints: { wall: '/stube/80er/raum/tapete.webp' },
     wind: {
-      map: '/stube/80er/breit/wind.webp',
-      depth: '/stube/80er/breit/tiefe.webp',
+      map: '/stube/80er/raum/wind.webp',
+      depth: '/stube/80er/raum/tiefe.webp',
       lace: [706, 772, 990, 942],
       spots: [[605, 300, 419, 435], [90, 440, 190, 155], [0, 535, 205, 310], [0, 870, 115, 180], [595, 725, 165, 155]],
     },
@@ -273,8 +266,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
     name: tr('Living room', 'Wohnzimmer'),
     icon: '🛋️',
     wide: true,
-    src: shotsIn('/stube/wohn2000/breit'),
-    post: shotsIn('/stube/wohn2000/breit/pfosten'),
+    src: shotsIn('/stube/wohn2000/raum'),
     lamp: shotsIn('/stube/wohn2000/lampe'),
     things: {
       calendar: [105, 405, 160, 180],
@@ -293,10 +285,10 @@ const ROOMS: Record<StubeRoomId, Room> = {
     pcNear: 1.12,
     flat: true,
     notes: [790, 620, 160, 110],
-    tints: { wall: '/stube/wohn2000/breit/tapete.webp' },
+    tints: { wall: '/stube/wohn2000/raum/tapete.webp' },
     wind: {
-      map: '/stube/wohn2000/breit/wind.webp',
-      depth: '/stube/wohn2000/breit/tiefe.webp',
+      map: '/stube/wohn2000/raum/wind.webp',
+      depth: '/stube/wohn2000/raum/tiefe.webp',
       lace: [700, 758, 992, 940],
       spots: [[605, 300, 419, 430], [90, 440, 190, 155], [0, 530, 190, 325], [0, 825, 110, 215], [725, 880, 175, 120]],
     },
@@ -305,8 +297,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
     name: tr('Teen room', 'Jugendzimmer'),
     icon: '🛏️',
     wide: true,
-    src: shotsIn('/stube/jugend2000/breit'),
-    post: shotsIn('/stube/jugend2000/breit/pfosten'),
+    src: shotsIn('/stube/jugend2000/raum'),
     lamp: shotsIn('/stube/jugend2000/lampe'),
     things: {
       calendar: [105, 405, 160, 180],
@@ -326,10 +317,10 @@ const ROOMS: Record<StubeRoomId, Room> = {
     pcNear: 1.12,
     flat: true,
     notes: [790, 620, 160, 110],
-    tints: { wall: '/stube/jugend2000/breit/tapete.webp' },
+    tints: { wall: '/stube/jugend2000/raum/tapete.webp' },
     wind: {
-      map: '/stube/jugend2000/breit/wind.webp',
-      depth: '/stube/jugend2000/breit/tiefe.webp',
+      map: '/stube/jugend2000/raum/wind.webp',
+      depth: '/stube/jugend2000/raum/tiefe.webp',
       lace: [694, 758, 1000, 940],
       spots: [[600, 300, 424, 445], [90, 440, 190, 155], [0, 530, 190, 325], [0, 825, 110, 215], [595, 705, 175, 165]],
     },
@@ -340,8 +331,7 @@ const ROOMS: Record<StubeRoomId, Room> = {
     name: tr('Teen room', 'Jugendzimmer'),
     icon: '🛏️',
     wide: true,
-    src: shotsIn('/stube/90er/breit'),
-    post: shotsIn('/stube/90er/breit/pfosten'),
+    src: shotsIn('/stube/90er/raum'),
     lamp: shotsIn('/stube/90er/lampe'),
     things: {
       calendar: [108, 400, 160, 180],
@@ -360,11 +350,11 @@ const ROOMS: Record<StubeRoomId, Room> = {
     glass: [768, 398, 178, 292],
     screen: [370, 728, 126, 110],
     notes: [780, 625, 170, 110],
-    tints: { wall: '/stube/90er/breit/tapete.webp' },
+    tints: { wall: '/stube/90er/raum/tapete.webp' },
     lava: [262, 720, 90, 170],
     wind: {
-      map: '/stube/90er/breit/wind.webp',
-      depth: '/stube/90er/breit/tiefe.webp',
+      map: '/stube/90er/raum/wind.webp',
+      depth: '/stube/90er/raum/tiefe.webp',
       lace: [716, 768, 975, 945],
       spots: [[615, 300, 409, 420], [90, 440, 195, 65], [0, 505, 285, 310], [0, 875, 105, 170], [543, 730, 180, 135], [755, 855, 220, 175]],
     },
@@ -780,13 +770,6 @@ export const StubeHub: React.FC<{
           {full && <div className="rm-land-dark" style={{ opacity: dark ? [0.93, 0.82, 0.7, 0.58, 0.42, 0][landing.lit] : 0 }} aria-hidden="true" />}
           {/* Fairy lights, neon, running screens, the radio, party lights. */}
           <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered || eco} sign={!!wallOf(roomId, stubeTime?.year ?? 1985).sign} />
-          {room.post && (
-            <div className="rm-stube-post rm-deep" style={{ ...pct(...POST), ...deepAt(POST_NEAR) }} aria-hidden="true">
-              {shotsShown.map((s) => (
-                <img key={`${roomId}-${s}`} src={room.post![s]} alt="" className="rm-stube-photo" decoding="async" style={shotStyle(s)} />
-              ))}
-            </div>
-          )}
           <div ref={lampRef} className="rm-stube-lamp rm-deep" style={{ ...pct(...LAMP_BOX), ...deepAt(LAMP_NEAR) }} aria-hidden="true">
             <div className={`rm-stube-lamp-swing${swing ? ` is-swing-${swing % 2 ? 'a' : 'b'}` : ''}`}>
               {shotsShown.map((s) => (

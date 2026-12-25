@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Dein Zimmer ist jetzt ein Raum aus einem Guss': {
+    title: 'Your room is now all of a piece',
+    text: 'The wooden post in the middle of the room is gone. Wall, floor and blanket run through as you swipe, and the light of the desk lamp reaches over to the other side. In the 2000s teen room the sweater and jeans lie there only once now. This goes for all five wide rooms, at any time of day, and for the landing too.',
+  },
   'Eigene Games hinzufügen, mit oder ohne Reihe': {
     title: 'Add games of your own, in a series or not',
     text: 'If a game comes to mind that is missing, you can now write it down yourself, even if the archive doesn’t know it. Put it on the shelf on its own, add it to a known series such as Burnout, or start a series of your own. It works right at the question after you arrive, on the shelf and inside every series.',

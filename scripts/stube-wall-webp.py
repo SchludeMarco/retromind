@@ -23,10 +23,10 @@ for f in sorted(glob.glob(os.path.join(WALL, '*.png'))):
 # Posters of the 2000s photos to paint over (left, top, right, bottom), and the
 # clean wall round them that says how light it is there.
 BARE = {
-    'wohn-links': ('wohn2000/breit', [(286, 424, 602, 644)]),
-    'wohn-rechts': ('wohn2000/breit', [(1440, 512, 1577, 610)]),
-    'jugend-unten': ('jugend2000/breit', [(204, 608, 368, 712), (360, 608, 384, 686)]),
-    'jugend-links': ('jugend2000/breit', [(262, 414, 422, 618), (418, 364, 622, 518), (420, 512, 622, 660), (204, 608, 368, 712), (360, 608, 384, 686)]),
+    'wohn-links': ('wohn2000/raum', [(286, 424, 602, 644)]),
+    'wohn-rechts': ('wohn2000/raum', [(1440, 512, 1577, 610)]),
+    'jugend-unten': ('jugend2000/raum', [(204, 608, 368, 712), (360, 608, 384, 686)]),
+    'jugend-links': ('jugend2000/raum', [(262, 414, 422, 618), (418, 364, 622, 518), (420, 512, 622, 660), (204, 608, 368, 712), (360, 608, 384, 686)]),
 }
 for name, (room, rects) in BARE.items():
     x0, y0 = min(r[0] for r in rects) - 6, min(r[1] for r in rects) - 6
