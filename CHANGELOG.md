@@ -7,6 +7,32 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Einstellungen: am Griff rechts, in jedem Raum** (2026-12-25, PR #528):
+  Auch im Zuhause sitzt jetzt der Griff am rechten Rand. Ein Tipp öffnet alle
+  Einstellungen, ein roter Punkt meldet Neues. Der runde Buchstabe oben rechts
+  ist weg.
+
+- **Nur noch Fotoalbum, dafür die Farbe der Stube wählen** (2026-12-25, PR #528):
+  RetroMind trägt jetzt immer das Fotoalbum. Die anderen Designs und der Regler
+  von Blau bis Orange sind aus den Einstellungen verschwunden. Stattdessen
+  suchst du dort die Farbe der Stube aus. Sie gilt bis zum nächsten Zeitsprung.
+
+- **Jede Zeit bringt ihre eigene Dekoration mit** (2026-12-25, PR #528):
+  Reist du in eine andere Zeit, hängt bei der Ankunft gleich das Richtige an
+  der Wand. Die 50er haben jetzt eigene Dekoration und nicht mehr Rakete und
+  Peace-Zeichen aus den 60ern.
+
+- **In eine andere Zeit: du bestimmst, wohin** (2026-12-25, PR #528):
+  Bei 88 MPH geht es nicht mehr blind in ein Überraschungsjahr. Du tippst auf
+  „In eine andere Zeit“, wählst Jahrzehnt und Jahr, siehst, wie alt du damals
+  wurdest, und los. Wer sich trotzdem überraschen lassen will, tippt auf
+  „Überrasch mich“.
+
+- **Der Tacho sitzt jetzt klein unter dem Zimmer** (2026-12-25, PR #528):
+  Er hing oben im Bild und war im Weg. Jetzt ist er eine schmale Leiste direkt
+  unter dem Zimmer und verdeckt nichts mehr. Der runde NOS-Knopf ist dafür
+  ganz nach oben gerückt.
+
 - **Spotify lädt nicht mehr endlos** (2026-12-25, PR #527):
   Antwortet Spotify nicht, versucht es RetroMind von selbst noch einmal. Klappt
   auch das nicht, sagt der Player es, und ein Tipp auf Play startet einen neuen

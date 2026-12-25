@@ -1,0 +1,33 @@
+/* The choice of the next stop (components/YearPicker.tsx): a sheet from below,
+   over the tab bar like the sheets of the Stube. */
+.rm-yearpick-wrap { position: fixed; inset: 0; z-index: 700; display: flex; align-items: flex-end; justify-content: center; background: rgb(18 13 22 / 0.65); animation: rm-yearpick-fade 0.25s ease; }
+.rm-yearpick {
+  box-sizing: border-box; width: 100%; max-width: 30rem; max-height: 100%; overflow-y: auto; outline: none;
+  display: flex; flex-direction: column; gap: 14px; padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+  border-top: 3px solid #ff9a1f; border-radius: 24px 24px 0 0; background: linear-gradient(180deg, #2b1a10, #140b06); color: #fff3dc;
+  box-shadow: 0 -6px 40px rgb(255 138 31 / 0.35); font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  animation: rm-yearpick-up 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes rm-yearpick-fade { from { opacity: 0; } }
+@keyframes rm-yearpick-up { from { transform: translateY(100%); } }
+.rm-yearpick button { border: 0; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; }
+.rm-yearpick button:focus-visible { outline: 3px solid #ffd36b; outline-offset: 2px; }
+.rm-yearpick button:disabled { cursor: default; }
+.rm-yearpick-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rm-yearpick-head h2 { margin: 0; font: 900 22px/1.2 'Epilogue', system-ui, sans-serif; color: #fff3dc; }
+.rm-yearpick-x { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #3d281a; color: #fff3dc; font-size: 18px; }
+.rm-yearpick-show { display: grid; justify-items: center; gap: 4px; padding: 12px; border: 2px solid #4a382a; border-radius: 16px; background: #0c0806; }
+.rm-yearpick-show b { font: 700 46px/1 'Space Mono', 'Courier New', monospace; color: #ff5c52; text-shadow: 0 0 16px rgb(255 59 48 / 0.7); animation: rm-yearpick-pop 0.35s cubic-bezier(0.2, 1.5, 0.4, 1); }
+@keyframes rm-yearpick-pop { from { transform: scale(0.7); opacity: 0.2; } }
+.rm-yearpick-show span { min-height: 20px; font-size: 14px; font-weight: 700; color: #ffcf8a; }
+.rm-yearpick-decades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.rm-yearpick-years { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.rm-yearpick :is(.rm-yearpick-decades, .rm-yearpick-years) button { min-height: 46px; padding: 0 2px; border-radius: 12px; background: #3d281a; color: #fff3dc; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rm-yearpick .rm-yearpick-decades button { background: none; box-shadow: inset 0 0 0 2px #6b4c33; }
+.rm-yearpick .rm-yearpick-decades button[aria-pressed='true'] { background: #f0b54a; box-shadow: none; color: #2a1a08; }
+.rm-yearpick .rm-yearpick-years button[aria-pressed='true'] { background: #ff9a1f; color: #2a1a08; box-shadow: 0 0 18px rgb(255 154 31 / 0.8); }
+.rm-yearpick .rm-yearpick-years button:disabled { opacity: 0.35; }
+.rm-yearpick-go { min-height: 54px; border-radius: 999px; background: linear-gradient(180deg, #d9601a, #b3260c); color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 0 22px rgb(255 120 30 / 0.6); }
+.rm-yearpick-go:disabled { background: #3d281a; color: #c9ab78; box-shadow: none; }
+.rm-yearpick-dice { min-height: 44px; background: none; color: #ffcf8a; font-size: 15px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .rm-yearpick-wrap, .rm-yearpick, .rm-yearpick-show b { animation: none; } }

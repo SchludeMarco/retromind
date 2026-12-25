@@ -84,9 +84,9 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
 @keyframes rm-land-pop { from { transform: scale(0.8); opacity: 0; } }
 @keyframes rm-land-beat { 0% { transform: scale(1.05); } 40%, 100% { transform: scale(1); } }
 .rm-land-dial { flex: none; width: 44px; height: 44px; }
-/* The round one in the card: under the ceiling at the right, below the
-   speedometer, where nothing else can be tapped. Held, it says how long. */
-.rm-land-call.is-mini { left: auto; right: 10px; top: 92px; bottom: auto; translate: none; border-width: 1px; animation: none; }
+/* The round one in the card: under the ceiling at the right,
+   where nothing else can be tapped. Held, it says how long. */
+.rm-land-call.is-mini { left: auto; right: 10px; top: 10px; bottom: auto; translate: none; border-width: 1px; animation: none; }
 .is-mini::before { --land-x-wide: 0px; border-radius: 999px; }
 .is-mini .rm-land-hold { flex-direction: row-reverse; gap: 10px; padding: 2px; }
 .is-mini .rm-land-text { display: none; }

@@ -302,3 +302,9 @@ gebaut oder ausgeliefert.
   Auftauen von der Mitte aus, samt Stilen), entfernt am 2026-12-24, ersetzt
   durch die Landung im dunklen Zimmer (Marco: der Schwung nach der Zeitreise
   soll nicht so plötzlich abreißen).
+- `design-auswahl.tsx.txt`, `ColorTintControl.tsx.txt`: die Auswahl zwischen
+  Fotoalbum, Retro Warm, Klassisch und Nachtschicht samt dem alten
+  `lib/theme.ts` und der Regler „Bildschirmfarbe“ (entfernt am 2026-12-25,
+  ersetzt durch die Farbe der Stube).
+- `AlbumMenu.tsx.txt`, `album-menu.css.txt`: das Menü hinter dem runden „M“ oben
+  rechts (entfernt am 2026-12-25, die Einstellungen öffnet der Griff am Rand).
