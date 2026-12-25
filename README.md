@@ -657,20 +657,18 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   **Ankunfts-Show** ([`components/ArrivalShow.tsx`](components/ArrivalShow.tsx)),
   danach fliegt man durch die Jahreszahl ins dunkle Zimmer, das den ganzen
   Bildschirm füllt: **die Landung** ([`lib/landing.ts`](lib/landing.ts)). Im
-  Takt springen fünf Lichter an, dann wartet **NOS Injection**, der Afterburner
-  ([`components/LandingCall.tsx`](components/LandingCall.tsx),
-  [`components/Afterburner.tsx`](components/Afterburner.tsx),
-  [`lib/afterburner.ts`](lib/afterburner.ts)). Drei Sekunden gehalten schlagen
-  Flammen hoch, dann zündet Stufe 2 mit Düsenstrahlen, Refrain und Partylicht;
-  das X rechts schließt ihn (kleine Animationen wie Zählwerk, Entziffern und
-  gezeichneter Haken: [`components/fx/`](components/fx/)); ohne Berührung geht es nach 5 Sekunden weiter. Seit 2026-12-25
-  ist alles daran kleiner und sanfter, und im Zimmer hängt immer ein runder NOS-Knopf
-  unter dem Tacho, der sich jederzeit halten lässt. Danach kommt sofort die
+  Takt springen fünf Lichter an, und sofort kommt die
   **Blitz-Mission** ([`components/BlitzMission.tsx`](components/BlitzMission.tsx),
   [`lib/mission.ts`](lib/mission.ts)): drei Fragen rund ums Reisejahr mit je einem
   Tipp (Was geschah? Welcher Hit? Was war zuerst da?), 22 MPH für den Tacho und
   ein großer Knopf zur nächsten Aufgabe, darunter „Ab in die Zukunft“; erst dann wird das Zimmer wieder zur
-  Karte. Der Beat
+  Karte. Dort hängt oben rechts immer der runde Knopf **NOS Injection**
+  ([`components/LandingCall.tsx`](components/LandingCall.tsx),
+  [`components/Afterburner.tsx`](components/Afterburner.tsx),
+  [`lib/afterburner.ts`](lib/afterburner.ts)): drei Sekunden gehalten zündet
+  Stufe 2 mit Flammen, Refrain und Partylicht; von selbst meldet er sich seit
+  2026-12-25 nicht mehr (kleine Animationen wie Zählwerk, Entziffern und
+  gezeichneter Haken: [`components/fx/`](components/fx/)). Der Beat
   ([`lib/landingBeat.ts`](lib/landingBeat.ts)) ist aus Marcos Song „Iron
   House“ (Google Flow Music) vorab geschnitten
   ([`scripts/render-beat.py`](scripts/render-beat.py)) und macht der eigenen
