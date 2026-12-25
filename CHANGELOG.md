@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der Player zeigt wieder, was wirklich läuft** (2026-12-25, PR #526):
+  Manchmal lief Musik, obwohl im Player „Pausiert“ und ein anderer Song stand.
+  Jetzt hört der Beat der Landung immer auf, wenn die Landung vorbei ist. Nach
+  der Spielhalle kommt dein eigener Song zurück statt des letzten aus der
+  Halle, am Ende eines Songs folgt gleich der nächste passende, und Pause heißt
+  auch dann Pause, wenn die Verbindung zu Spotify kurz weg war. In der
+  Android-App läuft außerdem der Balken für die Stelle im Song mit.
+
 - **Future ist jetzt immer einen Tipp entfernt** (2026-12-25, PR #525):
   Der Knopf „Future“ leuchtet größer aus der unteren Leiste heraus. Nach der
   Blitz-Mission geht es mit „Ab in die Zukunft“ direkt weiter, und unter der

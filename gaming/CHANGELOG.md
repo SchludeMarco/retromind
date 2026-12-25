@@ -8,6 +8,14 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Der Player zeigt wieder, was wirklich läuft** (2026-12-25, PR #526):
+  Manchmal lief Musik, obwohl im Player „Pausiert“ und ein anderer Song stand.
+  Jetzt hört der Beat der Landung immer auf, wenn die Landung vorbei ist. Nach
+  der Spielhalle kommt dein eigener Song zurück statt des letzten aus der
+  Halle, am Ende eines Songs folgt gleich der nächste passende, und Pause heißt
+  auch dann Pause, wenn die Verbindung zu Spotify kurz weg war. In der
+  Android-App läuft außerdem der Balken für die Stelle im Song mit.
+
 - **Metal Christmas statt Weihnachtslieder** (2026-12-25, PR #523):
   Heiligabend ist vorbei: Ab dem 25. Dezember läuft im Radio
   dieselbe Musik wie in der Spielhalle, „Metal Christmas“. Glöckchen und

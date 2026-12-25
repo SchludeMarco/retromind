@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { SpotifyEmbedController } from './spotifyEmbed';
 import { isNativeApp, launchSpotify } from './nativeApp';
+import { isMusicHeld } from './musicDuck';
 import { connectSpotifyRemote, createRemoteController } from './spotifyRemote';
 
 // Spotify Premium on phones through the visitor's own Spotify app (Spotify
@@ -245,6 +246,8 @@ export async function createConnectController(source: TokenSource, scope: string
   let waitingSince = 0;
   // Whether the song we started has shown up (to tell "over" from "not yet").
   let arrived = false;
+  // Another song than ours is on in the app (autoplay, the gaming hall's music).
+  let foreign = false;
   const updateListeners = new Set<(e: any) => void>();
   const emit = (data: any) => updateListeners.forEach((cb) => cb({ data }));
 
@@ -279,16 +282,24 @@ export async function createConnectController(source: TokenSource, scope: string
         // can take a while to wake, so wait long enough before that).
         if (Date.now() - waitingSince > 18000) {
           waitingFor = null;
-          emit({ isPaused: true, position: 1, duration: 0, track: null });
+          // Something plays after all (the song's version for another
+          // country): show that, not "paused" (Marco, 2026-12-25).
+          if (single && p.is_playing && item?.uri && !isMusicHeld()) {
+            uri = item.uri;
+            arrived = true;
+          } else emit({ isPaused: true, position: 1, duration: 0, track: null });
         }
-        return;
+        if (!arrived) return;
       }
     }
     // The song came after all, just late: it plays, nothing to skip.
     if (!arrived && item && isTrack(item, uri)) arrived = true;
     if (!arrived) return;
     // A single song that is over: the app moved on (autoplay) or stopped.
-    if (single && item && !isTrack(item, uri)) {
+    foreign = single && !!item && !isTrack(item, uri);
+    if (foreign) {
+      // Gaming is open and plays on the same Spotify: hands off.
+      if (isMusicHeld()) return;
       call(source, 'PUT', `/me/player/pause?device_id=${encodeURIComponent(device!.id)}`);
       emit({ isPaused: true, position: 0, duration: item.duration_ms, track: null });
       return;
@@ -312,6 +323,7 @@ export async function createConnectController(source: TokenSource, scope: string
 
   const startUri = async () => {
     pending = false;
+    foreign = false;
     const body = uri.startsWith('spotify:track:') ? { uris: [uri] } : { context_uri: uri };
     for (let n = 0; n < 2; n++) {
       if (destroyed || pending) return;
@@ -336,7 +348,8 @@ export async function createConnectController(source: TokenSource, scope: string
   };
 
   const resume = () => {
-    if (pending || !arrived) {
+    // `foreign`: resuming would bring back that other song instead of ours.
+    if (pending || !arrived || foreign) {
       startUri();
       return;
     }

@@ -22,6 +22,8 @@ let running: { c: AudioContext; src: AudioBufferSourceNode; door: BiquadFilterNo
 let wanted = false;
 let stopTimer: number | undefined;
 let fadeTimer: number | undefined;
+/** It is on its way out already. */
+let fading = false;
 
 export const beatRuns = () => !!running;
 
@@ -42,6 +44,7 @@ export function startBeat() {
   if (isMuted()) return;
   window.clearTimeout(stopTimer);
   window.clearTimeout(fadeTimer);
+  fading = false;
   if (running) {
     setBeatDrive(0);
     return;
@@ -102,6 +105,7 @@ export function dropBeat(): number {
 /** Fades out over `seconds`, after `wait` seconds. */
 export function fadeBeat(seconds = 2, wait = 0) {
   wanted = false;
+  fading = true;
   window.clearTimeout(fadeTimer);
   window.clearTimeout(stopTimer);
   if (!running) return;
@@ -116,6 +120,11 @@ export function fadeBeat(seconds = 2, wait = 0) {
       if (running === r) running = null;
     }, seconds * 1000 + 200);
   }, wait * 1000);
+}
+
+/** The landing is over: whatever still plays of it goes, unless it is fading already. */
+export function endBeat() {
+  if (!fading) fadeBeat(4);
 }
 
 /** How long until the first beat at least `min` ms from now; `free` without a beat. */
