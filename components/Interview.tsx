@@ -21,6 +21,7 @@ import { WEATHER_LABEL, WeatherEvent, rollWeather } from '../lib/trainWeather';
 import { playArrival, playBoarding, playDeparture, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
 import { NextEvent } from './NextEvent';
 import { everPlayed, streak, useRiddleDone } from '../lib/yearRiddle';
+import { useTodaySkipped } from '../lib/todaySkip';
 import './lifeQuestions.css';
 import './train/train.css';
 import './train/trainAlbum.css';
@@ -1022,6 +1023,8 @@ export const NextStep: React.FC<{
 }> = ({ profile, memories, dailyAnswered, onTrain, onAdvent, onDaily, onBook, onRiddle, date }) => {
   const answers = useInterviewAnswers();
   const riddleDone = useRiddleDone();
+  // Skipped today: no longer suggested here, but still open in the list below.
+  const skipped = useTodaySkipped();
   const birthYear = /^\d{4}/.test(profile.birthDate) ? Number(profile.birthDate.slice(0, 4)) : null;
   const ctx: Ctx = { profile, birthYear, answers, memories };
   const next = nextOpen(ctx);
@@ -1032,7 +1035,7 @@ export const NextStep: React.FC<{
   let tomorrow: string | null = null;
   // The year riddle comes first: quick, new every day and the same for
   // everyone (Marco, 2026-12-17: "dass man sieht, was wirklich zu tun ist").
-  if (onRiddle && !riddleDone) {
+  if (onRiddle && !riddleDone && !skipped.includes('riddle')) {
     title = tr('Which year is this? Today’s year riddle', 'Welches Jahr ist das? Das Jahresrätsel von heute');
     text = tr('Five tries, a new hint after every miss. Beat your friends on today’s table.', 'Fünf Versuche, nach jedem Fehlversuch ein neuer Hinweis. Schlag deine Freunde in der Tabelle von heute.');
     cta = tr('Start guessing', 'Jetzt raten');
@@ -1051,7 +1054,7 @@ export const NextStep: React.FC<{
     text = tr('Today’s little surprise is still waiting behind it.', 'Dahinter wartet noch die kleine Überraschung von heute.');
     cta = tr(`Open door ${day}`, `Tür ${day} öffnen`);
     go = onAdvent;
-  } else if (!dailyAnswered) {
+  } else if (!dailyAnswered && !skipped.includes('daily')) {
     title = tr('The question of the day', 'Die Frage des Tages');
     text = tr('One small question about back then, new every day.', 'Eine kleine Frage zu früher, jeden Tag neu.');
     cta = tr('Answer it', 'Jetzt beantworten');

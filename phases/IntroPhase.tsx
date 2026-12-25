@@ -588,7 +588,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
 // Today's cards live inside the calendar now, so a call for one of them
 // (the green box, the side panel) first opens the calendar.
 const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: CapturedMemory[]; chatUnread: boolean; music: boolean; jump?: { ready: () => void; go: () => void } }> = ({ panels, memories, chatUnread, music, jump }) => {
-  const { left, done } = useTodayDone(memories);
+  const { left, done, settled } = useTodayDone(memories);
   // A card done here and now steps on the gas; the question of the day counts as a memory (App.tsx).
   const before = React.useRef(done);
   React.useEffect(() => {
@@ -616,10 +616,10 @@ const StubeHome: React.FC<{ panels: Record<StubeArea, StubePanel>; memories: Cap
       music={music}
       jump={jump}
       today={[
-        ...(done.riddle ? [] : [{ id: 'riddle' as const, icon: '🕰️', text: tr('Crack the year riddle', 'Knack das Jahresrätsel'), run: () => openTodayCard('riddle') }]),
-        ...(done.daily ? [] : [{ id: 'memory' as const, icon: '💬', text: tr('Keep a memory', 'Halt eine Erinnerung fest'), run: () => openTodayCard('daily') }]),
-        ...(done.poll ? [] : [{ id: 'poll' as const, icon: '🗳️', text: tr('Vote in the poll', 'Stimm in der Umfrage ab'), run: () => openTodayCard('poll') }]),
-        ...(done.habit ? [] : [{ id: 'habit' as const, icon: '☕', text: tr('Try an old habit', 'Alte Gewohnheit testen'), run: () => openTodayCard('habit') }]),
+        ...(settled.riddle ? [] : [{ id: 'riddle' as const, icon: '🕰️', text: tr('Crack the year riddle', 'Knack das Jahresrätsel'), run: () => openTodayCard('riddle') }]),
+        ...(settled.daily ? [] : [{ id: 'memory' as const, icon: '💬', text: tr('Keep a memory', 'Halt eine Erinnerung fest'), run: () => openTodayCard('daily') }]),
+        ...(settled.poll ? [] : [{ id: 'poll' as const, icon: '🗳️', text: tr('Vote in the poll', 'Stimm in der Umfrage ab'), run: () => openTodayCard('poll') }]),
+        ...(settled.habit ? [] : [{ id: 'habit' as const, icon: '☕', text: tr('Try an old habit', 'Alte Gewohnheit testen'), run: () => openTodayCard('habit') }]),
       ]}
       panels={panels}
       badges={{

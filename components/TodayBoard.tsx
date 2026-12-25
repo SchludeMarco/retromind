@@ -8,6 +8,7 @@ import { playPop, playTap } from '../lib/uiSounds';
 import { riddleNumber, streak, useRiddleDone, everPlayed } from '../lib/yearRiddle';
 import { everDone, habitOfDay, isDone, say as sayHabit, useHabits } from '../lib/lostHabits';
 import { everPicked, myPick, pollOfDay, say as sayPoll, usePollPicks } from '../lib/thenPoll';
+import { skipToday, useTodaySkipped, type TodayId } from '../lib/todaySkip';
 import { YearRiddle } from './YearRiddle';
 import { LostHabit } from './LostHabit';
 import { ThenPoll } from './ThenPoll';
@@ -18,9 +19,10 @@ import { DailyQuestion } from './DailyQuestion';
 // lost habit, back-then poll, question of the day) used to sit one under the
 // other; now they are four colourful tiles with what is open and what is done
 // at a glance. A tap opens the card in a sheet from below, and when it is done
-// the sheet points to the next open one.
+// the sheet points to the next open one. "Skip" at the top of the sheet puts a
+// card aside for today (lib/todaySkip.ts).
 
-export type TodayId = 'riddle' | 'habit' | 'poll' | 'daily';
+export type { TodayId };
 const ORDER: TodayId[] = ['riddle', 'habit', 'poll', 'daily'];
 export const TODAY_EVENT = 'rm-open-today';
 const EVENT = TODAY_EVENT;
@@ -30,10 +32,11 @@ export function openTodayCard(id: TodayId) {
   window.dispatchEvent(new CustomEvent<TodayId>(EVENT, { detail: id }));
 }
 
-/** Which of today's four cards are done (also for the calendar in the Stube, components/StubeHub). */
-export function useTodayDone(memories: CapturedMemory[]): { done: Record<TodayId, boolean>; left: number } {
+/** Which of today's four cards are done or skipped, and how many are still open (also for the calendar in the Stube, components/StubeHub). */
+export function useTodayDone(memories: CapturedMemory[]): { done: Record<TodayId, boolean>; settled: Record<TodayId, boolean>; left: number } {
   useHabits();
   usePollPicks();
+  const skipped = useTodaySkipped();
   const riddleDone = useRiddleDone();
   const day = dayKey();
   const done: Record<TodayId, boolean> = {
@@ -42,7 +45,9 @@ export function useTodayDone(memories: CapturedMemory[]): { done: Record<TodayId
     poll: myPick(day) !== undefined,
     daily: memories.some((m) => m.id === dailyMemoryId(day)),
   };
-  return { done, left: ORDER.filter((id) => !done[id]).length };
+  const settled: Record<TodayId, boolean> = { ...done };
+  for (const id of skipped) settled[id] = true;
+  return { done, settled, left: ORDER.filter((id) => !settled[id]).length };
 }
 
 export const TodayBoard: React.FC<{
@@ -52,7 +57,7 @@ export const TodayBoard: React.FC<{
   onSave: (memory: CapturedMemory) => void;
   birthYear: number | null;
 }> = ({ warm, focusDecade, memories, onSave, birthYear }) => {
-  const { done } = useTodayDone(memories);
+  const { done, settled, left } = useTodayDone(memories);
   const day = dayKey();
   const habit = habitOfDay(day);
   const poll = pollOfDay(day);
@@ -67,6 +72,7 @@ export const TodayBoard: React.FC<{
   };
   const count = ORDER.filter((id) => done[id]).length;
   const allDone = count === ORDER.length;
+  const throughToday = left === 0;
 
   useEffect(() => {
     const on = (e: Event) => {
@@ -88,7 +94,15 @@ export const TodayBoard: React.FC<{
     playTap();
     setOpen(id);
   };
-  const nextOpen = open ? ORDER.find((id) => id !== open && !done[id]) : undefined;
+  const nextOpen = open ? ORDER.find((id) => id !== open && !settled[id]) : undefined;
+  const skip = (id: TodayId) => {
+    skipToday(id);
+    if (nextOpen) show(nextOpen);
+    else {
+      playTap();
+      setOpen(null);
+    }
+  };
   const label = (id: TodayId) => tiles.find((t) => t.id === id)!.kicker;
 
   return (
@@ -108,17 +122,22 @@ export const TodayBoard: React.FC<{
           🏆 {tr('All done for today! Tomorrow brings four new ones.', 'Alles geschafft für heute! Morgen gibt’s vier neue.')}
         </p>
       )}
+      {throughToday && !allDone && (
+        <p className="rm-games-all">
+          {tr('That’s it for today. You can still do what you skipped.', 'Für heute bist du durch. Übersprungenes kannst du noch nachholen.')}
+        </p>
+      )}
       <div className="rm-games-grid">
         {tiles.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => show(t.id)}
-            className={`rm-games-tile is-${t.id}${done[t.id] ? ' is-done' : ' is-due'}`}
-            aria-label={`${t.kicker}: ${t.title}. ${done[t.id] ? tr('Done', 'Erledigt') : tr('Still open', 'Noch offen')}`}
+            className={`rm-games-tile is-${t.id}${done[t.id] ? ' is-done' : settled[t.id] ? ' is-skipped' : ' is-due'}`}
+            aria-label={`${t.kicker}: ${t.title}. ${done[t.id] ? tr('Done', 'Erledigt') : settled[t.id] ? tr('Skipped', 'Übersprungen') : tr('Still open', 'Noch offen')}`}
           >
             <span className="rm-games-badge" aria-hidden="true">
-              {done[t.id] ? <DrawnCheck /> : fresh[t.id] ? tr('New', 'Neu') : tr('Open', 'Offen')}
+              {done[t.id] ? <DrawnCheck /> : settled[t.id] ? tr('Skipped', 'Übersprungen') : fresh[t.id] ? tr('New', 'Neu') : tr('Open', 'Offen')}
             </span>
             <span className="rm-games-icon" aria-hidden="true">{t.icon}</span>
             <span className="rm-games-kicker">{t.kicker}</span>
@@ -127,7 +146,7 @@ export const TodayBoard: React.FC<{
         ))}
       </div>
       {open && (
-        <TodaySheet label={label(open)} onClose={() => setOpen(null)}>
+        <TodaySheet label={label(open)} onClose={() => setOpen(null)} onSkip={settled[open] ? undefined : () => skip(open)}>
           {open === 'riddle' && <YearRiddle />}
           {open === 'habit' && <LostHabit />}
           {open === 'poll' && <ThenPoll />}
@@ -140,7 +159,7 @@ export const TodayBoard: React.FC<{
                 </button>
               ) : (
                 <button type="button" className="rm-sheet-next" onClick={() => setOpen(null)}>
-                  🏆 {tr('All done – back home', 'Alles geschafft – zurück')}
+                  {allDone ? `🏆 ${tr('All done – back home', 'Alles geschafft – zurück')}` : tr('Back home', 'Zurück')}
                 </button>
               )}
             </div>
@@ -152,8 +171,8 @@ export const TodayBoard: React.FC<{
 };
 
 // A sheet that slides up from the bottom, with the card inside and a close
-// button that stays on top while you scroll.
-const TodaySheet: React.FC<{ label: string; onClose: () => void; children: React.ReactNode }> = ({ label, onClose, children }) => {
+// button (and "Skip", while the card is open) that stays on top while you scroll.
+const TodaySheet: React.FC<{ label: string; onClose: () => void; onSkip?: () => void; children: React.ReactNode }> = ({ label, onClose, onSkip, children }) => {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -192,6 +211,11 @@ const TodaySheet: React.FC<{ label: string; onClose: () => void; children: React
         onClick={(e) => e.stopPropagation()}
       >
         <div className="rm-sheet-top">
+          {onSkip && (
+            <button type="button" className="rm-sheet-skip" onClick={onSkip}>
+              {tr('Skip', 'Überspringen')}
+            </button>
+          )}
           <span className="rm-sheet-grip" aria-hidden="true" />
           <button type="button" className="rm-sheet-close" onClick={onClose} aria-label={tr('Close', 'Schließen')}>
             ✕

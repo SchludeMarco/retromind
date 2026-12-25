@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Tägliche Karten überspringen** (2026-12-25, PR #524):
+  Keine Lust auf die Gewohnheit, das Rätsel, die Umfrage oder die Frage des
+  Tages? Oben links in der Karte steht jetzt „Überspringen“. Dann geht es gleich
+  zur nächsten offenen Karte, und die übersprungene zählt heute nicht mehr als
+  offen. Einen Haken gibt es dafür nicht, aber du kannst sie am selben Tag noch
+  nachholen.
+
 - **Blitz-Mission gleich nach der Landung** (2026-12-25, PR #523):
   Kaum bist du in der Stube angekommen, gibt es etwas zu tun: drei schnelle
   Fragen zu deinem Reisejahr, jede mit einem Tipp beantwortet. Sie kommen direkt

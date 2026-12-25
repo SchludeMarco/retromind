@@ -5048,6 +5048,8 @@ html[data-album] .rm-album-tab-count { box-shadow: 0 0 0 2px #3d2215; }
 @keyframes rm-games-wiggle { 0%, 88%, 100% { transform: none; } 92% { transform: rotate(-1.5deg); } 96% { transform: rotate(1.5deg); } }
 .rm-games-tile.is-done { filter: saturate(0.55); opacity: 0.85; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .rm-games-tile.is-due { animation: none; } }
+.rm-games-tile.is-skipped { filter: saturate(0.4); opacity: 0.8; }
+.rm-games-tile.is-skipped .rm-games-badge { background: #5c5048; font-size: 11px; padding: 2px 7px; letter-spacing: 0; text-transform: none; }
 .rm-games-icon { font-size: 34px; line-height: 1; }
 .rm-games-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
 .rm-games-tile.is-riddle .rm-games-kicker { color: #ffcf3f; opacity: 1; }
@@ -5115,6 +5117,19 @@ html[data-album] .rm-album-tab-count { box-shadow: 0 0 0 2px #3d2215; }
   height: 44px;
   border-radius: 999px;
   font-size: 18px;
+  font-weight: 800;
+  background: #fffdf8;
+  border: 1px solid #e8dcc6;
+  color: #2b211a;
+}
+.rm-sheet-skip {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 15px;
   font-weight: 800;
   background: #fffdf8;
   border: 1px solid #e8dcc6;
