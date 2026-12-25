@@ -3,7 +3,7 @@ import { dayKey } from './dailyQuestion';
 import { sharedAudioContext } from './clockSounds';
 import { isMuted } from './mute';
 import { tr } from './i18n';
-import { YOUTH_GAMES, type Genre, type Say, type YouthGame } from './youthGames';
+import { YOUTH_GAMES, isMore, type Genre, type Say, type YouthGame } from './youthGames';
 
 // "Your gaming youth" (Marco, 2026-12-25: "das Thema Gaming … sollte viel näher
 // beleuchtet werden und auch abgefragt, zum Beispiel beim Programmstart …
@@ -17,11 +17,11 @@ import { YOUTH_GAMES, type Genre, type Say, type YouthGame } from './youthGames'
 export interface Played {
   s: 0 | 1;
   fav?: boolean;
-  /** The part played the most, and all that were played. */
-  part?: number;
+  /** The favourite parts, and all that were played. */
+  part?: number | number[];
   had?: number[];
-  ask?: number;
-  who?: number;
+  ask?: number | number[];
+  who?: number | number[];
 }
 export interface OwnGame {
   wiki: string;
@@ -77,14 +77,22 @@ export const say = (s: Say) => (typeof s === 'string' ? s : tr(s[0], s[1]));
 export function answer(id: string, next: Partial<Played>) {
   set({ ...state, games: { ...state.games, [id]: { ...(state.games[id] ?? { s: 1 }), ...next } } });
 }
-/** The part one played the most was played, too. */
-export function answerPart(id: string, part: number) {
-  answer(id, { part, had: [...new Set([...(state.games[id]?.had ?? []), part])] });
+/** Several favourites fit (Marco, 2026-12-25); answers from the first day are a single number. */
+export const picks = (v?: number | number[]): number[] => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
+/** Answers a question; a favourite part was played, too. */
+export function answerPicks(id: string, kind: AskKind, list: number[]) {
+  const had = kind === 'part' ? { had: [...new Set([...(state.games[id]?.had ?? []), ...list])] } : {};
+  answer(id, { [kind]: list.length ? list : undefined, ...had });
+}
+export function togglePick(id: string, kind: AskKind, i: number) {
+  const now = picks(state.games[id]?.[kind]);
+  answerPicks(id, kind, now.includes(i) ? now.filter((n) => n !== i) : [...now, i]);
 }
 export function togglePart(id: string, part: number) {
-  const { had = [], part: most } = state.games[id] ?? {};
-  const off = had.includes(part);
-  answer(id, { had: off ? had.filter((p) => p !== part) : [...had, part], part: off && most === part ? undefined : most });
+  const { had = [], part: best } = state.games[id] ?? {};
+  if (!had.includes(part)) return answer(id, { had: [...had, part] });
+  const left = picks(best).filter((p) => p !== part);
+  answer(id, { had: had.filter((p) => p !== part), part: left.length ? left : undefined });
 }
 /** One round of covers: the tapped ones were played, the others not. */
 export function answerRound(shown: YouthGame[], tapped: string[]) {
@@ -139,7 +147,7 @@ export function gamesFor(birthYear: number | null): YouthGame[] {
       const n = (turn[r.g.genre] ?? 0) + 1;
       turn[r.g.genre] = n;
       // The other games of the label EA Sports BIG right behind the big ones.
-      return { g: r.g, rank: r.g.first ? -1 : r.g.big ? 0 : n * 2 + r.off };
+      return { g: r.g, rank: r.g.first ? -1 : r.g.big ? 0 : n * 2 + r.off + (isMore(r.g) ? 12 : 0) };
     })
     .sort((a, b) => a.rank - b.rank)
     .map((r) => r.g);
@@ -166,7 +174,7 @@ export function questionOf(game: YouthGame, kind: AskKind): Question | null {
   if (kind === 'ask') return game.ask ? { game, kind, text: tr(game.ask.q[0], game.ask.q[1]), options: game.ask.a.map(say) } : null;
   if (kind === 'who') return { game, kind, text: tr(`Who did you play ${game.title} with?`, `Mit wem hast du ${game.title} gezockt?`), options: WHO.map(say) };
   if (game.parts.length < 2) return null;
-  return { game, kind, text: tr(`Which ${game.title} did you play the most?`, `Welches ${game.title} hast du am meisten gezockt?`), options: game.parts.map(([name]) => say(name)) };
+  return { game, kind, text: tr(`Your favorites from ${game.title}?`, `Deine Lieblinge bei ${game.title}?`), options: game.parts.map(([name]) => say(name)) };
 }
 
 /** Covers nobody has asked about yet. */
@@ -225,7 +233,7 @@ export function shelfOf(birthYear: number | null, s: State): ShelfGame[] {
   const born = birthYear ?? 1987;
   const list: ShelfGame[] = YOUTH_GAMES.filter((g) => s.games[g.id]?.s === 1).map((g) => ({
     id: g.id, title: g.title, wiki: g.wiki, genre: g.genre, game: g, fav: !!s.games[g.id].fav,
-    year: g.parts[s.games[g.id].part ?? -1]?.[1] ?? coverYear(g, born),
+    year: g.parts[Math.min(...picks(s.games[g.id].part))]?.[1] ?? coverYear(g, born),
   }));
   for (const o of s.own) list.push({ id: ownId(o.wiki), title: o.title, wiki: o.wiki, year: o.year, fav: !!s.games[ownId(o.wiki)]?.fav });
   return list.sort((a, b) => (a.year || 9999) - (b.year || 9999) || Number(b.fav) - Number(a.fav));
@@ -235,16 +243,16 @@ export function shelfOf(birthYear: number | null, s: State): ShelfGame[] {
 export const playedForQuiz = () =>
   YOUTH_GAMES.filter((g) => state.games[g.id]?.s === 1).map((g) => ({ icon: GENRE[g.genre].icon, text: g.title, year: g.parts[0][1] }));
 
-export const GENRE: Record<Genre, { icon: string; color: string; type: string }> = {
-  race: { icon: '🏁', color: '#ff7a1a', type: tr('King of the Road', 'König der Straße') },
-  sport: { icon: '🏀', color: '#ffb52e', type: tr('Street Pro', 'Straßenprofi') },
-  fight: { icon: '🥊', color: '#ff3b4e', type: tr('Combo Master', 'Combo-Meister') },
-  action: { icon: '💥', color: '#ff4fd8', type: tr('Action Hero', 'Actionheld') },
-  shooter: { icon: '🎯', color: '#39ff88', type: tr('LAN Party Veteran', 'LAN-Party-Veteran') },
-  adventure: { icon: '🗡️', color: '#a386ff', type: tr('Saver of Worlds', 'Weltenretter') },
-  jump: { icon: '🦘', color: '#3fd0ff', type: tr('Jump Artist', 'Sprungkünstler') },
-  strategy: { icon: '🏰', color: '#7fe0b8', type: tr('Bedroom General', 'Feldherr im Jugendzimmer') },
-  party: { icon: '🎉', color: '#ff8ac2', type: tr('Couch Legend', 'Couch-Legende') },
+export const GENRE: Record<Genre, { icon: string; color: string; name: string; type: string }> = {
+  race: { icon: '🏁', color: '#ff7a1a', name: tr('Racing', 'Rennen'), type: tr('King of the Road', 'König der Straße') },
+  sport: { icon: '🏀', color: '#ffb52e', name: tr('Sports', 'Sport'), type: tr('Street Pro', 'Straßenprofi') },
+  fight: { icon: '🥊', color: '#ff3b4e', name: tr('Fighting', 'Prügeln'), type: tr('Combo Master', 'Combo-Meister') },
+  action: { icon: '💥', color: '#ff4fd8', name: tr('Action', 'Action'), type: tr('Action Hero', 'Actionheld') },
+  shooter: { icon: '🎯', color: '#39ff88', name: tr('Shooters', 'Shooter'), type: tr('LAN Party Veteran', 'LAN-Party-Veteran') },
+  adventure: { icon: '🗡️', color: '#a386ff', name: tr('Adventure', 'Abenteuer'), type: tr('Saver of Worlds', 'Weltenretter') },
+  jump: { icon: '🦘', color: '#3fd0ff', name: tr('Jump & run', 'Jump ’n’ Run'), type: tr('Jump Artist', 'Sprungkünstler') },
+  strategy: { icon: '🏰', color: '#7fe0b8', name: tr('Strategy', 'Strategie'), type: tr('Bedroom General', 'Feldherr im Jugendzimmer') },
+  party: { icon: '🎉', color: '#ff8ac2', name: tr('Party', 'Party'), type: tr('Couch Legend', 'Couch-Legende') },
 };
 
 /** What kind of gamer one was, from five games on; favourites count double. */

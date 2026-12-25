@@ -151,3 +151,6 @@
 .rm-sheet:has(.rm-gy-detail) .rm-sheet-top { background: #140d30; }
 .rm-gy-videos { scroll-margin-top: 70px; }
 .rm-gy .rm-gy-search input, .rm-gy-detail textarea { background: #1c1240 !important; color: #fff !important; border-color: #5a4d8a !important; }
+.rm-gy-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.rm-gy-chips button { min-height: 46px; padding: 0 14px; border: 2px solid #5a4d8a; border-radius: 23px; background: #1c1240; color: #fff; font: 700 15px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; }
+.rm-gy-chips button[aria-pressed='true'] { border-color: #39e0ff; background: #0d4a5c; }

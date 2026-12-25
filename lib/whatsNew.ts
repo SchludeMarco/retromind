@@ -31,6 +31,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Mehrere Lieblinge pro Spielereihe': {
+    title: 'Several favorites per game series',
+    text: 'In the little questions about your games you now tap as many answers as you like. The star can go to several parts of a series, too.',
+  },
+  'Noch viel mehr Spielereihen aus deiner Jugend': {
+    title: 'Many more game series from your youth',
+    text: '“Your games” now knows about 170 games and series, from Splinter Cell and Dragon Ball Z: Budokai to Stronghold and Snake on the Nokia. To find quickly what you played, filter by racing, sports, action and more.',
+  },
   'Deine Gaming-Jugend: Was hast du früher gezockt?': {
     title: 'Your gaming youth: what did you play back then?',
     text: 'Once a day, right after you arrive, RetroMind asks about the games of your youth. Six covers to tap, one little question, then on to the lightning mission. Everything lands on your shelf, sorted by year and with the age you were. Open the new area through the games console in the teen room or the pink card below the room.',
