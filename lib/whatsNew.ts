@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Jederzeit zu einem anderen Datum reisen': {
+    title: 'Travel to another date at any time',
+    text: 'At the very top left there is now a glowing button, “Another date”. Below it you see which time you are in right now. One tap, pick a decade and a year, and the journey starts. New: you can also choose the day and month; your birthday is preset. You no longer have to wait for the speedometer.',
+  },
   'Fernseher stumm, Musik an': {
     title: 'TV muted, music on',
     text: 'Turn off the sound of a TV and your music now carries on by itself while the video plays silently. That goes for the TV under the ceiling, the large view of the music videos and the TV in the room. The large view and the TV in the room now have a sound button for it at the top.',

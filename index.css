@@ -4527,6 +4527,7 @@ body:has(:is(input:not([type='checkbox']):not([type='radio']):not([type='range']
 
 .rm-album-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
@@ -4534,6 +4535,25 @@ body:has(:is(input:not([type='checkbox']):not([type='radio']):not([type='range']
   margin: 0 auto 1rem;
   padding-top: 0.5rem;
 }
+/* Travel to another date: at the very top left, the greeting below it. */
+.rm-album-hello { order: 1; flex: 0 0 100%; min-width: 0; }
+.rm-date-btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 18px 6px 12px;
+  border: 2px solid #ff9a1f; border-radius: 999px; background: linear-gradient(180deg, #3a2110, #140b06); color: #ffb347;
+  cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 0 16px rgb(255 138 31 / 0.55); transition: transform 0.15s;
+}
+.rm-date-btn:active { transform: scale(0.95); }
+.rm-date-btn:focus-visible { outline: 3px solid #b3260c; outline-offset: 3px; }
+.rm-date-btn > span { display: grid; line-height: 1.2; }
+.rm-date-btn b { font-size: 16px; font-weight: 800; color: #fff3dc; }
+.rm-date-btn small { font-size: 14px; font-weight: 700; color: #ffcf8a; }
+/* The hands run backwards, like the journey. */
+.rm-date-btn path { transform-origin: 12px 12px; animation: rm-date-back 6s linear infinite; }
+.rm-date-btn .rm-date-btn-hour { animation-duration: 72s; }
+@keyframes rm-date-back { to { transform: rotate(-360deg); } }
+html.rm-eco .rm-date-btn path { animation: none; }
+@media (prefers-reduced-motion: reduce) { .rm-date-btn, .rm-date-btn path { animation: none; transition: none; } }
 .rm-album-kicker {
   margin: 0 0 4px;
   font-size: 15px;

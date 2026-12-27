@@ -792,6 +792,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   herauswächst (`lib/thingFilms.ts`, `scripts/film/things.py`, zusammen rund
   2 MB). Geladen werden die Filme erst, wenn man im Zimmer steht; bei „weniger
   Bewegung“, im Datensparmodus und auf breiten Bildschirmen entfallen sie.
+- **Anderes Datum:** Der leuchtende Knopf ganz oben links zeigt, in welcher Zeit
+  man gerade ist, und öffnet jederzeit die Wahl des nächsten Ziels: Jahrzehnt,
+  Jahr, dazu Tag und Monat (voreingestellt der Geburtstag)
+  (`components/album/AlbumChrome.tsx`, `components/YearPicker.tsx`).
 - **Tacho in der Stube:** Jede Aktion gibt Gas (22 MPH fürs Mitmachen, 11 fürs
   Anschauen), der Tacho zeigt immer nur einen nächsten Schritt. Bei 88 MPH
   heißt er „In eine andere Zeit“ (darunter das Jahr, in dem man gerade ist): Jahrzehnt und Jahr wählen (oder „Überrasch

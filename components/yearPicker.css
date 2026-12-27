@@ -27,6 +27,11 @@
 .rm-yearpick .rm-yearpick-decades button[aria-pressed='true'] { background: #f0b54a; box-shadow: none; color: #2a1a08; }
 .rm-yearpick .rm-yearpick-years button[aria-pressed='true'] { background: #ff9a1f; color: #2a1a08; box-shadow: 0 0 18px rgb(255 154 31 / 0.8); }
 .rm-yearpick .rm-yearpick-years button:disabled { opacity: 0.35; }
+/* Day and month, already set to the birthday. */
+.rm-yearpick-day { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+.rm-yearpick-day label { display: grid; gap: 4px; font-size: 14px; font-weight: 700; color: #ffcf8a; }
+.rm-yearpick-day select { width: 100%; min-height: 46px; padding: 0 12px; border: 2px solid #6b4c33; border-radius: 12px; background: #1d120b !important; color: #fff3dc !important; color-scheme: dark; font: 800 16px 'Plus Jakarta Sans', system-ui, sans-serif; }
+.rm-yearpick-day select:focus-visible { outline: 3px solid #ffd36b; outline-offset: 2px; }
 .rm-yearpick-go { min-height: 54px; border-radius: 999px; background: linear-gradient(180deg, #d9601a, #b3260c); color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 0 22px rgb(255 120 30 / 0.6); }
 .rm-yearpick-go:disabled { background: #3d281a; color: #c9ab78; box-shadow: none; }
 .rm-yearpick-dice { min-height: 44px; background: none; color: #ffcf8a; font-size: 15px; font-weight: 700; }

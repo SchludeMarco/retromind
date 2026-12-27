@@ -57,6 +57,7 @@ import { useAlbum, useWarmChrome } from './lib/theme';
 import { openTodayCard, useTodayDone } from './components/TodayBoard';
 import { openStubeArea, closeStubeArea, useStubeOpenArea } from './components/StubeHub';
 import { WarmTopBar } from './components/WarmChrome';
+import { YearPicker, type JumpProps } from './components/YearPicker';
 import { AlbumHeader, AlbumTabBar, AlbumTimetravel, type AlbumTab } from './components/album/AlbumChrome';
 import { openTimetravel } from './lib/timetravelLink';
 import { openGaming } from './lib/gamingLink';
@@ -778,8 +779,8 @@ const App: React.FC = () => {
     const day = /^\d{4}-\d{2}-\d{2}$/.test(user.birthDate) ? user.birthDate.slice(5) : '06-15';
     return `${year}-${day === '02-29' ? '02-28' : day}`;
   };
-  const travelToYear = (year: number): boolean => {
-    const date = dateIn(year);
+  const travelToYear = (year: number): boolean => travelToDate(dateIn(year));
+  const travelToDate = (date: string): boolean => {
     if (date === destinationDate) return false;
     dateSeenRef.current = date;
     setTravelDate(date);
@@ -792,6 +793,27 @@ const App: React.FC = () => {
     }
     return true;
   };
+  // Another date, to choose at any time: from the button at the top left
+  // (Marco, 2026-12-27) and from the speedometer in the Stube at 88.
+  const jump: JumpProps = {
+    now: travelYear,
+    date: destinationDate,
+    dateIn,
+    birthYear,
+    surprise: () => pickNextYear(birthYear, travelYear),
+    // Its films load ahead.
+    ready: (y) => {
+      wantFilms(dateIn(y), user.birthDate);
+      wantWall(dateIn(y), user.birthDate);
+    },
+    go: (date) => {
+      // The landing happens in the Stube.
+      setAlbumTab('home');
+      travelToDate(date);
+    },
+  };
+  const [dateOpen, setDateOpen] = useState(false);
+  useBackStep('rmDate', dateOpen, () => setDateOpen(false));
   useEffect(() => {
     if (!travel) return;
     const atStart = startTravelRef.current;
@@ -1117,10 +1139,12 @@ const App: React.FC = () => {
       {albumHome && (
         <AlbumHeader
           name={user.name}
-          year={travelYear}
+          date={destinationDate}
+          onDate={() => { playSFX('click'); setDateOpen(true); }}
           onAdvent={openAdvent}
         />
       )}
+      {albumHome && dateOpen && <YearPicker {...jump} onClose={() => setDateOpen(false)} />}
       {/* Gaming at the top left, Timetravel at the top right (on the album
           home Gaming stays right; Retro Warm has both in its top strip). */}
       {verified && !showSplash && !warm && <GamingCorner left={!albumHome} />}
@@ -1410,17 +1434,7 @@ const App: React.FC = () => {
               memories={memories}
               onSaveMemory={upsertMemory}
               onTravelYear={(y) => { playSFX('click'); travelToYear(y); }}
-              // The speedometer in the Stube at 88: a year of one's choice, its films loaded ahead.
-              jump={{
-                now: travelYear,
-                birthYear,
-                surprise: () => pickNextYear(birthYear, travelYear),
-                ready: (y) => {
-                  wantFilms(dateIn(y), user.birthDate);
-                  wantWall(dateIn(y), user.birthDate);
-                },
-                go: travelToYear,
-              }}
+              jump={jump}
               onOpenLifeLine={() => { playSFX('click'); setLifeLineOpen(true); }}
               showTimetravel={verified && !showSplash}
               onGuestChat={verified ? () => { playSFX('click'); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
