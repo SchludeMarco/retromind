@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Fernseher stumm, Musik an': {
+    title: 'TV muted, music on',
+    text: 'Turn off the sound of a TV and your music now carries on by itself while the video plays silently. That goes for the TV under the ceiling, the large view of the music videos and the TV in the room. The large view and the TV in the room now have a sound button for it at the top.',
+  },
   'Musikvideos in groß, mit Liste zum Aussuchen': {
     title: 'Music videos nice and large, with a list to pick from',
     text: 'Tap the TV under the ceiling and the music video that is on opens large and plays on from the same spot, with sound. Below it is a list of videos that fit: from the year you travelled to, more by the same band, from the years around it and the best of the decade. One tap and the video starts. Close it and it runs on in the room. This now works without full effects too. The small speaker on the TV turns its sound in the room on and off.',

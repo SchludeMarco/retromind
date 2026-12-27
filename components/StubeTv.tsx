@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { getLang, isGerman, tr } from '../lib/i18n';
-import { holdMusic } from '../lib/musicDuck';
-import { isMuted } from '../lib/mute';
+import { holdMusicFor } from '../lib/musicDuck';
+import { isMuted, setMuted } from '../lib/mute';
 import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
 import { playTap } from '../lib/uiSounds';
 
@@ -112,23 +112,35 @@ const STUCK_MS = 20000;
 /** onNext: the video is over, or may not be shown outside YouTube.
  *  bare: only the picture, without YouTube's buttons; it is led from outside by
  *  `quiet` (no sound) and `still` (paused).
+ *  With YouTube's buttons `quiet` works too, and onQuiet tells when the
+ *  visitor turned the sound off or on with those.
  *  start: begins at this second; onTime tells how far it is. */
-export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void; bare?: boolean; quiet?: boolean; still?: boolean; start?: number; onTime?: (s: number) => void }> = ({ video, onNext, bare = false, quiet = false, still = false, start = 0, onTime }) => {
+export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void; bare?: boolean; quiet?: boolean; still?: boolean; start?: number; onTime?: (s: number) => void; onQuiet?: (quiet: boolean) => void }> = ({ video, onNext, bare = false, quiet, still = false, start = 0, onTime, onQuiet }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const next = useRef(onNext);
   next.current = onNext;
   const told = useRef(onTime);
   told.current = onTime;
+  const toldQuiet = useRef(onQuiet);
+  toldQuiet.current = onQuiet;
   // Only the start counts: a new number later must not load the video again.
   const [from] = useState(() => Math.max(0, Math.floor(start)));
-  const [mute] = useState(() => (bare || isMuted() ? 1 : 0));
+  const [mute] = useState(() => (bare || (quiet ?? isMuted()) ? 1 : 0));
+  /** What the player with buttons was told last, and when. */
+  const sent = useRef({ quiet: !!mute, at: 0 });
   const want = useRef({ quiet, still });
   want.current = { quiet, still };
   const heard = useRef(false);
   const lead = useRef(() => {});
   lead.current = () => {
-    if (!bare || !heard.current) return;
+    if (!heard.current) return;
     const tell = (func: string) => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [], id: video.id, channel: 'widget' }), YT);
+    if (!bare) {
+      const q = want.current.quiet;
+      if (q === undefined || q === sent.current.quiet) return;
+      sent.current = { quiet: q, at: Date.now() };
+      return tell(q ? 'mute' : 'unMute');
+    }
     tell(want.current.quiet ? 'mute' : 'unMute');
     tell(want.current.still ? 'pauseVideo' : 'playVideo');
   };
@@ -162,6 +174,11 @@ export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void;
         if (first || d.event === 'onReady') lead.current();
         const state = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' ? d.info?.playerState : undefined;
         if (state === 1) plays = true;
+        // Reports from just before our own order still say the old thing.
+        if (d.event === 'infoDelivery' && typeof d.info?.muted === 'boolean' && d.info.muted !== sent.current.quiet && Date.now() - sent.current.at > 1200) {
+          sent.current = { quiet: d.info.muted, at: 0 };
+          toldQuiet.current?.(d.info.muted);
+        }
         if (d.event === 'infoDelivery' && typeof d.info?.currentTime === 'number') told.current?.(d.info.currentTime);
         if (d.event === 'onError') finish(true);
         else if (state === 0) finish(false);
@@ -207,13 +224,18 @@ export const StubeTv: React.FC<{ year: number }> = ({ year }) => {
     };
   }, [on, channel, year]);
 
-  // The music makes room while the TV runs, and comes back afterwards.
-  const running = !!video;
+  // The music makes room while the TV is heard, and comes back afterwards.
+  const [quiet, setQuiet] = useState(isMuted);
+  const heard = !!video && !quiet;
   useEffect(() => {
-    if (!running) return;
-    holdMusic(true);
-    return () => holdMusic(false);
-  }, [running]);
+    holdMusicFor('tv', heard);
+    return () => holdMusicFor('tv', false);
+  }, [heard]);
+  const toggleSound = () => {
+    playTap();
+    if (quiet && isMuted()) setMuted(false);
+    setQuiet(!quiet);
+  };
 
   // Esc leaves the big picture first, not the TV.
   useEffect(() => {
@@ -251,12 +273,13 @@ export const StubeTv: React.FC<{ year: number }> = ({ year }) => {
           <div className="rm-live-bar">
             <button type="button" onClick={() => { playTap(); setChannel(null); setBig(false); }}>{tr('Switch off', 'Ausschalten')}</button>
             <button type="button" onClick={zap}>{tr('Zap on', 'Weiterzappen')} ›</button>
+            <button type="button" onClick={toggleSound} aria-pressed={!quiet} aria-label={tr('Sound of the TV', 'Ton des Fernsehers')}><span aria-hidden="true">{quiet ? '🔇' : '🔊'}</span></button>
             <button type="button" onClick={() => setBig(!big)} aria-pressed={big}>{big ? tr('Smaller', 'Kleiner') : tr('Full screen', 'Großes Bild')}</button>
           </div>
         )}
         <div className="rm-live-screen is-on">
           {video ? (
-            <Player key={`${channel!.id}-${video.id}`} video={video} onNext={onNext} />
+            <Player key={`${channel!.id}-${video.id}`} video={video} onNext={onNext} quiet={quiet} onQuiet={setQuiet} />
           ) : (
             <div className="rm-live-note rm-tv-note" role="status">
               {!allowed ? (

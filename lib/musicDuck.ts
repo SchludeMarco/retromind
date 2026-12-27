@@ -56,6 +56,23 @@ export function holdMusic(on: boolean, who = 'app') {
   holdListeners.forEach((l) => l(held));
 }
 
+// A TV that falls silent lets go a moment later: until then its video has given
+// the sound back to the phone (Spotify would be paused right away again), and
+// going from the large video back to the room's TV doesn't start the music for
+// half a second in between.
+const LET_GO_MS = 900;
+const letting = new Map<string, number>();
+/** Like holdMusic, for something with a sound of its own that goes on and off. */
+export function holdMusicFor(who: string, on: boolean) {
+  window.clearTimeout(letting.get(who));
+  letting.delete(who);
+  if (on) holdMusic(true, who);
+  else if (holders.has(who)) letting.set(who, window.setTimeout(() => {
+    letting.delete(who);
+    holdMusic(false, who);
+  }, LET_GO_MS));
+}
+
 export function isMusicHeld(): boolean {
   return held;
 }
