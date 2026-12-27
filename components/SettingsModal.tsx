@@ -56,6 +56,8 @@ export const SettingsModal: React.FC<{
   onToggleSpotify: () => void;
   spotifyAllowed: boolean;
   onOpenWhatsNew: () => void;
+  /** The glowing feedback button at the very bottom. */
+  onOpenFeedback: () => void;
   /** Shows the welcome screen (ticking clock, flux button) again; left out
    *  while the welcome screen is already showing. */
   onBackToWelcome?: () => void;
@@ -85,7 +87,7 @@ export const SettingsModal: React.FC<{
   fontScale, onFontScaleChange,
   currentDecade, childhoodDecade, onDecadeChange,
   isSpotifyReady, isSpotifyPlaying, onToggleSpotify, spotifyAllowed,
-  onOpenWhatsNew, onBackToWelcome, hasUnseenNews,
+  onOpenWhatsNew, onOpenFeedback, onBackToWelcome, hasUnseenNews,
   userName, userBirthDate, profile, onProfileChange, onEditProfile,
   googleStatus, googleUser, onGoogleSignIn, onGoogleSignOut,
   spotifyStatus, spotifyUser, onSpotifySignIn, onSpotifySignOut,
@@ -503,6 +505,19 @@ export const SettingsModal: React.FC<{
             'Alles, was RetroMind über dich weiß, liegt in diesem Browser. Die Datei enthält alles davon; Löschen entfernt alles von diesem Gerät.'
           )}
         </p>
+      </div>
+
+      {/* The last thing in the panel (Marco, 2026-12-27): a place for wishes,
+          ideas, praise and criticism. Same window as "Feedback" in the quick access. */}
+      <div className="mt-6 pt-5 border-t border-retro-ink/20">
+        <span className="block text-xs uppercase font-bold text-retro-brown mb-2">{tr('Your turn', 'Jetzt du')}</span>
+        <button type="button" onClick={onOpenFeedback} className="rm-feedback-cta">
+          <span className="rm-feedback-cta-icon" aria-hidden="true">💌</span>
+          <span className="min-w-0">
+            <span className="block text-lg leading-tight">{tr('Give feedback', 'Feedback geben')}</span>
+            <span className="block text-[13px] font-semibold mt-0.5">{tr('Wishes, ideas, praise and criticism', 'Wünsche, Ideen, Lob und Tadel')}</span>
+          </span>
+        </button>
       </div>
     </Modal>
   );

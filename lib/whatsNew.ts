@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Feedback ganz unten in den Einstellungen': {
+    title: 'Feedback at the very bottom of the settings',
+    text: 'A glowing “Give feedback” button now sits at the very bottom of the settings. That is where we collect your wishes, ideas, praise and criticism. “Suggestion” is now called “Idea”, in the Gaming edition too. And when you open feedback from the welcome screen, the window now sits in front instead of behind it.',
+  },
   'Direkt in die Stube': {
     title: 'Straight to the room',
     text: 'When RetroMind asks “What are you into right now?” after the start, the X now says where it leads: “Straight to the room”. Tap the text or the X and you are in your room without any questions.',

@@ -4023,6 +4023,55 @@ html[data-theme="nachtschicht"] .rm-control-handle {
   }
 }
 
+/* The feedback button at the very bottom of the panel: glows, a light runs across. */
+.rm-feedback-cta {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  text-align: left;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(110deg, #7a1fa2, #c2185b 55%, #c43e00);
+  animation: rmFeedbackGlow 2.8s ease-in-out infinite;
+}
+.rm-feedback-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.35) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: rmFeedbackShine 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.rm-feedback-cta:active { transform: scale(0.97); }
+.rm-feedback-cta-icon {
+  font-size: 2rem;
+  line-height: 1;
+  animation: rmFeedbackBob 2.8s ease-in-out infinite;
+}
+@keyframes rmFeedbackGlow {
+  0%, 100% { box-shadow: 0 0 10px rgb(194 24 91 / 0.45); }
+  50% { box-shadow: 0 0 22px rgb(255 90 60 / 0.8); }
+}
+@keyframes rmFeedbackShine {
+  0%, 55% { transform: translateX(-100%); }
+  85%, 100% { transform: translateX(100%); }
+}
+@keyframes rmFeedbackBob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-feedback-cta,
+  .rm-feedback-cta::after,
+  .rm-feedback-cta-icon { animation: none; }
+}
+
 /* The stops of the journey at the top of the panel. */
 .rm-cc-stop {
   width: 100%;

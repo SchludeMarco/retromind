@@ -459,6 +459,11 @@ const App: React.FC = () => {
     playSFX('click');
     setIsSettingsOpen(false);
   };
+  const openFeedbackFromSettings = () => {
+    playSFX('click');
+    setIsSettingsOpen(false);
+    setIsFeedbackOpen(true);
+  };
   const closeFeedbackWithSfx = () => {
     playSFX('click');
     setIsFeedbackOpen(false);
@@ -1190,6 +1195,7 @@ const App: React.FC = () => {
         <FeedbackModal
           onDismiss={() => setIsFeedbackOpen(false)}
           onCloseClick={closeFeedbackWithSfx}
+          aboveSplash={showSplash}
         />
       )}
 
@@ -1205,6 +1211,7 @@ const App: React.FC = () => {
           onToggleSpotify={() => { playSFX('click'); spotify.togglePlay(); }}
           spotifyAllowed={spotify.allowed}
           onOpenWhatsNew={() => { playSFX('click'); setIsSettingsOpen(false); setIsWhatsNewOpen(true); setUnseenNews(false); }}
+          onOpenFeedback={openFeedbackFromSettings}
           onBackToWelcome={showSplash ? undefined : () => { playSFX('click'); setIsSettingsOpen(false); setMenuRevealed(false); setShowSplash(true); }}
           hasUnseenNews={unseenNews}
           userName={user.name}
@@ -1237,7 +1244,7 @@ const App: React.FC = () => {
               onOpenMusic={() => { playSFX('click'); setIsSettingsOpen(false); openMusicDock(); }}
               onOpenCompanion={verified && !showSplash && phase !== 'intro' ? () => { playSFX('click'); setIsSettingsOpen(false); setIsHelpOpen(false); setIsChatOpen((v) => !v); } : undefined}
               companionOpen={isChatOpen}
-              onFeedback={() => { playSFX('click'); setIsSettingsOpen(false); setIsFeedbackOpen(true); }}
+              onFeedback={openFeedbackFromSettings}
               onOpenGuestChat={verified ? () => { playSFX('click'); setIsSettingsOpen(false); setIsHelpOpen(false); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
               onOpenLifeLine={verified && !showSplash ? () => { playSFX('click'); setIsSettingsOpen(false); setLifeLineOpen(true); } : undefined}
               onOpenInterview={verified && !showSplash ? () => openInterview('overview') : undefined}

@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Feedback ganz unten in den Einstellungen** (2026-12-27, PR #542):
+  Ganz unten in den Einstellungen leuchtet jetzt der Knopf „Feedback geben“.
+  Dort sammeln wir deine Wünsche, Ideen, Lob und Tadel. Aus „Vorschlag“ ist
+  „Idee“ geworden, auch in der Gaming-Edition. Und öffnest du das Feedback vom
+  Willkommensbildschirm aus, liegt das Fenster jetzt vorne statt dahinter.
+
 - **Direkt in die Stube** (2026-12-27, PR #541):
   Bei der Frage „Was interessiert dich gerade am meisten?“ nach dem Start steht
   jetzt neben dem X, wohin es führt: „Direkt in die Stube“. Ein Tipp auf den

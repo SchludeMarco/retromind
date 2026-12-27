@@ -14,7 +14,7 @@ export const README_PATH = "README.md";
 export const CATEGORY_LABELS = {
   lob: "Lob",
   tadel: "Tadel",
-  vorschlag: "Vorschlag",
+  vorschlag: "Idee",
   wunsch: "Wunsch",
   sonstiges: "Sonstiges",
 };

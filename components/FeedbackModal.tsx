@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import { Modal } from './Modal';
 import { submitFeedback, FeedbackCategory } from '../services/feedbackService';
 import { tr } from '../lib/i18n';
+import { playUiSound } from '../lib/uiSounds';
+import { celebrate } from '../lib/microFx';
 import { DONE_MS, ProgressButton } from './fx/ProgressButton';
 
 const CATEGORIES: { value: FeedbackCategory; label: string }[] = [
-  { value: 'lob', label: tr('Praise', 'Lob') },
-  { value: 'tadel', label: tr('Criticism', 'Tadel') },
-  { value: 'vorschlag', label: tr('Suggestion', 'Vorschlag') },
-  { value: 'wunsch', label: tr('Wish', 'Wunsch') },
-  { value: 'sonstiges', label: tr('Other', 'Sonstiges') },
+  { value: 'wunsch', label: tr('🌠 Wish', '🌠 Wunsch') },
+  { value: 'vorschlag', label: tr('💡 Idea', '💡 Idee') },
+  { value: 'lob', label: tr('❤️ Praise', '❤️ Lob') },
+  { value: 'tadel', label: tr('👎 Criticism', '👎 Tadel') },
+  { value: 'sonstiges', label: tr('💬 Other', '💬 Sonstiges') },
 ];
 
 const MAX_LENGTH = 4000;
@@ -17,8 +19,10 @@ const MAX_LENGTH = 4000;
 export const FeedbackModal: React.FC<{
   onDismiss: () => void;
   onCloseClick: () => void;
-}> = ({ onDismiss, onCloseClick }) => {
-  const [category, setCategory] = useState<FeedbackCategory>('lob');
+  /** Lifts the window above the welcome screen. */
+  aboveSplash?: boolean;
+}> = ({ onDismiss, onCloseClick, aboveSplash = false }) => {
+  const [category, setCategory] = useState<FeedbackCategory>('wunsch');
   const [message, setMessage] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'sent' | 'error'>('idle');
@@ -35,6 +39,8 @@ export const FeedbackModal: React.FC<{
     try {
       await submitFeedback(category, trimmed, contactEmail.trim() || undefined);
       setStatus('done');
+      playUiSound('success');
+      celebrate();
       await new Promise((r) => window.setTimeout(r, DONE_MS));
       setStatus('sent');
     } catch (err) {
@@ -46,7 +52,7 @@ export const FeedbackModal: React.FC<{
   };
 
   return (
-    <Modal onClose={onDismiss} label={tr('Give feedback', 'Feedback geben')}>
+    <Modal onClose={onDismiss} label={tr('Give feedback', 'Feedback geben')} above={aboveSplash}>
       <button onClick={onCloseClick} aria-label={tr('Close', 'Schließen')} className="absolute top-3 right-3 text-2xl leading-none">
         ✕
       </button>
@@ -65,8 +71,8 @@ export const FeedbackModal: React.FC<{
         <form onSubmit={handleSubmit}>
           <p className="text-sm text-retro-brown mb-4">
             {tr(
-              'Praise, criticism, suggestions or wishes – tell us what’s on your mind.',
-              'Lob, Tadel, Vorschläge oder Wünsche – schreib uns, was dir auf dem Herzen liegt.'
+              'Wishes, ideas, praise or criticism – tell us what’s on your mind.',
+              'Wünsche, Ideen, Lob oder Tadel – schreib uns, was dir auf dem Herzen liegt.'
             )}
           </p>
 

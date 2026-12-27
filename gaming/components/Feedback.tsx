@@ -5,7 +5,7 @@ import { tr } from '../../lib/i18n';
 const CATEGORIES: { value: FeedbackCategory; label: string }[] = [
   { value: 'lob', label: tr('PRAISE', 'LOB') },
   { value: 'tadel', label: tr('CRITICISM', 'TADEL') },
-  { value: 'vorschlag', label: tr('SUGGESTION', 'VORSCHLAG') },
+  { value: 'vorschlag', label: tr('IDEA', 'IDEE') },
   { value: 'wunsch', label: tr('WISH', 'WUNSCH') },
   { value: 'sonstiges', label: tr('OTHER', 'SONSTIGES') },
 ];
