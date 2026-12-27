@@ -6,7 +6,8 @@ import { growFromTap } from '../lib/magicFx';
 // `above` lifts the dialog over the welcome screen (SplashScreen, z-900).
 // `side` slides it in from the right edge at full height instead of popping
 // up in the middle (the control panel, components/ControlHandle).
-export const Modal: React.FC<{ onClose: () => void; label: string; above?: boolean; side?: boolean; children: React.ReactNode }> = ({ onClose, label, above = false, side = false, children }) => {
+// `stage` fills the screen with a look of its own (components/MusicVideos.tsx).
+export const Modal: React.FC<{ onClose: () => void; label: string; above?: boolean; side?: boolean; stage?: string; children: React.ReactNode }> = ({ onClose, label, above = false, side = false, stage, children }) => {
   const ref = useRef<HTMLDivElement>(null);
   // Parents pass a fresh onClose on every render (e.g. each time the song
   // changes). Keeping it in a ref lets the setup below run only once, so the
@@ -58,7 +59,7 @@ export const Modal: React.FC<{ onClose: () => void; label: string; above?: boole
       // 750: above the full-screen train ride, life line and night room (700),
       // so the settings handle works in there too (Marco, 2026-12-05: the
       // panel opened behind the train and the handle just vanished).
-      className={`rm-fixed fixed inset-0 bg-black/60 ${above ? 'z-[1100]' : 'z-[750]'} flex ${side ? 'justify-end' : 'items-center justify-center p-4'} backdrop-blur-sm`}
+      className={`rm-fixed fixed inset-0 bg-black/60 ${above ? 'z-[1100]' : 'z-[750]'} flex ${side ? 'justify-end' : stage ? 'items-center justify-center' : 'items-center justify-center p-4'} backdrop-blur-sm`}
       onClick={onClose}
     >
       <div
@@ -69,9 +70,9 @@ export const Modal: React.FC<{ onClose: () => void; label: string; above?: boole
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className={
-          side
+          stage ?? (side
             ? 'rm-modal rm-side-panel retro-card h-full p-6 md:p-8 bg-white relative overflow-y-auto overscroll-contain outline-none'
-            : 'rm-modal retro-card max-w-lg w-full p-6 md:p-8 bg-white relative animate-popIn max-h-[90vh] overflow-y-auto outline-none'
+            : 'rm-modal retro-card max-w-lg w-full p-6 md:p-8 bg-white relative animate-popIn max-h-[90vh] overflow-y-auto outline-none')
         }
       >
         {children}

@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Musikvideos in groß, mit Liste zum Aussuchen': {
+    title: 'Music videos nice and large, with a list to pick from',
+    text: 'Tap the TV under the ceiling and the music video that is on opens large and plays on from the same spot, with sound. Below it is a list of videos that fit: from the year you travelled to, more by the same band, from the years around it and the best of the decade. One tap and the video starts. Close it and it runs on in the room. This now works without full effects too. The small speaker on the TV turns its sound in the room on and off.',
+  },
   'Neues Feedback meldet sich aufs Handy': {
     title: 'New feedback now shows up on the phone',
     text: 'When someone sends feedback, Marco gets a notification right away with its type and the first words, and a tap opens the list. It is switched on in the admin area under “Feedback”. So no wish and no idea gets lost any more.',

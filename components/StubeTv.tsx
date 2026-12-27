@@ -12,7 +12,7 @@ import { playTap } from '../lib/uiSounds';
 // and plays the first, "Zap on" the next. Nothing from YouTube loads before
 // the visitor allows it (lib/privacy); the music pauses while the TV runs.
 
-export interface Video { id: string; title: string; /** How long it runs, 0 if unknown. */ seconds?: number }
+export interface Video { id: string; title: string; /** How long it runs, 0 if unknown. */ seconds?: number; /** Whose channel it is on. */ by?: string }
 
 interface Channel { id: string; label: string; query: (year: number, decade: string) => string }
 
@@ -54,19 +54,20 @@ const seconds = (d: unknown): number => {
 
 const cache = new Map<string, Promise<Video[]>>();
 
-function videosFor(channel: Channel, year: number): Promise<Video[]> {
-  const decade = decadeName(year);
-  const q = channel.query(year, decade);
+/** YouTube's API sends titles as HTML: "Guns N&#39; Roses". */
+const plain = (t: unknown) =>
+  String(t ?? '').replace(/&(amp|lt|gt|quot|#39);/g, (_, e: string) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]!);
+
+/** What /api/youtube finds, the ones with the lowest `fits` first. */
+function find(q: string, fits: (title: string) => number): Promise<Video[]> {
   let p = cache.get(q);
   if (!p) {
-    // Those that name the year come first, then the decade, then the rest.
-    const fits = (t: string) => (t.includes(String(year)) ? 0 : new RegExp(`\\b${decade}(er|s|ies|’s|'s)`, 'i').test(t) ? 1 : 2);
     p = fetch(`/api/youtube?q=${encodeURIComponent(q)}`)
       .then((r) => (r.ok ? r.json() : { videos: [] }))
       .then((d) =>
-        ((d.videos ?? []) as { id?: string; title?: string; duration?: string }[])
+        ((d.videos ?? []) as { id?: string; title?: string; channel?: string; duration?: string }[])
           .filter((v) => v.id)
-          .map((v, i) => ({ id: String(v.id), title: String(v.title ?? ''), seconds: seconds(v.duration), i }))
+          .map((v, i) => ({ id: String(v.id), title: plain(v.title), by: plain(v.channel), seconds: seconds(v.duration), i }))
           .sort((a, b) => fits(a.title) - fits(b.title) || a.i - b.i)
       )
       .catch(() => []);
@@ -78,12 +79,30 @@ function videosFor(channel: Channel, year: number): Promise<Video[]> {
   return p;
 }
 
-/** Music videos of a year, for the TV under the ceiling (components/CeilingTv.tsx): single songs rather than hour-long mixes. */
-export async function musicVideosOf(year: number): Promise<Video[]> {
-  const all = await videosFor(CHANNELS.find((c) => c.id === 'music')!, year);
+function videosFor(channel: Channel, year: number): Promise<Video[]> {
+  const decade = decadeName(year);
+  // Those that name the year come first, then the decade, then the rest.
+  return find(channel.query(year, decade), (t) => (t.includes(String(year)) ? 0 : new RegExp(`\\b${decade}(er|s|ies|’s|'s)`, 'i').test(t) ? 1 : 2));
+}
+
+/** Single songs rather than hour-long mixes, if there are any. */
+const songsOf = (all: Video[]) => {
   const songs = all.filter((v) => !v.seconds || (v.seconds >= 60 && v.seconds <= 600));
   return songs.length ? songs : all;
-}
+};
+
+/** Music videos of a year, for the TV under the ceiling (components/CeilingTv.tsx). */
+export const musicVideosOf = (year: number): Promise<Video[]> => videosFor(CHANNELS.find((c) => c.id === 'music')!, year).then(songsOf);
+
+/** Music videos of one artist or band. */
+export const musicVideosBy = (artist: string): Promise<Video[]> =>
+  find(`${artist} official music video`, (t) => (t.toLowerCase().includes(artist.toLowerCase()) ? 0 : 1)).then(songsOf);
+
+/** Music videos of a whole decade: 1987 → the 80s. */
+export const musicVideosOfDecade = (year: number): Promise<Video[]> => {
+  const d = decadeName(year);
+  return find(tr(`best ${d}s music videos`, `beste ${d}er Musikvideos`), () => 0).then(songsOf);
+};
 
 const YT = 'https://www.youtube-nocookie.com';
 
@@ -92,11 +111,16 @@ const STUCK_MS = 20000;
 
 /** onNext: the video is over, or may not be shown outside YouTube.
  *  bare: only the picture, without YouTube's buttons; it is led from outside by
- *  `quiet` (no sound) and `still` (paused). */
-export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void; bare?: boolean; quiet?: boolean; still?: boolean }> = ({ video, onNext, bare = false, quiet = false, still = false }) => {
+ *  `quiet` (no sound) and `still` (paused).
+ *  start: begins at this second; onTime tells how far it is. */
+export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void; bare?: boolean; quiet?: boolean; still?: boolean; start?: number; onTime?: (s: number) => void }> = ({ video, onNext, bare = false, quiet = false, still = false, start = 0, onTime }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const next = useRef(onNext);
   next.current = onNext;
+  const told = useRef(onTime);
+  told.current = onTime;
+  // Only the start counts: a new number later must not load the video again.
+  const [from] = useState(() => Math.max(0, Math.floor(start)));
   const [mute] = useState(() => (bare || isMuted() ? 1 : 0));
   const want = useRef({ quiet, still });
   want.current = { quiet, still };
@@ -111,6 +135,7 @@ export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void;
   useEffect(() => lead.current(), [quiet, still]);
   useEffect(() => {
     heard.current = false;
+    told.current?.(from);
     let done = false;
     let plays = false;
     const finish = (failed: boolean) => {
@@ -137,6 +162,7 @@ export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void;
         if (first || d.event === 'onReady') lead.current();
         const state = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' ? d.info?.playerState : undefined;
         if (state === 1) plays = true;
+        if (d.event === 'infoDelivery' && typeof d.info?.currentTime === 'number') told.current?.(d.info.currentTime);
         if (d.event === 'onError') finish(true);
         else if (state === 0) finish(false);
       } catch {
@@ -149,8 +175,8 @@ export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void;
       window.clearInterval(stuck);
       window.removeEventListener('message', onMessage);
     };
-  }, [video.id, bare]);
-  const src = `${YT}/embed/${encodeURIComponent(video.id)}?autoplay=1&mute=${mute}&playsinline=1&rel=0&fs=0&enablejsapi=1${bare ? '&controls=0&disablekb=1&iv_load_policy=3' : ''}&hl=${getLang()}&origin=${encodeURIComponent(window.location.origin)}`;
+  }, [video.id, bare, from]);
+  const src = `${YT}/embed/${encodeURIComponent(video.id)}?autoplay=1&mute=${mute}&playsinline=1&rel=0&fs=0&enablejsapi=1${from ? `&start=${from}` : ''}${bare ? '&controls=0&disablekb=1&iv_load_policy=3' : ''}&hl=${getLang()}&origin=${encodeURIComponent(window.location.origin)}`;
   return <iframe ref={frame} src={src} title={video.title || 'YouTube'} tabIndex={bare ? -1 : undefined} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />;
 };
 

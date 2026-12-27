@@ -6,9 +6,11 @@ import { holdMusic } from '../lib/musicDuck';
 import { setMuted, useMuted } from '../lib/mute';
 import { setEffectLevel, useEffectLevel } from '../lib/powerMode';
 import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
+import { useBackStep } from '../lib/backStep';
 import { playTvOn } from '../lib/roomSounds';
 import { playTap } from '../lib/uiSounds';
 import { Modal } from './Modal';
+import { MusicVideos, type Running } from './MusicVideos';
 import { musicVideosOf, Player, type Video } from './StubeTv';
 import { lightOf } from './WallThings';
 import './ceilingTv.css';
@@ -17,8 +19,9 @@ import './ceilingTv.css';
 // Fernseher von der Decke hängen, in dem immer Musikvideos von früher laufen.
 // Die ganze Zeit. Toujours."), and only with full effects ("nur sinnvoll, wenn
 // man volle Power eingestellt hat"): on a weaker step it hangs there switched
-// off, and a tap offers the switch. It runs without sound beside the visitor's
-// music; a tap turns its sound on, and the music waits meanwhile.
+// off. It runs without sound beside the visitor's music; the small button on it
+// turns its sound on, and the music waits meanwhile. A tap on the TV opens the
+// video large, with more to choose from (components/MusicVideos.tsx).
 // Rendered by scripts/stube-ceiling-tv.py.
 
 /** Pictures 800 px wide; screen: left, top, width, height in percent. */
@@ -72,6 +75,8 @@ function useProgram(on: boolean, year: number) {
   const [at, setAt] = useState({ around: 0, n: 0 });
   const [videos, setVideos] = useState<Video[]>([]);
   const [again, setAgain] = useState(0);
+  /** Picked in the large view: it runs on here, then the program goes on. */
+  const [guest, setGuest] = useState<{ video: Video; start: number } | null>(null);
   // Years in a row without a single video that runs.
   const empty = useRef(0);
   const ran = useRef(false);
@@ -84,6 +89,7 @@ function useProgram(on: boolean, year: number) {
   useEffect(() => {
     empty.current = 0;
     ran.current = false;
+    setGuest(null);
     setVideos([]);
     setAt({ around: 0, n: 0 });
   }, [year]);
@@ -109,11 +115,12 @@ function useProgram(on: boolean, year: number) {
     };
   }, [on, year, at.around, again]);
   const next = (failed: boolean) => {
+    if (guest) return setGuest(null);
     if (!failed) ran.current = true;
     if (at.n + 1 < videos.length) setAt({ ...at, n: at.n + 1 });
     else nextYear();
   };
-  return { video: videos[at.n] as Video | undefined, next };
+  return { video: guest?.video ?? (videos[at.n] as Video | undefined), start: guest?.start ?? 0, next, show: (video: Video, start: number) => setGuest({ video, start }) };
 }
 
 export const CeilingTv: React.FC<{
@@ -128,12 +135,24 @@ export const CeilingTv: React.FC<{
   deep: React.CSSProperties;
   /** An area is open or the landing has the room. */
   paused: boolean;
-}> = ({ roomRef, hitsRef, year, wide, flat, weight, pct, deep, paused }) => {
+  /** The large view opens or closes: the room behind it can rest. */
+  onBig: (big: boolean) => void;
+}> = ({ roomRef, hitsRef, year, wide, flat, weight, pct, deep, paused, onBig }) => {
   const power = useEffectLevel() === 'power';
   const allowed = useConsent('youtube') === true;
   const [started, setStarted] = useState(() => !holdsBack());
   const [asking, setAsking] = useState(false);
   const [sound, setSound] = useState(false);
+  /** The large view is open. */
+  const [big, setBig] = useState(false);
+  const running = useRef<Running>({ time: 0 });
+  const close = () => {
+    const { video: v, time } = running.current;
+    if (v) show(v, time);
+    setBig(false);
+    onBig(false);
+  };
+  useBackStep('rmMusicVideos', big, close);
   const muted = useMuted();
   const inRoom = useInRoom(roomRef);
   const watching = inRoom && !paused;
@@ -143,9 +162,9 @@ export const CeilingTv: React.FC<{
   useEffect(() => {
     if (watching) setSeen(true);
   }, [watching]);
-  const { video, next } = useProgram(on && seen, year);
+  const { video, start, next, show } = useProgram(on && seen, year);
 
-  const loud = on && !!video && sound && !muted && watching;
+  const loud = on && !!video && !big && sound && !muted && watching;
   useEffect(() => {
     if (!loud) return;
     holdMusic(true, 'ceiling-tv');
@@ -156,23 +175,34 @@ export const CeilingTv: React.FC<{
   const [hits, setHits] = useState<HTMLElement | null>(null);
   useEffect(() => setHits(hitsRef.current), [hitsRef]);
 
-  const switchOn = () => {
+  const open = () => {
+    // Switched off, it goes on with what was seen last, if anything.
+    if (on && video) running.current.video = video;
+    setBig(true);
+    onBig(true);
+  };
+  const allow = () => {
     playTvOn();
     setConsent('youtube', true);
-    setEffectLevel('power');
-    setStarted(true);
     setAsking(false);
+    open();
   };
   const tap = () => {
     playTap();
-    if (!power || !allowed) return setAsking(true);
-    if (!started) {
-      playTvOn();
-      return setStarted(true);
-    }
+    if (!allowed) return setAsking(true);
+    playTvOn();
+    open();
+  };
+  const toggleSound = () => {
+    playTap();
     const louder = !sound || muted;
     if (louder) setMuted(false);
     setSound(louder);
+  };
+  const runInRoom = () => {
+    playTvOn();
+    setEffectLevel('power');
+    setStarted(true);
   };
 
   const tv = TVS[flat ? 'flat' : 'tube'];
@@ -186,45 +216,60 @@ export const CeilingTv: React.FC<{
         <div className="rm-ctv-drop">
           <img src={tv.src} alt="" decoding="async" style={{ filter: `brightness(${bright.toFixed(2)}) sepia(${(warm * 0.6).toFixed(2)})` }} />
           <div className={`rm-ctv-screen${on ? ' is-on' : ''}`} style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }}>
-            {on && !video && <div className="rm-ctv-snow" />}
-            {on && video && <Player key={video.id} video={video} onNext={next} bare quiet={!loud} still={!watching} />}
+            {on && !big && !video && <div className="rm-ctv-snow" />}
+            {on && !big && video && <Player key={video.id} video={video} start={start} onTime={(t) => (running.current.time = t)} onNext={next} bare quiet={!loud} still={!watching} />}
           </div>
         </div>
       </div>
       {hits && createPortal(
-        <button
-          type="button"
-          className="rm-stube-thing rm-deep is-ceiling-tv"
-          style={{ ...place, ['--rm-area' as string]: '#ff4fd8' }}
-          onClick={tap}
-          aria-label={!on ? tr('Ceiling TV: switch on the music videos', 'Deckenfernseher: Musikvideos einschalten') : loud ? tr('Ceiling TV: sound off', 'Deckenfernseher: Ton aus') : tr('Ceiling TV: sound on', 'Deckenfernseher: Ton an')}
-        >
-          <span className="rm-stube-label">{on ? (loud ? '🔊' : '🔇') : '▶'} {name}</span>
-        </button>,
+        <>
+          <button
+            type="button"
+            className="rm-stube-thing rm-deep is-ceiling-tv"
+            style={{ ...place, ['--rm-area' as string]: '#ff4fd8' }}
+            onClick={tap}
+            aria-label={tr('Ceiling TV: open the music videos large', 'Deckenfernseher: Musikvideos groß öffnen')}
+          >
+            <span className="rm-stube-label">▶ {name}</span>
+          </button>
+          {on && (
+            <div className="rm-ctv-side rm-deep" style={place}>
+              <button type="button" className="rm-ctv-sound" onClick={toggleSound} aria-pressed={sound && !muted} aria-label={tr('Sound of the ceiling TV', 'Ton des Deckenfernsehers')}>
+                <span aria-hidden="true">{sound && !muted ? '🔊' : '🔇'}</span>
+              </button>
+            </div>
+          )}
+        </>,
         hits
+      )}
+      {big && createPortal(
+        <MusicVideos
+          year={year}
+          running={running}
+          onClose={close}
+          onRoom={power && started ? undefined : runInRoom}
+        />,
+        document.body
       )}
       {asking && createPortal(
         <Modal label={name} onClose={() => setAsking(false)}>
-          <h3 className="text-2xl font-bold mb-3">{tr('Music videos around the clock', 'Musikvideos rund um die Uhr')}</h3>
+          <h3 className="text-2xl font-bold mb-3">{tr('Music videos of your time', 'Musikvideos aus deiner Zeit')}</h3>
           <p className="mb-3">
             {tr(
-              `The TV under the ceiling plays music videos from around ${year}, one after another, for as long as you are in the room. A tap on it turns the sound on or off.`,
-              `Der Fernseher unter der Decke spielt Musikvideos aus der Zeit um ${year}, eins nach dem anderen, solange du im Zimmer bist. Ein Tipp darauf schaltet den Ton an oder aus.`
+              `Music videos from around ${year}, nice and large, with a list to pick the next one from.`,
+              `Musikvideos aus der Zeit um ${year}, schön groß und mit einer Liste, aus der du dir das nächste aussuchst.`
             )}
           </p>
-          {!power && <p className="mb-3">{tr('It only runs with the effects on “⚡ Full”. That needs a strong phone, more battery and more data.', 'Er läuft nur, wenn die Effekte auf „⚡ Voll“ stehen. Das braucht ein starkes Handy, mehr Akku und mehr Datenvolumen.')}</p>}
-          {!allowed && (
-            <p className="text-sm mb-3">
-              {tr(
-                'The videos come from YouTube (Google), which then gets your IP address and may store data in your browser. You can undo it in the settings. ',
-                'Die Videos kommen von YouTube (Google). YouTube bekommt dann deine IP-Adresse und kann Daten im Browser speichern. Widerrufen kannst du es in den Einstellungen. '
-              )}
-              <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="underline">{tr('Privacy', 'Datenschutz')}</a>
-            </p>
-          )}
+          <p className="text-sm mb-3">
+            {tr(
+              'The videos come from YouTube (Google), which then gets your IP address and may store data in your browser. You can undo it in the settings. ',
+              'Die Videos kommen von YouTube (Google). YouTube bekommt dann deine IP-Adresse und kann Daten im Browser speichern. Widerrufen kannst du es in den Einstellungen. '
+            )}
+            <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="underline">{tr('Privacy', 'Datenschutz')}</a>
+          </p>
           <div className="flex flex-wrap gap-3 mt-5">
-            <button type="button" onClick={switchOn} className="retro-button px-5 py-3 border-2 border-retro-ink font-bold bg-retro-ink text-white">
-              {power ? tr('Switch on', 'Einschalten') : tr('⚡ Full effects and switch on', '⚡ Volle Effekte und einschalten')}
+            <button type="button" onClick={allow} className="retro-button px-5 py-3 border-2 border-retro-ink font-bold bg-retro-ink text-white">
+              ▶ {tr('Watch', 'Ansehen')}
             </button>
             <button type="button" onClick={() => setAsking(false)} className="retro-button px-5 py-3 border-2 border-retro-ink font-bold bg-white">
               {tr('Not now', 'Jetzt nicht')}
