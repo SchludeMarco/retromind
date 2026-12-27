@@ -975,8 +975,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   schrift, Fokus-Ringe, Tastatur-/Esc-Bedienung und Fokus-Falle in Dialogen,
   `prefers-reduced-motion`, ARIA-Labels.
 - **Feedback-Button** – ein roter Knopf „✉️ Feedback“ im Fenster hinter
-  dem Griff am rechten Rand, unter „Schnellzugriff“. Darüber
-  kann jede Nutzer:in Lob, Tadel, Vorschläge oder Wünsche zur App hinterlassen; die Nachricht kommt per E-Mail
+  dem Griff am rechten Rand, unter „Schnellzugriff“, und ein leuchtender Knopf
+  „💌 Feedback geben“ ganz unten in den Einstellungen. Darüber
+  kann jede Nutzer:in Wünsche, Ideen, Lob oder Tadel zur App hinterlassen; die Nachricht kommt per E-Mail
   an die Betreiber:in an (optional: eigene E-Mail-Adresse für eine Antwort).
   Zusätzlich wird jedes Feedback (ohne E-Mail-Adresse) in
   [feedback.md](feedback.md) gespeichert. Ein Link in der Mail übernimmt es
