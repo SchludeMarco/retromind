@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useGoogleAuth } from '../hooks/useGoogleAuth';
 import { warmUpGoogle } from '../lib/googleAuth';
 import { isAdminUser } from '../lib/admin';
-import { LOCALE, isGerman, tr } from '../lib/i18n';
+import { LOCALE, getLang, isGerman, tr } from '../lib/i18n';
+import { deviceState, PushState, subscribeForFeedback } from '../lib/push';
 
 // Admin area (/admin/), only for Marco: usage numbers (api/stats.js), the
 // feedback inbox and a live check of both domains (api/admin.js). Every API
@@ -92,7 +93,11 @@ const decadeLabel = (key: string) => (/^\d{4}$/.test(key) ? tr(`${key}s`, `${key
 
 export const AdminApp: React.FC = () => {
   const auth = useGoogleAuth();
-  const [tab, setTab] = useState<Tab>('usage');
+  const [tab, setTab] = useState<Tab>(() => {
+    // A tap on a feedback alert opens /admin/?tab=feedback.
+    const wanted = new URLSearchParams(window.location.search).get('tab');
+    return TABS.find((t) => t.id === wanted)?.id ?? 'usage';
+  });
   const signedIn = auth.status === 'signed_in';
 
   // One authorized fetch for all tabs: a 403 means "not Marco", anything else
@@ -460,6 +465,78 @@ const STATUS_LABELS: Record<FeedbackEntry['status'], string> = {
   erledigt: tr('Done', 'Erledigt'),
 };
 
+// A push alert for every new feedback (Marco, 2026-12-27: "Oder kriege ich
+// das einfach nicht mit?"). The button signs this browser up and sends a test.
+const FeedbackAlerts: React.FC<{ api: Api }> = ({ api }) => {
+  const [device, setDevice] = useState<PushState | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+
+  useEffect(() => {
+    if (MAIN_API) return; // the alerts are set up on the main domain
+    (async () => {
+      // The admin page can be the first page this browser opens: the worker shows the alerts.
+      await navigator.serviceWorker?.register('/sw.js', { scope: '/' }).catch(() => {});
+      setDevice(await deviceState());
+    })();
+  }, []);
+
+  if (MAIN_API || device === null) return null;
+
+  const turnOn = async () => {
+    setBusy(true);
+    setNote('');
+    const post = <T,>(body: object) => api<T>('/api/admin', { method: 'POST', body: JSON.stringify({ ...body, host: location.host, lang: getLang() }) });
+    const failed = tr('That didn’t work. Please try again.', 'Hat nicht geklappt. Bitte noch einmal versuchen.');
+    try {
+      const key = await api<{ key: string | null }>('/api/admin?view=pushkey');
+      if (key.state !== 'ready' || !key.data.key) return setNote(failed);
+      const push = await subscribeForFeedback(key.data.key);
+      const state = await deviceState();
+      setDevice(state);
+      if (!push) return setNote(state === 'blocked' ? '' : failed);
+      const saved = await post<{ ok: boolean }>({ action: 'feedbackPush', push });
+      if (saved.state !== 'ready') return setNote(failed);
+      const test = await post<{ sent: number; off: boolean }>({ action: 'feedbackPushTest' });
+      if (test.state !== 'ready') return setNote(failed);
+      setNote(
+        test.data.off
+          ? tr('All notifications are switched off in RetroMind’s settings. Switch them on there first.', 'In den RetroMind-Einstellungen sind alle Benachrichtigungen aus. Schalte sie dort erst ein.')
+          : test.data.sent
+          ? tr('✓ Test sent. It should pop up any moment.', '✓ Test ist raus. Er sollte gleich aufploppen.')
+          : failed
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="card">
+      <p className="eyebrow">{tr('🔔 Alerts on your phone', '🔔 Bescheid aufs Handy')}</p>
+      {device === 'on' || device === 'off' ? (
+        <>
+          <p>{tr('A notification for every new feedback. A tap on it opens this list.', 'Bei jedem neuen Feedback eine Mitteilung. Ein Tipp darauf öffnet diese Liste.')}</p>
+          <button className="btn" disabled={busy} onClick={turnOn}>
+            {busy
+              ? tr('One moment …', 'Moment …')
+              : device === 'on'
+              ? tr('Switch on and send a test', 'Einschalten und Test schicken')
+              : tr('Switch on here', 'Hier einschalten')}
+          </button>
+        </>
+      ) : (
+        <p>
+          {device === 'blocked'
+            ? tr('Notifications are blocked for this site. Allow them in the browser’s site settings.', 'Mitteilungen sind für diese Seite gesperrt. Erlaube sie in den Website-Einstellungen des Browsers.')
+            : tr('This doesn’t work here. Open this page in Chrome: retromind.vercel.app/admin', 'Hier geht das nicht. Öffne diese Seite in Chrome: retromind.vercel.app/admin')}
+        </p>
+      )}
+      {note && <p className="note" role="status">{note}</p>}
+    </section>
+  );
+};
+
 const FeedbackTab: React.FC<{ api: Api }> = ({ api }) => {
   const [load, setLoad] = useState<Load<{ configured: boolean; entries: FeedbackEntry[] }>>({ state: 'loading' });
   const [busy, setBusy] = useState<string | null>(null);
@@ -496,7 +573,13 @@ const FeedbackTab: React.FC<{ api: Api }> = ({ api }) => {
     );
   };
 
-  if (load.state !== 'ready') return <Problem load={load} onRetry={fetchFeedback} />;
+  if (load.state !== 'ready')
+    return (
+      <>
+        <FeedbackAlerts api={api} />
+        <Problem load={load} onRetry={fetchFeedback} />
+      </>
+    );
   if (!load.data.configured)
     return (
       <section className="card">
@@ -513,6 +596,7 @@ const FeedbackTab: React.FC<{ api: Api }> = ({ api }) => {
   const list = showAll ? load.data.entries : open;
   return (
     <>
+      <FeedbackAlerts api={api} />
       <div className="toolbar">
         <span className="who">
           {tr(

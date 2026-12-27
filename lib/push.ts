@@ -179,6 +179,21 @@ async function deviceOn(): Promise<PushState> {
   return 'off';
 }
 
+/** This browser's push subscription for Marco's feedback alerts (admin area); null when it can't be had. */
+export async function subscribeForFeedback(key: string): Promise<PushSubscriptionJSON | null> {
+  const reg = await registration();
+  if (!reg || (await Notification.requestPermission()) !== 'granted') return null;
+  try {
+    await navigator.serviceWorker.ready;
+    const sub =
+      (await reg.pushManager.getSubscription()) ??
+      (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: fromB64url(key) }));
+    return sub.toJSON();
+  } catch {
+    return null;
+  }
+}
+
 /** Signs this device off, here and on the server ("Delete my data" does the same). */
 async function deviceOff(): Promise<PushState> {
   const sub = await (await registration())?.pushManager.getSubscription();

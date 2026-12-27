@@ -1427,7 +1427,8 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   Minispiele, diesen Monat und insgesamt), **Gäste** (wer RetroMind öffnen
   darf: einladen und entfernen), **Feedback** (alle Einträge aus
   `feedback.md`, mit „Als To Do übernehmen“ und „Erledigt“, siehe
-  [`api/admin.js`](api/admin.js)) und **Live-Check** (welchen Commit
+  [`api/admin.js`](api/admin.js); „Hier einschalten“ schickt Marco bei jedem neuen
+  Feedback eine Push-Nachricht, ein Tipp darauf öffnet `/admin/?tab=feedback`) und **Live-Check** (welchen Commit
   beide Domains ausliefern, verglichen mit `master`, mit Link zum Redeploy in
   Vercel, wenn eine Domain veraltet ist).
 
@@ -1659,9 +1660,6 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
   Server aus (Tür der Gaming-Halle, Ankunft in der Zeitreise). Das ist
   urheberrechtlich das größte offene Risiko; sicherer wäre, Ausschnitte nur
   über den offiziellen Spotify-Player zu spielen.
-- **Feedback-Token erneuern bis 2026-11-02:** Der GitHub-Token
-  `FEEDBACK_GITHUB_TOKEN` in Vercel läuft dann ab. Ohne ihn landet Feedback
-  nicht mehr in `feedback.md`, und der „Als To Do übernehmen“-Link geht nicht.
 
 ### Sollte
 

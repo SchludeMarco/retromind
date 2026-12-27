@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Neues Feedback meldet sich aufs Handy** (2026-12-27, PR #543):
+  Schickt jemand Feedback, bekommt Marco sofort eine Mitteilung mit Art und
+  Textanfang, ein Tipp darauf öffnet die Liste. Eingeschaltet wird das im
+  Adminbereich unter „Feedback“. So geht kein Wunsch und keine Idee mehr unter.
+
 - **Feedback ganz unten in den Einstellungen** (2026-12-27, PR #542):
   Ganz unten in den Einstellungen leuchtet jetzt der Knopf „Feedback geben“.
   Dort sammeln wir deine Wünsche, Ideen, Lob und Tadel. Aus „Vorschlag“ ist

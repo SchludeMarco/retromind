@@ -1,4 +1,5 @@
-// Server-side endpoint for user feedback. Two channels, each optional:
+// Server-side endpoint for user feedback. Two channels, each optional, plus a
+// push alert to Marco's own devices (api/_push.js):
 // - mail to Marco via Resend (RESEND_API_KEY + FEEDBACK_TO_EMAIL)
 // - an entry in feedback.md in the repository (FEEDBACK_GITHUB_TOKEN)
 // When both are set, the mail carries a signed link that copies the
@@ -6,6 +7,7 @@
 // Secrets live only here (Vercel env vars) and never reach the browser.
 
 import { HANDOFF_ORIGINS } from "./_guests.js";
+import { sendFeedbackPush } from "./_push.js";
 import {
   CATEGORY_LABELS,
   FEEDBACK_PATH,
@@ -164,6 +166,13 @@ export default async function handler(req, res) {
   if (!stored && !mailed) {
     res.status(502).json(FAILED);
     return;
+  }
+
+  // 3) push to Marco's phone; never a reason to fail, the feedback is safe by now
+  try {
+    await sendFeedbackPush({ id, categoryLabel, text });
+  } catch (e) {
+    console.error("feedback push error:", e?.message || e);
   }
   res.status(200).json({ ok: true, stored, mailed });
 }
