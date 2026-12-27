@@ -69,7 +69,8 @@ export const TopicCheck: React.FC<Props> = ({ start, onClose, ...rest }) => {
             <span aria-hidden="true">{hot.icon}</span> {hot.label}
           </button>
         )}
-        <button type="button" className="rm-mission-x" onClick={onClose} aria-label={tr('Close', 'Schließen')}>
+        <button type="button" className={`rm-mission-x${topic ? '' : ' rm-topic-out'}`} onClick={onClose} aria-label={topic ? tr('Close', 'Schließen') : undefined}>
+          {!topic && <span>{tr('Straight to the room', 'Direkt in die Stube')}</span>}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
             <path d="M5 5l14 14M19 5L5 19" />
           </svg>
