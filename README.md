@@ -66,6 +66,20 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   überspringen lässt sich jede. Oben rechts
   führt ein Knopf in den passenden Bereich, bei Gaming in RetroMind Gaming. Die
   Karte unter dem Zimmer merkt sich das Thema.
+- **Challenges** ([`lib/challenges.ts`](lib/challenges.ts),
+  [`components/ChallengePlay.tsx`](components/ChallengePlay.tsx),
+  [`components/ChallengeGames.tsx`](components/ChallengeGames.tsx),
+  [`components/ChallengeBoard.tsx`](components/ChallengeBoard.tsx),
+  [`components/ChallengeSpot.tsx`](components/ChallengeSpot.tsx)) – acht kurze
+  Geschicklichkeitsspiele, jedes gehört zu einem Gegenstand: Bandsalat (Radio),
+  Auswendig wählen (Telefon), Regal sortieren (Bücherregal), Schnellster Zapper
+  (Fernseher), Genau 88 MPH (Fenster), Halt am Bahnsteig (Eisenbahn), Früher oder
+  später? (Kalender) und Pärchen finden (Fotoalbum). Drei am Tag, für alle Gäste
+  dieselben, bringen bis zu neun Sterne für die Wochentabelle und den Rang. Man
+  findet sie als leuchtende Münze im Zimmer, als Karte unter dem Zimmer, oben in
+  den Bereichen, in den Sparten der Reise, im Fahrplan der Zugfahrt und als
+  Vorschlag am Tacho. Bestenlisten laufen über `api/highscores.js` (Spiele
+  `challenge` und `ch…`), ein Link mit `?dare=` fordert Freunde heraus.
 - **Deine Gaming-Jugend** ([`lib/youthGames.ts`](lib/youthGames.ts),
   [`lib/youthGamesMore.ts`](lib/youthGamesMore.ts) mit zusammen rund 170 Spielen und Reihen,
   [`lib/gameYouth.ts`](lib/gameYouth.ts), [`components/GameRound.tsx`](components/GameRound.tsx),
@@ -1674,6 +1688,8 @@ Feedback-Mail). Alles Eingegangene steht in [feedback.md](feedback.md).
 Ideen nur für die Gaming-Edition stehen in deren
 [README](gaming/README.md#ideen-und-offene-punkte).
 
+- **Challenges ausbauen:** eine Mitteilung, wenn jemand den eigenen Rekord
+  knackt, Challenges auch in Back to the Future, und Pokale für Wochensieger.
 - **Themen ausbauen:** mehr Fragen je Thema, auf Wunsch von der KI, und zeigen,
   welches Thema die Freunde gerade gewählt haben.
 - **Gaming-Jugend für alle:** Katalog um die 70er/80er und die Zeit nach 2010

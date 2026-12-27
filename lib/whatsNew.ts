@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Challenges in der ganzen App': {
+    title: 'Challenges all over the app',
+    text: 'Eight quick challenges now hide in the things in the room: rewind the tape at the radio, dial by heart at the phone, let go at exactly 88 MPH at the window, stop the train at the platform and more. Three of them are the challenges of the day, the same for everyone. A glowing coin hangs there in the room, and a card of their own under the room shows them too. Collect up to nine stars a day, climb the ranks and see who is ahead this week. Every challenge has its own record table. “Dare a friend” sends your result as a link for the other one to beat.',
+  },
   'Jede Frage: auswählen, selbst schreiben oder überspringen': {
     title: 'Every question: pick, write your own or skip',
     text: 'If nothing comes to mind, tap “Skip this question”. If none of the answers fits, write your own. That goes for all questions about you; the quiz questions can be skipped. Game series now show the full name too: “Knights of the Old Republic II” instead of just “II”.',

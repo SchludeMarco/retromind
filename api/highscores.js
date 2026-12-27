@@ -11,6 +11,7 @@
 //      day's table (kept 3 days)
 // The Zeitreise's year riddle uses game "jahr" with day (lib/yearRiddle.ts),
 // its lost habit of the day game "habit" with week (lib/lostHabits.ts).
+// Its challenges use game "challenge" with week and "ch<id>" (lib/challenges.ts).
 // GET  /api/highscores?poll=YYYY-MM-DD → { votes: [{choice, name}], mine }: the Zeitreise's
 //      "Damals-Umfrage" of that day (lib/thenPoll.ts), who picked what
 // POST /api/highscores {poll: "YYYY-MM-DD", choice: 0-3, name} → your vote (one per guest, changeable)
@@ -79,7 +80,21 @@ const GAMES = {
   jahr: { max: 100, min: 20 },
   // The Zeitreise's "lost habit of the day" (lib/lostHabits.ts): habits done that week, 1 to 7.
   habit: { max: 7, min: 1 },
+  // The Zeitreise's challenges (lib/challenges.ts): the stars of a week, 1 to 63,
+  // and one record table per challenge (tenths of seconds, milliseconds, tenths of MPH where low).
+  challenge: { max: 63 },
+  chtape: { max: 200 },
+  chdial: { max: 20 },
+  chsort: { max: 9_999, low: true, min: 10 },
+  chzap: { max: 1_000, low: true, min: 100 },
+  chmph: { max: 2_640, low: true, min: 0 },
+  chtrain: { max: 99 },
+  chyears: { max: 60 },
+  chpairs: { max: 9_999, low: true, min: 30 },
 };
+// Tables of the Zeitreise that send no "you've been beaten" news: many tie there,
+// and the news is read and opened by the Gaming edition.
+const NO_NEWS = /^(boss|jahr|habit|challenge|ch(tape|dial|sort|zap|mph|train|years|pairs))$/;
 const KEEP = 50;
 const SHOW = 10;
 const NEWS_KEEP = 20;
@@ -396,8 +411,8 @@ export default async function handler(req, res) {
     await redis(commands);
     try {
       // The boss table is a week's list of slayers, not a duel: nobody gets "beaten" news for it.
-      // The year riddle is a daily table where many tie at 100: no "beaten" news either.
-      if (game !== "boss" && game !== "jahr" && game !== "habit") await notifyBeaten(parse(beforeFlat || []), game, name, score, me);
+      // The Zeitreise's tables stay quiet as well (NO_NEWS).
+      if (!NO_NEWS.test(game)) await notifyBeaten(parse(beforeFlat || []), game, name, score, me);
     } catch (e) {
       console.error("highscores notify:", e?.message || e);
     }

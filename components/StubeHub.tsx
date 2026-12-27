@@ -18,6 +18,8 @@ import { Afterburner } from './Afterburner';
 import { LandingCall } from './LandingCall';
 import { BlitzMission } from './BlitzMission';
 import { TopicCheck } from './TopicCheck';
+import { ChallengeSpot } from './ChallengeSpot';
+import { challengesOfDay, nextToday, openChallenge, starsToday, useChallenges } from '../lib/challenges';
 import { tuneTv } from './StubeTv';
 import { useTopic, type Place } from '../lib/topics';
 import type { Sparte } from '../phases/ExplorationPhase';
@@ -701,11 +703,15 @@ export const StubeHub: React.FC<{
     if (p.channel) tuneTv(p.channel);
     go(p.area)(e);
   };
+  // Today's challenges (lib/challenges.ts): a glowing coin hangs at their things.
+  useChallenges();
+  const dueChallenge = nextToday();
   const tasks: (SpeedTask & { id: GasId; at: StubeArea })[] = [
     topic
       ? { id: 'topic', at: 'calendar', icon: topic.icon, text: tr(`3 questions: ${topic.name}`, `3 Fragen: ${topic.name}`), run: () => startTopics(topic.id) }
       : { id: 'topic', at: 'calendar', icon: '✨', text: tr('Pick your topic', 'Such dir dein Thema aus'), run: () => startTopics() },
     { id: 'mission', at: 'calendar', icon: '🎯', text: tr('Start the lightning mission', 'Starte die Blitz-Mission'), run: startMission },
+    ...(dueChallenge ? [{ id: 'challenge' as const, at: (room.things[dueChallenge.at] ? dueChallenge.at : 'calendar') as StubeArea, icon: dueChallenge.icon, text: `Challenge: ${dueChallenge.title}`, run: () => openChallenge(dueChallenge.id) }] : []),
     ...today.map((t) => ({ ...t, at: 'calendar' as const })),
     ...(gamesOn && anythingToAsk(birthYear, youth) ? [{ id: 'games' as const, at: 'games' as const, icon: '🎮', text: tr('Your gaming youth', 'Deine Gaming-Jugend'), run: go('games') }] : []),
     { id: 'window', at: 'window', icon: '⚡', text: tr('Look into the future', 'Schau in die Zukunft'), run: go('window') },
@@ -852,6 +858,22 @@ export const StubeHub: React.FC<{
             </button>
           );
         })}
+        {speedoOn && challengesOfDay().map((c) => {
+          const at = room.things[c.at];
+          if (!at || starsToday(c.id) !== undefined) return null;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              className="rm-ch-coin rm-deep"
+              style={{ ...pct(at[0] + at[2] * 0.12 - 60, at[1] + (c.at === 'calendar' ? at[3] * 0.6 : Math.min(at[3] * 0.12, 40)) - 60, 120, 120), ...deepAt(THING_NEAR[c.at]), ['--cc' as string]: c.color }}
+              onClick={() => { playPop(); openChallenge(c.id); }}
+              aria-label={`Challenge: ${c.title}`}
+            >
+              <span aria-hidden="true">{c.icon}</span>
+            </button>
+          );
+        })}
         </div>
         </div>
         {dark && landing.film && <FilmLayer film={landing.film} className={landing.lit === LANDING_LAMP ? 'is-over' : ''} />}
@@ -963,6 +985,7 @@ export const StubeHub: React.FC<{
       {open && (
         <AreaSheet
           panel={panels[open.id]}
+          at={open.id}
           color={THINGS.find((t) => t.id === open.id)!.color}
           origin={open.origin}
           onClose={close}
@@ -972,7 +995,7 @@ export const StubeHub: React.FC<{
   );
 };
 
-const AreaSheet: React.FC<{ panel: StubePanel; color: string; origin: string; onClose: () => void }> = ({ panel, color, origin, onClose }) => {
+const AreaSheet: React.FC<{ panel: StubePanel; at: StubeArea; color: string; origin: string; onClose: () => void }> = ({ panel, at, color, origin, onClose }) => {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -1024,7 +1047,10 @@ const AreaSheet: React.FC<{ panel: StubePanel; color: string; origin: string; on
           <h2 className="rm-stube-title">{panel.title}</h2>
           {panel.intro && <p className="rm-stube-intro">{panel.intro}</p>}
         </div>
-        <div className="rm-stube-sheet-body">{panel.body}</div>
+        <div className="rm-stube-sheet-body">
+          <ChallengeSpot at={at} />
+          {panel.body}
+        </div>
       </div>
     </div>,
     document.body
