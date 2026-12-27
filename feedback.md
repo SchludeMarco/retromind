@@ -19,7 +19,7 @@ Status **erledigt**: von Marco im Adminbereich abgehakt, ohne To Do.
 
 > Echt geil das Ding mehr davon
 
-## 2026-10-07 13:54 · Tadel · offen
+## 2026-10-07 13:54 · Tadel · erledigt
 
 <!-- id: fb-20261007-bf65d2 -->
 
