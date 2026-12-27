@@ -132,6 +132,12 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   direkt zurück. Der Wechsel fließt: das nächste Bild wird erst fertig
   geladen, dann blenden Foto, Lampenschein, Staub und Fernsehflimmern in
   etwa 2,5 Sekunden ineinander über (auch beim stündlichen Lichtwechsel).
+  Unter der Decke hängt ein Fernseher, in dem ohne Ende Musikvideos aus dem
+  Reisejahr und den Jahren drumherum laufen
+  ([`components/CeilingTv.tsx`](components/CeilingTv.tsx), gerendert mit
+  [`scripts/stube-ceiling-tv.py`](scripts/stube-ceiling-tv.py)): nur mit vollen
+  Effekten und nach der Einwilligung für YouTube, stumm neben der eigenen Musik,
+  ein Tipp schaltet den Ton an.
   Beim Antippen schwingt die Lampe wie ein echtes Pendel an der Decke aus
   (sie ist aus den Fotos ausgeschnitten, [`public/stube/lampe/`](public/stube/lampe/),
   die Fotos darunter sind ohne Lampe).

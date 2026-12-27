@@ -5,7 +5,7 @@ import { tr } from '../lib/i18n';
 export const EFFECT_LEVELS: { id: EffectLevel; label: string; text: string }[] = [
   { id: 'eco', label: tr('🍃 Eco', '🍃 Sparen'), text: tr('Runs smoothest and saves battery: decoration stands still, no wind in the room, a smaller fire.', 'Läuft am flüssigsten und schont den Akku: Deko steht still, kein Wind im Zimmer, kleineres Feuer.') },
   { id: 'normal', label: tr('Normal', 'Normal'), text: tr('Effects in moderation.', 'Effekte mit Maß.') },
-  { id: 'power', label: tr('⚡ Full', '⚡ Voll'), text: tr('All effects in full. Needs a strong phone and more battery.', 'Alle Effekte in voller Pracht. Braucht ein starkes Handy und mehr Akku.') },
+  { id: 'power', label: tr('⚡ Full', '⚡ Voll'), text: tr('All effects in full, and music videos on the TV under the ceiling. Needs a strong phone, more battery and more data.', 'Alle Effekte in voller Pracht, dazu Musikvideos im Fernseher unter der Decke. Braucht ein starkes Handy, mehr Akku und mehr Datenvolumen.') },
 ];
 
 // The three steps of the effects (lib/powerMode.ts), under the screen color.

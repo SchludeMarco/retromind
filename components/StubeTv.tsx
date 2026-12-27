@@ -12,7 +12,7 @@ import { playTap } from '../lib/uiSounds';
 // and plays the first, "Zap on" the next. Nothing from YouTube loads before
 // the visitor allows it (lib/privacy); the music pauses while the TV runs.
 
-export interface Video { id: string; title: string }
+export interface Video { id: string; title: string; /** How long it runs, 0 if unknown. */ seconds?: number }
 
 interface Channel { id: string; label: string; query: (year: number, decade: string) => string }
 
@@ -44,6 +44,14 @@ const decadeName = (year: number) => {
   return d < 2000 ? String(d - 1900) : String(d);
 };
 
+/** "PT4M5S" or "4:05" → 245. */
+const seconds = (d: unknown): number => {
+  const s = String(d ?? '');
+  const iso = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(s);
+  if (iso) return Number(iso[1] ?? 0) * 3600 + Number(iso[2] ?? 0) * 60 + Number(iso[3] ?? 0);
+  return /^\d+(:\d+)+$/.test(s) ? s.split(':').reduce((sum, v) => sum * 60 + Number(v), 0) : 0;
+};
+
 const cache = new Map<string, Promise<Video[]>>();
 
 function videosFor(channel: Channel, year: number): Promise<Video[]> {
@@ -56,9 +64,9 @@ function videosFor(channel: Channel, year: number): Promise<Video[]> {
     p = fetch(`/api/youtube?q=${encodeURIComponent(q)}`)
       .then((r) => (r.ok ? r.json() : { videos: [] }))
       .then((d) =>
-        ((d.videos ?? []) as { id?: string; title?: string }[])
+        ((d.videos ?? []) as { id?: string; title?: string; duration?: string }[])
           .filter((v) => v.id)
-          .map((v, i) => ({ id: String(v.id), title: String(v.title ?? ''), i }))
+          .map((v, i) => ({ id: String(v.id), title: String(v.title ?? ''), seconds: seconds(v.duration), i }))
           .sort((a, b) => fits(a.title) - fits(b.title) || a.i - b.i)
       )
       .catch(() => []);
@@ -70,29 +78,67 @@ function videosFor(channel: Channel, year: number): Promise<Video[]> {
   return p;
 }
 
+/** Music videos of a year, for the TV under the ceiling (components/CeilingTv.tsx): single songs rather than hour-long mixes. */
+export async function musicVideosOf(year: number): Promise<Video[]> {
+  const all = await videosFor(CHANNELS.find((c) => c.id === 'music')!, year);
+  const songs = all.filter((v) => !v.seconds || (v.seconds >= 60 && v.seconds <= 600));
+  return songs.length ? songs : all;
+}
+
 const YT = 'https://www.youtube-nocookie.com';
 
-/** onNext: the video is over, or may not be shown outside YouTube. */
-export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void }> = ({ video, onNext }) => {
+/** Nothing plays after this long: on to the next (only `bare`, where nobody can tap on play). */
+const STUCK_MS = 20000;
+
+/** onNext: the video is over, or may not be shown outside YouTube.
+ *  bare: only the picture, without YouTube's buttons; it is led from outside by
+ *  `quiet` (no sound) and `still` (paused). */
+export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void; bare?: boolean; quiet?: boolean; still?: boolean }> = ({ video, onNext, bare = false, quiet = false, still = false }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const next = useRef(onNext);
   next.current = onNext;
-  const [mute] = useState(() => (isMuted() ? 1 : 0));
+  const [mute] = useState(() => (bare || isMuted() ? 1 : 0));
+  const want = useRef({ quiet, still });
+  want.current = { quiet, still };
+  const heard = useRef(false);
+  const lead = useRef(() => {});
+  lead.current = () => {
+    if (!bare || !heard.current) return;
+    const tell = (func: string) => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [], id: video.id, channel: 'widget' }), YT);
+    tell(want.current.quiet ? 'mute' : 'unMute');
+    tell(want.current.still ? 'pauseVideo' : 'playVideo');
+  };
+  useEffect(() => lead.current(), [quiet, still]);
   useEffect(() => {
-    let heard = false;
+    heard.current = false;
     let done = false;
+    let plays = false;
+    const finish = (failed: boolean) => {
+      if (done) return;
+      done = true;
+      next.current(failed);
+    };
     const hello = () => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: video.id, channel: 'widget' }), YT);
-    const t = window.setInterval(() => (heard ? window.clearInterval(t) : hello()), 500);
+    const t = window.setInterval(() => (heard.current ? window.clearInterval(t) : hello()), 500);
+    let waited = 0;
+    const stuck = bare
+      ? window.setInterval(() => {
+          if (plays || want.current.still) return;
+          waited += 1000;
+          if (waited >= STUCK_MS) finish(true);
+        }, 1000)
+      : 0;
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== YT || e.source !== frame.current?.contentWindow || typeof e.data !== 'string') return;
       try {
         const d = JSON.parse(e.data);
-        heard = true;
-        const failed = d.event === 'onError';
-        const over = (d.event === 'onStateChange' && d.info === 0) || (d.event === 'infoDelivery' && d.info?.playerState === 0);
-        if (done || (!failed && !over)) return;
-        done = true;
-        next.current(failed);
+        const first = !heard.current;
+        heard.current = true;
+        if (first || d.event === 'onReady') lead.current();
+        const state = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' ? d.info?.playerState : undefined;
+        if (state === 1) plays = true;
+        if (d.event === 'onError') finish(true);
+        else if (state === 0) finish(false);
       } catch {
         /* not for us */
       }
@@ -100,11 +146,12 @@ export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void 
     window.addEventListener('message', onMessage);
     return () => {
       window.clearInterval(t);
+      window.clearInterval(stuck);
       window.removeEventListener('message', onMessage);
     };
-  }, [video.id]);
-  const src = `${YT}/embed/${encodeURIComponent(video.id)}?autoplay=1&mute=${mute}&playsinline=1&rel=0&fs=0&enablejsapi=1&hl=${getLang()}&origin=${encodeURIComponent(window.location.origin)}`;
-  return <iframe ref={frame} src={src} title={video.title || 'YouTube'} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />;
+  }, [video.id, bare]);
+  const src = `${YT}/embed/${encodeURIComponent(video.id)}?autoplay=1&mute=${mute}&playsinline=1&rel=0&fs=0&enablejsapi=1${bare ? '&controls=0&disablekb=1&iv_load_policy=3' : ''}&hl=${getLang()}&origin=${encodeURIComponent(window.location.origin)}`;
+  return <iframe ref={frame} src={src} title={video.title || 'YouTube'} tabIndex={bare ? -1 : undefined} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />;
 };
 
 export const StubeTv: React.FC<{ year: number }> = ({ year }) => {

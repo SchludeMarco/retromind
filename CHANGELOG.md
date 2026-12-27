@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Musikvideos rund um die Uhr: der Fernseher unter der Decke** (2026-12-27, PR #538):
+  Von der Decke deines Zimmers hängt jetzt ein Fernseher, in dem Musikvideos aus
+  deinem Reisejahr und den Jahren drumherum laufen, eins nach dem anderen, ohne
+  Ende. In den Zimmern bis zu den 90ern ist es ein Röhrenfernseher, ab 2000 ein
+  Flachbildschirm. Er läuft stumm, damit deine Musik weiterspielt. Ein Tipp
+  darauf schaltet den Ton an, und die Musik macht so lange Pause. Er läuft nur,
+  wenn die Effekte auf „⚡ Voll“ stehen. Sonst hängt er ausgeschaltet da, und
+  ein Tipp bietet dir das Umschalten an.
+
 - **Jede Frage: auswählen, selbst schreiben oder überspringen** (2026-12-25, PR #536):
   Fällt dir zu einer Frage nichts ein, tippst du auf „Frage überspringen“. Passt
   keine der Antworten, schreibst du deine eigene. Das gilt für alle Fragen über

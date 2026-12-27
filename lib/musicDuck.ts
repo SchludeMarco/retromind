@@ -44,12 +44,16 @@ export function onMusicDuck(listener: Listener): () => void {
 type HoldListener = (held: boolean) => void;
 
 const holdListeners = new Set<HoldListener>();
+/** Who wants silence: the ceiling TV and an area may do so at once, and the music waits for both. */
+const holders = new Set<string>();
 let held = false;
 
-export function holdMusic(on: boolean) {
-  if (on === held) return;
-  held = on;
-  holdListeners.forEach((l) => l(on));
+export function holdMusic(on: boolean, who = 'app') {
+  if (on) holders.add(who);
+  else holders.delete(who);
+  if (holders.size > 0 === held) return;
+  held = !held;
+  holdListeners.forEach((l) => l(held));
 }
 
 export function isMusicHeld(): boolean {

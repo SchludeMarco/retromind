@@ -19,6 +19,7 @@ import { LandingCall } from './LandingCall';
 import { BlitzMission } from './BlitzMission';
 import { TopicCheck } from './TopicCheck';
 import { tuneTv } from './StubeTv';
+import { CeilingTv } from './CeilingTv';
 import { useTopic, type Place } from '../lib/topics';
 import type { Sparte } from '../phases/ExplorationPhase';
 import type { CapturedMemory } from '../types';
@@ -107,6 +108,7 @@ const THINGS: Thing[] = [
  *  the photo (scripts/stube-depth.py). */
 const THING_NEAR: Record<StubeArea, number> = { calendar: 1, window: 1, phone: 1.12, tv: 1.1, games: 1.12, pc: 1.1, board: 1, shelf: 1.13, train: 1.6, radio: 1.08, album: 1.82 };
 const LAMP_NEAR = 1.33;
+const CEILING_TV_NEAR = 1.25;
 const TINT_NEAR: Record<keyof StubeTints, number> = { wall: 1, curtain: 1, seat: 2.25 };
 
 
@@ -465,6 +467,7 @@ export const StubeHub: React.FC<{
   const roomRef = useRef<HTMLDivElement>(null);
   const photosRef = useRef<HTMLDivElement>(null);
   const lampRef = useRef<HTMLDivElement>(null);
+  const hitsRef = useRef<HTMLDivElement>(null);
   const openRef = useRef(open);
   openRef.current = open;
   const panRef = useRef<HTMLDivElement>(null);
@@ -813,6 +816,11 @@ export const StubeHub: React.FC<{
             <span>♫</span>
             <span>♪</span>
           </div>
+          {/* Music videos all day long; it comes down once the landing is over. */}
+          {!dark && (
+            <CeilingTv key={roomId} roomRef={roomRef} hitsRef={hitsRef} year={stubeTime?.year ?? 1985} wide={!!room.wide} flat={!!room.flat}
+              weight={weight} pct={pct} deep={deepAt(CEILING_TV_NEAR)} paused={!!open || full} />
+          )}
           {/* The landing: every light that strikes flashes over the room. */}
           {landing.stage === 'lights' && landing.lit > 0 && (
             <div key={landing.lit} className={`rm-land-flash is-${landing.lit}`} style={flashAt(landing.lit)} aria-hidden="true" />
@@ -820,7 +828,7 @@ export const StubeHub: React.FC<{
           <div className="rm-stube-shade rm-stube-fx" style={{ opacity: shade }} aria-hidden="true" />
           </div>
         </div>
-        <div className="rm-stube-hits">
+        <div ref={hitsRef} className="rm-stube-hits">
         <button
           type="button"
           className={`rm-stube-thing rm-deep is-lamp${pick !== 'auto' ? ' is-picked' : ''}`}

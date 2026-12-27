@@ -78,11 +78,12 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
 .rm-land-dial { flex: none; width: 44px; height: 44px; }
 /* The round one in the card: under the ceiling at the right,
    where nothing else can be tapped. Held, it says how long. */
-.rm-land-call.is-mini { left: auto; right: 10px; top: 10px; bottom: auto; translate: none; border-width: 1px; animation: none; }
+/* On the left: on the right hangs the TV (components/CeilingTv.tsx). */
+.rm-land-call.is-mini { left: 10px; right: auto; top: 10px; bottom: auto; translate: none; border-width: 1px; animation: none; }
 .is-mini::before { --land-x-wide: 0px; border-radius: 999px; }
-.is-mini .rm-land-hold { flex-direction: row-reverse; gap: 10px; padding: 2px; }
+.is-mini .rm-land-hold { gap: 10px; padding: 2px; }
 .is-mini .rm-land-text { display: none; }
-.is-mini:is(.is-held, .is-hint) .rm-land-text { display: flex; padding-left: 16px; }
+.is-mini:is(.is-held, .is-hint) .rm-land-text { display: flex; padding-right: 16px; }
 .rm-land-arc { stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--k, 0) * 100); }
 .rm-land-text { display: flex; flex-direction: column; }
 .rm-land-text strong { font: 900 17px/1.15 'Epilogue', system-ui, sans-serif; }

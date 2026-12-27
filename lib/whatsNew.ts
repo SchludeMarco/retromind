@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Musikvideos rund um die Uhr: der Fernseher unter der Decke': {
+    title: 'Music videos around the clock: the TV under the ceiling',
+    text: 'A TV now hangs from the ceiling of your room, playing music videos from the year you travelled to and the years around it, one after another, without end. In the rooms up to the 90s it is a tube TV, from 2000 on a flat screen. It runs without sound so your music keeps playing. Tap it to turn the sound on, and the music pauses meanwhile. It only runs with the effects on “⚡ Full”. Otherwise it hangs there switched off, and a tap offers you the switch.',
+  },
   'Jede Frage: auswählen, selbst schreiben oder überspringen': {
     title: 'Every question: pick, write your own or skip',
     text: 'If nothing comes to mind, tap “Skip this question”. If none of the answers fits, write your own. That goes for all questions about you; the quiz questions can be skipped. Game series now show the full name too: “Knights of the Old Republic II” instead of just “II”.',
