@@ -1345,7 +1345,7 @@ const App: React.FC = () => {
           {musicDock}
           {!albumHome && <BackToTop warm={warm} hidden={isChatOpen} onClick={() => playSFX('click')} />}
           {/* What's playing, between "Nach oben" and the "?" help (Marco, 2026-10-18). */}
-          {!showSplash && musicMini && !isChatOpen && (!musicAboveTabs || spotify.isPlaying || !!spotify.songTitle) && (
+          {!showSplash && musicMini && !isChatOpen && !(musicAboveTabs && stubeArea) && (!musicAboveTabs || spotify.isPlaying || !!spotify.songTitle) && (
             <div className={`rm-bottom-music rm-fixed no-print ${musicAboveTabs ? 'is-above-tabs' : ''}`}>{musicMini('float')}</div>
           )}
           {/* Questions about the app: the AI help at the very bottom right. */}
@@ -1417,6 +1417,7 @@ const App: React.FC = () => {
               onGuestChat={verified ? () => { playSFX('click'); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
               chatUnread={chatUnread}
               musicPlaying={spotify.isPlaying}
+              musicBar={musicMini?.('float')}
               travel={{
                 value: destinationDate,
                 chosen: isTravelDate(travelDate),

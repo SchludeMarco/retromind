@@ -448,7 +448,9 @@ export const StubeHub: React.FC<{
   onSave: (memory: CapturedMemory) => void;
   /** Into a section of Explore. */
   onSparte: (s: Sparte) => void;
-}> = ({ panels, badges = {}, music = false, today = [], jump, memories, onSave, onSparte }) => {
+  /** The song that plays with its controls, at the bottom of an open area. */
+  musicBar?: React.ReactNode;
+}> = ({ panels, badges = {}, music = false, today = [], jump, memories, onSave, onSparte, musicBar }) => {
   const light = useDaylight();
   const roomId = useStubeRoom();
   const birthYear = jump?.birthYear ?? null;
@@ -984,13 +986,14 @@ export const StubeHub: React.FC<{
           color={THINGS.find((t) => t.id === open.id)!.color}
           origin={open.origin}
           onClose={close}
+          musicBar={musicBar}
         />
       )}
     </section>
   );
 };
 
-const AreaSheet: React.FC<{ panel: StubePanel; color: string; origin: string; onClose: () => void }> = ({ panel, color, origin, onClose }) => {
+const AreaSheet: React.FC<{ panel: StubePanel; color: string; origin: string; onClose: () => void; musicBar?: React.ReactNode }> = ({ panel, color, origin, onClose, musicBar }) => {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -1003,7 +1006,7 @@ const AreaSheet: React.FC<{ panel: StubePanel; color: string; origin: string; on
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       // A sheet on top (e.g. a card of today's games) closes first.
-      if (e.key === 'Escape' && !document.querySelector('.rm-sheet-backdrop')) close();
+      if (e.key === 'Escape' && !document.querySelector('.rm-sheet-backdrop, .music-dock-backdrop, .rm-fav-card-wrap')) close();
     };
     document.addEventListener('keydown', onKey);
     return () => {
@@ -1043,6 +1046,8 @@ const AreaSheet: React.FC<{ panel: StubePanel; color: string; origin: string; on
           {panel.intro && <p className="rm-stube-intro">{panel.intro}</p>}
         </div>
         <div className="rm-stube-sheet-body">{panel.body}</div>
+        {/* An area covers the music of the bottom edge, so it brings its own (Marco, 2026-12-27). */}
+        {musicBar && <div className="rm-stube-sheet-music no-print">{musicBar}</div>}
       </div>
     </div>,
     document.body

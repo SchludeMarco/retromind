@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Musik bleibt da, auch am Telefon** (2026-12-27, PR #539):
+  Öffnest du in der Stube einen Bereich wie Telefon, Radio, Fotoalbum oder
+  Gegenwart, siehst du unten jetzt weiter, welcher Song läuft. Zurück, Pause und
+  Weiter sind auch da, und mit dem grünen Herz legst du den Song in deine
+  Spotify-Lieblingssongs. Tippst du auf den Titel, kannst du ihn einer deiner
+  Playlists hinzufügen. Außerdem laufen lange Texte nicht mehr über den Rand
+  ihrer Karte, etwa bei „Mit den anderen Gästen schreiben“, und der Player zeigt auch ohne
+  Spotify-Anmeldung alles innerhalb seines Fensters.
+
 - **Der Hobbyraum: Flipper, Kicker, Dart und ein Tresen** (2026-12-27, PR #538):
   Deine Stube hat jetzt einen zweiten Raum. Wisch einfach nach rechts weiter
   oder tippe unter dem Zimmer auf „Hobbyraum“. Dort stehen ein Flipper und ein
