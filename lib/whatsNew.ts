@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Neues Feedback meldet sich aufs Handy': {
+    title: 'New feedback now shows up on the phone',
+    text: 'When someone sends feedback, Marco gets a notification right away with its type and the first words, and a tap opens the list. It is switched on in the admin area under “Feedback”. So no wish and no idea gets lost any more.',
+  },
   'Feedback ganz unten in den Einstellungen': {
     title: 'Feedback at the very bottom of the settings',
     text: 'A glowing “Give feedback” button now sits at the very bottom of the settings. That is where we collect your wishes, ideas, praise and criticism. “Suggestion” is now called “Idea”, in the Gaming edition too. And when you open feedback from the welcome screen, the window now sits in front instead of behind it.',

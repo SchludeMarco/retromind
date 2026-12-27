@@ -20,9 +20,13 @@
 
 import crypto from "node:crypto";
 import webpush from "web-push";
+import { ADMIN_EMAIL } from "./_guests.js";
 
 const PUSH_DAYS = 180;
 export const TOPICS = ["rivals", "chat", "room", "challenge", "advent"];
+// New feedback, only for Marco (2026-12-27). Not a guest setting: it goes to
+// every device he signed up, unless he switched all notifications off.
+const FEEDBACK = "feedback";
 // When the daily challenge reminder comes (Berlin time, full hours; Marco
 // 2026-11-27: "Zeitmäßig umstellen"). Same list as lib/push.ts; vercel.json
 // has one daily cron per UTC hour that can land on these hours in winter and
@@ -99,7 +103,7 @@ const GAMING_TOPICS = ["challenge", "advent"];
 export async function setPush(pid, body, userAgent = "") {
   const endpoint = String(body.push?.endpoint || body.endpoint || "");
   if (!/^https:\/\//.test(endpoint) || endpoint.length > 1000) return { ok: false };
-  const topic = TOPICS.includes(body.topic) ? body.topic : null;
+  const topic = TOPICS.includes(body.topic) || body.topic === FEEDBACK ? body.topic : null;
   const field = crypto.createHash("sha256").update(endpoint).digest("hex").slice(0, 16);
   const [raw] = await redis([["HGET", pushKey(pid), field]]);
   let old = null;
@@ -182,12 +186,12 @@ export function pickDevices(subs, topic, site = null) {
  * Sends `message(lang)` → {title, body, tag, chat?} to every device of the
  * player, if their settings allow the topic (without settings: the devices
  * that asked for it). `site` "tt" prefers the Time Travel devices (pickDevices).
+ * Returns { sent, off }: how many devices took it, and whether the settings said no.
  */
 export async function sendPush(pid, topic, message, site = null) {
   const keys = vapidKeys();
-  if (!keys) return;
+  if (!keys) return { sent: 0, off: false };
   const [subs, rawPrefs] = await redis([["HGETALL", pushKey(pid)], ["GET", prefsKey(pid)]]);
-  if (!subs || !subs.length) return;
   let prefs = null;
   try {
     prefs = rawPrefs ? JSON.parse(rawPrefs) : null;
@@ -195,7 +199,8 @@ export async function sendPush(pid, topic, message, site = null) {
     /* broken entry: fall back to the device topics */
   }
   // Switched off for all devices, in general or for this topic.
-  if (prefs && (prefs.on === false || prefs[topic] !== true)) return;
+  if (prefs && (prefs.on === false || (topic !== FEEDBACK && prefs[topic] !== true))) return { sent: 0, off: true };
+  if (!subs || !subs.length) return { sent: 0, off: false };
   webpush.setVapidDetails("https://retromind-gaming.vercel.app", keys.publicKey, keys.privateKey);
   const gone = [];
   const all = [];
@@ -206,11 +211,13 @@ export async function sendPush(pid, topic, message, site = null) {
       gone.push(subs[i]);
     }
   }
-  const targets = pickDevices(all.filter((sub) => prefs || topicsOf(sub).includes(topic)), topic, site);
+  const targets = pickDevices(all.filter((sub) => prefs || topic === FEEDBACK || topicsOf(sub).includes(topic)), topic, site);
+  let sent = 0;
   await Promise.all(
     targets.map(async (sub) => {
       try {
-        await webpush.sendNotification(sub.subscription, JSON.stringify(message(sub.lang === "de" ? "de" : "en")), { TTL: 86_400 });
+        await webpush.sendNotification(sub.subscription, JSON.stringify(message(sub.lang === "de" ? "de" : "en")), { TTL: 86_400, timeout: 5000 });
+        sent++;
       } catch (e) {
         // The browser dropped the subscription (app removed, permission taken back).
         if (e?.statusCode === 404 || e?.statusCode === 410) gone.push(sub.field);
@@ -219,7 +226,28 @@ export async function sendPush(pid, topic, message, site = null) {
     })
   );
   if (gone.length) await redis([["HDEL", pushKey(pid), ...gone]]);
+  return { sent, off: false };
 }
+
+/** Tells Marco about new feedback; a tap opens the feedback tab of the admin area. */
+export function sendFeedbackPush({ id, categoryLabel, text }) {
+  const short = text.replace(/\s+/g, " ");
+  return sendPush(
+    playerOf(ADMIN_EMAIL),
+    FEEDBACK,
+    () => ({
+      title: `💌 RetroMind Feedback: ${categoryLabel}`,
+      body: short.length > 140 ? `${short.slice(0, 139)}…` : short,
+      tag: `rm-feedback-${id}`,
+      open: "/admin/?tab=feedback",
+    }),
+    "tt"
+  );
+}
+
+/** Signs Marco's device up for the feedback alerts (api/admin.js checked that it is him). */
+export const setFeedbackPush = (push, body, userAgent) =>
+  setPush(playerOf(ADMIN_EMAIL), { push, topic: FEEDBACK, host: body.host, lang: body.lang }, userAgent);
 
 // --- Evening reminder for the daily challenge (gaming/lib/challenge.ts) ---
 

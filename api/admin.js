@@ -5,6 +5,9 @@
 //                              the link in the feedback mail), "done": tick it
 //                              off without a To Do (only feedback.md changes,
 //                              which triggers no Vercel build)
+// GET  ?view=pushkey         → public key for this device's push sign-up
+// POST {action:"feedbackPush", push, host, lang} → feedback alerts on this device
+// POST {action:"feedbackPushTest"} → a test alert; how many devices took it
 // GET  ?view=live            → which commit each domain serves vs. master
 // GET  ?view=version         → public: the commit of this deployment
 // GET  ?view=gate            → public: Google client id for /gate.html
@@ -45,6 +48,7 @@ import {
   updateFile,
 } from "./_feedbackStore.js";
 import { cors, isAdmin, readJsonBody } from "./_admin.js";
+import { sendFeedbackPush, setFeedbackPush, vapidKeys } from "./_push.js";
 import {
   ADMIN_EMAIL,
   addGuest,
@@ -421,6 +425,18 @@ export default async function handler(req, res) {
       return res.status(200).json({ guests, access });
     }
     if (req.method === "GET" && view === "feedback") return await feedbackList(res);
+    if (req.method === "GET" && view === "pushkey") return res.status(200).json({ key: vapidKeys()?.publicKey || null });
+    if (req.method === "POST" && body.action === "feedbackPush") {
+      if (!body.push) return res.status(400).json({ error: "bad_push" });
+      const { ok } = await setFeedbackPush(body.push, body, req.headers["user-agent"] || "");
+      return res.status(ok ? 200 : 400).json({ ok });
+    }
+    if (req.method === "POST" && body.action === "feedbackPushTest") {
+      const de = body.lang === "de";
+      return res.status(200).json(
+        await sendFeedbackPush({ id: "test", categoryLabel: "Test", text: de ? "Klappt! So meldet sich neues Feedback." : "It works! This is how new feedback shows up." })
+      );
+    }
     if (req.method === "POST") return await feedbackAction(body, res);
     if (req.method === "GET" && view === "live") return await liveCheck(res);
   } catch (err) {
