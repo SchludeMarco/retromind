@@ -13,7 +13,7 @@ Status **erledigt**: von Marco im Adminbereich abgehakt, ohne To Do.
 
 > Das ist ein Test
 
-## 2026-10-09 18:12 · Lob (Gaming) · offen
+## 2026-10-09 18:12 · Lob (Gaming) · erledigt
 
 <!-- id: fb-20261009-308f68 -->
 
