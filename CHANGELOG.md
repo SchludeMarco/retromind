@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Direkt in die Stube** (2026-12-27, PR #541):
+  Bei der Frage „Was interessiert dich gerade am meisten?“ nach dem Start steht
+  jetzt neben dem X, wohin es führt: „Direkt in die Stube“. Ein Tipp auf den
+  Text oder das X, und du bist ohne Fragen in deinem Zimmer.
+
 - **Auch beim Spielen siehst du, was läuft** (2026-12-27, PR #540):
   Beim Flipper, Kicker und Dart im Hobbyraum steht der laufende Song jetzt oben
   über dem Spiel, mit Zurück, Pause, Weiter und dem grünen Herz für Spotify.

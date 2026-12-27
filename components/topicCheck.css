@@ -11,6 +11,9 @@
   box-shadow: 0 0 18px var(--tc); animation: rm-topic-hot 1.6s ease-in-out infinite;
 }
 @keyframes rm-topic-hot { 50% { transform: scale(1.05); } }
+/* Before a topic is chosen the X says where it leads. */
+.rm-topic-out { display: flex; flex: none; align-items: center; gap: 7px; width: auto; margin-right: -4px; padding: 0 4px; font: 800 clamp(13px, 3.9vw, 15px)/1.15 'Plus Jakarta Sans', system-ui, sans-serif; white-space: nowrap; }
+.rm-topic-out svg { flex: none; }
 .rm-topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .rm-topic-tile {
   position: relative; display: grid; place-content: center; justify-items: center; gap: 5px; min-height: 88px; padding: 8px 3px; border: 2px solid var(--tc); border-radius: 18px;
@@ -59,3 +62,4 @@
 /* A narrow phone: the button beside it says it already. */
 .rm-topic .rm-mission-kicker { white-space: nowrap; }
 @media (max-width: 385px) { .rm-topic.rm-gy-check .rm-mission-kicker span { display: none; } .rm-topic.rm-gy-check .rm-mission-kicker { font-size: 24px; } }
+@media (max-width: 345px) { .rm-topic .rm-mission-head:has(.rm-topic-out) .rm-mission-kicker span { display: none; } }

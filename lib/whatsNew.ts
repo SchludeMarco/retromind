@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Direkt in die Stube': {
+    title: 'Straight to the room',
+    text: 'When RetroMind asks “What are you into right now?” after the start, the X now says where it leads: “Straight to the room”. Tap the text or the X and you are in your room without any questions.',
+  },
   'Auch beim Spielen siehst du, was läuft': {
     title: 'See what is playing during a game too',
     text: 'With pinball, table football and darts in the hobby room, the song now shows at the top above the game, with back, pause, next and the green heart for Spotify. Tap the title to open the player, and the game waits for you. The notice and the cards of the present, such as the year riddle, show the song at the bottom too.',

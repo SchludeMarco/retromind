@@ -65,7 +65,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   einen selbst haben Antworten zum Antippen und ein Feld für eigene Worte,
   überspringen lässt sich jede. Oben rechts
   führt ein Knopf in den passenden Bereich, bei Gaming in RetroMind Gaming. Die
-  Karte unter dem Zimmer merkt sich das Thema.
+  Karte unter dem Zimmer merkt sich das Thema. Wer keine Fragen will, tippt oben
+  auf „Direkt in die Stube ✕“.
 - **Deine Gaming-Jugend** ([`lib/youthGames.ts`](lib/youthGames.ts),
   [`lib/youthGamesMore.ts`](lib/youthGamesMore.ts) mit zusammen rund 170 Spielen und Reihen,
   [`lib/gameYouth.ts`](lib/gameYouth.ts), [`components/GameRound.tsx`](components/GameRound.tsx),
