@@ -25,7 +25,7 @@ Status **erledigt**: von Marco im Adminbereich abgehakt, ohne To Do.
 
 > Mir wird angezeigt, das Ich wo in 2010 geboren, gleichzeitig mein grundschul Alter ist. Das ist aber schlichtweg nicht möglich
 
-## 2026-10-04 14:25 · Sonstiges · offen
+## 2026-10-04 14:25 · Sonstiges · erledigt
 
 <!-- id: fb-20261004-fd1c3b -->
 
