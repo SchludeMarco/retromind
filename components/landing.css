@@ -78,18 +78,19 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
 .rm-land-dial { flex: none; width: 44px; height: 44px; }
 /* The round one in the card: under the ceiling at the right,
    where nothing else can be tapped. Held, it says how long. */
-.rm-land-call.is-mini { left: auto; right: 10px; top: 10px; bottom: auto; translate: none; border-width: 1px; animation: none; }
+/* On the left: on the right hangs the TV (components/CeilingTv.tsx). */
+.rm-land-call.is-mini { left: 10px; right: auto; top: 10px; bottom: auto; translate: none; border-width: 1px; animation: none; }
 .is-mini::before { --land-x-wide: 0px; border-radius: 999px; }
-.is-mini .rm-land-hold { flex-direction: row-reverse; gap: 10px; padding: 2px; }
+.is-mini .rm-land-hold { gap: 10px; padding: 2px; }
 .is-mini .rm-land-text { display: none; }
-.is-mini:is(.is-held, .is-hint) .rm-land-text { display: flex; padding-left: 16px; }
+.is-mini:is(.is-held, .is-hint) .rm-land-text { display: flex; padding-right: 16px; }
 .rm-land-arc { stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--k, 0) * 100); }
 .rm-land-text { display: flex; flex-direction: column; }
 .rm-land-text strong { font: 900 17px/1.15 'Epilogue', system-ui, sans-serif; }
 .rm-land-text small { font: 700 14px/1.35 'Plus Jakarta Sans', system-ui, sans-serif; color: #ffdca8; font-variant-numeric: tabular-nums; }
 
 /* The further it is turned up, the more the room shakes; then it drops. */
-.rm-stube-room.is-calling > .rm-stube-pan > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-shake 0.11s linear infinite; }
+.rm-stube-room.is-calling > .rm-stube-pan > .rm-stube-main > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-shake 0.11s linear infinite; }
 /* --u: a hundredth of a room of normal width. In the wide rooms 1cqi is twice
    that, which threw them so far that the bare edge showed. */
 .rm-stube-pan { --u: calc(var(--rm-room-h) / 150); }
@@ -101,7 +102,7 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
   50% { translate: calc(var(--rm-crank, 0) * calc(var(--u) * -1.5)) calc(var(--rm-crank, 0) * calc(var(--u) * 1.3)); }
   75% { translate: calc(var(--rm-crank, 0) * calc(var(--u) * 1)) calc(var(--rm-crank, 0) * calc(var(--u) * 1.4)); }
 }
-.rm-stube-room.is-drop > .rm-stube-pan > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-thump 0.48s cubic-bezier(0.1, 0.7, 0.3, 1) 4, rm-land-thrust 3s ease-out both; }
+.rm-stube-room.is-drop > .rm-stube-pan > .rm-stube-main > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-thump 0.48s cubic-bezier(0.1, 0.7, 0.3, 1) 4, rm-land-thrust 3s ease-out both; }
 @keyframes rm-land-thump { 0% { scale: 1.02; } 100% { scale: 1; } }
 /* Thrown back by the thrust, trembling, then slowly at rest. */
 @keyframes rm-land-thrust {
@@ -114,7 +115,7 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
 
 @media (prefers-reduced-motion: reduce) {
   .rm-land-call,
-  .rm-stube-room > .rm-stube-pan > *, .rm-land-flash, .rm-land-drop, .rm-burner-stage, html.rm-landed :is(.rm-album-head, .rm-album-tabs) { animation: none !important; }
+  .rm-stube-room > .rm-stube-pan > .rm-stube-main > *, .rm-land-flash, .rm-land-drop, .rm-burner-stage, html.rm-landed :is(.rm-album-head, .rm-album-tabs) { animation: none !important; }
 }
 
 /* The rendered films (lib/films.ts). */

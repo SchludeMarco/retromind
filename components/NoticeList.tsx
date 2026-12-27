@@ -1,0 +1,102 @@
+import React, { useEffect, useState } from 'react';
+import { portrait, type Portrait } from '../lib/heroes';
+import { tr } from '../lib/i18n';
+import { NOTICE, OLD_BRANDS } from '../lib/oldBrands';
+import { viaProxy } from '../lib/privacy';
+import { playPop, playTap } from '../lib/uiSounds';
+import { Modal } from './Modal';
+
+// The notice on the wall of the hobby room (lib/oldBrands.ts): page through the
+// brands, games, toys, snacks, tech and TV of back then, and tick what one had.
+
+const KEY = 'retromind.notice.had';
+const readHad = (): string[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY) || '[]');
+    return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+
+/** A free photo from Wikimedia Commons, through our own server, with its author; nothing if it cannot be had. */
+const Photo: React.FC<{ file: string; alt: string }> = ({ file, alt }) => {
+  const [p, setP] = useState<Portrait | null>(null);
+  useEffect(() => {
+    let gone = false;
+    portrait(file).then((r) => !gone && setP(r)).catch(() => {});
+    return () => {
+      gone = true;
+    };
+  }, [file]);
+  if (!p) return null;
+  return (
+    <figure className="rm-notice-photo">
+      <img src={viaProxy(p.src)} alt={alt} loading="lazy" onError={() => setP(null)} />
+      <figcaption>
+        <a href={p.page} target="_blank" rel="noreferrer">{tr('Photo', 'Foto')}: {p.author}</a>, {p.licenseUrl ? <a href={p.licenseUrl} target="_blank" rel="noreferrer">{p.license}</a> : p.license}
+      </figcaption>
+    </figure>
+  );
+};
+
+export const NoticeList: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+  const [page, setPage] = useState('brands');
+  const [had, setHad] = useState(readHad);
+  const pages = [{ id: 'brands', icon: '🏷️', title: tr('Brands', 'Marken') }, ...NOTICE];
+  const things = NOTICE.find((p) => p.id === page)?.things;
+  const names = page === 'brands' ? OLD_BRANDS.map((b) => b.name) : things!.map((t) => t.name);
+  const key = (name: string) => `${page}:${name}`;
+  const count = names.filter((n) => had.includes(key(n))).length;
+  const tick = (name: string) => {
+    const k = key(name);
+    const next = had.includes(k) ? had.filter((x) => x !== k) : [...had, k];
+    if (next.length > had.length) playPop();
+    else playTap();
+    setHad(next);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+    } catch {
+      /* ticked for this visit */
+    }
+  };
+  const box = (name: string) => (
+    <button type="button" role="checkbox" aria-checked={had.includes(key(name))} className="rm-notice-tick" onClick={() => tick(name)} aria-label={tr(`I had ${name}`, `${name}: hatte ich`)}>
+      {had.includes(key(name)) ? '✔' : ''}
+    </button>
+  );
+  return (
+    <Modal label={tr('All of back then', 'Alles von damals')} onClose={onClose}>
+      <h3 className="text-2xl font-bold mb-3">📌 {tr('All of back then', 'Alles von damals')}</h3>
+      <div className="rm-notice-tabs" role="group" aria-label={tr('Pages', 'Seiten')}>
+        {pages.map((p) => (
+          <button key={p.id} type="button" aria-pressed={p.id === page} onClick={() => { playTap(); setPage(p.id); }}>{p.icon} {p.title}</button>
+        ))}
+      </div>
+      <p className="rm-notice-count" role="status">{tr(`Tick what you had or knew: ${count} of ${names.length}`, `Hak ab, was du hattest oder kanntest: ${count} von ${names.length}`)}</p>
+      <ul className="rm-notice">
+        {page === 'brands'
+          ? OLD_BRANDS.map((b) => (
+              <li key={b.name}>
+                {box(b.name)}
+                <div>
+                  <p><b>{b.icon} {b.name}</b> <small>{b.years}</small></p>
+                  <p>{b.text}</p>
+                  {b.photo && <Photo file={b.photo} alt={b.name} />}
+                </div>
+              </li>
+            ))
+          : things!.map((t) => (
+              <li key={t.name}>
+                {box(t.name)}
+                <div>
+                  <p><b>{t.name}</b> <small>{t.year}</small></p>
+                  {t.text && <p>{t.text}</p>}
+                </div>
+              </li>
+            ))}
+      </ul>
+      <button type="button" onClick={onClose} className="retro-button px-5 py-3 mt-5 border-2 border-retro-ink font-bold bg-retro-ink text-white">{tr('Back to the hobby room', 'Zurück in den Hobbyraum')}</button>
+    </Modal>
+  );
+};

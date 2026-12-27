@@ -75,6 +75,10 @@ const GAMES = {
   blitzcombo: { max: 600 },
   // The boss of the week (gaming/lib/boss.ts): rounds above goal, hearts, continues.
   boss: { max: 9_999 },
+  // The games that stand in the Stube (lib/roomGames.ts): points, wins in a row, darts from 301.
+  stubeflipper: { max: 9_999_999 },
+  stubekicker: { max: 999 },
+  stubedart: { max: 999, low: true, min: 6 },
   // The Zeitreise's year riddle of the day (lib/yearRiddle.ts): 100, 80, 60, 40 or 20 points.
   jahr: { max: 100, min: 20 },
   // The Zeitreise's "lost habit of the day" (lib/lostHabits.ts): habits done that week, 1 to 7.
@@ -202,6 +206,8 @@ function sendAlerts(pid, game, name) {
 
 /** Leaves a note (and push alerts) for everyone whose best entry on the table the new score just passed. */
 async function notifyBeaten(before, game, name, score, me) {
+  // The news is read and opened by the Gaming edition; the Stube's own games stay quiet.
+  if (game.startsWith("stube")) return;
   const low = GAMES[game].low;
   const better = (a, b) => (low ? a < b : a > b);
   // Only news when it changes the order: whoever was already behind your old best hears nothing new.

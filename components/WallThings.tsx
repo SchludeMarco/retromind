@@ -9,6 +9,9 @@ const SHOTS: RoomShot[] = ['morning', 'day', 'evening', 'night'];
 /** How bright and how warm the wall is in each photo, compared with the day. */
 const LIGHT: Record<RoomShot, [bright: number, warm: number]> = { morning: [0.88, 0.22], day: [1, 0], evening: [0.8, 0.32], night: [0.34, 0.3] };
 
+export const lightOf = (weight: (s: RoomShot) => number): [bright: number, warm: number] =>
+  [0, 1].map((k) => SHOTS.reduce((sum, s) => sum + LIGHT[s][k] * weight(s), 0)) as [number, number];
+
 /** The things of the decade on the walls (lib/wallThings.ts). `pct` and `deep` place them like the rest of the room. */
 export const WallThings: React.FC<{
   roomId: StubeRoomId;
@@ -21,8 +24,7 @@ export const WallThings: React.FC<{
   tinted: number;
 }> = ({ roomId, year, weight, pct, deep, tint, tinted }) => {
   const { things, bare = [] } = wallOf(roomId, year);
-  const mix = (k: 0 | 1) => SHOTS.reduce((sum, s) => sum + LIGHT[s][k] * weight(s), 0);
-  const [bright, warm] = [mix(0), mix(1)];
+  const [bright, warm] = lightOf(weight);
   return (
     <div className="rm-wall-things" aria-hidden="true">
       {bare.map((name) => {

@@ -36,8 +36,9 @@ export interface PanView { left: number; right: number }
 /** room: a new one starts afresh, with `middle` (a share of its width) in the frame's middle.
  *  busy: an area is open, which ends the drift.
  *  still: no drifting (eco).
+ *  main: how much of the width is the Stube itself; the rest is the hobby room next to it.
  *  led: the landing leads the view (lib/landing.ts), the drift waits. */
-export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false) {
+export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false, main = 1) {
   const look = useRef<Look>({ x: 0, y: 0 });
   const go = useRef<(way: -1 | 1) => void>(() => {});
   const settle = useRef<() => void>(() => {});
@@ -55,6 +56,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     const tilt: Look = { x: 0, y: 0 };
     const mouse: Look = { x: 0, y: 0 };
     let spare = { x: 0, y: 0 }; // px of the room outside the frame
+    let spareMain = 0; // the same for the Stube alone
     let width = 1;
     let raf = 0;
     let shown = '';
@@ -72,10 +74,11 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
         shown = `${left}|${right}`;
         setView({ left, right });
       }
-      const from = (pan.x * spare.x) / width;
-      const seen = { from, to: from + el.clientWidth / width };
+      // The look and what is drawn (StubeWind) belong to the Stube alone.
+      const from = (pan.x * spare.x) / (width * main);
+      const seen = { from: Math.min(1, from), to: Math.min(1, from + el.clientWidth / (width * main)) };
       if (calm) return;
-      look.current = { ...seen, drift: drift === 'on', x: clamp((spare.x ? pan.x * 2 - 1 : 0) + tilt.x + mouse.x), y: clamp(tilt.y + mouse.y) };
+      look.current = { ...seen, drift: drift === 'on', x: clamp((spareMain ? Math.min(1, (pan.x * spare.x) / spareMain) * 2 - 1 : 0) + tilt.x + mouse.x), y: clamp(tilt.y + mouse.y) };
       if (el.hasAttribute(DEEP_ATTR)) return;
       // Drifting, tiny steps are enough: the scene eases between them (stubeHub.css).
       if (drift === 'on' && Math.abs(look.current.x - set.x) + Math.abs(look.current.y - set.y) < 0.02) return;
@@ -86,6 +89,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     const measure = () => {
       width = layer.offsetWidth || 1;
       spare = { x: Math.max(0, layer.offsetWidth - el.clientWidth), y: Math.max(0, layer.offsetHeight - el.clientHeight) };
+      spareMain = Math.max(0, width * main - el.clientWidth);
       if (!moved) pan.x = spare.x ? clamp((middle * width - el.clientWidth / 2) / spare.x, 0, 1) : 0.5;
       update();
     };
@@ -167,7 +171,10 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       moved = true;
       if (y !== undefined) pan.y = y;
       const from = pan.x;
-      const to = clamp((share * width - el.clientWidth / 2) / spare.x, 0, 1);
+      // A spot in the Stube never pulls the hobby room into the picture.
+      const last = share < main ? spareMain / spare.x : 1;
+      const to = clamp((share * width - el.clientWidth / 2) / spare.x, share < main ? 0 : spareMain / spare.x, last);
+      endDriftIf(share >= main);
       const t0 = performance.now();
       const step = (now: number) => {
         const t = ms ? Math.min(1, Math.max(0, now - t0) / ms) : 1;
@@ -178,6 +185,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       };
       step(t0);
     };
+    const endDriftIf = (over: boolean) => over && endDrift();
     lead.current = (on) => {
       if (on && drift === 'on') drift = 'held';
       else if (!on && drift === 'held' && !drag) {
@@ -306,7 +314,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       el.removeEventListener('dragstart', noDrag);
       el.removeEventListener('focusin', onFocus);
     };
-  }, [roomRef, panRef, room, middle, still]);
+  }, [roomRef, panRef, room, middle, still, main]);
   useEffect(() => {
     if (busy) settle.current();
   }, [busy]);

@@ -1,0 +1,52 @@
+/* The hobby room next to the Stube (components/HobbyRoom.tsx). */
+.rm-hobby { position: absolute; top: 0; height: 100%; container-type: inline-size; overflow: hidden; overflow: clip; background: #1d2c2e; isolation: isolate; }
+.rm-hobby > .rm-stube-thing { z-index: 4; }
+.rm-hobby .rm-stube-label { font-size: clamp(11px, 1.7cqi, 15px); }
+.rm-hobby .is-hobby-flipper .rm-stube-label { top: auto; bottom: 45%; left: 32%; transform: translate(-50%, 0); }
+.rm-hobby .is-hobby-kicker .rm-stube-label { top: 34%; transform: translate(-50%, 0); }
+.rm-hobby .is-hobby-brands .rm-stube-label { top: 0; transform: translate(-50%, -65%); }
+.rm-hobby .is-hobby-coffee .rm-stube-label { top: auto; bottom: 0; transform: translate(-50%, 20%); }
+/* The neon sign hums, the back glass of the pinball machine breathes. */
+.rm-hobby-neon, .rm-hobby-glass { position: absolute; z-index: 3; pointer-events: none; mix-blend-mode: screen; }
+.rm-hobby-neon { background: radial-gradient(closest-side, rgb(255 60 160 / 0.5), transparent); animation: rm-hobby-neon 7s linear infinite; }
+.rm-hobby-glass { background: linear-gradient(180deg, rgb(255 80 180 / 0.35), rgb(60 170 255 / 0.3)); animation: rm-hobby-glass 2.4s ease-in-out infinite; }
+@keyframes rm-hobby-neon { 0%, 46%, 49%, 52%, 100% { opacity: 1; } 47.5%, 50.5% { opacity: 0.15; } 75% { opacity: 0.7; } }
+@keyframes rm-hobby-glass { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.8; } }
+html.rm-eco :is(.rm-hobby-neon, .rm-hobby-glass) { display: none; }
+.rm-hobby-steam { position: absolute; z-index: 3; pointer-events: none; }
+.rm-hobby-steam span { position: absolute; bottom: 24%; width: 26%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.62), transparent); opacity: 0; animation: rm-hobby-steam 1.9s ease-out infinite; }
+.rm-hobby-steam.is-ready span { animation-duration: 3.2s; }
+@keyframes rm-hobby-steam { 0% { opacity: 0; transform: translateY(20%) scale(0.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-230%) scale(1.9); } }
+.rm-hobby-say {
+  position: absolute; z-index: 5; margin: 0; translate: -50% -100%; padding: 8px 14px; border-radius: 16px; background: #fffaf0; color: #2b211a;
+  font-size: 15px; font-weight: 700; line-height: 1.3; width: max-content; max-width: 220px; text-align: center; box-shadow: 0 4px 14px rgb(0 0 0 / 0.4); pointer-events: none; animation: rm-hobby-say 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes rm-hobby-say { from { opacity: 0; transform: scale(0.6); } }
+/* The notice: a sheet of squared paper on a red pin. */
+.rm-hobby-note {
+  position: absolute; z-index: 3; rotate: -3deg; padding: 1cqi 0.5cqi 0; display: flex; flex-direction: column; gap: 0.62cqi; pointer-events: none;
+  background: linear-gradient(rgb(90 130 200 / 0.2) 1px, transparent 1px) 0 0 / 100% 0.62cqi, linear-gradient(90deg, rgb(90 130 200 / 0.2) 1px, transparent 1px) 0 0 / 0.62cqi 100%, linear-gradient(170deg, #fffbea, #f0e4c0);
+  box-shadow: 0.2cqi 0.35cqi 0.7cqi rgb(0 0 0 / 0.45); transition: filter var(--rm-fade) ease;
+}
+.rm-hobby-note::before { content: ''; position: absolute; left: 50%; top: -0.35cqi; width: 0.9cqi; height: 0.9cqi; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a8a, #c2201a 60%, #7a0d0a); box-shadow: 0.1cqi 0.25cqi 0.3cqi rgb(0 0 0 / 0.5); }
+.rm-hobby-note b { font: 800 1.12cqi/1.05 'Baloo 2', system-ui, sans-serif; color: #b3261e; text-align: center; }
+.rm-hobby-note i { height: 0.22cqi; margin-left: 1cqi; border-radius: 1cqi; background: #2b3f7a; position: relative; opacity: 0.8; }
+.rm-hobby-note i:nth-child(odd) { margin-right: 1.4cqi; }
+.rm-hobby-note i::before { content: '✓'; position: absolute; right: 100%; top: 50%; translate: -0.2cqi -52%; font: 800 0.95cqi/1 system-ui, sans-serif; color: #1f8a45; }
+.rm-notice-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.rm-notice-tabs button { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #d8c6a6; background: #fffaf0; color: #2b211a; font-size: 15px; font-weight: 700; cursor: pointer; }
+.rm-notice-tabs button[aria-pressed='true'] { background: #1f4e5a; border-color: #1f4e5a; color: #fff; }
+.rm-notice-tabs button:focus-visible, .rm-notice-tick:focus-visible { outline: 3px solid #1f4e5a; outline-offset: 2px; }
+.rm-notice-count { margin: 14px 0 10px; font-size: 15px; font-weight: 700; }
+.rm-notice { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.rm-notice li { display: flex; gap: 8px; align-items: flex-start; padding-bottom: 8px; border-bottom: 1px solid rgb(43 33 26 / 0.14); }
+.rm-notice li > div { flex: 1; min-width: 0; padding-top: 9px; }
+.rm-notice p { margin: 0; font-size: 16px; line-height: 1.4; }
+.rm-notice small { font-size: 14px; opacity: 0.75; }
+.rm-notice-tick { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; font-size: 26px; line-height: 1; color: #1f8a45; -webkit-tap-highlight-color: transparent; }
+.rm-notice-tick::before { content: ''; position: absolute; inset: 10px; border: 2px solid #2b211a; border-radius: 5px; }
+.rm-notice-photo { margin: 8px 0 2px; }
+.rm-notice-photo img { display: block; max-width: 100%; max-height: 190px; border-radius: 10px; background: #fff; }
+.rm-notice-photo figcaption { margin-top: 3px; font-size: 13px; opacity: 0.8; }
+.rm-notice-photo a { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .rm-hobby-neon, .rm-hobby-glass, .rm-hobby-say { animation: none; } .rm-hobby-steam span { animation: none; opacity: 0.4; } }
