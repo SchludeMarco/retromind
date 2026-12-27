@@ -209,6 +209,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   `SpotifyLike`) – der grüne Knopf mit Herz und Spotify-Zeichen in der
   Musikleiste legt den laufenden Song in die Lieblingssongs auf Spotify und
   nimmt ihn beim zweiten Tipp wieder heraus; ohne Anmeldung bietet er sie an.
+  Die Musikleiste steht auch unten in jedem geöffneten Bereich der Stube
+  (Telefon, Radio, Fotoalbum …), ein Tipp auf den Titel öffnet den Player mit
+  „Zur Playlist hinzufügen“.
 - **Stube als Einstieg mit „Next:“** ([`components/Interview.tsx`](components/Interview.tsx) `NextStep`,
   [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx), [`App.tsx`](App.tsx)) – die App öffnet in der
   Stube, die Zugfahrt startet nur auf Wunsch. Ein grün umrandeter Kasten

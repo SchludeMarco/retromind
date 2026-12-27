@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Musik bleibt da, auch am Telefon': {
+    title: 'The music stays with you, on the phone too',
+    text: 'Open an area of your room, such as the phone, the radio, the photo album or the present, and you still see which song is playing at the bottom. Back, pause and next are there too, and the green heart puts the song into your Spotify Liked Songs. Tap the title to add it to one of your playlists. Long texts also no longer spill over the edge of their card, for example at “Chat with the other guests”, and the player keeps everything inside its window without a Spotify sign-in too.',
+  },
   'Der Hobbyraum: Flipper, Kicker, Dart und ein Tresen': {
     title: 'The hobby room: pinball, table football, darts and a counter',
     text: 'Your room now has a second one next to it. Just swipe on to the right, or tap “Hobby room” under the room. A pinball machine and a football table stand there, and a dartboard hangs on the wall. You can play all of them: pinball with an extra ball, table football against the computer or two on one phone, darts from 301 to zero. Records go on a table with your friends. At the counter the coffee machine makes a coffee when you tap it. On the note on the wall you page through the brands, games, toys, snacks, tech and TV of back then and tick what you had. The light changes as in the living room; in the evening the lamps and the neon sign shine.',

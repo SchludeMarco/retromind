@@ -306,7 +306,7 @@
 
 /* Signed in with Spotify (2026-10-07): search, progress, volume and the
    "Musik zum Thema" switch make the panel taller; it scrolls if needed. */
-.music-dock-panel.music-dock-panel-tall {
+.music-dock-panel {
   height: auto;
   max-height: 88vh;
   max-height: 88dvh;
