@@ -142,6 +142,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   öffnet das Video groß ([`components/MusicVideos.tsx`](components/MusicVideos.tsx),
   auch ohne volle Effekte), darunter passende Videos zum Antippen: aus dem
   Reisejahr, von derselben Band, aus den Jahren drumherum und aus dem Jahrzehnt.
+  Ist ein Fernseher stumm, läuft die eigene Musik weiter.
   Rechts neben der Stube liegt der Hobbyraum
   ([`components/HobbyRoom.tsx`](components/HobbyRoom.tsx), gerendert mit
   [`scripts/stube-hobby.py`](scripts/stube-hobby.py) in denselben vier

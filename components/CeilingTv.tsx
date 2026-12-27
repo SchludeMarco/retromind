@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { RoomShot } from '../lib/daylight';
 import { tr } from '../lib/i18n';
-import { holdMusic } from '../lib/musicDuck';
+import { holdMusicFor } from '../lib/musicDuck';
 import { setMuted, useMuted } from '../lib/mute';
 import { setEffectLevel, useEffectLevel } from '../lib/powerMode';
 import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
@@ -166,9 +166,8 @@ export const CeilingTv: React.FC<{
 
   const loud = on && !!video && !big && sound && !muted && watching;
   useEffect(() => {
-    if (!loud) return;
-    holdMusic(true, 'ceiling-tv');
-    return () => holdMusic(false, 'ceiling-tv');
+    holdMusicFor('ceiling-tv', loud);
+    return () => holdMusicFor('ceiling-tv', false);
   }, [loud]);
 
   // The button goes into another layer, which is there after the first render.
@@ -247,6 +246,7 @@ export const CeilingTv: React.FC<{
           year={year}
           running={running}
           onClose={close}
+          onQuiet={() => setSound(false)}
           onRoom={power && started ? undefined : runInRoom}
         />,
         document.body

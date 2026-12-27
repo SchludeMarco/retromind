@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../lib/i18n';
-import { holdMusic } from '../lib/musicDuck';
+import { holdMusicFor } from '../lib/musicDuck';
+import { isMuted, setMuted } from '../lib/mute';
 import { playTvOn } from '../lib/roomSounds';
 import { playPageTurn, playTap } from '../lib/uiSounds';
 import { Modal } from './Modal';
@@ -44,9 +45,11 @@ export const MusicVideos: React.FC<{
    *  year's first video, and keeps it up to date so the TV can go on with it. */
   running: React.RefObject<Running>;
   onClose: () => void;
+  /** The sound was turned off here: it stays off in the room. */
+  onQuiet: () => void;
   /** Lets them run in the room too, if they don't yet. */
   onRoom?: () => void;
-}> = ({ year, running, onClose, onRoom }) => {
+}> = ({ year, running, onClose, onQuiet, onRoom }) => {
   const [now, setNow] = useState<{ video: Video; start: number } | undefined>(() => {
     const { video, time } = running.current;
     return video && { video, start: time };
@@ -83,11 +86,22 @@ export const MusicVideos: React.FC<{
     }
   }, [now, list, key]);
 
-  // The visitor's own music waits meanwhile.
+  // The visitor's own music waits while the video is heard, and plays on once
+  // its sound is off (Marco, 2026-12-27), with our button or YouTube's.
+  const [quiet, setQuiet] = useState(isMuted);
   useEffect(() => {
-    holdMusic(true, 'music-videos');
-    return () => holdMusic(false, 'music-videos');
-  }, []);
+    holdMusicFor('music-videos', !quiet);
+    return () => holdMusicFor('music-videos', false);
+  }, [quiet]);
+  const turnSound = (off: boolean) => {
+    setQuiet(off);
+    if (off) onQuiet();
+  };
+  const toggleSound = () => {
+    playTap();
+    if (quiet && isMuted()) setMuted(false);
+    turnSound(!quiet);
+  };
 
   const play = (v: Video) => {
     playTap();
@@ -130,12 +144,15 @@ export const MusicVideos: React.FC<{
     <Modal label={tr('Music videos', 'Musikvideos')} onClose={onClose} stage="rm-mv">
       <div className="rm-mv-bar">
         <b>📺 {tr('Music videos', 'Musikvideos')}</b>
+        <button type="button" className="rm-mv-sound" onClick={toggleSound} aria-pressed={!quiet}>
+          {quiet ? tr('🔇 Sound on', '🔇 Ton an') : tr('🔊 Sound off', '🔊 Ton aus')}
+        </button>
         <button type="button" onClick={onClose} aria-label={tr('Close', 'Schließen')}>✕</button>
       </div>
       <div className="rm-mv-now">
         <div className="rm-mv-screen">
           {now ? (
-            <Player key={now.video.id} video={now.video} start={now.start} onTime={(t) => (running.current.time = t)} onNext={onNext} />
+            <Player key={now.video.id} video={now.video} start={now.start} onTime={(t) => (running.current.time = t)} onNext={onNext} quiet={quiet} onQuiet={turnSound} />
           ) : (
             <p role="status">{list ? tr('Nothing on here right now. Try another list.', 'Hier läuft gerade nichts. Probier eine andere Liste.') : tr('Looking for the signal …', 'Suche den Sender …')}</p>
           )}

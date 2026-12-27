@@ -62,6 +62,8 @@ const playlistOf = (key: string): string | undefined =>
 /** Music fading out when Gaming opens, and back in afterwards (ms). */
 const HOLD_FADE_MS = 2500;
 const HOLD_RETURN_MS = 2500;
+/** This long after it was told to play, music counts as playing even if the player hasn't said so yet. */
+const ASKED_MS = 10000;
 /** Spotify's player gets this long to report ready (ms). */
 const READY_MS = 25000;
 
@@ -120,6 +122,9 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
   const youthRef = useRef<Record<string, string[]>>({});
   const specialRef = useRef(special);
   specialRef.current = special;
+  // When the player was last told to play: it says so itself only a moment
+  // later, and a TV switched on meanwhile must still know there was music.
+  const askedRef = useRef(0);
   // First playback uses play(); afterwards resume() continues the track.
   const start = useCallback(() => {
     const controller = controllerRef.current;
@@ -129,6 +134,7 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
     if (isMusicHeld()) return;
     startedRef.current = true;
     userPausedRef.current = false;
+    askedRef.current = Date.now();
     controller.play();
   }, []);
 
@@ -349,8 +355,10 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
     if (!controller) return;
     if (muted) controller.pause();
     else if (userPausedRef.current || !enabledRef.current || isMusicHeld()) return;
-    else if (startedRef.current) controller.resume();
-    else start();
+    else if (startedRef.current) {
+      askedRef.current = Date.now();
+      controller.resume();
+    } else start();
   }, [muted, start]);
 
   // The welcome screen just finished: start now (its button press already
@@ -401,15 +409,19 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
   const holdPausedRef = useRef(false);
   useEffect(() => {
     let stopTimer: number | null = null;
+    let checks: number[] = [];
     const unsub = onMusicHold((on) => {
       const controller = controllerRef.current;
+      checks.forEach((t) => window.clearTimeout(t));
+      checks = [];
       if (stopTimer !== null) {
         window.clearTimeout(stopTimer);
         stopTimer = null;
       }
       if (!controller) return;
       if (on) {
-        if (!playingRef.current && !duckPausedRef.current) return;
+        const asked = !userPausedRef.current && Date.now() - askedRef.current < ASKED_MS;
+        if (!playingRef.current && !duckPausedRef.current && !asked) return;
         holdPausedRef.current = true;
         duckPausedRef.current = false;
         if (controller.setLevel) {
@@ -423,20 +435,34 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
         }
         return;
       }
-      if (!holdPausedRef.current) return;
+      if (!holdPausedRef.current) {
+        // It was to begin just while something else had the sound.
+        if (!startedRef.current && !userPausedRef.current) start();
+        return;
+      }
       holdPausedRef.current = false;
       if (userPausedRef.current || !enabledRef.current || isMuted()) {
         controller.setLevel?.(1, 0);
         return;
       }
+      askedRef.current = Date.now();
       controller.resume();
       controller.setLevel?.(1, HOLD_RETURN_MS);
+      // The phone may still have given the sound to the video, and Spotify
+      // stops again: look twice whether the music really came back.
+      checks = [2500, 6000].map((ms) =>
+        window.setTimeout(() => {
+          if (playingRef.current || controllerRef.current !== controller || userPausedRef.current || !enabledRef.current || isMuted() || isMusicHeld()) return;
+          controller.resume();
+        }, ms)
+      );
     });
     return () => {
+      checks.forEach((t) => window.clearTimeout(t));
       if (stopTimer !== null) window.clearTimeout(stopTimer);
       unsub();
     };
-  }, []);
+  }, [start]);
 
   const togglePlay = useCallback(() => {
     const controller = controllerRef.current;

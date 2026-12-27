@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Fernseher stumm, Musik an** (2026-12-27, PR #545):
+  Schaltest du am Fernseher den Ton aus, läuft deine Musik jetzt von selbst
+  weiter, und das Video spielt stumm dazu. Das gilt für den Fernseher unter der
+  Decke, für die große Ansicht der Musikvideos und für den Fernseher in der
+  Stube. In der großen Ansicht und am Stubenfernseher gibt es dafür jetzt oben
+  einen Ton-Knopf.
+
 - **Musikvideos in groß, mit Liste zum Aussuchen** (2026-12-27, PR #544):
   Tippst du auf den Fernseher unter der Decke, geht das laufende Musikvideo groß
   auf und spielt an derselben Stelle weiter, mit Ton. Darunter steht eine Liste

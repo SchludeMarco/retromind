@@ -10,6 +10,7 @@
 .rm-mv p { margin: 0; }
 .rm-mv-bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 16px; font-size: 17px; }
 .rm-mv-bar button { width: 48px; height: 48px; border: 0; background: none; font-size: 20px; }
+.rm-mv-bar .rm-mv-sound { width: auto; height: 44px; margin-left: auto; padding: 0 14px; border-radius: 999px; background: rgb(255 255 255 / 0.14); font-size: 14px; font-weight: 700; white-space: nowrap; }
 .rm-mv-now { flex: none; }
 .rm-mv-screen {
   position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 56vh; background: #000; display: grid; place-items: center; text-align: center;
