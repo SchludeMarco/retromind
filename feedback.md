@@ -7,6 +7,12 @@ Status **offen**: wartet auf Marcos Zustimmung (Link in der Feedback-Mail).
 Status **übernommen**: steht als To Do in der README unter „Ideen und offene Punkte“.
 Status **erledigt**: von Marco im Adminbereich abgehakt, ohne To Do.
 
+## 2026-12-27 18:44 · Wunsch · offen
+
+<!-- id: fb-20261227-d84fb8 -->
+
+> Das ist ein Test
+
 ## 2026-10-09 18:12 · Lob (Gaming) · offen
 
 <!-- id: fb-20261009-308f68 -->
