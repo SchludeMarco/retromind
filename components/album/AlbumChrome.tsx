@@ -23,17 +23,31 @@ const greeting = () => {
 
 export const AlbumHeader: React.FC<{
   name: string;
-  year: number;
+  /** The day one is in now, "YYYY-MM-DD". */
+  date: string;
+  /** Choose another one (Marco, 2026-12-27: a button at the very top left). */
+  onDate: () => void;
   onAdvent: () => void;
-}> = ({ name, year, onAdvent }) => {
+}> = ({ name, date, onDate, onAdvent }) => {
   const first = name.trim().split(/\s+/)[0] || '';
   const today = new Date().toLocaleDateString(getLang() === 'de' ? 'de-DE' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long' });
+  const [y, m, d] = date.split('-').map(Number);
+  const there = new Date(y, m - 1, d).toLocaleDateString(getLang() === 'de' ? 'de-DE' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' });
   return (
     <header className="rm-album-head">
-      <div className="min-w-0">
-        <p className="rm-album-kicker">
-          {today} · {tr(`Destination ${year}`, `Reiseziel ${year}`)}
-        </p>
+      <button type="button" className="rm-date-btn" onClick={onDate} aria-haspopup="dialog">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path className="rm-date-btn-min" d="M12 12V6.5" />
+          <path className="rm-date-btn-hour" d="M12 12h3.5" />
+        </svg>
+        <span>
+          <b>{tr('Another date', 'Anderes Datum')}</b>
+          <small>{tr(`Now: ${there}`, `Jetzt: ${there}`)}</small>
+        </span>
+      </button>
+      <div className="rm-album-hello">
+        <p className="rm-album-kicker">{today}</p>
         <h1 className="rm-album-title">
           {greeting()}
           {first ? `, ${first}` : ''}

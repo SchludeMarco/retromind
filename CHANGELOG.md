@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Jederzeit zu einem anderen Datum reisen** (2026-12-27, PR #546):
+  Ganz oben links leuchtet jetzt der Knopf „Anderes Datum“. Darunter steht, in
+  welcher Zeit du gerade bist. Ein Tipp, du wählst Jahrzehnt und Jahr, und die
+  Zeitreise startet. Neu ist, dass du auch Tag und Monat aussuchen kannst;
+  voreingestellt ist dein Geburtstag. Auf den Tacho musst du dafür nicht mehr
+  warten.
+
 - **Fernseher stumm, Musik an** (2026-12-27, PR #545):
   Schaltest du am Fernseher den Ton aus, läuft deine Musik jetzt von selbst
   weiter, und das Video spielt stumm dazu. Das gilt für den Fernseher unter der
