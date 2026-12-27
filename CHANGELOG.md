@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Musikvideos in groß, mit Liste zum Aussuchen** (2026-12-27, PR #544):
+  Tippst du auf den Fernseher unter der Decke, geht das laufende Musikvideo groß
+  auf und spielt an derselben Stelle weiter, mit Ton. Darunter steht eine Liste
+  mit passenden Videos: aus deinem Reisejahr, mehr von derselben Band, aus den
+  Jahren drumherum und das Beste des Jahrzehnts. Ein Tipp, und das Video
+  startet. Machst du zu, läuft es im Zimmer weiter. Das geht jetzt auch ohne
+  volle Effekte. Den Ton im Zimmer schaltest du mit dem kleinen Lautsprecher
+  am Fernseher an und aus.
+
 - **Neues Feedback meldet sich aufs Handy** (2026-12-27, PR #543):
   Schickt jemand Feedback, bekommt Marco sofort eine Mitteilung mit Art und
   Textanfang, ein Tipp darauf öffnet die Liste. Eingeschaltet wird das im

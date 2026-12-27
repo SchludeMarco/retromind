@@ -138,7 +138,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`components/CeilingTv.tsx`](components/CeilingTv.tsx), gerendert mit
   [`scripts/stube-ceiling-tv.py`](scripts/stube-ceiling-tv.py)): nur mit vollen
   Effekten und nach der Einwilligung für YouTube, stumm neben der eigenen Musik,
-  ein Tipp schaltet den Ton an.
+  der kleine Lautsprecher daran schaltet den Ton an. Ein Tipp auf den Fernseher
+  öffnet das Video groß ([`components/MusicVideos.tsx`](components/MusicVideos.tsx),
+  auch ohne volle Effekte), darunter passende Videos zum Antippen: aus dem
+  Reisejahr, von derselben Band, aus den Jahren drumherum und aus dem Jahrzehnt.
   Rechts neben der Stube liegt der Hobbyraum
   ([`components/HobbyRoom.tsx`](components/HobbyRoom.tsx), gerendert mit
   [`scripts/stube-hobby.py`](scripts/stube-hobby.py) in denselben vier

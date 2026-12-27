@@ -479,6 +479,8 @@ export const StubeHub: React.FC<{
   const dark = landing.stage === 'dark' || landing.stage === 'lights';
   // While the rendered landing covers the room, the phone draws nothing under
   // it; shortly before the last light the room wakes up.
+  // The music videos are open large (CeilingTv): what moves in the room rests.
+  const [videosBig, setVideosBig] = useState(false);
   const covered = dark && !!landing.film && landing.lit < 4;
   // After a while without a touch something calls: first a phone with news, else what gives gas.
   const spun = useSpeedo().done;
@@ -779,7 +781,7 @@ export const StubeHub: React.FC<{
           ))}
           </div>
           {/* Wind from the tilted window, its strength changing at random. */}
-          {!eco && <StubeWind key={`${roomId}-${power}`} resting={full || landing.calling || landing.burning} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open || covered} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />}
+          {!eco && <StubeWind key={`${roomId}-${power}`} resting={full || landing.calling || landing.burning} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open || covered || videosBig} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />}
           {/* Wallpaper, curtains and armchairs in the colours of the time,
               paler by lamplight and at night. */}
           {(Object.keys(room.tints) as (keyof StubeTints)[]).map((k) =>
@@ -792,7 +794,7 @@ export const StubeHub: React.FC<{
           <WallThings key={roomId} roomId={roomId} year={stubeTime?.year ?? 1985} weight={weight} pct={pct} deep={deepAt(1)} tint={tints.wall} tinted={0.85 - weight('evening') * 0.25 - weight('night') * 0.45} />
           {full && <div className="rm-land-dark" style={{ opacity: dark ? [0.93, 0.82, 0.7, 0.58, 0.42, 0][landing.lit] : 0 }} aria-hidden="true" />}
           {/* Fairy lights, neon, running screens, the radio, party lights. */}
-          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered || eco} sign={!!wallOf(roomId, stubeTime?.year ?? 1985).sign} />
+          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered || eco || videosBig} sign={!!wallOf(roomId, stubeTime?.year ?? 1985).sign} />
           <div ref={lampRef} className="rm-stube-lamp rm-deep" style={{ ...pct(...LAMP_BOX), ...deepAt(LAMP_NEAR) }} aria-hidden="true">
             <div className={`rm-stube-lamp-swing${swing ? ` is-swing-${swing % 2 ? 'a' : 'b'}` : ''}`}>
               {shotsShown.map((s) => (
@@ -826,7 +828,7 @@ export const StubeHub: React.FC<{
           {/* Music videos all day long; it comes down once the landing is over. */}
           {!dark && (
             <CeilingTv key={`${roomId}-tv`} roomRef={roomRef} hitsRef={hitsRef} year={stubeTime?.year ?? 1985} wide={!!room.wide} flat={!!room.flat}
-              weight={weight} pct={pct} deep={deepAt(CEILING_TV_NEAR)} paused={!!open || full} />
+              weight={weight} pct={pct} deep={deepAt(CEILING_TV_NEAR)} paused={!!open || full} onBig={setVideosBig} />
           )}
           {/* The landing: every light that strikes flashes over the room. */}
           {landing.stage === 'lights' && landing.lit > 0 && (

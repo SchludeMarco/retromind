@@ -18,4 +18,11 @@
 }
 @keyframes rm-ctv-snow { from { background-position: 0 0, 0 0; } to { background-position: 37px 53px, -41px 29px; } }
 .rm-stube-thing.is-ceiling-tv .rm-stube-label { top: auto; bottom: 17%; transform: translate(-50%, 0); }
+/* Its sound, beside the label. */
+.rm-stube-hits > .rm-ctv-side { position: absolute; pointer-events: none; }
+.rm-ctv-sound {
+  position: absolute; right: 13%; top: 36%; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; pointer-events: auto;
+  background: rgba(30, 20, 14, 0.78); font-size: 18px; line-height: 1; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); -webkit-tap-highlight-color: transparent;
+}
+.rm-ctv-sound:focus-visible { outline: 3px solid #ffd36b; }
 @media (prefers-reduced-motion: reduce) { .rm-ctv-drop, .rm-ctv-snow { animation: none; } }
