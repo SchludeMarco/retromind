@@ -8,6 +8,12 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Feedback ganz unten in den Einstellungen** (2026-12-27, PR #542):
+  Ganz unten in den Einstellungen leuchtet jetzt der Knopf „Feedback geben“.
+  Dort sammeln wir deine Wünsche, Ideen, Lob und Tadel. Aus „Vorschlag“ ist
+  „Idee“ geworden, auch in der Gaming-Edition. Und öffnest du das Feedback vom
+  Willkommensbildschirm aus, liegt das Fenster jetzt vorne statt dahinter.
+
 - **Was interessiert dich gerade am meisten?** (2026-12-25, PR #535):
   Bei jedem Start fragt RetroMind gleich nach der Ankunft, worauf du Lust hast:
   Gaming, Musik, Film & TV, Autos, Sport, Essen, Spielzeug, Mode, Technik,
