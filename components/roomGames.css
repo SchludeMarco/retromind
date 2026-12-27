@@ -12,6 +12,8 @@
 .rm-rg button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .rm-rg-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 16px; font-size: 17px; font-weight: 800; }
 .rm-rg-top button { width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.14); color: #fff; font-size: 18px; }
+.rm-rg-music { width: min(100%, 460px); margin: 0 auto; padding: 2px 12px 4px; box-sizing: border-box; }
+.rm-rg-music .rm-music-mini { height: 2.75rem; }
 .rm-rg-play { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 6px 8px; touch-action: none; }
 .rm-rg-hud { flex: none; display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; font-size: 16px; font-weight: 800; }
 .rm-rg-dmd { padding: 5px 14px 3px; border-radius: 10px; background: #160500; box-shadow: inset 0 0 0 2px #40200c; color: #ff8a1f; font: 700 27px/1.15 'Space Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-shadow: 0 0 10px rgb(255 120 20 / 0.8); }

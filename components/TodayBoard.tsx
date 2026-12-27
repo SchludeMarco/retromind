@@ -1,6 +1,7 @@
 import { DrawnCheck } from './fx/DrawnCheck';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { MusicBar, musicPanelOpen } from './MusicBar';
 import { CapturedMemory } from '../types';
 import { tr } from '../lib/i18n';
 import { dailyMemoryId, dayKey } from '../lib/dailyQuestion';
@@ -180,7 +181,7 @@ export const TodaySheet: React.FC<{ label: string; onClose: () => void; onSkip?:
     const before = document.activeElement as HTMLElement | null;
     ref.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeRef.current();
+      if (e.key === 'Escape' && !musicPanelOpen()) closeRef.current();
     };
     document.addEventListener('keydown', onKey);
     const pop = window.setTimeout(playPop, 60);
@@ -222,6 +223,7 @@ export const TodaySheet: React.FC<{ label: string; onClose: () => void; onSkip?:
           </button>
         </div>
         <div className="rm-sheet-body">{children}</div>
+        <MusicBar />
       </div>
     </div>,
     document.body,

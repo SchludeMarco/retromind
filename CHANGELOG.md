@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Auch beim Spielen siehst du, was läuft** (2026-12-27, PR #540):
+  Beim Flipper, Kicker und Dart im Hobbyraum steht der laufende Song jetzt oben
+  über dem Spiel, mit Zurück, Pause, Weiter und dem grünen Herz für Spotify.
+  Tippst du auf den Titel, geht der Player auf, und das Spiel wartet so lange.
+  Auch der Aushang und die Karten in der Gegenwart, etwa das Jahresrätsel,
+  zeigen unten den Song.
+
 - **Die Musik bleibt da, auch am Telefon** (2026-12-27, PR #539):
   Öffnest du in der Stube einen Bereich wie Telefon, Radio, Fotoalbum oder
   Gegenwart, siehst du unten jetzt weiter, welcher Song läuft. Zurück, Pause und

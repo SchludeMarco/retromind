@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Auch beim Spielen siehst du, was läuft': {
+    title: 'See what is playing during a game too',
+    text: 'With pinball, table football and darts in the hobby room, the song now shows at the top above the game, with back, pause, next and the green heart for Spotify. Tap the title to open the player, and the game waits for you. The notice and the cards of the present, such as the year riddle, show the song at the bottom too.',
+  },
   'Die Musik bleibt da, auch am Telefon': {
     title: 'The music stays with you, on the phone too',
     text: 'Open an area of your room, such as the phone, the radio, the photo album or the present, and you still see which song is playing at the bottom. Back, pause and next are there too, and the green heart puts the song into your Spotify Liked Songs. Tap the title to add it to one of your playlists. Long texts also no longer spill over the edge of their card, for example at “Chat with the other guests”, and the player keeps everything inside its window without a Spotify sign-in too.',

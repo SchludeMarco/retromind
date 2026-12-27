@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { isPowerMode } from '../../lib/powerMode';
+import { musicPanelOpen } from '../MusicBar';
 
 // What the three games share: a canvas in its own units that fits its place on
 // the screen, a clock that rests in the background, sparks and flying words.
@@ -93,7 +94,7 @@ export function useTable(W: number, H: number, frame: (dt: number, ctx: CanvasRe
       raf = requestAnimationFrame(loop);
       const dt = Math.max(0, Math.min(0.034, (now - last) / 1000));
       last = now;
-      if (document.hidden) return;
+      if (document.hidden || musicPanelOpen()) return;
       const f = fx.current;
       f.step(dt);
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
