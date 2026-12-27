@@ -90,7 +90,7 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
 .rm-land-text small { font: 700 14px/1.35 'Plus Jakarta Sans', system-ui, sans-serif; color: #ffdca8; font-variant-numeric: tabular-nums; }
 
 /* The further it is turned up, the more the room shakes; then it drops. */
-.rm-stube-room.is-calling > .rm-stube-pan > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-shake 0.11s linear infinite; }
+.rm-stube-room.is-calling > .rm-stube-pan > .rm-stube-main > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-shake 0.11s linear infinite; }
 /* --u: a hundredth of a room of normal width. In the wide rooms 1cqi is twice
    that, which threw them so far that the bare edge showed. */
 .rm-stube-pan { --u: calc(var(--rm-room-h) / 150); }
@@ -102,7 +102,7 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
   50% { translate: calc(var(--rm-crank, 0) * calc(var(--u) * -1.5)) calc(var(--rm-crank, 0) * calc(var(--u) * 1.3)); }
   75% { translate: calc(var(--rm-crank, 0) * calc(var(--u) * 1)) calc(var(--rm-crank, 0) * calc(var(--u) * 1.4)); }
 }
-.rm-stube-room.is-drop > .rm-stube-pan > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-thump 0.48s cubic-bezier(0.1, 0.7, 0.3, 1) 4, rm-land-thrust 3s ease-out both; }
+.rm-stube-room.is-drop > .rm-stube-pan > .rm-stube-main > :is(.rm-stube-scene, .rm-stube-hits) { animation: rm-land-thump 0.48s cubic-bezier(0.1, 0.7, 0.3, 1) 4, rm-land-thrust 3s ease-out both; }
 @keyframes rm-land-thump { 0% { scale: 1.02; } 100% { scale: 1; } }
 /* Thrown back by the thrust, trembling, then slowly at rest. */
 @keyframes rm-land-thrust {
@@ -115,7 +115,7 @@ html.rm-nos :is(.rm-stube-more, .rm-stube-badge, .rm-stube-label), .rm-stube-roo
 
 @media (prefers-reduced-motion: reduce) {
   .rm-land-call,
-  .rm-stube-room > .rm-stube-pan > *, .rm-land-flash, .rm-land-drop, .rm-burner-stage, html.rm-landed :is(.rm-album-head, .rm-album-tabs) { animation: none !important; }
+  .rm-stube-room > .rm-stube-pan > .rm-stube-main > *, .rm-land-flash, .rm-land-drop, .rm-burner-stage, html.rm-landed :is(.rm-album-head, .rm-album-tabs) { animation: none !important; }
 }
 
 /* The rendered films (lib/films.ts). */

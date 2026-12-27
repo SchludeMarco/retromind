@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Der Hobbyraum: Flipper, Kicker, Dart und ein Tresen': {
+    title: 'The hobby room: pinball, table football, darts and a counter',
+    text: 'Your room now has a second one next to it. Just swipe on to the right, or tap “Hobby room” under the room. A pinball machine and a football table stand there, and a dartboard hangs on the wall. You can play all of them: pinball with an extra ball, table football against the computer or two on one phone, darts from 301 to zero. Records go on a table with your friends. At the counter the coffee machine makes a coffee when you tap it. On the note on the wall you page through the brands, games, toys, snacks, tech and TV of back then and tick what you had. The light changes as in the living room; in the evening the lamps and the neon sign shine.',
+  },
   'Musikvideos rund um die Uhr: der Fernseher unter der Decke': {
     title: 'Music videos around the clock: the TV under the ceiling',
     text: 'A TV now hangs from the ceiling of your room, playing music videos from the year you travelled to and the years around it, one after another, without end. In the rooms up to the 90s it is a tube TV, from 2000 on a flat screen. It runs without sound so your music keeps playing. Tap it to turn the sound on, and the music pauses meanwhile. It only runs with the effects on “⚡ Full”. Otherwise it hangs there switched off, and a tap offers you the switch.',

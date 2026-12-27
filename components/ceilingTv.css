@@ -17,5 +17,5 @@
   animation: rm-ctv-snow 0.4s steps(4) infinite;
 }
 @keyframes rm-ctv-snow { from { background-position: 0 0, 0 0; } to { background-position: 37px 53px, -41px 29px; } }
-.rm-stube-thing.is-ceiling-tv .rm-stube-label { top: auto; bottom: 3%; transform: translate(-50%, 0); }
+.rm-stube-thing.is-ceiling-tv .rm-stube-label { top: auto; bottom: 17%; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .rm-ctv-drop, .rm-ctv-snow { animation: none; } }

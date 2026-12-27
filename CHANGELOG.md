@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der Hobbyraum: Flipper, Kicker, Dart und ein Tresen** (2026-12-27, PR #538):
+  Deine Stube hat jetzt einen zweiten Raum. Wisch einfach nach rechts weiter
+  oder tippe unter dem Zimmer auf „Hobbyraum“. Dort stehen ein Flipper und ein
+  Tischkicker, und an der Wand hängt eine Dartscheibe. Alles kannst du selbst
+  spielen: Flipper mit Extrakugel, Kicker gegen den Computer oder zu zweit an
+  einem Handy, Dart von 301 auf null. Rekorde landen in einer Bestenliste mit
+  deinen Freunden. Am Tresen kocht die Kaffeemaschine auf Tipp einen Kaffee.
+  Am Zettel an der Wand blätterst du durch Marken, Games, Spielzeug, Naschen,
+  Technik und Fernsehen von damals und hakst ab, was du hattest. Das Licht wechselt wie in der Stube, abends leuchten die Lampen und das Neon.
+
 - **Musikvideos rund um die Uhr: der Fernseher unter der Decke** (2026-12-27, PR #538):
   Von der Decke deines Zimmers hängt jetzt ein Fernseher, in dem Musikvideos aus
   deinem Reisejahr und den Jahren drumherum laufen, eins nach dem anderen, ohne

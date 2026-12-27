@@ -138,6 +138,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/stube-ceiling-tv.py`](scripts/stube-ceiling-tv.py)): nur mit vollen
   Effekten und nach der Einwilligung für YouTube, stumm neben der eigenen Musik,
   ein Tipp schaltet den Ton an.
+  Rechts neben der Stube liegt der Hobbyraum
+  ([`components/HobbyRoom.tsx`](components/HobbyRoom.tsx), gerendert mit
+  [`scripts/stube-hobby.py`](scripts/stube-hobby.py) in denselben vier
+  Lichtstimmungen): Flipper, Tischkicker (gegen den Computer oder zu zweit an
+  einem Handy) und Dart (301) zum Selberspielen
+  ([`components/roomgames/`](components/roomgames/)), mit Bestenliste, dazu ein
+  Tresen mit Kaffeemaschine und ein Aushang mit Marken (samt freien Fotos von
+  Wikimedia Commons), Games, Spielzeug, Naschen, Technik und Fernsehen von
+  damals zum Abhaken ([`lib/oldBrands.ts`](lib/oldBrands.ts)).
   Beim Antippen schwingt die Lampe wie ein echtes Pendel an der Decke aus
   (sie ist aus den Fotos ausgeschnitten, [`public/stube/lampe/`](public/stube/lampe/),
   die Fotos darunter sind ohne Lampe).

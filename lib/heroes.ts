@@ -321,7 +321,7 @@ function formatDate(iso: string, precision: number): string {
 const FREE_LICENSE = /^(cc0|cc[ -]by(-sa)?\b|public domain|pd\b|pd-)/i;
 
 /** A Commons file, only when its license is free; with author and license. */
-async function portrait(file: string): Promise<Portrait | null> {
+export async function portrait(file: string): Promise<Portrait | null> {
   const q = new URLSearchParams({
     action: 'query',
     titles: `File:${file}`,
