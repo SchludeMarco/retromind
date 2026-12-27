@@ -28,6 +28,7 @@ import { gas } from '../lib/speedo';
 import type { JumpProps } from '../components/YearPicker';
 import { openTimetravel, timetravelLinkProps, timetravelOpened, type TimetravelArea } from '../lib/timetravelLink';
 import type { Sparte } from './ExplorationPhase';
+import { ChallengeBoard } from '../components/ChallengeBoard';
 import { TopicTeaser } from '../components/TopicTeaser';
 import { openMusicDock } from '../components/MusicDock';
 import { FavoriteSongsList } from '../components/FavoriteSongs';
@@ -557,6 +558,7 @@ const WarmIntro: React.FC<IntroProps & { album?: boolean }> = (props) => {
     return (
       <div className="max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
         <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} music={!!props.musicPlaying} jump={props.jump} onSparte={props.onOpenSparte} onSave={onSaveMemory} />
+        <ChallengeBoard />
         <TopicTeaser />
         <GameYouthTeaser birthYear={birthYear} onOpen={() => openStubeArea('games')} />
         {/* Straight into the think lab of Back to the Future (Marco, 2026-12-25). */}

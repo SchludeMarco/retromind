@@ -219,6 +219,23 @@ export function playPop() {
   if (c) buildPop(c, c.destination);
 }
 
+/** A plain short tone, for the challenges (components/ChallengePlay.tsx): a key of the phone, a buzzer, a horn. */
+export function playTone(freq: number, seconds = 0.12, type: OscillatorType = 'triangle', gain = 0.09) {
+  const c = audio();
+  if (!c) return;
+  const t = c.currentTime;
+  const o = c.createOscillator();
+  o.type = type;
+  o.frequency.value = freq;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + seconds);
+  o.connect(g).connect(c.destination);
+  o.start(t);
+  o.stop(t + seconds + 0.02);
+}
+
 export type UiSound = 'click' | 'transition' | 'success' | 'pop';
 
 /** One entry point for the app's UI sounds (hooks/useAudioPlayer). */

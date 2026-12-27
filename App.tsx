@@ -28,6 +28,7 @@ import { GuestChat } from './components/GuestChat';
 import { useChatOpenRequest, useChatUnread } from './lib/chat';
 import { MusicMini } from './components/MusicMini';
 import { openMusicDock } from './components/MusicDock';
+import { ChallengeHost } from './components/ChallengeSpot';
 import { YearWelcome } from './components/YearWelcome';
 import { ArrivalShow } from './components/ArrivalShow';
 import { YouthGreeting } from './components/YouthGreeting';
@@ -1343,6 +1344,8 @@ const App: React.FC = () => {
           )}
           {!albumHome && <YearWelcome year={travelYear} date={destinationDate} travel={travel} onPlayingChange={handleYearVideo} />}
           {musicDock}
+          {/* The challenges from anywhere in the app (lib/challenges.ts). */}
+          <ChallengeHost />
           {!albumHome && <BackToTop warm={warm} hidden={isChatOpen} onClick={() => playSFX('click')} />}
           {/* What's playing, between "Nach oben" and the "?" help (Marco, 2026-10-18). */}
           {!showSplash && musicMini && !isChatOpen && (!musicAboveTabs || spotify.isPlaying || !!spotify.songTitle) && (

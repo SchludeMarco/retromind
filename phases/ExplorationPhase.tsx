@@ -7,6 +7,7 @@ import { tr } from '../lib/i18n';
 import type { SpotifyHit } from '../lib/spotifyApi';
 import { useChristmas } from '../lib/season';
 import { showAdvent } from '../lib/advent';
+import { ChallengeSpot } from '../components/ChallengeSpot';
 import { PhaseNav, StopHeader } from '../components/PhaseNav';
 import { lazyLoad } from '../lib/lazyLoad';
 
@@ -385,6 +386,7 @@ export const ExplorationPhase: React.FC<{
   return (
   <div id="rm-sparte" className="py-10 animate-fadeIn space-y-12 scroll-mt-16">
     <AiNotice aiOff={aiOff} />
+    <ChallengeSpot at={sparte === 'glossary' ? 'shelf' : sparte === 'heroes' ? 'calendar' : sparte === 'cookbook' || sparte === 'lab' ? 'album' : sparte ? 'tv' : undefined} />
     {sparte === null && overview}
     {sparte === 'lab' && (
       <div className="space-y-5">

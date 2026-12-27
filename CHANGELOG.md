@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Challenges in der ganzen App** (2026-12-27, PR #537):
+  Acht kurze Challenges stecken jetzt in den Dingen im Zimmer: Bandsalat am
+  Radio, auswendig wählen am Telefon, genau bei 88 MPH loslassen am Fenster,
+  den Zug am Bahnsteig stoppen und mehr. Drei davon sind jeden Tag die
+  Challenges des Tages, für alle dieselben. Im Zimmer hängt dort eine leuchtende
+  Münze, und unter dem Zimmer stehen sie auf einer eigenen Karte. Du sammelst bis
+  zu neun Sterne am Tag, steigst im Rang auf und siehst, wer diese Woche vorn
+  liegt. Jede Challenge hat dazu eine Bestenliste. Mit „Freund herausfordern“
+  schickst du dein Ergebnis als Link, und der andere muss es schlagen.
+
 - **Jede Frage: auswählen, selbst schreiben oder überspringen** (2026-12-25, PR #536):
   Fällt dir zu einer Frage nichts ein, tippst du auf „Frage überspringen“. Passt
   keine der Antworten, schreibst du deine eigene. Das gilt für alle Fragen über

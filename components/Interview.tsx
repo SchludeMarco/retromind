@@ -19,6 +19,7 @@ import { Departure, HOP_MS, StationClock, StationSign, TRAVEL_MS, TrainWindow } 
 import { StationStamp } from './train/StationStamp';
 import { WEATHER_LABEL, WeatherEvent, rollWeather } from '../lib/trainWeather';
 import { playArrival, playBoarding, playDeparture, playTravel, setTrainRunning, setTrainSoundActive, setTrainWeatherSound } from '../lib/trainSounds';
+import { ChallengeSpot } from './ChallengeSpot';
 import { NextEvent } from './NextEvent';
 import { everPlayed, streak, useRiddleDone } from '../lib/yearRiddle';
 import { useTodaySkipped } from '../lib/todaySkip';
@@ -904,6 +905,7 @@ const Timetable: React.FC<{ ctx: Ctx; current: number; onOpen: (id: string) => v
     <section className="rmt-card">
       <p className="rmt-kicker-red">{tr('Your journey through life', 'Deine Reise durchs Leben')}</p>
       <h2 className="rmt-q" tabIndex={-1}>{tr('Timetable', 'Fahrplan')}</h2>
+      <ChallengeSpot at="train" />
       <ol className="rmt-plan">
         {STATIONS.map((s) => {
           const ch = s.chapter;
