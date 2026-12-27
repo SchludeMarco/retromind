@@ -27,6 +27,7 @@ import { HelpBot } from './components/HelpBot';
 import { GuestChat } from './components/GuestChat';
 import { useChatOpenRequest, useChatUnread } from './lib/chat';
 import { MusicMini } from './components/MusicMini';
+import { MusicBarContext } from './components/MusicBar';
 import { openMusicDock } from './components/MusicDock';
 import { YearWelcome } from './components/YearWelcome';
 import { ArrivalShow } from './components/ArrivalShow';
@@ -1380,6 +1381,7 @@ const App: React.FC = () => {
 
           {albumHome && albumTab === 'timetravel' && <AlbumTimetravel />}
           {phase === 'intro' && !(albumHome && (albumTab === 'arcade' || albumTab === 'timetravel')) && (
+            <MusicBarContext.Provider value={musicMini?.('float')}>
             <IntroPhase
               yearCard={<YearWelcome year={travelYear} date={destinationDate} travel={travel} onPlayingChange={handleYearVideo} />}
               travelYear={travelYear}
@@ -1417,7 +1419,6 @@ const App: React.FC = () => {
               onGuestChat={verified ? () => { playSFX('click'); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
               chatUnread={chatUnread}
               musicPlaying={spotify.isPlaying}
-              musicBar={musicMini?.('float')}
               travel={{
                 value: destinationDate,
                 chosen: isTravelDate(travelDate),
@@ -1431,6 +1432,7 @@ const App: React.FC = () => {
                   : tr('Back to 30 Dec 1989', 'Zurück zum 30.12.1989'),
               }}
             />
+            </MusicBarContext.Provider>
           )}
 
           {phase === 'onboarding' && (

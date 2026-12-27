@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
+import { musicPanelOpen } from './MusicBar';
 import { playPop } from '../lib/uiSounds';
 import { growFromTap } from '../lib/magicFx';
 
@@ -25,7 +26,7 @@ export const Modal: React.FC<{ onClose: () => void; label: string; above?: boole
     (node?.querySelector<HTMLElement>(selector) || node)?.focus();
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') return closeRef.current();
+      if (e.key === 'Escape') return musicPanelOpen() ? undefined : closeRef.current();
       if (e.key !== 'Tab' || !node) return;
       const items = Array.from(node.querySelectorAll<HTMLElement>(selector)).filter((el) => !el.hasAttribute('disabled'));
       if (!items.length) return;

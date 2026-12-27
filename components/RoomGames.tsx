@@ -7,6 +7,7 @@ import { celebrate } from '../lib/microFx';
 import { fanfare, keepResult, kickerStreak, ROOM_GAMES, roomTable, setKickerStreak, useRoomGames, type RoomGameId, type Row } from '../lib/roomGames';
 import { playPop } from '../lib/uiSounds';
 import type { KickerMode } from './roomgames/Kicker';
+import { MusicBar, musicPanelOpen } from './MusicBar';
 import './roomGames.css';
 
 // Pinball, table football and darts of the hobby room (components/HobbyRoom.tsx),
@@ -34,7 +35,7 @@ export const GamePlay: React.FC<{ id: RoomGameId; onClose: () => void }> = ({ id
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
+      if (e.key !== 'Escape' || musicPanelOpen()) return;
       e.stopImmediatePropagation();
       closeRef.current();
     };
@@ -79,6 +80,8 @@ export const GamePlay: React.FC<{ id: RoomGameId; onClose: () => void }> = ({ id
         <span>{game.icon} {game.title}</span>
         <button type="button" onClick={onClose} aria-label={tr('Close', 'Schließen')}>✕</button>
       </div>
+      {/* At the top, away from the fingers that play. */}
+      <MusicBar className="rm-rg-music" />
       {stage === 'play' && (
         <div className="rm-rg-play" data-quiet data-no-firework>
           <Suspense fallback={<p className="rm-rg-line">…</p>}>

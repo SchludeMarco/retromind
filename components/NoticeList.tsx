@@ -5,6 +5,7 @@ import { NOTICE, OLD_BRANDS } from '../lib/oldBrands';
 import { viaProxy } from '../lib/privacy';
 import { playPop, playTap } from '../lib/uiSounds';
 import { Modal } from './Modal';
+import { MusicBar } from './MusicBar';
 
 // The notice on the wall of the hobby room (lib/oldBrands.ts): page through the
 // brands, games, toys, snacks, tech and TV of back then, and tick what one had.
@@ -97,6 +98,7 @@ export const NoticeList: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             ))}
       </ul>
       <button type="button" onClick={onClose} className="retro-button px-5 py-3 mt-5 border-2 border-retro-ink font-bold bg-retro-ink text-white">{tr('Back to the hobby room', 'Zurück in den Hobbyraum')}</button>
+      <MusicBar />
     </Modal>
   );
 };
