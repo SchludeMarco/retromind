@@ -39,6 +39,9 @@ interface SpotifyRemotePlugin {
   skipNext(): Promise<void>;
   skipPrevious(): Promise<void>;
   disconnect(): Promise<void>;
+  /** Android turns Spotify down while RetroMind asks for it (APKs since 2026-12-28; older ones reject). */
+  duck(): Promise<void>;
+  unduck(): Promise<void>;
   addListener(event: 'playerState', cb: (state: RemoteState) => void): Promise<PluginListenerHandle>;
   addListener(event: 'disconnected', cb: (e: { reason: string }) => void): Promise<PluginListenerHandle>;
 }
@@ -65,6 +68,8 @@ const within = (p: Promise<void>, ms: number): Promise<void> =>
     p.then(resolve, reject).finally(() => clearTimeout(t));
   });
 let watching = false;
+// Android glides down within about a second; a moment quiet, then the pause.
+const FADE_MS = 1900;
 
 // Waking Spotify in the background can make it carry on with whatever it
 // played last, straight away (Marco, 2026-12-20: "die Mukke läuft sofort
@@ -268,7 +273,24 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
   };
   const ticker = window.setInterval(tick, 1000);
 
+  // Going quiet before a pause; anything else that is ordered ends it.
+  let fade: number | null = null;
+  let fades = 0;
+  let ducked = false;
+  const letGo = () => {
+    if (!ducked) return;
+    ducked = false;
+    SpotifyRemote.unduck().catch(() => undefined);
+  };
+  const endFade = () => {
+    fades++;
+    if (fade !== null) window.clearTimeout(fade);
+    fade = null;
+    letGo();
+  };
+
   const startUri = async () => {
+    endFade();
     pending = false;
     ownMusic = true;
     want = true;
@@ -293,6 +315,7 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
   };
 
   const resume = () => {
+    endFade();
     // Something else ran on this Spotify meanwhile (the gaming hall's music):
     // resuming would bring back that song instead of ours.
     if (pending || !arrived || foreign(last?.state.track)) {
@@ -307,12 +330,35 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
     });
   };
   const pause = () => {
+    endFade();
     want = false;
     pausedAt = Date.now();
     stops = 0;
     // Nothing of ours was ever sent, and nothing plays.
     if (pending && (!last || last.state.isPaused)) return;
     stop();
+  };
+  const fadeOut = () => {
+    endFade();
+    const n = fades;
+    SpotifyRemote.duck().then(
+      () => {
+        if (n !== fades || destroyed) return void SpotifyRemote.unduck().catch(() => undefined);
+        ducked = true;
+        fade = window.setTimeout(() => {
+          // Stays turned down until the pause has arrived, or it would swell up once more.
+          ducked = false;
+          pause();
+          window.setTimeout(() => {
+            if (!ducked) SpotifyRemote.unduck().catch(() => undefined);
+          }, 700);
+        }, FADE_MS);
+      },
+      // An older APK: it stops at once, as before.
+      () => {
+        if (n === fades && !destroyed) pause();
+      }
+    );
   };
   // Leaving the page: Spotify would otherwise keep playing on its own.
   window.addEventListener('pagehide', pause);
@@ -321,7 +367,9 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
     play: resume,
     resume,
     pause,
+    fadeOut,
     loadUri: (next: string) => {
+      endFade();
       uri = next;
       pending = true;
       arrived = false;

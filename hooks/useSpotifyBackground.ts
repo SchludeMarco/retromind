@@ -430,6 +430,8 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
             stopTimer = null;
             if (isMusicHeld()) controller.pause();
           }, HOLD_FADE_MS + 100);
+        } else if (controller.fadeOut) {
+          controller.fadeOut();
         } else {
           controller.pause();
         }

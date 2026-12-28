@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Sanfter Übergang und besserer Mix im S’Kneiple** (2026-12-28, PR #PRNR):
+  Schon wenn die Kneipentür aufgeht, wird deine eigene Musik leiser und geht
+  aus, während der Walzer erst gedämpft herausklingt und drinnen voll da ist.
+  In der Android-App braucht das sanfte Leiserwerden einmal die neue
+  RetroMind.apk; mit der alten stoppt deine Musik wie bisher auf einen Schlag.
+  Die Kneipengeräusche und das Anstoßen sind jetzt deutlich zu hören, der
+  Walzer lässt ihnen mehr Platz.
 - **Echte Kneipengeräusche im S’Kneiple** (2026-12-28, PR #551):
   Im Hintergrund hörst du jetzt eine echte Bar mit Stimmen und Geklapper,
   durch die Tür schon gedämpft. Alle paar Sekunden stößt irgendwo jemand an,

@@ -23,7 +23,7 @@ import { CeilingTv } from './CeilingTv';
 import { HOBBY_THINGS, HOBBY_W, HobbyRoom } from './HobbyRoom';
 import { DOOR_AT, DOOR_W, PubDoor, type DoorState } from './PubDoor';
 import './pubDoor.css';
-import { openSound, setNearPub } from '../lib/pubSound';
+import { openSound, setNearPub, setPubOpening } from '../lib/pubSound';
 import { useTopic, type Place } from '../lib/topics';
 import type { Sparte } from '../phases/ExplorationPhase';
 import type { CapturedMemory } from '../types';
@@ -511,6 +511,7 @@ export const StubeHub: React.FC<{
   const goIn = () => {
     if (inPub || door !== 'shut') return;
     openSound();
+    setPubOpening(true);
     lookAt(doorX, 350);
     setDoor('opening');
     walk([[1450, () => setVeil(true)], [1950, () => { setInPub(true); setDoor('shut'); }], [2100, () => setVeil(false)]]);
@@ -530,6 +531,7 @@ export const StubeHub: React.FC<{
   // Another room, or the landing: one stands in the Stube again.
   useEffect(() => {
     walks.current.forEach((t) => window.clearTimeout(t));
+    setPubOpening(false);
     wasIn.current = false;
     setInPub(false);
     setDoor('shut');
@@ -539,7 +541,7 @@ export const StubeHub: React.FC<{
   // In front of the door one hears them; drifting past by itself does not count.
   const listen = () => setNearPub(pubAwake && !inPub && !lookRef.current.drift && 1 - view.right > doorX);
   useEffect(listen, [view, doorX, pubAwake, inPub]);
-  useEffect(() => () => setNearPub(false), []);
+  useEffect(() => () => { setNearPub(false); setPubOpening(false); }, []);
   const deepAt = (near: number) => deepVar(near, W);
 
   // The landing (lib/landing.ts): the room fills the screen from where it sits

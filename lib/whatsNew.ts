@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Sanfter Übergang und besserer Mix im S’Kneiple': {
+    title: 'Smooth change and a better mix in the S’Kneiple pub',
+    text: 'As soon as the pub door opens, your own music gets quieter and stops, while the waltz first comes out muffled and is fully there once you are inside. In the Android app, the gentle fade needs the new RetroMind.apk once; with the old one your music stops all at once as before. The sounds of the pub and the clinking glasses can now be heard clearly, and the waltz leaves them more room.',
+  },
   'Echte Kneipengeräusche im S’Kneiple': {
     title: 'Real bar sounds in the S’Kneiple pub',
     text: 'In the background you now hear a real bar with voices and clatter, already muffled through the door. Every few seconds somebody clinks glasses somewhere, sometimes with a “Cheers!”, and when your beer is ready, yours clinks too. Who made the recordings is written at the bottom of the notice.',

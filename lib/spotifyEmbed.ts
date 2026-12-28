@@ -26,6 +26,8 @@ export interface SpotifyEmbedController {
    * there over `rampMs` (the gaming hall: quiet outside the door, loud inside).
    */
   setLevel?: (factor: number, rampMs: number) => void;
+  /** Only the Android app (lib/spotifyRemote): glides down, then pauses. resume() brings it back. */
+  fadeOut?: () => void;
   /** Skip within an album, artist or playlist. */
   nextTrack?: () => void;
   previousTrack?: () => void;

@@ -24,23 +24,41 @@ const TRACKS = {
   // It follows the music slider, but gently: Spotify's own app and its embedded
   // player don't follow it at all, so with the slider low the waltz used to
   // drown while the own music was paused for it. Only at zero it is silent.
-  waltz: { url: '/audio/kneipe-walzer.mp3', seconds: 41.86045351473923, gain: () => 0.85 * Math.sqrt(getMusicVolume()) },
-  guests: { url: '/audio/kneipe-gemurmel.mp3', seconds: 24, gain: () => 0.05 },
+  waltz: { url: '/audio/kneipe-walzer.mp3', seconds: 41.86045351473923, gain: () => 0.72 * Math.sqrt(getMusicVolume()) },
+  guests: { url: '/audio/kneipe-gemurmel.mp3', seconds: 24, gain: () => 0.08 },
   // A real bar, from a recording Marco picked (scripts/kneipe-bar.py).
-  bar: { url: '/audio/kneipe-bar.mp3', seconds: 32, gain: () => 0.38 },
+  bar: { url: '/audio/kneipe-bar.mp3', seconds: 32, gain: () => 0.65 },
 };
 type TrackId = keyof typeof TRACKS;
 
 const listeners = new Set<() => void>();
 let on = true;
 let inside = false;
+/** The door swings open: the waltz comes out, and one's own music fades. */
+let opening = false;
 /** One stands in front of its door: the guests are heard through the wood. */
 let near = false;
 
 const running = new Map<TrackId, { src: AudioBufferSourceNode; gain: GainNode; wall: BiquadFilterNode; stop?: number }>();
 const starting = new Set<TrackId>();
 
-const level = (id: TrackId) => ((!inside && !(near && id !== 'waltz')) || isMuted() || (id === 'waltz' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1));
+const level = (id: TrackId) => ((!inside && !opening && !(near && id !== 'waltz')) || isMuted() || (id === 'waltz' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1) * (inside ? 1 : 0.6));
+/** Through the shut door only what is deep, through the open one much more. */
+const wallAt = () => (inside ? 18000 : opening ? 1400 : 320);
+
+// Everything together stays below the limit, however many sounds meet.
+let bus: DynamicsCompressorNode | null = null;
+function output(c: AudioContext): AudioNode {
+  if (bus?.context === c) return bus;
+  bus = c.createDynamicsCompressor();
+  bus.threshold.value = -9;
+  bus.knee.value = 6;
+  bus.ratio.value = 12;
+  bus.attack.value = 0.004;
+  bus.release.value = 0.2;
+  bus.connect(c.destination);
+  return bus;
+}
 
 let waking = false;
 /** Phones only play sound after a tap, and take it away again in the background. */
@@ -53,7 +71,7 @@ function wake(c: AudioContext) {
     'pointerup',
     () => {
       waking = false;
-      if (inside || near) wake(c);
+      if (inside || near || opening) wake(c);
     },
     { once: true, capture: true }
   );
@@ -76,13 +94,13 @@ export async function clink(own = false) {
   const src = c.createBufferSource();
   src.buffer = buffer;
   const gain = c.createGain();
-  gain.gain.value = (own ? 0.5 : 0.14 + Math.random() * 0.14) * (isMusicDucked() ? 0.3 : 1);
+  gain.gain.value = (own ? 0.75 : 0.3 + Math.random() * 0.25) * (isMusicDucked() ? 0.3 : 1);
   if (c.createStereoPanner && !own) {
     const side = c.createStereoPanner();
     side.pan.value = Math.random() * 1.5 - 0.75;
     src.connect(side).connect(gain);
   } else src.connect(gain);
-  gain.connect(c.destination);
+  gain.connect(output(c));
   src.onended = () => gain.disconnect();
   src.start(0, i * CLINKS.slot, CLINKS.slot - 0.02);
 }
@@ -99,8 +117,9 @@ function update() {
   const c = running.get('waltz')?.gain.context as AudioContext | undefined;
   // One's own music only makes way once the waltz really plays: never silence.
   // With sound off (or in the background) it stays as it was.
-  if (!inside || !on || !isMuted()) holdMusicFor('pub', inside && on && getMusicVolume() > 0 && c?.state === 'running');
-  if (c && inside && !isMuted()) wake(c);
+  const here = inside || opening;
+  if (!here || !on || !isMuted()) holdMusicFor('pub', here && on && getMusicVolume() > 0 && c?.state === 'running');
+  if (c && here && !isMuted()) wake(c);
   (Object.keys(TRACKS) as TrackId[]).forEach((id) => {
     const to = level(id);
     const r = running.get(id);
@@ -110,7 +129,7 @@ function update() {
     }
     const t = r.gain.context.currentTime;
     r.wall.frequency.cancelScheduledValues(t);
-    r.wall.frequency.setTargetAtTime(inside ? 18000 : 320, t, 0.25);
+    r.wall.frequency.setTargetAtTime(wallAt(), t, 0.3);
     r.gain.gain.cancelScheduledValues(t);
     r.gain.gain.setTargetAtTime(to, t, to ? 0.7 : 0.35);
     window.clearTimeout(r.stop);
@@ -147,8 +166,8 @@ async function start(id: TrackId) {
     gain.gain.value = 0;
     const wall = c.createBiquadFilter();
     wall.type = 'lowpass';
-    wall.frequency.value = inside ? 18000 : 320;
-    src.connect(wall).connect(gain).connect(c.destination);
+    wall.frequency.value = wallAt();
+    src.connect(wall).connect(gain).connect(output(c));
     src.start(0, LEAD);
     running.set(id, { src, gain, wall });
     update();
@@ -159,13 +178,25 @@ async function start(id: TrackId) {
 export function setInPub(next: boolean) {
   if (next === inside) return;
   inside = next;
+  opening = false;
   if (inside) clinkLater(4000 + Math.random() * 4000);
   else window.clearTimeout(nextClink);
-  // Whoever comes in hears the music box, whatever it was switched to last time.
-  if (inside && !on) {
-    on = true;
-    listeners.forEach((fn) => fn());
-  }
+  if (inside) boxOn();
+  update();
+}
+
+/** Whoever comes in hears the music box, whatever it was switched to last time. */
+function boxOn() {
+  if (on) return;
+  on = true;
+  listeners.forEach((fn) => fn());
+}
+
+/** The door opens (Marco, 2026-12-28: "Wenn man die Bar betritt, sollte die normale Musik langsam ausgehen und die Barmusik starten"), or one turned back. */
+export function setPubOpening(next: boolean) {
+  if (next === opening || inside) return;
+  opening = next;
+  if (opening) boxOn();
   update();
 }
 
