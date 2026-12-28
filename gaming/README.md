@@ -108,9 +108,9 @@ zeigen dürfen.
 
 ### In der Halle
 
-- **Lebendige Bilder** – im Katalog hängen drei Bilder mit Neonlicht: Arcade
-  1982, Nürburgring 1985 und Rucker Park 2001. Antippen, und die Szene legt mit
-  Ton los (2026-12-28, [`components/LivePicture.tsx`](../components/LivePicture.tsx)).
+- **Alte Zeitungen** – im Katalog hängen drei Titelseiten mit Neonlicht: Pong
+  1975, Game Boy 1990 und PlayStation 1995, mit echten Fotos zum Lesen
+  (2026-12-28, [`components/Newspaper.tsx`](../components/Newspaper.tsx)).
 - **Adventskalender** – vom 1. Dezember bis 6. Januar ein Tannenbaum oben
   rechts (unter dem Preis-Knopf, mit rotem Punkt und „Tür X“, solange das
   Türchen des Tages zu ist). 24 Türchen in gemischter Reihenfolge, Nr. 24

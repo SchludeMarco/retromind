@@ -7293,12 +7293,9 @@ button.pcard {
 .advent-zeitreise-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
 .advent-zeitreise-go { text-decoration: none; }
 
-/* Living pictures on the wall of the hall (components/LivePicture.tsx). */
+/* Old newspapers on the wall of the hall (components/Newspaper.tsx). */
 .hall-pictures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 780px; margin: 14px auto; }
-.hall-picture { position: relative; aspect-ratio: 330 / 230; }
-.hall-picture:nth-child(1) .rm-pic { --glow: #ff2fa0; }
-.hall-picture:nth-child(2) .rm-pic { --glow: #ffb01f; }
-.hall-picture:nth-child(3) .rm-pic { --glow: #19f0ff; }
-.hall-picture .rm-pic-hang { box-shadow: 0 0 5cqw var(--glow), 0 0 1.2cqw var(--glow); }
-.hall-picture:nth-child(1) .rm-pic { transform-origin: 0 50%; }
-.hall-picture:nth-child(3) .rm-pic { transform-origin: 100% 50%; }
+.hall-picture { position: relative; aspect-ratio: 330 / 230; --glow: #ff2fa0; }
+.hall-picture:nth-child(2) { --glow: #ffb01f; }
+.hall-picture:nth-child(3) { --glow: #19f0ff; }
+.hall-picture .rm-framed::before { box-shadow: 0 0 5cqw var(--glow), 0 0 1.2cqw var(--glow); }

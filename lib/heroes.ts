@@ -321,13 +321,13 @@ function formatDate(iso: string, precision: number): string {
 const FREE_LICENSE = /^(cc0|cc[ -]by(-sa)?\b|public domain|pd\b|pd-)/i;
 
 /** A Commons file, only when its license is free; with author and license. */
-export async function portrait(file: string): Promise<Portrait | null> {
+export async function portrait(file: string, width = 480): Promise<Portrait | null> {
   const q = new URLSearchParams({
     action: 'query',
     titles: `File:${file}`,
     prop: 'imageinfo',
     iiprop: 'url|extmetadata',
-    iiurlwidth: '480',
+    iiurlwidth: String(width),
     format: 'json',
     formatversion: '2',
     origin: '*',
@@ -337,7 +337,7 @@ export async function portrait(file: string): Promise<Portrait | null> {
   const meta = info?.extmetadata ?? {};
   const license = stripTags(meta.LicenseShortName?.value ?? '');
   const src: string = info?.thumburl || info?.url || '';
-  if (!src || !/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//.test(src)) return null;
+  if (!src || !/^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//.test(src)) return null;
   if (!FREE_LICENSE.test(license) || meta.NonFree?.value === 'true') return null;
   return {
     src,

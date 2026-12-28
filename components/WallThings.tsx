@@ -2,7 +2,7 @@ import React from 'react';
 import type { RoomShot } from '../lib/daylight';
 import type { StubeRoomId } from '../lib/stubeRoom';
 import { SHINES, wallOf } from '../lib/wallThings';
-import { LivePicture, PictureButton, useRestlessPictures } from './LivePicture';
+import { FramedPaper, PaperButton } from './Newspaper';
 import SIZES from '../lib/wallSizes.json';
 
 const sizes = SIZES as Record<string, number[]>;
@@ -23,11 +23,8 @@ export const WallThings: React.FC<{
   /** The colour of the wallpaper and how strongly it lies over the photo. */
   tint: string | null;
   tinted: number;
-  /** Something lies over the room: the pictures rest. */
-  paused: boolean;
-}> = ({ roomId, year, weight, pct, deep, tint, tinted, paused }) => {
-  const { things, pictures, bare = [] } = wallOf(roomId, year);
-  useRestlessPictures(pictures.map(([id]) => id), !paused);
+}> = ({ roomId, year, weight, pct, deep, tint, tinted }) => {
+  const { things, papers, bare = [] } = wallOf(roomId, year);
   const [bright, warm] = lightOf(weight);
   return (
     <div className="rm-wall-things" aria-hidden="true">
@@ -57,18 +54,18 @@ export const WallThings: React.FC<{
           />
         );
       })}
-      {pictures.map(([id, frame, x, y, w, h]) => (
-        <LivePicture key={id} id={id} frame={frame} w={w} h={h} className="rm-deep" style={{ ...pct(x, y, w, h), ...deep }} bright={bright} warm={warm} still={paused} />
+      {papers.map(([id, frame, x, y, w, h]) => (
+        <FramedPaper key={id} id={id} frame={frame} w={w} h={h} className="rm-deep" style={{ ...pct(x, y, w, h), ...deep }} bright={bright} warm={warm} />
       ))}
     </div>
   );
 };
 
-/** Where one taps the living pictures; they lie in the layer of the tap areas. */
-export const WallPictureButtons: React.FC<{ roomId: StubeRoomId; year: number; pct: (x: number, y: number, w: number, h: number) => React.CSSProperties; deep: React.CSSProperties; onPlay: (x: number) => void }> = ({ roomId, year, pct, deep, onPlay }) => (
+/** Where one taps the newspapers; they lie in the layer of the tap areas. */
+export const WallPaperButtons: React.FC<{ roomId: StubeRoomId; year: number; pct: (x: number, y: number, w: number, h: number) => React.CSSProperties; deep: React.CSSProperties }> = ({ roomId, year, pct, deep }) => (
   <>
-    {wallOf(roomId, year).pictures.map(([id, , x, y, w, h]) => (
-      <PictureButton key={id} id={id} className="rm-stube-thing rm-deep is-picture" style={{ ...pct(x, y, w, h), ...deep, ['--rm-area' as string]: '#ffd36b' }} onPlay={() => onPlay(x + w / 2)} />
+    {wallOf(roomId, year).papers.map(([id, , x, y, w, h]) => (
+      <PaperButton key={id} id={id} className="rm-stube-thing rm-deep is-picture" style={{ ...pct(x, y, w, h), ...deep, ['--rm-area' as string]: '#ffd36b' }} />
     ))}
   </>
 );
