@@ -159,8 +159,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   einzige Glühlampe, dichte Rauchschwaden
   ([`scripts/kneipe-rauch.py`](scripts/kneipe-rauch.py)), Aschenbecher,
   verschlissene Barhocker.
-  Am Tresen sitzen bei jedem Besuch ein bis drei andere Stammgäste, trinken,
-  rauchen und brummeln beim Antippen
+  Am Tresen sitzen bei jedem Besuch zwei oder drei Stammgäste, trinken,
+  rauchen, reden miteinander, prosten sich zu und brummeln beim Antippen
   ([`components/PubGuests.tsx`](components/PubGuests.tsx), gerendert mit
   [`scripts/stube-guests.py`](scripts/stube-guests.py)).
   Im Hintergrund läuft eine echte Bar, und immer wieder stößt jemand an

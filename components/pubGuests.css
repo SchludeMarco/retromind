@@ -1,10 +1,18 @@
 /* The regulars at the counter (components/PubGuests.tsx). */
 /* In front of the posters, behind the labels. */
 .rm-guest { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-.rm-guest-legs, .rm-guest-top { position: absolute; background-repeat: no-repeat; transition: filter var(--rm-fade) ease; }
+.rm-guest-legs, .rm-guest-sway, .rm-guest-body, .rm-guest-top { position: absolute; }
+.rm-guest-body, .rm-guest-top { inset: 0; }
+/* Breathing and swaying to the piano, each at his own pace. */
+.rm-guest-sway, .rm-guest-body { transform-origin: 50% 100%; }
+.rm-guest-sway { animation: rm-guest-sway 5.6s ease-in-out infinite alternate; will-change: transform; }
+.is-muetze .rm-guest-sway { animation-duration: 4.4s; animation-delay: -2.1s; }
+.is-kapuze .rm-guest-sway { animation-duration: 6.7s; animation-delay: -3.4s; }
+@keyframes rm-guest-sway { 0% { transform: skewX(-1.6deg) scaleY(1); } 22% { transform: skewX(0.3deg) scaleY(1.012); } 45% { transform: skewX(1.5deg) scaleY(1); } 70% { transform: skewX(0.2deg) scaleY(1.014); } 100% { transform: skewX(2.2deg) scaleY(1); } }
+.rm-guest-legs, .rm-guest-top { background-repeat: no-repeat; transition: filter var(--rm-fade) ease; }
 .rm-guest-legs { background-size: 100% 100%; }
 .rm-guest-top { background-size: 400% 300%; background-position: 0 0; }
 .rm-guest-puff { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgb(226 212 190 / 0.6), rgb(226 212 190 / 0.2) 55%, transparent); animation: rm-guest-puff 4.2s ease-out both; }
 @keyframes rm-guest-puff { from { opacity: 0; transform: scale(0.15); } 18% { opacity: 1; } to { opacity: 0; transform: translate(75%, -120%) scale(2.6); } }
 .rm-hobby-main > .rm-stube-thing.is-guest { z-index: 4; }
-@media (prefers-reduced-motion: reduce) { .rm-guest-puff { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rm-guest-puff { display: none; } .rm-guest-sway { animation: none; } }
