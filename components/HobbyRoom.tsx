@@ -8,6 +8,7 @@ import { noise, ROOM_GAMES, tone, type RoomGameId } from '../lib/roomGames';
 import { playTap } from '../lib/uiSounds';
 import { FramedPaper, PaperButton } from './Newspaper';
 import { NoticeList } from './NoticeList';
+import { OldPosters } from './OldPosters';
 import { GamePlay } from './RoomGames';
 import './hobbyRoom.css';
 
@@ -124,6 +125,7 @@ export const HobbyRoom: React.FC<{
           <span className="rm-stube-label">{t.icon} {t.label}</span>
         </button>
       ))}
+      {load && <OldPosters pct={pct} bright={bright} onAll={() => setBrands(true)} />}
       {cup?.ready && <p className="rm-hobby-say" role="status" style={{ left: `${(1326 / HOBBY_W) * 100}%`, top: `${(560 / HOBBY_H) * 100}%` }}>☕ {SAYINGS[cup.n % SAYINGS.length]}</p>}
       {playing && createPortal(<GamePlay key={playing} id={playing} onClose={() => { playTap(); setPlaying(null); }} />, document.body)}
       {brands && createPortal(<NoticeList onClose={() => setBrands(false)} />, document.body)}

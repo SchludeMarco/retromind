@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Echte alte Werbung hinter der Theke': {
+    title: 'Real old advertising behind the counter',
+    text: 'In the hobby room, real posters now hang instead of the four made-up ones: Coca-Cola from the 1890s, Kaffee Hag from 1913 above the coffee machine, the very first Michelin Man from 1898 and Cinzano from 1912. Tap one and it unrolls large in front of you, with its story.',
+  },
   'Alte Zeitungen statt gemalter Bilder': {
     title: 'Old newspapers instead of painted pictures',
     text: 'Yellowed newspapers now hang framed in the room, with real press photos of the time: Sputnik, the moon landing, the Beetle’s record, the 1974 World Cup final, the fall of the Wall, the solar eclipse of 1999 and more. Tap one and it comes spinning at you like in an old film, large enough to read. Above the pinball machine and in the hall of the Gaming edition hang newspapers about Pong, the Game Boy and the PlayStation. The painted pictures are gone. Fixed along the way: free photos, for example on the notice in the hobby room and on the hero pages, no longer stay empty.',

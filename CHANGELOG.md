@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Echte alte Werbung hinter der Theke** (2026-12-28, PR #549):
+  Im Hobbyraum hängen statt der vier erfundenen Plakate jetzt echte: Coca-Cola
+  aus den 1890ern, Kaffee Hag von 1913 über der Kaffeemaschine, das allererste
+  Michelin-Männchen von 1898 und Cinzano von 1912. Tippst du eins an, rollt es
+  sich groß vor dir aus, mit seiner Geschichte dazu.
+
 - **Alte Zeitungen statt gemalter Bilder** (2026-12-28, PR #548):
   In der Stube hängen jetzt vergilbte Zeitungen im Rahmen, mit echten
   Pressefotos aus der Zeit: Sputnik, die Mondlandung, der Käfer-Rekord, das

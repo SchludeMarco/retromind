@@ -210,6 +210,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Urheber und Lizenz). Antippen, und die Zeitung wirbelt groß ins Bild. Auch im
   Hobbyraum und in der Gaming-Edition. Ist ein Foto nicht zu haben, steht dort
   eine Zeichnung oder das Jahr.
+- **Echte alte Werbung** ([`components/OldPosters.tsx`](components/OldPosters.tsx),
+  [`lib/oldPosters.ts`](lib/oldPosters.ts)): vier gemeinfreie Plakate von
+  Wikimedia Commons hinter der Theke im Hobbyraum. Antippen, und eins rollt sich
+  groß aus. Sie liegen über den gerenderten Plakaten der Fotos.
 - **Leuchten und Neon in der Stube** ([`components/StubeGlow.tsx`](components/StubeGlow.tsx)):
   Fernseher und Computer zeigen kleine gezeichnete Szenen (Sonnenuntergang,
   Testbild, Farbwirbel, Weltraumspiel, Labyrinth) und färben die Wand mit
