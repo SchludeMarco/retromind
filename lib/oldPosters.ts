@@ -69,7 +69,7 @@ export const OLD_POSTERS: OldPoster[] = [
       tr('He drew this one for the aperitif from Turin.', 'Dieses hier zeichnete er für den Aperitif aus Turin.'),
     ],
     at: [1598, 345, 169, 237],
-    cut: 'polygon(0 0, 100% 0, 100% 88.8%, 50% 89.2%, 11.6% 90.9%, 11.4% 100%, 0 100%)',
+    cut: 'polygon(0 0, 100% 0, 100% 89%, 50% 89.7%, 35% 90.4%, 17% 91.8%, 12.8% 93.4%, 12.6% 100%, 0 100%)',
   },
 ];
 
