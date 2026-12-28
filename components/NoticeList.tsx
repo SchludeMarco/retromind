@@ -97,6 +97,10 @@ export const NoticeList: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               </li>
             ))}
       </ul>
+      {/* Both licences ask for the names (scripts/kneipe-bar.py). */}
+      <p className="rm-notice-sounds">
+        🔊 {tr('Sounds in the pub, cut and mixed', 'Geräusche in der Kneipe, geschnitten und gemischt')}: <a href="https://freesound.org/s/636042" target="_blank" rel="noreferrer">Colombian Pub Coffee Bar</a>, USBMED_Ambiences_Sound_Library (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>); <a href="https://freesound.org/s/179438" target="_blank" rel="noreferrer">SFX Cheers, Bottle Clank</a>, HDM2013 (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>)
+      </p>
       <button type="button" onClick={onClose} className="retro-button px-5 py-3 mt-5 border-2 border-retro-ink font-bold bg-retro-ink text-white">{tr('Back to the hobby room', 'Zurück in den Hobbyraum')}</button>
       <MusicBar />
     </Modal>

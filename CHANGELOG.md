@@ -7,6 +7,21 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Echte Kneipengeräusche im S’Kneiple** (2026-12-28, PR #551):
+  Im Hintergrund hörst du jetzt eine echte Bar mit Stimmen und Geklapper,
+  durch die Tür schon gedämpft. Alle paar Sekunden stößt irgendwo jemand an,
+  manchmal mit einem „Cheers!“, und ist dein Bier gezapft, klirrt es auch bei
+  dir. Wer die Aufnahmen gemacht hat, steht unten am Aushang.
+- **Im S’Kneiple spielt die Musik wieder von allein** (2026-12-28, PR #551):
+  Der Walzer aus der Musikbox war viel zu leise und ging im Gemurmel unter,
+  während deine eigene Musik schon Pause hatte. Jetzt ist er deutlich zu hören
+  und legt bei jedem Besuch von selbst los, sobald du drin bist. Deine eigene
+  Musik macht erst Platz, wenn er wirklich läuft. Tippst du die Musikbox an,
+  läuft wie bisher deine eigene Musik, bis du wieder rausgehst.
+- **Dichter Rauch in der Kneipe** (2026-12-28, PR #551):
+  Der Zigarettenrauch war kaum zu sehen. Jetzt ziehen richtige Schwaden durch
+  den Schankraum und unter der grünen Lampe am Billardtisch vorbei.
+
 - **Billard im S’Kneiple** (2026-12-28, PR #550):
   Rechts neben der Musikbox geht es ins Hinterzimmer mit Billardtisch unter der
   grünen Lampe. Gespielt wird 8-Ball, gegen den Wirt oder zu zweit an einem

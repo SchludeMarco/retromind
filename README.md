@@ -156,15 +156,21 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/stube-billard.py`](scripts/stube-billard.py)) zum Selberspielen
   ([`components/roomgames/`](components/roomgames/)), mit Bestenliste, dazu ein
   Tresen mit Kaffeemaschine und Zapfhahn. Er ist eine kleine Eckkneipe: eine
-  einzige Glühlampe, Rauch in der Luft, Aschenbecher, verschlissene Barhocker.
+  einzige Glühlampe, dichte Rauchschwaden
+  ([`scripts/kneipe-rauch.py`](scripts/kneipe-rauch.py)), Aschenbecher,
+  verschlissene Barhocker.
   Am Tresen sitzen bei jedem Besuch ein bis drei andere Stammgäste, trinken,
   rauchen und brummeln beim Antippen
   ([`components/PubGuests.tsx`](components/PubGuests.tsx), gerendert mit
   [`scripts/stube-guests.py`](scripts/stube-guests.py)).
-  Drinnen klingen Türglocke, Gemurmel und ein eigener Walzer aus der Musikbox
+  Im Hintergrund läuft eine echte Bar, und immer wieder stößt jemand an
+  (freesound.org 636042 von USBMED_Ambiences_Sound_Library, CC BY 4.0, und
+  179438 von HDM2013, CC BY 3.0, geschnitten mit
+  [`scripts/kneipe-bar.py`](scripts/kneipe-bar.py); die Namen stehen unten am
+  Aushang). Drinnen klingen Türglocke, Gemurmel und ein eigener Walzer aus der Musikbox
   ([`lib/pubSound.ts`](lib/pubSound.ts), berechnet mit
   [`scripts/kneipe-ton.py`](scripts/kneipe-ton.py)), die eigene Musik wartet so
-  lange; ein Tipp auf die Musikbox schaltet um, und draußen ist alles wie zuvor.
+  lange; ein Tipp auf die Musikbox schaltet für diesen Besuch um, und draußen ist alles wie zuvor.
   Außerdem hängt dort ein Aushang mit Marken (samt freien Fotos von
   Wikimedia Commons), Games, Spielzeug, Naschen, Technik und Fernsehen von
   damals zum Abhaken ([`lib/oldBrands.ts`](lib/oldBrands.ts)).

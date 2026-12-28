@@ -31,6 +31,18 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Echte Kneipengeräusche im S’Kneiple': {
+    title: 'Real bar sounds in the S’Kneiple pub',
+    text: 'In the background you now hear a real bar with voices and clatter, already muffled through the door. Every few seconds somebody clinks glasses somewhere, sometimes with a “Cheers!”, and when your beer is ready, yours clinks too. Who made the recordings is written at the bottom of the notice.',
+  },
+  'Im S’Kneiple spielt die Musik wieder von allein': {
+    title: 'The music in the S’Kneiple pub plays by itself again',
+    text: 'The waltz from the music box was far too quiet and drowned in the murmur of the guests, while your own music was already paused. Now you can hear it clearly, and it starts by itself on every visit as soon as you are inside. Your own music only makes way once the waltz really plays. Tap the music box and, as before, your own music plays until you leave.',
+  },
+  'Dichter Rauch in der Kneipe': {
+    title: 'Thick smoke in the pub',
+    text: 'The cigarette smoke was hardly visible. Now real veils of it drift through the bar and past the green lamp over the pool table.',
+  },
   'Billard im S’Kneiple': {
     title: 'Pool in the S’Kneiple pub',
     text: 'To the right of the music box is the back room with a pool table under the green lamp. The game is eight-ball, against the landlord or for two on one phone: aim on the table, pull the cue at the bottom and let go. With every win in a row the landlord plays better, and your run goes to the leaderboard.',
