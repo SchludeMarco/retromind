@@ -7,6 +7,21 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Billard im S’Kneiple** (2026-12-28, PR #550):
+  Rechts neben der Musikbox geht es ins Hinterzimmer mit Billardtisch unter der
+  grünen Lampe. Gespielt wird 8-Ball, gegen den Wirt oder zu zweit an einem
+  Handy: auf dem Tisch zielen, unten den Queue ziehen und loslassen. Mit jedem
+  Sieg in Folge spielt der Wirt besser, und deine Serie kommt in die Bestenliste.
+- **Zwielichtige Gestalten am Tresen** (2026-12-28, PR #550):
+  Bei jedem Besuch sitzen ein bis drei andere Stammgäste an der Bar, trinken ihr
+  Bier und rauchen. Tippst du einen an, brummelt er dir etwas zu.
+- **Eine Tür zum S’Kneiple** (2026-12-28, PR #550):
+  In die Kneipe geht es jetzt durch eine alte Holztür am rechten Ende der
+  Stube, mit einem leicht schiefen Blechschild. Davor hörst du die Gäste schon
+  gedämpft. Tippst du die Tür an, geht die Klinke runter, sie knarrt auf, und du
+  stehst drin. Raus kommst du mit „Rausgehen“, der Zurück-Taste oder indem du am
+  linken Rand weiterwischst. Drinnen hängt das passende Schild.
+
 - **Der Hobbyraum ist jetzt eine Eckkneipe** (2026-12-28, PR #549):
   Eine alte Glühlampe an der Decke, Zigarettenrauch in der Luft, volle
   Aschenbecher und verschlissene Barhocker mit Rissen und Klebeband. Beim

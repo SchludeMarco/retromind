@@ -10,6 +10,7 @@ import { playTap } from '../lib/uiSounds';
 import { FramedPaper, PaperButton } from './Newspaper';
 import { NoticeList } from './NoticeList';
 import { OldPosters } from './OldPosters';
+import { PubGuests } from './PubGuests';
 import { GamePlay } from './RoomGames';
 import './hobbyRoom.css';
 
@@ -21,12 +22,16 @@ import './hobbyRoom.css';
 // Since 2026-12-28 it is a small corner pub ("Wenn man in den Hobbyraum geht,
 // soll es sein als ob man in eine kleine Eckkneipe in einer Stadt geht"): one
 // old bulb, smoke in the air, ashtrays, a beer tap, worn stools and a music box
-// (lib/pubSound.ts). Outside everything is as before.
+// (lib/pubSound.ts), one to three regulars at the counter (components/PubGuests.tsx)
+// and, in the back room, a pool table. Outside everything is as before.
 // Rendered by scripts/stube-hobby.py in the four lights of the Stube.
 
-/** As wide as a wide Stube, in the pixels of the photos (1536 high). */
-export const HOBBY_W = 2048;
-const HOBBY_H = 1536;
+/** The bar: as wide as a wide Stube, in the pixels of the photos (1536 high). */
+export const PUB_W = 2048;
+/** The back room with the pool table, on its right (scripts/stube-billard.py). */
+const BACK_W = 1000;
+export const HOBBY_W = PUB_W + BACK_W;
+export const HOBBY_H = 1536;
 
 type HobbyId = RoomGameId | 'coffee' | 'brands' | 'notice' | 'beer' | 'music';
 type Rect = [number, number, number, number];
@@ -40,8 +45,12 @@ export const HOBBY_THINGS: { id: HobbyId; label: string; icon: string; color: st
   { id: 'coffee', label: tr('Coffee', 'Kaffee'), icon: '☕', color: '#ffd9a0', at: [1186, 582, 280, 212] },
   { id: 'beer', label: tr('Beer tap', 'Zapfhahn'), icon: '🍺', color: '#f0a52a', at: [1474, 600, 230, 196] },
   { id: 'music', label: tr('Music box', 'Musikbox'), icon: '🎶', color: '#ff8a1f', at: [1792, 562, 242, 584] },
+  { id: 'billard', label: ROOM_GAMES.billard.title, icon: ROOM_GAMES.billard.icon, color: ROOM_GAMES.billard.color, at: [PUB_W + 97, 851, 806, 460] },
 ];
-const pct = ([x, y, w, h]: Rect): React.CSSProperties => ({ left: `${(x / HOBBY_W) * 100}%`, top: `${(y / HOBBY_H) * 100}%`, width: `${(w / HOBBY_W) * 100}%`, height: `${(h / HOBBY_H) * 100}%` });
+const place = (full: number, from = 0) => ([x, y, w, h]: Rect): React.CSSProperties => ({ left: `${((x - from) / full) * 100}%`, top: `${(y / HOBBY_H) * 100}%`, width: `${(w / full) * 100}%`, height: `${(h / HOBBY_H) * 100}%` });
+
+const pct = place(PUB_W);
+const back = place(BACK_W, PUB_W);
 
 /** The newspaper of the gaming corner, above the pinball machine. */
 const PICTURE: Rect = [112, 306, 286, 186];
@@ -93,9 +102,11 @@ export const HobbyRoom: React.FC<{
   /** One can stand in it: the landing is over and no area is open. */
   awake: boolean;
   weight: (s: RoomShot) => number;
-  /** One stands in it (and did not merely drift past). */
+  /** One stands in it, having gone through the door (components/PubDoor.tsx). */
   inside: boolean;
-}> = ({ left, shots, awake, weight, inside }) => {
+  /** The door is shut and one stands outside. */
+  shut: boolean;
+}> = ({ left, shots, awake, weight, inside, shut }) => {
   const bright = (0.84 * weight('day') + 0.78 * weight('morning') + 0.74 * weight('evening') + 0.6 * weight('night')).toFixed(2);
   const [playing, setPlaying] = useState<RoomGameId | null>(null);
   const [brands, setBrands] = useState(false);
@@ -146,7 +157,8 @@ export const HobbyRoom: React.FC<{
   };
 
   return (
-    <div className={`rm-hobby${inside ? ' is-inside' : ''}`} style={{ left: `${left * 100}%`, width: `${(1 - left) * 100}%` }}>
+    <div className={`rm-hobby${inside ? ' is-inside' : ''}${shut ? ' is-shut' : ''}`} style={{ left: `${left * 100}%`, width: `${(1 - left) * 100}%` }}>
+      <div className="rm-hobby-main" style={{ width: `${(PUB_W / HOBBY_W) * 100}%` }}>
       {load && shots.map(({ s, style }) => <img key={s} src={`/stube/hobby/${s}.webp`} alt="" aria-hidden="true" decoding="async" className="rm-stube-photo" style={style} />)}
       <div className="rm-hobby-glass" style={pct([366, 524, 206, 172])} aria-hidden="true" />
       {load && <FramedPaper id="pong" frame="schwarz" w={PICTURE[2]} h={PICTURE[3]} style={{ ...pct(PICTURE), zIndex: 3 }} bright={Number(bright)} />}
@@ -161,6 +173,7 @@ export const HobbyRoom: React.FC<{
         </div>
       )}
       {cup?.beer && !cup.ready && <div className="rm-pub-pour" style={pct([1528, 706, 7, 62])} aria-hidden="true" />}
+      {load && !shut && <PubGuests pct={pct} bright={(1.3 * weight('day') + 1.25 * weight('morning') + 1.2 * weight('evening') + weight('night')).toFixed(2)} />}
       {load && (
         <div className="rm-pub-air" aria-hidden="true">
           <i className="rm-pub-bulb" style={pct(BULB)} />
@@ -172,7 +185,7 @@ export const HobbyRoom: React.FC<{
         </div>
       )}
       <PaperButton id="pong" className="rm-stube-thing is-picture" style={{ ...pct(PICTURE), ['--rm-area' as string]: '#ffd36b' }} />
-      {HOBBY_THINGS.map((t) => (
+      {HOBBY_THINGS.filter((t) => t.id !== 'billard').map((t) => (
         <button
           key={t.id}
           type="button"
@@ -186,7 +199,23 @@ export const HobbyRoom: React.FC<{
         </button>
       ))}
       {load && <OldPosters pct={pct} bright={bright} onAll={() => setBrands(true)} />}
-      {cup?.ready && <p className="rm-hobby-say" role="status" style={{ left: `${((cup.beer ? 1588 : 1326) / HOBBY_W) * 100}%`, top: `${((cup.beer ? 584 : 560) / HOBBY_H) * 100}%` }}>{cup.beer ? '🍺' : '☕'} {(cup.beer ? TOASTS : SAYINGS)[cup.n % SAYINGS.length]}</p>}
+      {cup?.ready && <p className="rm-hobby-say" role="status" style={{ left: `${((cup.beer ? 1588 : 1326) / PUB_W) * 100}%`, top: `${((cup.beer ? 584 : 560) / HOBBY_H) * 100}%` }}>{cup.beer ? '🍺' : '☕'} {(cup.beer ? TOASTS : SAYINGS)[cup.n % SAYINGS.length]}</p>}
+      </div>
+      <div className="rm-hobby-back" style={{ left: `${(PUB_W / HOBBY_W) * 100}%`, width: `${(BACK_W / HOBBY_W) * 100}%` }}>
+        {load && shots.map(({ s, style }) => <img key={s} src={`/stube/billard/${s}.webp`} alt="" aria-hidden="true" decoding="async" className="rm-stube-photo" style={style} />)}
+        {load && (
+          <div className="rm-pub-air" aria-hidden="true">
+            <i className="rm-pub-cone" />
+            <img className="rm-pub-smoke is-back" src="/stube/hobby/rauch.webp" alt="" />
+            <span className="rm-pub-thread" style={{ ...back([PUB_W + 706, 440, 66, 272]), ['--rm-i' as string]: 2 }}><img src="/stube/hobby/faden.webp" alt="" /></span>
+          </div>
+        )}
+        {HOBBY_THINGS.filter((t) => t.id === 'billard').map((t) => (
+          <button key={t.id} type="button" className="rm-stube-thing is-hobby-billard" style={{ ...back(t.at), ['--rm-area' as string]: t.color }} onClick={() => tap(t.id)} aria-label={tr('Play pool', 'Billard spielen')}>
+            <span className="rm-stube-label">{t.icon} {t.label}</span>
+          </button>
+        ))}
+      </div>
       {playing && createPortal(<GamePlay key={playing} id={playing} onClose={() => { playTap(); setPlaying(null); }} />, document.body)}
       {brands && createPortal(<NoticeList onClose={() => setBrands(false)} />, document.body)}
     </div>

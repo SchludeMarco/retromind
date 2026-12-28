@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { loadRecording, sharedAudioContext } from './clockSounds';
+import { vibrate } from './haptics';
 import { holdMusicFor, isMusicDucked, onMusicDuck } from './musicDuck';
 import { getMusicVolume, onMusicVolume } from './musicVolume';
 import { isMuted, subscribeMuted } from './mute';
@@ -26,6 +27,8 @@ const KEY = 'retromind.pubmusic';
 const listeners = new Set<() => void>();
 let on = read();
 let inside = false;
+/** One stands in front of its door: the guests are heard through the wood. */
+let near = false;
 
 function read(): boolean {
   try {
@@ -35,10 +38,10 @@ function read(): boolean {
   }
 }
 
-const running = new Map<TrackId, { src: AudioBufferSourceNode; gain: GainNode; stop?: number }>();
+const running = new Map<TrackId, { src: AudioBufferSourceNode; gain: GainNode; wall: BiquadFilterNode; stop?: number }>();
 const starting = new Set<TrackId>();
 
-const level = (id: TrackId) => (!inside || isMuted() || (id === 'waltz' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1));
+const level = (id: TrackId) => ((!inside && !(near && id === 'guests')) || isMuted() || (id === 'waltz' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1));
 
 function update() {
   holdMusicFor('pub', inside && on);
@@ -50,6 +53,8 @@ function update() {
       return;
     }
     const t = r.gain.context.currentTime;
+    r.wall.frequency.cancelScheduledValues(t);
+    r.wall.frequency.setTargetAtTime(inside ? 18000 : 320, t, 0.25);
     r.gain.gain.cancelScheduledValues(t);
     r.gain.gain.setTargetAtTime(to, t, to ? 0.7 : 0.35);
     window.clearTimeout(r.stop);
@@ -85,9 +90,12 @@ async function start(id: TrackId) {
     src.loopEnd = LEAD + seconds;
     const gain = c.createGain();
     gain.gain.value = 0;
-    src.connect(gain).connect(c.destination);
+    const wall = c.createBiquadFilter();
+    wall.type = 'lowpass';
+    wall.frequency.value = inside ? 18000 : 320;
+    src.connect(wall).connect(gain).connect(c.destination);
     src.start(0, LEAD);
-    running.set(id, { src, gain });
+    running.set(id, { src, gain, wall });
     update();
   });
 }
@@ -99,13 +107,29 @@ export function setInPub(next: boolean) {
   update();
 }
 
-/** The bell over the door and its old wood; going out, it falls shut. */
+/** One stands in front of the door, or has walked on. */
+export function setNearPub(next: boolean) {
+  if (next === near) return;
+  near = next;
+  update();
+}
+
+/** The handle goes down, the latch gives, and old hinges creak. */
+export function openSound() {
+  noise(1900, 0.05, 0.3, 1.5);
+  window.setTimeout(() => {
+    noise(420, 0.08, 0.5, 1);
+    vibrate(18);
+  }, 330);
+  for (let i = 0; i < 11; i++) tone(210 + Math.sin(i * 0.9) * 60 + Math.random() * 30, 240 + Math.sin(i * 0.9 + 0.8) * 60, 0.1, 'sawtooth', 0.016 + 0.006 * Math.sin(i), 0.45 + i * 0.09);
+}
+
+/** The bell over the door; going out, it falls shut. */
 export function doorSound(entering: boolean) {
   if (entering) {
     tone(2093, 2080, 0.7, 'sine', 0.07);
     tone(2637, 2620, 0.8, 'sine', 0.06, 0.13);
     tone(2093, 2080, 0.6, 'sine', 0.035, 0.3);
-    for (let i = 0; i < 6; i++) tone(150 + i * 17 + Math.random() * 25, 175 + i * 17, 0.09, 'sawtooth', 0.018, i * 0.085);
     // The bulb flickers on.
     window.setTimeout(() => noise(3800, 0.05, 0.1, 2), 420);
     window.setTimeout(() => noise(3400, 0.07, 0.12, 2), 640);

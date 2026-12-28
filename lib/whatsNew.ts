@@ -31,6 +31,18 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Billard im S’Kneiple': {
+    title: 'Pool in the S’Kneiple pub',
+    text: 'To the right of the music box is the back room with a pool table under the green lamp. The game is eight-ball, against the landlord or for two on one phone: aim on the table, pull the cue at the bottom and let go. With every win in a row the landlord plays better, and your run goes to the leaderboard.',
+  },
+  'Zwielichtige Gestalten am Tresen': {
+    title: 'Shady characters at the counter',
+    text: 'On every visit, one to three different regulars sit at the bar, drink their beer and smoke. Tap one and he mumbles something to you.',
+  },
+  'Eine Tür zum S’Kneiple': {
+    title: 'A door to the S’Kneiple pub',
+    text: 'You now enter the pub through an old wooden door at the right end of the room, with a slightly crooked tin sign on it. In front of it you already hear the guests, muffled. Tap the door: the handle goes down, it creaks open, and you are inside. To leave, use “Go out”, the back button, or keep swiping at the left edge. The matching sign hangs inside.',
+  },
   'Der Hobbyraum ist jetzt eine Eckkneipe': {
     title: 'The hobby room is now a corner pub',
     text: 'An old bulb on the ceiling, cigarette smoke in the air, full ashtrays and worn bar stools with cracks and tape. As you go in, the doorbell rings, the light flickers on, the guests murmur, and a pub waltz comes from the music box. Tap the music box and it stops, and your own music plays on. New at the counter is a beer tap you can tap. When you leave, everything is as usual again.',

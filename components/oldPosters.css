@@ -15,7 +15,7 @@
 .rm-poster-sheet p b { font-size: 16cqw; line-height: 1; }
 .rm-poster-sheet p span { font-size: 9cqw; }
 /* The four hang in front of the area "Brands of old"; its label stays to tap. */
-.rm-hobby > .rm-stube-thing.is-hobby-brands { z-index: 5; pointer-events: none; }
+.rm-hobby-main > .rm-stube-thing.is-hobby-brands { z-index: 5; pointer-events: none; }
 .is-hobby-brands .rm-stube-label { pointer-events: auto; }
 
 /* Large: it unrolls from the top. */

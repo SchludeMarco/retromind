@@ -143,14 +143,24 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   auch ohne volle Effekte), darunter passende Videos zum Antippen: aus dem
   Reisejahr, von derselben Band, aus den Jahren drumherum und aus dem Jahrzehnt.
   Ist ein Fernseher stumm, läuft die eigene Musik weiter.
-  Rechts neben der Stube liegt der Hobbyraum
+  Am rechten Ende der Stube ist eine alte Tür mit Blechschild
+  ([`components/PubDoor.tsx`](components/PubDoor.tsx), gerendert mit
+  [`scripts/stube-door.py`](scripts/stube-door.py)): Antippen, sie knarrt auf,
+  und man steht im „S’Kneiple“; einfach hinüberwischen geht nicht.
+  Hinter der Tür liegt der Hobbyraum
   ([`components/HobbyRoom.tsx`](components/HobbyRoom.tsx), gerendert mit
   [`scripts/stube-hobby.py`](scripts/stube-hobby.py) in denselben vier
   Lichtstimmungen): Flipper, Tischkicker (gegen den Computer oder zu zweit an
-  einem Handy) und Dart (301) zum Selberspielen
+  einem Handy), Dart (301) und im Hinterzimmer Billard (8-Ball gegen den Wirt
+  oder zu zweit, [`lib/billard.ts`](lib/billard.ts), Raum aus
+  [`scripts/stube-billard.py`](scripts/stube-billard.py)) zum Selberspielen
   ([`components/roomgames/`](components/roomgames/)), mit Bestenliste, dazu ein
   Tresen mit Kaffeemaschine und Zapfhahn. Er ist eine kleine Eckkneipe: eine
   einzige Glühlampe, Rauch in der Luft, Aschenbecher, verschlissene Barhocker.
+  Am Tresen sitzen bei jedem Besuch ein bis drei andere Stammgäste, trinken,
+  rauchen und brummeln beim Antippen
+  ([`components/PubGuests.tsx`](components/PubGuests.tsx), gerendert mit
+  [`scripts/stube-guests.py`](scripts/stube-guests.py)).
   Drinnen klingen Türglocke, Gemurmel und ein eigener Walzer aus der Musikbox
   ([`lib/pubSound.ts`](lib/pubSound.ts), berechnet mit
   [`scripts/kneipe-ton.py`](scripts/kneipe-ton.py)), die eigene Musik wartet so

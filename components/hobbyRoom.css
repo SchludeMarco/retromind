@@ -1,6 +1,8 @@
 /* The hobby room next to the Stube (components/HobbyRoom.tsx). */
-.rm-hobby { position: absolute; top: 0; height: 100%; container-type: inline-size; overflow: hidden; overflow: clip; background: #1c110a; isolation: isolate; }
-.rm-hobby > .rm-stube-thing { z-index: 4; }
+.rm-hobby { position: absolute; top: 0; height: 100%; overflow: hidden; overflow: clip; background: #1c110a; isolation: isolate; }
+/* The bar and, on its right, the back room with the pool table. */
+.rm-hobby-main, .rm-hobby-back { position: absolute; top: 0; left: 0; height: 100%; container-type: inline-size; overflow: hidden; overflow: clip; isolation: isolate; }
+:is(.rm-hobby-main, .rm-hobby-back) > .rm-stube-thing { z-index: 4; }
 .rm-hobby .rm-stube-label { font-size: clamp(11px, 1.7cqi, 15px); }
 .rm-hobby .is-hobby-flipper .rm-stube-label { top: auto; bottom: 45%; left: 32%; transform: translate(-50%, 0); }
 .rm-hobby .is-hobby-kicker .rm-stube-label { top: 34%; transform: translate(-50%, 0); }
@@ -9,6 +11,10 @@
 /* The back glass of the pinball machine breathes. */
 .rm-hobby-glass { position: absolute; z-index: 3; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(180deg, rgb(255 80 180 / 0.35), rgb(60 170 255 / 0.3)); animation: rm-hobby-glass 2.4s ease-in-out infinite; }
 @keyframes rm-hobby-glass { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.8; } }
+/* Under the green lamp the smoke stands in the light. */
+.rm-pub-cone { left: 8%; top: 27%; width: 84%; height: 34%; background: radial-gradient(50% 100% at 50% 0, rgb(255 226 160 / 0.3), rgb(255 214 140 / 0.08) 60%, transparent); }
+.rm-pub-smoke.is-back { top: 24%; height: 38%; opacity: 0.5; }
+.rm-hobby .is-hobby-billard .rm-stube-label { top: -9%; transform: translate(-50%, 0); font-size: clamp(11px, 3.4cqi, 16px); }
 .rm-hobby .is-hobby-beer .rm-stube-label { top: auto; bottom: 0; transform: translate(-50%, 20%); }
 .rm-hobby .is-hobby-music .rm-stube-label { top: 53%; transform: translate(-50%, 0); }
 

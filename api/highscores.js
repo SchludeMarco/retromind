@@ -79,6 +79,7 @@ const GAMES = {
   stubeflipper: { max: 9_999_999 },
   stubekicker: { max: 999 },
   stubedart: { max: 999, low: true, min: 6 },
+  stubebillard: { max: 999 },
   // The Zeitreise's year riddle of the day (lib/yearRiddle.ts): 100, 80, 60, 40 or 20 points.
   jahr: { max: 100, min: 20 },
   // The Zeitreise's "lost habit of the day" (lib/lostHabits.ts): habits done that week, 1 to 7.
