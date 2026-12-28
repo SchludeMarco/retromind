@@ -8,6 +8,14 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Lebendige Bilder an der Wand** (2026-12-28, PR #547):
+  In der Stube hängen jetzt gerahmte Bilder mit echten Motiven der Zeit:
+  Zermatt 1955, Apollo 11, Bella Italia, Loch Ness, der Nürburgring, Berlin 1989,
+  die Sonnenfinsternis 1999, der Sommer 2006 und mehr. Darin bewegt sich immer
+  etwas. Tippst du ein Bild an, legt es richtig los, mit Ton: Die Rakete fliegt
+  aus dem Rahmen, Nessie taucht auf, der Ball kommt auf dich zu. Auch im
+  Hobbyraum und in der Halle der Gaming-Edition hängen lebendige Bilder.
+
 - **Feedback ganz unten in den Einstellungen** (2026-12-27, PR #542):
   Ganz unten in den Einstellungen leuchtet jetzt der Knopf „Feedback geben“.
   Dort sammeln wir deine Wünsche, Ideen, Lob und Tadel. Aus „Vorschlag“ ist
