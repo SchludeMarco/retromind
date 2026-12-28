@@ -143,7 +143,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   auch ohne volle Effekte), darunter passende Videos zum Antippen: aus dem
   Reisejahr, von derselben Band, aus den Jahren drumherum und aus dem Jahrzehnt.
   Ist ein Fernseher stumm, läuft die eigene Musik weiter.
-  Rechts neben der Stube liegt der Hobbyraum
+  Am rechten Ende der Stube ist eine alte Tür mit Blechschild
+  ([`components/PubDoor.tsx`](components/PubDoor.tsx), gerendert mit
+  [`scripts/stube-door.py`](scripts/stube-door.py)): Antippen, sie knarrt auf,
+  und man steht im „S’Kneiple“; einfach hinüberwischen geht nicht.
+  Hinter der Tür liegt der Hobbyraum
   ([`components/HobbyRoom.tsx`](components/HobbyRoom.tsx), gerendert mit
   [`scripts/stube-hobby.py`](scripts/stube-hobby.py) in denselben vier
   Lichtstimmungen): Flipper, Tischkicker (gegen den Computer oder zu zweit an

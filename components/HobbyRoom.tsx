@@ -26,7 +26,7 @@ import './hobbyRoom.css';
 
 /** As wide as a wide Stube, in the pixels of the photos (1536 high). */
 export const HOBBY_W = 2048;
-const HOBBY_H = 1536;
+export const HOBBY_H = 1536;
 
 type HobbyId = RoomGameId | 'coffee' | 'brands' | 'notice' | 'beer' | 'music';
 type Rect = [number, number, number, number];
@@ -93,9 +93,11 @@ export const HobbyRoom: React.FC<{
   /** One can stand in it: the landing is over and no area is open. */
   awake: boolean;
   weight: (s: RoomShot) => number;
-  /** One stands in it (and did not merely drift past). */
+  /** One stands in it, having gone through the door (components/PubDoor.tsx). */
   inside: boolean;
-}> = ({ left, shots, awake, weight, inside }) => {
+  /** The door is shut and one stands outside. */
+  shut: boolean;
+}> = ({ left, shots, awake, weight, inside, shut }) => {
   const bright = (0.84 * weight('day') + 0.78 * weight('morning') + 0.74 * weight('evening') + 0.6 * weight('night')).toFixed(2);
   const [playing, setPlaying] = useState<RoomGameId | null>(null);
   const [brands, setBrands] = useState(false);
@@ -146,7 +148,7 @@ export const HobbyRoom: React.FC<{
   };
 
   return (
-    <div className={`rm-hobby${inside ? ' is-inside' : ''}`} style={{ left: `${left * 100}%`, width: `${(1 - left) * 100}%` }}>
+    <div className={`rm-hobby${inside ? ' is-inside' : ''}${shut ? ' is-shut' : ''}`} style={{ left: `${left * 100}%`, width: `${(1 - left) * 100}%` }}>
       {load && shots.map(({ s, style }) => <img key={s} src={`/stube/hobby/${s}.webp`} alt="" aria-hidden="true" decoding="async" className="rm-stube-photo" style={style} />)}
       <div className="rm-hobby-glass" style={pct([366, 524, 206, 172])} aria-hidden="true" />
       {load && <FramedPaper id="pong" frame="schwarz" w={PICTURE[2]} h={PICTURE[3]} style={{ ...pct(PICTURE), zIndex: 3 }} bright={Number(bright)} />}

@@ -1,0 +1,36 @@
+/* The door to the corner pub (components/PubDoor.tsx). */
+.rm-pubdoor { position: absolute; top: 0; height: 100%; container-type: inline-size; overflow: hidden; overflow: clip; background: #2b2016; isolation: isolate; }
+.rm-pubdoor-hole { position: absolute; perspective: 260cqi; background: #120a05; overflow: hidden; }
+.rm-pubdoor-pub { position: absolute; left: -165%; top: -12%; max-width: none; height: auto; }
+.rm-pubdoor-leaf { position: absolute; inset: 0; transform-origin: 0 50%; }
+.rm-pubdoor-wall, .rm-pubdoor-cut { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.rm-pubdoor-sign { position: absolute; left: 50%; top: 55%; width: 62%; max-width: none; border-radius: 3%; translate: -52% -50%; rotate: -3.2deg; box-shadow: 0.3cqi 0.7cqi 1.6cqi rgb(0 0 0 / 0.6); transition: filter var(--rm-fade) ease; }
+/* The handle: a brass bar that goes down before the door gives way. */
+.rm-pubdoor-handle { position: absolute; left: 80%; top: 50.2%; width: 14.5%; height: 1.9%; border-radius: 99px; background: linear-gradient(#f6dc93, #c1943d 45%, #6d4a16); box-shadow: 0.2cqi 0.5cqi 0.7cqi rgb(0 0 0 / 0.55); transform-origin: 92% 50%; }
+.rm-pubdoor-slit { position: absolute; z-index: 2; background: radial-gradient(50% 60% at 50% 20%, rgb(255 180 80 / 0.55), transparent); pointer-events: none; animation: rm-pubdoor-slit 5s ease-in-out infinite; }
+.rm-pubdoor > .rm-stube-thing { z-index: 4; }
+.rm-pubdoor .rm-stube-label { top: 24%; transform: translate(-50%, 0); font-size: clamp(13px, 4.2cqi, 19px); animation: rm-pubdoor-call 2.2s ease-in-out infinite; }
+.rm-pubdoor:not(.is-shut) :is(.rm-stube-label, .rm-pubdoor-slit) { visibility: hidden; }
+.rm-pubdoor.is-opening .rm-pubdoor-handle { animation: rm-pubdoor-handle 0.55s ease-out both; }
+.rm-pubdoor.is-opening .rm-pubdoor-leaf { animation: rm-pubdoor-open 1.25s cubic-bezier(0.5, 0.05, 0.3, 1) 0.4s both; }
+.rm-pubdoor.is-closing .rm-pubdoor-leaf { animation: rm-pubdoor-close 0.75s cubic-bezier(0.6, 0, 0.9, 0.6) both; }
+@keyframes rm-pubdoor-handle { 0% { transform: none; } 45%, 75% { transform: rotate(-24deg); } 100% { transform: none; } }
+@keyframes rm-pubdoor-open { from { transform: none; filter: none; } to { transform: rotateY(-82deg); filter: brightness(0.45); } }
+@keyframes rm-pubdoor-close { 0% { transform: rotateY(-62deg); } 82% { transform: rotateY(0); } 90% { transform: rotateY(-3deg); } 100% { transform: none; } }
+@keyframes rm-pubdoor-slit { 50% { opacity: 0.55; } }
+@keyframes rm-pubdoor-call { 50% { transform: translate(-50%, -14%) scale(1.06); } }
+
+/* Going through: the view walks up to the door, dark for a blink, and one stands inside. */
+.rm-pubdoor { scale: 1; }
+.rm-pubdoor.is-opening { z-index: 5; scale: 2.3; transition: scale 1.5s cubic-bezier(0.6, 0, 0.9, 0.5) 0.35s; }
+.rm-pubdoor-veil { position: absolute; inset: 0; z-index: 30; background: #0b0603; opacity: 0; pointer-events: none; transition: opacity 0.7s ease; }
+.rm-pubdoor-veil.is-on { opacity: 1; pointer-events: auto; transition: opacity 0.45s ease; }
+.rm-hobby.is-shut { visibility: hidden; }
+/* Back out. */
+.rm-pub-exit { position: absolute; right: 14px; top: 22px; z-index: 12; min-height: 48px; padding: 0 18px; border: 2px solid rgb(255 179 71 / 0.75); border-radius: 24px; background: rgb(20 11 5 / 0.86); color: #ffe9c4; font-size: 16px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rm-pub-exit:focus-visible { outline: 3px solid #ffd36b; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .rm-pubdoor.is-opening { scale: 1; transition: none; }
+  .rm-pubdoor *, .rm-pubdoor.is-opening .rm-pubdoor-leaf, .rm-pubdoor.is-closing .rm-pubdoor-leaf { animation: none; }
+}
+html.rm-eco .rm-pubdoor-slit, html.rm-eco .rm-pubdoor .rm-stube-label { animation: none; }

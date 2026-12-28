@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { DEEP_ATTR, type Look } from './StubeWind';
 import { isPowerMode } from '../lib/powerMode';
 
@@ -27,6 +27,10 @@ const DRIFT_AFTER = 2500;
 const DRIFT_SPEED = 0.03;
 const DRIFT_SOFT = 1.6;
 
+const WHOLE = { from: 0, to: 1 };
+/** So far past an edge (px), and it is meant. */
+const PULL = 90;
+
 const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v: number, lo = -1, hi = 1) => Math.max(lo, Math.min(hi, v));
 
@@ -37,8 +41,14 @@ export interface PanView { left: number; right: number }
  *  busy: an area is open, which ends the drift.
  *  still: no drifting (eco).
  *  main: how much of the width is the Stube itself; the rest is the hobby room next to it.
+ *  zone: the part of the width one can look around in (from, to); a new one jumps there,
+ *  to its `at` (0 … 1 between its edges). Pulling on past an edge calls onPull.
  *  led: the landing leads the view (lib/landing.ts), the drift waits. */
-export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false, main = 1) {
+export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false, main = 1, zone: { from: number; to: number; at?: number } = WHOLE, onPull?: (side: 'left' | 'right') => void) {
+  const zoneRef = useRef(zone);
+  const pullRef = useRef(onPull);
+  pullRef.current = onPull;
+  const enter = useRef<() => void>(() => {});
   const look = useRef<Look>({ x: 0, y: 0 });
   const go = useRef<(way: -1 | 1) => void>(() => {});
   const settle = useRef<() => void>(() => {});
@@ -66,6 +76,27 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     let inSight = true;
     let set: Look = { x: 9, y: 9 }; // the look last given to the page
 
+    // How far the view goes, in pan's own measure.
+    let lo = 0;
+    let hi = 1;
+    const within = (x: number) => clamp(x, lo, hi);
+    const limits = () => {
+      const { from, to } = zoneRef.current;
+      lo = spare.x ? clamp((from * width) / spare.x, 0, 1) : 0;
+      hi = spare.x ? clamp((to * width - el.clientWidth) / spare.x, lo, 1) : 1;
+    };
+    enter.current = () => {
+      limits();
+      const { at } = zoneRef.current;
+      halt();
+      if (at === undefined) return;
+      endDrift();
+      moved = true;
+      drag = null;
+      pan.x = lo + (hi - lo) * at;
+      update();
+    };
+
     const update = () => {
       layer.style.transform = `translate3d(${(-pan.x * spare.x).toFixed(2)}px, ${(-pan.y * spare.y).toFixed(1)}px, 0)`;
       const left = Math.round((pan.x * spare.x * 50) / width) / 50;
@@ -90,7 +121,9 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       width = layer.offsetWidth || 1;
       spare = { x: Math.max(0, layer.offsetWidth - el.clientWidth), y: Math.max(0, layer.offsetHeight - el.clientHeight) };
       spareMain = Math.max(0, width * main - el.clientWidth);
-      if (!moved) pan.x = spare.x ? clamp((middle * width - el.clientWidth / 2) / spare.x, 0, 1) : 0.5;
+      limits();
+      if (!moved) pan.x = spare.x ? (middle * width - el.clientWidth / 2) / spare.x : 0.5;
+      pan.x = within(pan.x);
       update();
     };
     const sizes = new ResizeObserver(measure);
@@ -114,10 +147,10 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       const top = DRIFT_SPEED * el.clientWidth;
       const at = pan.x * spare.x;
       // Turning takes this much way, so it comes to rest right at the edge.
-      const turn = Math.min(top * DRIFT_SOFT * (1 - Math.LN2), spare.x / 3);
-      if (way > 0 ? at >= spare.x - turn : at <= turn) way = -way;
+      const turn = Math.min(top * DRIFT_SOFT * (1 - Math.LN2), ((hi - lo) * spare.x) / 3);
+      if (way > 0 ? at >= hi * spare.x - turn : at <= lo * spare.x + turn) way = -way;
       pace += (way * top - pace) * (1 - Math.exp(-dt / DRIFT_SOFT));
-      pan.x = clamp((at + pace * dt) / spare.x, 0, 1);
+      pan.x = within((at + pace * dt) / spare.x);
       update();
     };
     const endDrift = () => {
@@ -139,7 +172,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       endDrift();
       moved = true;
       const from = pan.x;
-      const to = clamp(x, 0, 1);
+      const to = within(x);
       if (calm) {
         pan.x = to;
         return update();
@@ -161,7 +194,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       const step = (0.75 * el.clientWidth) / spare.x;
       const to = pan.x + way * step;
       // Hardly anything left after it: right to the edge.
-      glideTo(to < step * 0.4 ? 0 : to > 1 - step * 0.4 ? 1 : to, 170);
+      glideTo(to < lo + step * 0.4 ? lo : to > hi - step * 0.4 ? hi : to, 170);
     };
 
     // The landing: a spot (a share of the room's width) comes to the middle.
@@ -172,8 +205,8 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       if (y !== undefined) pan.y = y;
       const from = pan.x;
       // A spot in the Stube never pulls the hobby room into the picture.
-      const last = share < main ? spareMain / spare.x : 1;
-      const to = clamp((share * width - el.clientWidth / 2) / spare.x, share < main ? 0 : spareMain / spare.x, last);
+      const last = share < main ? Math.min(hi, spareMain / spare.x) : hi;
+      const to = clamp((share * width - el.clientWidth / 2) / spare.x, share < main ? lo : Math.max(lo, Math.min(last, spareMain / spare.x)), last);
       endDriftIf(share >= main);
       const t0 = performance.now();
       const step = (now: number) => {
@@ -195,7 +228,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       }
     };
 
-    let drag: { id: number; x: number; y: number; at: Pan; on: boolean; trail: { t: number; x: number }[] } | null = null;
+    let drag: { id: number; x: number; y: number; at: Pan; on: boolean; pulled?: boolean; trail: { t: number; x: number }[] } | null = null;
     let swiped = false;
     const onDown = (e: PointerEvent) => {
       // The landing's own buttons lie over the room (components/LandingCall.tsx).
@@ -222,7 +255,14 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
         }
         drag.trail = [...drag.trail.filter((p) => e.timeStamp - p.t < 100), { t: e.timeStamp, x: e.clientX }];
         // The room follows the finger, up and down too once it is a swipe.
-        if (spare.x) pan.x = clamp(drag.at.x - (e.clientX - drag.x) / spare.x, 0, 1);
+        const wish = drag.at.x - (e.clientX - drag.x) / (spare.x || 1);
+        if (spare.x) pan.x = within(wish);
+        const past = wish < lo ? (lo - wish) * spare.x : (wish - hi) * spare.x;
+        if (past > PULL && !drag.pulled) {
+          drag.pulled = true;
+          pullRef.current?.(wish < lo ? 'left' : 'right');
+          if (!drag) return;
+        }
         if (spare.y) pan.y = clamp(drag.at.y - (e.clientY - drag.y) / spare.y, 0, 1);
         return update();
       }
@@ -318,6 +358,11 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
   useEffect(() => {
     if (busy) settle.current();
   }, [busy]);
+  const { from, to, at } = zone;
+  useLayoutEffect(() => {
+    zoneRef.current = { from, to, at };
+    enter.current();
+  }, [from, to, at]);
   useEffect(() => lead.current(led), [led, room]);
 
   const step = useCallback((way: -1 | 1) => go.current(way), []);

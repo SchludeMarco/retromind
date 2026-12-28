@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Eine Tür zum S’Kneiple** (2026-12-28, PR #550):
+  In die Kneipe geht es jetzt durch eine alte Holztür am rechten Ende der
+  Stube, mit einem leicht schiefen Blechschild. Davor hörst du die Gäste schon
+  gedämpft. Tippst du die Tür an, geht die Klinke runter, sie knarrt auf, und du
+  stehst drin. Raus kommst du mit „Rausgehen“, der Zurück-Taste oder indem du am
+  linken Rand weiterwischst. Drinnen hängt das passende Schild.
+
 - **Der Hobbyraum ist jetzt eine Eckkneipe** (2026-12-28, PR #549):
   Eine alte Glühlampe an der Decke, Zigarettenrauch in der Luft, volle
   Aschenbecher und verschlissene Barhocker mit Rissen und Klebeband. Beim

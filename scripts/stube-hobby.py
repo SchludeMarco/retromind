@@ -380,17 +380,24 @@ def worn_floor():
 
 
 def pub_sign():
+    """The lettering of Marco's own sign (public/stube/hobby/schild.webp), as a board."""
+    src = Image.open(Path(__file__).resolve().parent.parent / 'public/stube/hobby/schild.webp').convert('RGB').resize((1024, 1536), Image.LANCZOS)
     w, h = 1500, 340
-    im = Image.new('RGB', (w, h), '#12301f')
+    name = src.crop((46, 62, 984, 482)).resize((715, 320), Image.LANCZOS)
+    im = Image.new('RGB', (w, h), '#e6c583')
+    n = blotches(w, h, 60, 3, 5)
+    im = tint(im, '#9a6a2c', 0.75 * np.clip(n - 0.45, 0, 1))
+    soft = Image.new('L', name.size, 0)
+    ImageDraw.Draw(soft).rectangle([14, 10, name.width - 15, name.height - 11], fill=255)
+    im.paste(name, ((w - name.width) // 2, 10), soft.filter(ImageFilter.GaussianBlur(7)))
     d = ImageDraw.Draw(im)
-    gold = '#d2a544'
-    d.rounded_rectangle([16, 16, w - 17, h - 17], 30, outline=gold, width=9)
-    d.rounded_rectangle([36, 36, w - 37, h - 37], 20, outline=gold, width=3)
-    d.text((w / 2 + 5, 142), 'Zur Zeitmaschine', font=font('playfair-display', 900, 150), fill='#06140c', anchor='mm')
-    d.text((w / 2, 136), 'Zur Zeitmaschine', font=font('playfair-display', 900, 150), fill=gold, anchor='mm')
-    d.text((w / 2, 268), '·  Bier  ·  Korn  ·  Frikadellen  ·', font=font('playfair-display', 700, 56), fill='#e9d8a8', anchor='mm')
-    n = blotches(w, h, 90, 3, 5)
-    return tint(im, '#1c1208', 0.95 * np.clip(n - 0.55, 0, 1) * 1.5 + 0.12)
+    for x, a, b in ((205, 'Bier', 'Schnaps'), (w - 205, 'Flipper', 'Dart')):
+        d.text((x, 118), a, font=font('playfair-display', 900, 78), fill='#17110d', anchor='mm')
+        d.text((x, 218), b, font=font('playfair-display', 900, 78), fill='#a3150f', anchor='mm')
+    d.rectangle([12, 12, w - 13, h - 13], outline='#a3150f', width=9)
+    edge = np.ones((h, w), np.float32)
+    edge[16:-16, 16:-16] = 0
+    return tint(im, '#3a1c0a', cv2.GaussianBlur(edge, (0, 0), 14) * (0.5 + n))
 
 
 def leather(kind):
@@ -836,7 +843,8 @@ def develop(a, name):
     im.save(OUT / f'{name}.webp', quality=84, method=6)
 
 
-def main():
+def stage():
+    """An empty scene seen through the eye of the photos."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
     s.render.engine = 'CYCLES'
@@ -858,6 +866,10 @@ def main():
     cam.sensor_fit, cam.sensor_width = 'HORIZONTAL', 36
     cam.lens = 36 * EYE * PXM / W
     cam.shift_y = -(H / 2 - 650) / W
+
+
+def main():
+    stage()
     room()
     flipper()
     kicker()

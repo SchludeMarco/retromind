@@ -21,6 +21,9 @@ import { TopicCheck } from './TopicCheck';
 import { tuneTv } from './StubeTv';
 import { CeilingTv } from './CeilingTv';
 import { HOBBY_THINGS, HOBBY_W, HobbyRoom } from './HobbyRoom';
+import { DOOR_AT, DOOR_W, PubDoor, type DoorState } from './PubDoor';
+import './pubDoor.css';
+import { openSound, setNearPub } from '../lib/pubSound';
 import { useTopic, type Place } from '../lib/topics';
 import type { Sparte } from '../phases/ExplorationPhase';
 import type { CapturedMemory } from '../types';
@@ -488,20 +491,55 @@ export const StubeHub: React.FC<{
     .sort((a, b) => Number(!(a === 'phone' && badges.phone) && spun.includes(a)) - Number(!(b === 'phone' && badges.phone) && spun.includes(b)));
   const caller = useRoomCall(roomRef, !open && !full && !landing.calling && !landing.party, callers);
   const W = roomWidth(room.wide);
-  // The hobby room joins on the right.
-  const all = W + HOBBY_W;
+  // On the right a piece of hall with a door, and behind the door the hobby room.
+  const all = W + DOOR_W + HOBBY_W;
   const main = W / all;
-  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main);
-  const pct = place(W);
-  // In the hobby room, the corner pub, once its door is in the middle of the
-  // view. Drifting past by itself is not going in: that must not switch the music.
+  const pubFrom = (W + DOOR_W) / all;
+  const doorX = (W + DOOR_W * DOOR_AT.x) / all;
+  // One is on this side of the door or on the other (Marco, 2026-12-28: "Um in
+  // den Hobbyraum zu kommen muss man erst durch eine Tür").
+  const wasIn = useRef(false);
   const [inPub, setInPub] = useState(false);
-  const pubAwake = !full && !open;
-  const feelPub = () => {
-    const mid = (view.left + 1 - view.right) / 2;
-    setInPub((was) => pubAwake && !lookRef.current.drift && mid > main + (was ? -0.01 : 0.02) * (1 - main));
+  const [door, setDoor] = useState<DoorState>('shut');
+  const [veil, setVeil] = useState(false);
+  const walks = useRef<number[]>([]);
+  useEffect(() => () => walks.current.forEach((t) => window.clearTimeout(t)), []);
+  const walk = (steps: [number, () => void][]) => {
+    walks.current.forEach((t) => window.clearTimeout(t));
+    walks.current = steps.map(([ms, fn]) => window.setTimeout(fn, ms));
   };
-  useEffect(feelPub, [view, main, pubAwake]);
+  const goIn = () => {
+    if (inPub || door !== 'shut') return;
+    openSound();
+    lookAt(doorX, 350);
+    setDoor('opening');
+    walk([[1450, () => setVeil(true)], [1950, () => { setInPub(true); setDoor('shut'); }], [2100, () => setVeil(false)]]);
+  };
+  const goOut = () => {
+    if (!inPub || veil) return;
+    setVeil(true);
+    walk([[480, () => { setInPub(false); setDoor('closing'); }], [560, () => setVeil(false)], [1400, () => setDoor('shut')]]);
+  };
+  const zone = inPub ? { from: pubFrom, to: 1, at: 0.12 } : { from: 0, to: pubFrom, at: wasIn.current ? 1 : undefined };
+  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main, zone, (side) => side === 'left' && inPub && goOut());
+  const pct = place(W);
+  const pubAwake = !full && !open;
+  useEffect(() => {
+    if (inPub) wasIn.current = true;
+  }, [inPub]);
+  // Another room, or the landing: one stands in the Stube again.
+  useEffect(() => {
+    walks.current.forEach((t) => window.clearTimeout(t));
+    wasIn.current = false;
+    setInPub(false);
+    setDoor('shut');
+    setVeil(false);
+  }, [roomId, full]);
+  useBackStep('rmPub', inPub, goOut);
+  // In front of the door one hears them; drifting past by itself does not count.
+  const listen = () => setNearPub(pubAwake && !inPub && !lookRef.current.drift && 1 - view.right > doorX);
+  useEffect(listen, [view, doorX, pubAwake, inPub]);
+  useEffect(() => () => setNearPub(false), []);
   const deepAt = (near: number) => deepVar(near, W);
 
   // The landing (lib/landing.ts): the room fills the screen from where it sits
@@ -775,8 +813,8 @@ export const StubeHub: React.FC<{
         className={`rm-stube-room${covered ? ' is-covered' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
         data-lights={dark ? landing.lit : undefined}
       >
-        <div ref={panRef} className="rm-stube-pan" onPointerUp={feelPub} style={{ aspectRatio: `${all} / ${H}` }}>
-        <div className="rm-stube-main" style={{ width: `${main * 100}%` }}>
+        <div ref={panRef} className="rm-stube-pan" onPointerUp={listen} style={{ aspectRatio: `${all} / ${H}` }}>
+        <div className="rm-stube-main" inert={inPub} style={{ width: `${main * 100}%` }}>
         <div className="rm-stube-scene">
           <div className="rm-stube-breath">
           <div ref={photosRef} className="rm-stube-photos">
@@ -881,8 +919,9 @@ export const StubeHub: React.FC<{
         })}
         </div>
         </div>
-        <div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${main * 100}%` }} aria-hidden="true" />
-        <HobbyRoom left={main} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} awake={!full && !open} weight={weight} inside={inPub} />
+<div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${pubFrom * 100}%` }} aria-hidden="true" />
+        <PubDoor left={main} width={DOOR_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} state={door} load={!full} onOpen={goIn} />
+        <HobbyRoom left={pubFrom} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} awake={pubAwake} weight={weight} inside={inPub && pubAwake} shut={!inPub} />
         </div>
         {dark && landing.film && <FilmLayer film={landing.film} className={landing.lit === LANDING_LAMP ? 'is-over' : ''} />}
         {landing.stage === 'lights' && landing.film && landing.lit === LANDING_LAMP && <div className="rm-land-lamp" aria-hidden="true" />}
@@ -904,13 +943,15 @@ export const StubeHub: React.FC<{
           />
         )}
         {landing.stage === 'mission' && landing.ask === 'mission' && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
+        {inPub && <button type="button" className="rm-pub-exit" onClick={() => { playTap(); goOut(); }}>🚪 {tr('Go out', 'Rausgehen')}</button>}
+        <div className={`rm-pubdoor-veil${veil ? ' is-on' : ''}`} aria-hidden="true" />
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {
-          if (view[side] < 0.03) return null;
-          const beyond = [
+          if (view[side] - (inPub ? (side === 'left' ? pubFrom : 0) : side === 'right' ? 1 - pubFrom : 0) < 0.03) return null;
+          const beyond = (inPub ? [{ id: 'out', label: tr('Way out', 'Ausgang'), at: pubFrom }, ...HOBBY_THINGS.map((t) => ({ id: t.id as string, label: t.label, at: (W + DOOR_W + t.at[0] + t.at[2] / 2) / all }))] : [
             ...THINGS.flatMap((t) => (room.things[t.id] ? [{ id: t.id as string, label: t.label, at: spot(room.things[t.id]!) }] : [])),
-            ...HOBBY_THINGS.map((t) => ({ id: t.id as string, label: t.label, at: (W + t.at[0] + t.at[2] / 2) / all })),
-          ].filter((t) => {
+            { id: 'pub', label: 'S’Kneiple', at: doorX },
+          ]).filter((t) => {
             const mid = t.at;
             return side === 'left' ? mid < view.left + 0.02 : mid > 1 - view.right - 0.02;
           });
@@ -968,8 +1009,8 @@ export const StubeHub: React.FC<{
             <span aria-hidden="true">{icon}</span> {name}
           </button>
         ))}
-        <button type="button" className="rm-stube-roombtn is-hobby" onClick={() => { playTap(); lookAt((W + HOBBY_W * 0.3) / all, 1100); }}>
-          <span aria-hidden="true">🍺</span> {tr('Hobby room', 'Hobbyraum')}
+        <button type="button" className="rm-stube-roombtn is-hobby" onClick={() => { playTap(); if (inPub) goOut(); else lookAt(doorX, 1100); }}>
+          <span aria-hidden="true">{inPub ? '🚪' : '🍺'}</span> {inPub ? tr('Back to the room', 'Zurück in die Stube') : tr('Hobby room', 'Hobbyraum')}
         </button>
         <EngineSwitch />
         <PartySwitch />
