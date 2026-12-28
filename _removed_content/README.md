@@ -343,3 +343,6 @@ gebaut oder ausgeliefert.
 - `kneipe-walzer/`: der berechnete Kneipenwalzer und das berechnete Gemurmel im
   S’Kneiple samt Skript (entfernt am 2026-12-28, ersetzt durch das Jazz-Klavier
   `public/audio/kneipe-klavier.mp3` und die echte Bar-Aufnahme).
+- `kneipe-klavier/`: das Jazz-Klavier aus der Musikbox im S’Kneiple samt Skript
+  (freesound 622423, CC0; entfernt am 2026-12-28 nach wenigen Stunden, ersetzt
+  durch die Soul-Ballade).
