@@ -135,13 +135,16 @@ const Guest: React.FC<{ who: Who; pct: (at: [number, number, number, number]) =>
       }),
     toast: (met) =>
       doing(async () => {
-        await run('talk', last - 2, 1100);
-        await sleep(160);
-        await run('talk', last, 130);
+        // The steps at which the two glasses are side by side.
+        const meet = who === 'kapuze' ? 5 : 6;
+        await run('talk', meet - 2, 800);
+        await sleep(180);
+        await run('talk', meet, 150);
         met();
-        await run('talk', last - 2, 260);
-        await sleep(350);
-        await run('talk', 0, 700);
+        await sleep(120);
+        await run('talk', meet - 1, 160);
+        await sleep(420);
+        await run('talk', 0, 600);
         await run('sip', last, 850);
         await sleep(between(900, 1500));
         await run('sip', 0, 1100);
