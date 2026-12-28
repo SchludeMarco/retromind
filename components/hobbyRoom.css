@@ -13,7 +13,7 @@
 @keyframes rm-hobby-glass { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.8; } }
 /* Under the green lamp the smoke stands in the light. */
 .rm-pub-cone { left: 8%; top: 27%; width: 84%; height: 34%; background: radial-gradient(50% 100% at 50% 0, rgb(255 226 160 / 0.3), rgb(255 214 140 / 0.08) 60%, transparent); }
-.rm-pub-smoke.is-back { top: 24%; height: 38%; opacity: 0.5; }
+.rm-pub-smoke.is-back { top: 24%; height: 44%; opacity: 0.55; }
 .rm-hobby .is-hobby-billard .rm-stube-label { top: -9%; transform: translate(-50%, 0); font-size: clamp(11px, 3.4cqi, 16px); }
 .rm-hobby .is-hobby-beer .rm-stube-label { top: auto; bottom: 0; transform: translate(-50%, 20%); }
 .rm-hobby .is-hobby-music .rm-stube-label { top: 53%; transform: translate(-50%, 0); }
@@ -28,8 +28,8 @@
 .rm-pub-thread { clip-path: polygon(0 0, 100% 0, 85% 55%, 54% 100%, 46% 100%, 15% 55%); }
 .rm-pub-thread img { position: absolute; left: 0; top: 0; width: 100%; height: 200%; max-width: none; animation: rm-pub-rise calc(6.5s + var(--rm-i) * 1.1s) linear infinite; }
 .rm-pub-thread::after { content: ''; position: absolute; inset: 0; }
-.rm-pub-smoke { left: 0; top: 14%; width: 200%; height: 52%; max-width: none; object-fit: fill; opacity: 0.55; animation: rm-pub-drift 95s linear infinite alternate; }
-.rm-pub-smoke.is-second { left: auto; right: 0; top: 34%; height: 44%; opacity: 0.38; animation: rm-pub-drift-back 70s linear infinite alternate; }
+.rm-pub-smoke { left: 0; top: 6%; width: 200%; height: 62%; max-width: none; object-fit: fill; opacity: 0.72; animation: rm-pub-drift 60s linear infinite alternate; }
+.rm-pub-smoke.is-second { left: auto; right: 0; top: 30%; height: 58%; opacity: 0.55; animation: rm-pub-drift-back 44s linear infinite alternate; }
 .rm-pub-dip { inset: 0; background: #0c0603; opacity: 0; animation: rm-pub-dip 23s linear infinite; }
 /* Coming in, the bulb takes a moment. */
 .rm-hobby.is-inside .rm-pub-dip { animation: rm-pub-enter 1.5s linear 1, rm-pub-dip 23s linear 1.5s infinite; }

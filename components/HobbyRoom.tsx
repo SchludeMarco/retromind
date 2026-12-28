@@ -179,8 +179,8 @@ export const HobbyRoom: React.FC<{
           <i className="rm-pub-bulb" style={pct(BULB)} />
           {music && <i className="rm-pub-box" style={pct([1770, 540, 286, 620])} />}
           {SMOKES.map(([x, y, k], i) => <span key={i} className="rm-pub-thread" style={{ ...pct([x - 40 * k, y - 330 * k, 80 * k, 330 * k]), ['--rm-i' as string]: i }}><img src="/stube/hobby/faden.webp" alt="" /></span>)}
-          <img className="rm-pub-smoke" src="/stube/hobby/rauch.webp" alt="" />
-          <img className="rm-pub-smoke is-second" src="/stube/hobby/rauch.webp" alt="" />
+          <img className="rm-pub-smoke" src="/stube/hobby/schwaden.webp" alt="" />
+          <img className="rm-pub-smoke is-second" src="/stube/hobby/schwaden.webp" alt="" />
           <i className="rm-pub-dip" />
         </div>
       )}
@@ -206,7 +206,7 @@ export const HobbyRoom: React.FC<{
         {load && (
           <div className="rm-pub-air" aria-hidden="true">
             <i className="rm-pub-cone" />
-            <img className="rm-pub-smoke is-back" src="/stube/hobby/rauch.webp" alt="" />
+            <img className="rm-pub-smoke is-back" src="/stube/hobby/schwaden.webp" alt="" />
             <span className="rm-pub-thread" style={{ ...back([PUB_W + 706, 440, 66, 272]), ['--rm-i' as string]: 2 }}><img src="/stube/hobby/faden.webp" alt="" /></span>
           </div>
         )}

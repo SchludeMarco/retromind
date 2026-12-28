@@ -12,39 +12,56 @@ import { whenRunning } from './startupFade';
 // alles wieder wie gewohnt werden"): a waltz from the music box and the murmur
 // of the guests, both computed by scripts/kneipe-ton.py. While one is inside,
 // RetroMind's own music waits; outside it comes back as it was. A tap on the
-// music box switches the waltz off, and one's own music plays in the pub.
+// music box switches the waltz off, and one's own music plays in the pub until
+// one leaves; the next visit begins with the waltz again (Marco, 2026-12-28: "kommt
+// jetzt irgendwie überhaupt gar keine Musik von alleine").
 
 // The files carry a quarter second of the loop's end before it and of its
 // start after it, so the silence MP3 adds at the edges is never heard.
 const LEAD = 0.25;
 const TRACKS = {
-  waltz: { url: '/audio/kneipe-walzer.mp3', seconds: 41.86045351473923, gain: () => 0.42 * getMusicVolume() },
+  // It follows the music slider, but gently: Spotify's own app and its embedded
+  // player don't follow it at all, so with the slider low the waltz used to
+  // drown while the own music was paused for it. Only at zero it is silent.
+  waltz: { url: '/audio/kneipe-walzer.mp3', seconds: 41.86045351473923, gain: () => 0.85 * Math.sqrt(getMusicVolume()) },
   guests: { url: '/audio/kneipe-gemurmel.mp3', seconds: 24, gain: () => 0.1 },
 };
 type TrackId = keyof typeof TRACKS;
 
-const KEY = 'retromind.pubmusic';
 const listeners = new Set<() => void>();
-let on = read();
+let on = true;
 let inside = false;
 /** One stands in front of its door: the guests are heard through the wood. */
 let near = false;
-
-function read(): boolean {
-  try {
-    return localStorage.getItem(KEY) !== '0';
-  } catch {
-    return true;
-  }
-}
 
 const running = new Map<TrackId, { src: AudioBufferSourceNode; gain: GainNode; wall: BiquadFilterNode; stop?: number }>();
 const starting = new Set<TrackId>();
 
 const level = (id: TrackId) => ((!inside && !(near && id === 'guests')) || isMuted() || (id === 'waltz' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1));
 
+let waking = false;
+/** Phones only play sound after a tap, and take it away again in the background. */
+function wake(c: AudioContext) {
+  if (c.state === 'running') return;
+  void c.resume().then(update).catch(() => undefined);
+  if (waking) return;
+  waking = true;
+  window.addEventListener(
+    'pointerup',
+    () => {
+      waking = false;
+      if (inside || near) wake(c);
+    },
+    { once: true, capture: true }
+  );
+}
+
 function update() {
-  holdMusicFor('pub', inside && on);
+  const c = running.get('waltz')?.gain.context as AudioContext | undefined;
+  // One's own music only makes way once the waltz really plays: never silence.
+  // With sound off (or in the background) it stays as it was.
+  if (!inside || !on || !isMuted()) holdMusicFor('pub', inside && on && getMusicVolume() > 0 && c?.state === 'running');
+  if (c && inside && !isMuted()) wake(c);
   (Object.keys(TRACKS) as TrackId[]).forEach((id) => {
     const to = level(id);
     const r = running.get(id);
@@ -78,8 +95,7 @@ async function start(id: TrackId) {
     starting.delete(id);
     return;
   }
-  // Phones only play sound after a first tap on the page.
-  if (c.state !== 'running') window.addEventListener('pointerup', () => void c.resume().catch(() => undefined), { once: true, capture: true });
+  wake(c);
   whenRunning(c, () => {
     starting.delete(id);
     if (running.has(id) || !level(id)) return;
@@ -104,6 +120,11 @@ async function start(id: TrackId) {
 export function setInPub(next: boolean) {
   if (next === inside) return;
   inside = next;
+  // Whoever comes in hears the music box, whatever it was switched to last time.
+  if (inside && !on) {
+    on = true;
+    listeners.forEach((fn) => fn());
+  }
   update();
 }
 
@@ -111,6 +132,9 @@ export function setInPub(next: boolean) {
 export function setNearPub(next: boolean) {
   if (next === near) return;
   near = next;
+  // The waltz is fetched at the door, so it plays as soon as one is inside.
+  const c = near ? sharedAudioContext() : null;
+  if (c) void loadRecording(c, TRACKS.waltz.url);
   update();
 }
 
@@ -142,11 +166,6 @@ export function doorSound(entering: boolean) {
 
 export function togglePubMusic(): boolean {
   on = !on;
-  try {
-    localStorage.setItem(KEY, on ? '1' : '0');
-  } catch {
-    /* not kept, still applies for this visit */
-  }
   // A coin, a click, the arm of the record player.
   tone(2900, 2500, 0.09, 'triangle', 0.08);
   window.setTimeout(() => noise(on ? 900 : 500, 0.09, 0.3, 1.2), 160);
