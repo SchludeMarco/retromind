@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Echte Kneipengeräusche im S’Kneiple** (2026-12-28, PR #551):
+  Im Hintergrund hörst du jetzt eine echte Bar mit Stimmen und Geklapper,
+  durch die Tür schon gedämpft. Alle paar Sekunden stößt irgendwo jemand an,
+  manchmal mit einem „Cheers!“, und ist dein Bier gezapft, klirrt es auch bei
+  dir. Wer die Aufnahmen gemacht hat, steht unten am Aushang.
 - **Im S’Kneiple spielt die Musik wieder von allein** (2026-12-28, PR #551):
   Der Walzer aus der Musikbox war viel zu leise und ging im Gemurmel unter,
   während deine eigene Musik schon Pause hatte. Jetzt ist er deutlich zu hören

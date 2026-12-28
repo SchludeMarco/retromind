@@ -163,7 +163,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   rauchen und brummeln beim Antippen
   ([`components/PubGuests.tsx`](components/PubGuests.tsx), gerendert mit
   [`scripts/stube-guests.py`](scripts/stube-guests.py)).
-  Drinnen klingen Türglocke, Gemurmel und ein eigener Walzer aus der Musikbox
+  Im Hintergrund läuft eine echte Bar, und immer wieder stößt jemand an
+  (freesound.org 636042 von USBMED_Ambiences_Sound_Library, CC BY 4.0, und
+  179438 von HDM2013, CC BY 3.0, geschnitten mit
+  [`scripts/kneipe-bar.py`](scripts/kneipe-bar.py); die Namen stehen unten am
+  Aushang). Drinnen klingen Türglocke, Gemurmel und ein eigener Walzer aus der Musikbox
   ([`lib/pubSound.ts`](lib/pubSound.ts), berechnet mit
   [`scripts/kneipe-ton.py`](scripts/kneipe-ton.py)), die eigene Musik wartet so
   lange; ein Tipp auf die Musikbox schaltet für diesen Besuch um, und draußen ist alles wie zuvor.

@@ -83,5 +83,6 @@ html.rm-eco .rm-pub-air * { animation: none; }
 .rm-notice-photo { margin: 8px 0 2px; }
 .rm-notice-photo img { display: block; max-width: 100%; max-height: 190px; border-radius: 10px; background: #fff; }
 .rm-notice-photo figcaption { margin-top: 3px; font-size: 13px; opacity: 0.8; }
-.rm-notice-photo a { text-decoration: underline; }
+.rm-notice-photo a, .rm-notice-sounds a { text-decoration: underline; }
+.rm-notice-sounds { margin: 16px 0 0; font-size: 13px; line-height: 1.5; opacity: 0.8; }
 @media (prefers-reduced-motion: reduce) { .rm-hobby-glass, .rm-hobby-say, .rm-pub-air *, .rm-hobby.is-inside .rm-pub-dip, .rm-pub-pour { animation: none; } .rm-pub-dusk { transition: none; } .rm-hobby-steam span { animation: none; opacity: 0.4; } }
