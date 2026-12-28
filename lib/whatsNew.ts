@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Lebendige Bilder an der Wand': {
+    title: 'Living pictures on the wall',
+    text: 'Framed pictures with real scenes of the time now hang in the room: Zermatt 1955, Apollo 11, Bella Italia, Loch Ness, the Nürburgring, Berlin 1989, the solar eclipse of 1999, the summer of 2006 and more. Something is always moving in them. Tap a picture and it really gets going, with sound: the rocket flies out of its frame, Nessie surfaces, the ball comes right at you. Living pictures also hang in the hobby room and in the hall of the Gaming edition.',
+  },
   'Jederzeit zu einem anderen Datum reisen': {
     title: 'Travel to another date at any time',
     text: 'At the very top left there is now a glowing button, “Another date”. Below it you see which time you are in right now. One tap, pick a decade and a year, and the journey starts. New: you can also choose the day and month; your birthday is preset. You no longer have to wait for the speedometer.',

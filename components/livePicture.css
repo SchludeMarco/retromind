@@ -1,0 +1,142 @@
+/* Framed pictures in which something moves (components/LivePicture.tsx).
+   1 unit of the picture (300 × 200) is a third of a cqw of its stage. Only
+   translate, scale, rotate and opacity move. */
+.rm-pic { position: absolute; container-type: inline-size; transition: scale 0.45s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.rm-pic.is-live { z-index: 2; }
+.rm-pic.is-tapped { scale: 1.32; z-index: 3; }
+.rm-pic-hang { position: absolute; inset: 0; box-shadow: -2.2cqw 2.8cqw 3.4cqw rgb(30 14 4 / 0.5), -0.6cqw 0.8cqw 0.9cqw rgb(30 14 4 / 0.55); transition: box-shadow 0.45s ease; }
+.is-tapped .rm-pic-hang { box-shadow: -5cqw 8cqw 10cqw rgb(20 8 2 / 0.55), 0 0 12cqw rgb(255 214 130 / 0.55); }
+.rm-pic-in, .rm-pic-out, .rm-pic-stage, .rm-pic-dusk, .rm-pic-glass, .rm-pic-frame, .rm-part { position: absolute; }
+.rm-pic-in { overflow: hidden; background: #1c1420; }
+.rm-pic-out { clip-path: inset(0); }
+.is-live .rm-pic-out { clip-path: none; }
+.rm-pic-stage { container-type: inline-size; }
+.rm-pic-bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.rm-part { max-width: none; display: block; }
+.rm-pic-dusk { inset: 0; background: #1a0d08; transition: opacity 0.6s ease; }
+.rm-pic-glass { inset: 0; box-shadow: inset -1cqw 1.4cqw 2.4cqw rgb(10 4 0 / 0.55); background: linear-gradient(112deg, transparent 58%, rgb(255 255 255 / 0.13) 58.5% 68%, transparent 68.5% 72%, rgb(255 255 255 / 0.08) 72.5% 76%, transparent 76.5%); }
+.rm-pic-frame { inset: 0; border-style: solid; border-color: transparent; border-image-slice: 40; border-image-repeat: stretch; transition: filter var(--rm-fade, 0.6s) ease; }
+.rm-pic-button { background: none; border: 0; padding: 0; cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+.rm-pic-button:focus-visible { outline: 3px solid #ffd36b; outline-offset: 2px; }
+
+/* --- at rest --- */
+.is-cloud { animation: rm-p-drift 16s ease-in-out infinite alternate; }
+@keyframes rm-p-drift { from { translate: -12cqw 0; } to { translate: 10cqw 1cqw; } }
+.is-cogtrain { rotate: -8.1deg; transform-origin: 50% 88%; }
+.is-thrust, .is-smoke, .is-splash, .is-splash-in, .is-splash-off, .is-exhaust, .is-burner, .is-rocket-a, .is-rocket-b, .is-rocket-c,
+.is-darkness, .is-corona, .is-moon, .is-whale, .is-shot-a, .is-shot-b, .is-boom-a, .is-boom-b { opacity: 0; }
+.is-darkness { background: #050822; }
+.is-bus { animation: rm-p-idle 0.42s ease-in-out infinite alternate; }
+.is-racer { animation: rm-p-idle 0.24s ease-in-out infinite alternate; }
+@keyframes rm-p-idle { to { translate: 0 0.25cqw; } }
+/* She keeps an eye above the water. */
+.is-monster { clip-path: inset(-60cqw -60cqw 0 -60cqw); translate: 0 0; transform: translateY(66%); animation: rm-p-peek 6s ease-in-out infinite alternate; }
+@keyframes rm-p-peek { from { transform: translateY(84%); clip-path: inset(-60cqw -60cqw 84% -60cqw); } to { transform: translateY(66%); clip-path: inset(-60cqw -60cqw 66% -60cqw); } }
+.is-sun { animation: rm-p-sun 5s ease-in-out infinite alternate; }
+@keyframes rm-p-sun { to { scale: 1.07; } }
+.is-balloon-a { animation: rm-p-float 5.5s ease-in-out infinite alternate; }
+.is-balloon-b { scale: 0.62; animation: rm-p-float 7s ease-in-out -3s infinite alternate; }
+@keyframes rm-p-float { from { translate: 0 1.6cqw; rotate: -2deg; } to { translate: 2cqw -2.4cqw; rotate: 2deg; } }
+.is-aurora-a { animation: rm-p-aurora 6s ease-in-out infinite alternate; }
+.is-aurora-b { opacity: 0.75; animation: rm-p-aurora 8.5s ease-in-out -4s infinite alternate-reverse; }
+@keyframes rm-p-aurora { from { translate: -3cqw 0; opacity: 0.55; scale: 1 0.88; } to { translate: 4cqw 1cqw; opacity: 1; scale: 1 1.12; } }
+.is-lava { transform-origin: 53% 100%; scale: 0.3; animation: rm-p-bubble 0.9s ease-in-out infinite alternate; }
+@keyframes rm-p-bubble { from { scale: 0.24 0.18; } to { scale: 0.32 0.36; } }
+.is-rex { transform-origin: 42% 100%; animation: rm-p-breath 1.6s ease-in-out infinite alternate; }
+@keyframes rm-p-breath { to { scale: 1.015 1.035; } }
+.is-alien-a, .is-alien-b { animation: rm-p-step 1.6s steps(1) infinite; }
+.is-alien-b { animation-direction: reverse; }
+@keyframes rm-p-step { 0%, 100% { translate: -2cqw 0; } 25% { translate: 0 0.7cqw; } 50% { translate: 2cqw 0; } 75% { translate: 0 0.7cqw; } }
+.is-ship { animation: rm-p-hover 1.8s ease-in-out infinite alternate; }
+@keyframes rm-p-hover { from { translate: -1.6cqw 0; } to { translate: 1.6cqw -0.8cqw; } }
+.is-dunker { transform-origin: 40% 100%; animation: rm-p-breath 0.7s ease-in-out infinite alternate; }
+
+/* --- the action --- */
+.is-live .is-cogtrain { animation: rm-p-cog var(--rm-ms) ease-in-out both; }
+@keyframes rm-p-cog { 0% { translate: 0 0; } 58% { translate: 112cqw -15.9cqw; opacity: 1; } 60% { translate: 112cqw -15.9cqw; opacity: 0; } 61% { translate: -58cqw 8.2cqw; opacity: 0; } 63% { translate: -52cqw 7.4cqw; opacity: 1; } 100% { translate: 0 0; } }
+
+.is-live .is-saturn { animation: rm-p-launch var(--rm-ms) both; }
+@keyframes rm-p-launch {
+  0%, 12% { translate: 0 0; } 14% { translate: 0.4cqw 0; } 16% { translate: -0.4cqw 0; } 18% { translate: 0.4cqw 0; } 20% { translate: -0.4cqw 0; } 22% { translate: 0 0; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  66% { translate: 1cqw -120cqw; opacity: 1; } 67% { opacity: 0; translate: 1cqw -120cqw; } 68%, 84% { translate: 0 0; opacity: 0; } 100% { opacity: 1; translate: 0 0; }
+}
+.is-live .is-thrust { transform-origin: 50% 0; animation: rm-p-launch var(--rm-ms) both, rm-p-burn 0.09s linear infinite alternate, rm-p-thrust var(--rm-ms) both; animation-composition: replace; }
+@keyframes rm-p-thrust { 0%, 12% { opacity: 0; } 16%, 66% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes rm-p-burn { from { scale: 0.9 0.8; } to { scale: 1.08 1.15; } }
+.is-live .is-smoke { animation: rm-p-smoke var(--rm-ms) ease-out both; }
+@keyframes rm-p-smoke { 0%, 12% { opacity: 0; scale: 0.3; } 30% { opacity: 1; scale: 1.5; } 55% { opacity: 0.9; scale: 2.3 1.7; } 90%, 100% { opacity: 0; scale: 2.8 1.9; } }
+
+.is-live .is-bus { transform-origin: 30% 90%; animation: rm-p-bus var(--rm-ms) both; }
+@keyframes rm-p-bus { 0% { translate: 0 0; rotate: 0deg; } 7% { rotate: -4deg; } 12% { translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); } 56% { translate: 96cqw 0; opacity: 1; } 58% { translate: 96cqw 0; opacity: 0; } 59% { translate: -76cqw 0; opacity: 0; } 61% { translate: -72cqw 0; opacity: 1; animation-timing-function: cubic-bezier(0.1, 0.6, 0.3, 1); } 94% { translate: 0 0; rotate: 0deg; } 97% { rotate: 2deg; } 100% { translate: 0 0; rotate: 0deg; } }
+.is-live .is-racer { animation: rm-p-race var(--rm-ms) both; }
+.is-live .is-exhaust { animation: rm-p-race var(--rm-ms) both, rm-p-flame var(--rm-ms) both; }
+@keyframes rm-p-race { 0% { translate: 0 0; } 4%, 10%, 16% { translate: 0.5cqw -0.3cqw; } 7%, 13% { translate: -0.5cqw 0; } 17% { translate: -3cqw 0; animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.7); } 42% { translate: 118cqw 0; opacity: 1; } 43% { translate: 118cqw 0; opacity: 0; } 58% { translate: -80cqw 0; opacity: 0; } 59% { translate: -78cqw 0; opacity: 1; animation-timing-function: cubic-bezier(0.1, 0.7, 0.2, 1); } 100% { translate: 0 0; } }
+@keyframes rm-p-flame { 0%, 14% { opacity: 0; scale: 0.4; } 17%, 20%, 24%, 28%, 41% { opacity: 1; scale: 1.5; } 18%, 22%, 26% { opacity: 0.7; scale: 1; } 43%, 100% { opacity: 0; } }
+
+.is-live .is-monster { transform-origin: 30% 100%; clip-path: none; animation: rm-p-rise var(--rm-ms) ease-in-out both; }
+@keyframes rm-p-rise { 0% { transform: translateY(70%); clip-path: inset(-60cqw -60cqw 70% -60cqw); } 22% { transform: translateY(-4%) scale(1.28, 1.42); clip-path: inset(-60cqw -60cqw 0 -60cqw); } 34% { transform: scale(1.3) rotate(-5deg); clip-path: inset(-60cqw -60cqw 0 -60cqw); } 46% { transform: scale(1.3) rotate(4deg); } 58% { transform: scale(1.3) rotate(-5deg); } 70% { transform: scale(1.3) rotate(0deg); clip-path: inset(-60cqw -60cqw 0 -60cqw); } 88%, 100% { transform: translateY(84%); clip-path: inset(-60cqw -60cqw 84% -60cqw); } }
+.is-splash, .is-splash-in, .is-splash-off { transform-origin: 50% 100%; }
+.is-live .is-splash { animation: rm-p-splash calc(var(--rm-ms) * 0.24) ease-out 0.1s, rm-p-splash calc(var(--rm-ms) * 0.24) ease-out calc(var(--rm-ms) * 0.7); }
+@keyframes rm-p-splash { 0% { opacity: 0; scale: 0.5 0; } 35% { opacity: 1; scale: 1.1 1.3; } 100% { opacity: 0; scale: 1.5 0.2; } }
+
+.is-live .is-rocket-a { animation: rm-p-burst calc(var(--rm-ms) * 0.42) ease-out 0.3s 2 both; }
+.is-live .is-rocket-b { animation: rm-p-burst calc(var(--rm-ms) * 0.42) ease-out 1s 2 both; }
+.is-live .is-rocket-c { animation: rm-p-burst calc(var(--rm-ms) * 0.42) ease-out 1.6s 1 both; }
+@keyframes rm-p-burst { 0% { opacity: 0; scale: 0.05; translate: 0 6cqw; } 8% { opacity: 1; scale: 0.2; translate: 0 0; } 45% { opacity: 1; scale: 1.25; } 100% { opacity: 0; scale: 1.5; translate: 0 6cqw; } }
+
+.is-live .is-moon { animation: rm-p-moon var(--rm-ms) ease-in-out both; }
+@keyframes rm-p-moon { 0% { translate: 17cqw -9cqw; opacity: 0; } 10% { opacity: 0.9; } 36%, 66% { translate: 0 0; opacity: 1; } 92% { opacity: 0.9; } 100% { translate: -17cqw 9cqw; opacity: 0; } }
+.is-live .is-darkness { animation: rm-p-dark var(--rm-ms) ease-in both; }
+@keyframes rm-p-dark { 0%, 14% { opacity: 0; } 36%, 66% { opacity: 0.8; } 88%, 100% { opacity: 0; } }
+.is-live .is-corona { animation: rm-p-corona var(--rm-ms) both; }
+@keyframes rm-p-corona { 0%, 33% { opacity: 0; scale: 0.8; rotate: 0deg; } 39% { opacity: 1; scale: 1.25; } 52% { scale: 1.1; } 64% { opacity: 1; scale: 1.3; } 69%, 100% { opacity: 0; scale: 0.9; rotate: 24deg; } }
+
+.is-live .is-ball { animation: rm-p-shot var(--rm-ms) both; }
+@keyframes rm-p-shot { 0% { translate: 0 0; scale: 1; rotate: 0deg; } 10% { translate: 0 1cqw; scale: 1.06 0.9; animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.6); } 40% { translate: 10cqw -34cqw; scale: 4.6; rotate: 400deg; opacity: 1; } 48% { translate: 14cqw -34cqw; scale: 7; rotate: 460deg; opacity: 0; } 49% { translate: 0 -80cqw; scale: 1; rotate: 0deg; opacity: 0; } 55% { opacity: 1; translate: 0 -60cqw; animation-timing-function: ease-in; } 68% { translate: 0 0; animation-timing-function: ease-out; } 78% { translate: 0 -14cqw; animation-timing-function: ease-in; } 87% { translate: 0 0; animation-timing-function: ease-out; } 92% { translate: 0 -4cqw; animation-timing-function: ease-in; } 100% { translate: 0 0; rotate: 360deg; } }
+
+.is-live .is-balloon-a { animation: rm-p-ascend var(--rm-ms) both; }
+.is-live .is-burner { animation: rm-p-ascend var(--rm-ms) both, rm-p-fire var(--rm-ms) both; }
+@keyframes rm-p-ascend { 0% { translate: 0 0; scale: 1; animation-timing-function: ease-in; } 56% { translate: 8cqw -84cqw; scale: 1.45; opacity: 1; rotate: 5deg; } 60% { translate: 8cqw -90cqw; opacity: 0; } 61% { translate: -10cqw 60cqw; scale: 1; opacity: 0; rotate: -3deg; } 66% { opacity: 1; animation-timing-function: ease-out; } 100% { translate: 0 1.6cqw; opacity: 1; rotate: -2deg; } }
+@keyframes rm-p-fire { 0%, 12%, 16%, 28%, 32%, 44%, 60%, 100% { opacity: 0; } 3%, 9%, 19%, 25%, 35%, 41% { opacity: 1; } }
+.is-live .is-balloon-b { animation: rm-p-wander var(--rm-ms) ease-in-out both; }
+@keyframes rm-p-wander { 50% { translate: 9cqw -22cqw; scale: 0.8; rotate: 5deg; } }
+
+.is-live .is-whale { animation: rm-p-breach var(--rm-ms) both; }
+@keyframes rm-p-breach { 0%, 6% { translate: -16cqw 26cqw; rotate: 48deg; opacity: 0; scale: -0.9 0.9; } 12% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1); } 32% { translate: 0 -24cqw; rotate: 8deg; opacity: 1; scale: -1.5 1.5; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); } 50% { translate: 21cqw 14cqw; rotate: -44deg; opacity: 1; scale: -1.1 1.1; } 54%, 100% { translate: 23cqw 24cqw; rotate: -50deg; opacity: 0; scale: -0.9 0.9; } }
+.is-live .is-splash-in { animation: rm-p-splash 1s ease-out 0.25s; }
+.is-live .is-splash-off { animation: rm-p-splash 1.4s ease-out calc(var(--rm-ms) * 0.48); }
+.is-live .is-aurora-a { animation: rm-p-blaze calc(var(--rm-ms) / 4) ease-in-out 4 alternate; }
+@keyframes rm-p-blaze { from { translate: -4cqw 0; scale: 1 0.9; } to { translate: 5cqw 2cqw; scale: 1 1.5; } }
+
+.is-live .is-rex { animation: rm-p-roar var(--rm-ms) both; }
+@keyframes rm-p-roar { 0% { scale: 1; translate: 0 0; } 9% { translate: 3cqw -3cqw; } 12% { translate: 4cqw 0; } 21% { translate: 7cqw -3cqw; } 24% { translate: 8cqw 0; scale: 1.1; } 34%, 42%, 50%, 58% { translate: 10cqw 4cqw; scale: 1.55; rotate: -5deg; } 38%, 46%, 54% { translate: 11cqw 4cqw; scale: 1.6; rotate: -2deg; } 66% { translate: 10cqw 4cqw; scale: 1.5; rotate: 0deg; } 100% { translate: 0 0; scale: 1; } }
+.is-live .is-lava { animation: rm-p-erupt calc(var(--rm-ms) / 5) ease-out 0.7s 4; }
+@keyframes rm-p-erupt { 0% { scale: 0.3; opacity: 1; } 55% { scale: 1.1 1.35; opacity: 1; } 100% { scale: 1.4 0.9; opacity: 0; } }
+
+.is-live .is-shot-a { animation: rm-p-shoot 0.35s linear 0.1s both; }
+.is-live .is-shot-b { animation: rm-p-shoot 0.35s linear 0.7s both; }
+@keyframes rm-p-shoot { 0% { opacity: 1; translate: 0 6cqw; } 95% { opacity: 1; translate: 0 -11cqw; } 100% { opacity: 0; translate: 0 -11cqw; } }
+.is-live .is-alien-b { animation: rm-p-hit var(--rm-ms) steps(1) both; }
+.is-live .is-alien-a { animation: rm-p-hit var(--rm-ms) steps(1) 0.6s both; }
+@keyframes rm-p-hit { 0% { opacity: 1; translate: 0 0; } 9.5% { opacity: 0; } 84% { opacity: 1; } 100% { opacity: 1; } }
+.is-live .is-boom-a { animation: rm-p-boom 0.6s ease-out 0.44s both; }
+.is-live .is-boom-b { animation: rm-p-boom 0.6s ease-out 1.04s both; }
+@keyframes rm-p-boom { 0% { opacity: 0; scale: 0.2; } 15% { opacity: 1; } 60% { opacity: 1; scale: 1.3; } 100% { opacity: 0; scale: 1.7; } }
+.is-live .is-ship { animation: rm-p-escape var(--rm-ms) both; }
+@keyframes rm-p-escape { 0%, 28% { translate: 0 0; } 33% { translate: 0 2.5cqw; scale: 1.05; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); } 56% { translate: 3cqw -100cqw; scale: 2.3; opacity: 1; } 60% { translate: 3cqw -110cqw; scale: 2.4; opacity: 0; } 61% { translate: 0 30cqw; scale: 1; opacity: 0; } 74% { opacity: 1; translate: 0 16cqw; } 100% { translate: 0 0; } }
+
+.is-live .is-dunker { animation: rm-p-dunk var(--rm-ms) both; }
+@keyframes rm-p-dunk { 0% { translate: 0 0; scale: 1; } 8% { translate: -2cqw 0; scale: 1.05 0.88; animation-timing-function: cubic-bezier(0.2, 0.5, 0.5, 1); } 26% { translate: 33cqw -21cqw; scale: 1.2; } 44% { translate: 36cqw -17cqw; scale: 1.2; animation-timing-function: ease-in; } 54% { translate: 31cqw 0; scale: 1.05 0.93; } 60% { translate: 31cqw 0; scale: 1; } 100% { translate: 0 0; scale: 1; } }
+.is-live .is-hoopball { animation: rm-p-hoopball var(--rm-ms) both; }
+@keyframes rm-p-hoopball { 0% { translate: 0 0; scale: 1; } 8% { translate: -2cqw 4cqw; animation-timing-function: cubic-bezier(0.2, 0.5, 0.5, 1); } 26% { translate: 42cqw -15cqw; scale: 1.15; animation-timing-function: ease-in; } 32% { translate: 42.5cqw -2cqw; } 44% { translate: 38cqw 26cqw; scale: 1.5; animation-timing-function: ease-out; } 52% { translate: 28cqw 4cqw; scale: 2.2; animation-timing-function: ease-in; } 60% { translate: 14cqw 34cqw; scale: 3; opacity: 1; animation-timing-function: ease-out; } 68% { translate: -6cqw 14cqw; scale: 4; opacity: 0; } 86% { translate: 0 0; scale: 1; opacity: 0; } 100% { translate: 0 0; scale: 1; opacity: 1; } }
+.is-hoop { transform-origin: 88% 10%; }
+.is-live .is-hoop { animation: rm-p-hoop var(--rm-ms) both; }
+@keyframes rm-p-hoop { 0%, 25% { rotate: 0deg; scale: 1; } 28% { rotate: -14deg; scale: 1 1.25; } 34% { rotate: 7deg; scale: 1.05 0.85; } 40% { rotate: -5deg; scale: 1 1.1; } 46% { rotate: 3deg; } 52%, 100% { rotate: 0deg; scale: 1; } }
+
+/* The Stube rests, or the phone is to be spared: nothing moves by itself. */
+.is-still:not(.is-live) .rm-part { animation-play-state: paused; }
+html.rm-eco .rm-pic:not(.is-live) .rm-part { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rm-pic { transition: none; }
+  .rm-pic .rm-part, .rm-pic.is-live .rm-part { animation: none; }
+}

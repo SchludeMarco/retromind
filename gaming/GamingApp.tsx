@@ -57,6 +57,7 @@ import { ADVENT_EVENT, readOpened } from '../lib/advent';
 import { ADVENT_GIFTS, ADVENT_PRIZES, adventLog, adventSeason, huntSpot, openHunts } from './lib/advent';
 import { CHALLENGE_REWARD, dailyChallenge, RESULT_EVENT, todaysLog } from './lib/challenge';
 import { asksMeaningOfLife, cheatFor, Egg } from './lib/eggs';
+import { LivePicture, PictureButton } from '../components/LivePicture';
 import { toggleMuted, useMuted, withMuteParam } from '../lib/mute';
 import { withGoogleParam } from '../lib/googleLogin';
 import { IMPRINT_URL, PRIVACY_URL, setConsent } from '../lib/privacy';
@@ -1219,6 +1220,18 @@ export const GamingApp: React.FC = () => {
               <span className="pixel-font">{tr('📜 LEGEND OF THE DAY · TRUE OR MYTH?', '📜 LEGENDE DES TAGES · WAHR ODER MYTHOS?')}</span>
               <span>{dayLegend.claim} ►</span>
             </button>
+          )}
+
+          {/* Living pictures on the wall of the hall (Marco, 2026-12-28: "Auch den Bereich Gaming nicht vergessen"). */}
+          {view === 'catalog' && (
+            <div className="hall-pictures">
+              {(['arcade', 'ring', 'rucker'] as const).map((id) => (
+                <div key={id} className="hall-picture">
+                  <LivePicture id={id} frame="chrom" w={330} h={230} edge={14} style={{ inset: 0 }} still={reducedMotion} />
+                  <PictureButton id={id} style={{ position: 'absolute', inset: 0, zIndex: 4 }} />
+                </div>
+              ))}
+            </div>
           )}
 
           {view === 'legends' && (

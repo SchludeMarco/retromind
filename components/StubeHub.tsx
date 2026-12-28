@@ -8,8 +8,7 @@ import { useWindowWeather } from '../lib/weather';
 import { setStubeRoom, stubeRoomKind, useStubeRoom, type StubeRoomId, type StubeRoomKind } from '../lib/stubeRoom';
 import { useStubeTime, useStubeTints, type StubeTints } from '../lib/stubeStyle';
 import { useEffectLevel } from '../lib/powerMode';
-import { WallThings } from './WallThings';
-import { wallOf } from '../lib/wallThings';
+import { WallPictureButtons, WallThings } from './WallThings';
 import { StubeWind, deepVar, roomWidth, type WindRoom } from './StubeWind';
 import { useStubePan } from './useStubePan';
 import { EngineSwitch } from './EngineSwitch';
@@ -791,10 +790,10 @@ export const StubeHub: React.FC<{
             ) : null
           )}
           {/* Things typical of the decade. */}
-          <WallThings key={roomId} roomId={roomId} year={stubeTime?.year ?? 1985} weight={weight} pct={pct} deep={deepAt(1)} tint={tints.wall} tinted={0.85 - weight('evening') * 0.25 - weight('night') * 0.45} />
+          <WallThings key={roomId} roomId={roomId} year={stubeTime?.year ?? 1985} weight={weight} pct={pct} deep={deepAt(1)} tint={tints.wall} tinted={0.85 - weight('evening') * 0.25 - weight('night') * 0.45} paused={!!open || full || covered || eco || videosBig} />
           {full && <div className="rm-land-dark" style={{ opacity: dark ? [0.93, 0.82, 0.7, 0.58, 0.42, 0][landing.lit] : 0 }} aria-hidden="true" />}
           {/* Fairy lights, neon, running screens, the radio, party lights. */}
-          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered || eco || videosBig} sign={!!wallOf(roomId, stubeTime?.year ?? 1985).sign} />
+          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered || eco || videosBig} />
           <div ref={lampRef} className="rm-stube-lamp rm-deep" style={{ ...pct(...LAMP_BOX), ...deepAt(LAMP_NEAR) }} aria-hidden="true">
             <div className={`rm-stube-lamp-swing${swing ? ` is-swing-${swing % 2 ? 'a' : 'b'}` : ''}`}>
               {shotsShown.map((s) => (
@@ -838,6 +837,8 @@ export const StubeHub: React.FC<{
           </div>
         </div>
         <div ref={hitsRef} className="rm-stube-hits">
+        {/* First, so everything else lies over them. */}
+        <WallPictureButtons roomId={roomId} year={stubeTime?.year ?? 1985} pct={pct} deep={deepAt(1)} onPlay={(x) => lookAt(x / all, 500)} />
         <button
           type="button"
           className={`rm-stube-thing rm-deep is-lamp${pick !== 'auto' ? ' is-picked' : ''}`}

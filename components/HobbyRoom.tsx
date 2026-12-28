@@ -4,8 +4,10 @@ import { useBackStep } from '../lib/backStep';
 import type { RoomShot } from '../lib/daylight';
 import { vibrate } from '../lib/haptics';
 import { tr } from '../lib/i18n';
+import { isEco } from '../lib/powerMode';
 import { noise, ROOM_GAMES, tone, type RoomGameId } from '../lib/roomGames';
 import { playTap } from '../lib/uiSounds';
+import { LivePicture, PictureButton, useRestlessPictures } from './LivePicture';
 import { NoticeList } from './NoticeList';
 import { GamePlay } from './RoomGames';
 import './hobbyRoom.css';
@@ -33,6 +35,9 @@ export const HOBBY_THINGS: { id: HobbyId; label: string; icon: string; color: st
   { id: 'coffee', label: tr('Coffee', 'Kaffee'), icon: '☕', color: '#ffd9a0', at: [1186, 582, 280, 212] },
 ];
 const pct = ([x, y, w, h]: Rect): React.CSSProperties => ({ left: `${(x / HOBBY_W) * 100}%`, top: `${(y / HOBBY_H) * 100}%`, width: `${(w / HOBBY_W) * 100}%`, height: `${(h / HOBBY_H) * 100}%` });
+
+/** The living picture of the gaming corner, above the pinball machine. */
+const PICTURE: Rect = [112, 306, 286, 186];
 
 const BREW_MS = 4200;
 const SAYINGS = [
@@ -77,6 +82,8 @@ export const HobbyRoom: React.FC<{
   }, [awake]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
+  useRestlessPictures(['rucker'], awake && load && !isEco());
+
   const brew = () => {
     if (cup && !cup.ready) return;
     timers.current.forEach((t) => window.clearTimeout(t));
@@ -96,6 +103,7 @@ export const HobbyRoom: React.FC<{
       {load && shots.map(({ s, style }) => <img key={s} src={`/stube/hobby/${s}.webp`} alt="" aria-hidden="true" decoding="async" className="rm-stube-photo" style={style} />)}
       <div className="rm-hobby-neon" style={pct([470, 330, 480, 130])} aria-hidden="true" />
       <div className="rm-hobby-glass" style={pct([366, 524, 206, 172])} aria-hidden="true" />
+      {load && <LivePicture id="rucker" frame="schwarz" w={PICTURE[2]} h={PICTURE[3]} style={{ ...pct(PICTURE), zIndex: 3 }} bright={Number(bright)} still={!awake} />}
       {/* The notice hangs in the light of the room like the rest. */}
       <div className="rm-hobby-note" style={{ ...pct([866, 486, 150, 200]), filter: `brightness(${bright})` }} aria-hidden="true">
         <b>{tr('All of back then', 'Alles von damals')}</b>
@@ -106,6 +114,7 @@ export const HobbyRoom: React.FC<{
           {[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ left: `${14 + i * 15}%`, animationDelay: `${i * 0.37}s` }} />)}
         </div>
       )}
+      <PictureButton id="rucker" className="rm-stube-thing is-picture" style={{ ...pct(PICTURE), ['--rm-area' as string]: '#ffd36b' }} />
       {HOBBY_THINGS.map((t) => (
         <button
           key={t.id}
