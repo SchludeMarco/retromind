@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Sanfter Übergang und besserer Mix im S’Kneiple** (2026-12-28, PR #PRNR):
+- **Sanfter Übergang und besserer Mix im S’Kneiple** (2026-12-28, PR #552):
   Schon wenn die Kneipentür aufgeht, wird deine eigene Musik leiser und geht
   aus, während der Walzer erst gedämpft herausklingt und drinnen voll da ist.
   In der Android-App braucht das sanfte Leiserwerden einmal die neue
