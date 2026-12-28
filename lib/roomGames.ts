@@ -10,7 +10,7 @@ import { isMuted } from './mute';
 // components/RoomGames.tsx; the games: components/roomgames/. Best results stay on the device and go to the friends'
 // table (api/highscores.js) once one has initials.
 
-export type RoomGameId = 'flipper' | 'kicker' | 'dart';
+export type RoomGameId = 'flipper' | 'kicker' | 'dart' | 'billard';
 
 export interface RoomGame {
   id: RoomGameId;
@@ -50,18 +50,26 @@ export const ROOM_GAMES: Record<RoomGameId, RoomGame> = {
     ),
     show: (n) => tr(`${n} darts`, `${n} Pfeile`),
   },
+  billard: {
+    id: 'billard', icon: '🎱', title: tr('Pool', 'Billard'), color: '#2fbf71', board: 'stubebillard',
+    how: tr(
+      'Eight-ball: whoever pots first gets solids or stripes. Pot all of yours, then the black 8. Move your finger over the table to aim, then pull the cue at the bottom to the right and let go. Pot one of yours and you go on. After a foul the other side may put the white ball anywhere.',
+      '8-Ball: Wer zuerst versenkt, bekommt die Vollen oder die Halben. Versenk alle deine Kugeln, dann die schwarze 8. Mit dem Finger auf dem Tisch zielst du, dann ziehst du unten den Queue nach rechts und lässt los. Triffst du eine von deinen ins Loch, bist du weiter dran. Nach einem Foul darf der andere die Weiße hinlegen, wo er will.'
+    ),
+    show: (n) => (n === 1 ? tr('1 win in a row', '1 Sieg in Folge') : tr(`${n} wins in a row`, `${n} Siege in Folge`)),
+  },
 };
 
 // --- best results --------------------------------------------------------------
 
-interface Saved { best: Partial<Record<RoomGameId, number>>; posted: Partial<Record<RoomGameId, number>>; streak: number }
+interface Saved { best: Partial<Record<RoomGameId, number>>; posted: Partial<Record<RoomGameId, number>>; streak: number; pool: number }
 const KEY = 'retromind.roomGames';
 const listeners = new Set<() => void>();
 const read = (): Saved => {
-  const none: Saved = { best: {}, posted: {}, streak: 0 };
+  const none: Saved = { best: {}, posted: {}, streak: 0, pool: 0 };
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    return s && typeof s === 'object' ? { best: s.best ?? {}, posted: s.posted ?? {}, streak: Number(s.streak) || 0 } : none;
+    return s && typeof s === 'object' ? { best: s.best ?? {}, posted: s.posted ?? {}, streak: Number(s.streak) || 0, pool: Number(s.pool) || 0 } : none;
   } catch {
     return none;
   }
@@ -86,6 +94,10 @@ export const useRoomGames = (): Saved =>
 /** Wins in a row at the football table; a defeat ends them. */
 export const kickerStreak = () => saved.streak;
 export const setKickerStreak = (streak: number) => save({ streak });
+
+/** The same at the pool table. */
+export const poolStreak = () => saved.pool;
+export const setPoolStreak = (pool: number) => save({ pool });
 
 const better = (g: RoomGame, a: number, b: number) => (g.low ? a < b : a > b);
 /** Keeps a result; true if it is a new best. */

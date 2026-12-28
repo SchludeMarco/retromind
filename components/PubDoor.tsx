@@ -1,7 +1,7 @@
 import React from 'react';
 import type { RoomShot } from '../lib/daylight';
 import { tr } from '../lib/i18n';
-import { HOBBY_H, HOBBY_W } from './HobbyRoom';
+import { HOBBY_H, PUB_W } from './HobbyRoom';
 
 // The door between the Stube and the corner pub (Marco, 2026-12-28: "Um in den
 // Hobbyraum zu kommen muss man erst durch eine Tür"), with the sign he made for
@@ -33,7 +33,7 @@ export const PubDoor: React.FC<{
       <div className="rm-pubdoor-wall" aria-hidden="true">{pictures()}</div>
       <div className="rm-pubdoor-hole" style={{ left: pc(LEAF.x / DOOR_W), top: pc(LEAF.y / HOBBY_H), width: pc(LEAF.w / DOOR_W), height: pc(LEAF.h / HOBBY_H) }} aria-hidden="true">
         {/* What one sees through it: the counter under the bulb. */}
-        {load && state !== 'shut' && <img className="rm-pubdoor-pub" src="/stube/hobby/evening.webp" alt="" style={{ width: pc((HOBBY_W / LEAF.w) * 0.62) }} />}
+        {load && state !== 'shut' && <img className="rm-pubdoor-pub" src="/stube/hobby/evening.webp" alt="" style={{ width: pc((PUB_W / LEAF.w) * 0.62) }} />}
         <div className="rm-pubdoor-leaf">
           <div className="rm-pubdoor-cut">
             {/* The whole picture, moved so that only the leaf shows. */}

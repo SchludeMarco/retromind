@@ -1,0 +1,10 @@
+/* The regulars at the counter (components/PubGuests.tsx). */
+/* In front of the posters, behind the labels. */
+.rm-guest { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.rm-guest-legs, .rm-guest-top { position: absolute; background-repeat: no-repeat; transition: filter var(--rm-fade) ease; }
+.rm-guest-legs { background-size: 100% 100%; }
+.rm-guest-top { background-size: 400% 300%; background-position: 0 0; }
+.rm-guest-puff { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgb(226 212 190 / 0.6), rgb(226 212 190 / 0.2) 55%, transparent); animation: rm-guest-puff 4.2s ease-out both; }
+@keyframes rm-guest-puff { from { opacity: 0; transform: scale(0.15); } 18% { opacity: 1; } to { opacity: 0; transform: translate(75%, -120%) scale(2.6); } }
+.rm-hobby-main > .rm-stube-thing.is-guest { z-index: 4; }
+@media (prefers-reduced-motion: reduce) { .rm-guest-puff { display: none; } }
