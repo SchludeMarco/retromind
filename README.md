@@ -202,10 +202,18 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   CC0-Aufnahme). Unter Musik wird er leiser, bei Fernsehen, Nachrichten,
   Ansagen, im Hintergrund und bei „Ton aus“ ist er still. „Motor an / Motor
   aus“ unter dem Zimmer schaltet ihn ab, gemerkt pro Gerät.
+- **Lebendige Bilder** ([`components/LivePicture.tsx`](components/LivePicture.tsx),
+  Motive in [`lib/livePictures.ts`](lib/livePictures.ts), Plätze in
+  [`lib/wallThings.ts`](lib/wallThings.ts)): gerahmte Bilder mit echten Orten und
+  Ereignissen des Jahrzehnts. Ab und zu regt sich eines von selbst, beim
+  Antippen läuft die ganze Szene mit Ton ab und verlässt den Rahmen. Auch im
+  Hobbyraum und in der Gaming-Edition. Gezeichnet mit
+  [`scripts/stube-pictures.py`](scripts/stube-pictures.py). Im Sparmodus und bei
+  „Bewegung reduzieren“ ruhen sie.
 - **Leuchten und Neon in der Stube** ([`components/StubeGlow.tsx`](components/StubeGlow.tsx)):
   Fernseher und Computer zeigen kleine gezeichnete Szenen (Sonnenuntergang,
   Testbild, Farbwirbel, Weltraumspiel, Labyrinth) und färben die Wand mit
-  ihrem Licht. Dazu Lichterketten, Neonrahmen und Neonschilder, pulsierende
+  ihrem Licht. Dazu Lichterketten, Neonrahmen, pulsierende
   Lautsprecher mit Equalizer, Licht und Signal an der Eisenbahn, funkelnde
   Leuchtsterne; Farben je Jahrzehnt, nachts am stärksten. „Party“ unter dem
   Zimmer schaltet wandernde Scheinwerfer und Discokugel dazu, gemerkt pro

@@ -28,7 +28,6 @@ interface Glow {
   bulbs?: Dot[];
   /** Neon tubes round the posters, with the colour (index into colors). */
   frames?: [Rect, number][];
-  sign?: 'sunset' | 'moon';
   speakers: { at: [Dot, Dot]; r: number };
   /** The display of the radio, where the equalizer runs. */
   display?: Rect;
@@ -46,7 +45,6 @@ const GLOWS: Record<StubeRoomId, Glow> = {
     colors: ['#ff2fa0', '#19f0ff', '#ffb01f', '#9a4bff'],
     tv: ['drive', 'bars', 'stars'],
     garlands: [[8, 640]],
-    sign: 'sunset',
     speakers: { at: [[826, 802], [943, 802]], r: 22 },
     display: [849, 767, 70, 9],
   },
@@ -54,7 +52,6 @@ const GLOWS: Record<StubeRoomId, Glow> = {
     colors: ['#ff4d4d', '#ffd21f', '#37e36b', '#3fa2ff'],
     tv: ['bars', 'stars', 'waves'],
     garlands: [[8, 640]],
-    sign: 'moon',
     speakers: { at: [[823, 802], [925, 802]], r: 20 },
   },
   jugendzimmer70: {
@@ -62,7 +59,7 @@ const GLOWS: Record<StubeRoomId, Glow> = {
     tv: ['plasma', 'bars', 'stars'],
     pc: { at: [1402, 715, 112, 84], scenes: ['paddles'], near: 1.12 },
     garlands: [[8, 640], [1066, 1730]],
-    frames: [[[341, 385, 139, 190], 0], [[500, 429, 112, 164], 1], [[1081, 412, 262, 168], 2], [[1367, 377, 158, 227], 1], [[1545, 380, 184, 247], 0]],
+    frames: [[[341, 385, 139, 190], 0], [[500, 429, 112, 164], 1], [[1070, 401, 284, 190], 2], [[1367, 377, 158, 227], 1], [[1545, 380, 184, 247], 0]],
     speakers: { at: [[814, 802], [930, 802]], r: 25 },
     display: [842, 755, 59, 12],
     train: { windows: [[1562, 1286], [1621, 1286]], signal: [[1692, 1217], [1692, 1240]], loco: [1540, 1352] },
@@ -72,7 +69,7 @@ const GLOWS: Record<StubeRoomId, Glow> = {
     tv: ['drive', 'plasma', 'bars'],
     pc: { at: [1452, 697, 128, 96], scenes: ['shooter'], near: 1.12 },
     garlands: [[8, 640], [1066, 1730]],
-    frames: [[[283, 434, 171, 191], 1], [[489, 432, 118, 165], 0], [[1139, 416, 288, 166], 0], [[1444, 373, 145, 147], 1], [[1610, 450, 143, 187], 3]],
+    frames: [[[272, 423, 193, 213], 1], [[489, 432, 118, 165], 0], [[1133, 396, 300, 196], 0], [[1444, 373, 145, 147], 1], [[1610, 450, 143, 187], 3]],
     speakers: { at: [[808, 803], [940, 803]], r: 27 },
     display: [817, 756, 109, 14],
     train: { windows: [[1683, 1297], [1726, 1297]], signal: [[1777, 1223], [1777, 1243]], loco: [1650, 1350] },
@@ -82,7 +79,7 @@ const GLOWS: Record<StubeRoomId, Glow> = {
     tv: ['waves', 'drive', 'plasma'],
     pc: { at: [1407, 674, 129, 103], scenes: ['waves', 'stars'], near: 1.12 },
     garlands: [[1066, 1730]],
-    frames: [[[1081, 408, 285, 147], 0], [[1387, 344, 229, 162], 1]],
+    frames: [[[1074, 396, 292, 186], 0], [[1387, 344, 229, 162], 1]],
     speakers: { at: [[803, 797], [948, 797]], r: 23 },
     display: [849, 751, 54, 16],
     train: { windows: [[1685, 1289], [1724, 1289]], signal: [[1775, 1227], [1775, 1246]], loco: [1705, 1345] },
@@ -93,7 +90,7 @@ const GLOWS: Record<StubeRoomId, Glow> = {
     pc: { at: [1412, 646, 166, 120], scenes: ['maze', 'waves'], near: 1.12 },
     garlands: [[1066, 1730]],
     bulbs: [[39, 386], [91, 361], [143, 329], [187, 355], [243, 363], [298, 383], [352, 361], [399, 348], [441, 352], [488, 338]],
-    frames: [[[1079, 412, 287, 143], 0], [[1391, 346, 225, 160], 1]],
+    frames: [[[1074, 396, 292, 186], 0], [[1391, 346, 225, 160], 1]],
     speakers: { at: [[802, 799], [957, 799]], r: 23 },
     display: [844, 749, 49, 17],
     train: { windows: [[1684, 1291], [1724, 1291]], signal: [[1778, 1230], [1778, 1246]], loco: [1705, 1343] },
@@ -103,7 +100,7 @@ const GLOWS: Record<StubeRoomId, Glow> = {
     tv: ['drive', 'plasma'],
     pc: { at: [1454, 697, 108, 88], scenes: ['maze', 'stars'], near: 1.12 },
     garlands: [[8, 640], [1066, 1730]],
-    frames: [[[1171, 420, 271, 137], 0], [[1477, 379, 139, 192], 2], [[1634, 426, 113, 178], 1]],
+    frames: [[[1166, 398, 281, 182], 0], [[1477, 379, 139, 192], 2], [[1634, 426, 113, 178], 1]],
     speakers: { at: [[768, 783], [905, 783]], r: 26 },
     display: [813, 738, 52, 20],
     train: { windows: [[1675, 1290], [1717, 1290]], signal: [[1769, 1230], [1769, 1250]], loco: [1672, 1343] },
@@ -371,9 +368,7 @@ export const StubeGlow: React.FC<{
   /** 0 by day … 1 by lamplight and at night. */
   lit: number;
   paused: boolean;
-  /** Whether the neon sign hangs (lib/wallThings.ts). */
-  sign?: boolean;
-}> = ({ roomId, W, screen, flat, tvNear, radioNear, trainNear, lit, paused, sign = true }) => {
+}> = ({ roomId, W, screen, flat, tvNear, radioNear, trainNear, lit, paused }) => {
   const g = GLOWS[roomId];
   const picked = useParty();
   // Turning up the radio after the landing lights the party for a while.
@@ -430,22 +425,6 @@ export const StubeGlow: React.FC<{
           </svg>
         </div>
       ))}
-      {g.sign && sign && (
-        <div className="rm-stube-fx rm-glow-part" style={{ ...pct(g.sign === 'moon' ? 245 : 260, g.sign === 'moon' ? 340 : 415, g.sign === 'moon' ? 140 : 200, g.sign === 'moon' ? 130 : 170), ...strength }}>
-          {g.sign === 'moon' ? (
-            <svg className="rm-glow-neon rm-deep is-1" style={deep(1)} viewBox="0 0 140 130">
-              <Tube color={g.colors[1]}><path d="M72 28a38 38 0 1 0 26 62a32 32 0 0 1 -26 -62z" /></Tube>
-              <Tube color={g.colors[3]}><path d="M104 32l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" /></Tube>
-            </svg>
-          ) : (
-            <svg className="rm-glow-neon rm-deep is-1" style={deep(1)} viewBox="0 0 200 170">
-              <Tube color={g.colors[2]}><path d="M48 104a52 52 0 0 1 104 0" /></Tube>
-              <Tube color={g.colors[0]}><path d="M34 104H166M50 120H150M68 136H132" /></Tube>
-              <Tube color={g.colors[1]}><path d="M84 104V78M84 78q-14 -12 -26 0M84 78q-4 -16 -20 -14M84 78q4 -16 20 -14M84 78q14 -12 26 0" /></Tube>
-            </svg>
-          )}
-        </div>
-      )}
       {g.stars && (
         <div className="rm-stube-fx rm-glow-part" style={{ ...pct(0, 0, W, 220), opacity: lit }}>
           {[0, 1].map((k) => (

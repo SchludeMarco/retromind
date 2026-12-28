@@ -1,0 +1,18 @@
+// Aus components/StubeGlow.tsx: das Neonschild (Palme vor Sonne im Wohnzimmer, Mond im Kinderzimmer).
+// Glow hatte dazu `sign?: 'sunset' | 'moon'`, StubeGlow die Eigenschaft `sign`.
+      {g.sign && sign && (
+        <div className="rm-stube-fx rm-glow-part" style={{ ...pct(g.sign === 'moon' ? 245 : 260, g.sign === 'moon' ? 340 : 415, g.sign === 'moon' ? 140 : 200, g.sign === 'moon' ? 130 : 170), ...strength }}>
+          {g.sign === 'moon' ? (
+            <svg className="rm-glow-neon rm-deep is-1" style={deep(1)} viewBox="0 0 140 130">
+              <Tube color={g.colors[1]}><path d="M72 28a38 38 0 1 0 26 62a32 32 0 0 1 -26 -62z" /></Tube>
+              <Tube color={g.colors[3]}><path d="M104 32l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" /></Tube>
+            </svg>
+          ) : (
+            <svg className="rm-glow-neon rm-deep is-1" style={deep(1)} viewBox="0 0 200 170">
+              <Tube color={g.colors[2]}><path d="M48 104a52 52 0 0 1 104 0" /></Tube>
+              <Tube color={g.colors[0]}><path d="M34 104H166M50 120H150M68 136H132" /></Tube>
+              <Tube color={g.colors[1]}><path d="M84 104V78M84 78q-14 -12 -26 0M84 78q-4 -16 -20 -14M84 78q4 -16 20 -14M84 78q14 -12 26 0" /></Tube>
+            </svg>
+          )}
+        </div>
+      )}

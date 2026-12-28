@@ -320,3 +320,11 @@ gebaut oder ausgeliefert.
   Jugend, die einmal am Tag nach der Landung kam (entfernt am 2026-12-25,
   steckt jetzt im Thema Gaming von `components/TopicCheck.tsx`). `checkDue()` und
   `checkShown()` dazu standen in `lib/gameYouth.ts` vor PR #535.
+- `stube-wand/`: Wanddeko der Stube, die keinen Platz mehr hat (u. a. Drachen,
+  Rakete, Pixelherz, „HOME“, Spiegel, Pennyboard, Gitarre, Polaroid-Leine),
+  entfernt am 2026-12-28, ersetzt durch die lebendigen Bilder (Marco: „Die
+  Bilder an der Wand in der Stube sind doch ein bisschen dürftig“). Gerendert
+  mit `scripts/stube-wall.py`.
+- `StubeGlow-neonschild.tsx.txt`: das Neonschild mit Palme und Sonne im
+  Wohnzimmer der 80er und der Neonmond, entfernt am 2026-12-28, weil dort jetzt
+  ein lebendiges Bild hängt.
