@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Im S’Kneiple startet der Walzer jetzt wirklich immer** (2026-12-28, PR #PRNR):
+- **Im S’Kneiple startet der Walzer jetzt wirklich immer** (2026-12-28, PR #553):
   Stand der Musikregler auf null, blieb die Musikbox stumm, und auch deine
   eigene Musik lief einfach weiter. Jetzt geht deine Musik beim Öffnen der Tür
   auf jeden Fall aus, und der Walzer startet von allein. Die
