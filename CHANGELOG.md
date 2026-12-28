@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Soul-Ballade in der Kneipe** (2026-12-28, PR #PRNR):
+- **Soul-Ballade in der Kneipe** (2026-12-28, PR #555):
   Aus der Musikbox im S’Kneiple kommt jetzt eine romantische Soul-Ballade mit
   Gitarre statt des Klaviers. Wer sie gemacht hat, steht unten am Aushang.
 - **Leben am Tresen** (2026-12-28, PR #554):
