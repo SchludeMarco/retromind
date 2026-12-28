@@ -149,7 +149,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Lichtstimmungen): Flipper, Tischkicker (gegen den Computer oder zu zweit an
   einem Handy) und Dart (301) zum Selberspielen
   ([`components/roomgames/`](components/roomgames/)), mit Bestenliste, dazu ein
-  Tresen mit Kaffeemaschine und ein Aushang mit Marken (samt freien Fotos von
+  Tresen mit Kaffeemaschine und Zapfhahn. Er ist eine kleine Eckkneipe: eine
+  einzige Glühlampe, Rauch in der Luft, Aschenbecher, verschlissene Barhocker.
+  Drinnen klingen Türglocke, Gemurmel und ein eigener Walzer aus der Musikbox
+  ([`lib/pubSound.ts`](lib/pubSound.ts), berechnet mit
+  [`scripts/kneipe-ton.py`](scripts/kneipe-ton.py)), die eigene Musik wartet so
+  lange; ein Tipp auf die Musikbox schaltet um, und draußen ist alles wie zuvor.
+  Außerdem hängt dort ein Aushang mit Marken (samt freien Fotos von
   Wikimedia Commons), Games, Spielzeug, Naschen, Technik und Fernsehen von
   damals zum Abhaken ([`lib/oldBrands.ts`](lib/oldBrands.ts)).
   Beim Antippen schwingt die Lampe wie ein echtes Pendel an der Decke aus
@@ -210,6 +216,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Urheber und Lizenz). Antippen, und die Zeitung wirbelt groß ins Bild. Auch im
   Hobbyraum und in der Gaming-Edition. Ist ein Foto nicht zu haben, steht dort
   eine Zeichnung oder das Jahr.
+- **Echte alte Werbung** ([`components/OldPosters.tsx`](components/OldPosters.tsx),
+  [`lib/oldPosters.ts`](lib/oldPosters.ts)): vier gemeinfreie Plakate von
+  Wikimedia Commons hinter der Theke im Hobbyraum. Antippen, und eins rollt sich
+  groß aus. Sie liegen über den gerenderten Plakaten der Fotos.
 - **Leuchten und Neon in der Stube** ([`components/StubeGlow.tsx`](components/StubeGlow.tsx)):
   Fernseher und Computer zeigen kleine gezeichnete Szenen (Sonnenuntergang,
   Testbild, Farbwirbel, Weltraumspiel, Labyrinth) und färben die Wand mit

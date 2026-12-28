@@ -5,9 +5,11 @@ import type { RoomShot } from '../lib/daylight';
 import { vibrate } from '../lib/haptics';
 import { tr } from '../lib/i18n';
 import { noise, ROOM_GAMES, tone, type RoomGameId } from '../lib/roomGames';
+import { doorSound, setInPub, togglePubMusic, usePubMusic } from '../lib/pubSound';
 import { playTap } from '../lib/uiSounds';
 import { FramedPaper, PaperButton } from './Newspaper';
 import { NoticeList } from './NoticeList';
+import { OldPosters } from './OldPosters';
 import { GamePlay } from './RoomGames';
 import './hobbyRoom.css';
 
@@ -16,13 +18,17 @@ import './hobbyRoom.css';
 // vielleicht einer Kaffeemaschine oder weiterem Inventar"): pinball, table
 // football and darts to play, a counter whose coffee machine really brews, posters,
 // and a notice with everything of back then to page through. One simply swipes on into it.
+// Since 2026-12-28 it is a small corner pub ("Wenn man in den Hobbyraum geht,
+// soll es sein als ob man in eine kleine Eckkneipe in einer Stadt geht"): one
+// old bulb, smoke in the air, ashtrays, a beer tap, worn stools and a music box
+// (lib/pubSound.ts). Outside everything is as before.
 // Rendered by scripts/stube-hobby.py in the four lights of the Stube.
 
 /** As wide as a wide Stube, in the pixels of the photos (1536 high). */
 export const HOBBY_W = 2048;
 const HOBBY_H = 1536;
 
-type HobbyId = RoomGameId | 'coffee' | 'brands' | 'notice';
+type HobbyId = RoomGameId | 'coffee' | 'brands' | 'notice' | 'beer' | 'music';
 type Rect = [number, number, number, number];
 /** From left to right; what is listed later lies in front. */
 export const HOBBY_THINGS: { id: HobbyId; label: string; icon: string; color: string; at: Rect }[] = [
@@ -32,12 +38,36 @@ export const HOBBY_THINGS: { id: HobbyId; label: string; icon: string; color: st
   { id: 'notice', label: tr('Notice', 'Aushang'), icon: '📌', color: '#fff1c4', at: [866, 486, 150, 200] },
   { id: 'brands', label: tr('Brands of old', 'Marken von früher'), icon: '🏷️', color: '#ffb347', at: [1046, 342, 724, 240] },
   { id: 'coffee', label: tr('Coffee', 'Kaffee'), icon: '☕', color: '#ffd9a0', at: [1186, 582, 280, 212] },
+  { id: 'beer', label: tr('Beer tap', 'Zapfhahn'), icon: '🍺', color: '#f0a52a', at: [1474, 600, 230, 196] },
+  { id: 'music', label: tr('Music box', 'Musikbox'), icon: '🎶', color: '#ff8a1f', at: [1792, 562, 242, 584] },
 ];
 const pct = ([x, y, w, h]: Rect): React.CSSProperties => ({ left: `${(x / HOBBY_W) * 100}%`, top: `${(y / HOBBY_H) * 100}%`, width: `${(w / HOBBY_W) * 100}%`, height: `${(h / HOBBY_H) * 100}%` });
 
 /** The newspaper of the gaming corner, above the pinball machine. */
 const PICTURE: Rect = [112, 306, 286, 186];
 
+/** Where a cigarette burns, in the pixels of the photo. */
+const SMOKES: [number, number, number][] = [[1236, 783, 1], [1493, 784, 0.85], [1026, 1040, 1.15]];
+/** The bulb. */
+const BULB: Rect = [799, 224, 400, 400];
+
+const TOASTS = [
+  tr('Cheers! Next round’s on the house.', 'Prost! Die nächste Runde geht aufs Haus.'),
+  tr('A proper Pils takes seven minutes.', 'Ein gutes Pils braucht sieben Minuten.'),
+  tr('I’ll put it on your beer mat.', 'Ich mach dir ’nen Strich auf den Deckel.'),
+  tr('The usual?', 'Wie immer?'),
+  tr('Last orders? Not for a long time yet.', 'Letzte Runde? Noch lange nicht.'),
+];
+/** The tap opens, it runs into the glass, foam, and the glass on the counter. */
+function pourSound(): number[] {
+  noise(1500, 0.08, 0.2, 1.5);
+  noise(1900, 1.7, 0.11, 0.9, 0.2);
+  const timers = Array.from({ length: 10 }, (_, i) => window.setTimeout(() => tone(260 + i * 38, 300 + i * 42, 0.09, 'sine', 0.07), 180 + i * 150));
+  timers.push(window.setTimeout(() => { tone(2300, 2280, 0.35, 'sine', 0.09); noise(300, 0.07, 0.35, 1); vibrate(20); }, POUR_MS));
+  return timers;
+}
+
+const POUR_MS = 1900;
 const BREW_MS = 4200;
 const SAYINGS = [
   tr('Strong as a V8.', 'Stark wie ein V8.'),
@@ -63,13 +93,24 @@ export const HobbyRoom: React.FC<{
   /** One can stand in it: the landing is over and no area is open. */
   awake: boolean;
   weight: (s: RoomShot) => number;
-}> = ({ left, shots, awake, weight }) => {
-  const bright = (0.94 * weight('day') + 0.88 * weight('morning') + 0.72 * weight('evening') + 0.5 * weight('night')).toFixed(2);
+  /** One stands in it (and did not merely drift past). */
+  inside: boolean;
+}> = ({ left, shots, awake, weight, inside }) => {
+  const bright = (0.84 * weight('day') + 0.78 * weight('morning') + 0.74 * weight('evening') + 0.6 * weight('night')).toFixed(2);
   const [playing, setPlaying] = useState<RoomGameId | null>(null);
   const [brands, setBrands] = useState(false);
-  const [cup, setCup] = useState<{ n: number; ready: boolean } | null>(null);
+  const [cup, setCup] = useState<{ n: number; ready: boolean; beer?: boolean } | null>(null);
   const cups = useRef(Math.floor(Math.random() * SAYINGS.length));
   const timers = useRef<number[]>([]);
+  const music = usePubMusic();
+  // The door: bell and light on the way in, everything as before on the way out.
+  const was = useRef(false);
+  useEffect(() => {
+    setInPub(inside);
+    if (inside !== was.current) doorSound(inside);
+    was.current = inside;
+  }, [inside]);
+  useEffect(() => () => setInPub(false), []);
   useBackStep('rmHobby', !!playing || brands, () => {
     setPlaying(null);
     setBrands(false);
@@ -88,27 +129,46 @@ export const HobbyRoom: React.FC<{
     setCup({ n, ready: false });
     timers.current = [...brewSound(), window.setTimeout(() => setCup({ n, ready: true }), BREW_MS), window.setTimeout(() => setCup(null), BREW_MS + 6000)];
   };
+  const pour = () => {
+    if (cup && !cup.ready) return;
+    timers.current.forEach((t) => window.clearTimeout(t));
+    const n = ++cups.current;
+    setCup({ n, ready: false, beer: true });
+    timers.current = [...pourSound(), window.setTimeout(() => setCup({ n, ready: true, beer: true }), POUR_MS), window.setTimeout(() => setCup(null), POUR_MS + 5000)];
+  };
   const tap = (id: HobbyId) => {
     playTap();
     if (id === 'coffee') brew();
+    else if (id === 'beer') pour();
+    else if (id === 'music') togglePubMusic();
     else if (id === 'brands' || id === 'notice') setBrands(true);
     else setPlaying(id);
   };
 
   return (
-    <div className="rm-hobby" style={{ left: `${left * 100}%`, width: `${(1 - left) * 100}%` }}>
+    <div className={`rm-hobby${inside ? ' is-inside' : ''}`} style={{ left: `${left * 100}%`, width: `${(1 - left) * 100}%` }}>
       {load && shots.map(({ s, style }) => <img key={s} src={`/stube/hobby/${s}.webp`} alt="" aria-hidden="true" decoding="async" className="rm-stube-photo" style={style} />)}
-      <div className="rm-hobby-neon" style={pct([470, 330, 480, 130])} aria-hidden="true" />
       <div className="rm-hobby-glass" style={pct([366, 524, 206, 172])} aria-hidden="true" />
       {load && <FramedPaper id="pong" frame="schwarz" w={PICTURE[2]} h={PICTURE[3]} style={{ ...pct(PICTURE), zIndex: 3 }} bright={Number(bright)} />}
       {/* The notice hangs in the light of the room like the rest. */}
-      <div className="rm-hobby-note" style={{ ...pct([866, 486, 150, 200]), filter: `brightness(${bright})` }} aria-hidden="true">
+      <div className="rm-hobby-note" style={{ ...pct([866, 486, 150, 200]), filter: `brightness(${(Number(bright) * 0.86).toFixed(2)}) sepia(0.55) saturate(1.45) hue-rotate(-8deg)` }} aria-hidden="true">
         <b>{tr('All of back then', 'Alles von damals')}</b>
         <i /><i /><i /><i /><i />
       </div>
-      {cup && (
+      {cup && !cup.beer && (
         <div className={`rm-hobby-steam${cup.ready ? ' is-ready' : ''}`} style={pct([1206, 470, 240, 300])} aria-hidden="true">
           {[0, 1, 2, 3, 4].map((i) => <span key={i} style={{ left: `${14 + i * 15}%`, animationDelay: `${i * 0.37}s` }} />)}
+        </div>
+      )}
+      {cup?.beer && !cup.ready && <div className="rm-pub-pour" style={pct([1528, 706, 7, 62])} aria-hidden="true" />}
+      {load && (
+        <div className="rm-pub-air" aria-hidden="true">
+          <i className="rm-pub-bulb" style={pct(BULB)} />
+          {music && <i className="rm-pub-box" style={pct([1770, 540, 286, 620])} />}
+          {SMOKES.map(([x, y, k], i) => <span key={i} className="rm-pub-thread" style={{ ...pct([x - 40 * k, y - 330 * k, 80 * k, 330 * k]), ['--rm-i' as string]: i }}><img src="/stube/hobby/faden.webp" alt="" /></span>)}
+          <img className="rm-pub-smoke" src="/stube/hobby/rauch.webp" alt="" />
+          <img className="rm-pub-smoke is-second" src="/stube/hobby/rauch.webp" alt="" />
+          <i className="rm-pub-dip" />
         </div>
       )}
       <PaperButton id="pong" className="rm-stube-thing is-picture" style={{ ...pct(PICTURE), ['--rm-area' as string]: '#ffd36b' }} />
@@ -119,12 +179,14 @@ export const HobbyRoom: React.FC<{
           className={`rm-stube-thing is-hobby-${t.id}`}
           style={{ ...pct(t.at), ['--rm-area' as string]: t.color }}
           onClick={() => tap(t.id)}
-          aria-label={t.id === 'coffee' ? tr('Coffee machine: make a coffee', 'Kaffeemaschine: Kaffee kochen') : t.id === 'notice' ? tr('Notice: all of back then', 'Aushang: alles von damals') : t.id === 'brands' ? tr('Posters: brands of old', 'Plakate: Marken von früher') : tr(`Play ${t.label}`, `${t.label} spielen`)}
+          aria-pressed={t.id === 'music' ? music : undefined}
+          aria-label={t.id === 'beer' ? tr('Beer tap: pour a beer', 'Zapfhahn: ein Bier zapfen') : t.id === 'music' ? tr('Music box: pub music', 'Musikbox: Kneipenmusik') : t.id === 'coffee' ? tr('Coffee machine: make a coffee', 'Kaffeemaschine: Kaffee kochen') : t.id === 'notice' ? tr('Notice: all of back then', 'Aushang: alles von damals') : t.id === 'brands' ? tr('Posters: brands of old', 'Plakate: Marken von früher') : tr(`Play ${t.label}`, `${t.label} spielen`)}
         >
-          <span className="rm-stube-label">{t.icon} {t.label}</span>
+          <span className="rm-stube-label">{t.icon} {t.label}{t.id === 'music' && !music ? tr(' (off)', ' (aus)') : ''}</span>
         </button>
       ))}
-      {cup?.ready && <p className="rm-hobby-say" role="status" style={{ left: `${(1326 / HOBBY_W) * 100}%`, top: `${(560 / HOBBY_H) * 100}%` }}>☕ {SAYINGS[cup.n % SAYINGS.length]}</p>}
+      {load && <OldPosters pct={pct} bright={bright} onAll={() => setBrands(true)} />}
+      {cup?.ready && <p className="rm-hobby-say" role="status" style={{ left: `${((cup.beer ? 1588 : 1326) / HOBBY_W) * 100}%`, top: `${((cup.beer ? 584 : 560) / HOBBY_H) * 100}%` }}>{cup.beer ? '🍺' : '☕'} {(cup.beer ? TOASTS : SAYINGS)[cup.n % SAYINGS.length]}</p>}
       {playing && createPortal(<GamePlay key={playing} id={playing} onClose={() => { playTap(); setPlaying(null); }} />, document.body)}
       {brands && createPortal(<NoticeList onClose={() => setBrands(false)} />, document.body)}
     </div>
