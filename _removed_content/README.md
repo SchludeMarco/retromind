@@ -340,3 +340,6 @@ gebaut oder ausgeliefert.
 - `kneipe-rauch-duenn/`: der erste, kaum sichtbare Zigarettenrauch im
   S’Kneiple (entfernt am 2026-12-28, ersetzt durch dichte Schwaden aus
   `scripts/kneipe-rauch.py`).
+- `kneipe-walzer/`: der berechnete Kneipenwalzer und das berechnete Gemurmel im
+  S’Kneiple samt Skript (entfernt am 2026-12-28, ersetzt durch das Jazz-Klavier
+  `public/audio/kneipe-klavier.mp3` und die echte Bar-Aufnahme).

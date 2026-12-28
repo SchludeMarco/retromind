@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Echtes Klavier im S’Kneiple': {
+    title: 'A real piano in the S’Kneiple pub',
+    text: 'The music box now plays a calm jazz piano instead of the artificial waltz. The artificial murmur is gone too; in the background only the real bar remains.',
+  },
   'Im S’Kneiple startet der Walzer jetzt wirklich immer': {
     title: 'The waltz in the S’Kneiple pub now really always starts',
     text: 'With the music slider at zero, the music box stayed silent and your own music simply played on. Now your music always stops when the door opens, and the waltz starts by itself. The background sounds and the clinking glasses are quieter again, so the music is in front.',

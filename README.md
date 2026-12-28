@@ -167,9 +167,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   (freesound.org 636042 von USBMED_Ambiences_Sound_Library, CC BY 4.0, und
   179438 von HDM2013, CC BY 3.0, geschnitten mit
   [`scripts/kneipe-bar.py`](scripts/kneipe-bar.py); die Namen stehen unten am
-  Aushang). Drinnen klingen Türglocke, Gemurmel und ein eigener Walzer aus der Musikbox
-  ([`lib/pubSound.ts`](lib/pubSound.ts), berechnet mit
-  [`scripts/kneipe-ton.py`](scripts/kneipe-ton.py)), die eigene Musik wird
+  Aushang). Drinnen klingen Türglocke und ein
+  Jazz-Klavier aus der Musikbox ([`lib/pubSound.ts`](lib/pubSound.ts);
+  freesound.org 622423 von szegvari, CC0, vorbereitet mit
+  [`scripts/kneipe-klavier.py`](scripts/kneipe-klavier.py)), die eigene Musik wird
   beim Öffnen der Tür leiser und wartet so lange (in der Android-App dämpft
   Android dafür die Spotify-App, `duck` in
   [`SpotifyRemotePlugin.java`](android-app/native/SpotifyRemotePlugin.java)); ein Tipp auf die Musikbox schaltet für diesen Besuch um, und draußen ist alles wie zuvor.

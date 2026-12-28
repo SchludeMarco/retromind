@@ -9,12 +9,12 @@ import { whenRunning } from './startupFade';
 
 // What one hears in the hobby room, which is a corner pub (Marco, 2026-12-28:
 // "die Musik so wie in einer Kneipe früher", "wenn man den Raum verlässt soll
-// alles wieder wie gewohnt werden"): a waltz from the music box and the murmur
-// of the guests, both computed by scripts/kneipe-ton.py, and a real bar with
-// clinking glasses (scripts/kneipe-bar.py). While one is inside,
+// alles wieder wie gewohnt werden"): a piano from the music box
+// (scripts/kneipe-klavier.py) and a real bar with clinking glasses
+// (scripts/kneipe-bar.py). Until that evening it was a computed waltz. While one is inside,
 // RetroMind's own music waits; outside it comes back as it was. A tap on the
-// music box switches the waltz off, and one's own music plays in the pub until
-// one leaves; the next visit begins with the waltz again (Marco, 2026-12-28: "kommt
+// music box switches the piano off, and one's own music plays in the pub until
+// one leaves; the next visit begins with the piano again (Marco, 2026-12-28: "kommt
 // jetzt irgendwie überhaupt gar keine Musik von alleine").
 
 // The files carry a quarter second of the loop's end before it and of its
@@ -23,10 +23,9 @@ const LEAD = 0.25;
 const TRACKS = {
   // The music slider only makes it a little quieter, never silent: with the
   // Spotify app in the background the player shows no slider, and one left at
-  // zero kept the waltz away without anybody seeing why (Marco, 2026-12-28).
+  // zero kept the music box quiet without anybody seeing why (Marco, 2026-12-28).
   // Sound off and a tap on the music box silence it.
-  waltz: { url: '/audio/kneipe-walzer.mp3', seconds: 41.86045351473923, gain: () => 0.72 * Math.max(0.75, Math.sqrt(getMusicVolume())) },
-  guests: { url: '/audio/kneipe-gemurmel.mp3', seconds: 24, gain: () => 0.05 },
+  piano: { url: '/audio/kneipe-klavier.mp3', seconds: 72, gain: () => 0.86 * Math.max(0.75, Math.sqrt(getMusicVolume())) },
   // A real bar, from a recording Marco picked (scripts/kneipe-bar.py).
   bar: { url: '/audio/kneipe-bar.mp3', seconds: 32, gain: () => 0.36 },
 };
@@ -35,7 +34,7 @@ type TrackId = keyof typeof TRACKS;
 const listeners = new Set<() => void>();
 let on = true;
 let inside = false;
-/** The door swings open: the waltz comes out, and one's own music fades. */
+/** The door swings open: the piano comes out, and one's own music fades. */
 let opening = false;
 /** One stands in front of its door: the guests are heard through the wood. */
 let near = false;
@@ -43,9 +42,9 @@ let near = false;
 const running = new Map<TrackId, { src: AudioBufferSourceNode; gain: GainNode; wall: BiquadFilterNode; stop?: number }>();
 const starting = new Set<TrackId>();
 
-const level = (id: TrackId) => ((!inside && !opening && !(near && id !== 'waltz')) || isMuted() || (id === 'waltz' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1) * (inside ? 1 : 0.6));
+const level = (id: TrackId) => ((!inside && !opening && !(near && id !== 'piano')) || isMuted() || (id === 'piano' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1) * (inside ? 1 : opening ? 0.6 : 1.5));
 /** Through the shut door only what is deep, through the open one much more. */
-const wallAt = () => (inside ? 18000 : opening ? 1400 : 320);
+const wallAt = () => (inside ? 18000 : opening ? 1400 : 700);
 
 // Everything together stays below the limit, however many sounds meet.
 let bus: DynamicsCompressorNode | null = null;
@@ -115,7 +114,7 @@ function clinkLater(ms: number) {
 }
 
 function update() {
-  const c = running.get('waltz')?.gain.context as AudioContext | undefined;
+  const c = running.get('piano')?.gain.context as AudioContext | undefined;
   // One's own music makes way as soon as the door opens, whatever plays inside.
   // With sound off (or in the background) it stays as it was.
   const here = inside || opening;
@@ -207,9 +206,9 @@ export function setPubOpening(next: boolean) {
 export function setNearPub(next: boolean) {
   if (next === near) return;
   near = next;
-  // The waltz is fetched at the door, so it plays as soon as one is inside.
+  // The piano is fetched at the door, so it plays as soon as one is inside.
   const c = near ? sharedAudioContext() : null;
-  if (c) void loadRecording(c, TRACKS.waltz.url);
+  if (c) void loadRecording(c, TRACKS.piano.url);
   update();
 }
 
