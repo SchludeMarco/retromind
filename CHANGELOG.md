@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Stammgäste sitzen jetzt richtig** (2026-12-28, PR #PRNR):
+  Im S’Kneiple schwebten sie vor den Hockern. Jetzt sitzen sie auf dem Leder,
+  die Knie am Tresen und die Füße auf dem Ring. Der Rauch hängt dafür weiter
+  oben, sodass man Hocker und Tresen gut sieht.
 - **Soul-Ballade in der Kneipe** (2026-12-28, PR #555):
   Aus der Musikbox im S’Kneiple kommt jetzt eine romantische Soul-Ballade mit
   Gitarre statt des Klaviers. Wer sie gemacht hat, steht unten am Aushang.

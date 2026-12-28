@@ -29,7 +29,7 @@ MODE = argv[3] if len(argv) > 3 else ''
 TEST = MODE.startswith('test')
 TALK_ONLY = MODE.endswith('reden')
 FRAMES = 12
-HALF, TOP, CUT, END = 290, 430, 990, 1330  # the box round one of them, in the picture's pixels
+HALF, TOP, CUT, END = 290, 430, 960, 1330  # the box round one of them, in the picture's pixels
 KEEP = 0.85
 
 
@@ -139,17 +139,16 @@ def guest(who, t, g=0):
     goal = mouth + R @ Vector((0.03 * side, 0.06, -0.035))
     hand = low.lerp(goal, e) + Vector((0.09 * side, -0.05, 0.0)) * math.sin(math.pi * e)
     if g:
-        hand = low.lerp(Vector(P(0.3, 0.3, 1.3)), g1).lerp(Vector(P(0.43, 0.2, 1.4)), g2)
-    el = elbow(sh[0], hand, 0.3, 0.27, (0.62 * side, -0.5 + 0.2 * e, -0.55 + 0.12 * e))
+        hand = low.lerp(Vector(P(0.3, 0.3, 1.3)), g1).lerp(Vector(P(0.29 if who == 'kapuze' else 0.43, 0.24, 1.42)), g2)
+    el = elbow(sh[0], hand, 0.3, 0.27, ((0.62 - (0.42 * g2 if who == 'kapuze' else 0)) * side, -0.5 + 0.2 * e, -0.55 + 0.12 * e - 0.4 * g2))
     arms += [(sh[0], 0.068, tuple(el), 0.052), (tuple(el), 0.052, tuple(hand), 0.036)]
     body = [
-        (P(0, 0, 0.86), 0.17, P(0, 0.02, 1.02), 0.15 * wide, (1.05, 0.8, 0.9)),
-        (P(0, 0.02, 1.02), 0.155 * wide, P(0, 0.07, 1.22), 0.17 * wide, (1.08, 0.74, 1)),
+        (P(0, 0.01, 0.945), 0.158, P(0, 0.02, 1.05), 0.148 * wide, (1.08, 0.84, 0.88)),
+        (P(0, 0.02, 1.05), 0.15 * wide, P(0, 0.07, 1.22), 0.17 * wide, (1.08, 0.74, 1)),
         (sh[0], 0.082, sh[1], 0.082),
         (P(0.07, 0.09 - back, 1.32), 0.11, P(-0.07, 0.09 - back, 1.32), 0.11, (1, 0.9, 0.9)),
     ]
-    if who == 'hut':  # the coat hangs down over the stool
-        body += [(P(-0.12, -0.1, 0.86), 0.09, P(-0.15, -0.13, 0.5), 0.07, (1, 0.5, 1)), (P(0.12, -0.1, 0.86), 0.09, P(0.15, -0.13, 0.5), 0.07, (1, 0.5, 1)), (P(-0.04, -0.12, 0.84), 0.09, P(-0.05, -0.15, 0.52), 0.07, (1, 0.5, 1)), (P(0.05, -0.12, 0.84), 0.09, P(0.055, -0.15, 0.53), 0.07, (1, 0.5, 1))]
+    if who == 'hut':
         # Collar turned up.
         body += [(P(0, 0.085, 1.4), 0.085, P(0, 0.1, 1.475), 0.088, (1.12, 1, 0.5))]
     if who == 'muetze':
@@ -184,12 +183,12 @@ def guest(who, t, g=0):
         take()
     if who == 'kapuze':  # and one between the fingers of the other hand
         cigarette(Vector(rest) + Vector((-0.02 * side, 0.09, 0.03)), (-0.4 * side, 0.5, 0.45))
-    # Legs, feet on the ring.
+    # Legs: thighs on the leather, knees under the counter, feet on the ring beyond the pole.
     legs = []
     for q in (1, -1):
-        knee = P(q * 0.15, 0.36, 0.83)
+        knee = P(q * 0.16, 0.36, 0.87)
         foot = P(q * 0.13, 0.13, 0.34)
-        legs += [(P(q * 0.08, 0.02, 0.82), 0.1, knee, 0.072), (knee, 0.07, foot, 0.05)]
+        legs += [(P(q * 0.085, 0.03, 0.895), 0.092, knee, 0.07), (knee, 0.07, foot, 0.05)]
         flesh([(P(q * 0.13, 0.08, 0.305), 0.043, P(q * 0.15, 0.27, 0.3), 0.036, (1, 1, 0.8)), (P(q * 0.13, 0.07, 0.275), 0.034, P(q * 0.13, 0.1, 0.275), 0.034, (1, 1, 0.6))], shoe, 0.008, 2)
     flesh(legs, pants)
     return round(h.W / 2 + x * h.PXM * h.EYE / (y - 0.05 + h.EYE))
@@ -231,6 +230,36 @@ for o in h.LAMPS:
 OUT.mkdir(parents=True, exist_ok=True)
 
 
+def stool():
+    """The stool of the photo, invisible: it hides what is beyond it, so they sit on it and not in front of it
+    (Marco, 2026-12-28: "Das sieht ja voll bescheuert aus wo die sitzen")."""
+    m = h.mat('#54200f', 0.6)
+    for i, x in enumerate((0.42, 0.92, 1.42)):
+        h.rod((x, -2, 0.02), (x, -2, 0.7), 0.028, m)
+        h.rod((x, -2, 0.685), (x, -2, 0.715), 0.182, m, 64)
+        o = h.ball(x, -2, 0.755, 0.188, m, (1, 1, 0.33))
+        o.rotation_euler = (0.03, (-0.06, 0.03, 0.07)[i], 0)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.15, minor_radius=0.011, major_segments=64, location=(x, -2, 0.28), rotation=(0.05, 0.04 * (i - 1), 0))
+        h.keep(bpy.context.object, m, smooth=True)
+    for o in h.GROUP:
+        o.is_holdout = True
+    h.GROUP.clear()
+
+
+def shadow(low, seat):
+    """Where he sits, the leather is dark."""
+    y, x = np.mgrid[0:low.height, 0:low.width].astype(np.float32)
+    d = np.hypot((x - HALF - seat) / 88, (y - (984 - CUT)) / 27)
+    under = np.zeros((low.height, low.width, 4), 'uint8')
+    under[..., 3] = 185 * np.clip((1.05 - d) / 0.5, 0, 1)
+    im = Image.fromarray(under, 'RGBA')
+    im.alpha_composite(low)
+    return im
+
+
+stool()
+
+
 def sheet(who, talk):
     frames, low = [], None
     for i in range(FRAMES):
@@ -243,12 +272,14 @@ def sheet(who, talk):
         cx = guest(who, 0, q) if talk else guest(who, q)
         frames.append(shoot(cx, TOP, CUT))
         if i == 0 and not talk:
-            low = shoot(cx, CUT, END)
+            low = shadow(shoot(cx, CUT, END), {'hut': -4, 'muetze': -8, 'kapuze': -14}[who])
     w, hh = round(2 * HALF * KEEP), round((CUT - TOP) * KEEP)
     name = 'reden' if talk else 'oben'
     if TEST:
         for k, f in enumerate(frames):
             f.save(OUT / f'{who}-{name}-{k}.png')
+        if low:
+            low.save(OUT / f'{who}-unten.png')
     else:
         im = Image.new('RGBA', (w * 4, hh * 3))
         for k, f in enumerate(frames):

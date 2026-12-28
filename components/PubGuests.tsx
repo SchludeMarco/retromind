@@ -18,7 +18,7 @@ type Who = 'hut' | 'muetze' | 'kapuze';
 const AT: Record<Who, number> = { hut: 1240, muetze: 1498, kapuze: 1756 };
 const HALF = 290;
 const TOP = 430;
-const CUT = 990;
+const CUT = 960;
 const END = 1330;
 const STEPS = 12;
 
@@ -136,7 +136,7 @@ const Guest: React.FC<{ who: Who; pct: (at: [number, number, number, number]) =>
     toast: (met) =>
       doing(async () => {
         // The steps at which the two glasses are side by side.
-        const meet = who === 'kapuze' ? 5 : 6;
+        const meet = 6;
         await run('talk', meet - 2, 800);
         await sleep(180);
         await run('talk', meet, 150);
