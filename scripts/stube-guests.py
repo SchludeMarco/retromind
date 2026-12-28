@@ -3,11 +3,12 @@
 Marco, 2026-12-28: "Es sollten noch 1 bis 3 zwielichtige Gestalten am Tresen
 sitzen, trinken und rauchen". Nobody real: built from simple shapes, seen from
 behind against the bulb. One picture of the legs and a sheet of 12 steps of the
-arm going up for each of them.
+arm going up for each of them. The same evening he found them "voll starr": a
+second sheet has 12 steps of turning to the neighbour and talking with the hand.
 
-  python3 scripts/stube-guests.py OUT_DIR [samples] [only frames 0 and 11: test]
+  python3 scripts/stube-guests.py OUT_DIR [samples] [test: only frames 0 and 11 | reden: only the talking sheets]
 
-Writes OUT_DIR/{hut,muetze,kapuze}-{oben,unten}.webp and prints where they go.
+Writes OUT_DIR/{hut,muetze,kapuze}-{oben,unten,reden}.webp and prints where they go.
 """
 import importlib.util
 import math
@@ -24,7 +25,9 @@ h = importlib.util.module_from_spec(spec)
 argv, sys.argv = sys.argv, sys.argv[:3]
 spec.loader.exec_module(h)
 OUT = Path(argv[1])
-TEST = len(argv) > 3
+MODE = argv[3] if len(argv) > 3 else ''
+TEST = MODE.startswith('test')
+TALK_ONLY = MODE.endswith('reden')
 FRAMES = 12
 HALF, TOP, CUT, END = 290, 430, 990, 1330  # the box round one of them, in the picture's pixels
 KEEP = 0.85
@@ -105,8 +108,12 @@ def cigarette(at, to):
     take()
 
 
-def guest(who, t):
-    """t: 0 the hand rests, 1 it is at the mouth."""
+def guest(who, t, g=0):
+    """t: 0 the hand rests, 1 it is at the mouth. g: 0 to himself, 1 turned to the neighbour, the hand tells the story."""
+    g1 = min(1, g / 0.6)
+    g1 = g1 * g1 * (3 - 2 * g1)  # head and body come first
+    g2 = max(0, (g - 0.35) / 0.65)
+    g2 = g2 * g2 * (3 - 2 * g2)
     x = {'hut': 0.42, 'muetze': 0.92, 'kapuze': 1.42}[who]
     y = -2.0
     side = -1 if who == 'kapuze' else 1  # the arm that moves, and where he looks
@@ -118,9 +125,9 @@ def guest(who, t):
     e = t * t * (3 - 2 * t)
     wide = {'hut': 1.0, 'muetze': 1.14, 'kapuze': 0.94}[who]
     back = 0.012 * e  # leans back a touch as he drinks
-    sh = [P(q * 0.185 * wide, 0.1 - back, 1.335) for q in (1, -1)]
-    head = Vector(P(0.015, 0.17 - back * 2, 1.565 + 0.006 * e))
-    turn = math.radians({'hut': 34, 'muetze': 46, 'kapuze': 30}[who]) * side
+    sh = [P(q * 0.185 * wide + 0.018 * g1, 0.1 - back - q * 0.055 * g1, 1.335 + q * 0.012 * g2) for q in (1, -1)]
+    head = Vector(P(0.015 + 0.035 * g1, 0.17 - back * 2 - 0.03 * g1, 1.565 + 0.006 * e))
+    turn = math.radians({'hut': 34, 'muetze': 46, 'kapuze': 30}[who] + 52 * g1) * side
     tip = math.radians(-13 * e if who != 'hut' else -4 * e)
     R = Matrix.Rotation(-turn, 3, 'Z') @ Matrix.Rotation(-tip, 3, 'X')
     F = lambda a, b, c: tuple(head + R @ Vector((a, b, c)))
@@ -131,6 +138,8 @@ def guest(who, t):
     low = Vector(P(0.18, 0.38, 1.2))
     goal = mouth + R @ Vector((0.03 * side, 0.06, -0.035))
     hand = low.lerp(goal, e) + Vector((0.09 * side, -0.05, 0.0)) * math.sin(math.pi * e)
+    if g:
+        hand = low.lerp(Vector(P(0.3, 0.3, 1.3)), g1).lerp(Vector(P(0.43, 0.2, 1.4)), g2)
     el = elbow(sh[0], hand, 0.3, 0.27, (0.62 * side, -0.5 + 0.2 * e, -0.55 + 0.12 * e))
     arms += [(sh[0], 0.068, tuple(el), 0.052), (tuple(el), 0.052, tuple(hand), 0.036)]
     body = [
@@ -220,27 +229,37 @@ for o in h.LAMPS:
     if isinstance(o, bpy.types.Object) and o.data.type == 'AREA':
         o.visible_glossy = False
 OUT.mkdir(parents=True, exist_ok=True)
-for who in ('hut', 'muetze', 'kapuze'):
-    frames = []
+
+
+def sheet(who, talk):
+    frames, low = [], None
     for i in range(FRAMES):
-        if TEST and i not in (0, 11):
+        if TEST and i not in (0, 5, 11):
             continue
         for o in ALL:
             bpy.data.objects.remove(o, do_unlink=True)
         ALL.clear()
-        cx = guest(who, i / (FRAMES - 1))
+        q = i / (FRAMES - 1)
+        cx = guest(who, 0, q) if talk else guest(who, q)
         frames.append(shoot(cx, TOP, CUT))
-        if i == 0:
+        if i == 0 and not talk:
             low = shoot(cx, CUT, END)
     w, hh = round(2 * HALF * KEEP), round((CUT - TOP) * KEEP)
+    name = 'reden' if talk else 'oben'
     if TEST:
         for k, f in enumerate(frames):
-            f.save(OUT / f'{who}-{k}.png')
-        low.save(OUT / f'{who}-u.png')
+            f.save(OUT / f'{who}-{name}-{k}.png')
     else:
-        sheet = Image.new('RGBA', (w * 4, hh * 3))
+        im = Image.new('RGBA', (w * 4, hh * 3))
         for k, f in enumerate(frames):
-            sheet.paste(f.resize((w, hh), Image.LANCZOS), (k % 4 * w, k // 4 * hh))
-        sheet.save(OUT / f'{who}-oben.webp', quality=82, method=6, alpha_quality=90)
-        low.resize((w, round((END - CUT) * KEEP)), Image.LANCZOS).save(OUT / f'{who}-unten.webp', quality=82, method=6, alpha_quality=90)
-    print(who, 'middle', cx, flush=True)
+            im.paste(f.resize((w, hh), Image.LANCZOS), (k % 4 * w, k // 4 * hh))
+        im.save(OUT / f'{who}-{name}.webp', quality=82, method=6, alpha_quality=90)
+        if low:
+            low.resize((w, round((END - CUT) * KEEP)), Image.LANCZOS).save(OUT / f'{who}-unten.webp', quality=82, method=6, alpha_quality=90)
+    print(who, name, 'middle', cx, flush=True)
+
+
+for who in ('hut', 'muetze', 'kapuze'):
+    if not TALK_ONLY:
+        sheet(who, False)
+    sheet(who, True)

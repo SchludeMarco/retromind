@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Leben am Tresen** (2026-12-28, PR #554):
+  Die Stammgäste im S’Kneiple sitzen nicht mehr starr da. Sie wiegen sich zur
+  Musik, drehen sich zueinander, erzählen mit den Händen, lachen und prosten
+  sich zu, dass es klirrt. Irgendwer ist immer in Bewegung, auch im Sparmodus.
+  Tippst du einen an, dreht er sich um und redet. Es sind jetzt immer zwei
+  oder drei da, damit keiner allein trinkt.
+- **Echtes Klavier im S’Kneiple** (2026-12-28, PR #554):
+  Aus der Musikbox kommt jetzt ein ruhiges Jazz-Klavier statt des künstlichen
+  Walzers. Auch das künstliche Gemurmel ist weg, im Hintergrund bleibt nur
+  noch die echte Bar.
 - **Im S’Kneiple startet der Walzer jetzt wirklich immer** (2026-12-28, PR #553):
   Stand der Musikregler auf null, blieb die Musikbox stumm, und auch deine
   eigene Musik lief einfach weiter. Jetzt geht deine Musik beim Öffnen der Tür
