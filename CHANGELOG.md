@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Die Stammgäste sitzen jetzt richtig** (2026-12-28, PR #PRNR):
+- **Die Stammgäste sitzen jetzt richtig** (2026-12-28, PR #556):
   Im S’Kneiple schwebten sie vor den Hockern. Jetzt sitzen sie auf dem Leder,
   die Knie am Tresen und die Füße auf dem Ring. Der Rauch hängt dafür weiter
   oben, sodass man Hocker und Tresen gut sieht.
