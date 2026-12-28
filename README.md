@@ -149,7 +149,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Lichtstimmungen): Flipper, Tischkicker (gegen den Computer oder zu zweit an
   einem Handy) und Dart (301) zum Selberspielen
   ([`components/roomgames/`](components/roomgames/)), mit Bestenliste, dazu ein
-  Tresen mit Kaffeemaschine und ein Aushang mit Marken (samt freien Fotos von
+  Tresen mit Kaffeemaschine und Zapfhahn. Er ist eine kleine Eckkneipe: eine
+  einzige Glühlampe, Rauch in der Luft, Aschenbecher, verschlissene Barhocker.
+  Drinnen klingen Türglocke, Gemurmel und ein eigener Walzer aus der Musikbox
+  ([`lib/pubSound.ts`](lib/pubSound.ts), berechnet mit
+  [`scripts/kneipe-ton.py`](scripts/kneipe-ton.py)), die eigene Musik wartet so
+  lange; ein Tipp auf die Musikbox schaltet um, und draußen ist alles wie zuvor.
+  Außerdem hängt dort ein Aushang mit Marken (samt freien Fotos von
   Wikimedia Commons), Games, Spielzeug, Naschen, Technik und Fernsehen von
   damals zum Abhaken ([`lib/oldBrands.ts`](lib/oldBrands.ts)).
   Beim Antippen schwingt die Lampe wie ein echtes Pendel an der Decke aus

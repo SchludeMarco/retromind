@@ -77,15 +77,15 @@ export const OldPosters: React.FC<{ pct: (at: OldPoster['at']) => React.CSSPrope
   useBackStep('rmPoster', !!open, () => setOpen(null));
   return (
     <>
-      {OLD_POSTERS.map((p) => (
-        <div key={p.id} className="rm-poster" style={{ ...pct(p.at), clipPath: p.cut, filter: `brightness(${bright})` }} aria-hidden="true"><Sheet poster={p} /></div>
+      {OLD_POSTERS.map((p, i) => (
+        <div key={p.id} className="rm-poster" style={{ ...pct(p.at), filter: `brightness(${(Number(bright) * (0.95 - i * 0.1)).toFixed(2)}) sepia(0.35) saturate(1.4) hue-rotate(-6deg)` }} aria-hidden="true"><Sheet poster={p} /></div>
       ))}
       {OLD_POSTERS.map((p) => (
         <button
           key={p.id}
           type="button"
           className="rm-stube-thing is-picture"
-          style={{ ...pct(p.at), clipPath: p.cut, ['--rm-area' as string]: '#ffb347' }}
+          style={{ ...pct(p.at), ['--rm-area' as string]: '#ffb347' }}
           onClick={() => {
             unrollSound();
             setOpen(p);

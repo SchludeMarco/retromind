@@ -4,8 +4,16 @@ Marco, 2026-12-27: "Pinball und Tischfußball wäre ganz cool in der Stube", "Ei
 Dartscheibe wäre sicherlich auch voll geil", then "Vielleicht sollte die Stube
 auch dementsprechend größer gemacht werden … ein Tresen mit vielleicht einer
 Kaffeemaschine oder weiterem Inventar", and "Hinter dem Tresen wären Poster von
-Marken, die früher sehr interessant waren". The brands on the posters are made
-up, in the look of their time; the real ones are told in lib/oldBrands.ts.
+Marken, die früher sehr interessant waren". Real ones hang there now
+(lib/oldPosters.ts); here are only the bare sheets under them.
+
+On 2026-12-28 it became a corner pub: "Wenn man in den Hobbyraum geht, soll es
+sein als ob man in eine kleine Eckkneipe in einer Stadt geht. Das Licht wird
+dunkler … Zigarettenrauch steht leicht in der Luft. Natürlich dürfen
+entsprechend die Aschenbecher nicht fehlen. Zur Beleuchtung dient eine alte
+Glühlampe die von der Decke hängt. Am Tresen sollen verratzte Barhocker stehen
+mit Gebrauchsspuren am leder". The smoke, the flicker and the real posters are
+drawn by the app; the room of before lies in _removed_content/.
 
 Modelled and rendered with Blender (pip install bpy opencv-python). The room is
 drawn twice, by daylight and by its own lamps, and the four lights of the Stube
@@ -318,94 +326,114 @@ def kicker():
 
 
 
-# --- the posters: made-up brands -------------------------------------------------
+# --- what is old and worn --------------------------------------------------------
 
-def poster(kind):
-    w, h = 520, 740
-    im = Image.new('RGB', (w, h))
+def blotches(w, h, size, seed, octaves=4):
+    """Soft cloudy noise, 0 … 1."""
+    rng = np.random.default_rng(seed)
+    a, f = np.zeros((h, w), np.float32), 1.0
+    for _ in range(octaves):
+        n = rng.random((max(2, int(h / size) + 2), max(2, int(w / size) + 2))).astype(np.float32)
+        a += cv2.resize(n, (w, h), interpolation=cv2.INTER_CUBIC) * f
+        size, f = max(2, size / 2.2), f * 0.55
+    a -= a.min()
+    return a / a.max()
+
+
+def tint(im, dark, amount):
+    """Darker towards `dark` where `amount` (0 … 1, per pixel) is high."""
+    a = np.asarray(im.convert('RGB'), np.float32)
+    c = np.array([int(dark[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
+    q = np.clip(amount, 0, 1)[..., None]
+    return Image.fromarray(np.clip(a * (1 - q) + c * q, 0, 255).astype('uint8'))
+
+
+def wallpaper():
+    """Decades of smoke on a wallpaper that was cream once."""
+    w, h = 4096, 888
+    im = Image.new('RGB', (w, h), '#a9854a')
     d = ImageDraw.Draw(im)
+    step = 74
+    for i in range(w // step + 1):
+        d.rectangle([i * step, 0, i * step + 36, h], fill='#a17c42')
+        for j in range(h // 92 + 1):
+            x, y = i * step + 18, j * 92 + (46 if i % 2 else 0)
+            for r, c in ((25, '#8d6a35'), (17, '#a9854a'), (10, '#7f5d2d')):
+                d.polygon([(x, y - r * 1.5), (x + r * 0.8, y), (x, y + r * 1.5), (x - r * 0.8, y)], fill=c)
+            d.ellipse([x - 4, y - 48, x + 4, y - 40], fill='#7f5d2d')
+    up = np.linspace(1, 0, h, dtype=np.float32)[:, None]
+    n = blotches(w, h, 260, 5)
+    im = tint(im, '#3d260f', 0.18 + 0.5 * up ** 2 + 0.38 * (n - 0.45))
+    # It ran down the wall here and there.
+    run = np.zeros((h, w), np.float32)
+    rng = np.random.default_rng(6)
+    for _ in range(90):
+        x, l = rng.integers(0, w), rng.integers(60, 420)
+        run[:l, x:x + rng.integers(2, 6)] += np.linspace(0.5, 0, l)[:, None] * rng.random()
+    return tint(im, '#2f1b09', cv2.GaussianBlur(run, (0, 0), 1.6))
 
-    def text(s, y, name, weight, size, fill, stroke=0, sf=None):
-        f = font(name, weight, size)
-        while f.getlength(s) > w - 50:
-            size *= 0.95
-            f = font(name, weight, size)
-        d.text((w / 2, y), s, font=f, fill=fill, anchor='mm', stroke_width=stroke, stroke_fill=sf)
 
-    if kind == 'zisch':  # a 70s lemonade
-        for i in range(24):
-            a = i * math.pi / 12
-            d.polygon([(260, 420)] + [(260 + math.cos(a + q) * 900, 420 + math.sin(a + q) * 900) for q in (0, math.pi / 24)], fill='#f6a21b')
-        im.paste(Image.composite(im, Image.new('RGB', (w, h), '#e4572e'), Image.eval(im.convert('L'), lambda v: 255 if v else 0)))
-        d.rounded_rectangle([200, 290, 320, 640], 44, fill='#fff3d6', outline='#5a1d0c', width=7)
-        d.rounded_rectangle([232, 205, 288, 310], 18, fill='#fff3d6', outline='#5a1d0c', width=7)
-        d.rectangle([228, 190, 292, 214], fill='#5a1d0c')
-        d.rounded_rectangle([208, 380, 312, 632], 34, fill='#c2321a')
-        d.ellipse([196, 420, 324, 548], fill='#ffd23f', outline='#5a1d0c', width=6)
-        for x, y, r in ((150, 330, 16), (375, 280, 22), (400, 470, 13), (120, 500, 24), (360, 590, 17)):
-            d.ellipse([x - r, y - r, x + r, y + r], fill='#fff3d6')
-        text('ZISCH!', 105, 'baloo-2', 800, 150, '#fff3d6', 8, '#5a1d0c')
-        text('Die Limo mit dem Knall', 690, 'baloo-2', 700, 40, '#fff3d6', 3, '#5a1d0c')
-    if kind == 'bandsalat':  # an 80s cassette
-        d.rectangle([0, 0, w, h], fill='#1c1248')
-        for i in range(12):
-            d.line([(-60, 260 + i * 34), (w + 60, 60 + i * 34)], fill=['#ff3ea5', '#29d4ff', '#ffd23f'][i % 3], width=7)
-        c = Image.new('RGBA', (430, 280))
-        q = ImageDraw.Draw(c)
-        q.rounded_rectangle([0, 0, 429, 279], 24, fill='#15151b', outline='#e8e8f0', width=5)
-        q.rounded_rectangle([28, 26, 402, 196], 12, fill='#f4efe0')
-        q.rectangle([28, 60, 402, 92], fill='#ff3ea5')
-        q.rounded_rectangle([110, 108, 320, 176], 30, fill='#24242c')
-        for x in (150, 280):
-            q.ellipse([x - 26, 116, x + 26, 168], fill='#f4efe0')
-            q.ellipse([x - 10, 132, x + 10, 152], fill='#24242c')
-        q.polygon([(90, 279), (115, 212), (315, 212), (340, 279)], fill='#2c2c36')
-        c = c.rotate(9, expand=True, resample=Image.BICUBIC)
-        im.paste(c, ((w - c.width) // 2, 245), c)
-        text('BANDSALAT', 110, 'epilogue', 900, 100, '#ffffff', 5, '#ff3ea5')
-        text('90 MINUTEN CHROM', 640, 'space-mono', 700, 42, '#29d4ff')
-        text('Klingt wie live. Meistens.', 692, 'space-mono', 400, 30, '#ffffff')
-    if kind == 'pixelor':  # a home computer
-        d.rectangle([0, 0, w, h], fill='#efe6d2')
-        for i, c in enumerate(('#d8342c', '#f08a24', '#f4c430', '#3f9b4a', '#2b63b5')):
-            d.rectangle([0, 190 + i * 20, w, 209 + i * 20], fill=c)
-        d.rounded_rectangle([110, 250, 410, 480], 20, fill='#cdbf9f', outline='#6b5c42', width=6)
-        d.rounded_rectangle([140, 276, 380, 452], 20, fill='#2a2f8c')
-        text('HALLO!', 352, 'press-start-2p', 400, 26, '#a9b4ff')
-        d.rectangle([186, 384, 206, 404], fill='#a9b4ff')
-        d.polygon([(70, 600), (112, 500), (408, 500), (450, 600)], fill='#b9a882', outline='#6b5c42')
-        for r in range(4):
-            for k in range(12 - r):
-                x = 122 + k * 23 + r * 8
-                d.rectangle([x, 512 + r * 20, x + 17, 526 + r * 20], fill='#4a3f33')
-        text('PIXELOR', 108, 'press-start-2p', 400, 62, '#2b2320')
-        text('Der Computer für zu Hause', 660, 'baloo-2', 700, 40, '#2b2320')
-        text('Jetzt mit ganzen 16 Farben', 703, 'baloo-2', 700, 28, '#6b5c42')
-    if kind == 'flitzer':  # neon sneakers, 90s
-        for y in range(h):
-            d.line([(0, y), (w, y)], fill=(int(20 + 90 * y / h), int(200 - 120 * y / h), 190))
-        random.seed(8)
-        for _ in range(26):
-            x, y = random.randint(0, w), random.randint(0, h)
-            c = random.choice(['#ffe600', '#ff2d95', '#7a2bff', '#ffffff'])
-            if random.random() < 0.5:
-                d.polygon([(x, y), (x + 44, y + 12), (x + 14, y + 46)], fill=c)
-            else:
-                d.line([(x, y), (x + 18, y + 16), (x + 36, y), (x + 54, y + 16)], fill=c, width=8)
-        shoe = [(92, 480), (100, 330), (170, 318), (196, 372), (290, 402), (390, 430), (438, 470), (440, 500), (92, 500)]
-        d.polygon(shoe, fill='#ffffff')
-        d.line(shoe + shoe[:1], fill='#241048', width=7, joint='curve')
-        d.rounded_rectangle([84, 494, 448, 532], 16, fill='#ff2d95', outline='#241048', width=6)
-        d.polygon([(150, 470), (226, 404), (206, 446), (300, 430), (200, 486), (222, 456)], fill='#7a2bff')
-        for i in range(4):
-            d.line([(206 + i * 26, 372 + i * 9), (188 + i * 28, 404 + i * 8)], fill='#241048', width=7)
-        text('FLITZER', 150, 'epilogue', 900, 130, '#ffe600', 8, '#241048')
-        text('Lauf dem Alltag davon', 640, 'baloo-2', 800, 44, '#ffffff', 5, '#241048')
-    # A little age: paper grain and paler edges.
-    a = np.asarray(im, np.float32)
-    a = a * (1 + np.random.default_rng(1).normal(0, 0.02, a.shape[:2])[..., None]) * 0.94 + 10
-    im = Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
-    ImageDraw.Draw(im).rectangle([0, 0, w - 1, h - 1], outline='#f7f1e2', width=12)
+def worn_floor():
+    im = planks('#3b2413', '#6d4727', 64, 4096, 2048, True)
+    n = blotches(4096, 2048, 330, 9)
+    return tint(im, '#170d06', 0.1 + 0.75 * np.clip(n - 0.42, 0, 1))
+
+
+def pub_sign():
+    w, h = 1500, 340
+    im = Image.new('RGB', (w, h), '#12301f')
+    d = ImageDraw.Draw(im)
+    gold = '#d2a544'
+    d.rounded_rectangle([16, 16, w - 17, h - 17], 30, outline=gold, width=9)
+    d.rounded_rectangle([36, 36, w - 37, h - 37], 20, outline=gold, width=3)
+    d.text((w / 2 + 5, 142), 'Zur Zeitmaschine', font=font('playfair-display', 900, 150), fill='#06140c', anchor='mm')
+    d.text((w / 2, 136), 'Zur Zeitmaschine', font=font('playfair-display', 900, 150), fill=gold, anchor='mm')
+    d.text((w / 2, 268), '·  Bier  ·  Korn  ·  Frikadellen  ·', font=font('playfair-display', 700, 56), fill='#e9d8a8', anchor='mm')
+    n = blotches(w, h, 90, 3, 5)
+    return tint(im, '#1c1208', 0.95 * np.clip(n - 0.55, 0, 1) * 1.5 + 0.12)
+
+
+def leather(kind):
+    """The seat of a stool that has seen some evenings: rubbed pale, cracked, torn, mended with tape."""
+    w, h = 1000, 330
+    rng = np.random.default_rng(20 + kind)
+    base = ('#6a1a14', '#54200f', '#611712')[kind]
+    im = Image.new('RGB', (w, h), base)
+    im = tint(im, '#1c0705', 0.55 * blotches(w, h, 120, 30 + kind))
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    worn = np.exp(-(((x - 500 + 60 * kind) / 330) ** 2 + ((y - 95) / 80) ** 2))
+    im = tint(im, '#d6a87c', worn * (0.35 + 0.95 * blotches(w, h, 38, 40 + kind)))
+    d = ImageDraw.Draw(im)
+    for _ in range(260):
+        px, py = rng.normal(500, 260), rng.uniform(15, 310)
+        a, pts = rng.normal(0, 0.5), []
+        for _ in range(rng.integers(4, 12)):
+            pts.append((px, py))
+            a += rng.normal(0, 0.55)
+            px, py = px + math.cos(a) * 13, py + math.sin(a) * 9
+        d.line([(q[0], q[1] + 2) for q in pts], fill='#c79a74', width=2)
+        d.line(pts, fill='#1d0806', width=int(rng.integers(3, 8)))
+    if kind != 1:  # torn open, the foam comes out
+        cx, cy = (330, 185) if kind == 0 else (690, 170)
+        ring = [(cx + math.cos(t) * (150 + rng.uniform(-45, 35)), cy + math.sin(t) * (58 + rng.uniform(-18, 16))) for t in np.linspace(0, 6.28, 22)[:-1]]
+        d.polygon([(cx + (q[0] - cx) * 1.13, cy + (q[1] - cy) * 1.25) for q in ring], fill='#1a0705')
+        d.polygon(ring, fill='#c9a052')
+        for _ in range(230):
+            t, r = rng.uniform(0, 6.28), math.sqrt(rng.random()) * 0.85
+            q = (cx + math.cos(t) * 135 * r, cy + math.sin(t) * 48 * r)
+            e = rng.uniform(2, 6)
+            d.ellipse([q[0] - e, q[1] - e, q[0] + e, q[1] + e], fill=str(rng.choice(['#e2c276', '#9d7a38', '#d4b062'])))
+    if kind != 0:  # and mended
+        t = Image.new('RGBA', (330, 78), '#8b8d8c')
+        q = ImageDraw.Draw(t)
+        for i in range(0, 330, 7):
+            q.line([(i, 0), (i, 78)], fill='#7b7d7c', width=2)
+        for i in range(7):
+            q.polygon([(0, i * 12), (rng.integers(4, 14), i * 12 + 6), (0, i * 12 + 12)], fill=(0, 0, 0, 0))
+        t = t.rotate(-14 if kind == 1 else 9, expand=True, resample=Image.BICUBIC)
+        im.paste(t, (250, 110) if kind == 1 else (190, 130), t)
+    for bx, by in ((610 - 130 * kind, 90), (740 - 60 * kind, 225)):  # burns
+        d.ellipse([bx - 15, by - 8, bx + 15, by + 8], fill='#0b0403', outline='#8a5a3a', width=3)
     return im
 
 
@@ -485,23 +513,22 @@ def neon(text, x, z, size, color):
 
 
 def room():
-    wall = mat('#1f5f66', 0.85)
+    wall = mat(image=wallpaper(), rough=0.8)
     sheet([(-6, 0, 0), (6, 0, 0), (6, 0, 2.6), (-6, 0, 2.6)], wall)
-    panel = mat(image=planks('#6e3f1f', '#a9683a', 40, 2048, 512), rough=0.45, coat=0.25)
-    box(0, -0.02, 0.5, 12, 0.03, 1.0, mat('#7a4826', 0.5))
+    panel = mat(image=planks('#2c180c', '#573319', 40, 2048, 512), rough=0.38, coat=0.35)
+    box(0, -0.02, 0.5, 12, 0.03, 1.0, mat('#3a2010', 0.5))
     sheet([(-4, -0.037, 0), (4, -0.037, 0), (4, -0.037, 1.0), (-4, -0.037, 1.0)], panel)
-    box(0, -0.04, 1.02, 12, 0.07, 0.05, mat('#5e3418', 0.4, coat=0.3, wood=True))
-    box(0, -0.045, 0.05, 12, 0.03, 0.1, mat('#5e3418', 0.4, coat=0.3))
-    sheet([(-6, -9, 0), (6, -9, 0), (6, 0, 0), (-6, 0, 0)], mat(image=planks('#a56a3c', '#d79d66', 64, 4096, 2048, True), rough=0.32, coat=0.2))
-    sheet([(-6, 0, 2.6), (6, 0, 2.6), (6, -9, 2.6), (-6, -9, 2.6)], mat('#efe3d6', 0.9))
-    # A round rug under the football table.
-    for r, c, z in ((1.12, '#b3261e', 0.012), (0.98, '#f1dcae', 0.016), (0.86, '#1b3f73', 0.02), (0.5, '#f1dcae', 0.024), (0.4, '#b3261e', 0.028)):
-        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=0.012, vertices=128, location=(-0.8, -1.35, z))
-        keep(bpy.context.object, mat(c, 0.95), smooth=False)
+    box(0, -0.04, 1.02, 12, 0.07, 0.05, mat('#3a2010', 0.4, coat=0.3, wood=True))
+    box(0, -0.045, 0.05, 12, 0.03, 0.1, mat('#2c180c', 0.4, coat=0.3))
+    sheet([(-6, -9, 0), (6, -9, 0), (6, 0, 0), (-6, 0, 0)], mat(image=worn_floor(), rough=0.42, coat=0.12))
+    top = tint(Image.new('RGB', (2048, 1536), '#a88a58'), '#3b250f', 0.25 + 0.6 * blotches(2048, 1536, 420, 8))
+    sheet([(-6, 0, 2.6), (6, 0, 2.6), (6, -9, 2.6), (-6, -9, 2.6)], mat(image=top, rough=0.9))
     # The end of the wall between the Stube and this room.
-    box(-1.52, -2.7, 1.3, 0.16, 0.1, 4.6, mat('#b0a08c', 0.85), 0.004)
-    box(-1.425, -2.76, 1.3, 0.035, 0.05, 4.6, mat('#6b3d1f', 0.4, coat=0.3, wood=True))
-    neon('GAME ON', -1.02, 2.27, 0.33, '#ff2d8a')
+    box(-1.52, -2.7, 1.3, 0.16, 0.1, 4.6, mat('#7a6038', 0.85), 0.004)
+    box(-1.425, -2.76, 1.3, 0.035, 0.05, 4.6, mat('#3a2010', 0.4, coat=0.3, wood=True))
+    # The sign of the house.
+    box(-1.02, -0.03, 2.27, 1.5, 0.05, 0.36, mat('#2c180c', 0.45, coat=0.3, wood=True))
+    sheet([(-1.74, -0.058, 2.107), (-0.3, -0.058, 2.107), (-0.3, -0.058, 2.433), (-1.74, -0.058, 2.433)], mat(image=pub_sign(), rough=0.35, coat=0.3))
     place(None, 0, 0)
 
     # The dartboard in its ring, with a lamp of its own.
@@ -524,23 +551,21 @@ def room():
         o.location.z += 1.63
     place('dart', -0.98, 0)
 
-    # Posters behind the counter, over a shelf with glasses, mugs and tins.
-    for i, k in enumerate(('zisch', 'bandsalat', 'pixelor', 'flitzer')):
+    # Bare old sheets behind the counter; the app hangs the real posters over them.
+    for i in range(4):
         x, z = 0.36 + i * 0.6, 2.06
-        t = (0.012, -0.014, 0.008, -0.01)[i]
         w, h = 0.265, 0.377
-        c = [(x + math.cos(t) * a - math.sin(t) * b, -0.012, z + math.sin(t) * a + math.cos(t) * b) for a, b in ((-w, -h), (w, -h), (w, h), (-w, h))]
-        sheet(c, mat(image=poster(k), rough=0.6))
+        sheet([(x - w, -0.012, z - h), (x + w, -0.012, z - h), (x + w, -0.012, z + h), (x - w, -0.012, z + h)], mat('#a08a5c', 0.8))
     place('poster', 0, 0)
     oak = mat('#6b3d1f', 0.4, coat=0.3, wood=True)
-    box(1.28, -0.14, 1.32, 2.5, 0.24, 0.035, oak)
+    box(1.09, -0.14, 1.32, 2.12, 0.24, 0.035, oak)
     glass = mat('#dff3f4', 0.05, coat=1)
     b = next(n for n in glass.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
     b.inputs['Transmission Weight'].default_value = 0.92
     random.seed(12)
     x = 0.12
-    while x < 2.45:
-        kind = random.choice('gggmbt')
+    while x < 2.08:
+        kind = random.choice('ggbbbb')
         if kind == 'g':
             rod((x, -0.14, 1.338), (x, -0.14, 1.338 + 0.12), 0.034, glass)
             x += 0.09
@@ -548,9 +573,10 @@ def room():
             rod((x, -0.14, 1.338), (x, -0.14, 1.338 + 0.09), 0.04, mat(random.choice(['#d8342c', '#f4c430', '#2b63b5', '#efe6d2']), 0.25, coat=0.6))
             x += 0.11
         elif kind == 'b':
-            c = mat(random.choice(['#3f7d3a', '#8a3d12', '#c23b22']), 0.08, coat=1)
+            c = mat(random.choice(['#2f5d2c', '#6d3010', '#1d3a22', '#b98a3a']), 0.08, coat=1)
             rod((x, -0.14, 1.338), (x, -0.14, 1.338 + 0.17), 0.034, c)
             rod((x, -0.14, 1.338 + 0.17), (x, -0.14, 1.338 + 0.245), 0.014, c)
+            rod((x, -0.14, 1.375), (x, -0.14, 1.445), 0.0348, mat(random.choice(['#e6d9b0', '#c9b27a', '#9c2a1c']), 0.6))
             rod((x, -0.14, 1.583), (x, -0.14, 1.595), 0.016, mat('#e7c24a', 0.3, 1))
             x += 0.1
         else:
@@ -558,24 +584,101 @@ def room():
             x += 0.16
     place(None, 0, 0)
 
-    # A round-shouldered fridge at the end.
-    red = mat('#c81e25', 0.18, coat=1)
-    chrome = mat('#d9dbe0', 0.15, 1)
-    box(0, -0.33, 0.86, 0.68, 0.62, 1.68, red, 0.09)
-    box(0, -0.645, 1.24, 0.64, 0.02, 0.012, mat('#5c0a10', 0.5), 0)
-    rod((-0.25, -0.69, 0.85), (-0.25, -0.69, 1.17), 0.014, chrome)
-    rod((-0.25, -0.69, 1.32), (-0.25, -0.69, 1.5), 0.014, chrome)
-    place(None, 3.02, 0)
+
+def jukebox():
+    """Music: an arch of glowing tubes over a grille, tapped to switch it off and on."""
+    wood = mat('#4a2410', 0.3, coat=0.7, wood=True)
+    gold = mat('#c9a24a', 0.2, 1)
+    dark = mat('#120b08', 0.5)
+    R, zc = 0.33, 1.36
+    box(0, 0, zc / 2, 2 * R, 0.5, zc, wood, 0.012)
+    rod((0, -0.25, zc), (0, 0.25, zc), R, wood, 96)
+    f = -0.262
+
+    def arch(r, thick, m, z0):
+        p = [(-r, z0)] + [(-math.cos(a) * r, zc + math.sin(a) * r) for a in np.linspace(0, math.pi, 25)] + [(r, z0)]
+        for a, b in zip(p, p[1:]):
+            rod((a[0], f, a[1]), (b[0], f, b[1]), thick, m, 16)
+            ball(b[0], f, b[1], thick, m)
+
+    arch(0.292, 0.027, glowing('#ff8a1f', 0.95), 0.16)
+    arch(0.252, 0.007, gold, 0.16)
+    arch(0.228, 0.013, glowing('#d9261a', 1.1), 0.9)
+    # The window with the titles and the record behind it.
+    im = Image.new('RGB', (440, 520), '#1a0d08')
+    d = ImageDraw.Draw(im)
+    d.ellipse([70, 20, 370, 320], fill='#0a0a0c', outline='#3a3a40', width=4)
+    for r in range(60, 146, 12):
+        d.ellipse([220 - r, 170 - r, 220 + r, 170 + r], outline='#25252a', width=2)
+    d.ellipse([172, 122, 268, 218], fill='#c8321e')
+    d.ellipse([213, 163, 227, 177], fill='#0a0a0c')
+    for c in range(2):
+        for r in range(6):
+            x, y = 26 + c * 200, 340 + r * 29
+            d.rectangle([x, y, x + 188, y + 23], fill='#f1e3b8')
+            d.line([(x + 14, y + 8), (x + 90 + (r * 37 + c * 23) % 80, y + 8)], fill='#8f1f16', width=4)
+            d.line([(x + 14, y + 16), (x + 70 + (r * 53 + c * 41) % 90, y + 16)], fill='#2b211a', width=3)
+    sheet([(-0.2, f - 0.004, 0.96), (0.2, f - 0.004, 0.96), (0.2, f - 0.004, 1.46), (-0.2, f - 0.004, 1.46)], mat(image=im, rough=0.15, glow=0.55, coat=0.6))
+    box(0, f, 0.9, 0.42, 0.03, 0.05, gold, 0.006)
+    for i in range(9):
+        box(-0.176 + i * 0.044, f - 0.02, 0.9, 0.028, 0.015, 0.026, mat('#e9dcc0', 0.3), 0.004)
+    box(0, f + 0.004, 0.5, 0.42, 0.02, 0.66, dark, 0.01)
+    for i in range(9):
+        x = -0.18 + i * 0.045
+        rod((x, f - 0.012, 0.2), (x, f - 0.012, 0.66 + 0.14 * math.cos(x * 7.5)), 0.007, gold)
+    box(0, f - 0.01, 0.1, 2 * R, 0.03, 0.1, gold, 0.008)
+    place('musik', 2.6, -0.3)
+    light('AREA', (2.6, -0.75, 1.2), (2.6, -3, 0.6), 0.5, 5, (1, 0.45, 0.15), LAMPS)
+    LAMPS[-1].visible_glossy = False
+
+
+def ashtray(x, y, z, seed, r=0.075):
+    glass = mat('#8a4a12', 0.08, coat=1)
+    white, tan = mat('#e8e0cf', 0.8), mat('#b9742a', 0.8)
+    rod((x, y, z), (x, y, z + 0.022), r, glass, 48)
+    bpy.ops.mesh.primitive_torus_add(major_radius=r - 0.008, minor_radius=0.011, major_segments=48, location=(x, y, z + 0.026))
+    keep(bpy.context.object, glass, smooth=True)
+    rod((x, y, z + 0.02), (x, y, z + 0.026), r - 0.014, mat('#4b4744', 0.95), 48)
+    random.seed(seed)
+    for _ in range(9):
+        a, q = random.random() * 6.28, random.random() * (r - 0.035)
+        ball(x + math.cos(a) * q, y + math.sin(a) * q, z + 0.028, 0.009, mat(random.choice(['#8c8782', '#5c5753', '#a8a29b']), 0.95), (1, 1, 0.6))
+    for i in range(4):  # stubs, crumpled in
+        a = i * 1.6 + random.random()
+        p = (x + math.cos(a) * 0.03, y + math.sin(a) * 0.03, z + 0.03)
+        q = (x + math.cos(a) * 0.052, y + math.sin(a) * 0.052, z + 0.052)
+        rod(p, q, 0.0062, tan)
+    # One still burns on the rim.
+    a = (x - r + 0.022, y - 0.02, z + 0.043)
+    b = (x + 0.005, y - 0.028, z + 0.036)
+    m = (a[0] + (b[0] - a[0]) * 0.36, a[1] + (b[1] - a[1]) * 0.36, a[2] + (b[2] - a[2]) * 0.36)
+    c = tuple(a[i] - (b[i] - a[i]) * 0.75 for i in range(3))
+    rod(c, m, 0.0062, tan)
+    rod(m, b, 0.0062, white)
+    ball(*b, 0.0075, glowing('#ff5a14', 9))
+
+
+def beer(x, y, z, full):
+    rod((x, y, z), (x, y, z + 0.012), 0.034, mat('#e8dcae', 0.05, coat=1))
+    if full:
+        rod((x, y, z + 0.012), (x, y, z + 0.115), 0.032, mat('#d98a12', 0.08, coat=1), 40)
+        rod((x, y, z + 0.115), (x, y, z + 0.145), 0.0335, mat('#fff6df', 0.8), 40)
+        ball(x, y, z + 0.143, 0.032, mat('#fff6df', 0.8), (1, 1, 0.45))
+    else:
+        rod((x, y, z + 0.012), (x, y, z + 0.055), 0.032, mat('#c97a0e', 0.08, coat=1), 40)
+        g = mat('#e8efe9', 0.05, coat=1)
+        next(n for n in g.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Transmission Weight'].default_value = 0.95
+        rod((x, y, z + 0.055), (x, y, z + 0.14), 0.033, g, 40)
 
 
 def counter():
     dark = mat('#17110f', 0.25, coat=0.8)
-    chrome = mat('#dcdee4', 0.14, 1)
-    red = mat('#b5121b', 0.3, coat=0.6)
-    L, x0 = 3.4, 0.16
+    chrome = mat('#cfc9bd', 0.2, 1)
+    red = mat('#8f1a14', 0.35, coat=0.5)
+    L, x0 = 1.52, 0.16
     mid = x0 + L / 2
-    box(mid, -1.28, 0.52, L, 0.5, 1.04, mat('#6e3f1f', 0.45, coat=0.3))
-    sheet([(x0 + 0.02, -1.533, 0.12), (x0 + L, -1.533, 0.12), (x0 + L, -1.533, 1.0), (x0 + 0.02, -1.533, 1.0)], mat(image=planks('#7a4522', '#b87443', 30, 2048, 512), rough=0.4, coat=0.4))
+    box(mid, -1.28, 0.52, L, 0.5, 1.04, mat('#3a2010', 0.45, coat=0.3))
+    sheet([(x0 + 0.02, -1.533, 0.12), (x0 + L, -1.533, 0.12), (x0 + L, -1.533, 1.0), (x0 + 0.02, -1.533, 1.0)], mat(image=planks('#331c0d', '#6b4020', 14, 2048, 1024), rough=0.4, coat=0.4))
     for z in (0.32, 0.56, 0.8):
         box(mid, -1.54, z, L, 0.02, 0.03, chrome, 0.004)
     box(mid, -1.31, 1.075, L + 0.12, 0.66, 0.07, dark, 0.02)
@@ -602,45 +705,98 @@ def counter():
         rod((x, 0.02, t + 0.457), (x, 0.02, t + 0.51), 0.036, cup if round(x * 10) % 2 else red)
     place('kaffee', 0.72, -1.24)
 
-    # Popcorn machine, all glass with a red roof.
-    corn = mat('#ffe9a6', 0.8)
-    box(0, 0, t + 0.05, 0.36, 0.34, 0.1, red, 0.015)
-    for x in (-0.165, 0.165):
-        for y in (-0.155, 0.155):
-            rod((x, y, t + 0.1), (x, y, t + 0.5), 0.008, mat('#c9a24a', 0.2, 1))
-    random.seed(3)
-    for _ in range(190):
-        a, r = random.random() * 6.28, math.sqrt(random.random())
-        x, y = math.cos(a) * r * 0.14, math.sin(a) * r * 0.13
-        ball(x, y, t + 0.115 + random.random() * 0.15 * (1.15 - r), 0.015 + random.random() * 0.007, corn)
-    rod((0, 0, t + 0.46), (0, 0, t + 0.36), 0.05, chrome)
-    box(0, 0, t + 0.53, 0.4, 0.38, 0.07, red, 0.02)
-    f = Image.new('RGB', (420, 70), '#b5121b')
-    ImageDraw.Draw(f).text((210, 34), 'POPCORN', font=font('baloo-2', 800, 66), fill='#ffe9a6', anchor='mm')
-    sheet([(-0.19, -0.1925, t + 0.5), (0.19, -0.1925, t + 0.5), (0.19, -0.1925, t + 0.56), (-0.19, -0.1925, t + 0.56)], mat(image=f, rough=0.3))
-    place(None, 1.72, -1.28)
-    for x, c in ((1.2, '#2b63b5'), (1.31, '#f4c430')):
-        rod((x, -1.42, 1.11), (x, -1.42, 1.2), 0.04, mat(c, 0.25, coat=0.6), 48)
+    # The beer tap: a brass pillar with two taps over a drip tray.
+    brass = mat('#c39a42', 0.18, 1)
+    box(0, -0.06, t + 0.012, 0.44, 0.26, 0.024, chrome, 0.006)
+    rod((0, 0.02, t), (0, 0.02, t + 0.3), 0.05, brass, 48)
+    rod((-0.19, 0.02, t + 0.32), (0.19, 0.02, t + 0.32), 0.045, brass, 48)
+    for x in (-0.19, 0.19):
+        ball(x, 0.02, t + 0.32, 0.047, brass)
+    for x in (-0.11, 0.11):
+        rod((x, 0, t + 0.32), (x, -0.1, t + 0.32), 0.014, chrome)
+        rod((x, -0.095, t + 0.33), (x, -0.095, t + 0.22), 0.011, chrome)
+        rod((x, -0.095, t + 0.33), (x, -0.11, t + 0.43), 0.012, mat('#15100d', 0.3, coat=0.6))
+        ball(x, -0.111, t + 0.435, 0.018, mat('#15100d', 0.3, coat=0.6))
+    rod((0, -0.02, t + 0.32), (0, -0.034, t + 0.32), 0.062, mat('#f2e8cf', 0.2, coat=0.8), 48)
+    f = Image.new('RGB', (200, 200), '#f2e8cf')
+    d = ImageDraw.Draw(f)
+    d.ellipse([12, 12, 188, 188], outline='#7a1410', width=8)
+    d.text((100, 98), 'Pils', font=font('playfair-display', 900, 74), fill='#7a1410', anchor='mm')
+    sheet([(-0.042, -0.0355, t + 0.278), (0.042, -0.0355, t + 0.278), (0.042, -0.0355, t + 0.362), (-0.042, -0.0355, t + 0.362)], mat(image=f, rough=0.3))
+    beer(-0.11, -0.1, t + 0.024, True)
+    place('zapfhahn', 1.36, -1.26)
+
+    # Beer mats with the marks of the evening, glasses, ashtrays.
+    mats = Image.new('RGB', (300, 300), '#dccb9c')
+    d = ImageDraw.Draw(mats)
+    d.ellipse([20, 20, 280, 280], outline='#7a1410', width=10)
+    for i in range(4):
+        d.line([(100 + i * 24, 110), (94 + i * 24, 190)], fill='#26324f', width=8)
+    d.line([(76, 180), (204, 118)], fill='#26324f', width=8)
+    for x, y in ((0.33, -1.38), (1.62, -1.5), (0.98, -1.4)):
+        q = 0.05
+        sheet([(x - q, y - q, t + 0.002), (x + q, y - q, t + 0.002), (x + q, y + q, t + 0.002), (x - q, y + q, t + 0.002)], mat(image=mats, rough=0.9))
+    beer(0.33, -1.38, t + 0.003, False)
+    beer(1.62, -1.5, t + 0.003, True)
+    ashtray(0.48, -1.5, t, 2, 0.095)
+    ashtray(1.06, -1.52, t, 5, 0.09)
+    # One on a stand, for those at the football table.
+    rod((0.0, -1.9, 0), (0.0, -1.9, 0.02), 0.12, brass, 48)
+    rod((0.0, -1.9, 0.02), (0.0, -1.9, 0.62), 0.012, brass)
+    ball(0.0, -1.9, 0.32, 0.024, brass)
+    rod((0.0, -1.9, 0.6), (0.0, -1.9, 0.625), 0.095, brass, 48)
+    ashtray(0.0, -1.9, 0.625, 8, 0.085)
     place(None, 0, 0)
 
-    # Stools: red leather on chrome.
-    for x in (0.5, 1.06, 1.62):
-        rod((x, -2.0, 0), (x, -2.0, 0.025), 0.2, chrome, 64)
-        rod((x, -2.0, 0.02), (x, -2.0, 0.7), 0.028, chrome)
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.15, minor_radius=0.011, major_segments=64, location=(x, -2.0, 0.28))
-        keep(bpy.context.object, chrome, smooth=True)
-        rod((x, -2.0, 0.69), (x, -2.0, 0.72), 0.185, chrome, 64)
-        ball(x, -2.0, 0.745, 0.18, red, (1, 1, 0.24))
-    place(None, 0, 0)
+    # Stools that have seen better days.
+    steel = mat('#8d8578', 0.38, 1)
+    rust = mat('#6b3a1c', 0.8, 0.3)
+    for i, x in enumerate((0.42, 0.92, 1.42)):
+        rod((x, -2.0, 0), (x, -2.0, 0.025), 0.19, steel, 64)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.186, minor_radius=0.008, major_segments=64, location=(x, -2.0, 0.012))
+        keep(bpy.context.object, rust, smooth=True)
+        rod((x, -2.0, 0.02), (x, -2.0, 0.7), 0.028, steel)
+        rod((x, -2.0, 0.02), (x, -2.0, 0.06), 0.032, rust)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.15, minor_radius=0.011, major_segments=64, location=(x, -2.0, 0.28), rotation=(0.05, 0.04 * (i - 1), 0))
+        keep(bpy.context.object, steel, smooth=True)
+        rod((x, -2.0, 0.685), (x, -2.0, 0.715), 0.182, steel, 64)
+        o = ball(x, -2.0, 0.755, 0.188, mat(image=leather(i), rough=0.5, coat=0.12), (1, 1, 0.33))
+        o.rotation_euler = (0.03, (-0.06, 0.03, 0.07)[i], 0)
+        bpy.context.view_layer.update()
+        pts = [seen(o.matrix_world @ v.co) for v in o.data.vertices]
+        lo, hi = [min(p[k] for p in pts) for k in (0, 1)], [max(p[k] for p in pts) for k in (0, 1)]
+        uv = o.data.uv_layers.active
+        for lp in o.data.loops:
+            p = pts[lp.vertex_index]
+            uv.data[lp.index].uv = ((p[0] - lo[0]) / (hi[0] - lo[0]), 1 - (p[1] - lo[1]) / (hi[1] - lo[1]))
+    place('hocker', 0, 0)
 
-    # Lamps over the counter.
-    for x in (0.4, 1.15, 1.9):
-        rod((x, -1.3, 2.6), (x, -1.3, 2.36), 0.005, dark)
-        bpy.ops.mesh.primitive_cone_add(radius1=0.13, radius2=0.035, depth=0.13, location=(x, -1.3, 2.31), vertices=64, end_fill_type='NOTHING')
-        keep(bpy.context.object, mat('#d98a1f', 0.25, coat=0.8), smooth=True)
-        ball(x, -1.3, 2.27, 0.045, glowing('#ffd9a0', 22))
-        light('POINT', (x, -1.3, 2.2), (x, -1.3, 0), 0.05, 26, (1, 0.72, 0.42), LAMPS)
-    place(None, 0, 0)
+
+BULB = (-0.06, -1.3, 2.0)
+
+
+def bulb():
+    """The only lamp: an old bulb on its cord."""
+    x, y, z = BULB
+    dark = mat('#1a130f', 0.6)
+    rod((x, y, 2.6), (x, y, 2.57), 0.05, dark)
+    rod((x, y, 2.6), (x, y, z + 0.13), 0.006, dark)
+    rod((x, y, z + 0.075), (x, y, z + 0.14), 0.021, mat('#a07a35', 0.3, 1))
+    g = mat('#ffd9a0', 0.03, coat=1)
+    p = next(n for n in g.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    p.inputs['Transmission Weight'].default_value = 1
+    p.inputs['IOR'].default_value = 1.05
+    p.inputs['Emission Color'].default_value = lin('#ffb050')
+    p.inputs['Emission Strength'].default_value = 0.5
+    for o in (ball(x, y, z, 0.056, g), rod((x, y, z + 0.035), (x, y, z + 0.08), 0.032, g)):
+        o.visible_shadow = False
+    wire = glowing('#ffa640', 60)
+    q = [(x + (-0.026 + i * 0.013), y, z + (0.024 if i % 2 else -0.018)) for i in range(5)]
+    for a, b in zip(q, q[1:]):
+        o = rod(a, b, 0.0026, wire)
+        o.visible_shadow = False
+    place('lampe', 0, 0)
+    light('POINT', (x, y, z), (x, y, 0), 0.05, 105, (1, 0.6, 0.27), LAMPS)
 
 
 def render(which):
@@ -706,23 +862,27 @@ def main():
     flipper()
     kicker()
     counter()
+    jukebox()
+    bulb()
     light('AREA', (-2.6, -4.6, 2.3), (0.4, -0.6, 0.9), 2.4, 190, (1, 0.96, 0.9), DAY)
     light('AREA', (1.8, -4.4, 2.5), (1.0, -0.8, 0.8), 2.0, 110, (1, 0.94, 0.86), DAY)
-    light('SPOT', (-0.98, -1.0, 2.5), (-0.98, 0, 1.6), 0.05, 38, (1, 0.85, 0.62), LAMPS)
-    light('SPOT', (-0.8, -1.3, 2.55), (-0.8, -1.25, 0.8), 0.08, 70, (1, 0.8, 0.55), LAMPS)
-    light('AREA', (-1.0, -0.5, 2.3), (-1.0, -1.2, 1.0), 0.9, 7, (1, 0.2, 0.5), LAMPS)
-    print(BOXES)
+    print(BOXES, flush=True)
     day, lamps = render('day'), render('lamps')
     np.savez_compressed('/tmp/hobby.npz', day=day.astype(np.float16), lamps=lamps.astype(np.float16))
     mix(day, lamps)
 
 
 def mix(day, lamps):
+    """Dark at any hour; by day a little light still finds its way in. Smoke hangs round the bulb."""
     warm = lambda r, g, b: np.array([r, g, b], np.float32)
-    develop(day * warm(1.42, 1.5, 1.6) + lamps * 0.12, 'day')
-    develop(day * warm(1.2, 1.12, 1.02) + lamps * 0.25, 'morning')
-    develop(day * warm(0.34, 0.25, 0.2) + lamps * 0.8, 'evening')
-    develop(day * warm(0.035, 0.05, 0.085) + lamps * 0.75, 'night')
+    h, w = lamps.shape[:2]
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32) * (W / w)
+    bx, by = seen(Vector(BULB))
+    d = np.hypot(x - bx, (y - by) * 1.15)
+    haze = (0.055 * np.exp(-d / 330) + 0.012)[..., None] * warm(1, 0.62, 0.3)
+    edge = (1 - 0.42 * np.clip(np.hypot((x - 1024) / 1250, (y - 700) / 1050) - 0.45, 0, 1))[..., None]
+    for name, a, b in (('day', warm(0.36, 0.33, 0.29), 0.9), ('morning', warm(0.27, 0.25, 0.24), 0.9), ('evening', warm(0.06, 0.052, 0.05), 1.05), ('night', warm(0.015, 0.017, 0.024), 0.86)):
+        develop((day * a + lamps * b + haze * b) * edge, name)
 
 
 if __name__ == '__main__':

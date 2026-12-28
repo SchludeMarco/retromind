@@ -493,6 +493,15 @@ export const StubeHub: React.FC<{
   const main = W / all;
   const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main);
   const pct = place(W);
+  // In the hobby room, the corner pub, once its door is in the middle of the
+  // view. Drifting past by itself is not going in: that must not switch the music.
+  const [inPub, setInPub] = useState(false);
+  const pubAwake = !full && !open;
+  const feelPub = () => {
+    const mid = (view.left + 1 - view.right) / 2;
+    setInPub((was) => pubAwake && !lookRef.current.drift && mid > main + (was ? -0.01 : 0.02) * (1 - main));
+  };
+  useEffect(feelPub, [view, main, pubAwake]);
   const deepAt = (near: number) => deepVar(near, W);
 
   // The landing (lib/landing.ts): the room fills the screen from where it sits
@@ -766,7 +775,7 @@ export const StubeHub: React.FC<{
         className={`rm-stube-room${covered ? ' is-covered' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
         data-lights={dark ? landing.lit : undefined}
       >
-        <div ref={panRef} className="rm-stube-pan" style={{ aspectRatio: `${all} / ${H}` }}>
+        <div ref={panRef} className="rm-stube-pan" onPointerUp={feelPub} style={{ aspectRatio: `${all} / ${H}` }}>
         <div className="rm-stube-main" style={{ width: `${main * 100}%` }}>
         <div className="rm-stube-scene">
           <div className="rm-stube-breath">
@@ -827,7 +836,7 @@ export const StubeHub: React.FC<{
           {/* Music videos all day long; it comes down once the landing is over. */}
           {!dark && (
             <CeilingTv key={`${roomId}-tv`} roomRef={roomRef} hitsRef={hitsRef} year={stubeTime?.year ?? 1985} wide={!!room.wide} flat={!!room.flat}
-              weight={weight} pct={pct} deep={deepAt(CEILING_TV_NEAR)} paused={!!open || full} onBig={setVideosBig} />
+              weight={weight} pct={pct} deep={deepAt(CEILING_TV_NEAR)} paused={!!open || full || inPub} onBig={setVideosBig} />
           )}
           {/* The landing: every light that strikes flashes over the room. */}
           {landing.stage === 'lights' && landing.lit > 0 && (
@@ -872,7 +881,8 @@ export const StubeHub: React.FC<{
         })}
         </div>
         </div>
-        <HobbyRoom left={main} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} awake={!full && !open} weight={weight} />
+        <div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${main * 100}%` }} aria-hidden="true" />
+        <HobbyRoom left={main} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} awake={!full && !open} weight={weight} inside={inPub} />
         </div>
         {dark && landing.film && <FilmLayer film={landing.film} className={landing.lit === LANDING_LAMP ? 'is-over' : ''} />}
         {landing.stage === 'lights' && landing.film && landing.lit === LANDING_LAMP && <div className="rm-land-lamp" aria-hidden="true" />}
@@ -959,7 +969,7 @@ export const StubeHub: React.FC<{
           </button>
         ))}
         <button type="button" className="rm-stube-roombtn is-hobby" onClick={() => { playTap(); lookAt((W + HOBBY_W * 0.3) / all, 1100); }}>
-          <span aria-hidden="true">🎯</span> {tr('Hobby room', 'Hobbyraum')}
+          <span aria-hidden="true">🍺</span> {tr('Hobby room', 'Hobbyraum')}
         </button>
         <EngineSwitch />
         <PartySwitch />

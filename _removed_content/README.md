@@ -333,3 +333,7 @@ gebaut oder ausgeliefert.
   Zeichenskript, entfernt am 2026-12-28 nach einem halben Tag, ersetzt durch die
   alten Zeitungen (Marco: „immer noch ein bisschen lahm“). Fünf Hintergründe
   und die Rahmen liegen weiter in `public/stube/bild/`.
+- `hobbyraum-vor-der-kneipe/`: der Hobbyraum mit grüner Wand, Neonschild „GAME
+  ON“, vier erfundenen Plakaten, Popcornmaschine, rotem Kühlschrank und drei
+  Lampen (vier Lichtstimmungen und Render-Skript), entfernt am 2026-12-28,
+  ersetzt durch die Eckkneipe.

@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der Hobbyraum ist jetzt eine Eckkneipe** (2026-12-28, PR #549):
+  Eine alte Glühlampe an der Decke, Zigarettenrauch in der Luft, volle
+  Aschenbecher und verschlissene Barhocker mit Rissen und Klebeband. Beim
+  Reingehen bimmelt die Türglocke, das Licht flackert an, die Gäste murmeln, und
+  aus der Musikbox kommt ein Kneipenwalzer. Tippst du die Musikbox an, geht er
+  aus, und deine eigene Musik läuft weiter. Neu am Tresen ist ein Zapfhahn zum
+  Antippen. Gehst du raus, ist alles wieder wie gewohnt.
+
 - **Echte alte Werbung hinter der Theke** (2026-12-28, PR #549):
   Im Hobbyraum hängen statt der vier erfundenen Plakate jetzt echte: Coca-Cola
   aus den 1890ern, Kaffee Hag von 1913 über der Kaffeemaschine, das allererste

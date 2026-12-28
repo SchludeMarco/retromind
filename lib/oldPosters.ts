@@ -17,8 +17,6 @@ export interface OldPoster {
   text: string[];
   /** Left, top, width and height in the photo of the hobby room (2048 × 1536): exactly over the rendered posters. */
   at: [number, number, number, number];
-  /** What stands in front of it is left out (the popcorn machine). */
-  cut?: string;
 }
 
 export const OLD_POSTERS: OldPoster[] = [
@@ -69,7 +67,6 @@ export const OLD_POSTERS: OldPoster[] = [
       tr('He drew this one for the aperitif from Turin.', 'Dieses hier zeichnete er für den Aperitif aus Turin.'),
     ],
     at: [1598, 345, 169, 237],
-    cut: 'polygon(0 0, 100% 0, 100% 89%, 50% 89.7%, 35% 90.4%, 17% 91.8%, 12.8% 93.4%, 12.6% 100%, 0 100%)',
   },
 ];
 
