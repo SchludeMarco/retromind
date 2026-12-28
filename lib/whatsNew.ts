@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Die Stammgäste sitzen jetzt richtig': {
+    title: 'The regulars now sit properly',
+    text: 'In the S’Kneiple pub they were floating in front of the stools. Now they sit on the leather, knees at the counter and feet on the ring. The smoke hangs higher up, so you can see the stools and the counter clearly.',
+  },
   'Soul-Ballade in der Kneipe': {
     title: 'A soul ballad in the pub',
     text: 'The music box in the S’Kneiple pub now plays a romantic soul ballad with guitar instead of the piano. Who made it is written at the bottom of the notice.',
