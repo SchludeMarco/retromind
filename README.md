@@ -202,14 +202,14 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   CC0-Aufnahme). Unter Musik wird er leiser, bei Fernsehen, Nachrichten,
   Ansagen, im Hintergrund und bei „Ton aus“ ist er still. „Motor an / Motor
   aus“ unter dem Zimmer schaltet ihn ab, gemerkt pro Gerät.
-- **Lebendige Bilder** ([`components/LivePicture.tsx`](components/LivePicture.tsx),
-  Motive in [`lib/livePictures.ts`](lib/livePictures.ts), Plätze in
-  [`lib/wallThings.ts`](lib/wallThings.ts)): gerahmte Bilder mit echten Orten und
-  Ereignissen des Jahrzehnts. Ab und zu regt sich eines von selbst, beim
-  Antippen läuft die ganze Szene mit Ton ab und verlässt den Rahmen. Auch im
-  Hobbyraum und in der Gaming-Edition. Gezeichnet mit
-  [`scripts/stube-pictures.py`](scripts/stube-pictures.py). Im Sparmodus und bei
-  „Bewegung reduzieren“ ruhen sie.
+- **Alte Zeitungen an der Wand** ([`components/Newspaper.tsx`](components/Newspaper.tsx),
+  Seiten in [`lib/newspapers.ts`](lib/newspapers.ts), Plätze in
+  [`lib/wallThings.ts`](lib/wallThings.ts)): gerahmte Titelseiten des erfundenen
+  „RetroMind Kurier“ mit echten Ereignissen des Jahrzehnts und echten, frei
+  lizenzierten Pressefotos von Wikimedia Commons (über den eigenen Server, mit
+  Urheber und Lizenz). Antippen, und die Zeitung wirbelt groß ins Bild. Auch im
+  Hobbyraum und in der Gaming-Edition. Ist ein Foto nicht zu haben, steht dort
+  eine Zeichnung oder das Jahr.
 - **Leuchten und Neon in der Stube** ([`components/StubeGlow.tsx`](components/StubeGlow.tsx)):
   Fernseher und Computer zeigen kleine gezeichnete Szenen (Sonnenuntergang,
   Testbild, Farbwirbel, Weltraumspiel, Labyrinth) und färben die Wand mit

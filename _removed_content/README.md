@@ -328,3 +328,8 @@ gebaut oder ausgeliefert.
 - `StubeGlow-neonschild.tsx.txt`: das Neonschild mit Palme und Sonne im
   Wohnzimmer der 80er und der Neonmond, entfernt am 2026-12-28, weil dort jetzt
   ein lebendiges Bild hängt.
+- `lebendige-bilder/`: die gezeichneten Bilder mit Bewegung und Ton (Zermatt,
+  Apollo 11, Nürburgring und mehr) samt Komponente, Stilen und
+  Zeichenskript, entfernt am 2026-12-28 nach einem halben Tag, ersetzt durch die
+  alten Zeitungen (Marco: „immer noch ein bisschen lahm“). Fünf Hintergründe
+  und die Rahmen liegen weiter in `public/stube/bild/`.

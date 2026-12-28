@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Alte Zeitungen statt gemalter Bilder': {
+    title: 'Old newspapers instead of painted pictures',
+    text: 'Yellowed newspapers now hang framed in the room, with real press photos of the time: Sputnik, the moon landing, the Beetle’s record, the 1974 World Cup final, the fall of the Wall, the solar eclipse of 1999 and more. Tap one and it comes spinning at you like in an old film, large enough to read. Above the pinball machine and in the hall of the Gaming edition hang newspapers about Pong, the Game Boy and the PlayStation. The painted pictures are gone.',
+  },
   'Lebendige Bilder an der Wand': {
     title: 'Living pictures on the wall',
     text: 'Framed pictures with real scenes of the time now hang in the room: Zermatt 1955, Apollo 11, Bella Italia, Loch Ness, the Nürburgring, Berlin 1989, the solar eclipse of 1999, the summer of 2006 and more. Something is always moving in them. Tap a picture and it really gets going, with sound: the rocket flies out of its frame, Nessie surfaces, the ball comes right at you. Living pictures also hang in the hobby room and in the hall of the Gaming edition.',
