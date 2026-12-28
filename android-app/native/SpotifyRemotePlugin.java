@@ -1,5 +1,10 @@
 package app.vercel.retromind;
 
+import android.content.Context;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.os.Build;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -31,6 +36,7 @@ public class SpotifyRemotePlugin extends Plugin {
     private SpotifyAppRemote remote;
     private Subscription<PlayerState> playerStates;
     private boolean connecting = false;
+    private AudioFocusRequest quiet;
 
     @PluginMethod
     public void isInstalled(PluginCall call) {
@@ -135,6 +141,48 @@ public class SpotifyRemotePlugin extends Plugin {
         if (player != null) answer(call, player.skipPrevious());
     }
 
+    // Spotify's volume can't be set from outside. But when another app has
+    // something short to say, Android itself glides everyone else down (and
+    // back up after unduck). RetroMind asks for that before it pauses, so the
+    // music doesn't break off (Marco, 2026-12-28: "sollte die normale Musik
+    // langsam ausgehen"). RetroMind's own sound is not touched by it.
+    @PluginMethod
+    public void duck(PluginCall call) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            call.reject("too_old");
+            return;
+        }
+        letGo();
+        AudioFocusRequest request = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build())
+            .setOnAudioFocusChangeListener(change -> { })
+            .build();
+        if (audio().requestAudioFocus(request) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            call.reject("no_focus");
+            return;
+        }
+        quiet = request;
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void unduck(PluginCall call) {
+        letGo();
+        call.resolve();
+    }
+
+    private AudioManager audio() {
+        return (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
+    }
+
+    private void letGo() {
+        if (quiet != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) audio().abandonAudioFocusRequest(quiet);
+        quiet = null;
+    }
+
     @PluginMethod
     public void disconnect(PluginCall call) {
         if (remote != null) SpotifyAppRemote.disconnect(remote);
@@ -144,6 +192,7 @@ public class SpotifyRemotePlugin extends Plugin {
 
     @Override
     protected void handleOnDestroy() {
+        letGo();
         if (remote != null) SpotifyAppRemote.disconnect(remote);
         dropRemote();
         super.handleOnDestroy();

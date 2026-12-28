@@ -169,8 +169,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/kneipe-bar.py`](scripts/kneipe-bar.py); die Namen stehen unten am
   Aushang). Drinnen klingen Türglocke, Gemurmel und ein eigener Walzer aus der Musikbox
   ([`lib/pubSound.ts`](lib/pubSound.ts), berechnet mit
-  [`scripts/kneipe-ton.py`](scripts/kneipe-ton.py)), die eigene Musik wartet so
-  lange; ein Tipp auf die Musikbox schaltet für diesen Besuch um, und draußen ist alles wie zuvor.
+  [`scripts/kneipe-ton.py`](scripts/kneipe-ton.py)), die eigene Musik wird
+  beim Öffnen der Tür leiser und wartet so lange (in der Android-App dämpft
+  Android dafür die Spotify-App, `duck` in
+  [`SpotifyRemotePlugin.java`](android-app/native/SpotifyRemotePlugin.java)); ein Tipp auf die Musikbox schaltet für diesen Besuch um, und draußen ist alles wie zuvor.
   Außerdem hängt dort ein Aushang mit Marken (samt freien Fotos von
   Wikimedia Commons), Games, Spielzeug, Naschen, Technik und Fernsehen von
   damals zum Abhaken ([`lib/oldBrands.ts`](lib/oldBrands.ts)).

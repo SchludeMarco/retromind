@@ -36,14 +36,16 @@ bar, cheers, out = sys.argv[1:4]
 # Four channels all round (ambiX: W, Y, Z, X) become left and right. The hum and
 # what is left of the music below go, single loud knocks are held back.
 a = read(bar, 'pan=stereo|c0=0.8*c0+0.5*c1|c1=0.8*c0-0.5*c1,highpass=f=190:p=2,highpass=f=190:p=2,'
-              'acompressor=threshold=-30dB:ratio=3:attack=8:release=250:makeup=4')
+              # Voices and dishes come forward, so a phone's small speaker carries them.
+              'equalizer=f=1800:t=q:w=0.7:g=5,equalizer=f=4000:t=q:w=0.9:g=4,'
+              'acompressor=threshold=-34dB:ratio=4:attack=6:release=220:makeup=6')
 cut = lambda t0, t1: a[int(t0 * SR):int(t1 * SR)]
 one, two = cut(21.0, 39.4), cut(141.8, 159.4)
 one, two = (s / np.sqrt((s**2).mean()) for s in (one, two))
 f = 2 * SR
 up = np.sin(np.linspace(0, np.pi / 2, f))[:, None]
 loop = np.concatenate([two[-f:] * up[::-1] + one[:f] * up, one[f:-f], one[-f:] * up[::-1] + two[:f] * up, two[f:-f]])
-loop *= 0.1
+loop *= 0.13
 loop = np.tanh(loop / 0.8) * 0.8
 k = int(LEAD * SR)
 write(f'{out}/kneipe-bar.mp3', np.concatenate([loop[-k:], loop, loop[:k]]), '96k')
