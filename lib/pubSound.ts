@@ -42,7 +42,7 @@ let near = false;
 const running = new Map<TrackId, { src: AudioBufferSourceNode; gain: GainNode; wall: BiquadFilterNode; stop?: number }>();
 const starting = new Set<TrackId>();
 
-const level = (id: TrackId) => ((!inside && !opening && !(near && id !== 'piano')) || isMuted() || (id === 'piano' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1) * (inside ? 1 : opening ? 0.6 : 1.5));
+const level = (id: TrackId) => ((!inside && !opening && !(near && id !== 'piano')) || isMuted() || (id === 'piano' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1) * (inside ? 1 : opening ? 0.6 : 0.5));
 /** Through the shut door only what is deep, through the open one much more. */
 const wallAt = () => (inside ? 18000 : opening ? 1400 : 700);
 
