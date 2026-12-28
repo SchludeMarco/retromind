@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Im S’Kneiple startet der Walzer jetzt wirklich immer': {
+    title: 'The waltz in the S’Kneiple pub now really always starts',
+    text: 'With the music slider at zero, the music box stayed silent and your own music simply played on. Now your music always stops when the door opens, and the waltz starts by itself. The background sounds and the clinking glasses are quieter again, so the music is in front.',
+  },
   'Sanfter Übergang und besserer Mix im S’Kneiple': {
     title: 'Smooth change and a better mix in the S’Kneiple pub',
     text: 'As soon as the pub door opens, your own music gets quieter and stops, while the waltz first comes out muffled and is fully there once you are inside. In the Android app, the gentle fade needs the new RetroMind.apk once; with the old one your music stops all at once as before. The sounds of the pub and the clinking glasses can now be heard clearly, and the waltz leaves them more room.',
