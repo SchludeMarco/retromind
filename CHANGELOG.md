@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Echtes Klavier im S’Kneiple** (2026-12-28, PR #PRNR):
+- **Echtes Klavier im S’Kneiple** (2026-12-28, PR #554):
   Aus der Musikbox kommt jetzt ein ruhiges Jazz-Klavier statt des künstlichen
   Walzers. Auch das künstliche Gemurmel ist weg, im Hintergrund bleibt nur
   noch die echte Bar.
