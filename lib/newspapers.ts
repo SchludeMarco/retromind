@@ -22,6 +22,8 @@ export interface Paper {
   caption: string;
   /** Files on Wikimedia Commons, the first one that can be had counts. */
   photos: string[];
+  /** Where the file names its makers at too great length. */
+  credit?: string;
   /** Where to look when the photo is cropped (object-position). */
   focus?: string;
   /** Shown if no photo can be had, else the year: public/stube/bild/<drawing>-bg.webp. */
@@ -168,6 +170,7 @@ export const PAPERS: Record<PaperId, Paper> = {
       tr('The James Webb Space Telescope looks right through the dust with infrared eyes. It sits about 1.5 million kilometers from the Earth.', 'Das James-Webb-Teleskop schaut mit Infrarotaugen einfach durch den Staub hindurch. Es steht rund 1,5 Millionen Kilometer von der Erde entfernt.'),
     ],
     caption: tr('The “Cosmic Cliffs” in the Carina Nebula', 'Die „kosmischen Klippen“ im Carinanebel'),
+    credit: 'NASA, ESA, CSA, STScI',
     photos: ['NASA’s Webb Reveals Cosmic Cliffs, Glittering Landscape of Star Birth.jpg', 'Cosmic Cliffs in the Carina Nebula - left.png'],
   },
   pong: {

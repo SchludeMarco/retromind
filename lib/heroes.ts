@@ -337,7 +337,7 @@ export async function portrait(file: string, width = 480): Promise<Portrait | nu
   const meta = info?.extmetadata ?? {};
   const license = stripTags(meta.LicenseShortName?.value ?? '');
   const src: string = info?.thumburl || info?.url || '';
-  if (!src || !/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//.test(src)) return null;
+  if (!src || !/^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//.test(src)) return null;
   if (!FREE_LICENSE.test(license) || meta.NonFree?.value === 'true') return null;
   return {
     src,

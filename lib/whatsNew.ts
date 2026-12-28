@@ -33,7 +33,7 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 const EN: Record<string, { title: string; text: string }> = {
   'Alte Zeitungen statt gemalter Bilder': {
     title: 'Old newspapers instead of painted pictures',
-    text: 'Yellowed newspapers now hang framed in the room, with real press photos of the time: Sputnik, the moon landing, the Beetle’s record, the 1974 World Cup final, the fall of the Wall, the solar eclipse of 1999 and more. Tap one and it comes spinning at you like in an old film, large enough to read. Above the pinball machine and in the hall of the Gaming edition hang newspapers about Pong, the Game Boy and the PlayStation. The painted pictures are gone.',
+    text: 'Yellowed newspapers now hang framed in the room, with real press photos of the time: Sputnik, the moon landing, the Beetle’s record, the 1974 World Cup final, the fall of the Wall, the solar eclipse of 1999 and more. Tap one and it comes spinning at you like in an old film, large enough to read. Above the pinball machine and in the hall of the Gaming edition hang newspapers about Pong, the Game Boy and the PlayStation. The painted pictures are gone. Fixed along the way: free photos, for example on the notice in the hobby room and on the hero pages, no longer stay empty.',
   },
   'Lebendige Bilder an der Wand': {
     title: 'Living pictures on the wall',

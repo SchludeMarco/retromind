@@ -58,7 +58,7 @@ const Page: React.FC<{ id: PaperId; large?: boolean }> = ({ id, large = false })
               {photo ? paper.caption : paper.drawing ? tr('Our artist’s view', 'So sah es unser Zeichner') : null}
               {photo && (
                 <small>
-                  <a href={photo.page} target="_blank" rel="noreferrer">{tr('Photo', 'Foto')}: {photo.author}</a>, {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> : photo.license}
+                  <a href={photo.page} target="_blank" rel="noreferrer">{tr('Photo', 'Foto')}: {paper.credit ?? photo.author}</a>, {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a> : photo.license}
                   {photo.license.toLowerCase().startsWith('cc') && tr(', cropped and toned', ', beschnitten und getönt')}
                 </small>
               )}

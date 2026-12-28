@@ -13,7 +13,9 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
   WM-Finale 1974, der Mauerfall, die Sonnenfinsternis 1999 und mehr. Tippst du
   eine an, wirbelt sie wie im alten Kino groß ins Bild, und du kannst sie lesen.
   Über dem Flipper und in der Halle der Gaming-Edition hängen Zeitungen zu Pong,
-  Game Boy und PlayStation. Die gemalten Bilder sind dafür weg.
+  Game Boy und PlayStation. Die gemalten Bilder sind dafür weg. Nebenbei behoben:
+  Freie Fotos, etwa am Aushang im Hobbyraum und bei den Helden, bleiben nicht
+  mehr leer.
 
 - **Lebendige Bilder an der Wand** (2026-12-28, PR #547):
   In der Stube hängen jetzt gerahmte Bilder mit echten Motiven der Zeit:
