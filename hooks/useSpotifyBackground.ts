@@ -421,7 +421,11 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
       if (!controller) return;
       if (on) {
         const asked = !userPausedRef.current && Date.now() - askedRef.current < ASKED_MS;
-        if (!playingRef.current && !duckPausedRef.current && !asked) return;
+        if (!playingRef.current && !duckPausedRef.current && !asked) {
+          // The Spotify app may play without having said so: quiet all the same.
+          if (startedRef.current) controller.fadeOut?.();
+          return;
+        }
         holdPausedRef.current = true;
         duckPausedRef.current = false;
         if (controller.setLevel) {

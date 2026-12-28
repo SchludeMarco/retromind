@@ -21,13 +21,14 @@ import { whenRunning } from './startupFade';
 // start after it, so the silence MP3 adds at the edges is never heard.
 const LEAD = 0.25;
 const TRACKS = {
-  // It follows the music slider, but gently: Spotify's own app and its embedded
-  // player don't follow it at all, so with the slider low the waltz used to
-  // drown while the own music was paused for it. Only at zero it is silent.
-  waltz: { url: '/audio/kneipe-walzer.mp3', seconds: 41.86045351473923, gain: () => 0.72 * Math.sqrt(getMusicVolume()) },
-  guests: { url: '/audio/kneipe-gemurmel.mp3', seconds: 24, gain: () => 0.08 },
+  // The music slider only makes it a little quieter, never silent: with the
+  // Spotify app in the background the player shows no slider, and one left at
+  // zero kept the waltz away without anybody seeing why (Marco, 2026-12-28).
+  // Sound off and a tap on the music box silence it.
+  waltz: { url: '/audio/kneipe-walzer.mp3', seconds: 41.86045351473923, gain: () => 0.72 * Math.max(0.75, Math.sqrt(getMusicVolume())) },
+  guests: { url: '/audio/kneipe-gemurmel.mp3', seconds: 24, gain: () => 0.05 },
   // A real bar, from a recording Marco picked (scripts/kneipe-bar.py).
-  bar: { url: '/audio/kneipe-bar.mp3', seconds: 32, gain: () => 0.65 },
+  bar: { url: '/audio/kneipe-bar.mp3', seconds: 32, gain: () => 0.36 },
 };
 type TrackId = keyof typeof TRACKS;
 
@@ -94,7 +95,7 @@ export async function clink(own = false) {
   const src = c.createBufferSource();
   src.buffer = buffer;
   const gain = c.createGain();
-  gain.gain.value = (own ? 0.75 : 0.3 + Math.random() * 0.25) * (isMusicDucked() ? 0.3 : 1);
+  gain.gain.value = (own ? 0.5 : 0.16 + Math.random() * 0.16) * (isMusicDucked() ? 0.3 : 1);
   if (c.createStereoPanner && !own) {
     const side = c.createStereoPanner();
     side.pan.value = Math.random() * 1.5 - 0.75;
@@ -115,10 +116,10 @@ function clinkLater(ms: number) {
 
 function update() {
   const c = running.get('waltz')?.gain.context as AudioContext | undefined;
-  // One's own music only makes way once the waltz really plays: never silence.
+  // One's own music makes way as soon as the door opens, whatever plays inside.
   // With sound off (or in the background) it stays as it was.
   const here = inside || opening;
-  if (!here || !on || !isMuted()) holdMusicFor('pub', here && on && getMusicVolume() > 0 && c?.state === 'running');
+  if (!here || !on || !isMuted()) holdMusicFor('pub', here && on);
   if (c && here && !isMuted()) wake(c);
   (Object.keys(TRACKS) as TrackId[]).forEach((id) => {
     const to = level(id);
@@ -151,6 +152,8 @@ async function start(id: TrackId) {
   const buffer = c && (await loadRecording(c, url));
   if (!c || !buffer) {
     starting.delete(id);
+    // Not loaded (a bad connection): try again while it is still wanted.
+    if (c) window.setTimeout(() => level(id) && !running.has(id) && void start(id), 3000);
     return;
   }
   wake(c);
