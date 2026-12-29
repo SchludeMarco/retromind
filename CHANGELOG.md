@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **S’Kneiple: Marken von früher, die man sofort erkennt** (2026-12-29, PR #574):
+  Hinter dem Tresen hängen jetzt VW Käfer, Game Boy, Walkman, Atari 2600,
+  Polaroid, C64, Coca-Cola und das Michelin-Männchen, größer, farbiger und mit
+  dem Namen darüber. Vier hängen immer da, beim nächsten Besuch die anderen
+  vier. Antippen, und das Plakat rollt sich groß aus. Die Bilder sind bekannte
+  freie Bilder von Wikimedia Commons.
 - **Live-Nachrichten: Senderliste zum Wechseln** (2026-12-29, PR #573):
   Unter dem Bild stehen jetzt immer alle Sender untereinander, ein Tipp
   wechselt. Dein gewählter Sender bleibt: Ist die tagesschau gerade nicht live,

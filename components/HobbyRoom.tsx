@@ -41,7 +41,7 @@ export const HOBBY_THINGS: { id: HobbyId; label: string; icon: string; color: st
   { id: 'dart', label: ROOM_GAMES.dart.title, icon: ROOM_GAMES.dart.icon, color: ROOM_GAMES.dart.color, at: [622, 492, 208, 208] },
   { id: 'kicker', label: ROOM_GAMES.kicker.title, icon: ROOM_GAMES.kicker.icon, color: ROOM_GAMES.kicker.color, at: [335, 845, 632, 450] },
   { id: 'notice', label: tr('Notice', 'Aushang'), icon: '📌', color: '#fff1c4', at: [866, 486, 150, 200] },
-  { id: 'brands', label: tr('Brands of old', 'Marken von früher'), icon: '🏷️', color: '#ffb347', at: [1046, 342, 724, 240] },
+  { id: 'brands', label: tr('Brands of old', 'Marken von früher'), icon: '🏷️', color: '#ffb347', at: [1046, 310, 724, 272] },
   { id: 'coffee', label: tr('Coffee', 'Kaffee'), icon: '☕', color: '#ffd9a0', at: [1186, 582, 280, 212] },
   { id: 'beer', label: tr('Beer tap', 'Zapfhahn'), icon: '🍺', color: '#f0a52a', at: [1474, 600, 230, 196] },
   { id: 'music', label: tr('Music box', 'Musikbox'), icon: '🎶', color: '#ff8a1f', at: [1792, 562, 242, 584] },
@@ -198,7 +198,7 @@ export const HobbyRoom: React.FC<{
           <span className="rm-stube-label">{t.icon} {t.label}{t.id === 'music' && !music ? tr(' (off)', ' (aus)') : ''}</span>
         </button>
       ))}
-      {load && <OldPosters pct={pct} bright={bright} onAll={() => setBrands(true)} />}
+      {load && <OldPosters pct={pct} bright={bright} inside={inside} onAll={() => setBrands(true)} />}
       {cup?.ready && <p className="rm-hobby-say" role="status" style={{ left: `${((cup.beer ? 1588 : 1326) / PUB_W) * 100}%`, top: `${((cup.beer ? 584 : 560) / HOBBY_H) * 100}%` }}>{cup.beer ? '🍺' : '☕'} {(cup.beer ? TOASTS : SAYINGS)[cup.n % SAYINGS.length]}</p>}
       </div>
       <div className="rm-hobby-back" style={{ left: `${(PUB_W / HOBBY_W) * 100}%`, width: `${(BACK_W / HOBBY_W) * 100}%` }}>

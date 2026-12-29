@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'S’Kneiple: Marken von früher, die man sofort erkennt': {
+    title: 'S’Kneiple: brands of old you recognize at once',
+    text: 'Behind the counter there are now the VW Beetle, Game Boy, Walkman, Atari 2600, Polaroid, C64, Coca-Cola and the Michelin Man, larger, more colorful and with the name on top. Four hang there at a time, and on your next visit the other four. Tap one and the poster unrolls large. The pictures are well-known free ones from Wikimedia Commons.',
+  },
   'Live-Nachrichten: Senderliste zum Wechseln': {
     title: 'Live news: a list of channels to switch between',
     text: 'Below the picture you now always find all channels in a list, and a tap switches. The channel you picked stays: if it is not live right now, its newest videos run instead of another channel. “Next” above the picture is new too: it takes you to the next channel, in the big picture as well.',

@@ -349,3 +349,6 @@ gebaut oder ausgeliefert.
 - `ControlHandle-feedback-schnellzugriff.tsx.txt`: der rote Knopf „✉️ Feedback“
   im Schnellzugriff (entfernt am 2026-12-29, weil „💌 Feedback geben“ ganz unten
   in den Einstellungen reicht).
+- `kneipe-plakate/`: die Liste der vier gemalten Plakate hinter der Theke im
+  S’Kneiple mit Kaffee Hag und Cinzano (entfernt am 2026-12-29, ersetzt durch
+  acht bekannte Marken mit großem Namen).
