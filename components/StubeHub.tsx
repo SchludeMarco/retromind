@@ -34,10 +34,16 @@ import { YearPicker, type JumpProps } from './YearPicker';
 import { gas, useSpeedo, type GasId } from '../lib/speedo';
 import { loadThingFilms, playThingFilm, warmThingFilm } from '../lib/thingFilms';
 import { BURN_MS, endLanding, fireNos, landingFull, roomMounted, skipLights, startMission, startTopics, useLanding } from '../lib/landing';
+import { lazyLoad } from '../lib/lazyLoad';
+import type { TourId } from '../lib/quickTour';
 import './stubeHub.css';
+import { TourButton } from './TourButton';
 import { useRoomCall, type Caller } from './useRoomCall';
 import './landing.css';
 import './roomCall.css';
+
+// The quick tour through everything, only loaded when it is started.
+const QuickTour = lazyLoad(() => import('./QuickTour').then((m) => m.QuickTour));
 
 // The Stube as the start page (Marco, 2026-12-20, from the design canvas
 // "RetroMind Stube": "Sehr cool! Bauen bitte"; the same evening: "zu künstlich
@@ -476,6 +482,9 @@ export const StubeHub: React.FC<{
   const openRef = useRef(open);
   openRef.current = open;
   const panRef = useRef<HTMLDivElement>(null);
+  // The quick tour lies over the room, which rests meanwhile.
+  const [tour, setTour] = useState(false);
+  useBackStep('rmTour', tour, () => setTour(false));
   const landing = useLanding();
   const full = landingFull(landing.stage);
   const dark = landing.stage === 'dark' || landing.stage === 'lights';
@@ -489,7 +498,7 @@ export const StubeHub: React.FC<{
   const callers = ([badges.phone ? 'phone' : null, 'train', 'tv', 'phone'] as (Caller | null)[])
     .filter((id): id is Caller => !!id && !!room.things[id])
     .sort((a, b) => Number(!(a === 'phone' && badges.phone) && spun.includes(a)) - Number(!(b === 'phone' && badges.phone) && spun.includes(b)));
-  const caller = useRoomCall(roomRef, !open && !full && !landing.calling && !landing.party, callers);
+  const caller = useRoomCall(roomRef, !open && !tour && !full && !landing.calling && !landing.party, callers);
   const W = roomWidth(room.wide);
   // On the right a piece of hall with a door, and behind the door the hobby room.
   const all = W + DOOR_W + HOBBY_W;
@@ -524,7 +533,7 @@ export const StubeHub: React.FC<{
   const zone = inPub ? { from: pubFrom, to: 1, at: 0.12 } : { from: 0, to: pubFrom, at: wasIn.current ? 1 : undefined };
   const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main, zone, (side) => side === 'left' && inPub && goOut());
   const pct = place(W);
-  const pubAwake = !full && !open;
+  const pubAwake = !full && !open && !tour;
   useEffect(() => {
     if (inPub) wasIn.current = true;
   }, [inPub]);
@@ -787,6 +796,38 @@ export const StubeHub: React.FC<{
     const at = last === 'arcade' ? 'pc' : last === 'games' ? 'games' : last === 'nos' ? 'radio' : last in room.things ? last : 'calendar';
     return roomRef.current?.querySelector<HTMLElement>(`.rm-stube-thing.is-${at}`) ?? null;
   };
+  const startTour = () => {
+    playPop();
+    if (!inPub) return setTour(true);
+    // First out of the pub, whose step in the history has to be gone.
+    goOut();
+    window.setTimeout(() => setTour(true), 800);
+  };
+  // "Try it": the tour's own step in the history goes first, then the thing is
+  // tapped as if by hand.
+  const tryFromTour = (id: TourId) => {
+    let ran = false;
+    const run = () => {
+      if (ran) return;
+      ran = true;
+      window.removeEventListener('popstate', soon);
+      window.scrollTo({ top: 0 });
+      if (id === 'pub') return goIn();
+      const el = roomRef.current?.querySelector<HTMLElement>(`.rm-stube-thing.is-${id}`);
+      if (el) return el.click();
+      // This room does not have it.
+      const p = panels[id];
+      look(id);
+      if (p.go) p.go({ clientX: 0, clientY: 0, currentTarget: roomRef.current, preventDefault: () => {} } as unknown as React.MouseEvent<HTMLElement>);
+      else openAt(id, '50% 50%');
+    };
+    const soon = () => window.setTimeout(run, 30);
+    window.addEventListener('popstate', soon);
+    window.setTimeout(run, 500);
+    setTour(false);
+  };
+  // Every stop is in the wide rooms; the small ones borrow the 80s teen room.
+  const tourRoom = room.wide ? ROOMS[roomId] : ROOMS.jugendzimmer80;
   const [choosing, setChoosing] = useState(false);
   useBackStep('rmYear', choosing, () => setChoosing(false));
   const speedoOn = !!jump && !full && !landing.burning;
@@ -809,6 +850,18 @@ export const StubeHub: React.FC<{
     (v, i, a) => a.indexOf(v) === i
   );
   return (
+    <>
+    <TourButton onClick={startTour} disabled={full} />
+    {tour && (
+      <React.Suspense fallback={null}>
+        <QuickTour
+          photo={{ src: tourRoom.src[shots.from === 'night' ? 'evening' : shots.from], W: roomWidth(tourRoom.wide), things: tourRoom.things }}
+          colors={Object.fromEntries(THINGS.map((t) => [t.id, t.color]))}
+          onClose={() => setTour(false)}
+          onTry={tryFromTour}
+        />
+      </React.Suspense>
+    )}
     <section ref={sectionRef} aria-label={room.name} className="rm-stube">
       <div
         ref={roomRef}
@@ -829,7 +882,7 @@ export const StubeHub: React.FC<{
           ))}
           </div>
           {/* Wind from the tilted window, its strength changing at random. */}
-          {!eco && <StubeWind key={`${roomId}-${power}`} resting={full || landing.calling || landing.burning} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open || covered || videosBig} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />}
+          {!eco && <StubeWind key={`${roomId}-${power}`} resting={full || landing.calling || landing.burning} room={room.wind} src={SHOT_SRC} shots={shots} paused={!!open || tour || covered || videosBig} stormy={weather === 'storm'} photosRef={photosRef} lampRef={lampRef} lookRef={lookRef} roomRef={roomRef} wide={room.wide} />}
           {/* Wallpaper, curtains and armchairs in the colours of the time,
               paler by lamplight and at night. */}
           {(Object.keys(room.tints) as (keyof StubeTints)[]).map((k) =>
@@ -842,7 +895,7 @@ export const StubeHub: React.FC<{
           <WallThings key={roomId} roomId={roomId} year={stubeTime?.year ?? 1985} weight={weight} pct={pct} deep={deepAt(1)} tint={tints.wall} tinted={0.85 - weight('evening') * 0.25 - weight('night') * 0.45} />
           {full && <div className="rm-land-dark" style={{ opacity: dark ? [0.93, 0.82, 0.7, 0.58, 0.42, 0][landing.lit] : 0 }} aria-hidden="true" />}
           {/* Fairy lights, neon, running screens, the radio, party lights. */}
-          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || covered || eco || videosBig} />
+          <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || tour || covered || eco || videosBig} />
           <div ref={lampRef} className="rm-stube-lamp rm-deep" style={{ ...pct(...LAMP_BOX), ...deepAt(LAMP_NEAR) }} aria-hidden="true">
             <div className={`rm-stube-lamp-swing${swing ? ` is-swing-${swing % 2 ? 'a' : 'b'}` : ''}`}>
               {shotsShown.map((s) => (
@@ -876,7 +929,7 @@ export const StubeHub: React.FC<{
           {/* Music videos all day long; it comes down once the landing is over. */}
           {!dark && (
             <CeilingTv key={`${roomId}-tv`} roomRef={roomRef} hitsRef={hitsRef} year={stubeTime?.year ?? 1985} wide={!!room.wide} flat={!!room.flat}
-              weight={weight} pct={pct} deep={deepAt(CEILING_TV_NEAR)} paused={!!open || full || inPub} onBig={setVideosBig} />
+              weight={weight} pct={pct} deep={deepAt(CEILING_TV_NEAR)} paused={!!open || tour || full || inPub} onBig={setVideosBig} />
           )}
           {/* The landing: every light that strikes flashes over the room. */}
           {landing.stage === 'lights' && landing.lit > 0 && (
@@ -941,6 +994,7 @@ export const StubeHub: React.FC<{
             onSave={onSave}
             onVisit={visit}
             onMission={startMission}
+            onTour={() => { endLanding(); startTour(); }}
             onClose={endLanding}
           />
         )}
@@ -1044,6 +1098,7 @@ export const StubeHub: React.FC<{
         />
       )}
     </section>
+    </>
   );
 };
 

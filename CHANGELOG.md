@@ -11,6 +11,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
   Viele Antworten tragen jetzt ein kleines Bild: vom Walkman über den VW Käfer
   bis zum Bonanzarad. Beim Quiz erscheint das Bild erst mit der Lösung, damit
   es nichts verrät. Unter „Bilder: Wikimedia Commons“ stehen die Urheber.
+- **Schnelldurchlauf gleich nach dem Start** (2026-12-29, PR #570):
+  Wer keine Zeit hat, findet den Schnelldurchlauf jetzt auch direkt über der
+  Frage „Was interessiert dich gerade am meisten?“, gleich nach der Ankunft.
+- **Keine Zeit? Der Schnelldurchlauf** (2026-12-29, PR #569):
+  Ein neuer Knopf ganz oben auf der Startseite führt dich in rund einer Minute
+  durch ganz RetroMind: Die Kamera fliegt durch die Stube von Gegenstand zu
+  Gegenstand, mit je einem Satz dazu. Weiter geht es mit Tippen, Wischen oder
+  „Weiter“, „Ausprobieren“ öffnet den Bereich sofort. Danach macht der Knopf
+  dort weiter, wo du warst, und am Ende springst du direkt dahin, worauf du
+  Lust hast.
 - **Echte Bilder für alles auf dem Aushang** (2026-12-29, PR #567):
   Im Hobbyraum zeigt der Aushang jetzt fast überall echte Bilder: bei allen
   Marken (auch Quelle, Neckermann, Raider, ICQ, Grundig und Telefunken), bei

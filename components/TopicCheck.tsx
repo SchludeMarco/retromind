@@ -11,6 +11,7 @@ import { playChime, playPop } from '../lib/uiSounds';
 import { TOPICS, personalMemory, personalQuestion, quizFor, setTopic, skipPersonal, topicById, useTopic, type Place, type QuizQuestion, type Topic, type TopicId } from '../lib/topics';
 import { AnswerThumb, CommonsPhoto, PicCredits } from './CommonsPic';
 import { CoverPick, LittleQuestion, OwnAnswer, SkipButton, useRound } from './GameRound';
+import { TourButton } from './TourButton';
 import './blitzMission.css';
 import './topicCheck.css';
 
@@ -30,10 +31,12 @@ interface Props {
   onSave: (memory: CapturedMemory) => void;
   onVisit: Visit;
   onMission: () => void;
+  /** No time for questions: the quick tour (Marco, 2026-12-29). */
+  onTour: () => void;
   onClose: () => void;
 }
 
-export const TopicCheck: React.FC<Props> = ({ start, onClose, ...rest }) => {
+export const TopicCheck: React.FC<Props> = ({ start, onClose, onTour, ...rest }) => {
   const last = useTopic();
   const [at, setAt] = useState<{ topic: Topic; n: number } | null>(() => {
     const topic = topicById(start);
@@ -80,6 +83,7 @@ export const TopicCheck: React.FC<Props> = ({ start, onClose, ...rest }) => {
       </div>
       {!at && (
         <div className="rm-mission-card">
+          <TourButton small onClick={onTour} />
           <h2>{tr('What are you into right now?', 'Was interessiert dich gerade am meisten?')}</h2>
           <div className="rm-topic-grid">
             {TOPICS.map((t, i) => (
@@ -110,7 +114,7 @@ export const TopicCheck: React.FC<Props> = ({ start, onClose, ...rest }) => {
 
 type Step = { kind: 'covers' } | { kind: 'life'; q: LifeQuestion } | { kind: 'quiz'; q: QuizQuestion };
 
-const Round: React.FC<Omit<Props, 'start'> & { topic: Topic; score: (boolean | null)[]; onScore: (hit: boolean | null) => void; onAgain: () => void; onOther: () => void }> = ({
+const Round: React.FC<Omit<Props, 'start' | 'onTour'> & { topic: Topic; score: (boolean | null)[]; onScore: (hit: boolean | null) => void; onAgain: () => void; onOther: () => void }> = ({
   topic, birthYear, year, memories, onSave, onVisit, onMission, onClose, score, onScore, onAgain, onOther,
 }) => {
   const games = useRound(birthYear);

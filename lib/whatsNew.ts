@@ -35,6 +35,14 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'Pictures for the questions, the quiz and the back-then poll',
     text: 'Many answers now carry a little picture: from the Walkman and the VW Beetle to the chopper bike. In the quiz the picture only shows with the solution, so it gives nothing away. “Pictures: Wikimedia Commons” names the authors.',
   },
+  'Schnelldurchlauf gleich nach dem Start': {
+    title: 'Quick tour right after the start',
+    text: 'If you are short on time, you now find the quick tour right above the question “What are you into right now?” too, as soon as you have arrived.',
+  },
+  'Keine Zeit? Der Schnelldurchlauf': {
+    title: 'No time? The quick tour',
+    text: 'A new button at the top of the start page takes you through all of RetroMind in about a minute: the camera flies through the room from thing to thing, with one sentence each. Tap, swipe or “Next” goes on, “Try it” opens the thing right away. Afterwards the button carries on where you stopped, and at the end you jump straight to whatever you like.',
+  },
   'Echte Bilder für alles auf dem Aushang': {
     title: 'Real pictures for everything on the notice board',
     text: 'The notice in the hobby room now shows real pictures almost everywhere: with all brands (including Quelle, Neckermann, Raider, ICQ, Grundig and Telefunken), with toys, snacks, tech and TV, plus the boxes of the games. New is the page “Consoles”, from the Atari 2600 to the Wii.',
