@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Billard: genau zielen mit Plus und Minus': {
+    title: 'Pool: aim exactly with plus and minus',
+    text: 'You now fine-tune direction and power with plus and minus; hold them down to go faster. The shot only goes off with the new “Shoot!” button: letting go or touching something by accident no longer sets anything off or changes your aim.',
+  },
   'Billard: Steuerung umgedreht': {
     title: 'Pool: controls turned around',
     text: 'When aiming you now move the cue itself: your finger is behind the white ball and the shot goes the opposite way. And you pull the power at the bottom to the left instead of the right.',

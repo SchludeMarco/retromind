@@ -17,6 +17,9 @@ const TEXT_FIELD = 'textarea, input:not([type="range"], [type="checkbox"], [type
 /** Away at least this long: coming back feels like a new start. */
 const AWAY_MS = 5000;
 
+/** Buttons for exact work (aiming at pool): they tick, and the picture stays still. */
+const STILL = '[data-still]';
+
 let installed = false;
 
 function reacts(target: EventTarget | null): boolean {
@@ -43,7 +46,10 @@ export function installTapFeel() {
   document.addEventListener(
     'pointerup',
     (e) => {
-      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < MOVE_TOLERANCE && performance.now() - down.at < 900) vibrateSoftly(20);
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < MOVE_TOLERANCE && performance.now() - down.at < 900) {
+        if (e.target instanceof Element && e.target.closest(STILL)) vibrateTick();
+        else vibrateSoftly(20);
+      }
       down = null;
     },
     passive
