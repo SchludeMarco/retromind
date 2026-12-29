@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Nur noch ein Feedback-Knopf** (2026-12-29, PR #PRNR):
+- **Nur noch ein Feedback-Knopf** (2026-12-29, PR #572):
   Der rote Knopf „Feedback“ oben im Schnellzugriff ist weg. Wünsche, Ideen,
   Lob und Tadel schickst du über „Feedback geben“ ganz unten in den
   Einstellungen.
