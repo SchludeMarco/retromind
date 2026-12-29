@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Keine Zeit? Der Schnelldurchlauf** (2026-12-29, PR #568):
+- **Keine Zeit? Der Schnelldurchlauf** (2026-12-29, PR #569):
   Ein neuer Knopf ganz oben auf der Startseite führt dich in rund einer Minute
   durch ganz RetroMind: Die Kamera fliegt durch die Stube von Gegenstand zu
   Gegenstand, mit je einem Satz dazu. Weiter geht es mit Tippen, Wischen oder
