@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Viel stärkeres Feedback, und der Bildschirm wackelt mit': {
+    title: 'Much stronger feedback, and the screen shakes along',
+    text: 'Every vibration is now clearly longer and stronger, a tap about twice as long as before. The screen shakes at the same moment: lightly when you tap, hard when you arrive in a time and at the shout “RetroMind”. While scrolling and typing the picture stays still. The “Vibration on/off” switch turns off both together.',
+  },
   'Kräftiger Stoß beim Ruf „RetroMind“': {
     title: 'A strong jolt at the shout “RetroMind”',
     text: 'When the singer shouts “RetroMind” in the intro, the phone gives you a strong jolt with an aftershock at that very moment, just like when you arrive in a time.',

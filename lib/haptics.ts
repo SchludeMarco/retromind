@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import { shakeScreen, stopShake } from './screenShake';
 
 // One app-wide "vibration off" switch, next to the sound switch (lib/mute.ts),
 // shared by every RetroMind module on this origin (Marco, 2026-12-21: on the
@@ -40,6 +41,7 @@ if (typeof window !== 'undefined') {
 }
 
 function stop() {
+  stopShake();
   busyUntil = 0;
   if (hasNative()) {
     void Native.cancel().catch(() => undefined);
@@ -81,11 +83,25 @@ export function useVibrationOff(): boolean {
   return useSyncExternalStore(subscribeVibration, isVibrationOff, () => false);
 }
 
-// A phone's motor needs about 30 ms to get going: the 6 to 25 ms buzzes all
-// over the app could not be felt (Marco, 2026-12-29: "dann aber gar nicht
-// mehr", "dürfte ruhig ein bisschen stärker sein"). Short ones are
-// stretched, still in order of strength.
-const feelable = (ms: number) => (ms > 0 && ms < 80 ? Math.round(40 + ms * 0.5) : ms);
+// The motor already runs at full strength (HapticsPlugin.java), so stronger
+// means longer (Marco, 2026-12-29: first "ein bisschen stärker", then
+// "wirklich allgemein viel stärker"): a tap lasts over 100 ms. Within a
+// pattern the pauses give up the time, so it stays in step with its sound.
+const longer = (ms: number) => (ms < 150 ? 100 + ms * 0.6 : ms * 1.3);
+const MIN_ON_MS = 65;
+const MIN_OFF_MS = 30;
+function strengthen(pattern: number[]): number[] {
+  const p = [...pattern];
+  for (let i = 0; i < p.length; i += 2) {
+    const ms = p[i];
+    if (ms <= 0) continue;
+    const pause = p[i + 1];
+    const room = pause === undefined ? Infinity : Math.max(0, pause - 50);
+    p[i] = Math.round(Math.max(MIN_ON_MS, ms, Math.min(longer(ms), ms + room)));
+    if (pause !== undefined) p[i + 1] = Math.max(MIN_OFF_MS, pause - (p[i] - ms));
+  }
+  return p;
+}
 
 // The Gaming edition inside RetroMind's layer (gaming/lib/embedded.ts) lets
 // RetroMind buzz: only the app's main page reaches the Android plugin.
@@ -98,10 +114,12 @@ function host(): Window | null {
 }
 
 /** RetroMind's side: buzz for an app in its layer (rm-tt:buzz), kept within bounds. */
-export function vibrateFor(pattern: unknown) {
+export function vibrateFor(pattern: unknown, tick?: unknown) {
   const p = Array.isArray(pattern) ? pattern : [pattern];
   if (!p.length || p.length > 60 || !p.every((ms) => typeof ms === 'number' && ms >= 0 && ms <= 2000)) return;
-  play(p as number[]);
+  // Back to the Future doesn't say so, but its slider ticks are its shortest buzz.
+  if (tick === true || (tick === undefined && p.length === 1 && p[0] <= 41)) vibrateTick();
+  else play(p as number[]);
 }
 
 // Android files every vibration of up to a second under "touch feedback" and
@@ -116,14 +134,17 @@ function outlastTouchFeedback(p: number[]): number[] {
   return p.length % 2 ? [...p, rest] : [...p.slice(0, -1), p[p.length - 1] + rest];
 }
 
-function play(p: number[]) {
+/** `tick`: the light one for scrolling, sliders and typing, without a shaking screen. */
+function play(raw: number[], tick = false) {
   if (off || typeof navigator === 'undefined') return;
+  const p = tick ? [TICK_MS] : strengthen(raw);
   busyUntil = Date.now() + p.reduce((a, b) => a + b, 0);
   const parent = host();
   if (parent) {
-    parent.postMessage({ type: 'rm-tt:buzz', pattern: p }, window.location.origin);
+    parent.postMessage({ type: 'rm-tt:buzz', pattern: raw, tick }, window.location.origin);
     return;
   }
+  if (!tick) shakeScreen(p);
   if (hasNative()) {
     void Native.vibrate({ pattern: outlastTouchFeedback(p) }).catch(() => undefined);
     return;
@@ -135,18 +156,23 @@ function play(p: number[]) {
   }
 }
 
+const TICK_MS = 55;
 let busyUntil = 0;
 
-/** Buzz the phone (where it can), unless vibration is switched off. */
+/** Buzz the phone (where it can) and shake the screen, unless vibration is switched off. On, off, on, … */
 export function vibrate(pattern: number | number[]) {
-  // On, off, on, …: only the "on" parts are stretched.
-  play((Array.isArray(pattern) ? pattern : [pattern]).map((ms, i) => (i % 2 ? ms : feelable(ms))));
+  play(Array.isArray(pattern) ? pattern : [pattern]);
 }
 
 /** One hard shove with an aftershock: entering a time, and the singer shouting "RetroMind" in the intro (Marco, 2026-12-29). */
-export const vibrateJolt = () => vibrate([400, 70, 150]);
+export const vibrateJolt = () => vibrate([600, 90, 300]);
 
 /** A small buzz that never cuts off a bigger one still running. */
 export function vibrateSoftly(ms: number) {
   if (Date.now() >= busyUntil) vibrate(ms);
+}
+
+/** One notch while scrolling, on a slider or for a letter typed. */
+export function vibrateTick() {
+  if (Date.now() >= busyUntil) play([TICK_MS], true);
 }
