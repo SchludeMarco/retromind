@@ -143,8 +143,8 @@ export function vibrate(pattern: number | number[]) {
   play((Array.isArray(pattern) ? pattern : [pattern]).map((ms, i) => (i % 2 ? ms : feelable(ms))));
 }
 
-/** Entering a time: one hard shove with an aftershock (Marco, 2026-12-29: "ein kräftiger Vibrationsstoß"). */
-export const vibrateArrival = () => vibrate([400, 70, 150]);
+/** One hard shove with an aftershock: entering a time, and the singer shouting "RetroMind" in the intro (Marco, 2026-12-29). */
+export const vibrateJolt = () => vibrate([400, 70, 150]);
 
 /** A small buzz that never cuts off a bigger one still running. */
 export function vibrateSoftly(ms: number) {

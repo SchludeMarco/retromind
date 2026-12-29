@@ -1047,7 +1047,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   auf gut sechs Sekunden geschnitten. Die Aufnahme wird über einen Limiter
   um rund 3,5 dB angehoben (`RECORDING_LIFT`), damit sie so laut ist wie die
   Musik nach dem Start. Während er „Retro Mind“ ruft, leuchtet
-  der große Schriftzug hellgelb auf (`INTRO_NAME_AT`/`INTRO_NAME_END`), und
+  der große Schriftzug hellgelb auf (`INTRO_NAME_AT`/`INTRO_NAME_END`), das
+  Handy gibt einen kräftigen Stoß, und
   während des Rufs nach dem Start leuchtet die Unterzeile „The power of your
   past“ gelb. Danach laufen die Zeiger der
   Kaminuhr los (bis dahin stehen sie still), und statt ihres Tickens läuft der Song
