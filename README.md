@@ -1487,7 +1487,8 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   [`.github/workflows/android.yml`](.github/workflows/android.yml) baut die
   APK in der Cloud (kein Rechner nötig) und hängt sie als `RetroMind.apk` an
   das GitHub-Release „android“; neu gebaut wird nur, wenn sich `android-app/`
-  ändert (oder per „Run workflow“). Nur in der App: Beim Start verbindet sich
+  ändert (oder per „Run workflow“). Der Build gibt der App auch die Erlaubnis
+  zum Vibrieren, ohne die Android jedes Brummen still verschluckt. Nur in der App: Beim Start verbindet sich
   RetroMind unsichtbar mit der Spotify-App, die dann im Hintergrund ganze
   Songs spielt, während RetroMind vorne bleibt ([`lib/spotifyRemote.ts`](lib/spotifyRemote.ts),
   eigenes Plugin [`android-app/native/SpotifyRemotePlugin.java`](android-app/native/SpotifyRemotePlugin.java)

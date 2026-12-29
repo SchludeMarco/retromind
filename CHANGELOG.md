@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Die Android-App vibriert jetzt auch** (2026-12-29, PR #558):
+  Im Browser hat das Handy schon mitvibriert, in der installierten App blieb
+  es still, weil ihr die Erlaubnis dafür fehlte. Dafür einmal die neue
+  RetroMind.apk herunterladen und über die alte installieren.
 - **Stammgäste ohne alte Bilder und ohne Naht** (2026-12-29, PR #557):
   Handys zeigten im S’Kneiple noch die alten, gespeicherten Bilder der
   Stammgäste, die vor den Hockern hingen. Jetzt werden sicher die neuen
