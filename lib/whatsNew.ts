@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Du spürst jetzt wirklich alles, was du tust': {
+    title: 'Now you really feel everything you do',
+    text: 'In the Android app only the rumble at the start could be felt, because Android swallows short vibrations when touch feedback is off on the phone. Now the short ones get through too: with every tap, while swiping and scrolling, and with every letter you type. You don’t need a new RetroMind.apk.',
+  },
   'RetroMind vibriert überall und kräftiger': {
     title: 'RetroMind vibrates everywhere, and stronger',
     text: 'You can now clearly feel every tap in your hand, in the time journey, in the gaming hall and in Back to the Future, and sliders tick under your finger too. In the Android app, the engine rumbles as soon as it opens, before you even touch anything. For that, install the new RetroMind.apk over the old one once.',
