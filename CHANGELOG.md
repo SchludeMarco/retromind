@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Echte Bilder für alles auf dem Aushang** (2026-12-29, PR #567):
+  Im Hobbyraum zeigt der Aushang jetzt fast überall echte Bilder: bei allen
+  Marken (auch Quelle, Neckermann, Raider, ICQ, Grundig und Telefunken), bei
+  Spielzeug, Naschen, Technik und Fernsehen, dazu die Hüllen der Games. Neu
+  ist die Seite „Konsolen“, vom Atari 2600 bis zur Wii.
 - **Wirklich jede Aktion ist zu spüren und zu sehen** (2026-12-29, PR #566):
   Jetzt vibriert und zittert der Bildschirm auch beim Wischen, Scrollen,
   Schreiben und an Reglern, bei einem Tipp neben einen Knopf, bei langem

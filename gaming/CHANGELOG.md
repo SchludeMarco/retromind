@@ -8,6 +8,12 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Echte Bilder für alles auf dem Aushang** (2026-12-29, PR #567):
+  Im Hobbyraum zeigt der Aushang jetzt fast überall echte Bilder: bei allen
+  Marken (auch Quelle, Neckermann, Raider, ICQ, Grundig und Telefunken), bei
+  Spielzeug, Naschen, Technik und Fernsehen, dazu die Hüllen der Games. Neu
+  ist die Seite „Konsolen“, vom Atari 2600 bis zur Wii.
+
 - **RetroMind vibriert überall und kräftiger** (2026-12-29, PR #559):
   Jeder Tipp ist jetzt deutlich in der Hand zu spüren, in der Zeitreise, in
   der Spielhalle und in Back to the Future, und auch Schieberegler ticken

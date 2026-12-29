@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Echte Bilder für alles auf dem Aushang': {
+    title: 'Real pictures for everything on the notice board',
+    text: 'The notice in the hobby room now shows real pictures almost everywhere: with all brands (including Quelle, Neckermann, Raider, ICQ, Grundig and Telefunken), with toys, snacks, tech and TV, plus the boxes of the games. New is the page “Consoles”, from the Atari 2600 to the Wii.',
+  },
   'Wirklich jede Aktion ist zu spüren und zu sehen': {
     title: 'You really feel and see every action',
     text: 'The phone now also vibrates and the screen trembles while you swipe, scroll, type and move sliders, when you tap next to a button, press for long, pick from a list or use the back button. In the games the feedback already comes as you press. Only while aiming and on the playing field does the picture stay still; there you feel it in your hand alone.',
