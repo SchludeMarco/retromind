@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Musikvideos in der Stube laufen wieder von allein** (2026-12-29, PR #PRNR):
+- **Musikvideos in der Stube laufen wieder von allein** (2026-12-29, PR #571):
   Wer am Start den Sparmodus an- und wieder ausschaltet, bekommt jetzt seine
   vollen Effekte zurück. Bisher blieben sie aus, und mit ihnen der Fernseher
   unter der Decke. „Auch im Zimmer laufen lassen“ merkt sich das Handy, auch
