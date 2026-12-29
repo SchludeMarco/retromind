@@ -763,7 +763,7 @@ export const TimetravelPortal: React.FC<{
         setForeign(false);
         setFailed(false);
       } else if (type === 'rm-tt:buzz') {
-        if (phaseRef.current === 'open') vibrateFor(e.data.pattern);
+        if (phaseRef.current === 'open') vibrateFor(e.data.pattern, e.data.tick);
       } else if (type === 'rm-tt:close') {
         requestClose();
       } else if (type === 'rm-tt:expired') {

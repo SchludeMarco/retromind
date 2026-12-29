@@ -35,6 +35,10 @@ const EN: Record<string, { title: string; text: string }> = {
     title: 'Pool: controls turned around',
     text: 'When aiming you now move the cue itself: your finger is behind the white ball and the shot goes the opposite way. And you pull the power at the bottom to the left instead of the right.',
   },
+  'Viel stärkeres Feedback, und der Bildschirm wackelt mit': {
+    title: 'Much stronger feedback, and the screen shakes along',
+    text: 'Every vibration is now clearly longer and stronger, a tap about twice as long as before. The screen shakes at the same moment: lightly when you tap, hard when you arrive in a time and at the shout “RetroMind”. While scrolling and typing the picture stays still. The “Vibration on/off” switch turns off both together.',
+  },
   'Kräftiger Stoß beim Ruf „RetroMind“': {
     title: 'A strong jolt at the shout “RetroMind”',
     text: 'When the singer shouts “RetroMind” in the intro, the phone gives you a strong jolt with an aftershock at that very moment, just like when you arrive in a time.',

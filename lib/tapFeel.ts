@@ -1,4 +1,4 @@
-import { vibrate, vibrateSoftly } from './haptics';
+import { vibrate, vibrateSoftly, vibrateTick } from './haptics';
 import { isNativeApp } from './nativeApp';
 
 // The phone answers every action with a short buzz (Marco, 2026-12-29: "es
@@ -60,7 +60,7 @@ export function installTapFeel() {
       const now = performance.now();
       if (now - lastTick < SLIDER_TICK_MS) return;
       lastTick = now;
-      vibrateSoftly(1);
+      vibrateTick();
     },
     passive
   );
@@ -90,7 +90,7 @@ export function installTapFeel() {
       if (swipe.way < SWIPE_TICK_PX || now - lastTick < SLIDER_TICK_MS) return;
       swipe.way = 0;
       lastTick = now;
-      vibrateSoftly(1);
+      vibrateTick();
     },
     passive
   );
