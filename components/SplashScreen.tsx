@@ -20,7 +20,7 @@ import { openSpotifyApp } from '../lib/spotifyConnect';
 import { beginSpotifyLogin } from '../lib/spotifyAuth';
 import { holdPreload, preloadFinished, usePreload } from '../lib/preload';
 import { PreloadLine, PreloadNoteSlot, PreloadStatus } from './PreloadStatus';
-import { useVibrationOff, setVibrationOff, vibrate } from '../lib/haptics';
+import { useVibrationOff, setVibrationOff, vibrate, vibrateJolt } from '../lib/haptics';
 
 // After the start button the time machine pulls you in (Marco, 2026-10-14):
 // everything spirals into the clock's face while rings rush towards its
@@ -439,7 +439,7 @@ export const SplashScreen: React.FC<{
           const from = ignition ? INTRO_START : 0;
           const ms = (t: number) => Math.max(0, t - from) * 1000;
           nameTimers.push(
-            window.setTimeout(() => setNameShouted(true), ms(INTRO_NAME_AT)),
+            window.setTimeout(() => { setNameShouted(true); vibrateJolt(); }, ms(INTRO_NAME_AT)),
             window.setTimeout(() => setNameShouted(false), ms(INTRO_NAME_END)),
             // The song plays on: "The power of your past!" lights the slogan.
             window.setTimeout(() => setSloganShouted(true), ms(INTRO_SLOGAN_AT)),
