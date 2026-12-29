@@ -8,6 +8,13 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **RetroMind vibriert überall und kräftiger** (2026-12-29, PR #559):
+  Jeder Tipp ist jetzt deutlich in der Hand zu spüren, in der Zeitreise, in
+  der Spielhalle und in Back to the Future, und auch Schieberegler ticken
+  unter dem Finger. In der Android-App brummt der Motor schon beim Öffnen,
+  noch bevor du etwas antippst. Dafür einmal die neue RetroMind.apk über die
+  alte installieren.
+
 - **Alte Zeitungen statt gemalter Bilder** (2026-12-28, PR #548):
   In der Stube hängen jetzt vergilbte Zeitungen im Rahmen, mit echten
   Pressefotos aus der Zeit: Sputnik, die Mondlandung, der Käfer-Rekord, das
