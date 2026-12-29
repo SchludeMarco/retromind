@@ -318,7 +318,7 @@ function formatDate(iso: string, precision: number): string {
   return date.toLocaleDateString(LOCALE, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
-const FREE_LICENSE = /^(cc0|cc[ -]by(-sa)?\b|public domain|pd\b|pd-)/i;
+const FREE_LICENSE = /^(cc0|cc[ -]by(-sa)?\b|public domain|pd\b|pd-|fal\b|attribution\b)/i;
 
 const commonsInfo = (titles: string, width: number) =>
   getJson(
@@ -357,17 +357,18 @@ export async function portrait(file: string, width = 480): Promise<Portrait | nu
 }
 
 const pooled = new Map<string, Promise<Portrait | null>>();
-let pool: { file: string; done: (p: Portrait | null) => void }[] = [];
+let pool: { file: string; width: number; done: (p: Portrait | null) => void }[] = [];
 
 /** Like portrait(), for long lists: everything asked for at the same moment goes out as one request. */
-export function pooledPortrait(file: string): Promise<Portrait | null> {
-  let q = pooled.get(file);
+export function pooledPortrait(file: string, width = 480): Promise<Portrait | null> {
+  const key = `${width}:${file}`;
+  let q = pooled.get(key);
   if (!q) {
     q = new Promise((done) => {
       if (!pool.length) window.setTimeout(flushPool, 40);
-      pool.push({ file, done });
+      pool.push({ file, width, done });
     });
-    pooled.set(file, q);
+    pooled.set(key, q);
   }
   return q;
 }
@@ -375,16 +376,20 @@ export function pooledPortrait(file: string): Promise<Portrait | null> {
 async function flushPool() {
   const all = pool;
   pool = [];
-  for (let i = 0; i < all.length; i += 40) {
-    const part = all.slice(i, i + 40);
-    const query = (await commonsInfo(part.map((x) => `File:${x.file}`).join('|'), 480))?.query;
+  const parts = [...new Set(all.map((x) => x.width))].flatMap((width) => {
+    const same = all.filter((x) => x.width === width);
+    return Array.from({ length: Math.ceil(same.length / 40) }, (_, i) => same.slice(i * 40, i * 40 + 40));
+  });
+  for (const part of parts) {
+    const { width } = part[0];
+    const query = (await commonsInfo(part.map((x) => `File:${x.file}`).join('|'), width))?.query;
     const follow = new Map<string, string>([...(query?.normalized ?? []), ...(query?.redirects ?? [])].map((x: any) => [x.from, x.to]));
     const byTitle = new Map<string, any>((query?.pages ?? []).map((p: any) => [p.title, p.imageinfo?.[0]]));
     for (const { file, done } of part) {
       let title = `File:${file}`;
       for (let n = 0; n < 3 && follow.has(title); n++) title = follow.get(title)!;
       // No answer at all (offline): may be asked again next time.
-      if (!query) pooled.delete(file);
+      if (!query) pooled.delete(`${width}:${file}`);
       done(toPortrait(byTitle.get(title), file));
     }
   }

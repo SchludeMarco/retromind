@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Bilder zu den Fragen, zum Quiz und zur Damals-Umfrage': {
+    title: 'Pictures for the questions, the quiz and the back-then poll',
+    text: 'Many answers now carry a little picture: from the Walkman and the VW Beetle to the chopper bike. In the quiz the picture only shows with the solution, so it gives nothing away. “Pictures: Wikimedia Commons” names the authors.',
+  },
   'Echte Bilder für alles auf dem Aushang': {
     title: 'Real pictures for everything on the notice board',
     text: 'The notice in the hobby room now shows real pictures almost everywhere: with all brands (including Quelle, Neckermann, Raider, ICQ, Grundig and Telefunken), with toys, snacks, tech and TV, plus the boxes of the games. New is the page “Consoles”, from the Atari 2600 to the Wii.',

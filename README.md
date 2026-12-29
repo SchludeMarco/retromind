@@ -338,6 +338,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Antworten, die je nach Jahr und Sprache passen (Trabant und Kadett auf
   Deutsch, Pinto und Mustang auf Englisch; bei „erste Platte“ und „unser
   Lied“ die Nr. 1 Hits der Jahre um das geschätzte Jahr), „Mehr …“ für alle,
+  viele mit einem kleinen freien Bild von Wikimedia Commons
+  ([`lib/answerPics.ts`](lib/answerPics.ts), auch im Themen-Check und in der
+  Damals-Umfrage; beim Quiz erscheint das Bild erst mit der Lösung),
   dazu ein Feld für die eigene Antwort mit Spracheingabe. Das Jahr schätzt
   die App aus dem Geburtsjahr und dem typischen Alter, es lässt sich mit
   − und + verschieben. Danach **antwortet die Zeitmaschine**: das Jahr groß,
