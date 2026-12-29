@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Live-Nachrichten: Senderliste zum Wechseln** (2026-12-29, PR #PRNR):
+- **Live-Nachrichten: Senderliste zum Wechseln** (2026-12-29, PR #573):
   Unter dem Bild stehen jetzt immer alle Sender untereinander, ein Tipp
   wechselt. Dein gewählter Sender bleibt: Ist die tagesschau gerade nicht live,
   laufen ihre neuesten Videos statt eines anderen Senders. Neu ist auch
