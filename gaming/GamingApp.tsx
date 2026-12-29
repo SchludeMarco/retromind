@@ -48,6 +48,7 @@ import { useSpotifyAuth } from '../hooks/useSpotifyAuth';
 import { SpotifyAsk } from './components/SpotifyAsk';
 import { MusicDock, openMusicDock } from '../components/MusicDock';
 import { FitMarquee } from '../components/FitMarquee';
+import { installTapFeel } from '../lib/tapFeel';
 import { installMagicFx } from '../lib/magicFx';
 import { FavoriteHeart } from '../components/FavoriteSongs';
 import { QuestBoard } from './components/QuestBoard';
@@ -148,6 +149,7 @@ export const GamingApp: React.FC = () => {
   }, []);
   // Magnetic buttons, gliding tabs … shared with RetroMind (lib/magicFx).
   useEffect(installMagicFx, []);
+  useEffect(installTapFeel, []);
   // Found an egg or a badge: the note stays long enough to read it (Marco,
   // 2026-10-08: 3.8 s was far too short) and the x closes it earlier.
   useEffect(() => {

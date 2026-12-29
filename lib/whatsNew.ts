@@ -31,6 +31,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'RetroMind vibriert überall und kräftiger': {
+    title: 'RetroMind vibrates everywhere, and stronger',
+    text: 'You can now clearly feel every tap in your hand, in the time journey, in the gaming hall and in Back to the Future, and sliders tick under your finger too. In the Android app, the engine rumbles as soon as it opens, before you even touch anything. For that, install the new RetroMind.apk over the old one once.',
+  },
+  'Vibration mit einem Tipp ausschalten': {
+    title: 'Switch vibration off with one tap',
+    text: 'The start screen now has a labelled “Vibration on/off” switch at the bottom right. It is on until you switch it off, and the app remembers your choice.',
+  },
   'Die Android-App vibriert jetzt auch': {
     title: 'The Android app now vibrates too',
     text: 'In the browser the phone already vibrated along, but the installed app stayed still because it lacked the permission. To get it, download the new RetroMind.apk once and install it over the old one.',

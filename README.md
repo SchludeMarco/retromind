@@ -655,8 +655,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Schlüssel sich beim Tippen umdreht. Name, Slogan und „Start“ pulsieren
   dort langsam und sanft im Gleichtakt; beim Druck dreht sich der Schlüssel mit Schwung, rüttelt wie
   ein Anlasser im Schloss, und Android-Handys vibrieren mit.
-  Unten rechts schalten zwei runde Knöpfe Ton und Vibration sofort aus
-  und an, für die ganze App ([`lib/haptics.ts`](lib/haptics.ts),
+  Unten rechts schalten ein runder Knopf den Ton und ein beschrifteter Schalter
+  die Vibration (an, bis man sie ausschaltet) sofort aus und an, für die ganze App.
+  Jeder Tipp vibriert spürbar ([`lib/tapFeel.ts`](lib/tapFeel.ts)), in der Android-App
+  brummt es schon beim Öffnen
+  ([`HapticsPlugin.java`](android-app/native/HapticsPlugin.java)) ([`lib/haptics.ts`](lib/haptics.ts),
   [`lib/clockSounds.ts`](lib/clockSounds.ts) `ENGINE_URL`,
   [`components/SplashScreen.tsx`](components/SplashScreen.tsx)).
 - **Die Zeitmaschine saugt dich ein** – ein Druck auf den Flux-Knopf „Go back in time“ zieht

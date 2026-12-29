@@ -365,6 +365,14 @@ export const SplashScreen: React.FC<{
     return () => window.clearInterval(t);
   }, [gate, loaded, preload]);
   const keyReady = loaded || stuck;
+  // The engine rumbles in the hand as soon as the app opens (Marco,
+  // 2026-12-29). Only the Android app can do that before the first touch.
+  const rumbled = useRef(false);
+  useEffect(() => {
+    if (!gate || rumbled.current) return;
+    rumbled.current = true;
+    vibrate([60, 50, 60, 50, 60, 50, 60, 220, 420, 60, 120]);
+  }, [gate]);
   // Everything is loaded and the engine idles: does the phone keep up?
   useEffect(() => {
     if (!gate || !keyReady || keyTurning) return;
@@ -719,20 +727,25 @@ export const SplashScreen: React.FC<{
             >
               <span aria-hidden="true">{muted ? '🔇' : '🔊'}</span>
             </button>
+            {/* With its state in words (Marco, 2026-12-29: "ein Button …, um die
+                Vibration einfach auszumachen"); on unless switched off. */}
             <button
               type="button"
-              className={`rm-go-toggle ${vibrationOff ? 'is-off' : ''}`}
-              aria-pressed={vibrationOff}
-              aria-label={vibrationOff ? tr('Vibration on', 'Vibration an') : tr('Vibration off', 'Vibration aus')}
-              title={vibrationOff ? tr('Vibration on', 'Vibration an') : tr('Vibration off', 'Vibration aus')}
+              role="switch"
+              aria-checked={!vibrationOff}
+              className={`rm-go-eco rm-go-buzz ${vibrationOff ? 'is-off' : ''}`}
               onClick={() => {
                 setVibrationOff(!vibrationOff);
                 // Switched back on: a short buzz says so at once.
-                if (vibrationOff) vibrate(40);
+                if (vibrationOff) vibrate([60, 50, 120]);
               }}
               data-quiet
             >
               <span aria-hidden="true">📳</span>
+              <span>
+                <b>{tr('Vibration', 'Vibration')}</b>
+                <small>{vibrationOff ? tr('off', 'aus') : tr('on', 'an')}</small>
+              </span>
             </button>
           </div>
         </div>,

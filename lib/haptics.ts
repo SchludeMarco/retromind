@@ -1,10 +1,20 @@
 import { useSyncExternalStore } from 'react';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 
 // One app-wide "vibration off" switch, next to the sound switch (lib/mute.ts),
 // shared by every RetroMind module on this origin (Marco, 2026-12-21: on the
 // start screen "ein Button für vibrieren aus … die Buttons sollen sofort
 // arbeiten"). Every buzz in the app goes through vibrate() below, so turning
 // it off stops a running vibration at once and keeps every later one quiet.
+
+// The Android app's own plugin (android-app/native/HapticsPlugin.java, APKs
+// since 2026-12-29) also buzzes before the first touch, which browsers and
+// the WebView refuse. Everywhere else navigator.vibrate does the job.
+const Native = registerPlugin<{
+  vibrate(options: { pattern: number[] }): Promise<void>;
+  cancel(): Promise<void>;
+}>('RetroHaptics');
+const hasNative = () => Capacitor.isPluginAvailable('RetroHaptics');
 
 const KEY = 'retromind.noVibration';
 const listeners = new Set<() => void>();
@@ -30,6 +40,11 @@ if (typeof window !== 'undefined') {
 }
 
 function stop() {
+  busyUntil = 0;
+  if (hasNative()) {
+    void Native.cancel().catch(() => undefined);
+    return;
+  }
   try {
     navigator.vibrate?.(0);
   } catch {
@@ -66,12 +81,57 @@ export function useVibrationOff(): boolean {
   return useSyncExternalStore(subscribeVibration, isVibrationOff, () => false);
 }
 
-/** Buzz the phone (where it can), unless vibration is switched off. */
-export function vibrate(pattern: number | number[]) {
-  if (off || typeof navigator === 'undefined' || !navigator.vibrate) return;
+// A phone's motor needs about 30 ms to get going: the 6 to 25 ms buzzes all
+// over the app could not be felt (Marco, 2026-12-29: "dann aber gar nicht
+// mehr", "dürfte ruhig ein bisschen stärker sein"). Short ones are
+// stretched, still in order of strength.
+const feelable = (ms: number) => (ms > 0 && ms < 80 ? Math.round(40 + ms * 0.5) : ms);
+
+// The Gaming edition inside RetroMind's layer (gaming/lib/embedded.ts) lets
+// RetroMind buzz: only the app's main page reaches the Android plugin.
+function host(): Window | null {
   try {
-    navigator.vibrate(pattern);
+    return window.parent !== window && window.parent.location.origin === window.location.origin ? window.parent : null;
+  } catch {
+    return null;
+  }
+}
+
+/** RetroMind's side: buzz for an app in its layer (rm-tt:buzz), kept within bounds. */
+export function vibrateFor(pattern: unknown) {
+  const p = Array.isArray(pattern) ? pattern : [pattern];
+  if (!p.length || p.length > 60 || !p.every((ms) => typeof ms === 'number' && ms >= 0 && ms <= 2000)) return;
+  play(p as number[]);
+}
+
+function play(p: number[]) {
+  if (off || typeof navigator === 'undefined') return;
+  busyUntil = Date.now() + p.reduce((a, b) => a + b, 0);
+  const parent = host();
+  if (parent) {
+    parent.postMessage({ type: 'rm-tt:buzz', pattern: p }, window.location.origin);
+    return;
+  }
+  if (hasNative()) {
+    void Native.vibrate({ pattern: p }).catch(() => undefined);
+    return;
+  }
+  try {
+    navigator.vibrate?.(p);
   } catch {
     /* some browsers refuse without a user gesture */
   }
+}
+
+let busyUntil = 0;
+
+/** Buzz the phone (where it can), unless vibration is switched off. */
+export function vibrate(pattern: number | number[]) {
+  // On, off, on, …: only the "on" parts are stretched.
+  play((Array.isArray(pattern) ? pattern : [pattern]).map((ms, i) => (i % 2 ? ms : feelable(ms))));
+}
+
+/** A small buzz that never cuts off a bigger one still running. */
+export function vibrateSoftly(ms: number) {
+  if (Date.now() >= busyUntil) vibrate(ms);
 }

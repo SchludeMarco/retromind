@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **RetroMind vibriert überall und kräftiger** (2026-12-29, PR #559):
+  Jeder Tipp ist jetzt deutlich in der Hand zu spüren, in der Zeitreise, in
+  der Spielhalle und in Back to the Future, und auch Schieberegler ticken
+  unter dem Finger. In der Android-App brummt der Motor schon beim Öffnen,
+  noch bevor du etwas antippst. Dafür einmal die neue RetroMind.apk über die
+  alte installieren.
+- **Vibration mit einem Tipp ausschalten** (2026-12-29, PR #559):
+  Auf dem Startbildschirm steht unten rechts jetzt ein beschrifteter Schalter
+  „Vibration an/aus“. Sie ist an, bis du sie ausschaltest, und die App merkt
+  sich deine Wahl.
 - **Die Android-App vibriert jetzt auch** (2026-12-29, PR #558):
   Im Browser hat das Handy schon mitvibriert, in der installierten App blieb
   es still, weil ihr die Erlaubnis dafür fehlte. Dafür einmal die neue

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { getLang, tr } from '../lib/i18n';
 import { useTheme } from '../lib/theme';
 import { isMuted } from '../lib/mute';
+import { vibrateFor } from '../lib/haptics';
 import { loadRecording, sharedAudioContext } from '../lib/clockSounds';
 import { duckMusic, holdMusic } from '../lib/musicDuck';
 import { pausePreload } from '../lib/preload';
@@ -761,6 +762,8 @@ export const TimetravelPortal: React.FC<{
         setReady(true);
         setForeign(false);
         setFailed(false);
+      } else if (type === 'rm-tt:buzz') {
+        if (phaseRef.current === 'open') vibrateFor(e.data.pattern);
       } else if (type === 'rm-tt:close') {
         requestClose();
       } else if (type === 'rm-tt:expired') {
