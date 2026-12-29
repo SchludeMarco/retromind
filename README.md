@@ -657,7 +657,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ein Anlasser im Schloss, und Android-Handys vibrieren mit.
   Unten rechts schalten ein runder Knopf den Ton und ein beschrifteter Schalter
   die Vibration (an, bis man sie ausschaltet) sofort aus und an, für die ganze App.
-  Jeder Tipp, jedes Wischen und jeder Buchstabe vibriert spürbar ([`lib/tapFeel.ts`](lib/tapFeel.ts)), in der Android-App
+  Jeder Tipp, jedes Wischen und jeder Buchstabe vibriert spürbar ([`lib/tapFeel.ts`](lib/tapFeel.ts)),
+  bei Tipps und Stößen wackelt der Bildschirm mit ([`lib/screenShake.ts`](lib/screenShake.ts)), in der Android-App
   brummt es schon beim Öffnen
   ([`HapticsPlugin.java`](android-app/native/HapticsPlugin.java)) ([`lib/haptics.ts`](lib/haptics.ts),
   [`lib/clockSounds.ts`](lib/clockSounds.ts) `ENGINE_URL`,

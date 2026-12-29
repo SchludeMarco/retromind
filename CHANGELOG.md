@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Viel stärkeres Feedback, und der Bildschirm wackelt mit** (2026-12-29, PR #563):
+  Jede Vibration ist jetzt deutlich länger und kräftiger, ein Tipp etwa
+  doppelt so lang wie bisher. Dazu wackelt im selben Moment der Bildschirm:
+  leicht beim Tippen, heftig bei der Ankunft in einer Zeit und beim Ruf
+  „RetroMind“. Beim Scrollen und Schreiben bleibt das Bild ruhig. Der Schalter
+  „Vibration an/aus“ schaltet beides zusammen aus.
 - **Kräftiger Stoß beim Ruf „RetroMind“** (2026-12-29, PR #562):
   Ruft der Sänger im Intro „RetroMind“, gibt dir das Handy im selben Moment
   einen kräftigen Stoß mit Nachbeben, genau wie bei der Ankunft in einer Zeit.
