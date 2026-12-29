@@ -225,9 +225,10 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 - **Live-Nachrichten in der „Gegenwart“** ([`components/LiveNews.tsx`](components/LiveNews.tsx)) –
   der Wandkalender der Stube zeigt ganz oben Livestreams von
   Nachrichtensendern über deren eigene YouTube-Streams (bis 2026-12-22 in Back
-  to the Future). Startet erst auf „Live einschalten“; meldet der Player, dass
-  ein Sender gerade nicht live ist, übernimmt der nächste. Senderwahl, großes
-  Bild quer; die Musik pausiert solange und kommt beim Ausschalten oder
+  to the Future). Startet erst auf „Live einschalten“ oder mit einem Tipp in
+  der Senderliste, die immer alle Sender zeigt. Ist ein gewählter Sender gerade
+  nicht live, laufen seine neuesten Videos; nur solange noch keiner gewählt
+  wurde, übernimmt der nächste. „Weiter“ zum nächsten Sender, großes Bild quer; die Musik pausiert solange und kommt beim Ausschalten oder
   Schließen zurück. YouTube lädt erst nach Zustimmung (dieselbe wie beim
   Jahresvideo, widerrufbar in den Einstellungen).
 - **Motor in der Stube** ([`lib/stubeEngine.ts`](lib/stubeEngine.ts),

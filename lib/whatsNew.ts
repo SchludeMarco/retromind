@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Live-Nachrichten: Senderliste zum Wechseln': {
+    title: 'Live news: a list of channels to switch between',
+    text: 'Below the picture you now always find all channels in a list, and a tap switches. The channel you picked stays: if it is not live right now, its newest videos run instead of another channel. “Next” above the picture is new too: it takes you to the next channel, in the big picture as well.',
+  },
   'Nur noch ein Feedback-Knopf': {
     title: 'Just one feedback button',
     text: 'The red “Feedback” button at the top, in the quick access, is gone. Send wishes, ideas, praise and criticism with “Give feedback” at the very bottom of the settings.',
