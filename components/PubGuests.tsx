@@ -1,4 +1,5 @@
 import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { vibrate } from '../lib/haptics';
 import { tr } from '../lib/i18n';
 import { clink } from '../lib/pubSound';
 import { noise, tone } from '../lib/roomGames';
@@ -169,6 +170,8 @@ const Guest: React.FC<{ who: Who; pct: (at: [number, number, number, number]) =>
     if (still() || busy.current) mumble();
     else void acts.talk(1500, 1);
     noise(300, 0.05, 0.1, 1);
+    // He grumbles something back.
+    vibrate([60, 70, 90, 70, 60, 70, 110]);
     window.clearTimeout(quiet.current);
     quiet.current = window.setTimeout(() => setSays(null), 3800);
   };

@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Wirklich jede Aktion ist zu spüren und zu sehen': {
+    title: 'You really feel and see every action',
+    text: 'The phone now also vibrates and the screen trembles while you swipe, scroll, type and move sliders, when you tap next to a button, press for long, pick from a list or use the back button. In the games the feedback already comes as you press. Only while aiming and on the playing field does the picture stay still; there you feel it in your hand alone.',
+  },
   'Billard: genau zielen mit Plus und Minus': {
     title: 'Pool: aim exactly with plus and minus',
     text: 'You now fine-tune direction and power with plus and minus; hold them down to go faster. The shot only goes off with the new “Shoot!” button: letting go or touching something by accident no longer sets anything off or changes your aim.',
@@ -38,6 +42,14 @@ const EN: Record<string, { title: string; text: string }> = {
   'Billard: Steuerung umgedreht': {
     title: 'Pool: controls turned around',
     text: 'When aiming you now move the cue itself: your finger is behind the white ball and the shot goes the opposite way. And you pull the power at the bottom to the left instead of the right.',
+  },
+  'Im S’Kneiple spürst du alles': {
+    title: 'In the S’Kneiple you feel everything',
+    text: 'The door, the beer running into the glass, the gurgling coffee machine, the music box and the grumbling of the regulars now reach your hand, and so do every dart you throw and every ball at pool.',
+  },
+  '„The power of your past“ zum Spüren': {
+    title: '“The power of your past” to feel',
+    text: 'When the slogan is sung in the intro or whispered at “Go back in time”, the phone vibrates along, strongest at the last word.',
   },
   'Viel stärkeres Feedback, und der Bildschirm wackelt mit': {
     title: 'Much stronger feedback, and the screen shakes along',

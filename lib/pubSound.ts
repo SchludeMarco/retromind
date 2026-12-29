@@ -217,13 +217,15 @@ export function openSound() {
   noise(1900, 0.05, 0.3, 1.5);
   window.setTimeout(() => {
     noise(420, 0.08, 0.5, 1);
-    vibrate(18);
+    vibrate(80);
   }, 330);
   for (let i = 0; i < 11; i++) tone(210 + Math.sin(i * 0.9) * 60 + Math.random() * 30, 240 + Math.sin(i * 0.9 + 0.8) * 60, 0.1, 'sawtooth', 0.016 + 0.006 * Math.sin(i), 0.45 + i * 0.09);
 }
 
 /** The bell over the door; going out, it falls shut. */
 export function doorSound(entering: boolean) {
+  // Into the pub: over the threshold; out of it: the door falls shut.
+  vibrate(entering ? [160, 80, 90, 80, 90] : 260);
   if (entering) {
     tone(2093, 2080, 0.7, 'sine', 0.07);
     tone(2637, 2620, 0.8, 'sine', 0.06, 0.13);
@@ -240,6 +242,7 @@ export function doorSound(entering: boolean) {
 
 export function togglePubMusic(): boolean {
   on = !on;
+  vibrate([60, 90, 120]);
   // A coin, a click, the arm of the record player.
   tone(2900, 2500, 0.09, 'triangle', 0.08);
   window.setTimeout(() => noise(on ? 900 : 500, 0.09, 0.3, 1.2), 160);

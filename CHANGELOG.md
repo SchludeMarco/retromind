@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Wirklich jede Aktion ist zu spüren und zu sehen** (2026-12-29, PR #NNN):
+  Jetzt vibriert und zittert der Bildschirm auch beim Wischen, Scrollen,
+  Schreiben und an Reglern, bei einem Tipp neben einen Knopf, bei langem
+  Drücken, bei der Auswahl aus einer Liste und bei der Zurück-Taste. In den
+  Spielen kommt das Feedback schon beim Drücken. Nur beim Zielen und auf dem
+  Spielfeld bleibt das Bild ruhig, da spürst du es allein in der Hand.
+- **Im S’Kneiple spürst du alles** (2026-12-29, PR #NNN):
+  Die Tür, das Bier, das ins Glas läuft, die gurgelnde Kaffeemaschine, die
+  Musikbox und das Gebrummel der Stammgäste gehen jetzt in die Hand, ebenso
+  jeder Dartwurf und jede Kugel beim Billard.
+- **„The power of your past“ zum Spüren** (2026-12-29, PR #NNN):
+  Wird der Slogan im Intro gesungen oder bei „Ab in die Vergangenheit“
+  geflüstert, vibriert das Handy mit, zum letzten Wort hin am kräftigsten.
 - **Billard: genau zielen mit Plus und Minus** (2026-12-29, PR #565):
   Richtung und Kraft stellst du jetzt mit Plus und Minus fein ein, gedrückt
   halten geht schneller. Gestoßen wird erst mit dem neuen Knopf „Stoß!“:
