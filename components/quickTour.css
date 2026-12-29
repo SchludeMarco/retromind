@@ -12,6 +12,9 @@
 .rm-tour-open b { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; }
 .rm-tour-open small { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; color: #ffe9d2; }
 
+.rm-tour-open.is-small { min-height: 52px; padding: 6px 14px; border-radius: 16px; }
+.rm-tour-open.is-small b { font-size: 15px; }
+
 /* Over the tab bar and the sheets of the Stube. */
 .rm-tour { position: fixed; inset: 0; z-index: 705; overflow: hidden; background: #120d16; color: #fff3dc; outline: none; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; animation: rm-tour-in 0.3s ease; }
 @keyframes rm-tour-in { from { opacity: 0; } }
