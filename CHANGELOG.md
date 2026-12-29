@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Kräftiger Stoß bei der Ankunft** (2026-12-29, PR #NNN):
+- **Kräftiger Stoß bei der Ankunft** (2026-12-29, PR #561):
   Sobald du in einer Zeit ankommst und die Jahreszahl einrastet, gibt dir das
   Handy einen langen, kräftigen Stoß mit einem Nachbeben. Das gilt beim Start
   und bei jeder Reise in ein anderes Jahr.
