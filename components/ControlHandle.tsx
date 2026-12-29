@@ -55,8 +55,8 @@ const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title
 const btn = 'retro-button px-3 py-2 border-2 border-retro-ink bg-white font-bold text-sm text-left';
 
 // The controls at the top of the panel: the stops of the journey, the music,
-// the sound, the companion, the gaming zone and feedback. Every tap that leaves the panel
-// (a stop, the music panel, the companion, feedback) closes it first.
+// the sound, the companion and the gaming zone. Every tap that leaves the panel
+// (a stop, the music panel, the companion) closes it first.
 export const ControlCenter: React.FC<{
   /** The journey's stop; null before name and birthday are known. */
   phase: AppPhase | null;
@@ -66,7 +66,6 @@ export const ControlCenter: React.FC<{
   onOpenMusic?: () => void;
   onOpenCompanion?: () => void;
   companionOpen?: boolean;
-  onFeedback?: () => void;
   /** The chat corner with the other guests (components/GuestChat.tsx). */
   onOpenGuestChat?: () => void;
   guestChatNews?: boolean;
@@ -76,7 +75,7 @@ export const ControlCenter: React.FC<{
   onOpenInterview?: () => void;
   /** The AI help (components/HelpBot), now here instead of the round "?". */
   onOpenHelp?: () => void;
-}> = ({ phase, onSelectStop, music, onOpenMusic, onOpenCompanion, companionOpen = false, onFeedback, onOpenGuestChat, guestChatNews = false, onOpenLifeLine, onOpenInterview, onOpenHelp }) => {
+}> = ({ phase, onSelectStop, music, onOpenMusic, onOpenCompanion, companionOpen = false, onOpenGuestChat, guestChatNews = false, onOpenLifeLine, onOpenInterview, onOpenHelp }) => {
   const muted = useMuted();
   const index = phase ? PHASES.indexOf(phase) : -1;
   return (
@@ -162,11 +161,6 @@ export const ControlCenter: React.FC<{
           {onOpenHelp && (
             <button type="button" onClick={onOpenHelp} className={btn}>
               ❓ {tr('Questions about the app', 'Fragen zur App')}
-            </button>
-          )}
-          {onFeedback && (
-            <button type="button" onClick={onFeedback} className={`${btn} !bg-[#c62828] !text-white`}>
-              ✉️ Feedback
             </button>
           )}
         </div>

@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Nur noch ein Feedback-Knopf': {
+    title: 'Just one feedback button',
+    text: 'The red “Feedback” button at the top, in the quick access, is gone. Send wishes, ideas, praise and criticism with “Give feedback” at the very bottom of the settings.',
+  },
   'Musikvideos in der Stube laufen wieder von allein': {
     title: 'Music videos in the room run by themselves again',
     text: 'If you switch eco mode on and off again on the start screen, you now get your full effects back. Until now they stayed off, and the TV under the ceiling with them. Your phone remembers “Run in the room too”, even with data saver on. And if YouTube finds nothing for a moment, the TV soon looks again instead of possibly staying dark for a day.',

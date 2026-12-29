@@ -508,7 +508,8 @@ export const SettingsModal: React.FC<{
       </div>
 
       {/* The last thing in the panel (Marco, 2026-12-27): a place for wishes,
-          ideas, praise and criticism. Same window as "Feedback" in the quick access. */}
+          ideas, praise and criticism. The only feedback button: the red one in the
+          quick access is gone (Marco, 2026-12-29). */}
       <div className="mt-6 pt-5 border-t border-retro-ink/20">
         <span className="block text-xs uppercase font-bold text-retro-brown mb-2">{tr('Your turn', 'Jetzt du')}</span>
         <button type="button" onClick={onOpenFeedback} className="rm-feedback-cta">

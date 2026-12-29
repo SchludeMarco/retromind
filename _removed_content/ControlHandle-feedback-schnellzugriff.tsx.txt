@@ -1,0 +1,7 @@
+// Removed 2026-12-29: the red feedback button in the quick access
+// (components/ControlHandle.tsx, prop onFeedback?: () => void).
+          {onFeedback && (
+            <button type="button" onClick={onFeedback} className={`${btn} !bg-[#c62828] !text-white`}>
+              ✉️ Feedback
+            </button>
+          )}
