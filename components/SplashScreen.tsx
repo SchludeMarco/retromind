@@ -20,7 +20,7 @@ import { openSpotifyApp } from '../lib/spotifyConnect';
 import { beginSpotifyLogin } from '../lib/spotifyAuth';
 import { holdPreload, preloadFinished, usePreload } from '../lib/preload';
 import { PreloadLine, PreloadNoteSlot, PreloadStatus } from './PreloadStatus';
-import { useVibrationOff, setVibrationOff, vibrate, vibrateJolt } from '../lib/haptics';
+import { useVibrationOff, setVibrationOff, vibrate, vibrateJolt, vibrateSlogan } from '../lib/haptics';
 
 // After the start button the time machine pulls you in (Marco, 2026-10-14):
 // everything spirals into the clock's face while rings rush towards its
@@ -442,7 +442,7 @@ export const SplashScreen: React.FC<{
             window.setTimeout(() => { setNameShouted(true); vibrateJolt(); }, ms(INTRO_NAME_AT)),
             window.setTimeout(() => setNameShouted(false), ms(INTRO_NAME_END)),
             // The song plays on: "The power of your past!" lights the slogan.
-            window.setTimeout(() => setSloganShouted(true), ms(INTRO_SLOGAN_AT)),
+            window.setTimeout(() => { setSloganShouted(true); vibrateSlogan(); }, ms(INTRO_SLOGAN_AT)),
             window.setTimeout(() => setSloganShouted(false), ms(INTRO_SLOGAN_END)),
           );
         }
@@ -475,6 +475,8 @@ export const SplashScreen: React.FC<{
     // The warp, the flash and the iris ask a lot of the phone: no downloads meanwhile.
     holdPreload((reduceMotion ? CALM_WARP_MS : WARP_MS) + FLASH_MS + IRIS_MS + 500);
     setSloganShouted(true);
+    // The whisper lies in the first two seconds of the launch sound; the tap's own buzz comes first.
+    window.setTimeout(vibrateSlogan, 200);
     const warp = reduceMotion ? CALM_WARP_MS : WARP_MS;
     // The speedometer: slow off the line, then faster and faster up to 88.
     const t0 = performance.now();

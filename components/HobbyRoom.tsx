@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useBackStep } from '../lib/backStep';
 import type { RoomShot } from '../lib/daylight';
-import { vibrate } from '../lib/haptics';
+import { vibrate, vibrateTick } from '../lib/haptics';
 import { tr } from '../lib/i18n';
 import { noise, ROOM_GAMES, tone, type RoomGameId } from '../lib/roomGames';
 import { clink, doorSound, setInPub, togglePubMusic, usePubMusic } from '../lib/pubSound';
@@ -71,8 +71,8 @@ const TOASTS = [
 function pourSound(): number[] {
   noise(1500, 0.08, 0.2, 1.5);
   noise(1900, 1.7, 0.11, 0.9, 0.2);
-  const timers = Array.from({ length: 10 }, (_, i) => window.setTimeout(() => tone(260 + i * 38, 300 + i * 42, 0.09, 'sine', 0.07), 180 + i * 150));
-  timers.push(window.setTimeout(() => { tone(2300, 2280, 0.35, 'sine', 0.09); noise(300, 0.07, 0.35, 1); vibrate(20); }, POUR_MS));
+  const timers = Array.from({ length: 10 }, (_, i) => window.setTimeout(() => { tone(260 + i * 38, 300 + i * 42, 0.09, 'sine', 0.07); vibrateTick(); }, 180 + i * 150));
+  timers.push(window.setTimeout(() => { tone(2300, 2280, 0.35, 'sine', 0.09); noise(300, 0.07, 0.35, 1); vibrate([90, 60, 160]); }, POUR_MS));
   return timers;
 }
 
@@ -89,9 +89,9 @@ const SAYINGS = [
 /** Hiss, gurgle, drip, and a bell at the end; silent when sound is off. */
 function brewSound(): number[] {
   noise(3200, 1.1, 0.12, 0.7, 0.25);
-  const timers = Array.from({ length: 9 }, (_, i) => window.setTimeout(() => tone(150 + Math.random() * 130, 90, 0.09, 'sine', 0.13), 900 + i * 260 + Math.random() * 90));
+  const timers = Array.from({ length: 9 }, (_, i) => window.setTimeout(() => { tone(150 + Math.random() * 130, 90, 0.09, 'sine', 0.13); vibrateTick(); }, 900 + i * 260 + Math.random() * 90));
   timers.push(window.setTimeout(() => noise(5200, 0.7, 0.08, 0.8, 0.1), 3200));
-  timers.push(window.setTimeout(() => { tone(1568, 1568, 0.5, 'triangle', 0.12); vibrate(20); }, BREW_MS));
+  timers.push(window.setTimeout(() => { tone(1568, 1568, 0.5, 'triangle', 0.12); vibrate([90, 60, 160]); }, BREW_MS));
   return timers;
 }
 

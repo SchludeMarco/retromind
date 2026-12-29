@@ -78,7 +78,7 @@ export const Darts: React.FC<{ onDone: (darts: number) => void }> = ({ onDone })
     s.thrown++;
     noise(hit.points ? 260 : 900, 0.07, 0.6, 1.2);
     if (hit.points) tone(150, 70, 0.09, 'triangle', 0.3);
-    vibrate(hit.points ? 18 : 6);
+    vibrate(hit.points ? 60 : 20);
     const left = s.rest - hit.points;
     const big = hit.points >= 40;
     fx.current.say(hit.points ? `${hit.name}${big ? '!' : ''}` : hit.name, clamp(x, 90, W - 90), clamp(y - 24, 30, 400), big ? '#ffd23f' : '#fff', big ? 28 : 20);
@@ -119,6 +119,7 @@ export const Darts: React.FC<{ onDone: (darts: number) => void }> = ({ onDone })
     s.aim = null;
     s.fly = { x: x + (Math.random() - 0.5) * 5, y: y + (Math.random() - 0.5) * 5, t: 0 };
     noise(2400, 0.16, 0.12, 0.8, 0.05);
+    vibrate(15);
     setSeen(true);
   };
   const ready = () => !g.current.over && !g.current.fly && g.current.clear <= 0;

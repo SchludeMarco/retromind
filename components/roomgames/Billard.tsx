@@ -119,7 +119,7 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
     if (s.current.phase !== 'aim') return;
     const next = clamp(Math.round(v * 100) / 100, 0.01, 1);
     if (next === force.current) return;
-    if (Math.floor(next * 10) !== Math.floor(force.current * 10)) vibrateTick();
+    if (Math.floor(next * 10) !== Math.floor(force.current * 10)) vibrateTick(true);
     force.current = next;
     redraw();
   };
@@ -229,6 +229,7 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
       });
     if (clack > 14) {
       const k = Math.min(1, clack / 700);
+      vibrateTick(true);
       noise(3400, 0.03, 0.08 + k * 0.45, 2.4);
       tone(2300, 1700, 0.03, 'triangle', 0.03 + k * 0.12);
     }

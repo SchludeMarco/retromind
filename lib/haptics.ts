@@ -118,7 +118,7 @@ export function vibrateFor(pattern: unknown, tick?: unknown) {
   const p = Array.isArray(pattern) ? pattern : [pattern];
   if (!p.length || p.length > 60 || !p.every((ms) => typeof ms === 'number' && ms >= 0 && ms <= 2000)) return;
   // Back to the Future doesn't say so, but its slider ticks are its shortest buzz.
-  if (tick === true || (tick === undefined && p.length === 1 && p[0] <= 41)) vibrateTick();
+  if (tick === true || tick === 'still' || (tick === undefined && p.length === 1 && p[0] <= 41)) vibrateTick(tick === 'still');
   else play(p as number[]);
 }
 
@@ -134,8 +134,8 @@ function outlastTouchFeedback(p: number[]): number[] {
   return p.length % 2 ? [...p, rest] : [...p.slice(0, -1), p[p.length - 1] + rest];
 }
 
-/** `tick`: the light one for scrolling, sliders and typing, without a shaking screen. */
-function play(raw: number[], tick = false) {
+/** `tick`: the light one for scrolling, sliders and typing; 'still' leaves the picture alone. */
+function play(raw: number[], tick: boolean | 'still' = false) {
   if (off || typeof navigator === 'undefined') return;
   const p = tick ? [TICK_MS] : strengthen(raw);
   busyUntil = Date.now() + p.reduce((a, b) => a + b, 0);
@@ -144,7 +144,7 @@ function play(raw: number[], tick = false) {
     parent.postMessage({ type: 'rm-tt:buzz', pattern: raw, tick }, window.location.origin);
     return;
   }
-  if (!tick) shakeScreen(p);
+  if (tick !== 'still') shakeScreen(p, tick);
   if (hasNative()) {
     void Native.vibrate({ pattern: outlastTouchFeedback(p) }).catch(() => undefined);
     return;
@@ -167,12 +167,15 @@ export function vibrate(pattern: number | number[]) {
 /** One hard shove with an aftershock: entering a time, and the singer shouting "RetroMind" in the intro (Marco, 2026-12-29). */
 export const vibrateJolt = () => vibrate([600, 90, 300]);
 
+/** "The power of your past", sung or whispered: it swells to the last word (Marco, 2026-12-29). */
+export const vibrateSlogan = () => vibrate([220, 170, 220, 170, 650]);
+
 /** A small buzz that never cuts off a bigger one still running. */
 export function vibrateSoftly(ms: number) {
   if (Date.now() >= busyUntil) vibrate(ms);
 }
 
-/** One notch while scrolling, on a slider or for a letter typed. */
-export function vibrateTick() {
-  if (Date.now() >= busyUntil) play([TICK_MS], true);
+/** One notch while scrolling, on a slider or for a letter typed. `still`: while aiming, the picture doesn't move. */
+export function vibrateTick(still = false) {
+  if (Date.now() >= busyUntil) play([TICK_MS], still ? 'still' : true);
 }
