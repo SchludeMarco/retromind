@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Stammgäste ohne alte Bilder und ohne Naht': {
+    title: 'Regulars without old pictures and without a seam',
+    text: 'In the S’Kneiple pub, phones still showed the old, stored pictures of the regulars hanging in front of the stools. Now the new ones are sure to load. The fine line across the figures is gone too.',
+  },
   'Die Stammgäste sitzen jetzt richtig': {
     title: 'The regulars now sit properly',
     text: 'In the S’Kneiple pub they were floating in front of the stools. Now they sit on the leather, knees at the counter and feet on the ring. The smoke hangs higher up, so you can see the stools and the counter clearly.',

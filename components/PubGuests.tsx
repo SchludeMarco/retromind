@@ -19,6 +19,10 @@ const AT: Record<Who, number> = { hut: 1240, muetze: 1498, kapuze: 1756 };
 const HALF = 290;
 const TOP = 430;
 const CUT = 960;
+/** The legs reach a little up under the body (scripts/stube-guests.py). */
+const OVER = 3.5;
+/** Phones keep pictures by name for days (vercel.json): count up whenever they are rendered anew. */
+const PICTURES = 3;
 const END = 1330;
 const STEPS = 12;
 
@@ -173,12 +177,12 @@ const Guest: React.FC<{ who: Who; pct: (at: [number, number, number, number]) =>
   return (
     <>
       <div className={`rm-guest is-${who}`} aria-hidden="true">
-        <div className="rm-guest-legs" style={{ ...pct([x - HALF, CUT, HALF * 2, END - CUT]), ...look, backgroundImage: `url(/stube/gaeste/${who}-unten.webp)` }} />
+        <div className="rm-guest-legs" style={{ ...pct([x - HALF, CUT - OVER, HALF * 2, END - CUT + OVER]), ...look, backgroundImage: `url(/stube/gaeste/${who}-unten.webp?v=${PICTURES})` }} />
         {/* Sways and breathes about the waist: the seam with the legs stays where it is. */}
         <div className="rm-guest-sway" style={top}>
           <div ref={body} className="rm-guest-body">
-            <div ref={sips} className="rm-guest-top" style={{ ...look, backgroundImage: `url(/stube/gaeste/${who}-oben.webp)` }} />
-            <div ref={talks} className="rm-guest-top" style={{ ...look, visibility: 'hidden', backgroundImage: `url(/stube/gaeste/${who}-reden.webp)` }} />
+            <div ref={sips} className="rm-guest-top" style={{ ...look, backgroundImage: `url(/stube/gaeste/${who}-oben.webp?v=${PICTURES})` }} />
+            <div ref={talks} className="rm-guest-top" style={{ ...look, visibility: 'hidden', backgroundImage: `url(/stube/gaeste/${who}-reden.webp?v=${PICTURES})` }} />
           </div>
         </div>
         {puff > 0 && <i key={puff} className="rm-guest-puff" style={pct([x + 30, 500, 130, 130])} />}
