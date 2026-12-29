@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Live-Nachrichten: Senderliste zum Wechseln** (2026-12-29, PR #PRNR):
+  Unter dem Bild stehen jetzt immer alle Sender untereinander, ein Tipp
+  wechselt. Dein gewählter Sender bleibt: Ist die tagesschau gerade nicht live,
+  laufen ihre neuesten Videos statt eines anderen Senders. Neu ist auch
+  „Weiter“ über dem Bild für den nächsten Sender, auch im großen Bild.
 - **Nur noch ein Feedback-Knopf** (2026-12-29, PR #572):
   Der rote Knopf „Feedback“ oben im Schnellzugriff ist weg. Wünsche, Ideen,
   Lob und Tadel schickst du über „Feedback geben“ ganz unten in den

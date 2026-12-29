@@ -23,8 +23,13 @@ type Station = {
 };
 
 // No server asks YouTube who is live (YouTube takes our server for a bot at
-// times). The player itself says when a stream can't be shown; then the next
-// one takes over. tagesschau and phoenix are live on YouTube only at times.
+// times). The player itself says when a stream can't be shown. tagesschau and
+// phoenix are live on YouTube only at times; whoever picks them then gets the
+// channel's newest videos. A picked station never turns into another one, and
+// the list below always holds them all (Marco, 2026-12-29: "Nachdem ich
+// Tagesschau angeklickt habe kommt ein anderer Sender und ich kann nicht mehr
+// wechseln. Ich hätte gerne eine Liste zum wechseln"). Only as long as nobody
+// has picked one, the next that is live takes over.
 const STATIONS: Station[] = tr<Station[]>(
   [
     { id: 'dw', name: 'DW News', channel: 'UCknLrEdhRCp1aegoMqRaCZg', video: 'LuKwFajn37U' },
@@ -52,16 +57,27 @@ const readStation = () => {
 
 const YT = 'https://www.youtube-nocookie.com';
 
-/** YouTube's player; onFail (with YouTube's error number) when nothing of the channel can be shown here. */
-const Player: React.FC<{ station: Station; onFail: (code: number) => void }> = ({ station, onFail }) => {
+/** YouTube's player; onFail (with YouTube's error number) when nothing of the channel can be shown here.
+ *  recorded: not live, its newest videos will do; onRecorded tells that they are on. */
+const Player: React.FC<{ station: Station; recorded: boolean; onRecorded: () => void; onFail: (code: number) => void }> = ({ station, recorded, onRecorded, onFail }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const fail = useRef(onFail);
   fail.current = onFail;
   const [mute] = useState(() => (isMuted() ? 1 : 0));
-  // First the known stream, then whatever the channel has live.
-  const paths = [...(station.video ? [`${station.video}?`] : []), `live_stream?channel=${station.channel}&`];
+  const tell = useRef(onRecorded);
+  tell.current = onRecorded;
+  // First the known stream, then whatever the channel has live, then its
+  // uploads (a playlist every channel has: UC… becomes UU…).
+  const [paths] = useState(() => [
+    ...(station.video ? [`${station.video}?`] : []),
+    `live_stream?channel=${station.channel}&`,
+    ...(recorded ? [`videoseries?list=UU${station.channel.slice(2)}&`] : []),
+  ]);
   const [n, setN] = useState(0);
   const last = n >= paths.length - 1;
+  useEffect(() => {
+    if (recorded && last) tell.current();
+  }, [recorded, last]);
   useEffect(() => {
     let heard = false;
     let done = false;
@@ -85,9 +101,9 @@ const Player: React.FC<{ station: Station; onFail: (code: number) => void }> = (
       window.clearInterval(t);
       window.removeEventListener('message', onMessage);
     };
-  }, [station.id, last]);
+  }, [station.id, n, last]);
   const src = `${YT}/embed/${paths[n]}autoplay=1&mute=${mute}&playsinline=1&rel=0&fs=0&enablejsapi=1&hl=${getLang()}&origin=${encodeURIComponent(window.location.origin)}`;
-  return <iframe key={n} ref={frame} src={src} title={`${station.name} live`} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />;
+  return <iframe key={n} ref={frame} src={src} title={station.name} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />;
 };
 
 export const LiveNews: React.FC = () => {
@@ -95,11 +111,16 @@ export const LiveNews: React.FC = () => {
   const [on, setOn] = useState(false);
   const [picked, setPicked] = useState(readStation);
   const [failed, setFailed] = useState<{ id: string; name: string; code: number }[]>([]);
+  /** Not live, but their newest videos run. */
+  const [recorded, setRecorded] = useState<string[]>([]);
+  /** Tapped again: the player starts over. */
+  const [tries, setTries] = useState(0);
   const [big, setBig] = useState(false);
 
-  const usable = STATIONS.filter((s) => !failed.some((f) => f.id === s.id));
-  const station = usable.find((s) => s.id === picked) ?? usable[0];
-  const playing = on && allowed && !!station;
+  const hasFailed = (id: string) => failed.some((f) => f.id === id);
+  const chosen = STATIONS.find((s) => s.id === picked);
+  const station = chosen ?? STATIONS.find((s) => !hasFailed(s.id));
+  const playing = on && allowed && !!station && !hasFailed(station.id);
   const isBig = big && playing;
 
   // The music of the Stube makes room while the video plays, and comes back
@@ -126,8 +147,32 @@ export const LiveNews: React.FC = () => {
     playTap();
     if (!allowed) setConsent('youtube', true);
     setFailed([]);
+    setRecorded([]);
+    setTries((n) => n + 1);
     setOn(true);
   };
+  const pick = (id: string) => {
+    playTap();
+    try {
+      localStorage.setItem(STATION_KEY, id);
+    } catch {
+      /* only for this visit */
+    }
+    if (playing && id === station.id) return setPicked(id);
+    // Maybe it is live by now.
+    setFailed((f) => f.filter((x) => x.id !== id));
+    setRecorded((r) => r.filter((x) => x !== id));
+    setTries((n) => n + 1);
+    setPicked(id);
+    setOn(true);
+  };
+  /** One on in the list; from the big picture too, which covers it. */
+  const zap = () => pick(STATIONS[(STATIONS.findIndex((s) => s.id === station?.id) + 1) % STATIONS.length].id);
+  const status = (id: string) =>
+    hasFailed(id) ? tr('Shows nothing here right now', 'Zeigt hier gerade nichts')
+      : recorded.includes(id) ? tr('Newest videos', 'Neueste Videos')
+      : playing && station.id === id ? tr('On now', 'Läuft gerade')
+      : '';
   const stop = () => {
     playTap();
     setOn(false);
@@ -147,6 +192,7 @@ export const LiveNews: React.FC = () => {
         {playing && (
           <div className="rm-live-bar">
             <button type="button" onClick={stop}>{tr('Switch off', 'Ausschalten')}</button>
+            <button type="button" onClick={zap} aria-label={tr('Next channel', 'Nächster Sender')}>{tr('Next', 'Weiter')} ›</button>
             <button type="button" onClick={() => setBig(!big)} aria-pressed={big}>
               {big ? tr('Smaller', 'Kleiner') : tr('Full screen', 'Großes Bild')}
             </button>
@@ -154,14 +200,18 @@ export const LiveNews: React.FC = () => {
         )}
         <div className={`rm-live-screen${playing ? ' is-on' : ''}`}>
           {playing ? (
-            <Player key={station.id} station={station} onFail={(code) => setFailed((f) => [...f, { id: station.id, name: station.name, code }])} />
-          ) : on && !station ? (
-            <div className="rm-live-note">
-              <p>{tr('YouTube is not showing the live pictures here right now.', 'YouTube zeigt die Live-Bilder hier gerade nicht.')}</p>
-              <p className="rm-live-small">{failed.map((f) => `${f.name} ${f.code}`).join(' · ')}</p>
+            <Player key={`${station.id}-${tries}`} station={station} recorded={!!chosen} onRecorded={() => setRecorded((r) => (r.includes(station.id) ? r : [...r, station.id]))} onFail={(code) => setFailed((f) => [...f, { id: station.id, name: station.name, code }])} />
+          ) : on && allowed ? (
+            <div className="rm-live-note" role="status">
+              <p>
+                {chosen
+                  ? tr(`${chosen.name} can't be shown here right now. Pick another channel from the list.`, `${chosen.name} lässt sich hier gerade nicht zeigen. Such dir unten einen anderen Sender aus.`)
+                  : tr('YouTube is not showing the live pictures here right now.', 'YouTube zeigt die Live-Bilder hier gerade nicht.')}
+              </p>
+              <p className="rm-live-small">{failed.filter((f) => !chosen || f.id === chosen.id).map((f) => `${f.name} ${f.code}`).join(' · ')}</p>
               <button type="button" className="rm-live-start" onClick={start}>{tr('Try again', 'Nochmal versuchen')}</button>
-              <a href={`https://www.youtube.com/channel/${STATIONS[0].channel}/live`} target="_blank" rel="noopener noreferrer">
-                {tr(`Open ${STATIONS[0].name} on YouTube`, `${STATIONS[0].name} auf YouTube öffnen`)}
+              <a href={`https://www.youtube.com/channel/${(chosen ?? STATIONS[0]).channel}/live`} target="_blank" rel="noopener noreferrer">
+                {tr(`Open ${(chosen ?? STATIONS[0]).name} on YouTube`, `${(chosen ?? STATIONS[0]).name} auf YouTube öffnen`)}
               </a>
             </div>
           ) : (
@@ -185,32 +235,20 @@ export const LiveNews: React.FC = () => {
         </div>
       </div>
 
-      {playing && usable.length > 1 && (
-        <div className="rm-live-stations" role="group" data-glide aria-label={tr('Channel', 'Sender')}>
-          {usable.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              aria-pressed={s === station}
-              onClick={() => {
-                playTap();
-                try {
-                  localStorage.setItem(STATION_KEY, s.id);
-                } catch {
-                  /* only for this visit */
-                }
-                setPicked(s.id);
-              }}
-            >
-              {s.name}
-            </button>
-          ))}
+      {allowed && (
+        <div className="rm-live-list" role="group" aria-label={tr('Channel', 'Sender')}>
+          <p>{tr('Pick a channel', 'Sender wählen')}</p>
+          {STATIONS.map((s) => {
+            const here = on && s === station;
+            return (
+              <button key={s.id} type="button" aria-pressed={here} className={hasFailed(s.id) ? 'is-off' : undefined} onClick={() => pick(s.id)}>
+                <span className="rm-live-list-sign" aria-hidden="true">{here && playing ? '📺' : '▶'}</span>
+                <b>{s.name}</b>
+                <small>{status(s.id)}</small>
+              </button>
+            );
+          })}
         </div>
-      )}
-      {playing && failed.length > 0 && (
-        <p className="rm-live-missing" role="status">
-          {tr(`Not live here right now: ${failed.map((f) => f.name).join(', ')}.`, `Hier gerade nicht live: ${failed.map((f) => f.name).join(', ')}.`)}
-        </p>
       )}
     </section>
   );
