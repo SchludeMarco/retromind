@@ -1,5 +1,4 @@
 import { playTap } from './uiSounds';
-import { vibrate } from './haptics';
 import { isPowerMode } from './powerMode';
 
 // The Zeitreise answers every touch (Marco, 2026-10-14: "Es passiert
@@ -8,7 +7,7 @@ import { isPowerMode } from './powerMode';
 // card and link reacts the same way in all three designs without each
 // component wiring it up:
 //
-// - Tap: a soft "tock" (lib/uiSounds), a short buzz where phones can, and a
+// - Tap: a soft "tock" (lib/uiSounds), a short buzz where phones can (lib/tapFeel), and a
 //   ring of light spreading from the finger. On touch screens it waits for
 //   the finger to lift without moving, so scrolling over a card stays quiet.
 // - Reveal: cards and sections drift up into place as they scroll into view,
@@ -192,13 +191,8 @@ export function firework(x: number, y: number, scale = 1) {
   }
 }
 
-function feel() {
-  vibrate(6);
-}
-
-function respond(el: HTMLElement, x: number, y: number, touch: boolean) {
+function respond(el: HTMLElement, x: number, y: number) {
   if (!el.closest('[data-quiet]')) playTap(true);
-  if (touch) feel();
   ripple(x, y, el);
   // Buttons (not cards, links or switches) set off a firework.
   if (el.matches('button, [role="button"]') && !el.closest('[data-no-firework]')) {
@@ -226,7 +220,7 @@ function installTaps() {
       }
       if (e.pointerType === 'mouse') {
         // A mouse doesn't scroll by dragging: answer at once.
-        if (e.button === 0) respond(el, e.clientX, e.clientY, false);
+        if (e.button === 0) respond(el, e.clientX, e.clientY);
         down = null;
         return;
       }
@@ -239,7 +233,7 @@ function installTaps() {
     (e) => {
       if (!down || e.pointerType === 'mouse') return;
       const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
-      if (moved < MOVE_TOLERANCE && performance.now() - down.at < 900) respond(down.el, e.clientX, e.clientY, true);
+      if (moved < MOVE_TOLERANCE && performance.now() - down.at < 900) respond(down.el, e.clientX, e.clientY);
       down = null;
     },
     { capture: true, passive: true }

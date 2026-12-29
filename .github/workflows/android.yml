@@ -80,7 +80,7 @@ jobs:
         run: |
           src=android/app/src/main/java/app/vercel/retromind
           test -f "$src/MainActivity.java"
-          cp native/MainActivity.java native/SpotifyRemotePlugin.java "$src/"
+          cp native/MainActivity.java native/SpotifyRemotePlugin.java native/HapticsPlugin.java "$src/"
           mkdir -p android/app/libs
           cp native/libs/spotify-app-remote-release-0.8.0.aar android/app/libs/
           cat >> android/app/build.gradle <<'GRADLE'
