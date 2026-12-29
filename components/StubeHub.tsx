@@ -35,9 +35,9 @@ import { gas, useSpeedo, type GasId } from '../lib/speedo';
 import { loadThingFilms, playThingFilm, warmThingFilm } from '../lib/thingFilms';
 import { BURN_MS, endLanding, fireNos, landingFull, roomMounted, skipLights, startMission, startTopics, useLanding } from '../lib/landing';
 import { lazyLoad } from '../lib/lazyLoad';
-import { readTour, TOUR_IDS, type TourId } from '../lib/quickTour';
+import type { TourId } from '../lib/quickTour';
 import './stubeHub.css';
-import './quickTour.css';
+import { TourButton } from './TourButton';
 import { useRoomCall, type Caller } from './useRoomCall';
 import './landing.css';
 import './roomCall.css';
@@ -828,7 +828,6 @@ export const StubeHub: React.FC<{
   };
   // Every stop is in the wide rooms; the small ones borrow the 80s teen room.
   const tourRoom = room.wide ? ROOMS[roomId] : ROOMS.jugendzimmer80;
-  const tourAt = tour ? 0 : readTour();
   const [choosing, setChoosing] = useState(false);
   useBackStep('rmYear', choosing, () => setChoosing(false));
   const speedoOn = !!jump && !full && !landing.burning;
@@ -852,17 +851,7 @@ export const StubeHub: React.FC<{
   );
   return (
     <>
-    <button type="button" className="rm-tour-open" onClick={startTour} disabled={full} aria-haspopup="dialog">
-      <span aria-hidden="true">⏩</span>
-      <span>
-        <b>{tourAt > 0 && tourAt < TOUR_IDS.length ? tr('Carry on with the quick tour', 'Weiter im Schnelldurchlauf') : tr('No time? Take the quick tour!', 'Keine Zeit? Ab in den Schnelldurchlauf!')}</b>
-        <small>
-          {tourAt > 0 && tourAt < TOUR_IDS.length
-            ? tr(`Stop ${tourAt + 1} of ${TOUR_IDS.length}`, `Station ${tourAt + 1} von ${TOUR_IDS.length}`)
-            : tr('All of RetroMind in about a minute, just tap through', 'Ganz RetroMind in rund einer Minute, einfach durchtippen')}
-        </small>
-      </span>
-    </button>
+    <TourButton onClick={startTour} disabled={full} />
     {tour && (
       <React.Suspense fallback={null}>
         <QuickTour
@@ -1005,6 +994,7 @@ export const StubeHub: React.FC<{
             onSave={onSave}
             onVisit={visit}
             onMission={startMission}
+            onTour={() => { endLanding(); startTour(); }}
             onClose={endLanding}
           />
         )}

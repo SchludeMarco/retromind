@@ -7,6 +7,9 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Schnelldurchlauf gleich nach dem Start** (2026-12-29, PR #570):
+  Wer keine Zeit hat, findet den Schnelldurchlauf jetzt auch direkt über der
+  Frage „Was interessiert dich gerade am meisten?“, gleich nach der Ankunft.
 - **Keine Zeit? Der Schnelldurchlauf** (2026-12-29, PR #569):
   Ein neuer Knopf ganz oben auf der Startseite führt dich in rund einer Minute
   durch ganz RetroMind: Die Kamera fliegt durch die Stube von Gegenstand zu

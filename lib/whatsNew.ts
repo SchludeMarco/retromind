@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Schnelldurchlauf gleich nach dem Start': {
+    title: 'Quick tour right after the start',
+    text: 'If you are short on time, you now find the quick tour right above the question “What are you into right now?” too, as soon as you have arrived.',
+  },
   'Keine Zeit? Der Schnelldurchlauf': {
     title: 'No time? The quick tour',
     text: 'A new button at the top of the start page takes you through all of RetroMind in about a minute: the camera flies through the room from thing to thing, with one sentence each. Tap, swipe or “Next” goes on, “Try it” opens the thing right away. Afterwards the button carries on where you stopped, and at the end you jump straight to whatever you like.',
