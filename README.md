@@ -890,8 +890,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   dem Willkommensbildschirm ([`components/ControlHandle.tsx`](components/ControlHandle.tsx)).
   Ein Tipp schiebt von rechts ein Fenster mit allem herein: oben die sieben
   Halte der Zeitreise (der aktuelle markiert), die Musik, Ton an/aus, der
-  Begleiter, ein Knopf „Spielhalle“ direkt in die Gaming-Edition und
-  Feedback, „Fragen zur App“ (die KI-Hilfe, früher das runde „?“) und
+  Begleiter, ein Knopf „Spielhalle“ direkt in die Gaming-Edition,
+  „Fragen zur App“ (die KI-Hilfe, früher das runde „?“) und
   darunter alle Einstellungen samt „Wie RetroMind mit deinen Daten umgeht“.
   Seit 2026-12-25 sitzt er auch im Zuhause am Rand; das runde „M“ oben rechts
   und sein eigenes Menü sind weg. „Nach oben“
@@ -1036,9 +1036,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 - **Barrierefreiheit** – Schriftgrößen-Umschalter (A / A+ / A++), größere Grund-
   schrift, Fokus-Ringe, Tastatur-/Esc-Bedienung und Fokus-Falle in Dialogen,
   `prefers-reduced-motion`, ARIA-Labels.
-- **Feedback-Button** – ein roter Knopf „✉️ Feedback“ im Fenster hinter
-  dem Griff am rechten Rand, unter „Schnellzugriff“, und ein leuchtender Knopf
-  „💌 Feedback geben“ ganz unten in den Einstellungen. Darüber
+- **Feedback-Button** – ein leuchtender Knopf „💌 Feedback geben“ ganz unten in
+  den Einstellungen (Griff am rechten Rand). Darüber
   kann jede Nutzer:in Wünsche, Ideen, Lob oder Tadel zur App hinterlassen; die Nachricht kommt per E-Mail
   an die Betreiber:in an (optional: eigene E-Mail-Adresse für eine Antwort).
   Zusätzlich wird jedes Feedback (ohne E-Mail-Adresse) in

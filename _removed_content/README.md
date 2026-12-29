@@ -346,3 +346,6 @@ gebaut oder ausgeliefert.
 - `kneipe-klavier/`: das Jazz-Klavier aus der Musikbox im S’Kneiple samt Skript
   (freesound 622423, CC0; entfernt am 2026-12-28 nach wenigen Stunden, ersetzt
   durch die Soul-Ballade).
+- `ControlHandle-feedback-schnellzugriff.tsx.txt`: der rote Knopf „✉️ Feedback“
+  im Schnellzugriff (entfernt am 2026-12-29, weil „💌 Feedback geben“ ganz unten
+  in den Einstellungen reicht).

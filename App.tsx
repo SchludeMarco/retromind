@@ -1274,7 +1274,6 @@ const App: React.FC = () => {
               onOpenMusic={() => { playSFX('click'); setIsSettingsOpen(false); openMusicDock(); }}
               onOpenCompanion={verified && !showSplash && phase !== 'intro' ? () => { playSFX('click'); setIsSettingsOpen(false); setIsHelpOpen(false); setIsChatOpen((v) => !v); } : undefined}
               companionOpen={isChatOpen}
-              onFeedback={openFeedbackFromSettings}
               onOpenGuestChat={verified ? () => { playSFX('click'); setIsSettingsOpen(false); setIsHelpOpen(false); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
               onOpenLifeLine={verified && !showSplash ? () => { playSFX('click'); setIsSettingsOpen(false); setLifeLineOpen(true); } : undefined}
               onOpenInterview={verified && !showSplash ? () => openInterview('overview') : undefined}
