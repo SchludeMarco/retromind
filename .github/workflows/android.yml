@@ -65,6 +65,14 @@ jobs:
           grep -q 'android:scheme="app.vercel.retromind"' AndroidManifest.xml
           grep -q 'android:launchMode="singleTask"' AndroidManifest.xml
 
+      # Android's WebView ignores navigator.vibrate() (lib/haptics.ts) unless
+      # the app itself holds this permission. It is granted without a prompt.
+      - name: Permission to vibrate
+        working-directory: android-app/android/app/src/main
+        run: |
+          sed -i 's#^</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' AndroidManifest.xml
+          grep -q 'android.permission.VIBRATE' AndroidManifest.xml
+
       # Spotify in the background: RetroMind's own plugin (native/) with
       # Spotify's App Remote SDK, registered in our MainActivity.
       - name: Spotify App Remote plugin
@@ -134,6 +142,10 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/RetroMind.apk"
+          # The finished APK must really hold the permission to vibrate.
+          aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$aapt" dump permissions "$GITHUB_WORKSPACE/RetroMind.apk" | tee /tmp/permissions
+          grep -q 'android.permission.VIBRATE' /tmp/permissions
 
       - uses: actions/upload-artifact@v4
         with:
