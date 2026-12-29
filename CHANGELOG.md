@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Bilder zu den Fragen, zum Quiz und zur Damals-Umfrage** (2026-12-29, PR #NNN):
+- **Bilder zu den Fragen, zum Quiz und zur Damals-Umfrage** (2026-12-29, PR #568):
   Viele Antworten tragen jetzt ein kleines Bild: vom Walkman über den VW Käfer
   bis zum Bonanzarad. Beim Quiz erscheint das Bild erst mit der Lösung, damit
   es nichts verrät. Unter „Bilder: Wikimedia Commons“ stehen die Urheber.
