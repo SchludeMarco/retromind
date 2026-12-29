@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { portrait, type Portrait } from '../lib/heroes';
+import { useCover } from '../gaming/lib/covers';
+import { pooledPortrait, type Portrait } from '../lib/heroes';
 import { tr } from '../lib/i18n';
 import { NOTICE, OLD_BRANDS } from '../lib/oldBrands';
 import { viaProxy } from '../lib/privacy';
@@ -25,7 +26,8 @@ const Photo: React.FC<{ file: string; alt: string }> = ({ file, alt }) => {
   const [p, setP] = useState<Portrait | null>(null);
   useEffect(() => {
     let gone = false;
-    portrait(file).then((r) => !gone && setP(r)).catch(() => {});
+    setP(null);
+    pooledPortrait(file).then((r) => !gone && setP(r)).catch(() => {});
     return () => {
       gone = true;
     };
@@ -39,6 +41,13 @@ const Photo: React.FC<{ file: string; alt: string }> = ({ file, alt }) => {
       </figcaption>
     </figure>
   );
+};
+
+/** A game's box, as on the shelf of the youth games. */
+const Cover: React.FC<{ wiki: string }> = ({ wiki }) => {
+  const src = useCover(wiki);
+  const [gone, setGone] = useState(false);
+  return src && !gone ? <figure className="rm-notice-photo"><img src={src} alt="" loading="lazy" onError={() => setGone(true)} /></figure> : null;
 };
 
 export const NoticeList: React.FC<{ onClose: () => void }> = ({ onClose }) => {
@@ -93,6 +102,8 @@ export const NoticeList: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                 <div>
                   <p><b>{t.name}</b> <small>{t.year}</small></p>
                   {t.text && <p>{t.text}</p>}
+                  {t.photo && <Photo file={t.photo} alt={t.name} />}
+                  {t.cover && <Cover wiki={t.cover} />}
                 </div>
               </li>
             ))}

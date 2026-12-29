@@ -320,20 +320,22 @@ function formatDate(iso: string, precision: number): string {
 
 const FREE_LICENSE = /^(cc0|cc[ -]by(-sa)?\b|public domain|pd\b|pd-)/i;
 
-/** A Commons file, only when its license is free; with author and license. */
-export async function portrait(file: string, width = 480): Promise<Portrait | null> {
-  const q = new URLSearchParams({
-    action: 'query',
-    titles: `File:${file}`,
-    prop: 'imageinfo',
-    iiprop: 'url|extmetadata',
-    iiurlwidth: String(width),
-    format: 'json',
-    formatversion: '2',
-    origin: '*',
-  });
-  const data = await getJson(`https://commons.wikimedia.org/w/api.php?${q}`);
-  const info = data?.query?.pages?.[0]?.imageinfo?.[0];
+const commonsInfo = (titles: string, width: number) =>
+  getJson(
+    `https://commons.wikimedia.org/w/api.php?${new URLSearchParams({
+      action: 'query',
+      titles,
+      prop: 'imageinfo',
+      iiprop: 'url|extmetadata',
+      iiurlwidth: String(width),
+      redirects: '1',
+      format: 'json',
+      formatversion: '2',
+      origin: '*',
+    })}`
+  );
+
+function toPortrait(info: any, file: string): Portrait | null {
   const meta = info?.extmetadata ?? {};
   const license = stripTags(meta.LicenseShortName?.value ?? '');
   const src: string = info?.thumburl || info?.url || '';
@@ -346,6 +348,46 @@ export async function portrait(file: string, width = 480): Promise<Portrait | nu
     license,
     licenseUrl: meta.LicenseUrl?.value,
   };
+}
+
+/** A Commons file, only when its license is free; with author and license. */
+export async function portrait(file: string, width = 480): Promise<Portrait | null> {
+  const data = await commonsInfo(`File:${file}`, width);
+  return toPortrait(data?.query?.pages?.[0]?.imageinfo?.[0], file);
+}
+
+const pooled = new Map<string, Promise<Portrait | null>>();
+let pool: { file: string; done: (p: Portrait | null) => void }[] = [];
+
+/** Like portrait(), for long lists: everything asked for at the same moment goes out as one request. */
+export function pooledPortrait(file: string): Promise<Portrait | null> {
+  let q = pooled.get(file);
+  if (!q) {
+    q = new Promise((done) => {
+      if (!pool.length) window.setTimeout(flushPool, 40);
+      pool.push({ file, done });
+    });
+    pooled.set(file, q);
+  }
+  return q;
+}
+
+async function flushPool() {
+  const all = pool;
+  pool = [];
+  for (let i = 0; i < all.length; i += 40) {
+    const part = all.slice(i, i + 40);
+    const query = (await commonsInfo(part.map((x) => `File:${x.file}`).join('|'), 480))?.query;
+    const follow = new Map<string, string>([...(query?.normalized ?? []), ...(query?.redirects ?? [])].map((x: any) => [x.from, x.to]));
+    const byTitle = new Map<string, any>((query?.pages ?? []).map((p: any) => [p.title, p.imageinfo?.[0]]));
+    for (const { file, done } of part) {
+      let title = `File:${file}`;
+      for (let n = 0; n < 3 && follow.has(title); n++) title = follow.get(title)!;
+      // No answer at all (offline): may be asked again next time.
+      if (!query) pooled.delete(file);
+      done(toPortrait(byTitle.get(title), file));
+    }
+  }
 }
 
 /** Fact sheet, short description and a free portrait (Wikidata, CC0). */

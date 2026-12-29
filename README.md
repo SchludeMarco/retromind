@@ -177,9 +177,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   beim Öffnen der Tür leiser und wartet so lange (in der Android-App dämpft
   Android dafür die Spotify-App, `duck` in
   [`SpotifyRemotePlugin.java`](android-app/native/SpotifyRemotePlugin.java)); ein Tipp auf die Musikbox schaltet für diesen Besuch um, und draußen ist alles wie zuvor.
-  Außerdem hängt dort ein Aushang mit Marken (samt freien Fotos von
-  Wikimedia Commons), Games, Spielzeug, Naschen, Technik und Fernsehen von
-  damals zum Abhaken ([`lib/oldBrands.ts`](lib/oldBrands.ts)).
+  Außerdem hängt dort ein Aushang mit Marken, Konsolen, Games, Spielzeug,
+  Naschen, Technik und Fernsehen von damals zum Abhaken, mit freien Bildern von
+  Wikimedia Commons und den Hüllen der Games ([`lib/oldBrands.ts`](lib/oldBrands.ts)).
   Beim Antippen schwingt die Lampe wie ein echtes Pendel an der Decke aus
   (sie ist aus den Fotos ausgeschnitten, [`public/stube/lampe/`](public/stube/lampe/),
   die Fotos darunter sind ohne Lampe).
