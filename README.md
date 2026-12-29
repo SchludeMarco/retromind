@@ -153,7 +153,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Lichtstimmungen): Flipper, Tischkicker (gegen den Computer oder zu zweit an
   einem Handy), Dart (301) und im Hinterzimmer Billard (8-Ball gegen den Wirt
   oder zu zweit; der Finger führt den Queue hinter der Weißen, die Kraft zieht
-  man unten nach links; [`lib/billard.ts`](lib/billard.ts), Raum aus
+  man unten nach links, Plus und Minus stellen beides fein ein, gestoßen wird
+  erst per Knopf; [`lib/billard.ts`](lib/billard.ts), Raum aus
   [`scripts/stube-billard.py`](scripts/stube-billard.py)) zum Selberspielen
   ([`components/roomgames/`](components/roomgames/)), mit Bestenliste, dazu ein
   Tresen mit Kaffeemaschine und Zapfhahn. Er ist eine kleine Eckkneipe: eine

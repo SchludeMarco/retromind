@@ -53,8 +53,8 @@ export const ROOM_GAMES: Record<RoomGameId, RoomGame> = {
   billard: {
     id: 'billard', icon: '🎱', title: tr('Pool', 'Billard'), color: '#2fbf71', board: 'stubebillard',
     how: tr(
-      'Eight-ball: whoever pots first gets solids or stripes. Pot all of yours, then the black 8. Swing the cue behind the white ball with your finger: the shot goes the opposite way. Then pull the cue at the bottom to the left and let go. Pot one of yours and you go on. After a foul the other side may put the white ball anywhere.',
-      '8-Ball: Wer zuerst versenkt, bekommt die Vollen oder die Halben. Versenk alle deine Kugeln, dann die schwarze 8. Mit dem Finger drehst du den Queue hinter der Weißen, gestoßen wird in die Gegenrichtung. Dann ziehst du unten den Queue nach links und lässt los. Triffst du eine von deinen ins Loch, bist du weiter dran. Nach einem Foul darf der andere die Weiße hinlegen, wo er will.'
+      'Eight-ball: whoever pots first gets solids or stripes. Pot all of yours, then the black 8. Swing the cue behind the white ball with your finger: the shot goes the opposite way. At the bottom you pull the cue to the left for more power. Plus and minus set direction and power exactly. Nothing happens until you tap “Shoot!”. Pot one of yours and you go on. After a foul the other side may put the white ball anywhere.',
+      '8-Ball: Wer zuerst versenkt, bekommt die Vollen oder die Halben. Versenk alle deine Kugeln, dann die schwarze 8. Mit dem Finger drehst du den Queue hinter der Weißen, gestoßen wird in die Gegenrichtung. Unten ziehst du den Queue für mehr Kraft nach links. Mit Plus und Minus stellst du Richtung und Kraft genau ein. Gestoßen wird erst, wenn du auf „Stoß!“ tippst. Triffst du eine von deinen ins Loch, bist du weiter dran. Nach einem Foul darf der andere die Weiße hinlegen, wo er will.'
     ),
     show: (n) => (n === 1 ? tr('1 win in a row', '1 Sieg in Folge') : tr(`${n} wins in a row`, `${n} Siege in Folge`)),
   },

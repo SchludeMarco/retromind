@@ -1,14 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { canPlace, CORNER, H, housePlan, judge, kindOf, left, look, M, MAX_V, MID, moving, newGame, POCKETS, R, step, STEPS_PER_SECOND, targets, W, type Ball, type Game, type Shot, type Verdict } from '../../lib/billard';
-import { vibrate } from '../../lib/haptics';
+import { vibrate, vibrateTick } from '../../lib/haptics';
 import { tr } from '../../lib/i18n';
 import { cheer, noise, poolStreak, tone } from '../../lib/roomGames';
 import type { KickerMode } from './Kicker';
 import { clamp, Fx, spotOn, useStill, useTable } from './table';
 
 // Eight-ball from above, on the table of the pub's back room. A finger on the
-// table sets the cue behind the white ball, the cue below is pulled back and let go. How it rolls, the rules
-// and the other player: lib/billard.ts.
+// table sets the cue behind the white ball, the cue below sets the power, plus and
+// minus do the last bit. Only the button shoots, so nothing goes off by accident.
+// How it rolls, the rules and the other player: lib/billard.ts.
 
 const COLORS = ['#f7f1df', '#f2c021', '#2458d8', '#dc2a22', '#6b35a0', '#f0761d', '#17803f', '#8c1a24', '#15151a'];
 const colorOf = (n: number) => COLORS[n > 8 ? n - 8 : n];
@@ -98,6 +99,11 @@ const FOUL: Partial<Record<Verdict, string>> = {
 };
 const kindName = (k: 'full' | 'half') => (k === 'full' ? tr('solids', 'die Vollen') : tr('stripes', 'die Halben'));
 
+/** Power at the start of every turn. */
+const START_FORCE = 0.5;
+/** One tap on plus or minus turns the cue by about a fifth of a degree. */
+const FINE = 0.0035;
+
 type Phase = 'aim' | 'roll' | 'think' | 'over';
 
 export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?: string) => void }> = ({ mode, onDone }) => {
@@ -107,6 +113,16 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
   const turns = useRef(new Map<number, { m: Turn; x: number; y: number; cv: HTMLCanvasElement; fresh: boolean }>());
   const [, show] = useState(0);
   const redraw = () => show((n) => n + 1);
+  // How hard: set beforehand, only the button shoots.
+  const force = useRef(START_FORCE);
+  const setForce = (v: number) => {
+    if (s.current.phase !== 'aim') return;
+    const next = clamp(Math.round(v * 100) / 100, 0.01, 1);
+    if (next === force.current) return;
+    if (Math.floor(next * 10) !== Math.floor(force.current * 10)) vibrateTick();
+    force.current = next;
+    redraw();
+  };
   const done = useRef(onDone);
   done.current = onDone;
   const mine = () => g.current.turn === 0 || mode === 'two';
@@ -122,6 +138,7 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
     q.rest = 0;
     q.pull = 0;
     q.strike = 0.16;
+    force.current = START_FORCE;
     g.current.hand = false;
     noise(1500, 0.05, 0.2 + power * 0.4, 1.6);
     tone(310, 190, 0.05, 'triangle', 0.1 + power * 0.14);
@@ -383,7 +400,7 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
       c.stroke();
     }
     if (aiming || q.strike > 0) {
-      const back = q.strike > 0 ? -4 : 5 + q.pull * 66 + (q.phase === 'aim' && !q.pull ? Math.sin(performance.now() / 420) * 1.5 : 0);
+      const back = q.strike > 0 ? -4 : 5 + (q.phase === 'aim' ? force.current : q.pull) * 66;
       c.save();
       c.translate(white.x, white.y);
       c.rotate(q.angle + Math.PI);
@@ -426,6 +443,9 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
     const area = canvas.current!.parentElement!;
     let id: number | null = null;
     let off = 0;
+    // A mere touch changes nothing, only a finger that moves does.
+    let from = { x: 0, y: 0 };
+    let dragged = false;
     const at = (e: PointerEvent) => {
       const p = spotOn(e, canvas.current!, W, H);
       const c = g.current.balls[0];
@@ -436,6 +456,8 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
       if (id !== null || q.phase !== 'aim') return;
       e.preventDefault();
       id = e.pointerId;
+      from = { x: e.clientX, y: e.clientY };
+      dragged = false;
       const p = at(e);
       q.moveWhite = g.current.hand && p.d < 34;
       // Near the cue it is taken along, elsewhere the cue jumps there. The line in
@@ -443,11 +465,12 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
       off = q.angle - p.a;
       off = Math.atan2(Math.sin(off), Math.cos(off));
       if (Math.abs(off) > 0.35 && Math.abs(off) < Math.PI - 0.35) off = 0;
-      if (!q.moveWhite && p.d > R) q.angle = p.a + off;
     };
     const move = (e: PointerEvent) => {
       const q = s.current;
       if (e.pointerId !== id || q.phase !== 'aim') return;
+      if (!dragged && Math.hypot(e.clientX - from.x, e.clientY - from.y) < 8) return;
+      dragged = true;
       const p = at(e);
       if (q.moveWhite) {
         // A little above the finger, so one sees it.
@@ -463,7 +486,7 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
     const up = (e: PointerEvent) => {
       if (e.pointerId !== id) return;
       id = null;
-      if (s.current.moveWhite) greet();
+      if (s.current.moveWhite && dragged) greet();
       s.current.moveWhite = false;
     };
     const key = (e: KeyboardEvent) => {
@@ -491,6 +514,9 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
   const game = g.current;
   const q = s.current;
   const ready = q.phase === 'aim';
+  const turn = (n: number) => {
+    if (s.current.phase === 'aim') s.current.angle += n * FINE;
+  };
   const names = mode === 'two' ? [tr('Player 1', 'Spieler 1'), tr('Player 2', 'Spieler 2')] : [tr('You', 'Du'), tr('Landlord', 'Wirt')];
   const side = (i: 0 | 1) => {
     const kind = game.kinds[i];
@@ -513,67 +539,112 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
       <div className="rm-rg-table">
         <canvas ref={canvas} role="img" aria-label={tr('Pool table', 'Billardtisch')} />
         {ready && game.hand && <span className="rm-rg-tip">{tr('Drag the white ball where you like', 'Leg die Weiße hin, wo du willst')}</span>}
-        {ready && !game.broken && <span className="rm-rg-tip is-top">{tr('Turn the cue, then pull below!', 'Queue drehen, dann unten ziehen!')}</span>}
+        {ready && !game.broken && <span className="rm-rg-tip is-top">{tr('Turn the cue, set the power, shoot!', 'Queue drehen, Kraft wählen, stoßen!')}</span>}
       </div>
-      <CuePull
-        ready={ready}
-        label={ready ? (mode === 'two' ? tr(`${names[game.turn]}: pull and let go`, `${names[game.turn]}: ziehen und loslassen`) : tr('Pull and let go', 'Ziehen und loslassen')) : q.phase === 'think' ? tr('The landlord is aiming …', 'Der Wirt zielt …') : '…'}
-        onPull={(p) => (s.current.pull = p)}
-        onShoot={(p) => s.current.phase === 'aim' && shoot(s.current.angle, p)}
-      />
+      <div className={`rm-rg-fine${ready ? '' : ' is-off'}`}>
+        <Nudge sign="−" label={tr('Aim a little to the left', 'Ein wenig nach links zielen')} ready={ready} onStep={(n) => turn(-n)} />
+        <span>{tr('Direction', 'Richtung')}</span>
+        <Nudge sign="+" label={tr('Aim a little to the right', 'Ein wenig nach rechts zielen')} ready={ready} onStep={turn} />
+      </div>
+      <div className={`rm-rg-fine${ready ? '' : ' is-off'}`}>
+        <Nudge sign="−" label={tr('Less power', 'Weniger Kraft')} ready={ready} onStep={(n) => setForce(force.current - n / 100)} />
+        <CuePull ready={ready} value={force.current} onChange={setForce} />
+        <Nudge sign="+" label={tr('More power', 'Mehr Kraft')} ready={ready} onStep={(n) => setForce(force.current + n / 100)} />
+      </div>
+      <button type="button" className="rm-rg-shoot is-pool" disabled={!ready} onClick={() => s.current.phase === 'aim' && shoot(s.current.angle, 0.05 + 0.95 * force.current ** 1.35)}>
+        {ready ? (mode === 'two' ? tr(`${names[game.turn]}: shoot!`, `${names[game.turn]}: Stoß!`) : tr('Shoot!', 'Stoß!')) : q.phase === 'think' ? tr('The landlord is aiming …', 'Der Wirt zielt …') : '…'}
+      </button>
     </>
   );
 };
 
-/** The cue: pulled to the left, the further the harder; back to the right it stays still. */
-const CuePull: React.FC<{ ready: boolean; label: string; onPull: (p: number) => void; onShoot: (p: number) => void }> = ({ ready, label, onPull, onShoot }) => {
-  const [p, setP] = useState(0);
-  const from = useRef<{ id: number; x: number; w: number } | null>(null);
-  const now = useRef(0);
-  const set = (v: number) => {
-    if (Math.floor(v * 10) !== Math.floor(now.current * 10)) vibrate(4);
-    now.current = v;
-    setP(v);
-    onPull(v);
+/** Plus or minus: a tap is one small step, held down it keeps going, faster and faster. */
+const Nudge: React.FC<{ sign: string; label: string; ready: boolean; onStep: (n: number) => void }> = ({ sign, label, ready, onStep }) => {
+  const step = useRef(onStep);
+  step.current = onStep;
+  const timer = useRef(0);
+  const stop = () => {
+    window.clearTimeout(timer.current);
+    timer.current = 0;
   };
-  const free = () => {
-    if (!from.current) return;
-    from.current = null;
-    const v = now.current;
-    set(0);
-    if (v > 0.04) onShoot(0.05 + 0.95 * v ** 1.35);
-  };
+  useEffect(() => stop, []);
+  useEffect(() => {
+    if (!ready) stop();
+  }, [ready]);
+  return (
+    <button
+      type="button"
+      className="rm-rg-nudge"
+      aria-label={label}
+      disabled={!ready}
+      data-still
+      onPointerDown={(e) => {
+        if (e.button || timer.current) return;
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        step.current(1);
+        let n = 0;
+        const again = () => {
+          n++;
+          step.current(n > 45 ? 4 : n > 20 ? 2 : 1);
+          timer.current = window.setTimeout(again, 45);
+        };
+        timer.current = window.setTimeout(again, 380);
+      }}
+      onPointerUp={stop}
+      onPointerCancel={stop}
+      onLostPointerCapture={stop}
+      onContextMenu={(e) => e.preventDefault()}
+      // From the keyboard or a screen reader there is no pointer.
+      onClick={(e) => e.detail === 0 && step.current(1)}
+    >
+      {sign}
+    </button>
+  );
+};
+
+/** The cue: pulled to the left for more, to the right for less. Letting go keeps the power, a mere touch changes nothing. */
+const CuePull: React.FC<{ ready: boolean; value: number; onChange: (p: number) => void }> = ({ ready, value, onChange }) => {
+  const from = useRef<{ id: number; x: number; w: number; v: number; on: boolean } | null>(null);
+  const end = () => (from.current = null);
   return (
     <div
-      className={`rm-rg-cue${ready ? '' : ' is-off'}`}
+      className="rm-rg-cue"
       role="slider"
       tabIndex={ready ? 0 : -1}
       aria-label={tr('Cue: strength', 'Queue: Stärke')}
-      aria-valuemin={0}
+      aria-valuemin={1}
       aria-valuemax={100}
-      aria-valuenow={Math.round(p * 100)}
+      aria-valuenow={Math.round(value * 100)}
       onPointerDown={(e) => {
         if (!ready || from.current) return;
         e.preventDefault();
         e.currentTarget.setPointerCapture?.(e.pointerId);
-        from.current = { id: e.pointerId, x: e.clientX, w: e.currentTarget.clientWidth * 0.62 };
+        from.current = { id: e.pointerId, x: e.clientX, w: e.currentTarget.clientWidth, v: value, on: false };
       }}
       onPointerMove={(e) => {
         const f = from.current;
-        // From anywhere on it: whoever starts far left pulls to the right.
-        if (f?.id === e.pointerId) set(clamp(Math.abs(e.clientX - f.x) / f.w, 0, 1));
+        if (f?.id !== e.pointerId) return;
+        if (!f.on && Math.abs(e.clientX - f.x) < 8) return;
+        if (!f.on) {
+          // From here on, so it doesn't jump.
+          f.on = true;
+          f.x = e.clientX;
+        }
+        onChange(f.v + (f.x - e.clientX) / f.w);
       }}
-      onPointerUp={free}
-      onPointerCancel={() => { from.current = null; set(0); }}
+      onPointerUp={end}
+      onPointerCancel={end}
+      onLostPointerCapture={end}
       onKeyDown={(e) => {
-        if (!ready) return;
-        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); set(clamp(now.current + (e.key === 'ArrowUp' ? 0.1 : -0.1), 0, 1)); }
-        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); const v = now.current || 0.5; set(0); onShoot(0.05 + 0.95 * v ** 1.35); }
+        const d = e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowDown' || e.key === 'ArrowRight' ? -1 : 0;
+        if (!ready || !d) return;
+        e.preventDefault();
+        onChange(value + (d * (e.shiftKey ? 10 : 1)) / 100);
       }}
     >
-      <i className="rm-rg-cue-fill" style={{ transform: `scaleX(${p})` }} />
-      <i className="rm-rg-cue-stick" style={{ transform: `translateX(${p * -34}%)` }} />
-      <span>{p > 0 ? `${Math.round(p * 100)} %` : label}</span>
+      <i className="rm-rg-cue-fill" style={{ transform: `scaleX(${value})` }} />
+      <i className="rm-rg-cue-stick" style={{ transform: `translateX(${value * -34}%)` }} />
+      <span>{tr('Power', 'Kraft')} {Math.round(value * 100)} %</span>
     </div>
   );
 };

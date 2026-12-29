@@ -55,7 +55,14 @@
 .rm-rg-friends form button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #ffd23f; color: #1d1236; font-weight: 800; }
 .rm-rg-friends form button:disabled { opacity: 0.45; }
 @media (prefers-reduced-motion: reduce) { .rm-rg, .rm-rg-tip { animation: none; } }
-/* Pool: who plays what, and the cue to pull. */
+/* Pool: who plays what, the cue to pull, plus and minus for the last bit. */
+.rm-rg-fine { flex: none; display: flex; align-items: center; gap: 8px; width: min(100%, 460px); }
+.rm-rg-fine > span { flex: 1; text-align: center; font-size: 17px; font-weight: 800; }
+.rm-rg-fine.is-off { opacity: 0.5; }
+.rm-rg-nudge { flex: none; width: 72px; height: 48px; border: 2px solid #ffd23f; border-radius: 20px; background: rgb(255 210 63 / 0.16); color: #ffd23f; font: 900 32px/1 'Epilogue', system-ui, sans-serif; touch-action: none; -webkit-touch-callout: none; }
+.rm-rg-nudge:active { background: #ffd23f; color: #1d1236; }
+.rm-rg-shoot.is-pool { width: min(100%, 460px); min-height: 54px; margin-top: 4px; background: linear-gradient(180deg, #ffe07a, #ffb52e); color: #1d1236; box-shadow: 0 0 20px rgb(255 190 60 / 0.45); }
+.rm-rg-shoot.is-pool:disabled { opacity: 0.55; box-shadow: none; font-size: 17px; }
 .rm-rg-hud.is-pool { gap: 8px; max-width: 460px; }
 .rm-rg-pool { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 6px 12px; border-radius: 14px; background: rgb(255 255 255 / 0.08); opacity: 0.6; }
 .rm-rg-pool.is-on { opacity: 1; box-shadow: inset 0 0 0 2px #ffd23f; }
@@ -63,9 +70,8 @@
 .rm-rg-pool i { width: 15px; height: 15px; border-radius: 50%; box-shadow: inset -2px -2px 3px rgb(0 0 0 / 0.4); }
 .rm-rg-pool i.is-black { width: 18px; height: 18px; background: #0b0b0e; box-shadow: 0 0 0 1.5px #ffd23f; color: #fff; font: 900 11px/18px 'Epilogue', system-ui, sans-serif; text-align: center; }
 .rm-rg-tip.is-top { bottom: auto; top: 47%; }
-.rm-rg-cue { position: relative; flex: none; width: min(100%, 460px); height: 62px; border-radius: 31px; overflow: hidden; background: #1c0f08; box-shadow: inset 0 0 0 2px rgb(255 210 63 / 0.55); touch-action: none; cursor: grab; display: grid; place-items: center; outline: none; }
+.rm-rg-cue { position: relative; flex: 1; min-width: 0; height: 48px; border-radius: 24px; overflow: hidden; background: #1c0f08; box-shadow: inset 0 0 0 2px rgb(255 210 63 / 0.55); touch-action: none; cursor: grab; display: grid; place-items: center; outline: none; }
 .rm-rg-cue:focus-visible { box-shadow: inset 0 0 0 3px #fff; }
-.rm-rg-cue.is-off { opacity: 0.5; cursor: default; }
 .rm-rg-cue-fill { position: absolute; inset: 0; transform-origin: 100% 50%; background: linear-gradient(270deg, #2fbf71, #ffd23f 55%, #ff4a3a); opacity: 0.75; }
 .rm-rg-cue-stick { position: absolute; left: -30%; right: 5%; bottom: 9px; height: 9px; border-radius: 5px; background: linear-gradient(270deg, #3b7fd1 1.5%, #f4ecd8 1.5% 6%, #e2b877 6% 60%, #4a1410 60%); box-shadow: 0 2px 4px rgb(0 0 0 / 0.6); }
 .rm-rg-cue span { position: relative; margin-bottom: 14px; font-size: 17px; font-weight: 800; text-shadow: 0 1px 4px #000, 0 0 8px #000; }
