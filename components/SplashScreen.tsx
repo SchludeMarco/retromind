@@ -1,4 +1,4 @@
-import { isEcoAuto, setEffectLevel, useEffectLevel, watchSpeed } from '../lib/powerMode';
+import { isEcoAuto, leaveEco, setEffectLevel, useEffectLevel, watchSpeed } from '../lib/powerMode';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MantelClock } from './MantelClock';
@@ -709,7 +709,7 @@ export const SplashScreen: React.FC<{
               role="switch"
               aria-checked={eco}
               className={`rm-go-eco ${eco ? 'is-on' : ''}`}
-              onClick={() => setEffectLevel(eco ? 'normal' : 'eco')}
+              onClick={() => (eco ? leaveEco() : setEffectLevel('eco'))}
               data-quiet
             >
               <span aria-hidden="true">🍃</span>

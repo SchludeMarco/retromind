@@ -49,6 +49,7 @@ const DEVICE_ONLY = new Set([
   'retromind.page',
   // Each device its own (lib/powerMode.ts).
   'retromind.powerMode',
+  'retromind.ceilingTv',
   'retromind.engine',
   'retromind.stubeParty',
   'retromind-gaming.page',

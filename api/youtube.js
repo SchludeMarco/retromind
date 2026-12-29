@@ -2,7 +2,7 @@
 // returns up to 12 videos, the best rated (most liked, else most viewed)
 // first. With YOUTUBE_API_KEY (YouTube Data API v3) the official API is
 // used; without it the public search page is read as a fallback. Answers
-// are cached by Vercel's CDN for a day, which keeps the API quota low.
+// with videos are cached by Vercel's CDN for a day, which keeps the API quota low.
 
 const MAX = 12;
 
@@ -124,7 +124,9 @@ export default async function handler(req, res) {
       }
     }
     if (!videos.length) videos = await viaPage(q);
-    res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
+    // Nothing found is mostly YouTube turning the server away for a moment: kept
+    // for a day, it left the TVs of the app dark that long.
+    res.setHeader("Cache-Control", videos.length ? "public, s-maxage=86400, stale-while-revalidate=604800" : "no-store");
     res.status(200).json({ videos: rank(videos).slice(0, MAX), source: key ? "api" : "page" });
   } catch (e) {
     console.error("youtube error:", e?.message || e);
