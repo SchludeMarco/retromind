@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Echte Bilder für alles auf dem Aushang** (2026-12-29, PR #NNN):
+- **Echte Bilder für alles auf dem Aushang** (2026-12-29, PR #567):
   Im Hobbyraum zeigt der Aushang jetzt fast überall echte Bilder: bei allen
   Marken (auch Quelle, Neckermann, Raider, ICQ, Grundig und Telefunken), bei
   Spielzeug, Naschen, Technik und Fernsehen, dazu die Hüllen der Games. Neu
