@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Keine Zeit? Der Schnelldurchlauf** (2026-12-29, PR #569):
+  Ein neuer Knopf ganz oben auf der Startseite führt dich in rund einer Minute
+  durch ganz RetroMind: Die Kamera fliegt durch die Stube von Gegenstand zu
+  Gegenstand, mit je einem Satz dazu. Weiter geht es mit Tippen, Wischen oder
+  „Weiter“, „Ausprobieren“ öffnet den Bereich sofort. Danach macht der Knopf
+  dort weiter, wo du warst, und am Ende springst du direkt dahin, worauf du
+  Lust hast.
 - **Echte Bilder für alles auf dem Aushang** (2026-12-29, PR #567):
   Im Hobbyraum zeigt der Aushang jetzt fast überall echte Bilder: bei allen
   Marken (auch Quelle, Neckermann, Raider, ICQ, Grundig und Telefunken), bei
