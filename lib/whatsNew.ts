@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Kräftiger Stoß bei der Ankunft': {
+    title: 'A strong jolt on arrival',
+    text: 'As soon as you arrive in a time and the year locks in, the phone gives you a long, strong jolt with an aftershock, both at the start and on every journey to another year.',
+  },
   'Du spürst jetzt wirklich alles, was du tust': {
     title: 'Now you really feel everything you do',
     text: 'In the Android app only the rumble at the start could be felt, because Android swallows short vibrations when touch feedback is off on the phone. Now the short ones get through too: with every tap, while swiping and scrolling, and with every letter you type. You don’t need a new RetroMind.apk.',

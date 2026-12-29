@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Kräftiger Stoß bei der Ankunft** (2026-12-29, PR #561):
+  Sobald du in einer Zeit ankommst und die Jahreszahl einrastet, gibt dir das
+  Handy einen langen, kräftigen Stoß mit einem Nachbeben. Das gilt beim Start
+  und bei jeder Reise in ein anderes Jahr.
 - **Du spürst jetzt wirklich alles, was du tust** (2026-12-29, PR #560):
   In der Android-App war nur das Brummen am Anfang zu spüren, weil Android
   kurze Vibrationen verschluckt, wenn das Touch-Feedback im Handy aus ist.

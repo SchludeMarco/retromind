@@ -743,7 +743,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Spotify-Login unten). Sonst spielt der eingebettete Player Ausschnitte,
   außer man ist im selben Browser bei Spotify angemeldet.
   Nach der Zeitreise-Animation kommt aus dem weißen Licht direkt die
-  **Ankunfts-Show** ([`components/ArrivalShow.tsx`](components/ArrivalShow.tsx)),
+  **Ankunfts-Show** ([`components/ArrivalShow.tsx`](components/ArrivalShow.tsx);
+  rastet das Jahr ein, gibt das Handy einen kräftigen Stoß),
   danach fliegt man durch die Jahreszahl ins dunkle Zimmer, das den ganzen
   Bildschirm füllt: **die Landung** ([`lib/landing.ts`](lib/landing.ts)). Im
   Takt springen fünf Lichter an, und sofort kommt die

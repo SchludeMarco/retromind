@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { isMuted } from '../lib/mute';
+import { vibrateArrival } from '../lib/haptics';
 import { getConsent } from '../lib/privacy';
 import { isGerman, tr } from '../lib/i18n';
 import { DECADES_DB } from '../constants';
@@ -331,6 +332,7 @@ export const ArrivalShow: React.FC<{
     holdRef.current = hitBuffer.current && !musicPlayingRef.current ? HIT_HOLD_MS : holdMs;
     setPhase('locked');
     boom(!hitBuffer.current);
+    vibrateArrival();
     onLockRef.current();
     startHit();
     // The beat carries on into the room, unless music plays already.
