@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **S’Kneiple: Marken von früher, die man sofort erkennt** (2026-12-29, PR #PRNR):
+- **S’Kneiple: Marken von früher, die man sofort erkennt** (2026-12-29, PR #574):
   Hinter dem Tresen hängen jetzt VW Käfer, Game Boy, Walkman, Atari 2600,
   Polaroid, C64, Coca-Cola und das Michelin-Männchen, größer, farbiger und mit
   dem Namen darüber. Vier hängen immer da, beim nächsten Besuch die anderen
