@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Billard: Steuerung umgedreht** (2026-12-29, PR #564):
+  Beim Zielen führst du jetzt den Queue selbst: Dein Finger liegt hinter der
+  Weißen, gestoßen wird in die Gegenrichtung. Und die Kraft ziehst du unten
+  nach links statt nach rechts.
 - **Viel stärkeres Feedback, und der Bildschirm wackelt mit** (2026-12-29, PR #563):
   Jede Vibration ist jetzt deutlich länger und kräftiger, ein Tipp etwa
   doppelt so lang wie bisher. Dazu wackelt im selben Moment der Bildschirm:
