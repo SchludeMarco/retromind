@@ -7,7 +7,7 @@ import type { KickerMode } from './Kicker';
 import { clamp, Fx, spotOn, useStill, useTable } from './table';
 
 // Eight-ball from above, on the table of the pub's back room. A finger on the
-// table aims, the cue below is pulled back and let go. How it rolls, the rules
+// table sets the cue behind the white ball, the cue below is pulled back and let go. How it rolls, the rules
 // and the other player: lib/billard.ts.
 
 const COLORS = ['#f7f1df', '#f2c021', '#2458d8', '#dc2a22', '#6b35a0', '#f0761d', '#17803f', '#8c1a24', '#15151a'];
@@ -421,7 +421,7 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
     draw(ctx, scale);
   }, fx);
 
-  // Aiming: the line follows the finger wherever it is put down; from afar it is finer.
+  // Aiming: the finger holds the butt of the cue, the shot goes the other way; from afar it is finer.
   useEffect(() => {
     const area = canvas.current!.parentElement!;
     let id: number | null = null;
@@ -429,7 +429,7 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
     const at = (e: PointerEvent) => {
       const p = spotOn(e, canvas.current!, W, H);
       const c = g.current.balls[0];
-      return { ...p, d: Math.hypot(p.x - c.x, p.y - c.y), a: Math.atan2(p.y - c.y, p.x - c.x) };
+      return { ...p, d: Math.hypot(p.x - c.x, p.y - c.y), a: Math.atan2(c.y - p.y, c.x - p.x) };
     };
     const down = (e: PointerEvent) => {
       const q = s.current;
@@ -438,10 +438,11 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
       id = e.pointerId;
       const p = at(e);
       q.moveWhite = g.current.hand && p.d < 34;
-      // Near the line it is taken along, elsewhere it jumps there.
+      // Near the cue it is taken along, elsewhere the cue jumps there. The line in
+      // front can be turned too: a white ball on the cushion leaves no room behind it.
       off = q.angle - p.a;
       off = Math.atan2(Math.sin(off), Math.cos(off));
-      if (Math.abs(off) > 0.35) off = 0;
+      if (Math.abs(off) > 0.35 && Math.abs(off) < Math.PI - 0.35) off = 0;
       if (!q.moveWhite && p.d > R) q.angle = p.a + off;
     };
     const move = (e: PointerEvent) => {
@@ -512,7 +513,7 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
       <div className="rm-rg-table">
         <canvas ref={canvas} role="img" aria-label={tr('Pool table', 'Billardtisch')} />
         {ready && game.hand && <span className="rm-rg-tip">{tr('Drag the white ball where you like', 'Leg die Weiße hin, wo du willst')}</span>}
-        {ready && !game.broken && <span className="rm-rg-tip is-top">{tr('Aim, then pull the cue below!', 'Zielen, dann unten den Queue ziehen!')}</span>}
+        {ready && !game.broken && <span className="rm-rg-tip is-top">{tr('Turn the cue, then pull below!', 'Queue drehen, dann unten ziehen!')}</span>}
       </div>
       <CuePull
         ready={ready}
@@ -524,7 +525,7 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
   );
 };
 
-/** The cue: pulled to the right, the further the harder; back to the left it stays still. */
+/** The cue: pulled to the left, the further the harder; back to the right it stays still. */
 const CuePull: React.FC<{ ready: boolean; label: string; onPull: (p: number) => void; onShoot: (p: number) => void }> = ({ ready, label, onPull, onShoot }) => {
   const [p, setP] = useState(0);
   const from = useRef<{ id: number; x: number; w: number } | null>(null);
@@ -559,7 +560,7 @@ const CuePull: React.FC<{ ready: boolean; label: string; onPull: (p: number) => 
       }}
       onPointerMove={(e) => {
         const f = from.current;
-        // From anywhere on it: whoever starts far right pulls to the left.
+        // From anywhere on it: whoever starts far left pulls to the right.
         if (f?.id === e.pointerId) set(clamp(Math.abs(e.clientX - f.x) / f.w, 0, 1));
       }}
       onPointerUp={free}
@@ -571,7 +572,7 @@ const CuePull: React.FC<{ ready: boolean; label: string; onPull: (p: number) => 
       }}
     >
       <i className="rm-rg-cue-fill" style={{ transform: `scaleX(${p})` }} />
-      <i className="rm-rg-cue-stick" style={{ transform: `translateX(${p * 34}%)` }} />
+      <i className="rm-rg-cue-stick" style={{ transform: `translateX(${p * -34}%)` }} />
       <span>{p > 0 ? `${Math.round(p * 100)} %` : label}</span>
     </div>
   );

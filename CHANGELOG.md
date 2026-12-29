@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Billard: Steuerung umgedreht** (2026-12-29, PR #564):
+  Beim Zielen führst du jetzt den Queue selbst: Dein Finger liegt hinter der
+  Weißen, gestoßen wird in die Gegenrichtung. Und die Kraft ziehst du unten
+  nach links statt nach rechts.
 - **Kräftiger Stoß beim Ruf „RetroMind“** (2026-12-29, PR #562):
   Ruft der Sänger im Intro „RetroMind“, gibt dir das Handy im selben Moment
   einen kräftigen Stoß mit Nachbeben, genau wie bei der Ankunft in einer Zeit.
