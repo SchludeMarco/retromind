@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Stammgäste ohne alte Bilder und ohne Naht** (2026-12-29, PR #PRNR):
+- **Stammgäste ohne alte Bilder und ohne Naht** (2026-12-29, PR #557):
   Handys zeigten im S’Kneiple noch die alten, gespeicherten Bilder der
   Stammgäste, die vor den Hockern hingen. Jetzt werden sicher die neuen
   geladen. Auch die feine Linie quer durch die Figuren ist weg.
