@@ -40,6 +40,12 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 
 ### Zeitreise
 
+- **Schnelldurchlauf** ([`components/QuickTour.tsx`](components/QuickTour.tsx),
+  [`lib/quickTour.ts`](lib/quickTour.ts)) – für alle mit wenig Zeit: Der Knopf
+  über der Stube startet einen Flug durch das Foto des Zimmers, elf Stationen
+  mit je einem Satz, zum schnellen Durchtippen oder Wischen. „Ausprobieren“
+  öffnet den Bereich, danach geht es an der nächsten Station weiter; am Ende
+  stehen alle Bereiche zum Antippen.
 - **Antwortet auf jede Berührung** – jeder Knopf, jede Karte und jeder Link
   gibt sofort ein leises Holz-„Tock“, ein kurzes Summen auf dem Handy, einen
   Lichtring vom Finger aus und ein kleines Nachfedern; jeder Knopf zündet dazu
