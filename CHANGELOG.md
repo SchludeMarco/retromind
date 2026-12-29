@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Du spürst jetzt wirklich alles, was du tust** (2026-12-29, PR #NNN):
+- **Du spürst jetzt wirklich alles, was du tust** (2026-12-29, PR #560):
   In der Android-App war nur das Brummen am Anfang zu spüren, weil Android
   kurze Vibrationen verschluckt, wenn das Touch-Feedback im Handy aus ist.
   Jetzt kommen auch die kurzen durch: bei jedem Tipp, beim Wischen und
