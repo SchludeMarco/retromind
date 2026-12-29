@@ -48,6 +48,7 @@ import { setEngineScene } from './lib/stubeEngine';
 import { destinationOf, isTravelDate, moveToDecade, musicDecadeOf, sweetSixteenOf, yearOf } from './lib/travelDate';
 import { announceWelcomeBack, announceYear } from './lib/robotVoice';
 import { playRewind } from './lib/clockSounds';
+import { vibrateArrival } from './lib/haptics';
 import { JourneyBar } from './components/JourneyBar';
 import { IMPRINT_URL, PRIVACY_URL, setConsent } from './lib/privacy';
 import { lazyLoad } from './lib/lazyLoad';
@@ -709,6 +710,7 @@ const App: React.FC = () => {
     // Decided together with the journey, so the year's video already knows
     // it has to wait for the show.
     if (birthYear && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !launchedShowRef.current) setArrivalShow(true);
+    else if (birthYear && !launchedShowRef.current) vibrateArrival();
     launchedShowRef.current = false;
     setTravel((n) => n + 1);
   }, [showSplash, verified]);
@@ -758,6 +760,7 @@ const App: React.FC = () => {
         return;
       }
       playRewind();
+      vibrateArrival();
       setTravel((n) => n + 1);
     }, 1200);
     return () => window.clearTimeout(t);
@@ -791,6 +794,7 @@ const App: React.FC = () => {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setWarping((n) => n + 1);
     else {
       playRewind();
+      vibrateArrival();
       setTravel((n) => n + 1);
     }
     return true;
