@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Musikvideos in der Stube laufen wieder von allein** (2026-12-29, PR #PRNR):
+  Wer am Start den Sparmodus an- und wieder ausschaltet, bekommt jetzt seine
+  vollen Effekte zurück. Bisher blieben sie aus, und mit ihnen der Fernseher
+  unter der Decke. „Auch im Zimmer laufen lassen“ merkt sich das Handy, auch
+  mit Datensparmodus. Und findet YouTube kurz nichts, sucht der Fernseher bald
+  neu, statt womöglich einen Tag lang dunkel zu bleiben.
 - **Bilder zu den Fragen, zum Quiz und zur Damals-Umfrage** (2026-12-29, PR #568):
   Viele Antworten tragen jetzt ein kleines Bild: vom Walkman über den VW Käfer
   bis zum Bonanzarad. Beim Quiz erscheint das Bild erst mit der Lösung, damit

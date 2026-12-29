@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Musikvideos in der Stube laufen wieder von allein': {
+    title: 'Music videos in the room run by themselves again',
+    text: 'If you switch eco mode on and off again on the start screen, you now get your full effects back. Until now they stayed off, and the TV under the ceiling with them. Your phone remembers “Run in the room too”, even with data saver on. And if YouTube finds nothing for a moment, the TV soon looks again instead of possibly staying dark for a day.',
+  },
   'Bilder zu den Fragen, zum Quiz und zur Damals-Umfrage': {
     title: 'Pictures for the questions, the quiz and the back-then poll',
     text: 'Many answers now carry a little picture: from the Walkman and the VW Beetle to the chopper bike. In the quiz the picture only shows with the solution, so it gives nothing away. “Pictures: Wikimedia Commons” names the authors.',

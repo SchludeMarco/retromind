@@ -21,8 +21,9 @@ import './lean.css';
 export type EffectLevel = 'eco' | 'normal' | 'power';
 
 const KEY = 'retromind.powerMode';
-/** '0' is from before there were three steps: "power off", not a pick of normal. */
-const STORED: Record<string, EffectLevel> = { '1': 'power', '0': 'normal', normal: 'normal', eco: 'eco', 'eco-auto': 'eco' };
+/** 'eco-power': eco, switched on from full effects, which come back afterwards.
+ *  '0' is from before there were three steps: "power off", not a pick of normal. */
+const STORED: Record<string, EffectLevel> = { '1': 'power', '0': 'normal', normal: 'normal', eco: 'eco', 'eco-auto': 'eco', 'eco-power': 'eco' };
 const listeners = new Set<() => void>();
 
 function readRaw(): string | null {
@@ -71,7 +72,15 @@ export const isEco = (): boolean => level === 'eco';
 export const isEcoAuto = (): boolean => raw === 'eco-auto';
 
 export function setEffectLevel(next: EffectLevel) {
+  if (next === 'eco' && (level === 'power' || raw === 'eco-power')) return store('eco-power');
   store(next === 'power' ? '1' : next);
+}
+
+/** Eco off again: back to the step from before. It always went to normal, and
+ *  the music videos under the ceiling, which need full effects, stayed off for
+ *  good (Marco, 2026-12-29). */
+export function leaveEco() {
+  setEffectLevel(raw === 'eco-power' ? 'power' : 'normal');
 }
 
 /** Someone measured that this phone can't keep up. */

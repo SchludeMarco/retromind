@@ -42,10 +42,20 @@ const hangs = (wide: boolean, flat: boolean): Rect => {
   return [mid - w / 2, 0, w, w * TVS[flat ? 'flat' : 'tube'].tall];
 };
 
-/** Less data and less movement are asked for: it waits for a tap. */
+/** Someone tapped "run in the room" on this device: from then on it starts by itself. */
+const WANTED_KEY = 'retromind.ceilingTv';
+const wanted = () => {
+  try {
+    return localStorage.getItem(WANTED_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
+/** Less data and less movement are asked for: it waits for a tap, the first time. */
 const holdsBack = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-  !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+  !wanted() && (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+  !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData);
 
 /** One stands in the room: it is in sight and nothing lies over it. */
 function useInRoom(roomRef: React.RefObject<HTMLElement | null>): boolean {
@@ -201,6 +211,11 @@ export const CeilingTv: React.FC<{
   const runInRoom = () => {
     playTvOn();
     setEffectLevel('power');
+    try {
+      localStorage.setItem(WANTED_KEY, '1');
+    } catch {
+      /* not kept, still runs this time */
+    }
     setStarted(true);
   };
 
