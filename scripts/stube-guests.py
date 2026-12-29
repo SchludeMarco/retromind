@@ -286,7 +286,9 @@ def sheet(who, talk):
             im.paste(f.resize((w, hh), Image.LANCZOS), (k % 4 * w, k // 4 * hh))
         im.save(OUT / f'{who}-{name}.webp', quality=82, method=6, alpha_quality=90)
         if low:
-            low.resize((w, round((END - CUT) * KEEP)), Image.LANCZOS).save(OUT / f'{who}-unten.webp', quality=82, method=6, alpha_quality=90)
+            # Three rows more at the top, under the body: no hairline between the two.
+            low = np.pad(np.array(low.resize((w, round((END - CUT) * KEEP)), Image.LANCZOS)), ((3, 0), (0, 0), (0, 0)), 'edge')
+            Image.fromarray(low).save(OUT / f'{who}-unten.webp', quality=82, method=6, alpha_quality=90)
     print(who, name, 'middle', cx, flush=True)
 
 

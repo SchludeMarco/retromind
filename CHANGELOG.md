@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Stammgäste ohne alte Bilder und ohne Naht** (2026-12-29, PR #PRNR):
+  Handys zeigten im S’Kneiple noch die alten, gespeicherten Bilder der
+  Stammgäste, die vor den Hockern hingen. Jetzt werden sicher die neuen
+  geladen. Auch die feine Linie quer durch die Figuren ist weg.
 - **Die Stammgäste sitzen jetzt richtig** (2026-12-28, PR #556):
   Im S’Kneiple schwebten sie vor den Hockern. Jetzt sitzen sie auf dem Leder,
   die Knie am Tresen und die Füße auf dem Ring. Der Rauch hängt dafür weiter
