@@ -5,9 +5,11 @@ import { vibrate } from '../lib/haptics';
 import { celebrate } from '../lib/microFx';
 import { gas } from '../lib/speedo';
 import { hasGameYouth, playCoin } from '../lib/gameYouth';
+import { answerPic } from '../lib/answerPics';
 import { catalogFor, guessYear, questionText, type LifeQuestion } from '../lib/lifeQuestions';
 import { playChime, playPop } from '../lib/uiSounds';
 import { TOPICS, personalMemory, personalQuestion, quizFor, setTopic, skipPersonal, topicById, useTopic, type Place, type QuizQuestion, type Topic, type TopicId } from '../lib/topics';
+import { AnswerThumb, CommonsPhoto, PicCredits } from './CommonsPic';
 import { CoverPick, LittleQuestion, OwnAnswer, SkipButton, useRound } from './GameRound';
 import { TourButton } from './TourButton';
 import './blitzMission.css';
@@ -197,7 +199,7 @@ const Personal: React.FC<{ q: LifeQuestion; birthYear: number | null; onDone: (p
       <h2>{questionText(q)}</h2>
       <div className="rm-topic-chips" role="group">
         {options.map((o) => (
-          <button key={o} type="button" data-quiet aria-pressed={picks.includes(o)} onClick={() => toggle(o)}>{o}</button>
+          <button key={o} type="button" data-quiet className={answerPic(o) ? 'rm-has-pic' : undefined} aria-pressed={picks.includes(o)} onClick={() => toggle(o)}><AnswerThumb label={o} />{o}</button>
         ))}
       </div>
       <OwnAnswer
@@ -222,6 +224,7 @@ const Personal: React.FC<{ q: LifeQuestion; birthYear: number | null; onDone: (p
           {tr('Into my memory book', 'Ins Erinnerungsbuch')}
         </button>
       )}
+      <PicCredits labels={options} />
     </div>
   );
 };
@@ -260,6 +263,7 @@ const Quiz: React.FC<{ q: QuizQuestion; last: boolean; onDone: (hit: boolean | n
       <div role="status">
         {tapped !== null && <p className="rm-topic-fact"><b>{hit ? tr('Right!', 'Richtig!') : tr('Not quite.', 'Knapp daneben.')}</b> {q.fact}</p>}
       </div>
+      {tapped !== null && q.photo && <CommonsPhoto file={q.photo} />}
       {tapped === null ? <SkipButton onSkip={() => onDone(null)} /> : (
         <button type="button" className="rm-topic-go" onClick={() => onDone(hit)}>{last ? tr('To the finish', 'Ab ins Ziel') : tr('Next question', 'Nächste Frage')} ›</button>
       )}

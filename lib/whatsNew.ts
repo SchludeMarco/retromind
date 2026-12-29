@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Bilder zu den Fragen, zum Quiz und zur Damals-Umfrage': {
+    title: 'Pictures for the questions, the quiz and the back-then poll',
+    text: 'Many answers now carry a little picture: from the Walkman and the VW Beetle to the chopper bike. In the quiz the picture only shows with the solution, so it gives nothing away. “Pictures: Wikimedia Commons” names the authors.',
+  },
   'Schnelldurchlauf gleich nach dem Start': {
     title: 'Quick tour right after the start',
     text: 'If you are short on time, you now find the quick tour right above the question “What are you into right now?” too, as soon as you have arrived.',

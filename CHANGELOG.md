@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Bilder zu den Fragen, zum Quiz und zur Damals-Umfrage** (2026-12-29, PR #568):
+  Viele Antworten tragen jetzt ein kleines Bild: vom Walkman über den VW Käfer
+  bis zum Bonanzarad. Beim Quiz erscheint das Bild erst mit der Lösung, damit
+  es nichts verrät. Unter „Bilder: Wikimedia Commons“ stehen die Urheber.
 - **Schnelldurchlauf gleich nach dem Start** (2026-12-29, PR #570):
   Wer keine Zeit hat, findet den Schnelldurchlauf jetzt auch direkt über der
   Frage „Was interessiert dich gerade am meisten?“, gleich nach der Ankunft.

@@ -47,7 +47,7 @@ const t = (name: string, year: string, en?: string, de?: string): OldThing => ({
 // Marco, 2026-12-29: "Allgemein sollte das für alle Marken, Konsolen und
 // whatever, für alles einfach gelten". Each file picked by hand: looked up by
 // name alone, "Center Shock" brings a singer's album. Without an entry there
-// is no fitting free picture (yet).
+// is no fitting free picture (yet). Things and lettering, no photos of people.
 const PHOTOS: Record<string, string> = {
   Tetris: 'Game Boy with Tetris cartridge.jpg',
   Barbie: 'Barbie Doll Display at Barbie Expo Les Cours Mont-Royal.jpg',
@@ -82,13 +82,12 @@ const PHOTOS: Record<string, string> = {
   Modem: 'Analogue modem - acoustic coupler.jpg',
   'Nokia 3210': 'Nokia 3210 3.jpg',
   iPod: 'IPod family.png',
-  'Dalli Dalli': 'Hans Rosenthal und Monika Sundermann Dalli-Dalli.jpg',
   disco: 'Disco sendung logo.svg',
   'Wetten, dass..?': 'Wetten dass Logo.jpg',
   'Knight Rider': 'KITT at Universal Studios, with Knight Rider sign in the background.jpg',
-  'The A-Team': "Aankomst ' The A-Team' op Circuit Zandvoort, tv-serie 1984 - 15.jpg",
+  'The A-Team': 'A-Team-Logo.svg',
   ALF: 'Alf.svg',
-  MacGyver: 'Richard-dean-anderson-c1985.jpg',
+  MacGyver: 'MacGyver-knife.png',
   Baywatch: 'Baywatch-logo.svg',
 };
 /** Where the article is not simply called like the game. */

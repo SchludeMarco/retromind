@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { tr } from '../lib/i18n';
 import { dayKey } from '../lib/dailyQuestion';
 import { useInitials, INITIALS_LENGTH } from '../lib/initials';
+import { AnswerThumb, PicCredits } from './CommonsPic';
 import { playChime } from '../lib/uiSounds';
 import { everPicked, myPick, pollNumber, pollOfDay, say, setPick, usePollPicks } from '../lib/thenPoll';
 
@@ -72,9 +73,9 @@ export const ThenPoll: React.FC = () => {
           return (
             <button key={i} type="button" className={`rm-poll-option${mine ? ' is-mine' : ''}`} onClick={() => choose(i)} aria-pressed={mine}>
               {pick !== undefined && <span className="rm-poll-bar" style={{ width: `${share}%` }} aria-hidden="true" />}
-              <span className="rm-poll-label">
-                {mine && '✔ '}
-                {say(o)}
+              <span className="rm-poll-label rm-has-pic">
+                <AnswerThumb label={say(o)} />
+                <span>{mine && '✔ '}{say(o)}</span>
               </span>
               {pick !== undefined && (
                 <span className="rm-poll-stat">
@@ -88,6 +89,7 @@ export const ThenPoll: React.FC = () => {
           );
         })}
       </div>
+      <PicCredits labels={p.options.map(say)} />
       {pick !== undefined && (
         <p className="rm-poll-note">
           {total > 1

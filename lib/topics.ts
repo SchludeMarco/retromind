@@ -109,6 +109,8 @@ export interface QuizQuestion {
   right: number;
   /** One line to tell afterwards. */
   fact: string;
+  /** A free picture on Wikimedia Commons, shown with the solution. */
+  photo?: string;
 }
 
 // Per device: what was asked lately comes back last.
@@ -140,9 +142,9 @@ export function quizFor(topic: TopicId, n: number, year: number): QuizQuestion[]
   } catch {
     /* then something may come back sooner */
   }
-  const list = picked.map(({ row: [q, answers, fact] }): QuizQuestion => {
+  const list = picked.map(({ row: [q, answers, fact, photo] }): QuizQuestion => {
     const options = shuffle(answers.map((a, i) => ({ text: say(a), right: i === 0 })));
-    return { text: say(q), options: options.map((o) => o.text), right: options.findIndex((o) => o.right), fact: say(fact) };
+    return { text: say(q), options: options.map((o) => o.text), right: options.findIndex((o) => o.right), fact: say(fact), photo };
   });
   return live ? [...list, fromMission(live)] : list;
 }

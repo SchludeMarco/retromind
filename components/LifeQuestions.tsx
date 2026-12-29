@@ -9,6 +9,8 @@ import { isMuted } from '../lib/mute';
 import { duckMusic } from '../lib/musicDuck';
 import { playChime } from '../lib/uiSounds';
 import { tapFeel } from '../lib/roomSounds';
+import { answerPic } from '../lib/answerPics';
+import { AnswerThumb, PicCredits } from './CommonsPic';
 import { Modal } from './Modal';
 import {
   CHAPTERS, Chapter, LifeQuestion, catalogFor, chapterName, chapterOf, chapterQuestions, chapterYears,
@@ -174,9 +176,10 @@ export const QuestionCard: React.FC<{
             key={c}
             type="button"
             aria-pressed={isOn(c)}
-            className={`rm-lq-chip ${isOn(c) ? 'is-on' : ''}`}
+            className={`rm-lq-chip ${answerPic(c) ? 'rm-has-pic' : ''} ${isOn(c) ? 'is-on' : ''}`}
             onClick={() => toggle(c)}
           >
+            <AnswerThumb label={c} />
             {multi && isOn(c) && <span aria-hidden="true">✓ </span>}
             {c}
           </button>
@@ -187,6 +190,7 @@ export const QuestionCard: React.FC<{
           </button>
         )}
       </div>
+      <PicCredits labels={chips} />
       <div className="rm-lq-own">
         <label htmlFor={`${qId}-own`} className="sr-only">{tr('Your own answer', 'Eigene Antwort')}</label>
         <input
