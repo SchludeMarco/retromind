@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Du spürst jetzt wirklich alles, was du tust** (2026-12-29, PR #560):
+  In der Android-App war nur das Brummen am Anfang zu spüren, weil Android
+  kurze Vibrationen verschluckt, wenn das Touch-Feedback im Handy aus ist.
+  Jetzt kommen auch die kurzen durch: bei jedem Tipp, beim Wischen und
+  Scrollen und bei jedem Buchstaben. Eine neue RetroMind.apk brauchst du nicht.
 - **RetroMind vibriert überall und kräftiger** (2026-12-29, PR #559):
   Jeder Tipp ist jetzt deutlich in der Hand zu spüren, in der Zeitreise, in
   der Spielhalle und in Back to the Future, und auch Schieberegler ticken

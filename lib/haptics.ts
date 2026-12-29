@@ -104,6 +104,18 @@ export function vibrateFor(pattern: unknown) {
   play(p as number[]);
 }
 
+// Android files every vibration of up to a second under "touch feedback" and
+// drops it when that is off in the phone's settings. Only the long ones at the
+// start came through (Marco, 2026-12-29: "eben nur ganz am Anfang"). A silent
+// tail makes short ones count as long; the next buzz simply replaces it.
+const TOUCH_FEEDBACK_MS = 1000;
+function outlastTouchFeedback(p: number[]): number[] {
+  const rest = TOUCH_FEEDBACK_MS + 100 - p.reduce((a, b) => a + b, 0);
+  if (rest <= 0) return p;
+  // On, off, on, …: an even length already ends with a pause.
+  return p.length % 2 ? [...p, rest] : [...p.slice(0, -1), p[p.length - 1] + rest];
+}
+
 function play(p: number[]) {
   if (off || typeof navigator === 'undefined') return;
   busyUntil = Date.now() + p.reduce((a, b) => a + b, 0);
@@ -113,7 +125,7 @@ function play(p: number[]) {
     return;
   }
   if (hasNative()) {
-    void Native.vibrate({ pattern: p }).catch(() => undefined);
+    void Native.vibrate({ pattern: outlastTouchFeedback(p) }).catch(() => undefined);
     return;
   }
   try {
