@@ -10,6 +10,7 @@ import { playTap } from '../lib/uiSounds';
 import { FramedPaper, PaperButton } from './Newspaper';
 import { NoticeList } from './NoticeList';
 import { OldPosters } from './OldPosters';
+import { PoolBoard, PoolBoardSheet, usePoolTable } from './PoolBoard';
 import { PubGuests } from './PubGuests';
 import { GamePlay } from './RoomGames';
 import './hobbyRoom.css';
@@ -33,8 +34,10 @@ const BACK_W = 1000;
 export const HOBBY_W = PUB_W + BACK_W;
 export const HOBBY_H = 1536;
 
-type HobbyId = RoomGameId | 'coffee' | 'brands' | 'notice' | 'beer' | 'music';
+type HobbyId = RoomGameId | 'board' | 'coffee' | 'brands' | 'notice' | 'beer' | 'music';
 type Rect = [number, number, number, number];
+/** The slate behind the pool table, in the pixels of the back room (scripts/stube-billard.py). */
+const BOARD_AT: Rect = [353, 487, 294, 263];
 /** From left to right; what is listed later lies in front. */
 export const HOBBY_THINGS: { id: HobbyId; label: string; icon: string; color: string; at: Rect }[] = [
   { id: 'flipper', label: ROOM_GAMES.flipper.title, icon: ROOM_GAMES.flipper.icon, color: ROOM_GAMES.flipper.color, at: [95, 510, 480, 760] },
@@ -45,6 +48,7 @@ export const HOBBY_THINGS: { id: HobbyId; label: string; icon: string; color: st
   { id: 'coffee', label: tr('Coffee', 'Kaffee'), icon: '☕', color: '#ffd9a0', at: [1186, 582, 280, 212] },
   { id: 'beer', label: tr('Beer tap', 'Zapfhahn'), icon: '🍺', color: '#f0a52a', at: [1474, 600, 230, 196] },
   { id: 'music', label: tr('Music box', 'Musikbox'), icon: '🎶', color: '#ff8a1f', at: [1792, 562, 242, 584] },
+  { id: 'board', label: tr('Best players', 'Bestenliste'), icon: '🏆', color: '#ffd23f', at: [PUB_W + BOARD_AT[0], ...BOARD_AT.slice(1)] as Rect },
   { id: 'billard', label: ROOM_GAMES.billard.title, icon: ROOM_GAMES.billard.icon, color: ROOM_GAMES.billard.color, at: [PUB_W + 97, 851, 806, 460] },
 ];
 const place = (full: number, from = 0) => ([x, y, w, h]: Rect): React.CSSProperties => ({ left: `${((x - from) / full) * 100}%`, top: `${(y / HOBBY_H) * 100}%`, width: `${(w / full) * 100}%`, height: `${(h / HOBBY_H) * 100}%` });
@@ -110,6 +114,8 @@ export const HobbyRoom: React.FC<{
   const bright = (0.84 * weight('day') + 0.78 * weight('morning') + 0.74 * weight('evening') + 0.6 * weight('night')).toFixed(2);
   const [playing, setPlaying] = useState<RoomGameId | null>(null);
   const [brands, setBrands] = useState(false);
+  const [board, setBoard] = useState(false);
+  const table = usePoolTable(inside && !playing);
   const [cup, setCup] = useState<{ n: number; ready: boolean; beer?: boolean } | null>(null);
   const cups = useRef(Math.floor(Math.random() * SAYINGS.length));
   const timers = useRef<number[]>([]);
@@ -122,8 +128,9 @@ export const HobbyRoom: React.FC<{
     was.current = inside;
   }, [inside]);
   useEffect(() => () => setInPub(false), []);
-  useBackStep('rmHobby', !!playing || brands, () => {
+  useBackStep('rmHobby', !!playing || brands || board, () => {
     setPlaying(null);
+    setBoard(false);
     setBrands(false);
   });
   // Its pictures come once the landing is over: the phone has enough to do before.
@@ -159,6 +166,7 @@ export const HobbyRoom: React.FC<{
     else if (id === 'beer') pour();
     else if (id === 'music') togglePubMusic();
     else if (id === 'brands' || id === 'notice') setBrands(true);
+    else if (id === 'board') setBoard(true);
     else setPlaying(id);
   };
 
@@ -191,7 +199,7 @@ export const HobbyRoom: React.FC<{
         </div>
       )}
       <PaperButton id="pong" className="rm-stube-thing is-picture" style={{ ...pct(PICTURE), ['--rm-area' as string]: '#ffd36b' }} />
-      {HOBBY_THINGS.filter((t) => t.id !== 'billard').map((t) => (
+      {HOBBY_THINGS.filter((t) => t.at[0] < PUB_W).map((t) => (
         <button
           key={t.id}
           type="button"
@@ -208,7 +216,7 @@ export const HobbyRoom: React.FC<{
       {cup?.ready && <p className="rm-hobby-say" role="status" style={{ left: `${((cup.beer ? 1588 : 1326) / PUB_W) * 100}%`, top: `${((cup.beer ? 584 : 560) / HOBBY_H) * 100}%` }}>{cup.beer ? '🍺' : '☕'} {(cup.beer ? TOASTS : SAYINGS)[cup.n % SAYINGS.length]}</p>}
       </div>
       <div className="rm-hobby-back" style={{ left: `${(PUB_W / HOBBY_W) * 100}%`, width: `${(BACK_W / HOBBY_W) * 100}%` }}>
-        {load && shots.map(({ s, style }) => <img key={s} src={`/stube/billard/${s}.webp`} alt="" aria-hidden="true" decoding="async" className="rm-stube-photo" style={style} />)}
+        {load && shots.map(({ s, style }) => <img key={s} src={`/stube/billard/${s}.webp?v=2`} alt="" aria-hidden="true" decoding="async" className="rm-stube-photo" style={style} />)}
         {load && (
           <div className="rm-pub-air" aria-hidden="true">
             <i className="rm-pub-cone" />
@@ -216,13 +224,15 @@ export const HobbyRoom: React.FC<{
             <span className="rm-pub-thread" style={{ ...back([PUB_W + 706, 440, 66, 272]), ['--rm-i' as string]: 2 }}><img src="/stube/hobby/faden.webp" alt="" /></span>
           </div>
         )}
-        {HOBBY_THINGS.filter((t) => t.id === 'billard').map((t) => (
-          <button key={t.id} type="button" className="rm-stube-thing is-hobby-billard" style={{ ...back(t.at), ['--rm-area' as string]: t.color }} onClick={() => tap(t.id)} aria-label={tr('Play pool', 'Billard spielen')}>
+        {load && <PoolBoard table={table} style={{ ...back([PUB_W + BOARD_AT[0], ...BOARD_AT.slice(1)] as Rect), filter: `brightness(${(0.4 + Number(bright) * 0.75).toFixed(2)})` }} />}
+        {HOBBY_THINGS.filter((t) => t.at[0] >= PUB_W).map((t) => (
+          <button key={t.id} type="button" className={`rm-stube-thing is-hobby-${t.id}`} style={{ ...back(t.at), ['--rm-area' as string]: t.color }} onClick={() => tap(t.id)} aria-label={t.id === 'board' ? tr('Best pool players: open the table', 'Bestenliste Billard: genauer ansehen') : tr('Play pool', 'Billard spielen')}>
             <span className="rm-stube-label">{t.icon} {t.label}</span>
           </button>
         ))}
       </div>
       {playing && createPortal(<GamePlay key={playing} id={playing} onClose={() => { playTap(); setPlaying(null); }} />, document.body)}
+      {board && createPortal(<PoolBoardSheet table={table} onClose={() => setBoard(false)} onPlay={() => { setBoard(false); setPlaying('billard'); }} />, document.body)}
       {brands && createPortal(<NoticeList onClose={() => setBrands(false)} />, document.body)}
     </div>
   );

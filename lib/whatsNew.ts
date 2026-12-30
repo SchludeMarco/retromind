@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'S’Kneiple: Bestenliste hinter dem Billardtisch': {
+    title: 'S’Kneiple: the best players behind the pool table',
+    text: 'A slate on the wall behind the pool table now shows the real top five and their wins in a row against the landlord. Tap it to see everyone, with games played, wins, win rate and when they last played (counted from today). There you can also write up your nickname, up to 16 characters. It then shows on the pinball, table football and darts tables, too. The painted tally is gone.',
+  },
   'Billard: Freie Sicht auf den Tisch': {
     title: 'Pool: a clear view of the table',
     text: 'Hints such as “Drag the white ball where you like” or “White is down!” now have a line of their own above the table. They used to lie right on the cloth and cover balls and the aiming line.',

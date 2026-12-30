@@ -107,23 +107,14 @@ def room():
     for i in range(5):
         if i != 3:
             cue((-1.14 + i * 0.11, -0.075, 1.16), (-1.14 + i * 0.11, -0.065, 2.2 - 0.02 * i))
-    # A slate with the score of the evening.
-    im = Image.new('RGB', (560, 640), '#1d2422')
-    im = h.tint(im, '#59625e', 0.35 * h.blotches(560, 640, 120, 4))
-    d = ImageDraw.Draw(im)
-    f = h.font('baloo-2', 700, 70)
-    d.text((150, 70), 'Gast', font=f, fill='#e9e6da', anchor='mm')
-    d.text((420, 70), 'Wirt', font=f, fill='#e9e6da', anchor='mm')
-    d.line([(30, 122), (530, 122)], fill='#e9e6da', width=5)
-    d.line([(285, 30), (285, 600)], fill='#e9e6da', width=5)
-    for x0, rows in ((60, (5, 5, 2)), (325, (5, 3))):
-        for r, n in enumerate(rows):
-            for k in range(min(4, n)):
-                d.line([(x0 + k * 40, 160 + r * 145), (x0 + 6 + k * 40, 260 + r * 145)], fill='#e9e6da', width=8)
-            if n == 5:
-                d.line([(x0 - 16, 246 + r * 145), (x0 + 150, 172 + r * 145)], fill='#e9e6da', width=8)
-    h.box(0.86, -0.025, 1.78, 0.6, 0.04, 0.68, dark, 0.01)
-    h.sheet([(0.59, -0.048, 1.47), (1.13, -0.048, 1.47), (1.13, -0.048, 2.09), (0.59, -0.048, 2.09)], h.mat(image=im, rough=0.9))
+    # The slate with the best players, in the light behind the table; what is written on
+    # it is real and comes from the app (components/PoolBoard.tsx).
+    im = h.tint(Image.new('RGB', (1100, 1000), '#1d2422'), '#59625e', 0.35 * h.blotches(1100, 1000, 190, 4))
+    h.box(0, -0.025, 1.565, 1.02, 0.04, 0.92, dark, 0.012)
+    h.sheet([(-0.47, -0.048, 1.145), (0.47, -0.048, 1.145), (0.47, -0.048, 1.985), (-0.47, -0.048, 1.985)], h.mat(image=im, rough=0.9))
+    h.box(0, -0.075, 1.1, 0.96, 0.06, 0.02, dark, 0.004)
+    for x, c in ((-0.2, '#f2efe4'), (-0.1, '#e8c65a')):
+        h.rod((x, -0.085, 1.117), (x + 0.07, -0.08, 1.117), 0.007, h.mat(c, 0.95))
     h.place(None, 0, 0)
     # A small shelf with a beer and an ashtray for those who wait.
     h.box(0.86, -0.12, 1.2, 0.6, 0.22, 0.035, dark, 0.006)
@@ -173,7 +164,7 @@ table()
 lamp()
 h.light('AREA', (-1.4, -4.6, 2.3), (0.2, -0.8, 0.9), 2.4, 150, (1, 0.96, 0.9), h.DAY)
 h.light('AREA', (-1.9, -2.4, 2.2), (0, -1, 1), 0.8, 16, (1, 0.6, 0.28), h.LAMPS)
-print(h.BOXES, flush=True)
+print(h.BOXES, [h.seen(h.Vector(p)) for p in ((-0.47, -0.048, 1.985), (0.47, -0.048, 1.145))], flush=True)
 day, lamps = h.render('day'), h.render('lamps')
 warm = lambda *c: np.array(c, np.float32)
 hh, ww = lamps.shape[:2]
