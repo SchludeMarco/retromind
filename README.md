@@ -169,7 +169,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   erst per Knopf; [`lib/billard.ts`](lib/billard.ts), Raum aus
   [`scripts/stube-billard.py`](scripts/stube-billard.py)) zum Selberspielen
   ([`components/roomgames/`](components/roomgames/)), mit Bestenliste (die vom Billard
-  hängt als Schiefertafel hinter dem Tisch, antippen zeigt Spiele, Siege und
+  hängt als krakelig mit Kreide beschriebene Tafel hinter dem Tisch, antippen zeigt Spiele, Siege und
   Quote und schreibt den eigenen Nickname an;
   [`components/PoolBoard.tsx`](components/PoolBoard.tsx)), dazu ein
   Tresen mit Kaffeemaschine und Zapfhahn. Er ist eine kleine Eckkneipe: eine
