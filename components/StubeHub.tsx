@@ -53,12 +53,18 @@ const QuickTour = lazyLoad(() => import('./QuickTour').then((m) => m.QuickTour))
 // every thing in it is an area, and a tap zooms into it and shows what it holds (the calendar: the present with today's games and live news, the TV: videos
 // of the time, the computer: the arcade, the radio: music, the photo album: your memories and the journey,
 // the window: Back to the Future, the phone: your friends). The light
-// follows the real sun, hour by hour (lib/daylight.ts).
+// stays dark; tapping the lamp changes it, also to the real sun, hour by hour
+// (lib/daylight.ts).
 
-/** The light picked by tapping the lamp; 'auto' follows the real sun. */
-type LightPick = 'auto' | RoomShot;
-const LIGHT_CYCLE: LightPick[] = ['auto', 'morning', 'day', 'evening', 'night'];
+/** The light picked by tapping the lamp. 'dark', the night with only neon and
+ * screens glowing, is what the room starts with and keeps (Marco, 2026-12-30:
+ * "Es sollte aber bei dunkel bleiben"); 'auto' follows the real sun. */
+type LightPick = 'dark' | 'auto' | RoomShot;
+const LIGHT_CYCLE: LightPick[] = ['dark', 'auto', 'morning', 'day', 'evening', 'night'];
+/** How much of the photos the dark covers: about as dark as the landing's film ends. */
+const DIM = 0.25;
 const LIGHT_NAME: Record<LightPick, string> = {
+  dark: tr('Dark', 'Dunkel'),
   auto: tr('Auto', 'Auto'),
   morning: tr('Morning', 'Morgen'),
   day: tr('Day', 'Tag'),
@@ -637,10 +643,12 @@ export const StubeHub: React.FC<{
 
   // Tapping the lamp picks the time of day by hand (Marco, 2026-12-21:
   // "Die Tageszeit soll gewechselt werden können indem man auf die Lampe
-  // klickt"): morning, day, evening, night, then back to the real sun.
-  const [pick, setPick] = useState<LightPick>('auto');
-  const shots = pick === 'auto' ? roomShots(light) : { from: pick, to: pick, t: 0 };
-  const phase = pick === 'auto' ? light.phase : LIGHT_PHASE[pick];
+  // klickt"): the real sun, morning, day, evening, night, then dark again.
+  const [pick, setPick] = useState<LightPick>('dark');
+  const dim = pick === 'dark';
+  const shot: RoomShot | null = pick === 'auto' ? null : pick === 'dark' ? 'night' : pick;
+  const shots = shot ? { from: shot, to: shot, t: 0 } : roomShots(light);
+  const phase = shot ? LIGHT_PHASE[shot] : light.phase;
   const shade = pick === 'auto' ? nightDepth(light) : 0;
   // Flowing change (Marco: "Aber bitte einen fließenden Übergang"): the next
   // photo is loaded and decoded first, then the room fades over slowly.
@@ -653,7 +661,7 @@ export const StubeHub: React.FC<{
     setSwing((n) => n + 1);
     const next = LIGHT_CYCLE[(LIGHT_CYCLE.indexOf(pickRef.current) + 1) % LIGHT_CYCLE.length];
     pickRef.current = next;
-    const target = next === 'auto' ? roomShots(light).from : next;
+    const target = next === 'auto' ? roomShots(light).from : next === 'dark' ? 'night' : next;
     const img = new Image();
     img.src = SHOT_SRC[target];
     const go = () => {
@@ -661,10 +669,10 @@ export const StubeHub: React.FC<{
     };
     (img.decode ? img.decode() : Promise.resolve()).then(go, go);
   };
-  const backToAuto = () => {
+  const backToDark = () => {
     playTap();
-    pickRef.current = 'auto';
-    setPick('auto');
+    pickRef.current = 'dark';
+    setPick('dark');
   };
   // Photos once shown stay in place, so a change fades over instead of popping.
   const [seen, setSeen] = useState<string[]>([]);
@@ -880,7 +888,7 @@ export const StubeHub: React.FC<{
     <section ref={sectionRef} aria-label={room.name} className="rm-stube">
       <div
         ref={roomRef}
-        className={`rm-stube-room${covered ? ' is-covered' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
+        className={`rm-stube-room${covered ? ' is-covered' : ''}${dim ? ' is-dim' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
         data-lights={dark ? landing.lit : undefined}
       >
         <div ref={panRef} className="rm-stube-pan" onPointerUp={listen} style={{ aspectRatio: `${all} / ${H}` }}>
@@ -908,7 +916,7 @@ export const StubeHub: React.FC<{
           )}
           {/* Things typical of the decade. */}
           <WallThings key={roomId} roomId={roomId} year={stubeTime?.year ?? 1985} weight={weight} pct={pct} deep={deepAt(1)} tint={tints.wall} tinted={0.85 - weight('evening') * 0.25 - weight('night') * 0.45} />
-          {full && <div className="rm-land-dark" style={{ opacity: dark ? [0.93, 0.82, 0.7, 0.58, 0.42, 0][landing.lit] : 0 }} aria-hidden="true" />}
+          <div className={`rm-land-dark${full ? '' : ' is-slow'}`} style={{ opacity: dark && landing.lit < LANDING_LAMP ? [0.93, 0.82, 0.7, 0.58, 0.42][landing.lit] : dim ? DIM : 0 }} aria-hidden="true" />
           {/* Fairy lights, neon, running screens, the radio, party lights. */}
           <StubeGlow roomId={roomId} W={W} screen={room.screen} flat={room.flat} tvNear={THING_NEAR.tv} radioNear={THING_NEAR.radio} trainNear={THING_NEAR.train} lit={dark ? 1 : lit} paused={!!open || tour || covered || eco || videosBig} />
           <div ref={lampRef} className="rm-stube-lamp rm-deep" style={{ ...pct(...LAMP_BOX), ...deepAt(LAMP_NEAR) }} aria-hidden="true">
@@ -926,7 +934,7 @@ export const StubeHub: React.FC<{
           <div className={`rm-stube-tv rm-deep rm-stube-fx${room.flat ? ' is-flat' : ''}`} style={{ ...deepAt(THING_NEAR.tv), ...pct(...room.screen), opacity: 0.35 + lit * 0.5 }} aria-hidden="true" />
           {room.lava && <div className="rm-stube-lava rm-deep rm-stube-fx" style={{ ...deepAt(THING_NEAR.tv), ...pct(...room.lava), opacity: 0.35 + lit * 0.55 }} aria-hidden="true" />}
           {/* The lamp breathes when it is on. */}
-          <div className="rm-stube-lampglow rm-deep rm-stube-fx" style={{ ...deepAt(LAMP_NEAR), ...pct(330, 130, 400, 420), opacity: lit * 0.55 }} aria-hidden="true" />
+          <div className="rm-stube-lampglow rm-deep rm-stube-fx" style={{ ...deepAt(LAMP_NEAR), ...pct(330, 130, 400, 420), opacity: lit * (dim ? 0.25 : 0.55) }} aria-hidden="true" />
           {/* Dust dancing in the sunlight. */}
           {(
             <div className="rm-stube-dust rm-deep rm-stube-fx" style={{ ...deepAt(2), opacity: sunny > 0.3 ? sunny * 0.9 : 0 }} aria-hidden="true">
@@ -958,7 +966,7 @@ export const StubeHub: React.FC<{
         <WallPaperButtons roomId={roomId} year={stubeTime?.year ?? 1985} pct={pct} deep={deepAt(1)} />
         <button
           type="button"
-          className={`rm-stube-thing rm-deep is-lamp${pick !== 'auto' ? ' is-picked' : ''}`}
+          className={`rm-stube-thing rm-deep is-lamp${!dim ? ' is-picked' : ''}`}
           style={{ ...pct(...LAMP), ...deepAt(LAMP_NEAR), ['--rm-area' as string]: '#ffd36b' }}
           onClick={cycleLight}
           aria-label={tr(`Lamp: time of day ${LIGHT_NAME[pick]}, tap to change`, `Lampe: Tageszeit ${LIGHT_NAME[pick]}, tippen zum Wechseln`)}
@@ -990,7 +998,7 @@ export const StubeHub: React.FC<{
         </div>
         </div>
         <div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${pubFrom * 100}%` }} aria-hidden="true" />
-        <PubDoor left={main} width={DOOR_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} state={door} load={!full} awake={pubAwake && !inPub && !eco && !reduced && gloom > 0.3} gloom={gloom} onOpen={goIn} />
+        <PubDoor left={main} width={DOOR_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} dim={dim ? DIM : 0} state={door} load={!full} awake={pubAwake && !inPub && !eco && !reduced && gloom > 0.3} gloom={gloom} onOpen={goIn} />
         <HobbyRoom left={pubFrom} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} awake={pubAwake} weight={weight} inside={inPub && pubAwake} shut={!inPub} />
         </div>
         {dark && landing.film && <FilmLayer film={landing.film} className={landing.lit === LANDING_LAMP ? 'is-over' : ''} />}
@@ -1088,15 +1096,16 @@ export const StubeHub: React.FC<{
       </div>
       <p className="rm-stube-light">
         <span aria-hidden="true">{shots.from === 'night' || shots.from === 'evening' ? '🌙' : '☀️'}</span> {PHASE[phase]}
-        {pick !== 'auto' ? (
+        {!dim && (
           <>
             {' · '}
-            {tr('picked at the lamp', 'an der Lampe gewählt')} ·{' '}
-            <button type="button" className="rm-stube-lightauto" onClick={backToAuto}>
-              {tr('back to real daylight', 'zurück zum echten Tageslicht')}
+            {pick === 'auto' ? tr('real daylight', 'echtes Tageslicht') : tr('picked at the lamp', 'an der Lampe gewählt')} ·{' '}
+            <button type="button" className="rm-stube-lightauto" onClick={backToDark}>
+              {tr('back to dark', 'zurück zu dunkel')}
             </button>
           </>
-        ) : light.times.rise != null && (
+        )}
+        {pick === 'auto' && light.times.rise != null && (
           <>
             {' · '}
             {tr('sunrise', 'Sonnenaufgang')} {clock(light.times.rise)} · {tr('sunset', 'Sonnenuntergang')} {clock(light.times.set)}

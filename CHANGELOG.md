@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Stube: Es bleibt dunkel** (2026-12-30, PR #584):
+  Nach dem Start wird das Zimmer nicht mehr plötzlich hell. Es bleibt dunkel,
+  zu jeder Tageszeit, und Neon, Lichterketten, Fernseher und Radio leuchten.
+  Auch das grelle Aufblitzen am Ende der Landung ist weg. Wer es heller mag,
+  tippt auf die Deckenlampe: echtes Tageslicht, Morgen, Tag, Abend, Nacht und
+  wieder „Dunkel“.
 - **S’Kneiple: Bestenliste in Kreideschrift** (2026-12-30, PR #583):
   Die Tafel hinter dem Billardtisch ist jetzt von Hand mit Kreide beschrieben,
   schön krakelig: schiefe Buchstaben, bröselige Striche und schlecht

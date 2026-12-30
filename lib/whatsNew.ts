@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Stube: Es bleibt dunkel': {
+    title: 'The room stays dark',
+    text: 'After the start the room no longer turns bright all of a sudden. It stays dark at any time of day, while neon, fairy lights, TV and radio glow. The glaring flash at the end of the landing is gone, too. If you like it brighter, tap the ceiling lamp: real daylight, morning, day, evening, night and back to “Dark”.',
+  },
   'S’Kneiple: Bestenliste in Kreideschrift': {
     title: 'S’Kneiple: the best players in chalk',
     text: 'The slate behind the pool table is now written by hand in chalk, and not too well: crooked letters, crumbly lines and badly wiped patches. The names in the big view, too.',

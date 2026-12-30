@@ -7,6 +7,7 @@
 .rm-pubdoor-sign { position: absolute; left: 50%; top: 55%; width: 62%; max-width: none; border-radius: 3%; translate: -52% -50%; rotate: -3.2deg; box-shadow: 0.3cqi 0.7cqi 1.6cqi rgb(0 0 0 / 0.6); transition: filter var(--rm-fade) ease; }
 /* The handle: a brass bar that goes down before the door gives way. */
 .rm-pubdoor-handle { position: absolute; left: 80%; top: 50.2%; width: 14.5%; height: 1.9%; border-radius: 99px; background: linear-gradient(#f6dc93, #c1943d 45%, #6d4a16); box-shadow: 0.2cqi 0.5cqi 0.7cqi rgb(0 0 0 / 0.55); transform-origin: 92% 50%; }
+.rm-pubdoor-dim { position: absolute; inset: 0; z-index: 1; background: #06030f; pointer-events: none; transition: opacity var(--rm-fade) ease; }
 .rm-pubdoor-slit { position: absolute; z-index: 2; background: radial-gradient(50% 60% at 50% 20%, rgb(255 180 80 / 0.55), transparent); pointer-events: none; animation: rm-pubdoor-slit 5s ease-in-out infinite; }
 .rm-pubdoor-front { position: absolute; top: 0; height: 100%; container-type: inline-size; pointer-events: none; }
 .rm-pubdoor-front > .rm-stube-thing { pointer-events: auto; }

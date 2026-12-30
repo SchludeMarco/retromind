@@ -22,9 +22,16 @@ html.rm-landed .rm-album-tabs { animation: rm-land-up 0.7s cubic-bezier(0.2, 1.2
 
 /* The dark, one step lighter with every light. */
 .rm-land-dark { position: absolute; inset: -2%; background: #06030f; pointer-events: none; transition: opacity 0.14s linear; }
+.rm-land-dark.is-slow { transition: opacity var(--rm-fade) cubic-bezier(0.45, 0, 0.55, 1); }
+.rm-stube-lamp { transition: filter 0.6s ease; }
 .rm-stube-room[data-lights] .rm-stube-lamp { filter: brightness(0.5); }
 .rm-stube-room:is([data-lights='0'], [data-lights='1'], [data-lights='2']) .rm-stube-lamp { filter: brightness(0.16); }
 .rm-stube-room[data-lights='5'] .rm-stube-lamp { filter: none; }
+/* The room stays dark: the ceiling lamp only glimmers, and its light doesn't dazzle. */
+.rm-stube-room.is-dim:is(:not([data-lights]), [data-lights='5']) .rm-stube-lamp { filter: brightness(0.7); }
+.rm-stube-room.is-dim .rm-land-flash.is-5 { display: none; }
+.rm-stube-room.is-dim > .rm-land-lamp { display: none; }
+.rm-stube-room.is-dim > .rm-film-layer.is-over { transition: opacity 0.4s ease-in-out; }
 /* 1 TV, computer and lava lamp · 2 neon · 3 fairy lights, stars, railway · 4 radio · 5 ceiling lamp. */
 .rm-stube-room[data-lights='0'] :is(.rm-glow-screen, .rm-glow-halo, .rm-stube-tv, .rm-stube-lava),
 .rm-stube-room:is([data-lights='0'], [data-lights='1']) .rm-glow-neon,

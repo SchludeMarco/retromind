@@ -89,6 +89,8 @@ export const PubDoor: React.FC<{
   width: number;
   shots: { s: RoomShot; style: React.CSSProperties }[];
   weight: (s: RoomShot) => number;
+  /** How much the Stube is darkened; the hall with it. */
+  dim: number;
   state: DoorState;
   load: boolean;
   /** One is near it and nothing lies over the room: the bulb flickers. */
@@ -96,7 +98,7 @@ export const PubDoor: React.FC<{
   /** 0 … 1: how near one is; so much darker and foggier it gets. */
   gloom: number;
   onOpen: () => void;
-}> = ({ left, width, shots, weight, state, load, awake, gloom, onOpen }) => {
+}> = ({ left, width, shots, weight, dim, state, load, awake, gloom, onOpen }) => {
   const ref = useRef<HTMLDivElement>(null);
   useLooseContact(ref, awake);
   const bright = (0.74 * weight('day') + 0.7 * weight('morning') + 0.6 * weight('evening') + 0.5 * weight('night')).toFixed(2);
@@ -118,6 +120,7 @@ export const PubDoor: React.FC<{
           <i className="rm-pubdoor-handle" style={{ filter: `brightness(${bright})` }} />
         </div>
       </div>
+      <div className="rm-pubdoor-dim" style={{ opacity: dim }} aria-hidden="true" />
       <i className="rm-pubdoor-slit" style={{ left: pc((LEAF.x - 20) / DOOR_W), top: pc((LEAF.y + LEAF.h - 14) / HOBBY_H), width: pc((LEAF.w + 40) / DOOR_W), height: pc(70 / HOBBY_H) }} aria-hidden="true" />
       {load && <img className="rm-stube-photo rm-pubdoor-light" src="/stube/tuer/licht.webp" alt="" decoding="async" />}
       {load && (
