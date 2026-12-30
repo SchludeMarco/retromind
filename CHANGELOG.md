@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **S’Kneiple: Vor der Tür wird es finster und neblig** (2026-12-30, PR #579):
+  Je näher du der Kneipentür kommst, desto dunkler und nebliger wird es, und
+  deine Musik wird ganz leise. Über der Tür hängt jetzt eine alte Glühbirne mit
+  Wackelkontakt: Sie flackert, knistert und geht manchmal kurz ganz aus. Ein
+  Backsteinpfeiler mit Leuchtschild und eine rote Kordel zeigen, wo die Stube
+  aufhört, und beim Übertreten hörst und spürst du es. Solange du dort stehst,
+  holen dich Fernseher, Zug und Telefon nicht mehr weg.
 - **S’Kneiple: Die Tür knarzt** (2026-12-30, PR #578):
   Beim Reingehen hörst und spürst du jetzt die Klinke, das lange Knarzen einer
   echten alten Holztür, deine Schritte auf den Dielen, die Glocke und wie die Tür hinter

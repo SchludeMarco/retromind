@@ -21,7 +21,7 @@ import { SpotifyHit, useSpotifyApi } from '../lib/spotifyApi';
 import { youthPool } from '../lib/youthMusic';
 import { afterChristmasEve, METAL_XMAS_PLAYLIST, useChristmas } from '../lib/season';
 import { tr } from '../lib/i18n';
-import { isMusicHeld, onMusicDuck, onMusicHold } from '../lib/musicDuck';
+import { isMusicDucked, isMusicHeld, isMusicQuiet, onMusicDuck, onMusicHold, onMusicQuiet, QUIET } from '../lib/musicDuck';
 
 // In the Christmas season (lib/season.ts, Marco 2026-10-14: "im Radio soll
 // automatisch Weihnachtsmusik laufen") the radio plays Spotify's editorial
@@ -60,6 +60,8 @@ const playlistOf = (key: string): string | undefined =>
 // decade's one playlist; `youthLabel` then names those years.
 
 /** Music fading out when Gaming opens, and back in afterwards (ms). */
+/** The level when no voice speaks and nothing holds the music. */
+const usual = () => (isMusicQuiet() ? QUIET : 1);
 const HOLD_FADE_MS = 2500;
 const HOLD_RETURN_MS = 2500;
 /** This long after it was told to play, music counts as playing even if the player hasn't said so yet. */
@@ -387,7 +389,7 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
         // Faded out for Gaming: the end of a duck must not bring it back.
         if (isMusicHeld()) return;
         if (controller.setLevel) {
-          controller.setLevel(on ? 0.2 : 1, on ? 350 : 1500);
+          controller.setLevel(on ? Math.min(0.2, usual()) : usual(), on ? 350 : 1500);
           return;
         }
         if (on) {
@@ -399,6 +401,18 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
         if (!duckPausedRef.current) return;
         duckPausedRef.current = false;
         if (!userPausedRef.current && enabledRef.current && !isMuted()) controller.resume();
+      }),
+    []
+  );
+
+  // In front of the pub's door the music goes very quiet, and comes back as one
+  // walks on (lib/pubSound.ts). A pause or a voice in between has the last word.
+  useEffect(
+    () =>
+      onMusicQuiet((on) => {
+        const controller = controllerRef.current;
+        controller?.hush?.(on);
+        if (!isMusicHeld() && !isMusicDucked()) controller?.setLevel?.(usual(), on ? 1400 : 1800);
       }),
     []
   );
@@ -448,12 +462,12 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
       }
       holdPausedRef.current = false;
       if (userPausedRef.current || !enabledRef.current || isMuted()) {
-        controller.setLevel?.(1, 0);
+        controller.setLevel?.(usual(), 0);
         return;
       }
       askedRef.current = Date.now();
       controller.resume();
-      controller.setLevel?.(1, HOLD_RETURN_MS);
+      controller.setLevel?.(usual(), HOLD_RETURN_MS);
       // The phone may still have given the sound to the video, and Spotify
       // stops again: look twice whether the music really came back.
       checks = [2500, 6000].map((ms) =>

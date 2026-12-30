@@ -277,8 +277,10 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
   let fade: number | null = null;
   let fades = 0;
   let ducked = false;
+  // Turned down for longer (in front of the pub's door), whatever is ordered meanwhile.
+  let hushed = false;
   const letGo = () => {
-    if (!ducked) return;
+    if (!ducked || hushed) return;
     ducked = false;
     SpotifyRemote.unduck().catch(() => undefined);
   };
@@ -341,7 +343,8 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
   const fadeOut = () => {
     endFade();
     const n = fades;
-    SpotifyRemote.duck().then(
+    // Already turned down: asking again would let it swell up in between.
+    (ducked ? Promise.resolve() : SpotifyRemote.duck()).then(
       () => {
         if (n !== fades || destroyed) return void SpotifyRemote.unduck().catch(() => undefined);
         ducked = true;
@@ -360,6 +363,24 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
       }
     );
   };
+  const hush = (on: boolean) => {
+    if (on === hushed) return;
+    hushed = on;
+    if (!on) {
+      // A fade that runs lets go by itself.
+      if (fade === null) letGo();
+      return;
+    }
+    if (ducked) return;
+    SpotifyRemote.duck().then(
+      () => {
+        ducked = true;
+        if (!hushed && fade === null) letGo();
+      },
+      // An older APK: it stays as loud as it is.
+      () => undefined
+    );
+  };
   // Leaving the page: Spotify would otherwise keep playing on its own.
   window.addEventListener('pagehide', pause);
 
@@ -368,6 +389,7 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
     resume,
     pause,
     fadeOut,
+    hush,
     loadUri: (next: string) => {
       endFade();
       uri = next;
@@ -400,6 +422,7 @@ export async function createRemoteController(initialUri: string): Promise<Spotif
       }
     },
     destroy: () => {
+      hushed = false;
       pause();
       destroyed = true;
       window.clearInterval(ticker);

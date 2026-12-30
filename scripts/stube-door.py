@@ -6,7 +6,8 @@ crooked; the door leaf is cut out of these pictures and swings.
 
   python3 scripts/stube-door.py OUT_DIR [samples] [scale]
 
-Writes OUT_DIR/{morning,day,evening,night}.webp (820 x 1536).
+Writes OUT_DIR/{morning,day,evening,night}.webp (820 x 1536), with the bulb out,
+and OUT_DIR/licht.webp, the light of the bulb alone.
 """
 import importlib.util
 import math
@@ -22,6 +23,8 @@ h.W = 820
 WALL = -0.9  # this wall stands a little nearer than those of the Stube
 X = 0.27     # middle of the door
 DW, DH = 0.98, 2.1
+BULB = (X, WALL - 0.5, 2.2)  # the app draws the bulb and its cord (PubDoor.tsx)
+FILL = []  # what glows apart from the bulb: the pub behind the glass, the Stube's lamps
 
 
 def leaf():
@@ -80,21 +83,19 @@ def build():
         h.box(X, y - 0.03, z, 0.78, 0.03, 0.035, paint, 0.006)
     for x in (X - 0.375, X + 0.375):
         h.box(x, y - 0.03, 1.81, 0.035, 0.03, 0.32, paint, 0.006)
-    h.sheet([(X - 0.36, y - 0.026, 1.68), (X + 0.36, y - 0.026, 1.68), (X + 0.36, y - 0.026, 1.94), (X - 0.36, y - 0.026, 1.94)], h.mat(image=window(), rough=0.45, glow=0.85))
+    glass = h.mat(image=window(), rough=0.45, glow=0.85)
+    FILL.append(glass)
+    h.sheet([(X - 0.36, y - 0.026, 1.68), (X + 0.36, y - 0.026, 1.68), (X + 0.36, y - 0.026, 1.94), (X - 0.36, y - 0.026, 1.94)], glass)
     brass = h.mat('#b88f3e', 0.24, 1)
     h.box(X, y - 0.026, 0.15, 0.86, 0.012, 0.2, brass, 0.004)
     h.box(X + 0.415, y - 0.03, 1.0, 0.05, 0.02, 0.24, brass, 0.006)  # plate; the handle is the app's
     h.rod((X + 0.415, y - 0.04, 0.93), (X + 0.415, y - 0.044, 0.93), 0.009, h.mat('#0a0705', 0.8))
     for z in (0.35, 1.05, 1.75):
         h.rod((X - DW / 2 - 0.004, y - 0.055, z - 0.05), (X - DW / 2 - 0.004, y - 0.055, z + 0.05), 0.012, brass)
-    # Doormat, a lamp over the door, a hook with an old cap and an umbrella.
+    # Doormat, the rose the bulb hangs from, a hook with an old cap and an umbrella.
     h.box(X, y - 0.36, 0.012, 0.86, 0.46, 0.022, h.mat('#5b4a30', 1), 0.004)
-    h.rod((X, y, 2.42), (X, y - 0.17, 2.46), 0.011, brass)
-    h.rod((X, y - 0.002, 2.42), (X, y - 0.02, 2.42), 0.045, brass)
     import bpy
-    bpy.ops.mesh.primitive_cone_add(radius1=0.11, radius2=0.03, depth=0.09, location=(X, y - 0.17, 2.42), vertices=64, end_fill_type='NOTHING')
-    h.keep(bpy.context.object, h.mat('#1f4a34', 0.3, coat=0.7), smooth=True)
-    h.ball(X, y - 0.17, 2.385, 0.032, h.glowing('#ffc880', 14))
+    h.rod((X, BULB[1], 2.6), (X, BULB[1], 2.565), 0.05, h.mat('#2a2019', 0.5), 48)
     x = -0.66
     h.box(x, y - 0.02, 1.62, 0.42, 0.03, 0.09, dark, 0.008)
     for q in (-0.13, 0.13):
@@ -114,17 +115,40 @@ def build():
     h.place(None, 0, 0)
     h.light('AREA', (-1.6, -4.6, 2.3), (0.2, y, 1.0), 2.4, 150, (1, 0.96, 0.9), h.DAY)
     h.light('AREA', (1.4, -4.4, 2.4), (0.2, y, 1.0), 1.8, 70, (1, 0.94, 0.86), h.DAY)
-    h.light('POINT', (X, y - 0.2, 2.33), (X, y, 0), 0.04, 24, (1, 0.72, 0.42), h.LAMPS)
-    h.light('AREA', (-0.4, -4.6, 2.2), (0.2, y, 1.0), 2.0, 26, (1, 0.72, 0.45), h.LAMPS)
+    h.light('AREA', (-0.4, -4.6, 2.2), (0.2, y, 1.0), 2.0, 26, (1, 0.72, 0.45), FILL)
+    h.light('POINT', BULB, (X, y, 0), 0.035, 13, (1, 0.62, 0.3), h.LAMPS)
 
 
 h.stage()
 build()
-for n, a in (('leaf', (X - DW / 2, DH)), ('leaf end', (X + DW / 2, 0.015)), ('handle', (X + 0.415, 1.04))):
-    print(n, h.seen(h.Vector((a[0], WALL - 0.02, a[1]))), flush=True)
-day, lamps = h.render('day'), h.render('lamps')
+for n, p in (('leaf', (X - DW / 2, WALL - 0.02, DH)), ('leaf end', (X + DW / 2, WALL - 0.02, 0.015)), ('handle', (X + 0.415, WALL - 0.02, 1.04)), ('rose', (X, BULB[1], 2.565)), ('bulb', BULB)):
+    print(n, h.seen(h.Vector(p)), flush=True)
+bulb = h.LAMPS[:]
+h.LAMPS[:] = bulb + FILL
+day = h.render('day')
+for o in bulb:
+    o.hide_render = True
+h.LAMPS[:] = FILL
+fill = h.render('lamps')
+for o in FILL[1:]:
+    o.hide_render = True
+FILL[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0
+h.LAMPS[:] = bulb
+glow = h.render('lamps')
 warm = lambda *c: np.array(c, np.float32)
-h.develop(day * warm(1.42, 1.5, 1.6) + lamps * 0.3, 'day')
-h.develop(day * warm(1.2, 1.12, 1.02) + lamps * 0.4, 'morning')
-h.develop(day * warm(0.3, 0.23, 0.19) + lamps * 0.95, 'evening')
-h.develop(day * warm(0.035, 0.05, 0.085) + lamps * 0.75, 'night')
+# Marco, 2026-12-30: "dunkler und nebliger … so eine alte Glühbirne die runter
+# hängt vom Eingang und flackert". So the hall is dim even by day, and what the
+# bulb gives lies over it as a picture of its own (blend mode screen).
+shots = {
+    'day': day * warm(0.4, 0.4, 0.42) + fill * 0.3,
+    'morning': day * warm(0.33, 0.3, 0.27) + fill * 0.35,
+    'evening': day * warm(0.1, 0.08, 0.07) + fill * 0.42,
+    'night': day * warm(0.02, 0.028, 0.045) + fill * 0.3,
+}
+for n, a in shots.items():
+    h.develop(a, n)
+h.develop(shots['evening'] + glow, 'on')
+off, on = (np.asarray(Image.open(h.OUT / f'{n}.webp').convert('RGB'), np.float32) / 255 for n in ('evening', 'on'))
+(h.OUT / 'on.webp').unlink()
+g = np.clip(1 - (1 - on) / np.maximum(1 - off, 0.02), 0, 1)
+Image.fromarray((g * 255 + 0.5).astype('uint8')).save(h.OUT / 'licht.webp', quality=84, method=6)

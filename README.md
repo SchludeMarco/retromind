@@ -153,7 +153,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Am rechten Ende der Stube ist eine alte Tür mit Blechschild
   ([`components/PubDoor.tsx`](components/PubDoor.tsx), gerendert mit
   [`scripts/stube-door.py`](scripts/stube-door.py)): Antippen, sie knarrt auf,
-  und man steht im „S’Kneiple“; einfach hinüberwischen geht nicht.
+  und man steht im „S’Kneiple“; einfach hinüberwischen geht nicht. Ein
+  Backsteinpfeiler mit Leuchtschild und eine Kordel
+  ([`scripts/stube-absperrung.py`](scripts/stube-absperrung.py)) trennen den
+  Flur von der Stube. Zur Tür hin wird es dunkler und nebliger, die Musik ganz
+  leise, und über der Tür flackert eine alte Glühbirne mit Wackelkontakt.
   Hinter der Tür liegt der Hobbyraum
   ([`components/HobbyRoom.tsx`](components/HobbyRoom.tsx), gerendert mit
   [`scripts/stube-hobby.py`](scripts/stube-hobby.py) in denselben vier

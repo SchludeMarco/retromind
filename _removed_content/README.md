@@ -364,3 +364,5 @@ gebaut oder ausgeliefert.
 - `whatsNew-alle-uebersetzungen.ts.txt`: `lib/whatsNew.ts` mit den englischen
   Texten aller älteren Neuigkeiten (seit 2026-12-30 zeigt „Was ist neu?“ nur die
   neuesten 80, der ganze Verlauf steht im CHANGELOG).
+
+- `stube-tuer-hell/`: die helleren Bilder der Kneipentür mit der Wandlampe (bis 2026-12-30); jetzt hängt dort eine flackernde Glühbirne.
