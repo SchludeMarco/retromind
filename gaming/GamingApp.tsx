@@ -35,6 +35,7 @@ import { RivalNews, markRivalsSeen, unseenRivalNews } from './lib/rivals';
 import { adventHello, challengeMade, refreshDevice, rivalNotesWanted } from '../lib/push';
 import { BackToDoor } from './components/BackToZeitreise';
 import { CounterCorner, emuPlayId, miniPlayId, PlayCorner, PlayZone, withRecent } from './components/PlayZone';
+import { HallVideos, songOf, useMusicHeld, VideoCorner } from './components/VideoCorner';
 import { LegendCorner } from './components/LegendCorner';
 import { Legend, legendOfTheDay } from './data/legends';
 import { EmulatorDialog } from './components/EmulatorDialog';
@@ -63,6 +64,8 @@ import { toggleMuted, useMuted, withMuteParam } from '../lib/mute';
 import { withGoogleParam } from '../lib/googleLogin';
 import { IMPRINT_URL, PRIVACY_URL, setConsent } from '../lib/privacy';
 import { findSoundtrack, useAutoTheme, useSpotifyApi } from '../lib/spotifyApi';
+import { useBackStep } from '../lib/backStep';
+import { playTvOn } from '../lib/roomSounds';
 import { scrollToTop, useScrolledDown } from '../hooks/useScrolledDown';
 import { LANG, LOCALE, tr } from '../lib/i18n';
 
@@ -360,7 +363,9 @@ export const GamingApp: React.FC = () => {
   // A YouTube video on a game page pauses the music until it stops.
   const [videoOn, setVideoPlaying] = useState(false);
   // The hall music also rests while the emulator plays.
-  const videoPlaying = videoOn || emuRunning;
+  // And while a music video is heard (components/VideoCorner.tsx).
+  const videoHeard = useMusicHeld();
+  const videoPlaying = videoOn || emuRunning || videoHeard;
   // In the hall the 80s metal playlist from Spotify plays instead of the
   // chiptune tunes, once Spotify is allowed (useHallSpotify).
   // Optional Spotify login: with Premium the hall music fades in
@@ -374,6 +379,12 @@ export const GamingApp: React.FC = () => {
     screen === 'hub' && state.music && !videoPlaying && !introRunning,
     screen === 'power' && state.music
   );
+  // The music videos, with the one of the song playing first. The soundtrack
+  // of a game or a picked album is no single song.
+  const [videosOpen, setVideosOpen] = useState(false);
+  useBackStep('rmHallVideos', videosOpen, () => setVideosOpen(false));
+  const videoSong =
+    state.music && spotify.active && !spotify.fallback && (!spotify.special || spotify.special.kind === 'track') ? songOf(spotify.songTitle) : undefined;
   // In the Christmas season the hall plays "Metal Christmas" (useHallSpotify).
   const hallMusicName = spotify.christmas
     ? tr('Arcade music · Metal Christmas', 'Hallenmusik · Metal Christmas')
@@ -510,7 +521,8 @@ export const GamingApp: React.FC = () => {
   useControls({
     onMove: () => chip.play('blip'),
     onBack: () => {
-      if (selected) closeDetail();
+      if (videosOpen) setVideosOpen(false);
+      else if (selected) closeDetail();
       else if (miniGame) setMiniGame(null);
       else if (bossOpen) setBossOpen(false);
       else if (adventOpen) setAdventOpen(false);
@@ -960,7 +972,7 @@ export const GamingApp: React.FC = () => {
     else if (hall) posters.showOnce('hof');
     else posters.showOnce(view);
   }, [screen, view, hall, bossOpen, posters.open, posters.showOnce]); // eslint-disable-line react-hooks/exhaustive-deps
-  const attractAllowed = screen === 'hub' && !posters.busy && !selected && !inserting && !miniGame && !bossOpen && !adventOpen && !hall && !rival && !emu && !videoPlaying && !settingsOpen && !feedbackOpen && !guruOpen && !pickerOpen;
+  const attractAllowed = screen === 'hub' && !posters.busy && !selected && !inserting && !miniGame && !bossOpen && !adventOpen && !videosOpen && !hall && !rival && !emu && !videoPlaying && !settingsOpen && !feedbackOpen && !guruOpen && !pickerOpen;
   useEffect(() => {
     if (!attractAllowed || reducedMotion) return;
     let id = window.setTimeout(() => setAttract(true), ATTRACT_AFTER_MS);
@@ -1091,6 +1103,14 @@ export const GamingApp: React.FC = () => {
             <div className="hud-corners">
               <PlayCorner active={view === 'chill'} onOpen={openPlayZone} />
               <CounterCorner active={view === 'quests'} tokens={state.tokens} onOpen={openCounter} />
+              <VideoCorner
+                song={videoSong}
+                onOpen={() => {
+                  chip.play('select');
+                  playTvOn();
+                  setVideosOpen(true);
+                }}
+              />
               {season && advent && (
                 <button
                   className={`advent-corner${doorWaiting ? ' waiting' : ''}`}
@@ -1791,6 +1811,16 @@ export const GamingApp: React.FC = () => {
           onClose={() => {
             chip.play('back');
             setMiniGame(null);
+          }}
+        />
+      )}
+
+      {videosOpen && (
+        <HallVideos
+          song={videoSong}
+          onClose={() => {
+            chip.play('back');
+            setVideosOpen(false);
           }}
         />
       )}

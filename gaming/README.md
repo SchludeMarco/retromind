@@ -156,6 +156,13 @@ zeigen dürfen.
   goldene Ticket-Münze „Tresen“; ein Tipp öffnet die Quests und scrollt
   direkt zum Preis-Tresen (`CounterCorner` in
   [`components/PlayZone.tsx`](components/PlayZone.tsx)).
+- **Musikvideos** – unter der Ticket-Münze oben rechts sitzt ein kleiner
+  Fernseher „Videos“: Er startet das Musikvideo zum laufenden Song, dazu gibt
+  es Listen für die 70er bis 2010er, jedes einzelne Jahr und mehr von
+  derselben Band. Dieselbe große Ansicht wie beim Deckenfernseher der Stube
+  (`components/MusicVideos.tsx` im Hauptordner), geladen erst beim Öffnen; die
+  Hallenmusik pausiert, solange ein Video zu hören ist
+  ([`components/VideoCorner.tsx`](components/VideoCorner.tsx)).
 - **Bild-Anleitungen** – zehn große Erklärbilder im 80er-Anleitungsheft-Look
   (mit ChatGPT erstellt, alle auf Englisch): ein Überblick über die ganze App
   beim ersten Betreten der Halle, dazu je ein Bild für Katalog, Suche, Zocken,

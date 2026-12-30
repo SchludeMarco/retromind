@@ -25,6 +25,9 @@
 .rm-mv-tabs::-webkit-scrollbar { display: none; }
 .rm-mv-tabs button { flex: none; min-height: 44px; max-width: 70vw; padding: 0 16px; border: 1.5px solid #ff4fd8; border-radius: 999px; background: none; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rm-mv-tabs button[aria-pressed='true'] { background: #ff4fd8; color: #22051c; box-shadow: 0 0 16px rgb(255 79 216 / 0.65); }
+.rm-mv-tabs.is-years { position: static; padding-top: 0; }
+.rm-mv-tabs.is-years button { padding: 0 13px; border-color: #3cc8ff; }
+.rm-mv-tabs.is-years button[aria-pressed='true'] { background: #3cc8ff; color: #04202e; box-shadow: 0 0 16px rgb(60 200 255 / 0.65); }
 .rm-mv-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .rm-mv-list li { animation: rm-mv-in 0.4s ease both; }
 @keyframes rm-mv-in { from { opacity: 0; transform: translateY(12px); } }
