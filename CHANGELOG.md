@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **S’Kneiple: Die Tür knarzt** (2026-12-30, PR #PRNR):
+- **S’Kneiple: Die Tür knarzt** (2026-12-30, PR #578):
   Beim Reingehen hörst und spürst du jetzt die Klinke, das lange Knarzen der
   alten Tür, deine Schritte auf den Dielen, die Glocke und wie die Tür hinter
   dir zufällt. Das Reingehen dauert dafür einen Moment länger. Vorher blieb die
