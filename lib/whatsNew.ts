@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'S’Kneiple: Es wird gerülpst': {
+    title: 'S’Kneiple: the regulars burp',
+    text: 'After a sip, the regulars at the counter now sometimes let one out, with a half-hearted apology, and the others laugh. Tap a guest and every third answer is a burp, and after your own beer it happens to you every other time. Now and then somebody also cracks open a beer can somewhere in the room.',
+  },
   'Hobbys von früher, mitten drin statt obendrauf': {
     title: 'Old hobbies, woven in instead of piled on',
     text: 'The topic “Toys” has become “Hobbies”: skateboard, LAN party, mixtapes, slot cars and more to tap, plus six new quiz questions. The card “Lost habit” brings an old hobby to dig out again every third day, the train ride asks about them, and Explore now has “Hobbies & Toys”. There is no extra area for it.',

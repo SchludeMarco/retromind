@@ -5,7 +5,7 @@ import type { RoomShot } from '../lib/daylight';
 import { vibrate, vibrateTick } from '../lib/haptics';
 import { tr } from '../lib/i18n';
 import { noise, ROOM_GAMES, tone, type RoomGameId } from '../lib/roomGames';
-import { clink, doorSound, setInPub, togglePubMusic, usePubMusic } from '../lib/pubSound';
+import { burp, clink, doorSound, setInPub, togglePubMusic, usePubMusic } from '../lib/pubSound';
 import { playTap } from '../lib/uiSounds';
 import { FramedPaper, PaperButton } from './Newspaper';
 import { NoticeList } from './NoticeList';
@@ -145,7 +145,13 @@ export const HobbyRoom: React.FC<{
     timers.current.forEach((t) => window.clearTimeout(t));
     const n = ++cups.current;
     setCup({ n, ready: false, beer: true });
-    timers.current = [...pourSound(), window.setTimeout(() => { setCup({ n, ready: true, beer: true }); void clink(true); }, POUR_MS), window.setTimeout(() => setCup(null), POUR_MS + 5000)];
+    timers.current = [...pourSound(), window.setTimeout(() => { setCup({ n, ready: true, beer: true }); void clink(true); }, POUR_MS), window.setTimeout(() => {
+      setCup(null);
+      // Drunk up, and every other time one hears it.
+      if (n % 2) return;
+      void burp(true);
+      vibrate([220, 40, 160, 40, 120]);
+    }, POUR_MS + 5000)];
   };
   const tap = (id: HobbyId) => {
     playTap();

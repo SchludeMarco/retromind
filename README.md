@@ -176,7 +176,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   (freesound.org 636042 von USBMED_Ambiences_Sound_Library, CC BY 4.0, und
   179438 von HDM2013, CC BY 3.0, geschnitten mit
   [`scripts/kneipe-bar.py`](scripts/kneipe-bar.py); die Namen stehen unten am
-  Aushang). Drinnen klingen Türglocke und eine
+  Aushang). Ab und zu rülpst ein Gast, und irgendwo zischt eine Bierdose auf
+  (freesound.org 250087 von squashy555 und 718391 von Lauerviolence, beide CC0,
+  geschnitten mit [`scripts/kneipe-gast.py`](scripts/kneipe-gast.py)). Drinnen klingen Türglocke und eine
   Soul-Ballade aus der Musikbox ([`lib/pubSound.ts`](lib/pubSound.ts);
   freesound.org 817423 von SergeQuadrado, CC BY-NC 4.0, also nur, solange
   RetroMind kein Geld verdient; vorbereitet mit

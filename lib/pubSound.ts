@@ -83,32 +83,58 @@ const CLINKS = { url: '/audio/kneipe-prost.mp3', slot: 2.4, count: 11 };
 let nextClink: number | undefined;
 let lastClink = -1;
 
-/** Glasses meet: loud for one's own, else from somewhere in the room. */
-export async function clink(own = false) {
+/** Plays the i-th sound of a file in which they lie `slot` seconds apart; `side`: -1 left to 1 right. */
+async function playSlot({ url, slot }: { url: string; slot: number }, i: number, loud: number, side: number) {
   const c = isMuted() ? null : sharedAudioContext();
-  const buffer = c && (await loadRecording(c, CLINKS.url));
+  const buffer = c && (await loadRecording(c, url));
   if (!c || !buffer || !inside || isMuted() || c.state !== 'running') return;
-  let i = Math.floor(Math.random() * CLINKS.count);
-  if (i === lastClink) i = (i + 1) % CLINKS.count;
-  lastClink = i;
   const src = c.createBufferSource();
   src.buffer = buffer;
   const gain = c.createGain();
-  gain.gain.value = (own ? 0.5 : 0.16 + Math.random() * 0.16) * (isMusicDucked() ? 0.3 : 1);
-  if (c.createStereoPanner && !own) {
-    const side = c.createStereoPanner();
-    side.pan.value = Math.random() * 1.5 - 0.75;
-    src.connect(side).connect(gain);
+  gain.gain.value = loud * (isMusicDucked() ? 0.3 : 1);
+  if (c.createStereoPanner && side) {
+    const pan = c.createStereoPanner();
+    pan.pan.value = side;
+    src.connect(pan).connect(gain);
   } else src.connect(gain);
   gain.connect(output(c));
   src.onended = () => gain.disconnect();
-  src.start(0, i * CLINKS.slot, CLINKS.slot - 0.02);
+  src.start(0, i * slot, slot - 0.02);
+}
+
+const somewhere = () => Math.random() * 1.5 - 0.75;
+/** Any of `count`, but never the same twice in a row. */
+const another = (count: number, last: number) => {
+  const i = Math.floor(Math.random() * count);
+  return i === last ? (i + 1) % count : i;
+};
+
+/** Glasses meet: loud for one's own, else from somewhere in the room. */
+export async function clink(own = false) {
+  lastClink = another(CLINKS.count, lastClink);
+  await playSlot(CLINKS, lastClink, own ? 0.5 : 0.16 + Math.random() * 0.16, own ? 0 : somewhere());
+}
+
+// Burps and a beer can being opened, from recordings Marco picked on 2026-12-30
+// (scripts/kneipe-gast.py): `burps` of them, and then the can.
+const GUEST = { url: '/audio/kneipe-gast.mp3', slot: 1.75, burps: 7 };
+let lastBurp = -1;
+
+/** One's own beer, or a regular at the counter (`side`: where he sits). */
+export async function burp(own = false, side = 0) {
+  lastBurp = another(GUEST.burps, lastBurp);
+  await playSlot(GUEST, lastBurp, own ? 0.6 : 0.42, side);
+}
+
+/** Somewhere in the room somebody opens a can. */
+export async function openCan() {
+  await playSlot(GUEST, GUEST.burps, 0.3 + Math.random() * 0.15, somewhere());
 }
 
 function clinkLater(ms: number) {
   window.clearTimeout(nextClink);
   nextClink = window.setTimeout(() => {
-    void clink();
+    void (Math.random() < 0.3 ? openCan() : clink());
     clinkLater(9000 + Math.random() * 16000);
   }, ms);
 }

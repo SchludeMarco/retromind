@@ -1,7 +1,7 @@
 import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { vibrate } from '../lib/haptics';
 import { tr } from '../lib/i18n';
-import { clink } from '../lib/pubSound';
+import { burp, clink } from '../lib/pubSound';
 import { noise, tone } from '../lib/roomGames';
 import './pubGuests.css';
 
@@ -39,6 +39,16 @@ const LINES = [
   tr('One more, then I’m off. Honestly.', 'Noch eins, dann geh ich. Ehrlich.'),
   tr('Never play the landlord for money.', 'Spiel nie um Geld gegen den Wirt.'),
 ];
+const PARDONS = [
+  tr('Buuurp! … Pardon.', 'Rüüülps! … Tschuldigung.'),
+  tr('Compliments to the brewery.', 'Kompliment an die Brauerei.'),
+  tr('That was the pickled egg.', 'Das war das Solei.'),
+  tr('Better out than in.', 'Was raus muss, muss raus.'),
+];
+let pardon = Math.floor(Math.random() * PARDONS.length);
+/** When somebody last burped: it is only funny now and then. */
+let burpedAt = 0;
+const BURP_GAP = 40000;
 let line = Math.floor(Math.random() * LINES.length);
 
 const still = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -64,6 +74,7 @@ interface Acts {
   /** Raises the glass to the neighbour; `met` is when the glasses meet. */
   toast: (met: () => void) => Promise<void>;
   laugh: () => void;
+  burp: () => void;
 }
 
 const Guest: React.FC<{ who: Who; pct: (at: [number, number, number, number]) => React.CSSProperties; bright: string; ref: React.Ref<Acts> }> = ({ who, pct, bright, ref }) => {
@@ -115,7 +126,21 @@ const Guest: React.FC<{ who: Who; pct: (at: [number, number, number, number]) =>
   const laugh = () => {
     if (!still()) body.current?.animate([0, 1, 0, 1, 0, 1, 0, 1, 0].map((v) => ({ transform: `scaleY(${1 - v * 0.022})` })), { duration: 900, easing: 'ease-in-out' });
   };
+  const say = (what: string, ms: number) => {
+    setSays(what);
+    window.clearTimeout(quiet.current);
+    quiet.current = window.setTimeout(() => setSays(null), ms);
+  };
+  /** The beer comes back up: he rears up, shakes, and says sorry, more or less. */
+  const letOut = () => {
+    burpedAt = performance.now();
+    void burp(false, (x - 1498) / 600);
+    if (!still()) body.current?.animate([0, 1, 0.6, 1, 0.5, 0.8, 0].map((v) => ({ transform: `scaleY(${1 + v * 0.03})` })), { duration: 1000, easing: 'ease-in-out' });
+    pardon = (pardon + 1) % PARDONS.length;
+    say(PARDONS[pardon], 2800);
+  };
   const acts: Acts = {
+    burp: letOut,
     busy: () => busy.current,
     laugh,
     sip: () =>
@@ -164,16 +189,21 @@ const Guest: React.FC<{ who: Who; pct: (at: [number, number, number, number]) =>
     };
   }, []);
 
+  const taps = useRef(0);
   const talk = () => {
+    // Every third time there is no answer, only this.
+    if (++taps.current % 3 === 0) {
+      letOut();
+      vibrate([220, 40, 160, 40, 120]);
+      return;
+    }
     line = (line + 1) % LINES.length;
-    setSays(LINES[line]);
+    say(LINES[line], 3800);
     if (still() || busy.current) mumble();
     else void acts.talk(1500, 1);
     noise(300, 0.05, 0.1, 1);
     // He grumbles something back.
     vibrate([60, 70, 90, 70, 60, 70, 110]);
-    window.clearTimeout(quiet.current);
-    quiet.current = window.setTimeout(() => setSays(null), 3800);
   };
   const look = { filter: `brightness(${bright})` };
   const top = pct([x - HALF, TOP, HALF * 2, CUT - TOP]);
@@ -242,7 +272,12 @@ export const PubGuests: React.FC<{ pct: (at: [number, number, number, number]) =
               if (Math.random() < 0.55) void get(near)?.talk(between(900, 2200));
               else get(near)?.laugh();
             });
-          } else void get(one)!.sip();
+          } else
+            void get(one)!.sip().then(() => {
+              if (!live || document.hidden || performance.now() - burpedAt < BURP_GAP || Math.random() < 0.5) return;
+              get(one)?.burp();
+              window.setTimeout(() => live && who.forEach((w) => w !== one && get(w)?.laugh()), 700);
+            });
         }
         await sleep(between(900, 2600));
       }
