@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **S’Kneiple: Es wird gerülpst** (2026-12-30, PR #PRNR):
+  Nach einem Schluck kommt es bei den Stammgästen am Tresen jetzt ab und zu
+  wieder hoch, mit einer halbherzigen Entschuldigung, und die anderen lachen.
+  Tippst du einen Gast an, ist jede dritte Antwort ein Rülpser, und nach deinem
+  eigenen Bier passiert es dir jedes zweite Mal auch. Irgendwo im Raum zischt
+  außerdem hin und wieder eine Bierdose auf.
 - **Hobbys von früher, mitten drin statt obendrauf** (2026-12-30, PR #576):
   Aus dem Thema „Spielzeug“ sind „Hobbys“ geworden: Skateboard, LAN-Party,
   Mixtapes, Carrera-Bahn und mehr zum Antippen, dazu sechs neue Quizfragen.
