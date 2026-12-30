@@ -109,7 +109,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   im Sonnenlicht tanzt Staub, aus dem Radio steigen Noten, das Zimmer atmet
   langsam und bewegt sich mit, wenn man das Handy neigt; Regen und Schnee vom
   Fensterwetter laufen über die Scheibe. Das Zimmer bleibt von Haus aus
-  dunkel, nur Neon, Lichterketten und Bildschirme leuchten. Auf Wunsch
+  dunkel, nur Neon, Lichterketten und Bildschirme leuchten, und auch die Seite
+  drumherum bleibt dunkel wie der Start. Auf Wunsch
   („Auto“ an der Deckenlampe) wechselt das Licht zu jeder vollen
   Stunde und folgt der echten Sonne: Sonnenauf- und -untergang werden für
   heute ausgerechnet (am Ort des Fensterwetters, sonst Mitte Deutschlands),

@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Stube: Auch die Seite drumherum bleibt dunkel** (2026-12-30, PR #585):
+  Nach dem Start sprang der Hintergrund rund um das Zimmer auf helles Creme.
+  Jetzt bleibt die ganze Startseite dunkel wie der Start, mit warmem Schimmer.
+  Begrüßung, Knöpfe und Hinweise sind dafür heller und leuchten.
 - **Stube: Es bleibt dunkel** (2026-12-30, PR #584):
   Nach dem Start wird das Zimmer nicht mehr plötzlich hell. Es bleibt dunkel,
   zu jeder Tageszeit, und Neon, Lichterketten, Fernseher und Radio leuchten.

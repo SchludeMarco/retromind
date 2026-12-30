@@ -50,7 +50,7 @@ import { IMPRINT_URL, PRIVACY_URL, setConsent } from './lib/privacy';
 import { lazyLoad } from './lib/lazyLoad';
 import { hasUnseenNews } from './lib/newsSeen';
 import { dailyMemoryId } from './lib/dailyQuestion';
-import { useAlbum, useWarmChrome } from './lib/theme';
+import { setDarkPage, useAlbum, useWarmChrome } from './lib/theme';
 import { openTodayCard, useTodayDone } from './components/TodayBoard';
 import { openStubeArea, closeStubeArea, useStubeOpenArea } from './components/StubeHub';
 import { WarmTopBar } from './components/WarmChrome';
@@ -1094,6 +1094,12 @@ const App: React.FC = () => {
   const albumHome = album && verified && !showSplash && phase === 'intro';
   // Gegenwart and Radio in the bar light up while their area of the Stube is open.
   const albumTabShown: AlbumTab = albumTab !== 'home' ? albumTab : stubeArea === 'calendar' ? 'today' : stubeArea === 'radio' ? 'radio' : 'home';
+  // From the start on, so nothing turns bright in between.
+  const darkPage = album && phase === 'intro';
+  useLayoutEffect(() => {
+    setDarkPage(darkPage);
+    return () => setDarkPage(false);
+  }, [darkPage]);
   // On the Stube the music shows above the bar once a song is loaded (Marco, 2026-12-21).
   // During the slow dissolve the Stube keeps its bars, so nothing pops.
   const onTrain = interviewOpen && trainCovers;
