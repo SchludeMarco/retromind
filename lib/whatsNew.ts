@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'S’Kneiple: Bestenliste in Kreideschrift': {
+    title: 'S’Kneiple: the best players in chalk',
+    text: 'The slate behind the pool table is now written by hand in chalk, and not too well: crooked letters, crumbly lines and badly wiped patches. The names in the big view, too.',
+  },
   'S’Kneiple: Bestenliste hinter dem Billardtisch': {
     title: 'S’Kneiple: the best players behind the pool table',
     text: 'A slate on the wall behind the pool table now shows the real top five and their wins in a row against the landlord. Tap it to see everyone, with games played, wins, win rate and when they last played (counted from today). There you can also write up your nickname, up to 16 characters. It then shows on the pinball, table football and darts tables, too. The painted tally is gone.',

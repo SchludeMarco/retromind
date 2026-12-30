@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **S’Kneiple: Bestenliste in Kreideschrift** (2026-12-30, PR #583):
+  Die Tafel hinter dem Billardtisch ist jetzt von Hand mit Kreide beschrieben,
+  schön krakelig: schiefe Buchstaben, bröselige Striche und schlecht
+  abgewischte Stellen. Die Namen in der großen Ansicht auch.
 - **S’Kneiple: Bestenliste hinter dem Billardtisch** (2026-12-30, PR #582):
   An der Wand hinter dem Billardtisch hängt jetzt eine Schiefertafel mit den
   echten besten fünf und ihren Siegen in Folge gegen den Wirt. Antippen zeigt

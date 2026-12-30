@@ -46,20 +46,47 @@ export function usePoolTable(wanted: boolean): PoolTable {
 
 const nameOf = (r: Row) => r.nick ?? r.name;
 
+// Written by hand and not too well (Marco, 2026-12-30: "handschriftlich … mit
+// Kreide geschrieben und auch gerne ein bisschen schlecht"): every letter sits a
+// little askew, always the same way for the same word, so nothing jumps.
+const Chalk: React.FC<{ children: string; wild?: number }> = ({ children, wild = 1 }) => {
+  let h = 7;
+  for (const c of children) h = (h * 31 + c.codePointAt(0)!) >>> 0;
+  const next = () => (h = (h * 1664525 + 1013904223) >>> 0) / 2 ** 32 - 0.5;
+  return (
+    <>
+      {Array.from(children, (c, i) => c === ' ' ? ' ' : (
+        <s key={i} style={{ transform: `translateY(${(next() * 0.16 * wild).toFixed(3)}em) rotate(${(next() * 13 * wild).toFixed(1)}deg) scale(${(1 + next() * 0.2 * wild).toFixed(2)})`, opacity: +(0.93 + next() * 0.14).toFixed(2) }}>{c}</s>
+      ))}
+    </>
+  );
+};
+
 /** On the wall: the first five in chalk. */
 export const PoolBoard: React.FC<{ table: PoolTable; style: React.CSSProperties }> = ({ table: { rows, failed }, style }) => (
   <div className="rm-poolboard" style={style} aria-hidden="true">
-    <b>{tr('Best players', 'Bestenliste')}</b>
-    <small>{tr('wins in a row', 'Siege in Folge')}</small>
+    {/* Chalk: a wobbly edge, and the slate showing through. */}
+    <svg width="0" height="0"><filter id="rm-chalk" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="4" result="edge" />
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="1.8" result="line" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="9" />
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 4" result="grain" />
+      <feComposite in="line" in2="grain" operator="in" />
+    </filter></svg>
+    <div>
+    <b><Chalk>{tr('Best players', 'Bestenliste')}</Chalk></b>
+    <small><Chalk>{tr('wins in a row', 'Siege in Folge')}</Chalk></small>
+    <svg className="rm-poolboard-line" viewBox="0 0 100 4" preserveAspectRatio="none"><path d="M1 2.6 C20 0.8 36 3.4 55 1.9 S86 2.9 99 1.1" /></svg>
     {rows?.length ? (
       <ol>
         {rows.slice(0, 5).map((r, i) => (
-          <li key={r.p ?? r.name} className={r.me ? 'is-me' : ''}><i>{i + 1}.</i><span>{nameOf(r)}</span><em>{r.score}</em></li>
+          <li key={r.p ?? r.name} className={r.me ? 'is-me' : ''}><i><Chalk>{`${i + 1}.`}</Chalk></i><span className={nameOf(r).length > 11 ? 'is-long' : ''}><Chalk>{nameOf(r)}</Chalk></span><em><Chalk>{String(r.score)}</Chalk></em></li>
         ))}
       </ol>
     ) : (
-      <p>{rows ? tr('Nobody yet. Be the first!', 'Noch niemand. Sei der Erste!') : failed ? tr('No connection', 'Keine Verbindung') : '…'}</p>
+      <p><Chalk>{rows ? tr('Nobody yet. Be the first!', 'Noch niemand. Sei der Erste!') : failed ? tr('No connection', 'Keine Verbindung') : '…'}</Chalk></p>
     )}
+    </div>
   </div>
 );
 
