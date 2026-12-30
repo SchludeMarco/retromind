@@ -3911,6 +3911,32 @@ body:has(:is(input:not([type='checkbox']):not([type='radio']):not([type='range']
   }
 }
 
+/* The page around the Stube, as dark as the start (lib/theme.ts setDarkPage). */
+@media screen {
+  html[data-theme="retro-warm"].rm-dark-page body {
+    background: #150d07;
+  }
+  html[data-theme="retro-warm"].rm-dark-page body::before {
+    background:
+      radial-gradient(ellipse 90vmax 60vmax at 20% 0%, rgba(255, 150, 60, 0.13), transparent 65%),
+      radial-gradient(ellipse 70vmax 45vmax at 100% 100%, rgba(217, 60, 140, 0.09), transparent 70%);
+  }
+  .rm-dark-page .rm-album-kicker { color: #d9c3a5; }
+  .rm-dark-page .rm-album-title { color: #fff3dc; text-shadow: 0 0 22px rgb(255 154 31 / 0.35); }
+  .rm-dark-page .rm-stube-room { box-shadow: 0 0 0 1px rgb(255 179 71 / 0.28), 0 0 34px rgb(255 138 31 / 0.16); }
+  .rm-dark-page .rm-stube-room.is-landing { box-shadow: none; }
+  .rm-dark-page .rm-stube-roombtn { border-color: #55b4c6; color: #a9e4f0; }
+  .rm-dark-page .rm-stube-roombtn.is-on { background: #1f6474; color: #fff; }
+  .rm-dark-page .rm-stube-roombtn.is-engine { border-color: #e08b45; color: #ffc593; }
+  .rm-dark-page .rm-stube-roombtn.is-engine.is-on { background: #8a4a1c; color: #fff6e6; }
+  .rm-dark-page .rm-stube-roombtn.is-hobby { border-color: #42bd84; color: #9cebc4; }
+  .rm-dark-page .rm-stube-roombtn.is-party { border-color: #e25fce; color: #ffb3f2; }
+  .rm-dark-page .rm-stube-roombtn.is-party.is-on { border-color: transparent; color: #fff; }
+  .rm-dark-page :is(.rm-stube-light, .rm-stube-hint) { color: #d9c3a5; }
+  .rm-dark-page .rm-stube-lightauto { color: #a9e4f0; }
+  .rm-dark-page .rm-app > footer, .rm-dark-page .rm-app > footer * { color: #cdb594; }
+}
+
 .rm-album-head {
   display: flex;
   flex-wrap: wrap;

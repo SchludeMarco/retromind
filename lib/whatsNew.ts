@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Stube: Auch die Seite drumherum bleibt dunkel': {
+    title: 'The page around the room stays dark, too',
+    text: 'After the start the background around the room jumped to a bright cream. Now the whole home page stays as dark as the start, with a warm shimmer. The greeting, buttons and hints are brighter and glow.',
+  },
   'Stube: Es bleibt dunkel': {
     title: 'The room stays dark',
     text: 'After the start the room no longer turns bright all of a sudden. It stays dark at any time of day, while neon, fairy lights, TV and radio glow. The glaring flash at the end of the landing is gone, too. If you like it brighter, tap the ceiling lamp: real daylight, morning, day, evening, night and back to “Dark”.',
