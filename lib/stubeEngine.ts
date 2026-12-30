@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { loadRecording, sharedAudioContext } from './clockSounds';
-import { isMusicDucked, isMusicHeld, onMusicDuck, onMusicHold } from './musicDuck';
+import { isMusicDucked, isMusicHeld, isMusicQuiet, onMusicDuck, onMusicHold, onMusicQuiet, QUIET } from './musicDuck';
 import { isMuted, subscribeMuted } from './mute';
 import { whenRunning } from './startupFade';
 
@@ -69,7 +69,7 @@ let running: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
 let starting = false;
 let stopTimer: number | undefined;
 
-const level = () => (!on || !inRoom || isMuted() || isMusicHeld() || isMusicDucked() ? 0 : music ? GAIN_UNDER_MUSIC : GAIN);
+const level = () => (!on || !inRoom || isMuted() || isMusicHeld() || isMusicDucked() ? 0 : (music ? GAIN_UNDER_MUSIC : GAIN) * (isMusicQuiet() ? QUIET : 1));
 
 function glide(c: AudioContext, gain: GainNode, to: number) {
   gain.gain.cancelScheduledValues(c.currentTime);
@@ -126,3 +126,4 @@ async function start() {
 subscribeMuted(update);
 onMusicHold(update);
 onMusicDuck(update);
+onMusicQuiet(update);

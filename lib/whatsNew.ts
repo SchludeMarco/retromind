@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'S’Kneiple: Vor der Tür wird es finster und neblig': {
+    title: 'S’Kneiple: dark and foggy outside the door',
+    text: 'The closer you get to the pub door, the darker and foggier it becomes, and your music goes very quiet. An old bulb with a loose contact now hangs over the door: it flickers, crackles and sometimes goes out for a moment. A brick pillar with a lit sign and a red rope show where the living room ends, and you hear and feel it when you cross over. While you stand there, the TV, the train and the phone no longer call you away.',
+  },
   'S’Kneiple: Die Tür knarzt': {
     title: 'S’Kneiple: the door creaks',
     text: 'Going in, you now hear and feel the handle, the long creak of a real old wooden door, your steps on the floorboards, the bell, and the door falling shut behind you. Walking in takes a moment longer for it. On some phones the door used to stay completely silent. It creaks on the way out, too.',

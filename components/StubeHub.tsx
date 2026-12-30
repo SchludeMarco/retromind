@@ -23,7 +23,7 @@ import { CeilingTv } from './CeilingTv';
 import { HOBBY_THINGS, HOBBY_W, HobbyRoom } from './HobbyRoom';
 import { DOOR_AT, DOOR_W, PubDoor, type DoorState } from './PubDoor';
 import './pubDoor.css';
-import { leaveSound, openSound, setNearPub, setPubOpening } from '../lib/pubSound';
+import { gateSound, leaveSound, openSound, setNearPub, setPubOpening } from '../lib/pubSound';
 import { useTopic, type Place } from '../lib/topics';
 import type { Sparte } from '../phases/ExplorationPhase';
 import type { CapturedMemory } from '../types';
@@ -498,7 +498,9 @@ export const StubeHub: React.FC<{
   const callers = ([badges.phone ? 'phone' : null, 'train', 'tv', 'phone'] as (Caller | null)[])
     .filter((id): id is Caller => !!id && !!room.things[id])
     .sort((a, b) => Number(!(a === 'phone' && badges.phone) && spun.includes(a)) - Number(!(b === 'phone' && badges.phone) && spun.includes(b)));
-  const caller = useRoomCall(roomRef, !open && !tour && !full && !landing.calling && !landing.party, callers);
+  // … but not while one stands in front of the pub's door: it would turn the view away.
+  const [atDoor, setAtDoor] = useState(false);
+  const caller = useRoomCall(roomRef, !atDoor && !open && !tour && !full && !landing.calling && !landing.party, callers);
   const W = roomWidth(room.wide);
   // On the right a piece of hall with a door, and behind the door the hobby room.
   const all = W + DOOR_W + HOBBY_W;
@@ -553,6 +555,17 @@ export const StubeHub: React.FC<{
   const listen = () => setNearPub(pubAwake && !inPub && !lookRef.current.drift && 1 - view.right > doorX);
   useEffect(listen, [view, doorX, pubAwake, inPub]);
   useEffect(() => () => { setNearPub(false); setPubOpening(false); }, []);
+  // On the way to the door it gets darker and foggier, in the pixels of the photos.
+  const doorOff = (doorX - (view.left + 1 - view.right) / 2) * all;
+  const gloom = full || !(view.left || view.right) ? 0 : inPub || door !== 'shut' ? 1 : Math.max(0, Math.min(1, (1050 - doorOff) / 800));
+  useEffect(() => setAtDoor(gloom > 0.6 && !lookRef.current.drift), [gloom > 0.6, view]);
+  // One hears and feels that another area begins there; the door has sounds of its own.
+  const wasAtDoor = useRef(false);
+  useEffect(() => {
+    if (atDoor === wasAtDoor.current) return;
+    wasAtDoor.current = atDoor;
+    if (pubAwake && !inPub && door === 'shut') gateSound(atDoor);
+  }, [atDoor]);
   const deepAt = (near: number) => deepVar(near, W);
 
   // The landing (lib/landing.ts): the room fills the screen from where it sits
@@ -976,8 +989,8 @@ export const StubeHub: React.FC<{
         })}
         </div>
         </div>
-<div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${pubFrom * 100}%` }} aria-hidden="true" />
-        <PubDoor left={main} width={DOOR_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} state={door} load={!full} onOpen={goIn} />
+        <div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${pubFrom * 100}%` }} aria-hidden="true" />
+        <PubDoor left={main} width={DOOR_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} state={door} load={!full} awake={pubAwake && !inPub && !eco && !reduced && gloom > 0.3} gloom={gloom} onOpen={goIn} />
         <HobbyRoom left={pubFrom} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} awake={pubAwake} weight={weight} inside={inPub && pubAwake} shut={!inPub} />
         </div>
         {dark && landing.film && <FilmLayer film={landing.film} className={landing.lit === LANDING_LAMP ? 'is-over' : ''} />}

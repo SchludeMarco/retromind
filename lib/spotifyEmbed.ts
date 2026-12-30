@@ -28,6 +28,8 @@ export interface SpotifyEmbedController {
   setLevel?: (factor: number, rampMs: number) => void;
   /** Only the Android app (lib/spotifyRemote): glides down, then pauses. resume() brings it back. */
   fadeOut?: () => void;
+  /** Only the Android app: turned down for as long as it is on, without a pause. */
+  hush?: (on: boolean) => void;
   /** Skip within an album, artist or playlist. */
   nextTrack?: () => void;
   previousTrack?: () => void;

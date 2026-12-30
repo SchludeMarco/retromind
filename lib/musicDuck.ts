@@ -84,3 +84,29 @@ export function onMusicHold(listener: HoldListener): () => void {
     holdListeners.delete(listener);
   };
 }
+
+// Music very quiet, for as long as one stands in front of the pub's door (Marco,
+// 2026-12-30: "dass da schon die Musik ziemlich leise wird"). Unlike a duck it
+// has no end of its own, and nothing is paused for it: a player without any
+// volume (the embed) simply plays on.
+/** What is left of the volume. */
+export const QUIET = 0.18;
+const quietListeners = new Set<(on: boolean) => void>();
+let quiet = false;
+
+export function quietMusic(on: boolean) {
+  if (on === quiet) return;
+  quiet = on;
+  quietListeners.forEach((l) => l(on));
+}
+
+export function isMusicQuiet(): boolean {
+  return quiet;
+}
+
+export function onMusicQuiet(listener: (on: boolean) => void): () => void {
+  quietListeners.add(listener);
+  return () => {
+    quietListeners.delete(listener);
+  };
+}

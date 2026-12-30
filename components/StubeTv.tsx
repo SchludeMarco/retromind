@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { getLang, isGerman, tr } from '../lib/i18n';
-import { holdMusicFor } from '../lib/musicDuck';
+import { holdMusicFor, isMusicQuiet, onMusicQuiet, QUIET } from '../lib/musicDuck';
 import { isMuted, setMuted } from '../lib/mute';
 import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
 import { playTap } from '../lib/uiSounds';
@@ -159,17 +159,20 @@ export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void;
   const lead = useRef(() => {});
   lead.current = () => {
     if (!heard.current) return;
-    const tell = (func: string) => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [], id: video.id, channel: 'widget' }), YT);
+    const tell = (func: string, ...args: number[]) => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args, id: video.id, channel: 'widget' }), YT);
     if (!bare) {
       const q = want.current.quiet;
       if (q === undefined || q === sent.current.quiet) return;
       sent.current = { quiet: q, at: Date.now() };
       return tell(q ? 'mute' : 'unMute');
     }
+    // In front of the pub's door the TV under the ceiling is quiet, too.
+    tell('setVolume', isMusicQuiet() ? QUIET * 100 : 100);
     tell(want.current.quiet ? 'mute' : 'unMute');
     tell(want.current.still ? 'pauseVideo' : 'playVideo');
   };
   useEffect(() => lead.current(), [quiet, still]);
+  useEffect(() => (bare ? onMusicQuiet(() => lead.current()) : undefined), [bare]);
   useEffect(() => {
     heard.current = false;
     told.current?.(from);

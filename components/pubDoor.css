@@ -8,9 +8,30 @@
 /* The handle: a brass bar that goes down before the door gives way. */
 .rm-pubdoor-handle { position: absolute; left: 80%; top: 50.2%; width: 14.5%; height: 1.9%; border-radius: 99px; background: linear-gradient(#f6dc93, #c1943d 45%, #6d4a16); box-shadow: 0.2cqi 0.5cqi 0.7cqi rgb(0 0 0 / 0.55); transform-origin: 92% 50%; }
 .rm-pubdoor-slit { position: absolute; z-index: 2; background: radial-gradient(50% 60% at 50% 20%, rgb(255 180 80 / 0.55), transparent); pointer-events: none; animation: rm-pubdoor-slit 5s ease-in-out infinite; }
-.rm-pubdoor > .rm-stube-thing { z-index: 4; }
-.rm-pubdoor .rm-stube-label { top: 24%; transform: translate(-50%, 0); font-size: clamp(13px, 4.2cqi, 19px); animation: rm-pubdoor-call 2.2s ease-in-out infinite; }
-.rm-pubdoor:not(.is-shut) :is(.rm-stube-label, .rm-pubdoor-slit) { visibility: hidden; }
+.rm-pubdoor-front { position: absolute; top: 0; height: 100%; container-type: inline-size; pointer-events: none; }
+.rm-pubdoor-front > .rm-stube-thing { pointer-events: auto; }
+.rm-pubdoor-front .rm-stube-label { top: 24%; transform: translate(-50%, 0); font-size: clamp(13px, 4.2cqi, 19px); animation: rm-pubdoor-call 2.2s ease-in-out infinite; }
+.rm-pubdoor:not(.is-shut) .rm-pubdoor-slit, .rm-pubdoor-front:not(.is-shut) .rm-stube-label { visibility: hidden; }
+
+/* The old bulb on its cord: --rm-bulb is how bright it is (PubDoor.tsx). Its light is
+   a picture of its own over the dim hall (scripts/stube-door.py). */
+.rm-pubdoor > .rm-pubdoor-light, .rm-pubdoor-lit, .rm-pubdoor-halo { opacity: var(--rm-bulb, 1); transition: opacity 0.06s linear; }
+.rm-pubdoor > .rm-pubdoor-light { z-index: 3; mix-blend-mode: screen; pointer-events: none; animation: none; }
+.rm-pubdoor-lamp { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.rm-pubdoor-bulb { position: absolute; overflow: visible; transform-origin: 50% 0; animation: rm-pubdoor-swing 6.5s ease-in-out infinite alternate; }
+.rm-pubdoor-halo { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 222 150 / 0.6), rgb(255 176 80 / 0.22) 30%, rgb(255 150 60 / 0.07) 62%, transparent); }
+.rm-pubdoor.is-opening .rm-pubdoor-lamp { opacity: 0.25; transition: opacity 1.2s ease 0.5s; }
+.rm-pubdoor.is-opening > .rm-pubdoor-light { opacity: 0.25; transition: opacity 1.2s ease 0.5s; }
+@keyframes rm-pubdoor-swing { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg); } }
+
+/* The way there: darker and foggier the nearer one comes. */
+.rm-pubfog { position: absolute; top: 0; height: 100%; overflow: hidden; overflow: clip; pointer-events: none; transition: opacity 0.6s linear; }
+.rm-pubfog-dark { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(9 5 3 / 0.72) 44%, rgb(9 5 3 / 0.45) 54%, rgb(9 5 3 / 0.08) 78%, rgb(9 5 3 / 0.3)); }
+.rm-pubfog img { position: absolute; left: 0; top: 6%; width: 210%; height: 62%; max-width: none; object-fit: fill; opacity: 0.6; animation: rm-pubfog-drift 38s linear infinite alternate; }
+.rm-pubfog img.is-second { left: auto; right: 0; top: 34%; height: 50%; opacity: 0.55; animation: rm-pubfog-back 27s linear infinite alternate; }
+.rm-pubfog img.is-floor { top: 66%; height: 40%; opacity: 0.62; animation-duration: 21s; }
+@keyframes rm-pubfog-drift { to { transform: translateX(-50%); } }
+@keyframes rm-pubfog-back { to { transform: translateX(50%); } }
 .rm-pubdoor.is-opening .rm-pubdoor-handle { animation: rm-pubdoor-handle 0.55s ease-out both; }
 .rm-pubdoor.is-opening .rm-pubdoor-leaf { animation: rm-pubdoor-open 1.95s cubic-bezier(0.45, 0.05, 0.4, 1) 0.4s both; }
 .rm-pubdoor.is-closing .rm-pubdoor-leaf { animation: rm-pubdoor-close 0.75s cubic-bezier(0.6, 0, 0.9, 0.6) both; }
@@ -19,6 +40,12 @@
 @keyframes rm-pubdoor-close { 0% { transform: rotateY(-62deg); } 82% { transform: rotateY(0); } 90% { transform: rotateY(-3deg); } 100% { transform: none; } }
 @keyframes rm-pubdoor-slit { 50% { opacity: 0.55; } }
 @keyframes rm-pubdoor-call { 50% { transform: translate(-50%, -14%) scale(1.06); } }
+
+/* The pillar and the rope between the Stube and the hall; its sign glows. */
+.rm-pubgate { position: absolute; top: 0; height: 100%; pointer-events: none; }
+.rm-pubgate img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transition: filter var(--rm-fade) ease; }
+.rm-pubgate i { position: absolute; left: -34%; top: 10%; width: 104%; height: 56%; background: radial-gradient(closest-side, rgb(255 130 50 / 0.42), transparent); animation: rm-pubgate-glow 3.4s ease-in-out infinite; }
+@keyframes rm-pubgate-glow { 50% { opacity: 0.6; } }
 
 /* Going through: the view walks up to the door, dark for a blink, and one stands inside. */
 .rm-pubdoor { scale: 1; }
@@ -31,6 +58,6 @@
 .rm-pub-exit:focus-visible { outline: 3px solid #ffd36b; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .rm-pubdoor.is-opening { scale: 1; transition: none; }
-  .rm-pubdoor *, .rm-pubdoor.is-opening .rm-pubdoor-leaf, .rm-pubdoor.is-closing .rm-pubdoor-leaf { animation: none; }
+  .rm-pubdoor *, .rm-pubdoor-front *, .rm-pubfog img, .rm-pubgate i, .rm-pubdoor.is-opening .rm-pubdoor-leaf, .rm-pubdoor.is-closing .rm-pubdoor-leaf { animation: none; }
 }
-html.rm-eco .rm-pubdoor-slit, html.rm-eco .rm-pubdoor .rm-stube-label { animation: none; }
+html.rm-eco :is(.rm-pubdoor-slit, .rm-pubdoor-bulb, .rm-pubfog img, .rm-pubgate i, .rm-pubdoor-front .rm-stube-label) { animation: none; }

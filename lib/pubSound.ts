@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { loadRecording, sharedAudioContext } from './clockSounds';
 import { vibrate } from './haptics';
-import { holdMusicFor, isMusicDucked, onMusicDuck } from './musicDuck';
+import { holdMusicFor, isMusicDucked, onMusicDuck, quietMusic } from './musicDuck';
 import { getMusicVolume, onMusicVolume } from './musicVolume';
 import { isMuted, subscribeMuted } from './mute';
 import { noise, tone } from './roomGames';
@@ -234,6 +234,7 @@ export function setPubOpening(next: boolean) {
 export function setNearPub(next: boolean) {
   if (next === near) return;
   near = next;
+  quietMusic(near);
   // The ballad is fetched at the door, so it plays as soon as one is inside.
   const c = near ? sharedAudioContext() : null;
   if (c) {
@@ -305,6 +306,22 @@ export function doorSound(entering: boolean) {
     window.setTimeout(() => noise(3800, 0.05, 0.1, 2), 620);
     window.setTimeout(() => noise(3400, 0.07, 0.12, 2), 840);
   } else tone(2349, 2335, 0.5, 'sine', 0.06, 0.06);
+}
+
+/** Past the pillar, out of the Stube into the hall of the pub, or back: the hook of the rope clinks. */
+export function gateSound(over: boolean) {
+  vibrate(over ? [90, 50, 200] : [70, 40, 70]);
+  if (isMuted()) return;
+  tone(over ? 1860 : 2230, over ? 1810 : 2180, 0.35, 'sine', 0.08);
+  tone(over ? 3150 : 3620, over ? 3080 : 3540, 0.22, 'sine', 0.05, 0.04);
+  if (over) noise(170, 0.35, 0.3, 0.9, 0.02);
+}
+
+/** The old bulb over the door has a loose contact: it crackles, and goes `out` or comes back with a tick. */
+export function bulbSound(out: boolean) {
+  if (!near || isMuted() || document.hidden) return;
+  noise(out ? 2600 : 3800, 0.05, out ? 0.07 : 0.1, 2);
+  if (!out) tone(100, 100, 0.22, 'sawtooth', 0.018, 0.02);
 }
 
 export function togglePubMusic(): boolean {
