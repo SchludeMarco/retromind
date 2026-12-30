@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'S’Kneiple: Vor der Tür hörst du die Kneipenmusik': {
+    title: 'S’Kneiple: hear the pub music outside the door',
+    text: 'When you stand at the pub door, the music from inside now comes through the wood, quiet but easy to hear, and so do the guests. Your own music makes room: it goes quiet, and where RetroMind can’t turn it down, as with the Spotify app on a phone, it stops and carries on once you walk back into the living room. Until now it stayed just as loud there. The way to the door is hard going now, too: the room follows your finger more slowly there, and you hear and feel every heavy step on the floorboards. Going back is as easy as ever.',
+  },
   'S’Kneiple: Vor der Tür wird es finster und neblig': {
     title: 'S’Kneiple: dark and foggy outside the door',
     text: 'The closer you get to the pub door, the darker and foggier it becomes, and your music goes very quiet. An old bulb with a loose contact now hangs over the door: it flickers, crackles and sometimes goes out for a moment. A brick pillar with a lit sign and a red rope show where the living room ends, and you hear and feel it when you cross over. While you stand there, the TV, the train and the phone no longer call you away.',

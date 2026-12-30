@@ -156,8 +156,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   und man steht im „S’Kneiple“; einfach hinüberwischen geht nicht. Ein
   Backsteinpfeiler mit Leuchtschild und eine Kordel
   ([`scripts/stube-absperrung.py`](scripts/stube-absperrung.py)) trennen den
-  Flur von der Stube. Zur Tür hin wird es dunkler und nebliger, die Musik ganz
-  leise, und über der Tür flackert eine alte Glühbirne mit Wackelkontakt.
+  Flur von der Stube. Zur Tür hin wird es dunkler und nebliger, die eigene
+  Musik ganz leise (in der Spotify-App pausiert sie), die Kneipenmusik klingt
+  durchs Holz, der Weg dorthin ist zäh und voller schwerer Schritte, und über der Tür flackert eine alte Glühbirne mit Wackelkontakt.
   Hinter der Tür liegt der Hobbyraum
   ([`components/HobbyRoom.tsx`](components/HobbyRoom.tsx), gerendert mit
   [`scripts/stube-hobby.py`](scripts/stube-hobby.py) in denselben vier

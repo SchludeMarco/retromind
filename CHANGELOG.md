@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **S’Kneiple: Vor der Tür hörst du die Kneipenmusik** (2026-12-30, PR #580):
+  Stehst du vor der Kneipentür, klingt die Musik von drinnen jetzt leise, aber
+  gut hörbar durchs Holz, und die Gäste auch. Deine eigene Musik macht dafür
+  Platz: Sie wird leise, und wo RetroMind sie nicht leiser drehen kann, wie in
+  der Spotify-App auf dem Handy, geht sie aus und läuft weiter, sobald du
+  zurück in die Stube gehst. Bisher blieb sie dort gleich laut.
+  Der Weg zur Tür ist jetzt außerdem schwerfällig: Das Zimmer folgt dem Finger
+  dort zäher, und du hörst und spürst jeden schweren Schritt auf den Dielen.
+  Zurück in die Stube geht es so leicht wie immer.
 - **S’Kneiple: Vor der Tür wird es finster und neblig** (2026-12-30, PR #579):
   Je näher du der Kneipentür kommst, desto dunkler und nebliger wird es, und
   deine Musik wird ganz leise. Über der Tür hängt jetzt eine alte Glühbirne mit

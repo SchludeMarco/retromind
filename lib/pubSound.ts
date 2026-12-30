@@ -36,15 +36,19 @@ let on = true;
 let inside = false;
 /** The door swings open: the ballad comes out, and one's own music fades. */
 let opening = false;
-/** One stands in front of its door: the guests are heard through the wood. */
+/** One stands in front of its door: the ballad and the guests are heard through the wood. */
 let near = false;
 
 const running = new Map<TrackId, { src: AudioBufferSourceNode; gain: GainNode; wall: BiquadFilterNode; stop?: number }>();
 const starting = new Set<TrackId>();
 
-const level = (id: TrackId) => ((!inside && !opening && !(near && id !== 'ballad')) || isMuted() || (id === 'ballad' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1) * (inside ? 1 : opening ? 0.6 : 0.5));
+// Quiet, but clearly there on a phone's small speaker, which plays next to nothing
+// of what is below 500 Hz (Marco, 2026-12-30: "die Musik, die aus der Kneipe
+// rauskommt, die sollte lauter werden. Leise hörbar").
+const DOOR_MIX: Record<TrackId, number> = { ballad: 0.62, bar: 0.6 };
+const level = (id: TrackId) => ((!inside && !opening && !near) || isMuted() || (id === 'ballad' && !on) ? 0 : TRACKS[id].gain() * (isMusicDucked() ? 0.3 : 1) * (inside ? 1 : opening ? 0.75 : DOOR_MIX[id]));
 /** Through the shut door only what is deep, through the open one much more. */
-const wallAt = () => (inside ? 18000 : opening ? 1400 : 700);
+const wallAt = () => (inside ? 18000 : opening ? 3200 : 1600);
 
 // Everything together stays below the limit, however many sounds meet.
 let bus: DynamicsCompressorNode | null = null;
@@ -146,7 +150,7 @@ function update() {
   const here = inside || opening;
   if (!here || !on || !isMuted()) holdMusicFor('pub', here && on);
   if (isMuted()) hushDoor();
-  if (c && here && !isMuted()) wake(c);
+  if (c && (here || near) && !isMuted()) wake(c);
   (Object.keys(TRACKS) as TrackId[]).forEach((id) => {
     const to = level(id);
     const r = running.get(id);
@@ -234,13 +238,10 @@ export function setPubOpening(next: boolean) {
 export function setNearPub(next: boolean) {
   if (next === near) return;
   near = next;
+  if (near) boxOn();
   quietMusic(near);
-  // The ballad is fetched at the door, so it plays as soon as one is inside.
   const c = near ? sharedAudioContext() : null;
-  if (c) {
-    void loadRecording(c, DOOR.url);
-    void loadRecording(c, TRACKS.ballad.url);
-  }
+  if (c) void loadRecording(c, DOOR.url);
   update();
 }
 
@@ -306,6 +307,15 @@ export function doorSound(entering: boolean) {
     window.setTimeout(() => noise(3800, 0.05, 0.1, 2), 620);
     window.setTimeout(() => noise(3400, 0.07, 0.12, 2), 840);
   } else tone(2349, 2335, 0.5, 'sine', 0.06, 0.06);
+}
+
+/** A heavy step towards the door, and now and then a board gives under it. */
+export function stepSound() {
+  vibrate([120]);
+  if (isMuted()) return;
+  noise(150, 0.2, 0.42, 0.8, 0.01);
+  noise(520, 0.07, 0.12, 1.2);
+  if (Math.random() < 0.55) tone(210 + Math.random() * 70, 330 + Math.random() * 90, 0.24, 'sawtooth', 0.016, 0.09);
 }
 
 /** Past the pillar, out of the Stube into the hall of the pub, or back: the hook of the rope clinks. */
