@@ -59,7 +59,7 @@ const plain = (t: unknown) =>
   String(t ?? '').replace(/&(amp|lt|gt|quot|#39);/g, (_, e: string) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]!);
 
 /** What /api/youtube finds, the ones with the lowest `fits` first. */
-function find(q: string, fits: (title: string) => number): Promise<Video[]> {
+function find(q: string, fits: (title: string, by: string) => number): Promise<Video[]> {
   let p = cache.get(q);
   if (!p) {
     p = fetch(`/api/youtube?q=${encodeURIComponent(q)}`)
@@ -68,7 +68,7 @@ function find(q: string, fits: (title: string) => number): Promise<Video[]> {
         ((d.videos ?? []) as { id?: string; title?: string; channel?: string; duration?: string }[])
           .filter((v) => v.id)
           .map((v, i) => ({ id: String(v.id), title: plain(v.title), by: plain(v.channel), seconds: seconds(v.duration), i }))
-          .sort((a, b) => fits(a.title) - fits(b.title) || a.i - b.i)
+          .sort((a, b) => fits(a.title, a.by) - fits(b.title, b.by) || a.i - b.i)
       )
       .catch(() => []);
     p.then((v) => {
@@ -97,6 +97,31 @@ export const musicVideosOf = (year: number): Promise<Video[]> => videosFor(CHANN
 /** Music videos of one artist or band. */
 export const musicVideosBy = (artist: string): Promise<Video[]> =>
   find(`${artist} official music video`, (t) => (t.toLowerCase().includes(artist.toLowerCase()) ? 0 : 1)).then(songsOf);
+
+export interface Song { title: string; artist: string }
+
+/** Only letters and digits, so "Beyoncé" and "BEYONCE", "AC/DC" and "ACDC" are the same. */
+const bare = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '');
+/** 0: this song by this artist, 1: the song by someone else, 2: something else by the artist, 3: neither. */
+const fitsSong = ({ title, artist }: Song) => {
+  const song = bare(title);
+  // Of "Run-D.M.C., Aerosmith" either one will do.
+  const names = [artist, ...artist.split(',')].map(bare).filter((n) => n.length > 1);
+  return (t: string, by: string) => {
+    const text = bare(t);
+    const isSong = !!song && text.includes(song);
+    const isArtist = names.some((n) => text.includes(n) || bare(by).includes(n));
+    return isSong ? (isArtist ? 0 : 1) : isArtist ? 2 : 3;
+  };
+};
+
+/** The music video of one song, and whatever else fits it. */
+export const musicVideosOfSong = (song: Song): Promise<Video[]> => {
+  const fits = fitsSong(song);
+  return find(`${song.artist} ${song.title} official music video`, fits)
+    .then((all) => all.filter((v) => fits(v.title, v.by ?? '') < 3))
+    .then(songsOf);
+};
 
 /** Music videos of a whole decade: 1987 → the 80s. */
 export const musicVideosOfDecade = (year: number): Promise<Video[]> => {

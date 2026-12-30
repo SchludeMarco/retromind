@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Gaming-Edition: Musikvideos in der Halle** (2026-12-30, PR #575):
+  Oben rechts, bei „Zocken“, „Tresen“ und „Advent“, leuchtet jetzt ein kleiner
+  Fernseher: „Videos“. Ein Tipp, und das Musikvideo zum laufenden Song startet
+  groß. Darunter suchst du dir Videos der 70er bis 2010er aus, auch für ein
+  bestimmtes Jahr, oder mehr von derselben Band. Die Hallenmusik wartet so
+  lange. Gibt es zum Song kein Video, laufen gleich welche aus den 80ern.
 - **S’Kneiple: Marken von früher, die man sofort erkennt** (2026-12-29, PR #574):
   Hinter dem Tresen hängen jetzt VW Käfer, Game Boy, Walkman, Atari 2600,
   Polaroid, C64, Coca-Cola und das Michelin-Männchen, größer, farbiger und mit

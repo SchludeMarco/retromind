@@ -5982,6 +5982,115 @@ button.pcard {
   }
 }
 
+/* The small TV under the ticket: music videos (components/VideoCorner.tsx, Marco 2026-12-30). */
+.video-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+.video-corner-tv {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 34px;
+  margin-top: 9px;
+  border: 4px solid #6b3f22;
+  border-radius: 7px;
+  background: linear-gradient(120deg, #ff3ea5, #7c3aed 35%, #22d3ee 65%, #ff3ea5) 0 0 / 300% 100%;
+  box-shadow: 0 0 0 2px #1b1033, 0 0 14px rgba(124, 58, 237, 0.85);
+  transition: transform 0.18s ease-out;
+  animation: video-corner-screen 5s linear infinite;
+}
+/* The aerial. */
+.video-corner-tv::before,
+.video-corner-tv::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  width: 2px;
+  height: 11px;
+  background: #cbd5e1;
+  transform-origin: bottom;
+  transform: rotate(-38deg);
+}
+.video-corner-tv::after {
+  transform: rotate(38deg);
+}
+.video-corner-tv i {
+  font-style: normal;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: 0 0 6px #000;
+}
+@keyframes video-corner-screen {
+  to { background-position: -300% 0; }
+}
+.video-corner-label {
+  font: 8px/1 'Press Start 2P', monospace;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: #7c3aed;
+  border: 1px solid #22d3ee;
+  border-radius: 9999px;
+  padding: 4px 7px 3px;
+  box-shadow: 0 0 6px rgba(34, 211, 238, 0.55);
+}
+.video-corner:hover .video-corner-tv,
+.video-corner:focus-visible .video-corner-tv {
+  transform: scale(1.1) rotate(-4deg);
+}
+.video-corner:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .video-corner-tv {
+    width: 40px;
+    height: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-corner-tv {
+    transition: none;
+    animation: none;
+  }
+}
+.video-ask {
+  width: min(440px, 100%);
+}
+.video-ask .pixel-font {
+  margin-top: 0;
+  color: var(--a3);
+}
+/* The large view lies over everything, the tube glass (900) too: a clear picture. */
+.rm-fixed:has(> .rm-mv) {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: #0d0716;
+}
+.rm-mv,
+.rm-mv * {
+  box-sizing: border-box;
+}
+.rm-mv {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+/* A long song title leaves the decades in sight. */
+.rm-fixed .rm-mv-tabs button {
+  max-width: 44vw;
+}
+
 /* --- The boss of the day (components/BossFight.tsx, Marco 2026-11-28) --- */
 .boss-card {
   display: flex;

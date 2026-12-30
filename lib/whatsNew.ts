@@ -31,6 +31,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // without a translation here appear in German in the English UI, marked
 // "German only".
 const EN: Record<string, { title: string; text: string }> = {
+  'Gaming-Edition: Musikvideos in der Halle': {
+    title: 'Gaming edition: music videos in the arcade',
+    text: 'At the top right, next to “Play”, “Prizes” and “Advent”, a little TV now glows: “Videos”. One tap and the music video of the song playing starts, nice and large. Below it you pick videos from the 70s to the 2010s, for a certain year too, or more by the same band. The arcade music waits meanwhile. If the song has no video, some from the 80s start right away.',
+  },
   'S’Kneiple: Marken von früher, die man sofort erkennt': {
     title: 'S’Kneiple: brands of old you recognize at once',
     text: 'Behind the counter there are now the VW Beetle, Game Boy, Walkman, Atari 2600, Polaroid, C64, Coca-Cola and the Michelin Man, larger, more colorful and with the name on top. Four hang there at a time, and on your next visit the other four. Tap one and the poster unrolls large. The pictures are well-known free ones from Wikimedia Commons.',

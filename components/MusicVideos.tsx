@@ -5,7 +5,7 @@ import { isMuted, setMuted } from '../lib/mute';
 import { playTvOn } from '../lib/roomSounds';
 import { playPageTurn, playTap } from '../lib/uiSounds';
 import { Modal } from './Modal';
-import { musicVideosBy, musicVideosOf, musicVideosOfDecade, Player, type Video } from './StubeTv';
+import { musicVideosBy, musicVideosOf, musicVideosOfDecade, musicVideosOfSong, Player, type Song, type Video } from './StubeTv';
 import './musicVideos.css';
 
 // The music videos of the TV under the ceiling, large (Marco, 2026-12-27:
@@ -14,9 +14,19 @@ import './musicVideos.css';
 // Kontext passen"). The video runs on where the TV was, below are more: of the
 // year, of the same artist, of the years around it and of the decade. Each
 // list is only looked up once it is opened.
+// RetroMind Gaming opens them too (Marco, 2026-12-30: "Musikvideos von früher
+// abzurufen oder Musikvideos die zum aktuellen Titel passen"): with `song` the
+// video of the song playing comes first, with `decades` every decade can be
+// picked, and each of its years.
 
-type Tab = { kind: 'year'; year: number } | { kind: 'artist'; name: string } | { kind: 'decade' };
-const keyOf = (t: Tab) => (t.kind === 'year' ? `y${t.year}` : t.kind === 'artist' ? `a${t.name}` : 'd');
+type Tab = { kind: 'year'; year: number } | { kind: 'decade'; year: number } | { kind: 'artist'; name: string } | { kind: 'song'; song: Song };
+const decadeOf = (year: number) => Math.floor(year / 10) * 10;
+const keyOf = (t: Tab) =>
+  t.kind === 'year' ? `y${t.year}` : t.kind === 'decade' ? `d${decadeOf(t.year)}` : t.kind === 'artist' ? `a${t.name}` : `s${t.song.artist}|${t.song.title}`;
+const videosOf = (t: Tab) =>
+  t.kind === 'year' ? musicVideosOf(t.year) : t.kind === 'decade' ? musicVideosOfDecade(t.year) : t.kind === 'artist' ? musicVideosBy(t.name) : musicVideosOfSong(t.song);
+/** 1987 → 80, 2004 → 2000: the way people say it. */
+const spoken = (decade: number) => (decade < 2000 ? decade - 1900 : decade);
 
 /** "a-ha - Take On Me (Official Video)" → "a-ha"; nothing for charts and mixes. */
 export function artistOf(v?: Video): string | undefined {
@@ -49,7 +59,11 @@ export const MusicVideos: React.FC<{
   onQuiet: () => void;
   /** Lets them run in the room too, if they don't yet. */
   onRoom?: () => void;
-}> = ({ year, running, onClose, onQuiet, onRoom }) => {
+  /** The song playing right now: its video comes first. */
+  song?: Song;
+  /** These decades to pick from, instead of the years around `year`. */
+  decades?: number[];
+}> = ({ year, running, onClose, onQuiet, onRoom, song, decades }) => {
   const [now, setNow] = useState<{ video: Video; start: number } | undefined>(() => {
     const { video, time } = running.current;
     return video && { video, start: time };
@@ -57,7 +71,7 @@ export const MusicVideos: React.FC<{
   useEffect(() => {
     if (now) running.current.video = now.video;
   }, [now, running]);
-  const [tab, setTab] = useState<Tab>({ kind: 'year', year });
+  const [tab, setTab] = useState<Tab>(() => (song ? { kind: 'song', song } : decades ? { kind: 'decade', year } : { kind: 'year', year }));
   const [lists, setLists] = useState<Record<string, Video[]>>({});
   /** May not be shown outside YouTube. */
   const [dead, setDead] = useState<ReadonlySet<string>>(new Set());
@@ -70,8 +84,7 @@ export const MusicVideos: React.FC<{
   useEffect(() => {
     if (loaded) return;
     let live = true;
-    const wanted = tab.kind === 'year' ? musicVideosOf(tab.year) : tab.kind === 'artist' ? musicVideosBy(tab.name) : musicVideosOfDecade(year);
-    void wanted.then((v) => live && setLists((l) => ({ ...l, [key]: v })));
+    void videosOf(tab).then((v) => live && setLists((l) => ({ ...l, [key]: v })));
     return () => {
       live = false;
     };
@@ -85,6 +98,13 @@ export const MusicVideos: React.FC<{
       setNow({ video: list[0], start: 0 });
     }
   }, [now, list, key]);
+  // The song has no video: rather those of back then than a dark screen.
+  const [noSong, setNoSong] = useState(false);
+  useEffect(() => {
+    if (now || !list || list.length || tab.kind !== 'song') return;
+    setNoSong(true);
+    setTab({ kind: 'decade', year });
+  }, [now, list, tab, year]);
 
   // The visitor's own music waits while the video is heard, and plays on once
   // its sound is off (Marco, 2026-12-27), with our button or YouTube's.
@@ -127,18 +147,26 @@ export const MusicVideos: React.FC<{
     setTab(t);
   };
 
-  const artist = tab.kind === 'artist' ? tab.name : artistOf(now?.video);
+  const artist = tab.kind === 'artist' ? tab.name : artistOf(now?.video) ?? song?.artist;
   const tabs = useMemo(() => {
     const thisYear = new Date().getFullYear();
-    const decade = Math.floor(year / 10) * 10;
     const around = [-1, 1, -2, 2].map((d) => year + d).filter((y) => y <= thisYear);
+    const more = artist ? [{ tab: { kind: 'artist', name: artist } as Tab, label: tr(`More by ${artist}`, `Mehr von ${artist}`) }] : [];
+    if (decades)
+      return [
+        ...(song ? [{ tab: { kind: 'song', song } as Tab, label: `♫ ${song.title}` }] : []),
+        ...decades.map((d) => ({ tab: { kind: 'decade', year: d } as Tab, label: tr(`${spoken(d)}s`, `${spoken(d)}er`) })),
+        ...more,
+      ];
     return [
       { tab: { kind: 'year', year } as Tab, label: String(year) },
-      ...(artist ? [{ tab: { kind: 'artist', name: artist } as Tab, label: tr(`More by ${artist}`, `Mehr von ${artist}`) }] : []),
+      ...more,
       ...around.map((y) => ({ tab: { kind: 'year', year: y } as Tab, label: String(y) })),
-      { tab: { kind: 'decade' } as Tab, label: tr(`Best of the ${decade < 2000 ? decade - 1900 : decade}s`, `Das Beste der ${decade < 2000 ? decade - 1900 : decade}er`) },
+      { tab: { kind: 'decade', year } as Tab, label: tr(`Best of the ${spoken(decadeOf(year))}s`, `Das Beste der ${spoken(decadeOf(year))}er`) },
     ];
-  }, [year, artist]);
+  }, [year, artist, song?.title, song?.artist, decades]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** The decade open, whose years hang below it. */
+  const decade = decades && (tab.kind === 'decade' || tab.kind === 'year') ? decadeOf(tab.year) : undefined;
 
   return (
     <Modal label={tr('Music videos', 'Musikvideos')} onClose={onClose} stage="rm-mv">
@@ -160,12 +188,23 @@ export const MusicVideos: React.FC<{
         {now && <p key={now.video.id} className="rm-mv-title">{now.video.title}</p>}
       </div>
       <div className="rm-mv-more" ref={more}>
-        <p className="rm-mv-hint">{tr('Tap a video and it starts right away', 'Tipp ein Video an, und es startet sofort')}</p>
+        <p className="rm-mv-hint">
+          {noSong && song
+            ? tr(`No video found for “${song.title}”. Here are some from back then:`, `Zu „${song.title}“ gibt es kein Video. Dafür diese von früher:`)
+            : tr('Tap a video and it starts right away', 'Tipp ein Video an, und es startet sofort')}
+        </p>
         <div className="rm-mv-tabs" role="group" aria-label={tr('Lists', 'Listen')}>
           {tabs.map((t) => (
-            <button key={keyOf(t.tab)} type="button" aria-pressed={keyOf(t.tab) === key} onClick={() => turn(t.tab)}>{t.label}</button>
+            <button key={keyOf(t.tab)} type="button" aria-pressed={keyOf(t.tab) === key || (t.tab.kind === 'decade' && t.tab.year === decade)} onClick={() => turn(t.tab)}>{t.label}</button>
           ))}
         </div>
+        {decade !== undefined && (
+          <div className="rm-mv-tabs is-years" role="group" aria-label={tr('Years', 'Jahre')} key={decade}>
+            {Array.from({ length: 10 }, (_, i) => decade + i).map((y) => (
+              <button key={y} type="button" aria-pressed={tab.kind === 'year' && tab.year === y} onClick={() => turn({ kind: 'year', year: y })}>{y}</button>
+            ))}
+          </div>
+        )}
         {!list ? (
           <ul className="rm-mv-list" aria-busy="true" aria-label={tr('Looking for videos …', 'Suche Videos …')}>
             {[0, 1, 2, 3].map((i) => <li key={i} className="rm-mv-wait" />)}
