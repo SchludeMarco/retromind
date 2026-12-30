@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Billard: Freie Sicht auf den Tisch** (2026-12-30, PR #581):
+  Hinweise wie „Leg die Weiße hin, wo du willst“ oder „Weiße versenkt!“ stehen
+  jetzt in einer eigenen Zeile über dem Tisch. Bisher lagen sie mitten auf dem
+  Spielfeld und verdeckten Kugeln und Ziellinie.
 - **S’Kneiple: Vor der Tür hörst du die Kneipenmusik** (2026-12-30, PR #580):
   Stehst du vor der Kneipentür, klingt die Musik von drinnen jetzt leise, aber
   gut hörbar durchs Holz, und die Gäste auch. Deine eigene Musik macht dafür
