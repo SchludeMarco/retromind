@@ -108,7 +108,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   einmal offen war). Das Bild lebt: der Fernseher flimmert, die Lampe glüht,
   im Sonnenlicht tanzt Staub, aus dem Radio steigen Noten, das Zimmer atmet
   langsam und bewegt sich mit, wenn man das Handy neigt; Regen und Schnee vom
-  Fensterwetter laufen über die Scheibe. Das Licht wechselt zu jeder vollen
+  Fensterwetter laufen über die Scheibe. Das Zimmer bleibt von Haus aus
+  dunkel, nur Neon, Lichterketten und Bildschirme leuchten. Auf Wunsch
+  („Auto“ an der Deckenlampe) wechselt das Licht zu jeder vollen
   Stunde und folgt der echten Sonne: Sonnenauf- und -untergang werden für
   heute ausgerechnet (am Ort des Fensterwetters, sonst Mitte Deutschlands),
   und die vier Fotos blenden passend ineinander; tief in der Nacht wird es
@@ -134,9 +136,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Farben von Jahrzehnt und Alter ([`lib/stubeStyle.ts`](lib/stubeStyle.ts));
   die Flächen schneidet [`scripts/stube-colors.py`](scripts/stube-colors.py)
   aus den Fotos aus.
-  Ein Tipp auf die Deckenlampe stellt die Tageszeit von Hand um: Morgen, Tag,
-  Abend, Nacht und wieder „Auto“ (echte Sonne). Das Schild an der Lampe zeigt,
-  was gerade gewählt ist, darunter führt „zurück zum echten Tageslicht“
+  Ein Tipp auf die Deckenlampe stellt das Licht von Hand um: „Auto“ (echte
+  Sonne), Morgen, Tag, Abend, Nacht und wieder „Dunkel“. Das Schild an der Lampe zeigt,
+  was gerade gewählt ist, darunter führt „zurück zu dunkel“
   direkt zurück. Der Wechsel fließt: das nächste Bild wird erst fertig
   geladen, dann blenden Foto, Lampenschein, Staub und Fernsehflimmern in
   etwa 2,5 Sekunden ineinander über (auch beim stündlichen Lichtwechsel).
