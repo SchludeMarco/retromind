@@ -366,3 +366,4 @@ gebaut oder ausgeliefert.
   neuesten 80, der ganze Verlauf steht im CHANGELOG).
 
 - `stube-tuer-hell/`: die helleren Bilder der Kneipentür mit der Wandlampe (bis 2026-12-30); jetzt hängt dort eine flackernde Glühbirne.
+- `stube-billard-strichliste/`: das Billardzimmer mit der aufgemalten Strichliste „Gast/Wirt“ (bis 2026-12-30); jetzt hängt dort die echte Bestenliste.

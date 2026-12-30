@@ -109,12 +109,27 @@ export function keepResult(id: RoomGameId, value: number): boolean {
   return true;
 }
 
-export interface Row { name: string; score: number; me?: boolean }
+/** nick: the name one gave oneself for these tables; pool also has games played and won (since 2026-12-30). */
+export interface Row { name: string; score: number; me?: boolean; p?: number; nick?: string; games?: number; wins?: number; at?: number }
+export const NICK_MAX = 16;
+
+const post = async (body: object) => {
+  const res = await fetch('/api/highscores', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  return res.ok && (await res.json()).ok === true;
+};
+/** One's nickname on the tables of these games; false if it could not be kept. */
+export const saveNick = (nick: string): Promise<boolean> => post({ nick }).catch(() => false);
+/** A game of pool against the landlord is over; the table waits for it, so it is up to date. */
+let counting: Promise<unknown> = Promise.resolve();
+export const countPool = (won: boolean) => {
+  counting = post({ pool: won }).catch(() => false);
+};
 
 /** The friends' table, everyone's best only; one's own new best goes there first. null: not reachable. */
 export async function roomTable(id: RoomGameId, initials: string): Promise<Row[] | null> {
   const g = ROOM_GAMES[id];
   try {
+    if (id === 'billard') await counting;
     const mine = saved.best[id];
     const posted = saved.posted[id];
     const due = !!initials && mine !== undefined && (posted === undefined || better(g, mine, posted));
@@ -127,8 +142,9 @@ export async function roomTable(id: RoomGameId, initials: string): Promise<Row[]
     if (due) save({ posted: { ...saved.posted, [id]: mine } });
     const top = new Map<string, Row>();
     for (const r of (data.scores ?? []) as Row[]) {
-      const had = top.get(r.name);
-      if (!had || better(g, r.score, had.score)) top.set(r.name, { ...r, me: r.me || had?.me });
+      const who = r.p === undefined ? r.name : `#${r.p}`;
+      const had = top.get(who);
+      if (!had || better(g, r.score, had.score)) top.set(who, { ...r, me: r.me || had?.me });
     }
     return [...top.values()].sort((a, b) => (g.low ? a.score - b.score : b.score - a.score));
   } catch {

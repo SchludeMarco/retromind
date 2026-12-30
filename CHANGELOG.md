@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **S’Kneiple: Bestenliste hinter dem Billardtisch** (2026-12-30, PR #582):
+  An der Wand hinter dem Billardtisch hängt jetzt eine Schiefertafel mit den
+  echten besten fünf und ihren Siegen in Folge gegen den Wirt. Antippen zeigt
+  alle, dazu gespielte Spiele, Siege, Quote und wann zuletzt gespielt wurde
+  (gezählt ab heute). Dort schreibst du auch deinen Nickname an, bis zu 16
+  Zeichen. Er steht dann auch in den Bestenlisten von Flipper, Kicker und Dart.
+  Die aufgemalte Strichliste ist weg.
 - **Billard: Freie Sicht auf den Tisch** (2026-12-30, PR #581):
   Hinweise wie „Leg die Weiße hin, wo du willst“ oder „Weiße versenkt!“ stehen
   jetzt in einer eigenen Zeile über dem Tisch. Bisher lagen sie mitten auf dem

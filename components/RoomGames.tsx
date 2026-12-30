@@ -4,7 +4,7 @@ import { tr } from '../lib/i18n';
 import { INITIALS_LENGTH, cleanInitials, setInitials, useInitials } from '../lib/initials';
 import { lazyLoad } from '../lib/lazyLoad';
 import { celebrate } from '../lib/microFx';
-import { fanfare, keepResult, kickerStreak, poolStreak, ROOM_GAMES, roomTable, setKickerStreak, setPoolStreak, useRoomGames, type RoomGameId, type Row } from '../lib/roomGames';
+import { countPool, fanfare, keepResult, kickerStreak, poolStreak, ROOM_GAMES, roomTable, setKickerStreak, setPoolStreak, useRoomGames, type RoomGameId, type Row } from '../lib/roomGames';
 import { playPop } from '../lib/uiSounds';
 import type { KickerMode } from './roomgames/Kicker';
 import { MusicBar, musicPanelOpen } from './MusicBar';
@@ -71,6 +71,7 @@ export const GamePlay: React.FC<{ id: RoomGameId; onClose: () => void }> = ({ id
   const played = (won: boolean, line?: string) => {
     if (mode === 'two' && id === 'billard') return finish(won ? tr('Player 1 wins!', 'Spieler 1 gewinnt!') : tr('Player 2 wins!', 'Spieler 2 gewinnt!'), null, true, line);
     if (mode === 'two') return finish(won ? tr('Red wins!', 'Rot gewinnt!') : tr('Blue wins!', 'Blau gewinnt!'), null);
+    if (id === 'billard') countPool(won);
     const streak = won ? row.get() + 1 : 0;
     const lost = row.get();
     row.set(streak);
@@ -156,7 +157,7 @@ const Friends: React.FC<{ id: RoomGameId }> = ({ id }) => {
       )}
       <ol>
         {rows.slice(0, 5).map((r, i) => (
-          <li key={r.name} className={r.me ? 'is-me' : ''}><span>{['🥇', '🥈', '🥉'][i] ?? `${i + 1}.`}</span><b>{r.name}</b><span>{ROOM_GAMES[id].show(r.score)}</span></li>
+          <li key={r.p ?? r.name} className={r.me ? 'is-me' : ''}><span>{['🥇', '🥈', '🥉'][i] ?? `${i + 1}.`}</span><b>{r.nick ?? r.name}</b><span>{ROOM_GAMES[id].show(r.score)}</span></li>
         ))}
       </ol>
     </div>

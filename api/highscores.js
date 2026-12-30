@@ -11,6 +11,10 @@
 //      day's table (kept 3 days)
 // The Zeitreise's year riddle uses game "jahr" with day (lib/yearRiddle.ts),
 // its lost habit of the day game "habit" with week (lib/lostHabits.ts).
+// The Stube's own games (stube…) also give each line the player's nickname, and pool how
+//      many games were played and won: {name, score, me?, p?, nick?, games?, wins?, at?}
+// POST /api/highscores {nick: "Marco"}  → my nickname on those tables; "" takes it off again
+// POST /api/highscores {pool: true|false} → one game of pool against the landlord won or lost
 // GET  /api/highscores?poll=YYYY-MM-DD → { votes: [{choice, name}], mine }: the Zeitreise's
 //      "Damals-Umfrage" of that day (lib/thenPoll.ts), who picked what
 // POST /api/highscores {poll: "YYYY-MM-DD", choice: 0-3, name} → your vote (one per guest, changeable)
@@ -113,6 +117,11 @@ const dayKey = (game, day) => `rm:hs:d:${day}:${game}`;
 const newsKey = (pid) => `rm:hs:news:${pid}`;
 // The guests who like a game ("Spiel liken", Marco 2026-10-21): a set of player hashes, so each guest counts once.
 const likesKey = (game) => `rm:hs:likes:${game}`;
+// Nicknames for the tables of the Stube's games, and what was played at the pool table
+// (Marco, 2026-12-30: "die tatsächlichen Nicknames und Scores"): hashes by player.
+const NICKS_KEY = "rm:hs:nicks";
+const POOL_KEY = "rm:hs:pool";
+const cleanNick = (v) => String(v || "").replace(/[\p{C}<>]/gu, "").replace(/\s+/g, " ").trim().slice(0, 16).trim();
 const pollKey = (day) => `rm:poll:${day}`;
 // Every catalog game or archive find that has had a like, so a GET knows which sets to count.
 const LIKED_KEY = "rm:hs:liked";
@@ -157,8 +166,26 @@ function parse(flat, me) {
 const range = (k, low, n = SHOW) => ["ZRANGE", k, 0, n - 1, ...(low ? [] : ["REV"]), "WITHSCORES"];
 
 async function table(game, week, me, day) {
-  const [flat] = await redis([range(day ? dayKey(game, day) : week ? weekKey(game, week) : key(game), GAMES[game].low)]);
-  return parse(flat || [], me ?? null);
+  const stube = game.startsWith("stube");
+  // All that is kept: the app shows everyone's best only, and one player may have many lines.
+  const [flat] = await redis([range(day ? dayKey(game, day) : week ? weekKey(game, week) : key(game), GAMES[game].low, stube ? KEEP : SHOW)]);
+  const rows = parse(flat || [], me ?? null);
+  if (!stube) return rows;
+  const pids = parse(flat || []).map((e) => e.pid);
+  const who = [...new Set(pids.filter(Boolean))];
+  if (!who.length) return rows;
+  const pool = game === "stubebillard";
+  const [nicks, played] = await redis([
+    ["HMGET", NICKS_KEY, ...who],
+    ...(pool ? [["HMGET", POOL_KEY, ...who.flatMap((p) => [`${p}:g`, `${p}:w`, `${p}:at`])]] : []),
+  ]);
+  return rows.map((r, i) => {
+    const n = who.indexOf(pids[i]);
+    if (n < 0) return r;
+    const [games, wins, at] = (played || []).slice(n * 3, n * 3 + 3).map((v) => Number(v) || 0);
+    // p: which lines belong to one player, without saying who.
+    return { ...r, p: n, ...(nicks?.[n] ? { nick: nicks[n] } : {}), ...(games ? { games, wins, at } : {}) };
+  });
 }
 
 const GAME_NAMES = {
@@ -269,6 +296,7 @@ export default async function handler(req, res) {
     if (req.query?.likes) return res.status(200).json({ likes: {}, mine: [], ready: false });
     if (req.query?.tops) return res.status(200).json({ tops: {}, ready: false });
     if (req.method === "POST" && "like" in body) return res.status(200).json({ ok: false, ready: false });
+    if (req.method === "POST" && ("nick" in body || "pool" in body)) return res.status(200).json({ ok: false, ready: false });
     if (req.query?.poll || (req.method === "POST" && "poll" in body)) return res.status(200).json({ votes: [], mine: null, ready: false });
     if (req.method === "POST" && ("push" in body || "prefs" in body || "challengeWon" in body || "adventOpened" in body)) return res.status(200).json({ ok: false });
   }
@@ -345,6 +373,18 @@ export default async function handler(req, res) {
         if (me && flat[i] === me) mine = Number(c);
       }
       return res.status(200).json({ votes, mine, ready: true });
+    }
+    if (req.method === "POST" && "nick" in body) {
+      if (!me) return res.status(200).json({ ok: false, ready: true });
+      const nick = cleanNick(body.nick);
+      if (BLOCKED.has(nick.toUpperCase())) return res.status(400).json({ error: "bad_nick" });
+      await redis([nick ? ["HSET", NICKS_KEY, me, nick] : ["HDEL", NICKS_KEY, me]]);
+      return res.status(200).json({ ok: true, nick, ready: true });
+    }
+    if (req.method === "POST" && "pool" in body) {
+      if (!me) return res.status(200).json({ ok: false, ready: true });
+      await redis([["HINCRBY", POOL_KEY, `${me}:g`, 1], ["HINCRBY", POOL_KEY, `${me}:w`, body.pool === true ? 1 : 0], ["HSET", POOL_KEY, `${me}:at`, Date.now()]]);
+      return res.status(200).json({ ok: true, ready: true });
     }
     if (req.method === "POST" && "push" in body) {
       if (!me) return res.status(200).json({ ok: false });
