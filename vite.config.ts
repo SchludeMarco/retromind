@@ -74,6 +74,24 @@ function newestNews(): string {
   return titles.find((t) => !/^(Dokumentation|Entwicklung)\b/.test(t)) ?? '';
 }
 
+// "Was ist neu?" ships the newest entries only: the whole CHANGELOG was over
+// 270 kB, longer than anyone scrolls. Everything stays in the file itself.
+const NEWS_IN_APP = 80;
+function recentNews(): Plugin {
+  return {
+    name: 'retromind-recent-news',
+    enforce: 'pre',
+    load(id) {
+      if (!/CHANGELOG\.md\?raw$/.test(id)) return;
+      const file = id.replace(/\?raw$/, '');
+      this.addWatchFile(file);
+      const text = readFileSync(file, 'utf8');
+      const starts = [...text.matchAll(/^- /gm)].map((m) => m.index);
+      return `export default ${JSON.stringify(starts.length > NEWS_IN_APP ? text.slice(0, starts[NEWS_IN_APP]) : text)}`;
+    },
+  };
+}
+
 // The Gemini API key is NOT exposed to the client anymore — all AI calls go
 // through the serverless functions in /api (see api/gemini.js). For local
 // development of those functions run `vercel dev` instead of `vite dev`.
@@ -82,7 +100,7 @@ export default defineConfig({
     port: 3000,
     host: '0.0.0.0',
   },
-  plugins: [react(), tailwindcss(), preloadStart()],
+  plugins: [recentNews(), react(), tailwindcss(), preloadStart()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),

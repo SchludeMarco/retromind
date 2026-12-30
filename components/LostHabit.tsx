@@ -41,7 +41,7 @@ export const LostHabit: React.FC = () => {
     <section aria-labelledby="rm-habit-title" className={`rm-habit${done ? ' is-done' : ' is-open'}`}>
       <div className="rm-habit-top">
         <span className="rm-habit-kicker">
-          🕯️ {tr('Lost habit of the day', 'Vergessene Gewohnheit des Tages')} #{habitNumber(day)}
+          {h.hobby ? `🛹 ${tr('Old hobby of the day', 'Hobby von früher')}` : `🕯️ ${tr('Lost habit of the day', 'Vergessene Gewohnheit des Tages')}`} #{habitNumber(day)}
         </span>
         {isNew && <span className="rm-habit-new">{tr('New', 'Neu')}</span>}
         {count > 0 && (
@@ -70,7 +70,7 @@ export const LostHabit: React.FC = () => {
         {done ? <><DrawnCheck /> {tr('Done! Tap to undo', 'Geschafft! Antippen zum Zurücknehmen')}</> : tr('I did it', 'Hab ich gemacht')}
       </button>
       <WeekTable week={week} count={count} />
-      <p className="rm-habit-tomorrow">⏰ {tr('Tomorrow another old habit comes back.', 'Morgen kommt die nächste alte Gewohnheit zurück.')}</p>
+      <p className="rm-habit-tomorrow">⏰ {tr('Tomorrow the next thing from back then comes back.', 'Morgen kommt das Nächste von früher zurück.')}</p>
     </section>
   );
 };

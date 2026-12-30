@@ -211,6 +211,19 @@ export const LIFE_QUESTIONS: LifeQuestion[] = [
     ],
   },
   {
+    id: 'hobby', multi: true, age: 13,
+    q: ['Which hobbies could you lose hours in?', 'Bei welchen Hobbys hast du früher die Zeit vergessen?'],
+    short: ['Hobbies', 'Hobbys'],
+    answers: [
+      any(['Football', 'Fußball']), any(['Building dens', 'Buden bauen']), any(['Drawing', 'Zeichnen']),
+      ['BMX', 1980, 2100], ['Skateboard', 1977, 2100], [['LAN parties', 'LAN-Partys'], 1996, 2010], [['Inline skating', 'Inliner fahren'], 1992, 2008],
+      [['Tuning virtual cars', 'Autos tunen (im Spiel)'], 2001, 2012], [['Trading cards', 'Sammelkarten'], 1996, 2100], [['Streetball', 'Streetball'], 1990, 2010],
+      [['Making mixtapes', 'Mixtapes aufnehmen'], 1972, 2000], [['Burning CDs', 'CDs brennen'], 1998, 2010], [['Slot car racing', 'Carrera-Bahn'], 1963, 1995],
+      [['Model building', 'Modellbau'], 1955, 1995], [['Model railway', 'Modelleisenbahn'], 1950, 1990], [['CB radio', 'CB-Funk'], 1975, 1995],
+      [['Typing in programs', 'Programme abtippen'], 1980, 1992], [['Moped tinkering', 'Am Mofa schrauben'], 1955, 1995], [['Breakdance', 'Breakdance'], 1983, 2005],
+    ],
+  },
+  {
     id: 'firstMobile', age: 18, notBefore: 1994,
     q: ['What was your first mobile phone?', 'Was war dein erstes Handy?'],
     short: ['First mobile', 'Erstes Handy'],

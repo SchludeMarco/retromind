@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 // The Grabbelkiste (Marco, 2026-10-13): a box where sayings and things from
 // the ticker on the start page end up when their floppy disk is tapped
-// (components/RetroTicker.tsx). It holds ticker ids (lib/tickerItems.ts),
+// (gaming/components/HallTicker.tsx). It holds ticker ids (lib/tickerItems.ts),
 // newest first, in one localStorage key, so it stays on this device.
 
 const KEY = 'retromind.grabbelkiste';

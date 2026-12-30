@@ -49,12 +49,6 @@ html[data-theme="retro-warm"] .rm-help-fab:hover,
 html[data-theme="retro-warm"] .rm-help-fab:focus-visible {
   background: #92400e;
 }
-html[data-theme="nachtschicht"] .rm-help-fab {
-  background: #1e2235;
-  color: #fbbf24;
-  border-color: #fbbf24;
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
-}
 
 .rm-help-panel {
   width: min(380px, calc(100vw - 2rem));

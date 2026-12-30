@@ -7,6 +7,18 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Hobbys von früher, mitten drin statt obendrauf** (2026-12-30, PR #576):
+  Aus dem Thema „Spielzeug“ sind „Hobbys“ geworden: Skateboard, LAN-Party,
+  Mixtapes, Carrera-Bahn und mehr zum Antippen, dazu sechs neue Quizfragen.
+  Die Karte „Alte Gewohnheit“ bringt jeden dritten Tag ein altes Hobby, das du
+  wieder ausgraben kannst, die Zugfahrt fragt danach, und beim Erkunden gibt es
+  „Hobbys & Spielzeug“. Ein eigener Bereich kommt dafür nicht dazu.
+- **RetroMind ist aufgeräumt und leichter** (2026-12-30, PR #576):
+  Im Fotoalbum sind die sechs Kacheln „Mehr von damals“ weg. Reisedatum und
+  Erinnerungsbuch gibt es im Zimmer schon, Jahrzehnte und Archiv waren nur
+  Vorschau. „Heute damals“ und das Familienbuch stehen jetzt direkt in der
+  Liste. Außerdem lädt die App die alten Designs nicht mehr mit, und „Was ist
+  neu?“ zeigt nur noch die neuesten 80 Einträge.
 - **Gaming-Edition: Musikvideos in der Halle** (2026-12-30, PR #575):
   Oben rechts, bei „Zocken“, „Tresen“ und „Advent“, leuchtet jetzt ein kleiner
   Fernseher: „Videos“. Ein Tipp, und das Musikvideo zum laufenden Song startet

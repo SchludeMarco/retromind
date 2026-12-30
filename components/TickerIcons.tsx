@@ -1,7 +1,7 @@
 import React from 'react';
 
 // The floppy disk (keep an entry) and the box (the Grabbelkiste) of the
-// tickers in both apps (components/RetroTicker.tsx, gaming/components/HallTicker.tsx).
+// ticker of the arcade (gaming/components/HallTicker.tsx).
 
 export const FloppyIcon: React.FC<{ saved?: boolean; className?: string }> = ({ saved = false, className = 'w-6 h-6' }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">

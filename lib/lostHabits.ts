@@ -15,6 +15,8 @@ import { dayKey, weekKey } from './dailyQuestion';
 
 export interface LostHabit {
   emoji: string;
+  /** An old hobby (OLD_HOBBIES), not a habit. */
+  hobby?: boolean;
   title: [string, string];
   then: [string, string];
   why: [string, string];
@@ -310,6 +312,84 @@ export const HABITS: LostHabit[] = [
   },
 ];
 
+// The hobbies of back then (Marco, 2026-12-30: "coole Hobbys von früher in die
+// RetroMind App aufnehmen, ohne sie sinnlos aufzuladen"): no area of their own,
+// every third day this card brings one of them instead of a habit.
+export const OLD_HOBBIES: LostHabit[] = [
+  {
+    emoji: '🛹', hobby: true,
+    title: ['Skateboard, BMX and inline skates', 'Skateboard, BMX und Inliner'],
+    then: ['The curb was the ramp, and whoever landed a trick was king of the street for a day.', 'Der Bordstein war die Rampe, und wer einen Trick stand, war für einen Tag König der Straße.'],
+    why: ['Balance, fresh air and that wobbly-knee feeling: no app gives you that.', 'Gleichgewicht, frische Luft und weiche Knie: Das gibt dir keine App.'],
+    try: ['Get the board, the bike or the skates out and do one lap. Helmet on!', 'Hol Board, Rad oder Inliner raus und dreh eine Runde. Mit Helm!'],
+  },
+  {
+    emoji: '🃏', hobby: true,
+    title: ['Swapping stickers and trading cards', 'Sticker und Karten tauschen'],
+    then: ['“Got it, got it, need it!” Half the schoolyard was a stock exchange.', '„Hab ich, hab ich, brauch ich!“ Der halbe Pausenhof war eine Börse.'],
+    why: ['Swapping gets people talking, and an old album tells more than a photo folder.', 'Beim Tauschen kommt man ins Reden, und ein altes Album erzählt mehr als ein Fotoordner.'],
+    try: ['Dig out your old album or cards and show someone your best piece.', 'Such dein altes Album oder deine Karten raus und zeig jemandem dein bestes Stück.'],
+  },
+  {
+    emoji: '✈️', hobby: true,
+    title: ['Building model kits', 'Modelle bauen'],
+    then: ['Glue on your fingers, tiny decals in a saucer of water, and planes hanging from the ceiling.', 'Kleber an den Fingern, winzige Abziehbilder im Wasserschälchen und Flugzeuge unter der Zimmerdecke.'],
+    why: ['An hour with small parts clears the head, and in the end something stands on the shelf.', 'Eine Stunde mit Kleinteilen macht den Kopf frei, und am Ende steht etwas im Regal.'],
+    try: ['Start a small kit, or dust off an old model and give it a good place.', 'Fang einen kleinen Bausatz an, oder entstaube ein altes Modell und gib ihm einen Ehrenplatz.'],
+  },
+  {
+    emoji: '🖥️', hobby: true,
+    title: ['LAN party', 'LAN-Party'],
+    then: ['You lugged tower and tube monitor to a friend’s basement. Two hours of cables, then playing until sunrise.', 'Man schleppte Tower und Röhrenmonitor in den Keller eines Freundes. Zwei Stunden Kabel, dann zocken bis zum Morgengrauen.'],
+    why: ['Cheering in the same room beats any headset.', 'Zusammen im selben Raum jubeln schlägt jedes Headset.'],
+    try: ['Invite one friend to play side by side, no matter on what.', 'Lade einen Freund zum Zocken nebeneinander ein, egal woran.'],
+  },
+  {
+    emoji: '🪁', hobby: true,
+    title: ['Flying a kite', 'Drachen steigen lassen'],
+    then: ['An autumn field, a homemade kite and a knotted tail made of paper bows.', 'Ein Stoppelfeld im Herbst, ein selbst gebauter Drachen und ein Schwanz aus Papierschleifen.'],
+    why: ['You look up for half an hour instead of down at a screen.', 'Man schaut eine halbe Stunde nach oben statt nach unten aufs Display.'],
+    try: ['Wait for a windy day and go out with a kite, well away from power lines.', 'Warte auf einen windigen Tag und geh mit einem Drachen raus, weit weg von Stromleitungen.'],
+  },
+  {
+    emoji: '🏎️', hobby: true,
+    title: ['Slot cars and RC cars', 'Carrera-Bahn und ferngesteuerte Autos'],
+    then: ['The track ran under the bed and through the hall, and in the second bend everybody flew off.', 'Die Bahn ging unterm Bett durch bis in den Flur, und in der zweiten Kurve flogen alle raus.'],
+    why: ['Racing with your own hands and someone next to you is still the best kind.', 'Rennen mit den eigenen Händen und jemandem daneben sind immer noch die besten.'],
+    try: ['Set up a track or charge up an old RC car, and race someone for the washing-up.', 'Bau eine Bahn auf oder lad ein altes RC-Auto, und fahrt um den Abwasch.'],
+  },
+  {
+    emoji: '✏️', hobby: true,
+    title: ['Drawing comics and logos', 'Comics und Schriftzüge zeichnen'],
+    then: ['Band logos on the pencil case, graffiti letters in the maths book.', 'Bandlogos auf dem Mäppchen, Graffiti-Buchstaben im Matheheft.'],
+    why: ['Drawing slows you down, and it does not have to be good.', 'Zeichnen bremst einen aus, und gut werden muss es nicht.'],
+    try: ['Draw the logo of your favorite band from memory.', 'Zeichne das Logo deiner Lieblingsband aus dem Kopf.'],
+  },
+  {
+    emoji: '🪀', hobby: true,
+    title: ['Yo-yo and marbles', 'Jo-Jo und Murmeln'],
+    then: ['One pocket full of marbles, in the other a yo-yo, and break was always too short.', 'Eine Hosentasche voll Murmeln, in der anderen ein Jo-Jo, und die Pause war immer zu kurz.'],
+    why: ['Five minutes of skill instead of five minutes of scrolling.', 'Fünf Minuten Geschick statt fünf Minuten Scrollen.'],
+    try: ['Practice one trick until it works three times in a row.', 'Übe einen Trick, bis er dreimal hintereinander klappt.'],
+  },
+  {
+    emoji: '🏀', hobby: true,
+    title: ['Shooting hoops and kicking a ball', 'Körbe werfen und bolzen'],
+    then: ['Two jackets were the goal, and whoever owned the ball decided when it was over.', 'Zwei Jacken waren das Tor, und wem der Ball gehörte, der bestimmte, wann Schluss ist.'],
+    why: ['No course, no membership: a ball and someone to play with is enough.', 'Kein Kurs, kein Vertrag: Ein Ball und jemand zum Mitspielen reichen.'],
+    try: ['Take a ball to the nearest court or meadow for twenty minutes.', 'Nimm einen Ball und geh zwanzig Minuten auf den nächsten Platz oder die nächste Wiese.'],
+  },
+  {
+    emoji: '🌳', hobby: true,
+    title: ['Building dens and tree houses', 'Buden und Baumhäuser bauen'],
+    then: ['Pallets, a hammer from dad’s cellar and a password nobody else knew.', 'Paletten, der Hammer aus Papas Keller und ein Passwort, das sonst keiner kannte.'],
+    why: ['Building a hideout together makes a small adventure out of an ordinary day.', 'Zusammen ein Versteck bauen macht aus einem normalen Tag ein kleines Abenteuer.'],
+    try: ['Build a den: in the woods, in the garden or with blankets in the living room.', 'Bau eine Bude: im Wald, im Garten oder mit Decken im Wohnzimmer.'],
+  },
+];
+const HOBBY_START = '2026-12-31';
+const HOBBY_EVERY = 3;
+
 const toUtc = (day: string) => Date.UTC(Number(day.slice(0, 4)), Number(day.slice(5, 7)) - 1, Number(day.slice(8, 10)));
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
@@ -320,9 +400,13 @@ export function habitNumber(day = dayKey()): number {
 
 /** Today's habit, the same for everyone. Every habit comes once before any comes back. */
 export function habitOfDay(day = dayKey()): LostHabit {
+  const since = Math.round((toUtc(day) - toUtc(HOBBY_START)) / 86_400_000);
+  if (since >= 0 && since % HOBBY_EVERY === 0) return OLD_HOBBIES[(since / HOBBY_EVERY) % OLD_HOBBIES.length];
+  // The habits carry on where they were, the hobby days left out.
+  const turn = habitNumber(day) - 1 - (since >= 0 ? Math.floor(since / HOBBY_EVERY) + 1 : 0);
   let step = 7;
   while (gcd(step, HABITS.length) !== 1) step++;
-  return HABITS[mod((habitNumber(day) - 1) * step, HABITS.length)];
+  return HABITS[mod(turn * step, HABITS.length)];
 }
 
 function gcd(a: number, b: number): number {

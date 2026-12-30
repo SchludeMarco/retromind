@@ -50,7 +50,8 @@ const DE_DB: ContentDatabase = {
       { id: '70-5', category: 'music', song: 'ABBA Dancing Queen', term: 'ABBA-Fieber', knowledge: 'Waterloo und Dancing Queen – niemand kam an den Schweden vorbei.', question: 'Kannst du heute noch mitsingen, wenn "Mamma Mia" im Radio läuft?' },
       { id: '70-6', category: 'tech', term: 'Polaroid-Kamera', knowledge: 'Magie pur: Das Foto kam sofort aus der Kamera und entwickelte sich vor deinen Augen.', question: 'Was war das Motiv deines allerersten Sofortbildes?' },
       { id: '70-7', category: 'lifestyle', term: 'Rollschuhe', knowledge: 'Echte Rollen zum Anschnallen an die Straßenschuhe, kein Inline-Quatsch.', question: 'Auf welchem Asphalt hast du dir die ersten Schürfwunden geholt?' },
-      { id: '70-8', category: 'food', term: 'Prickel-Pit', knowledge: 'Die Brausetabletten, die so herrlich auf der Zunge prickelten.', question: 'Hast du sie gelutscht oder heimlich im Wasserglas aufgelöst?' }
+      { id: '70-8', category: 'food', term: 'Prickel-Pit', knowledge: 'Die Brausetabletten, die so herrlich auf der Zunge prickelten.', question: 'Hast du sie gelutscht oder heimlich im Wasserglas aufgelöst?' },
+      { id: '70-9', category: 'toy', term: 'Modellbau', knowledge: 'Aus Plastikteilen wurden Flugzeuge, Schiffe und Rennwagen. Kleber und Geduld gehörten dazu.', question: 'Welches Modell war dein ganzer Stolz, und was wurde daraus?' }
     ]
   },
   '1980': {
@@ -70,7 +71,8 @@ const DE_DB: ContentDatabase = {
       { id: '80-5', category: 'toy', term: 'He-Man / She-Ra', knowledge: 'Die Master of the Universe kämpften in jedem Kinderzimmer gegen Skeletor.', question: 'Hattest du die "Power of Grayskull" in deiner Spielzeugkiste?' },
       { id: '80-6', category: 'music', song: 'Nena 99 Luftballons', term: 'NDW', knowledge: 'Die Neue Deutsche Welle brachte 99 Luftballons und den Sternenhimmel.', question: 'Welcher deutsche Song war dein absoluter Party-Hit?' },
       { id: '80-7', category: 'lifestyle', term: 'Stulpen', knowledge: 'Nicht nur für Aerobic-Fans ein Muss, sondern auch im Alltag getragen.', question: 'Hattest du sie in Neonfarben oder eher dezent gestrickt?' },
-      { id: '80-8', category: 'food', term: 'Magic Gum', knowledge: 'Das Kaugummi, das im Mund knallte und explodierte.', question: 'Hat es dich beim ersten Mal auch so erschreckt?' }
+      { id: '80-8', category: 'food', term: 'Magic Gum', knowledge: 'Das Kaugummi, das im Mund knallte und explodierte.', question: 'Hat es dich beim ersten Mal auch so erschreckt?' },
+      { id: '80-9', category: 'toy', term: 'BMX & Skateboard', knowledge: 'Kleine Räder, große Sprünge: Die Straße wurde zur Rampe, das Knie zur Schürfwunde.', question: 'Welchen Trick hast du geübt, bis er endlich saß?' }
     ]
   },
   '1990': {
@@ -90,7 +92,8 @@ const DE_DB: ContentDatabase = {
       { id: '90-5', category: 'tech', term: 'Modem-Geräusch', knowledge: 'Das schrille Piepsen, wenn man ins "World Wide Web" ging.', question: 'Musstest du auch das Internet ausmachen, wenn jemand telefonieren wollte?' },
       { id: '90-6', category: 'toy', term: 'Diddl-Mäuse', knowledge: 'Blöcke, Stifte, Plüschtiere – die Maus mit den Riesenfüßen war überall.', question: 'Hast du die Blätter auch getauscht und in Folien gesammelt?' },
       { id: '90-7', category: 'lifestyle', term: 'Schnullerketten', knowledge: 'Plastikschnuller um den Hals – ein seltsames Mode-Accessoire der Techno-Zeit.', question: 'Hattest du eine ganze Sammlung in verschiedenen Farben?' },
-      { id: '90-8', category: 'food', term: 'Center Shock', knowledge: 'Das extrem saure Kaugummi, das einem das Gesicht verzog.', question: 'Wer in deiner Clique konnte die sauerste Miene am längsten halten?' }
+      { id: '90-8', category: 'food', term: 'Center Shock', knowledge: 'Das extrem saure Kaugummi, das einem das Gesicht verzog.', question: 'Wer in deiner Clique konnte die sauerste Miene am längsten halten?' },
+      { id: '90-9', category: 'toy', term: 'Sticker & Karten tauschen', knowledge: '„Hab ich, hab ich, brauch ich!“ In jeder Pause wurde gehandelt.', question: 'Welches Bild oder welche Karte hat dir ewig gefehlt?' }
     ]
   },
   '2000': {
@@ -110,7 +113,8 @@ const DE_DB: ContentDatabase = {
       { id: '00-5', category: 'tech', term: 'USB-Sticks', knowledge: 'Endlich keine Disketten mehr, die beim ersten Kratzer kaputtgingen.', question: 'Was war die gigantische Kapazität deines ersten Sticks? 128 MB?' },
       { id: '00-6', category: 'lifestyle', term: 'Low-Rise Jeans', knowledge: 'Die Hosen konnten nicht tief genug sitzen – danke Britney Spears.', question: 'Hast du den Trend mitgemacht oder fandest du ihn damals schon schrecklich?' },
       { id: '00-7', category: 'music', song: 'Crazy Frog Axel F', term: 'Jamba-Sparabo', knowledge: 'Der Crazy Frog verfolgte uns als Klingelton im Fernsehen.', question: 'Bist du auch in die Klingelton-Falle getappt?' },
-      { id: '00-8', category: 'food', term: 'Bubble Tea', knowledge: 'Die bunten Perlen eroberten plötzlich jede deutsche Innenstadt.', question: 'Erste Reaktion: Lecker oder "was glibbert da in meinem Mund"?' }
+      { id: '00-8', category: 'food', term: 'Bubble Tea', knowledge: 'Die bunten Perlen eroberten plötzlich jede deutsche Innenstadt.', question: 'Erste Reaktion: Lecker oder "was glibbert da in meinem Mund"?' },
+      { id: '00-9', category: 'toy', term: 'LAN-Party', knowledge: 'Rechner und Röhrenmonitore wurden in den Keller geschleppt, dann wurde bis zum Morgen gezockt.', question: 'Bei wem im Keller habt ihr gespielt, und was?' }
     ]
   },
   '2010': {
@@ -176,7 +180,8 @@ const EN_DB: ContentDatabase = {
       { id: '70-5', category: 'music', song: 'ABBA Dancing Queen', term: 'ABBA Fever', knowledge: 'Waterloo and Dancing Queen – nobody could escape the Swedes.', question: 'Can you still sing along when “Mamma Mia” comes on the radio?' },
       { id: '70-6', category: 'tech', term: 'Polaroid Camera', knowledge: 'Pure magic: the photo slid right out of the camera and developed before your eyes.', question: 'What was in your very first instant photo?' },
       { id: '70-7', category: 'lifestyle', term: 'Roller Skates', knowledge: 'Real metal skates you strapped onto your street shoes – none of that inline nonsense.', question: 'On which stretch of pavement did you get your first scraped knees?' },
-      { id: '70-8', category: 'food', term: 'Fizzy Candy Tablets', knowledge: 'Sherbet tablets (in Germany: “Prickel-Pit”) that fizzed so wonderfully on your tongue.', question: 'Did you suck on them or secretly dissolve them in a glass of water?' }
+      { id: '70-8', category: 'food', term: 'Fizzy Candy Tablets', knowledge: 'Sherbet tablets (in Germany: “Prickel-Pit”) that fizzed so wonderfully on your tongue.', question: 'Did you suck on them or secretly dissolve them in a glass of water?' },
+      { id: '70-9', category: 'toy', term: 'Model Kits', knowledge: 'Plastic parts turned into planes, ships and race cars. Glue and patience required.', question: 'Which model was your pride and joy, and what became of it?' }
     ]
   },
   '1980': {
@@ -196,7 +201,8 @@ const EN_DB: ContentDatabase = {
       { id: '80-5', category: 'toy', term: 'He-Man / She-Ra', knowledge: 'The Masters of the Universe battled Skeletor in every kid’s bedroom.', question: 'Did you have “the Power of Grayskull” in your toy box?' },
       { id: '80-6', category: 'music', song: 'Nena 99 Luftballons', term: 'German New Wave', knowledge: 'The “Neue Deutsche Welle” gave the world 99 Luftballons – 99 red balloons.', question: 'Which song was your absolute party hit?' },
       { id: '80-7', category: 'lifestyle', term: 'Leg Warmers', knowledge: 'Not just a must for aerobics fans – people wore them every day.', question: 'Were yours neon-bright or more subtle and knitted?' },
-      { id: '80-8', category: 'food', term: 'Pop Rocks', knowledge: 'The candy that crackled and popped in your mouth.', question: 'Did it startle you the first time, too?' }
+      { id: '80-8', category: 'food', term: 'Pop Rocks', knowledge: 'The candy that crackled and popped in your mouth.', question: 'Did it startle you the first time, too?' },
+      { id: '80-9', category: 'toy', term: 'BMX & Skateboards', knowledge: 'Small wheels, big jumps: the street became a ramp, and your knees paid for it.', question: 'Which trick did you practice until you finally nailed it?' }
     ]
   },
   '1990': {
@@ -216,7 +222,8 @@ const EN_DB: ContentDatabase = {
       { id: '90-5', category: 'tech', term: 'Dial-Up Sound', knowledge: 'That screeching beep when you logged on to the “World Wide Web”.', question: 'Did you have to get off the internet whenever someone needed the phone?' },
       { id: '90-6', category: 'toy', term: 'Trading Stationery', knowledge: 'Notepads, pens, plush toys – collectible stationery (in Germany: Diddl, the mouse with giant feet) was everywhere.', question: 'Did you trade sheets too and collect them in plastic sleeves?' },
       { id: '90-7', category: 'lifestyle', term: 'Pacifier Necklaces', knowledge: 'Plastic pacifiers around your neck – a strange fashion accessory of the rave era.', question: 'Did you have a whole collection in different colors?' },
-      { id: '90-8', category: 'food', term: 'Warheads', knowledge: 'Super-sour candy that made your whole face scrunch up.', question: 'Who in your crew could keep the sourest face the longest?' }
+      { id: '90-8', category: 'food', term: 'Warheads', knowledge: 'Super-sour candy that made your whole face scrunch up.', question: 'Who in your crew could keep the sourest face the longest?' },
+      { id: '90-9', category: 'toy', term: 'Swapping Stickers & Cards', knowledge: '“Got it, got it, need it!” Every break was trading time.', question: 'Which sticker or card were you missing forever?' }
     ]
   },
   '2000': {
@@ -236,7 +243,8 @@ const EN_DB: ContentDatabase = {
       { id: '00-5', category: 'tech', term: 'USB Flash Drives', knowledge: 'Finally, no more floppy disks that died at the first scratch.', question: 'What was the gigantic capacity of your first flash drive? 128 MB?' },
       { id: '00-6', category: 'lifestyle', term: 'Low-Rise Jeans', knowledge: 'Pants could never sit low enough – thanks, Britney Spears.', question: 'Did you go along with the trend, or did you already hate it back then?' },
       { id: '00-7', category: 'music', song: 'Crazy Frog Axel F', term: 'Ringtone Subscriptions', knowledge: 'Crazy Frog chased us across every TV channel as a ringtone ad.', question: 'Did you fall into the ringtone trap, too?' },
-      { id: '00-8', category: 'food', term: 'Bubble Tea', knowledge: 'Those colorful pearls suddenly popped up in every downtown.', question: 'First reaction: yummy, or “what’s that squishy thing in my mouth”?' }
+      { id: '00-8', category: 'food', term: 'Bubble Tea', knowledge: 'Those colorful pearls suddenly popped up in every downtown.', question: 'First reaction: yummy, or “what’s that squishy thing in my mouth”?' },
+      { id: '00-9', category: 'toy', term: 'LAN Party', knowledge: 'Computers and tube monitors were hauled into the basement, then everyone played until morning.', question: 'Whose basement was it, and what did you play?' }
     ]
   },
   '2010': {

@@ -16,7 +16,7 @@ same tokens with their own character.
 | Start | the time machine pulls you into the dial (spiral, rings, light, iris) + sound | `SplashScreen`, `lib/clockSounds.ts` `playWarp` |
 | Name + birthday | still in the dark clock room: a paper *ticket to your past* | `components/VerifyGate.tsx` |
 | "Set the clock" | the hands race backwards, the room opens like an iris | `VerifyGate`, `App.tsx` (`arrival`) |
-| Home | the living room (Stube): where the traveller lives between trips | `components/LivingRoom.tsx` |
+| Home | the living room (Stube): where the traveller lives between trips | `components/StubeHub.tsx` |
 | Every stop | the journey bar: a little clock whose hand points at the stop | `components/JourneyBar.tsx` |
 
 The living room, the TV, the record player and the memory book are places

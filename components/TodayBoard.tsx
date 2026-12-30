@@ -86,7 +86,7 @@ export const TodayBoard: React.FC<{
 
   const tiles: { id: TodayId; icon: string; kicker: string; title: string }[] = [
     { id: 'riddle', icon: '🕰️', kicker: tr(`Year riddle #${riddleNumber(day)}`, `Jahresrätsel #${riddleNumber(day)}`), title: tr('Which year is this?', 'Welches Jahr ist das?') },
-    { id: 'habit', icon: habit.emoji, kicker: tr('Lost habit', 'Alte Gewohnheit'), title: sayHabit(habit.title) },
+    { id: 'habit', icon: habit.emoji, kicker: habit.hobby ? tr('Old hobby', 'Hobby von früher') : tr('Lost habit', 'Alte Gewohnheit'), title: sayHabit(habit.title) },
     { id: 'poll', icon: poll.emoji, kicker: tr('Back-then poll', 'Damals-Umfrage'), title: sayPoll(poll.q) },
     { id: 'daily', icon: '💬', kicker: tr('Question of the day', 'Frage des Tages'), title: tr('A little question about back then', 'Eine kleine Frage zu früher') },
   ];

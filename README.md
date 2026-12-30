@@ -65,7 +65,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 - **Dein Thema** ([`lib/topics.ts`](lib/topics.ts), [`lib/topicQuiz.ts`](lib/topicQuiz.ts),
   [`components/TopicCheck.tsx`](components/TopicCheck.tsx),
   [`components/TopicTeaser.tsx`](components/TopicTeaser.tsx)) – bei jedem Start nach
-  der Landung: „Was interessiert dich gerade am meisten?“ mit zwölf Themen. Dann
+  der Landung: „Was interessiert dich gerade am meisten?“ mit zwölf Themen (Hobbys und
+  Spielzeug sind seit 2026-12-30 eines davon). Dann
   drei Fragen dazu, eine über einen selbst (die Antwort kommt ins
   Erinnerungsbuch) und zwei zum Raten mit einer kleinen Geschichte. Fragen über
   einen selbst haben Antworten zum Antippen und ein Feld für eigene Worte,
@@ -98,7 +99,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   der Computer (Heimcomputer im Jugendzimmer der 80er, PC in dem der 90er und in
   den Zimmern der 2000er; öffnet die Spielhalle sofort, ohne Zwischenseite), das Kassettenradio (Radio, Musik
   meiner Kindheit, Lieblingssongs), das Fotoalbum auf dem Couchtisch
-  (Zugfahrt, Buch, dein Jahr, „Mehr von damals“), das Fenster (startet Back to
+  (Zugfahrt, Buch, dein Jahr, Heute damals, Familienbuch), das Fenster (startet Back to
   the Future sofort mit dem Zeitsprung, ohne Zwischenseite) und das Telefon (Gäste-Chat, RetroMind
   immer zur Hand). Ein Tipp lässt den Gegenstand aufleuchten und zoomt in den
   Bereich, „Zurück in die Stube“ oder die Zurück-Taste des Handys führt
@@ -402,7 +403,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Jahresrätsel jeden Tag eine Karte im warmen Sepia-Look mit etwas, das man
   früher ständig gemacht hat und heute kaum noch macht, obwohl es sich lohnt
   (40 handverlesene Gewohnheiten, zweisprachig, für alle Gäste am selben Tag
-  dieselbe): „Früher“, „Warum es noch heute gut ist“ und eine kleine
+  dieselbe; jeden dritten Tag stattdessen eines von zehn **Hobbys von früher**,
+  von Skateboard bis LAN-Party): „Früher“, „Warum es noch heute gut ist“ und eine kleine
   Challenge. „Hab ich gemacht“ hakt den Tag ab; die Anzahl der Woche geht mit
   Kürzel in die Wochentabelle „Old-School-Helden dieser Woche“
   ([`api/highscores.js`](api/highscores.js), Spiel `habit` mit Wochentabelle,
@@ -474,8 +476,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Tapeten-Hintergrund, Papierkarten und Holzleisten. Auf Wunsch zeigt das
   Fenster das echte Wetter (Regen, Schnee, Gewitter, Nebel, Wolken) über
   Open-Meteo, mit Standort oder eingegebenem Ort, nur nach Einschalten
-  ([`components/LivingRoom.tsx`](components/LivingRoom.tsx),
-  [`components/CozyRoom.tsx`](components/CozyRoom.tsx),
+  ([`components/CozyRoom.tsx`](components/CozyRoom.tsx),
   [`lib/roomSounds.ts`](lib/roomSounds.ts), [`lib/weather.ts`](lib/weather.ts)).
   Nach der Landung ist die Stube **im Stil deines Jahrzehnts eingerichtet**
   (Tapete, Couch, Kissen, Vorhänge und ein Radio der Zeit auf der
@@ -520,8 +521,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   kein Server. Neue Sensationen kommen als Zeile in `lib/sinceThen.ts` dazu.
 - **Logo = zurück in die Stube** – ein Tipp auf die geflügelte Uhr oben
   führt von jeder Station direkt in die Stube
-  ([`components/WarmChrome.tsx`](components/WarmChrome.tsx),
-  [`components/Header.tsx`](components/Header.tsx))
+  ([`components/WarmChrome.tsx`](components/WarmChrome.tsx))
 - **Stuben-Ecke in jeder Station** – über jeder Station der Reise steht eine
   eigene Ecke der Stube (Sessel, Fernseher, Plattenspieler, Schreibtisch,
   Bücherregal, Kuchen), mit der schlafenden Katze und je einem Ding zum
@@ -585,8 +585,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`lib/season.ts`](lib/season.ts),
   [`components/ChristmasDeco.tsx`](components/ChristmasDeco.tsx)).
 - **Adventskalender** – ab dem 1. Dezember ein Tannenbaum oben rechts beim
-  Gaming-Joystick (in Klassik und Nachtschicht direkt darunter, in den
-  Designs mit Kopfleiste daneben; in allen Designs, auf jeder Seite; er leuchtet mit der
+  Gaming-Joystick (auf jeder Seite; er leuchtet mit der
   Tageszahl, solange das heutige Türchen zu ist, und öffnet den Kalender
   direkt, [`components/AdventCorner.tsx`](components/AdventCorner.tsx)) und
   eine Kachel beim Erkunden. **Ein Kalender für beide Apps** (seit
@@ -606,21 +605,6 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   vor Dezember eine Vorschau mit allen Türchen
   ([`phases/AdventSection.tsx`](phases/AdventSection.tsx),
   [`lib/advent.ts`](lib/advent.ts)).
-- **Laufband mit Sprüchen von damals** – unten auf der Startseite laufen
-  Sprüche und Alltagsdinge aus den Jahrzehnten vorbei (deutsch und
-  amerikanisch, das eigene Jahrzehnt öfter). Ein Tipp auf die Diskette
-  dahinter legt sie in die **Grabbelkiste**, die vorn im Laufband zählt und
-  alles Gesammelte zeigt (dieselbe Kiste wie im Gaming-Ticker). Ein Tipp auf den Spruch selbst erklärt, woher er
-  kommt. Dazu kommt ein Satz zu jedem Jahr mit seinem Nummer-1-Hit. Langsam,
-  mit Pause-Knopf, hält bei Berührung an, lässt sich mit dem Finger oder der
-  Maus hin und her schieben (mit Schwung) und mit ‹ › eine Meldung vor oder
-  zurück blättern. Es geht nie aus: Neue Meldungen kommen laufend nach, ist
-  alles einmal durch, holt die KI frische dazu, und die zuletzt gezeigten
-  merkt sich das Gerät zum Zurückblättern
-  ([`components/RetroTicker.tsx`](components/RetroTicker.tsx),
-  [`components/TickerTrack.tsx`](components/TickerTrack.tsx),
-  [`lib/tickerFeed.ts`](lib/tickerFeed.ts),
-  [`lib/tickerItems.ts`](lib/tickerItems.ts)).
 - **Geführte Reise in 7 Halten** – `intro → onboarding → induction → exploration → diary → book → finish`
   (Zuhause, Dein Profil, Deine Zeit, Erkunden, Tagebuch, Erinnerungsbuch,
   Ankunft). Jeder Halt heißt überall gleich
@@ -694,11 +678,6 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   „Zum Modul: Gaming“ im Schnellzugriff; alle nehmen Ton- und Google-Einstellung mit
   ([`components/GamingCorner.tsx`](components/GamingCorner.tsx),
   [`lib/gamingLink.ts`](lib/gamingLink.ts)).
-- **Etappen frei wählen** – sobald eine Reise begonnen ist, zeigt die Startseite
-  „Deine Etappen“: Profil, Eindrücke, Erkunden, Tagebuch, Erinnerungsbuch und
-  Abschluss als Kacheln, jede jederzeit antippbar, die zuletzt besuchte markiert
-  ([`components/JourneyStages.tsx`](components/JourneyStages.tsx)). Auch in
-  der Reiseleiste ist jeder Halt antippbar.
 - **Personalisiertes Onboarding** – Name, Geburtsdatum, optional Geschlecht,
   Interessen und Lieblingsbands (freiwillig, eigene Eingabe oder per Tipp aus
   „Ideen gefällig?“: zuerst Bands, die zu deinen Favoriten passen, dann
@@ -928,13 +907,6 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   „Weiterfahren“-Knopf.
   Die Spielhalle zeigt im Dezember die Adventstür
   des Tages.
-- **Aufgeräumte Stube** (Retro Warm, [`phases/IntroPhase.tsx`](phases/IntroPhase.tsx)) –
-  oben der nächste Schritt (die Zugfahrt mit „Wieder einsteigen“), darunter
-  die Stube zum Antippen und die Frage des Tages. Alles Weitere wartet unter
-  „Mehr von damals“ hinter sechs Kacheln, die sich an Ort und Stelle öffnen:
-  Reisedatum, Heute damals, Jahrzehnte, Archiv, Familienbuch und
-  Erinnerungsbuch. Der Begrüßungstext („Hol dir eine Decke …“) kommt nur beim
-  ersten Besuch; App-Installation und Kalender stehen in der Seitenleiste.
 - **Spotify-Login (optional)** – „Mit Spotify anmelden“ (Authorization Code +
   PKCE, komplett clientseitig, kein eigener Auth-Server) holt Name und
   Premium-/Free-Status ab. Mit **Spotify Premium** läuft die Musik
@@ -1117,10 +1089,6 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Unter dem Knopf sitzt ein Schalter „Echte Hits deines Jahrzehnts“: Hier
   wird die Musik von Spotify erlaubt, mit kurzem Datenschutz-Hinweis. Wer ihn
   nicht anfasst, wird erst nach dem Namensformular gefragt, nicht mittendrin.
-- **„Deine Zeit“ auf der Startseite** – solange die Reise noch nicht
-  begonnen hat, zeigt die Startseite das eigene Jahrzehnt: Titel, sechs
-  Stichworte von damals und drei Postkarten zum Öffnen
-  ([`components/EraSpotlight.tsx`](components/EraSpotlight.tsx)).
 - **Fortschritt des Erinnerungsbuchs** – jede beantwortete Frage ist eine
   Seite, das Tagebuch eine weitere; ein Balken zeigt „x von 10 Seiten“ auf der
   Startseite, in der Etappe „Erinnerungsbuch“ und über dem Buch selbst
@@ -1137,8 +1105,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 - **Kopfbereich mit Logo** – das Metal-Logo: eine Uhr mit Klingenflügeln und
   Blitzzeigern, darunter „RetroMind“ in Chrom und Feuer, mit dem Slogan „The
   power of your past“ als Untertitel. Ab und zu zieht ein Lichtschimmer
-  darüber (nicht bei weniger Bewegung;
-  [`components/Header.tsx`](components/Header.tsx)). Die Vektor-Vorlagen für
+  darüber (nicht bei weniger Bewegung). Die Vektor-Vorlagen für
   Logo, Schriftzug und Emblem (die kleine Uhr mit silbernen Flügeln in der
   Kopfleiste) liegen in [`docs/logo/`](docs/logo/), das App-Symbol entsteht
   daraus mit [`scripts/app-icon.py`](scripts/app-icon.py). In `docs/logo/`
@@ -1193,16 +1160,9 @@ neuem Tab öffnen“. Bei „Bewegung reduzieren“ gibt es statt des Sprungs ei
 ruhiges Überblenden.
 
 - **Fotoalbum-Look:** eigener Bereich „Future“ in der Leiste unten
-  (`AlbumTimetravel` in
-  [`components/album/AlbumChrome.tsx`](components/album/AlbumChrome.tsx)) mit
-  Karte und Sprüngen in die Bereiche; unter der Stube eine Karte direkt ins Denklabor; ein Punkt, bis sie einmal offen
+  ([`components/album/AlbumChrome.tsx`](components/album/AlbumChrome.tsx)),
+  der den Zeitsprung sofort startet; unter der Stube eine Karte direkt ins Denklabor; ein Punkt, bis sie einmal offen
   war; dazu „⚡ Back to the Future“ im Menü.
-- **Klassisch und Nachtschicht:** das Symbol mit „Future“ oben rechts, Gaming
-  gegenüber; in Retro Warm oben in der Leiste
-  ([`components/TimetravelCorner.tsx`](components/TimetravelCorner.tsx)).
-- **Andere Looks:** die Neon-Karte auf der Startseite
-  ([`components/TimetravelTeaser.tsx`](components/TimetravelTeaser.tsx)) und
-  „⚡ Back to the Future“ in den Steuerelementen, jeweils mit „Neu“.
 - **Gästeliste:** `back-to-the-future` steht in `APP_IDS`, `APP_ORIGINS`
   und den App-Namen ([`api/_guests.js`](api/_guests.js)), also in Omni Admin
   einzeln freigebbar (`retromind-timetravel` ist dort raus). Die App fragt
@@ -1851,8 +1811,6 @@ Ideen nur für die Gaming-Edition stehen in deren
 - **Adventskalender jedes Jahr neu:** Für jedes Jahr eine andere Füllung
   der 24 Türchen, damit es im nächsten Dezember wieder Überraschungen gibt.
 
-- **Grabbelkiste im Erinnerungsbuch:** Die gesammelten Sprüche könnten als
-  eigene Seite ins Erinnerungsbuch und mit ins Google-Drive-Backup.
 
 - **Jahrzehnt 2020er (und 1950er) in der Zeitreise:** Wer nach etwa 2012
   geboren ist, hatte seine Grundschulzeit in den 2020ern, wer vor etwa 1952

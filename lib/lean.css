@@ -7,12 +7,6 @@ html.rm-lean *, html.rm-lean *::before, html.rm-lean *::after {
 }
 html.rm-lean .crt-overlay { mix-blend-mode: normal; animation: none !important; }
 html.rm-lean .crt-glass, html.rm-lean .crt-glass::after { animation: none; }
-html.rm-lean :is(
-  .retro-photo-live, .splash-start-tilt, .rm-go-button, .rm-phase-nav .rm-next, .rm-cta-breathe,
-  .advent-door-front, .rm-splash-spotify, .rm-nextstep.is-due, .rm-riddle.is-open, .rm-habit.is-open,
-  .rm-poll.is-open, .rm-advent-tree, .rm-stube-tv, .rm-stube-lampglow, .rm-stube-lava,
-  .music-dock-knob.playing, .rm-gaming-corner img
-) { animation: none; }
 html.rm-lean .rm-go-brand .rm-tm-title { animation-name: rmLeanPulse; }
 html.rm-lean :is(.rm-go-brand .rm-tm-sub, .rm-go-button .rm-flux-label) { animation-name: rmLeanPulse; }
 @keyframes rmLeanPulse { 50% { transform: scale(1.05); } }
@@ -33,15 +27,8 @@ html.rm-lean .rm-stube-breath { animation: none; }
 html.rm-splash-up .rm-stube-room { content-visibility: hidden; }
 
 /* Eco: decoration stands still, only what answers a finger or tells something moves. */
-html.rm-eco :is(
-  .rm-go-brand, .rm-go-gate .rm-preload, .rm-go-toggles, .rm-exhaust, .splash-content .rm-tc-mini, .rm-tc-row,
-  .rm-tm-title, .rm-tm-sub, .rm-flux-label, .rm-flux-core, .rm-ring-light *, .rm-sky-flash, .mc-flash,
-  .rm-stube-breath, .rm-stube-glass, .rm-stube-badge, .rm-glow, .rm-glow *,
-  .xmas-bulbs span, .rm-logo-glint, .rm-land-call:not(.is-held), .rm-youth-letter, .rm-flicker, .rm-preload-slot *
-):not(.is-turning):not(.is-warping *) { animation: none !important; }
 html.rm-eco .rm-land-call { animation: none !important; }
 html.rm-eco .crt-overlay { animation: none !important; mix-blend-mode: normal; }
-html.rm-eco :is(.xmas-snow, .xmas-sparks, .rm-ambient, .rm-stube-dust, .rm-stube-notes, .rm-logo-glint, .rm-glow-party b, .rm-glow-speaker, .rm-ring-light) { display: none !important; }
 html.rm-eco :is(.rm-stube-lampglow, .rm-stube-lava, .rm-land-flash) { mix-blend-mode: normal; }
 html.rm-eco :is(.rm-stube-scene, .rm-stube-hits) { transition: none; transform: none; }
 /* The room itself stays still while the engine roars; the flames and the button tell it. */

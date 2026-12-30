@@ -56,7 +56,6 @@
 .rm-gy-check .rm-gy-cover { aspect-ratio: 1 / 1.12; }
 .rm-gy-check .rm-gy-go { position: sticky; bottom: 0; }
 .rm-gy-check .rm-mission-card.is-end h2 { font-size: clamp(27px, 8vw, 40px); overflow-wrap: anywhere; }
-.rm-mission .rm-gy-mission { border-color: #ff8a1f; background: #321a0d; }
 
 /* The area. */
 .rm-stube-sheet-body:has(> .rm-gy) { background: #0d0920; }
