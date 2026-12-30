@@ -145,6 +145,7 @@ function update() {
   // With sound off (or in the background) it stays as it was.
   const here = inside || opening;
   if (!here || !on || !isMuted()) holdMusicFor('pub', here && on);
+  if (isMuted()) hushDoor();
   if (c && here && !isMuted()) wake(c);
   (Object.keys(TRACKS) as TrackId[]).forEach((id) => {
     const to = level(id);
@@ -225,6 +226,7 @@ export function setPubOpening(next: boolean) {
   if (next === opening || inside) return;
   opening = next;
   if (opening) boxOn();
+  else hushDoor();
   update();
 }
 
@@ -234,36 +236,75 @@ export function setNearPub(next: boolean) {
   near = next;
   // The ballad is fetched at the door, so it plays as soon as one is inside.
   const c = near ? sharedAudioContext() : null;
-  if (c) void loadRecording(c, TRACKS.ballad.url);
+  if (c) {
+    void loadRecording(c, DOOR.url);
+    void loadRecording(c, TRACKS.ballad.url);
+  }
   update();
 }
 
-/** The handle goes down, the latch gives, and old hinges creak. */
-export function openSound() {
-  noise(1900, 0.05, 0.3, 1.5);
-  window.setTimeout(() => {
-    noise(420, 0.08, 0.5, 1);
-    vibrate(80);
-  }, 330);
-  for (let i = 0; i < 11; i++) tone(210 + Math.sin(i * 0.9) * 60 + Math.random() * 30, 240 + Math.sin(i * 0.9 + 0.8) * 60, 0.1, 'sawtooth', 0.016 + 0.006 * Math.sin(i), 0.45 + i * 0.09);
+// The door itself (scripts/kneipe-tuer.py): handle, creak, steps, and it falls
+// shut. Marco, 2026-12-30: "beim Betreten der Kneipe sollte die Türe knarzen …
+// das geht irgendwie lautlos". Unlike the small computed sounds it wakes a
+// sleeping phone's sound first, and joins in where the door already is.
+const DOOR = { url: '/audio/kneipe-tuer.mp3', in: [0, 4], out: [4.4, 2] } as const;
+let doorSrc: AudioBufferSourceNode | null = null;
+
+function hushDoor() {
+  doorSrc?.stop();
+  doorSrc = null;
 }
 
-/** The bell over the door; going out, it falls shut. */
+async function playDoor([from, seconds]: readonly [number, number]) {
+  const tapped = performance.now();
+  hushDoor();
+  const c = isMuted() ? null : sharedAudioContext();
+  if (!c) return;
+  if (c.state !== 'running') void c.resume().catch(() => undefined);
+  const buffer = await loadRecording(c, DOOR.url);
+  if (!buffer) return;
+  whenRunning(c, () => {
+    const late = (performance.now() - tapped) / 1000;
+    if (isMuted() || late > seconds - 0.5) return;
+    const src = c.createBufferSource();
+    const gain = c.createGain();
+    src.buffer = buffer;
+    gain.gain.value = 0.9;
+    src.connect(gain).connect(output(c));
+    src.onended = () => {
+      gain.disconnect();
+      if (doorSrc === src) doorSrc = null;
+    };
+    const skip = late < 0.12 ? 0 : late;
+    src.start(0, from + skip, seconds - skip);
+    doorSrc = src;
+  });
+}
+
+/** Going in: the handle goes down, the latch gives, and old hinges creak. */
+export function openSound() {
+  void playDoor(DOOR.in);
+  // The handle, the latch, then the hinges, rough in the hand.
+  vibrate([60, 180, 110, 60, 50, 60, 50, 50, 60, 40, 60, 40, 70, 40, 70, 40, 60, 50, 60, 60, 50, 80, 50]);
+}
+
+/** Going out: a shorter creak. */
+export function leaveSound() {
+  void playDoor(DOOR.out);
+  vibrate([60, 60, 50, 50, 50, 50, 50]);
+}
+
+/** The bell over the door, and the thud as it falls shut behind one. */
 export function doorSound(entering: boolean) {
-  // Into the pub: over the threshold; out of it: the door falls shut.
-  vibrate(entering ? [160, 80, 90, 80, 90] : 260);
+  vibrate(entering ? [160, 240, 320] : [30, 580, 300]);
   if (entering) {
-    tone(2093, 2080, 0.7, 'sine', 0.07);
-    tone(2637, 2620, 0.8, 'sine', 0.06, 0.13);
-    tone(2093, 2080, 0.6, 'sine', 0.035, 0.3);
+    tone(2093, 2080, 0.7, 'sine', 0.12);
+    tone(2637, 2620, 0.8, 'sine', 0.1, 0.13);
+    tone(2093, 2080, 0.6, 'sine', 0.06, 0.3);
     // The bulb flickers on.
-    window.setTimeout(() => noise(3800, 0.05, 0.1, 2), 420);
-    window.setTimeout(() => noise(3400, 0.07, 0.12, 2), 640);
-  } else {
-    noise(130, 0.2, 0.5, 0.8);
-    tone(95, 55, 0.22, 'sine', 0.2);
-    tone(2349, 2335, 0.5, 'sine', 0.035, 0.06);
-  }
+    window.setTimeout(() => noise(3800, 0.05, 0.1, 2), 620);
+    window.setTimeout(() => noise(3400, 0.07, 0.12, 2), 840);
+  } else tone(2349, 2335, 0.5, 'sine', 0.06, 0.06);
 }
 
 export function togglePubMusic(): boolean {
