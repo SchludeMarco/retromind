@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Stube: Alle Bereiche und „Als Nächstes“ im Dunkeln': {
+    title: 'All areas and “Next” in the dark',
+    text: 'Tap something in the room and it now stays dark there, too: Present, TV, radio, memories, friends and future have dark cards with an edge that shimmers in the colour of the area. The card “Next” is dark inside as well, its green frame keeps glowing. Riddle, habit and poll keep their colourful cards.',
+  },
   'Stube: Auch die Seite drumherum bleibt dunkel': {
     title: 'The page around the room stays dark, too',
     text: 'After the start the background around the room jumped to a bright cream. Now the whole home page stays as dark as the start, with a warm shimmer. The greeting, buttons and hints are brighter and glow.',
