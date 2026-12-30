@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **S’Kneiple: Die Tür knarzt** (2026-12-30, PR #578):
+  Beim Reingehen hörst und spürst du jetzt die Klinke, das lange Knarzen einer
+  echten alten Holztür, deine Schritte auf den Dielen, die Glocke und wie die Tür hinter
+  dir zufällt. Das Reingehen dauert dafür einen Moment länger. Vorher blieb die
+  Tür auf manchen Handys ganz stumm. Auch beim Rausgehen knarzt sie.
 - **S’Kneiple: Es wird gerülpst** (2026-12-30, PR #577):
   Nach einem Schluck kommt es bei den Stammgästen am Tresen jetzt ab und zu
   wieder hoch, mit einer halbherzigen Entschuldigung, und die anderen lachen.

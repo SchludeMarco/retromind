@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'S’Kneiple: Die Tür knarzt': {
+    title: 'S’Kneiple: the door creaks',
+    text: 'Going in, you now hear and feel the handle, the long creak of a real old wooden door, your steps on the floorboards, the bell, and the door falling shut behind you. Walking in takes a moment longer for it. On some phones the door used to stay completely silent. It creaks on the way out, too.',
+  },
   'S’Kneiple: Es wird gerülpst': {
     title: 'S’Kneiple: the regulars burp',
     text: 'After a sip, the regulars at the counter now sometimes let one out, with a half-hearted apology, and the others laugh. Tap a guest and every third answer is a burp, and after your own beer it happens to you every other time. Now and then somebody also cracks open a beer can somewhere in the room.',

@@ -23,7 +23,7 @@ import { CeilingTv } from './CeilingTv';
 import { HOBBY_THINGS, HOBBY_W, HobbyRoom } from './HobbyRoom';
 import { DOOR_AT, DOOR_W, PubDoor, type DoorState } from './PubDoor';
 import './pubDoor.css';
-import { openSound, setNearPub, setPubOpening } from '../lib/pubSound';
+import { leaveSound, openSound, setNearPub, setPubOpening } from '../lib/pubSound';
 import { useTopic, type Place } from '../lib/topics';
 import type { Sparte } from '../phases/ExplorationPhase';
 import type { CapturedMemory } from '../types';
@@ -523,10 +523,12 @@ export const StubeHub: React.FC<{
     setPubOpening(true);
     lookAt(doorX, 350);
     setDoor('opening');
-    walk([[1450, () => setVeil(true)], [1950, () => { setInPub(true); setDoor('shut'); }], [2100, () => setVeil(false)]]);
+    // Slow enough to notice one goes in; the sounds fit it (scripts/kneipe-tuer.py).
+    walk([[2100, () => setVeil(true)], [2650, () => { setInPub(true); setDoor('shut'); }], [2850, () => setVeil(false)]]);
   };
   const goOut = () => {
     if (!inPub || veil) return;
+    leaveSound();
     setVeil(true);
     walk([[480, () => { setInPub(false); setDoor('closing'); }], [560, () => setVeil(false)], [1400, () => setDoor('shut')]]);
   };
