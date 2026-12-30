@@ -27,6 +27,16 @@ const DRIFT_AFTER = 2500;
 const DRIFT_SPEED = 0.03;
 const DRIFT_SOFT = 1.6;
 
+/** The way to the pub's door is hard going (Marco, 2026-12-30: "wenn der Weg ins
+ *  Kneiple ein bisschen schwerfällig ist"): from where a quarter of the hall shows,
+ *  the view follows only this much of a swipe towards the door, and everything that
+ *  runs by itself takes longer. Back into the Stube it is as light as ever. */
+const HEAVY = 0.55;
+const HEAVY_SLOW = 3;
+/** A step every so often (in frame widths), the view dipping by so much (px). */
+const STRIDE = 0.2;
+const DIP = 7;
+
 const WHOLE = { from: 0, to: 1 };
 /** So far past an edge (px), and it is meant. */
 const PULL = 90;
@@ -43,8 +53,11 @@ export interface PanView { left: number; right: number }
  *  main: how much of the width is the Stube itself; the rest is the hobby room next to it.
  *  zone: the part of the width one can look around in (from, to); a new one jumps there,
  *  to its `at` (0 … 1 between its edges). Pulling on past an edge calls onPull.
+ *  onStep: one trudges a step nearer to the door; without it the way is not heavy.
  *  led: the landing leads the view (lib/landing.ts), the drift waits. */
-export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false, main = 1, zone: { from: number; to: number; at?: number } = WHOLE, onPull?: (side: 'left' | 'right') => void) {
+export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false, main = 1, zone: { from: number; to: number; at?: number } = WHOLE, onPull?: (side: 'left' | 'right') => void, onStep?: () => void) {
+  const stepRef = useRef(onStep);
+  stepRef.current = onStep;
   const zoneRef = useRef(zone);
   const pullRef = useRef(onPull);
   pullRef.current = onPull;
@@ -80,6 +93,15 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     let lo = 0;
     let hi = 1;
     const within = (x: number) => clamp(x, lo, hi);
+    // How far (px) the view is into the heavy part of the way; 0 or less: not yet.
+    const deep = (x = pan.x) => (stepRef.current ? x * spare.x - (width * main - 0.75 * el.clientWidth) : 0);
+    const slower = (to: number) => (to > pan.x && deep(to) > 0 ? HEAVY_SLOW : 1);
+    let strides = 0;
+    const trudge = () => {
+      const at = Math.max(0, Math.floor(deep() / (STRIDE * el.clientWidth)));
+      if (at > strides && drift !== 'on') stepRef.current?.();
+      strides = at;
+    };
     const limits = () => {
       const { from, to } = zoneRef.current;
       lo = spare.x ? clamp((from * width) / spare.x, 0, 1) : 0;
@@ -94,11 +116,14 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       moved = true;
       drag = null;
       pan.x = lo + (hi - lo) * at;
+      strides = 99;
       update();
     };
 
     const update = () => {
-      layer.style.transform = `translate3d(${(-pan.x * spare.x).toFixed(2)}px, ${(-pan.y * spare.y).toFixed(1)}px, 0)`;
+      trudge();
+      const dip = calm || drift === 'on' || deep() <= 0 ? 0 : DIP * Math.abs(Math.sin((Math.PI * deep()) / (STRIDE * el.clientWidth)));
+      layer.style.transform = `translate3d(${(-pan.x * spare.x).toFixed(2)}px, ${(-clamp(pan.y * spare.y + dip, 0, spare.y)).toFixed(1)}px, 0)`;
       const left = Math.round((pan.x * spare.x * 50) / width) / 50;
       const right = Math.round(((1 - pan.x) * spare.x * 50) / width) / 50;
       if (`${left}|${right}` !== shown) {
@@ -173,6 +198,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       moved = true;
       const from = pan.x;
       const to = within(x);
+      ms *= slower(to);
       if (calm) {
         pan.x = to;
         return update();
@@ -228,7 +254,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       }
     };
 
-    let drag: { id: number; x: number; y: number; at: Pan; on: boolean; pulled?: boolean; trail: { t: number; x: number }[] } | null = null;
+    let drag: { id: number; x: number; y: number; at: Pan; wish: number; last: number; on: boolean; pulled?: boolean; trail: { t: number; x: number }[] } | null = null;
     let swiped = false;
     const onDown = (e: PointerEvent) => {
       // The landing's own buttons lie over the room (components/LandingCall.tsx).
@@ -240,7 +266,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
         drift = 'held';
         pace = 0;
       }
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, at: { ...pan }, on: false, trail: [] };
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, at: { ...pan }, wish: pan.x, last: e.clientX, on: false, trail: [] };
     };
     const onMove = (e: PointerEvent) => {
       if (drag?.id === e.pointerId) {
@@ -251,11 +277,15 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
           moved = true;
           swiped = true;
           drag.x += Math.sign(dx) * SLOP; // no jump when it starts
+          drag.last = drag.x;
           el.setPointerCapture?.(e.pointerId);
         }
         drag.trail = [...drag.trail.filter((p) => e.timeStamp - p.t < 100), { t: e.timeStamp, x: e.clientX }];
         // The room follows the finger, up and down too once it is a swipe.
-        const wish = drag.at.x - (e.clientX - drag.x) / (spare.x || 1);
+        const by = (drag.last - e.clientX) / (spare.x || 1);
+        drag.last = e.clientX;
+        drag.wish += by > 0 && drag.wish < hi && deep(drag.wish) > 0 ? by * HEAVY : by;
+        const wish = drag.wish;
         if (spare.x) pan.x = within(wish);
         const past = wish < lo ? (lo - wish) * spare.x : (wish - hi) * spare.x;
         if (past > PULL && !drag.pulled) {
@@ -286,7 +316,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       const end = trail[trail.length - 1];
       if (!on || e.type !== 'pointerup' || calm || !spare.x || !first || end.t - first.t < 10) return;
       const speed = (end.x - first.x) / (end.t - first.t); // px per ms
-      if (Math.abs(speed) > 0.05) glideTo(pan.x - (speed * GLIDE) / spare.x, GLIDE);
+      if (Math.abs(speed) > 0.05) glideTo(pan.x - (speed * GLIDE * (speed < 0 && deep() > 0 ? HEAVY : 1)) / spare.x, GLIDE);
     };
     const onLeave = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;

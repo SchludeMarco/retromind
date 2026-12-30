@@ -23,7 +23,7 @@ import { CeilingTv } from './CeilingTv';
 import { HOBBY_THINGS, HOBBY_W, HobbyRoom } from './HobbyRoom';
 import { DOOR_AT, DOOR_W, PubDoor, type DoorState } from './PubDoor';
 import './pubDoor.css';
-import { gateSound, leaveSound, openSound, setNearPub, setPubOpening } from '../lib/pubSound';
+import { gateSound, leaveSound, openSound, setNearPub, setPubOpening, stepSound } from '../lib/pubSound';
 import { useTopic, type Place } from '../lib/topics';
 import type { Sparte } from '../phases/ExplorationPhase';
 import type { CapturedMemory } from '../types';
@@ -535,7 +535,7 @@ export const StubeHub: React.FC<{
     walk([[480, () => { setInPub(false); setDoor('closing'); }], [560, () => setVeil(false)], [1400, () => setDoor('shut')]]);
   };
   const zone = inPub ? { from: pubFrom, to: 1, at: 0.12 } : { from: 0, to: pubFrom, at: wasIn.current ? 1 : undefined };
-  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main, zone, (side) => side === 'left' && inPub && goOut());
+  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main, zone, (side) => side === 'left' && inPub && goOut(), !inPub && door === 'shut' && !full ? stepSound : undefined);
   const pct = place(W);
   const pubAwake = !full && !open && !tour;
   useEffect(() => {
@@ -1080,7 +1080,7 @@ export const StubeHub: React.FC<{
             <span aria-hidden="true">{icon}</span> {name}
           </button>
         ))}
-        <button type="button" className="rm-stube-roombtn is-hobby" onClick={() => { playTap(); if (inPub) goOut(); else lookAt(doorX, 1100); }}>
+        <button type="button" className="rm-stube-roombtn is-hobby" onClick={() => { playTap(); if (inPub) goOut(); else lookAt(doorX, 3200); }}>
           <span aria-hidden="true">{inPub ? '🚪' : '🍺'}</span> {inPub ? tr('Back to the room', 'Zurück in die Stube') : tr('Hobby room', 'Hobbyraum')}
         </button>
         <EngineSwitch />

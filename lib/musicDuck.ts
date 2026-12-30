@@ -87,8 +87,8 @@ export function onMusicHold(listener: HoldListener): () => void {
 
 // Music very quiet, for as long as one stands in front of the pub's door (Marco,
 // 2026-12-30: "dass da schon die Musik ziemlich leise wird"). Unlike a duck it
-// has no end of its own, and nothing is paused for it: a player without any
-// volume (the embed) simply plays on.
+// has no end of its own. A player without a volume waits instead
+// (hooks/useSpotifyBackground.ts).
 /** What is left of the volume. */
 export const QUIET = 0.18;
 const quietListeners = new Set<(on: boolean) => void>();

@@ -1,5 +1,5 @@
 import { loadRecording, sharedAudioContext } from './clockSounds';
-import { isMusicDucked, isMusicHeld, onMusicDuck, onMusicHold } from './musicDuck';
+import { isMusicDucked, isMusicHeld, isMusicQuiet, onMusicDuck, onMusicHold, onMusicQuiet, QUIET as HUSH } from './musicDuck';
 import { isMuted, subscribeMuted } from './mute';
 
 // The beat of the landing (lib/landing.ts). It sets in with the year, muffled
@@ -33,11 +33,12 @@ export function preloadBeat(): Promise<unknown> {
   return c ? loadRecording(c, BEAT_URL) : Promise.resolve();
 }
 
-const under = () => (isMuted() || isMusicHeld() ? 0 : isMusicDucked() ? 0.35 : 1);
+const under = () => (isMuted() || isMusicHeld() ? 0 : isMusicDucked() ? 0.35 : 1) * (isMusicQuiet() ? HUSH : 1);
 const update = () => running?.under.gain.setTargetAtTime(under(), running.c.currentTime, isMuted() ? 0.03 : 0.2);
 subscribeMuted(update);
 onMusicDuck(update);
 onMusicHold(update);
+onMusicQuiet(update);
 
 /** Sets the beat in, muffled. Nothing happens if it is running already. */
 export function startBeat() {

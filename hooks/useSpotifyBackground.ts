@@ -21,7 +21,7 @@ import { SpotifyHit, useSpotifyApi } from '../lib/spotifyApi';
 import { youthPool } from '../lib/youthMusic';
 import { afterChristmasEve, METAL_XMAS_PLAYLIST, useChristmas } from '../lib/season';
 import { tr } from '../lib/i18n';
-import { isMusicDucked, isMusicHeld, isMusicQuiet, onMusicDuck, onMusicHold, onMusicQuiet, QUIET } from '../lib/musicDuck';
+import { holdMusicFor, isMusicDucked, isMusicHeld, isMusicQuiet, onMusicDuck, onMusicHold, onMusicQuiet, QUIET } from '../lib/musicDuck';
 
 // In the Christmas season (lib/season.ts, Marco 2026-10-14: "im Radio soll
 // automatisch Weihnachtsmusik laufen") the radio plays Spotify's editorial
@@ -411,7 +411,10 @@ export function useSpotifyBackground(decade: string, enabled = true, birthYear: 
     () =>
       onMusicQuiet((on) => {
         const controller = controllerRef.current;
-        controller?.hush?.(on);
+        // Only Spotify's browser player has a volume. The Spotify app on the phone
+        // just played on as loud as before (Marco, 2026-12-30: "die Musik bleibt immer
+        // genau gleich laut"), so there it fades out and waits, like inside the pub.
+        holdMusicFor('pub-door', on && !!controller && !controller.setLevel);
         if (!isMusicHeld() && !isMusicDucked()) controller?.setLevel?.(usual(), on ? 1400 : 1800);
       }),
     []
