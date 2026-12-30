@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Billard: Freie Sicht auf den Tisch': {
+    title: 'Pool: a clear view of the table',
+    text: 'Hints such as “Drag the white ball where you like” or “White is down!” now have a line of their own above the table. They used to lie right on the cloth and cover balls and the aiming line.',
+  },
   'S’Kneiple: Vor der Tür hörst du die Kneipenmusik': {
     title: 'S’Kneiple: hear the pub music outside the door',
     text: 'When you stand at the pub door, the music from inside now comes through the wood, quiet but easy to hear, and so do the guests. Your own music makes room: it goes quiet, and where RetroMind can’t turn it down, as with the Spotify app on a phone, it stops and carries on once you walk back into the living room. Until now it stayed just as loud there. The way to the door is hard going now, too: the room follows your finger more slowly there, and you hear and feel every heavy step on the floorboards. Going back is as easy as ever.',

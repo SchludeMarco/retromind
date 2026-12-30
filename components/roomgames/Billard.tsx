@@ -123,6 +123,16 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
     force.current = next;
     redraw();
   };
+  // What there is to say stands in a line of its own above the table, never on it
+  // (Marco, 2026-12-30: "So sehe ich leider nicht, wo die Weiße ist").
+  const [note, setNote] = useState<{ text: string; color: string } | null>(null);
+  const noteOff = useRef(0);
+  const tell = (text: string, color: string) => {
+    window.clearTimeout(noteOff.current);
+    setNote({ text, color });
+    noteOff.current = window.setTimeout(() => setNote(null), 1900);
+  };
+  useEffect(() => () => window.clearTimeout(noteOff.current), []);
   const done = useRef(onDone);
   done.current = onDone;
   const mine = () => g.current.turn === 0 || mode === 'two';
@@ -171,11 +181,11 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
     }
     const word = FOUL[verdict];
     if (word) {
-      f.say(word, W / 2, H / 2, '#ff7b6b', 27);
+      tell(word, '#ff8f80');
       tone(196, 110, 0.4, 'sawtooth', 0.06);
       if (me) vibrate([40, 40, 40]);
-    } else if (kind) f.say(before === 0 && mode !== 'two' ? tr(`You play ${kindName(kind)}!`, `Du spielst ${kindName(kind)}!`) : mode === 'two' ? tr(`Player ${before + 1}: ${kindName(kind)}`, `Spieler ${before + 1}: ${kindName(kind)}`) : tr(`House plays ${kindName(kind)}`, `Der Wirt spielt ${kindName(kind)}`), W / 2, H / 2, '#ffd23f', 25);
-    else if (verdict === 'again' && me) f.say([tr('Nice!', 'Schön!'), tr('Sweet!', 'Sauber!'), tr('What a shot!', 'Was für ein Stoß!')][Math.floor(Math.random() * 3)], W / 2, H / 2, '#7dffb0', 30);
+    } else if (kind) tell(before === 0 && mode !== 'two' ? tr(`You play ${kindName(kind)}!`, `Du spielst ${kindName(kind)}!`) : mode === 'two' ? tr(`Player ${before + 1}: ${kindName(kind)}`, `Spieler ${before + 1}: ${kindName(kind)}`) : tr(`House plays ${kindName(kind)}`, `Der Wirt spielt ${kindName(kind)}`), '#ffd23f');
+    else if (verdict === 'again' && me) tell([tr('Nice!', 'Schön!'), tr('Sweet!', 'Sauber!'), tr('What a shot!', 'Was für ein Stoß!')][Math.floor(Math.random() * 3)], '#7dffb0');
     if (g.current.turn === 1 && mode === 'house') {
       q.phase = 'think';
       q.t = 0;
@@ -515,6 +525,7 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
   const game = g.current;
   const q = s.current;
   const ready = q.phase === 'aim';
+  const hint = !ready ? null : game.hand ? tr('Drag the white ball where you like', 'Leg die Weiße hin, wo du willst') : !game.broken ? tr('Turn the cue, set the power, shoot!', 'Queue drehen, Kraft wählen, stoßen!') : null;
   const turn = (n: number) => {
     if (s.current.phase === 'aim') s.current.angle += n * FINE;
   };
@@ -537,10 +548,9 @@ export const Billard: React.FC<{ mode: KickerMode; onDone: (won: boolean, line?:
         {side(0)}
         {side(1)}
       </div>
+      <p className={`rm-rg-hint${!note && hint ? ' is-tip' : ''}`} style={note ? { color: note.color } : undefined} role="status">{note?.text ?? hint}</p>
       <div className="rm-rg-table">
         <canvas ref={canvas} role="img" aria-label={tr('Pool table', 'Billardtisch')} />
-        {ready && game.hand && <span className="rm-rg-tip">{tr('Drag the white ball where you like', 'Leg die Weiße hin, wo du willst')}</span>}
-        {ready && !game.broken && <span className="rm-rg-tip is-top">{tr('Turn the cue, set the power, shoot!', 'Queue drehen, Kraft wählen, stoßen!')}</span>}
       </div>
       <div className={`rm-rg-fine${ready ? '' : ' is-off'}`}>
         <Nudge sign="−" label={tr('Aim a little to the left', 'Ein wenig nach links zielen')} ready={ready} onStep={(n) => turn(-n)} />
