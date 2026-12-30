@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **S’Kneiple: Es wird gerülpst** (2026-12-30, PR #PRNR):
+- **S’Kneiple: Es wird gerülpst** (2026-12-30, PR #577):
   Nach einem Schluck kommt es bei den Stammgästen am Tresen jetzt ab und zu
   wieder hoch, mit einer halbherzigen Entschuldigung, und die anderen lachen.
   Tippst du einen Gast an, ist jede dritte Antwort ein Rülpser, und nach deinem
