@@ -243,11 +243,11 @@ export function setNearPub(next: boolean) {
   update();
 }
 
-// The door itself (scripts/kneipe-tuer.py): handle, creak, steps, and it falls
+// The door itself, a recording Marco picked (scripts/kneipe-tuer.py): handle, creak, steps, and it falls
 // shut. Marco, 2026-12-30: "beim Betreten der Kneipe sollte die Türe knarzen …
 // das geht irgendwie lautlos". Unlike the small computed sounds it wakes a
 // sleeping phone's sound first, and joins in where the door already is.
-const DOOR = { url: '/audio/kneipe-tuer.mp3', in: [0, 4], out: [4.4, 2] } as const;
+const DOOR = { url: '/audio/kneipe-tuer.mp3?v=2', in: [0, 4], out: [4.4, 2] } as const;
 let doorSrc: AudioBufferSourceNode | null = null;
 
 function hushDoor() {
