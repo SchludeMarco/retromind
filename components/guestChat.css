@@ -324,42 +324,6 @@ html[data-theme="retro-warm"] .rm-chat-main-btn {
 }
 
 /* Nachtschicht: dark panel, amber accents. */
-html[data-theme="nachtschicht"] .rm-chat-panel {
-  background: #161a2b;
-  color: #e5e7eb;
-  border-color: #fbbf24;
-  box-shadow: 0 0 16px rgba(251, 191, 36, 0.25);
-}
-html[data-theme="nachtschicht"] .rm-chat-head {
-  background: #1e2235;
-  color: #fbbf24;
-}
-html[data-theme="nachtschicht"] .rm-chat-dim {
-  color: #9ca3af;
-}
-html[data-theme="nachtschicht"] .rm-chat-list li > button,
-html[data-theme="nachtschicht"] .rm-chat-msg.is-theirs p,
-html[data-theme="nachtschicht"] .rm-chat-form textarea,
-html[data-theme="nachtschicht"] .rm-chat-join input:not([type="checkbox"]),
-html[data-theme="nachtschicht"] .rm-chat-rename input {
-  background: #1e2235;
-  border-color: #4b5563;
-  color: #e5e7eb;
-}
-html[data-theme="nachtschicht"] .rm-chat-list li > button:hover,
-html[data-theme="nachtschicht"] .rm-chat-list li > button:focus-visible {
-  border-color: #fbbf24;
-}
-html[data-theme="nachtschicht"] .rm-chat-form,
-html[data-theme="nachtschicht"] .rm-chat-foot {
-  border-color: #4b5563;
-}
-html[data-theme="nachtschicht"] .rm-chat-form button,
-html[data-theme="nachtschicht"] .rm-chat-main-btn,
-html[data-theme="nachtschicht"] .rm-chat-rename button {
-  background: #fbbf24;
-  color: #161a2b;
-}
 
 /* Gaming: the arcade's pixel palette. */
 .rm-chat.is-gaming .rm-chat-panel {

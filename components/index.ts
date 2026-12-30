@@ -2,7 +2,6 @@ export { BootOverlay } from './BootOverlay';
 export { SplashScreen } from './SplashScreen';
 export { MantelClock } from './MantelClock';
 export { CrtOverlay } from './CrtOverlay';
-export { Header } from './Header';
 export { FontSizeControl } from './FontSizeControl';
 export { SettingsModal } from './SettingsModal';
 export { FeedbackModal } from './FeedbackModal';

@@ -1,0 +1,50 @@
+// --- the card in the Stube ------------------------------------------------------------------
+
+/** Under the living room: which station you are at and a big "continue". */
+export const InterviewCard: React.FC<{
+  warm: boolean;
+  profile: UserProfile;
+  memories: CapturedMemory[];
+  onOpen: () => void;
+  onOverview: () => void;
+  onOpenLine: () => void;
+}> = ({ warm, profile, memories, onOpen, onOverview, onOpenLine }) => {
+  const answers = useInterviewAnswers();
+  const birthYear = /^\d{4}/.test(profile.birthDate) ? Number(profile.birthDate.slice(0, 4)) : null;
+  const ctx: Ctx = { profile, birthYear, answers, memories };
+  const next = nextOpen(ctx);
+  const list = next ? visibleQuestions(ctx).filter((q) => q.chapter === next.chapter) : [];
+  const pos = next ? list.findIndex((q) => q.id === next.id) + 1 : 0;
+  const blocks = memories.filter((m) => typeof m.year === 'number').length;
+  const st = next ? stationOf(next.chapter) : null;
+  return (
+    <section
+      id="rm-life-corner"
+      aria-labelledby="rm-iv-card-title"
+      className={warm ? 'rounded-2xl bg-retro-paper-white p-5 md:p-6 text-left retro-card' : 'retro-card w-full max-w-2xl mx-auto mb-6 p-6 bg-white text-left'}
+    >
+      <p className="text-xs uppercase tracking-widest font-bold text-retro-amber-dark mb-1">🚂 {tr('Your train ride through life', 'Deine Zugfahrt durchs Leben')}</p>
+      {next && st ? (
+        <>
+          <h2 id="rm-iv-card-title" className={`${warm ? 'text-xl md:text-2xl' : 'text-2xl'} mb-1`}>
+            {tr(`${st.name()} · ${st.phase()}, question ${pos} of ${list.length}`, `${st.name()} · ${st.phase()}, Frage ${pos} von ${list.length}`)}
+          </h2>
+          <p className="text-retro-brown mb-4 italic">„{next.q(ctx)}“</p>
+          <button type="button" onClick={onOpen} className="retro-button bg-retro-amber-dark text-white w-full py-3 text-lg font-bold">
+            {tr('Board the train →', 'Wieder einsteigen →')}
+          </button>
+        </>
+      ) : (
+        <>
+          <h2 id="rm-iv-card-title" className={`${warm ? 'text-xl md:text-2xl' : 'text-2xl'} mb-1`}>{tr('Childhood and youth are told', 'Kindheit und Jugend sind erzählt')}</h2>
+          <p className="text-retro-brown mb-4">{tr('The tracks to the next stations are still being laid.', 'Die Gleise zu den nächsten Stationen werden noch verlegt.')}</p>
+        </>
+      )}
+      <div className="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-sm font-semibold">
+        <button type="button" onClick={onOverview} className="underline rm-tap">🗺 {tr('Timetable', 'Fahrplan')}</button>
+        <button type="button" onClick={onOpenLine} className="underline rm-tap">▤ {tr(`My life line (${blocks})`, `Meine Lebensleiste (${blocks})`)}</button>
+      </div>
+    </section>
+  );
+};
+

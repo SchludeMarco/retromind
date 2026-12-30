@@ -185,6 +185,7 @@ export const QUESTIONS: InterviewQuestion[] = [
   { id: 'musicPlayer', chapter: 'teen', kind: 'life', life: 'musicPlayer', q: (c) => (answerOf(c, 'firstRecord') ? tr(`And what did you play “${answerOf(c, 'firstRecord')}” on?`, `Und worauf lief „${answerOf(c, 'firstRecord')}“?`) : tr('What did you play your music on?', 'Womit hast du Musik gehört?')) },
   { id: 'poster', chapter: 'teen', kind: 'life', life: 'poster', q: () => tr('Which poster hung on your wall?', 'Welches Poster hing bei dir an der Wand?') },
   { id: 'hangout', chapter: 'teen', kind: 'life', life: 'hangout', q: (c) => (place(c) ? tr(`Where did you and your friends hang out in ${place(c)}?`, `Wo habt ihr euch in ${place(c)} als Jugendliche getroffen?`) : tr('Where did you hang out with your friends?', 'Wo habt ihr euch als Jugendliche getroffen?')) },
+  { id: 'hobby', chapter: 'teen', kind: 'life', life: 'hobby', q: () => tr('Which hobbies could you lose hours in?', 'Bei welchen Hobbys hast du früher die Zeit vergessen?') },
   { id: 'fashion', chapter: 'teen', kind: 'life', life: 'fashion', q: () => tr('Which fashion did you wear with pride?', 'Welche Mode hast du stolz getragen?') },
   { id: 'firstConcert', chapter: 'teen', kind: 'life', life: 'firstConcert', q: () => tr('What was your first concert?', 'Was war dein erstes Konzert?') },
   {

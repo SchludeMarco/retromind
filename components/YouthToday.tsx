@@ -60,7 +60,8 @@ export const YouthToday: React.FC<{ warm: boolean; birthYear: number | null; foc
     };
   }, [from, to]);
 
-  if (!events || events.length === 0 || !from) return null;
+  if (!events) return <p className="text-center text-retro-brown py-3" role="status">{tr('Loading…', 'Lädt …')}</p>;
+  if (events.length === 0 || !from) return <p className="text-center text-retro-brown py-3" role="status">{tr('Nothing found for today. Tomorrow is a new day!', 'Für heute nichts gefunden. Morgen ist ein neuer Tag!')}</p>;
   const lead = events[0];
   const hit = hitOf(lead.year);
   const motto = yearOf(lead.year);

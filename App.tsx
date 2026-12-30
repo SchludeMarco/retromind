@@ -15,14 +15,10 @@ import {
   getAiAvailability,
   AiAvailability,
 } from './services/geminiService';
-import { RetroTicker } from './components/RetroTicker';
 import { AmbientLife } from './components/AmbientLife';
 import { ChristmasDeco } from './components/ChristmasDeco';
-import { Header, SettingsModal, FeedbackModal, ChatBot, BootOverlay, CrtOverlay, SplashScreen, MusicConsentBanner, BackToTop, MusicDock } from './components';
+import { SettingsModal, FeedbackModal, ChatBot, BootOverlay, CrtOverlay, SplashScreen, MusicConsentBanner, BackToTop, MusicDock } from './components';
 import { ControlCenter, ControlHandle } from './components/ControlHandle';
-import { GamingCorner } from './components/GamingCorner';
-import { TimetravelCorner } from './components/TimetravelCorner';
-import { AdventCorner } from './components/AdventCorner';
 import { HelpBot } from './components/HelpBot';
 import { GuestChat } from './components/GuestChat';
 import { useChatOpenRequest, useChatUnread } from './lib/chat';
@@ -45,7 +41,7 @@ import { endBeat, fadeBeat } from './lib/landingBeat';
 import { setRoomEra } from './lib/roomEra';
 import { useChildhoodMusic } from './lib/childhoodMusic';
 import { setEngineScene } from './lib/stubeEngine';
-import { destinationOf, isTravelDate, moveToDecade, musicDecadeOf, sweetSixteenOf, yearOf } from './lib/travelDate';
+import { destinationOf, moveToDecade, musicDecadeOf, yearOf } from './lib/travelDate';
 import { announceWelcomeBack, announceYear } from './lib/robotVoice';
 import { playRewind } from './lib/clockSounds';
 import { vibrateJolt } from './lib/haptics';
@@ -59,7 +55,7 @@ import { openTodayCard, useTodayDone } from './components/TodayBoard';
 import { openStubeArea, closeStubeArea, useStubeOpenArea } from './components/StubeHub';
 import { WarmTopBar } from './components/WarmChrome';
 import { YearPicker, type JumpProps } from './components/YearPicker';
-import { AlbumHeader, AlbumTabBar, AlbumTimetravel, type AlbumTab } from './components/album/AlbumChrome';
+import { AlbumHeader, AlbumTabBar, type AlbumTab } from './components/album/AlbumChrome';
 import { openTimetravel } from './lib/timetravelLink';
 import { openGaming } from './lib/gamingLink';
 import { TimetravelPortal } from './components/TimetravelPortal';
@@ -1107,10 +1103,9 @@ const App: React.FC = () => {
   const engineRuns = albumHome && albumTab === 'home' && !onTrain && greetingDone && !arrivalShow && !warping;
   useEffect(() => setEngineScene(engineRuns, spotify.isPlaying || landing.stage !== 'off'), [engineRuns, spotify.isPlaying, landing.stage]);
   useEffect(() => () => setEngineScene(false, false), []);
-  const menuInTicker = !album && warm && verified && !showSplash && phase === 'intro' && !onTrain;
 
   return (
-    <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${albumHome ? (spotify.isPlaying || spotify.songTitle ? 'pt-4 pb-48' : 'pt-4 pb-36') : warm ? 'pt-16 pb-24' : 'pb-16'} ${menuInTicker || albumHome ? 'rm-no-handle' : ''}`}>
+    <div className={`rm-app min-h-screen px-4 md:px-8 max-w-6xl mx-auto text-retro-ink ${albumHome ? (spotify.isPlaying || spotify.songTitle ? 'pt-4 pb-48' : 'pt-4 pb-36') : warm ? 'pt-16 pb-24' : 'pb-16'} ${albumHome ? 'rm-no-handle' : ''}`}>
       <BootOverlay />
       <LeaveGuard active={phase === 'intro' && !interviewOpen} />
       <CrtOverlay />
@@ -1121,7 +1116,7 @@ const App: React.FC = () => {
           language can be set before the first note. */}
       {/* While the panel is open the handle stays, docked to its edge, and
           closes it again with one tap (Marco, 2026-12-08). */}
-      {!isHelpOpen && !isGuestChatOpen && !menuInTicker && !(albumHome && warping > 0) && (
+      {!isHelpOpen && !isGuestChatOpen && !(albumHome && warping > 0) && (
         <ControlHandle open={isSettingsOpen} hasNews={unseenNews} chatNews={verified && chatUnread} onOpen={() => { playSFX('click'); setIsSettingsOpen(true); }} onClose={closeSettingsWithSfx} />
       )}
       {warm && !albumHome && !showSplash && verified && <WarmTopBar phase={phase} onHome={goToStube} onAdvent={openAdvent} />}
@@ -1141,7 +1136,6 @@ const App: React.FC = () => {
           gets this card once they are through the name form, not in it. */}
       {!showSplash && verified && <MusicConsentBanner />}
 
-      {verified && !albumHome && (!warm || phase === 'intro') && <Header compact={phase !== 'intro'} onHome={goToStube} />}
       {albumHome && (
         <AlbumHeader
           name={user.name}
@@ -1151,11 +1145,6 @@ const App: React.FC = () => {
         />
       )}
       {albumHome && dateOpen && <YearPicker {...jump} onClose={() => setDateOpen(false)} />}
-      {/* Gaming at the top left, Timetravel at the top right (on the album
-          home Gaming stays right; Retro Warm has both in its top strip). */}
-      {verified && !showSplash && !warm && <GamingCorner left={!albumHome} />}
-      {verified && !showSplash && !warm && !albumHome && <TimetravelCorner />}
-      {verified && !showSplash && !warm && <AdventCorner onOpen={openAdvent} />}
       {/* RetroMind Timetravel over this page, with the time tunnel (2026-12-14). */}
       {verified && <TimetravelPortal music={musicMini?.('float')} fromYear={travelYear} />}
       {verified && <TimetravelPortal kind="gaming" fromYear={travelYear} />}
@@ -1415,8 +1404,7 @@ const App: React.FC = () => {
           {/* A corner of the Stube above every station (components/StationCorner.tsx). */}
           {phase !== 'intro' && <StationCorner phase={phase} warm={warm} />}
 
-          {albumHome && albumTab === 'timetravel' && <AlbumTimetravel />}
-          {phase === 'intro' && !(albumHome && (albumTab === 'arcade' || albumTab === 'timetravel')) && (
+          {phase === 'intro' && (
             <MusicBarContext.Provider value={musicMini?.('float')}>
             <IntroPhase
               yearCard={<YearWelcome year={travelYear} date={destinationDate} travel={travel} onPlayingChange={handleYearVideo} />}
@@ -1424,13 +1412,11 @@ const App: React.FC = () => {
               onAdvent={openAdvent}
               resumeTarget={resumeTarget}
               memoriesCount={memories.length}
-              onStart={() => openInterview()}
               onResume={interviewDone ? resumeJourney : () => openInterview()}
               onOpenInterview={(where) => openInterview(where)}
               profile={user}
               onReset={handleResetJourney}
               focusDecade={focusDecade}
-              onSelectGalleryItem={selectGalleryItem}
               diaryWritten={diaryEntry.trim().length > 0}
               onOpenStage={openStage}
               onOpenSparte={openSparte}
@@ -1438,25 +1424,12 @@ const App: React.FC = () => {
               birthYear={birthYear}
               memories={memories}
               onSaveMemory={upsertMemory}
-              onTravelYear={(y) => { playSFX('click'); travelToYear(y); }}
               jump={jump}
               onOpenLifeLine={() => { playSFX('click'); setLifeLineOpen(true); }}
-              showTimetravel={verified && !showSplash}
               onGuestChat={verified ? () => { playSFX('click'); setChatWith(null); setIsGuestChatOpen(true); } : undefined}
               chatUnread={chatUnread}
               musicPlaying={spotify.isPlaying}
-              travel={{
-                value: destinationDate,
-                chosen: isTravelDate(travelDate),
-                onChange: (d) => { playSFX('click'); setTravelDate(d); },
-                onReset: () => { playSFX('click'); setTravelDate(null); },
-                childhoodDecade: focusDecade,
-                resetLabel: sweetSixteenOf(user.birthDate)
-                  ? tr('Back to today when you were 16', 'Zurück zu heute, als du 16 warst')
-                  : isTravelDate(user.birthDate)
-                  ? tr('Back to your birthday', 'Zurück zu deinem Geburtstag')
-                  : tr('Back to 30 Dec 1989', 'Zurück zum 30.12.1989'),
-              }}
+              travel={{ value: destinationDate, childhoodDecade: focusDecade }}
             />
             </MusicBarContext.Provider>
           )}
@@ -1571,15 +1544,6 @@ const App: React.FC = () => {
               }}
             />
           )}
-          {phase === 'intro' && !albumHome && (
-            <RetroTicker
-              warm={warm}
-              focusDecade={focusDecade}
-              onMenu={menuInTicker ? () => { playSFX('click'); setIsSettingsOpen(true); } : undefined}
-              menuNews={unseenNews || chatUnread}
-            />
-          )}
-
           {selectedGalleryItem && (
             <GalleryDetailModal
               item={selectedGalleryItem}

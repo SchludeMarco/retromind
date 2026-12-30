@@ -352,3 +352,15 @@ gebaut oder ausgeliefert.
 - `kneipe-plakate/`: die Liste der vier gemalten Plakate hinter der Theke im
   S’Kneiple mit Kaffee Hag und Cinzano (entfernt am 2026-12-29, ersetzt durch
   acht bekannte Marken mit großem Namen).
+- `IntroPhase-alte-designs-und-kacheln.tsx.txt`, `LivingRoom-altes-design.tsx.txt`,
+  `EraSpotlight-altes-design.tsx.txt`, `JourneyStages-altes-design.tsx.txt`,
+  `TimetravelTeaser-altes-design.tsx.txt`, `Header-altes-design.tsx.txt`,
+  `RetroTicker-altes-design.tsx.txt`, `InterviewCard.tsx.txt`,
+  `AlbumTimetravel.tsx.txt`, `alte-designs.css.txt`: die Startseiten von Klassisch
+  und Retro Warm mit Kopf, Laufband und allen Farben, dazu die Kacheln „Mehr von
+  damals“ (Reisedatum, Jahrzehnte, Archiv, Erinnerungsbuch) aus dem Fotoalbum in
+  der Stube (entfernt am 2026-12-30: Die alten Designs waren nicht mehr
+  erreichbar, die Kacheln führten zu Dingen, die es im Zimmer schon gibt).
+- `whatsNew-alle-uebersetzungen.ts.txt`: `lib/whatsNew.ts` mit den englischen
+  Texten aller älteren Neuigkeiten (seit 2026-12-30 zeigt „Was ist neu?“ nur die
+  neuesten 80, der ganze Verlauf steht im CHANGELOG).

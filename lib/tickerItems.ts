@@ -2,7 +2,7 @@ import { getLang, tr } from './i18n';
 import { hitOf, yearOf } from './yearFacts';
 import { keptItem } from './grabbelkiste';
 
-// What runs past in the ticker on the start page (components/RetroTicker.tsx,
+// What runs past in the ticker on the start page (until 2026-12-30, now _removed_content/,
 // Marco, 2026-10-13): sayings and everyday things from back then, one line
 // per year (since 2026-10-18), and more from the AI once all of those ran. German and
 // American English each get their own, because "Null Bock" has no English

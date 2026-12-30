@@ -18,6 +18,7 @@ import { QUIZ } from './topicQuiz';
 
 export type TopicId = 'gaming' | 'music' | 'screen' | 'cars' | 'sport' | 'food' | 'toys' | 'fashion' | 'tech' | 'friends' | 'world' | 'future';
 
+// 'toys' is the topic "Hobbies" since 2026-12-30, toys included (the id is stored on the devices).
 /** Where a topic leads: a thing in the Stube or a section of Explore. */
 export type Place = { label: string; icon: string } & ({ area: StubeArea; /** Switches the TV on there. */ channel?: string } | { sparte: Sparte });
 export interface Topic {
@@ -40,7 +41,7 @@ export const TOPICS: Topic[] = [
   { id: 'cars', icon: '🏎️', color: '#ff5a36', name: tr('Cars', 'Autos'), life: ['dreamCar', 'firstCar', 'bike'], places: [tv('cars', tr('Car videos', 'Auto-Videos'))] },
   { id: 'sport', icon: '⚽', color: '#39ff88', name: tr('Sports', 'Sport'), life: ['sport'], places: [tv('sport', tr('Sports videos', 'Sport-Videos')), heroes] },
   { id: 'food', icon: '🍕', color: '#ffd23f', name: tr('Food', 'Essen'), life: ['dish', 'sweets'], places: [{ sparte: 'cookbook', icon: '📖', label: tr('Cookbook', 'Kochbuch') }, { sparte: 'food', icon: '🍬', label: tr('Food back then', 'Essen von damals') }, tv('food')] },
-  { id: 'toys', icon: '🧸', color: '#ff8a5c', name: tr('Toys', 'Spielzeug'), life: ['toy', 'collect'], places: [{ sparte: 'toy', icon: '🧸', label: tr('Toy chest', 'Spielzeugkiste') }, tv('toys')] },
+  { id: 'toys', icon: '🛹', color: '#ff8a5c', name: tr('Hobbies', 'Hobbys'), life: ['hobby', 'toy', 'collect'], places: [{ sparte: 'toy', icon: '🧸', label: tr('Hobbies & toys', 'Hobbys & Spielzeug') }, tv('toys')] },
   { id: 'fashion', icon: '👟', color: '#c77dff', name: tr('Fashion', 'Mode'), life: ['fashion', 'hair'], places: [{ sparte: 'lifestyle', icon: '👕', label: tr('Trends', 'Trends') }, tv('fashion')] },
   { id: 'tech', icon: '💾', color: '#2ee6d6', name: tr('Tech', 'Technik'), life: ['firstMobile', 'firstComputer', 'gadget'], places: [{ sparte: 'tech', icon: '📟', label: tr('Old tech', 'Alte Technik') }, tv('tech')] },
   { id: 'friends', icon: '💛', color: '#ff7aa8', name: tr('Friends', 'Freunde'), life: ['hangout', 'phone', 'loveMet'], places: [{ area: 'phone', icon: '☎️', label: tr('Friends', 'Freunde') }, { area: 'album', icon: '📖', label: tr('Memories', 'Erinnerungen') }] },

@@ -1,7 +1,7 @@
 import { isMuted } from './mute';
 import { vibrate } from './haptics';
 
-// Little sounds of the living room (components/LivingRoom.tsx): the cat
+// Little sounds of the living room (components/CozyRoom.tsx): the cat
 // purrs, the stove crackles, the lamp clicks and the old TV hisses as it
 // warms up. All synthesized with Web Audio, kept in the mids so phone
 // speakers carry them (a real purr at 25 Hz would be inaudible there), and

@@ -20,7 +20,7 @@ const GlossarySection = lazyLoad(() => import('./GlossarySection').then((m) => m
 const CATEGORY: Record<BuzzwordCategory, { icon: string; label: string }> = {
   music: { icon: '🎵', label: tr('Music', 'Musik') },
   tech: { icon: '📺', label: tr('Tech', 'Technik') },
-  toy: { icon: '🧸', label: tr('Toys', 'Spielzeug') },
+  toy: { icon: '🛹', label: tr('Hobbies & Toys', 'Hobbys & Spielzeug') },
   lifestyle: { icon: '👗', label: tr('Everyday Life & Fashion', 'Alltag & Mode') },
   food: { icon: '🍬', label: tr('Snacks & Food', 'Naschen & Essen') },
 };
