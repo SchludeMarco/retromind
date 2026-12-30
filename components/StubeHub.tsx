@@ -41,6 +41,7 @@ import { TourButton } from './TourButton';
 import { useRoomCall, type Caller } from './useRoomCall';
 import './landing.css';
 import './roomCall.css';
+import './darkAreas.css';
 
 // The quick tour through everything, only loaded when it is started.
 const QuickTour = lazyLoad(() => import('./QuickTour').then((m) => m.QuickTour));

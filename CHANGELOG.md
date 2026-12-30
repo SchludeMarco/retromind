@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Stube: Alle Bereiche und „Als Nächstes“ im Dunkeln** (2026-12-30, PR #586):
+  Tippst du in der Stube etwas an, bleibt es jetzt auch dort dunkel:
+  Gegenwart, Fernseher, Radio, Erinnerungen, Freunde und Zukunft haben dunkle
+  Karten mit einem Rand, der in der Farbe des Bereichs schimmert. Auch die Karte
+  „Als Nächstes“ ist innen dunkel, ihr grüner Rahmen leuchtet weiter. Rätsel,
+  Gewohnheit und Umfrage behalten ihre bunten Karten.
 - **Stube: Auch die Seite drumherum bleibt dunkel** (2026-12-30, PR #585):
   Nach dem Start sprang der Hintergrund rund um das Zimmer auf helles Creme.
   Jetzt bleibt die ganze Startseite dunkel wie der Start, mit warmem Schimmer.

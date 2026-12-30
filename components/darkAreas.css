@@ -1,0 +1,73 @@
+/* The areas of the Stube and the green card "Als Nächstes" in the dark
+   (Marco, 2026-12-30, after the page around the room had gone dark). Inside
+   an area the paper colours of index.css turn over: light ink, dark paper.
+   What is dark or colourful by itself (games, live news, TV) stays as it is. */
+@media screen {
+  html[data-theme="retro-warm"][data-album] .rm-stube-sheet,
+  html[data-theme="retro-warm"][data-album].rm-dark-page .rm-sheet {
+    --color-retro-ink: #f8ecd8;
+    --color-retro-brown: #d8c6ae;
+    --color-retro-tan: #cbb8a2;
+    --color-retro-amber-dark: #8fdcea;
+    --color-retro-paper: #17101c;
+    --color-retro-paper-white: #251b2d;
+    --color-retro-cream: #251b2d;
+    --color-retro-cream-light: #2c2135;
+    --color-retro-highlight: #3a2942;
+    --color-retro-purple: #8fdcea;
+    --color-retro-green: #8fe3a8;
+    --color-gray-100: #2c2135;
+    --rm-line: #4a3752;
+  }
+  html[data-theme="retro-warm"][data-album] .rm-stube-sheet {
+    background: radial-gradient(ellipse 90% 40% at 50% 0%, color-mix(in srgb, var(--rm-area, #39ff88) 13%, transparent), transparent) #130d18;
+  }
+  .rm-stube-sheet-body { color: #f8ecd8; }
+  .rm-stube-sheet .bg-white { background-color: #2c2135; }
+  html[data-theme="retro-warm"] .rm-stube-sheet .retro-card { background-color: #251b2d; box-shadow: 0 3px 12px rgb(0 0 0 / 0.35); }
+
+  .rm-stube-sheet :is(.bg-\[\#fffaf0\], .bg-\[\#eee0d6\]) { background-color: #2c2135; border-color: #4a3752; }
+  .rm-stube-sheet .retro-button:is(.bg-retro-amber-dark, .bg-retro-ink) { background-color: #1f6474; color: #fff; }
+
+  .rm-stube-action {
+    background: linear-gradient(180deg, #2c2135, #231a2b); color: #f8ecd8;
+    border-color: color-mix(in srgb, var(--rm-area, #39ff88) 42%, #3d2f47);
+    box-shadow: 0 2px 0 #0b070e, 0 0 14px color-mix(in srgb, var(--rm-area, #39ff88) 14%, transparent);
+  }
+  .rm-stube-action:focus-visible, .rm-live-stations button:focus-visible { outline-color: #ffd36b; }
+  .rm-stube-action-sub, .rm-stube-group-title, .rm-live-head, .rm-live-list p, .rm-live-list small { color: #cbb8a2; }
+  .rm-live-head h2, .rm-tv-title { color: #f8ecd8; }
+  .rm-live-stations button { background: #2c2135; border-color: #55405f; color: #f8ecd8; }
+  .rm-live-stations button[aria-pressed='true'] { background: #1f6474; border-color: #55b4c6; }
+  .rm-live-list { background: #231a2b; border-color: #4a3752; }
+  .rm-live-list button { border-top-color: #3d2f47; color: #f8ecd8; }
+  .rm-live-list-sign { color: #ff8375; }
+  .rm-live-list button[aria-pressed='true'] { background: #1f6474; }
+
+  .rm-stube-sheet .rm-games { background: #231a2b; border-color: #4a3752; }
+  .rm-stube-sheet .rm-games-title { color: #f8ecd8; }
+  .rm-stube-sheet .rm-games-bar { background: #3d2f47; }
+  .rm-stube-sheet .rm-games-fire { background: rgb(255 120 40 / 0.22); color: #ffb98a; }
+  .rm-stube-sheet .rm-games-all { color: #8fe3a8; }
+
+  /* The four daily cards open in a dark sheet; riddle, habit and poll keep their colours. */
+  .rm-dark-page .rm-sheet { background: #1a1220; color: #f8ecd8; }
+  .rm-dark-page .rm-sheet-top { background: #1a1220; }
+  .rm-dark-page :is(.rm-sheet-skip, .rm-sheet-close) { background: #2c2135; border-color: #55405f; color: #f8ecd8; }
+  .rm-dark-page .rm-sheet .bg-white { background-color: #2c2135; }
+  .rm-dark-page .rm-sheet .retro-button:is(.bg-retro-amber-dark, .bg-retro-ink, .bg-retro-purple) { background-color: #1f6474; color: #fff; }
+
+  /* The green frame stays and blinks; inside it is night. */
+  .rm-dark-page .rm-nextstep { background: #0b1f12; }
+  .rm-dark-page :is(.rm-nextstep-title, .rm-nextstep-toggle) { color: #f2fff5; }
+  .rm-dark-page .rm-nextstep-text { color: #cfe3d3; }
+  .rm-dark-page :is(.rm-nextstep-tomorrow, .rm-nextevent-kicker, .rm-nextevent-more, .rm-today-head) { color: #7ff0a2; }
+  .rm-dark-page .rm-nextstep-chevron { color: #4be07f; }
+  .rm-dark-page .rm-nextevent { background: #122b1a; border-color: #1fae54; color: #f2fff5; }
+  .rm-dark-page .rm-nextevent-pic { background: #1b3f27; }
+  .rm-dark-page .rm-today { background: #122b1a; border-color: #2a6b40; }
+  .rm-dark-page .rm-today-fire { background: rgb(255 120 40 / 0.22); color: #ffb98a; }
+  .rm-dark-page .rm-today-bar { background: #1f4a2d; }
+  .rm-dark-page .rm-today-list button { background: #0b1f12; color: #f2fff5; border-color: #1fae54; }
+  .rm-dark-page .rm-today-list button.is-done { background: #184527; color: #9cf0b5; border-color: #2f8a4f; }
+}
