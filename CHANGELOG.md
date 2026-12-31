@@ -7,6 +7,10 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Stube: Auf dem PC schön breit** (2026-12-31, PR #587):
+  Am Computer war die Stube nur ein schmaler Streifen in der Mitte. Jetzt
+  siehst du dort fast das ganze Zimmer auf einmal, auch im S’Kneiple. Am Handy
+  bleibt alles, wie es war.
 - **Stube: Alle Bereiche und „Als Nächstes“ im Dunkeln** (2026-12-30, PR #586):
   Tippst du in der Stube etwas an, bleibt es jetzt auch dort dunkel:
   Gegenwart, Fernseher, Radio, Erinnerungen, Freunde und Zukunft haben dunkle
