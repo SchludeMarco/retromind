@@ -25,6 +25,8 @@ import '@fontsource/plus-jakarta-sans/latin-500.css';
 import '@fontsource/plus-jakarta-sans/latin-600.css';
 import '@fontsource/plus-jakarta-sans/latin-700.css';
 import './index.css';
+// How it all spreads out on a computer.
+import './components/wide.css';
 // Applies the saved design before the first render, so it doesn't flash.
 import './lib/theme';
 // Lean effects unless the power mode is on (settings).

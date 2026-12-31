@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Auf dem PC nutzt RetroMind jetzt die ganze Breite** (2026-12-31, PR #588):
+  Auf dem Willkommensbildschirm stehen Uhr und Auto jetzt groß in der Mitte,
+  links die Zeitanzeige, rechts die Musik, und der doppelte Scrollbalken ist
+  weg. Die Themenfrage zeigt alle zwölf Themen in zwei breiten Reihen, die
+  Antworten im Quiz liegen nebeneinander. Die Stube ist noch breiter, und
+  Gegenwart, Fernseher, Radio, Games, Erinnerungen, Freunde, Zugfahrt,
+  Datumswahl, Schnelldurchlauf, Helden, Damals & heute und die Spielhalle
+  füllen den Bildschirm. Am Handy bleibt alles, wie es war.
 - **Stube: Auf dem PC schön breit** (2026-12-31, PR #587):
   Am Computer war die Stube nur ein schmaler Streifen in der Mitte. Jetzt
   siehst du dort fast das ganze Zimmer auf einmal, auch im S’Kneiple. Am Handy

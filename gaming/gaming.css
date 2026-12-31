@@ -259,6 +259,12 @@ a {
   margin: 0 auto;
   padding: 16px 16px 60px;
 }
+/* On a computer the hall uses the width of the screen. */
+@media (min-width: 1280px) and (min-aspect-ratio: 1/1) {
+  .hub { max-width: clamp(1200px, 100vw - 360px, 1760px); }
+  /* The four signs side by side; below each other the last one lay on "Insert coin". */
+  .arcade .hud-corners { flex-direction: row; align-items: flex-start; }
+}
 .hud {
   display: flex;
   flex-wrap: wrap;

@@ -215,7 +215,7 @@ export const WaysSection: React.FC<{ focusDecade: string }> = ({ focusDecade }) 
           </button>
         ))}
       </div>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {entries.map((e) => (
           <WayCard key={e.id} entry={e} guess={guesses[e.id]} onGuess={(g) => setGuess(e.id, g)} />
         ))}

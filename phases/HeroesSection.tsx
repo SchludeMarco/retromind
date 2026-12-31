@@ -488,7 +488,7 @@ export const HeroesSection: React.FC<{
             </button>
           ))}
         </div>
-        <div className="hero-wall grid grid-cols-2 md:grid-cols-3 gap-5 p-4 sm:p-6">
+        <div className="hero-wall grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5 p-4 sm:p-6">
           {picks.map((p, i) => (
             <button
               key={p.wiki}
