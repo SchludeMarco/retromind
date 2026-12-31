@@ -8,6 +8,15 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Auf dem PC nutzt RetroMind jetzt die ganze Breite** (2026-12-31, PR #588):
+  Auf dem Willkommensbildschirm stehen Uhr und Auto jetzt groß in der Mitte,
+  links die Zeitanzeige, rechts die Musik, und der doppelte Scrollbalken ist
+  weg. Die Themenfrage zeigt alle zwölf Themen in zwei breiten Reihen, die
+  Antworten im Quiz liegen nebeneinander. Die Stube ist noch breiter, und
+  Gegenwart, Fernseher, Radio, Games, Erinnerungen, Freunde, Zugfahrt,
+  Datumswahl, Schnelldurchlauf, Helden, Damals & heute und die Spielhalle
+  füllen den Bildschirm. Am Handy bleibt alles, wie es war.
+
 - **Gaming-Edition: Musikvideos in der Halle** (2026-12-30, PR #575):
   Oben rechts, bei „Zocken“, „Tresen“ und „Advent“, leuchtet jetzt ein kleiner
   Fernseher: „Videos“. Ein Tipp, und das Musikvideo zum laufenden Song startet
