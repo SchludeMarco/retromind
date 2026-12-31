@@ -27,6 +27,12 @@
   touch-action: pan-y pinch-zoom;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
+/* On a computer the room leaves the narrow column of the page and is as wide as
+   the Stube itself (--rm-room-wide, a share of its height, from StubeHub). */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .rm-stube { width: calc(100vw - 64px); margin-left: calc(50% - 50vw + 32px); }
+  .rm-stube-room:not(.is-landing) { max-width: calc(var(--rm-room-h) * var(--rm-room-wide, 0.5)); }
+}
 .rm-stube-pan {
   position: absolute; left: 0; top: 0; height: var(--rm-room-h); aspect-ratio: 1024 / 1536;
   will-change: transform;

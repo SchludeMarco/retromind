@@ -230,6 +230,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/stube-join.py`](scripts/stube-join.py) macht daraus einen Raum ohne
   sichtbare Naht. Darin stehen ein PC, in den 70ern ein Telespiel (Spielhalle), Pinnwand (Helden deiner
   Jugend), Bücherregal („Damals & heute“) und Modelleisenbahn (Zugfahrt).
+  **Am Computer** ist die Stube so breit, dass man fast das ganze Zimmer
+  auf einmal sieht.
   **Durchs Zimmer wischen** ([`components/useStubePan.ts`](components/useStubePan.ts)):
   Das Zimmer ist gut 1,4-mal so breit wie sein Rahmen. Seitliches Wischen (oder
   Ziehen mit der Maus) verschiebt den Ausschnitt, er läuft weich nach und bleibt
