@@ -67,11 +67,13 @@ interface Props {
   awake: boolean;
   /** No flicker (eco, reduced motion). */
   still: boolean;
-  /** One is in the pub. */
+  /** One is in the pub or in the house. */
   away: boolean;
+  /** Back through the front door (components/FrontDoor.tsx). */
+  onHome: () => void;
 }
 
-export const Street: React.FC<Props> = ({ left, width, shots, weight, dim, load, at, awake, still, away }) => {
+export const Street: React.FC<Props> = ({ left, width, shots, weight, dim, load, at, awake, still, away, onHome }) => {
   const ref = useRef<HTMLDivElement>(null);
   const here = awake && at !== null;
   useLooseContact(ref, here && !still && at > 0.3, lampSound);
@@ -198,6 +200,7 @@ export const Street: React.FC<Props> = ({ left, width, shots, weight, dim, load,
             </svg>
           </div>
           {party && thing('rakete', [90, 40, 620, 200], tr('Launch a rocket', 'Eine Rakete zünden'), () => burst(true), `🎆 ${tr('Launch a rocket!', 'Zünd eine Rakete!')}`)}
+          {thing('zuhause', [112, 482, 190, 412], tr('Front door: back into the house', 'Haustür: zurück ins Haus'), onHome, `🏠 ${tr('Home', 'Nach Hause')}`)}
           {thing('klingel', [292, 610, 80, 110], tr('Ring the bell of the new house', 'Am Neubau klingeln'), () => { doorChime(); tell(tr('Nobody home. Everyone’s in the pub.', 'Keiner da. Sind alle im Kneiple.'), 332, 600); })}
           {thing('fahrrad', [595, 701, 344, 233], tr('Bicycle bell', 'Fahrradklingel'), bikeBell, `🔔 ${tr('Ring!', 'Klingel mal!')}`)}
           {thing('kaugummi', [1466, 615, 150, 160], tr('Chewing gum machine', 'Kaugummiautomat'), () => { gumMachine(); window.setTimeout(() => tell(pick(PRIZES()), 1540, 610), 850); }, tr('10 pfennigs', '10 Pfennig'))}

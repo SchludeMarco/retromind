@@ -6,9 +6,13 @@ Bereich ebenfalls zu winzig erscheint". So the Stube goes on into a room with an
 open fire (kamin), and the pub has a taproom between the bar and the pool table
 (gaststube). Their back walls stand metres behind those of the other rooms.
 
-  python3 scripts/stube-weite.py kamin|gaststube OUT_DIR [samples] [scale]
+And the end of the house, right of the fire (diele), with the front door one has to
+open to get out onto the street (Marco, 2026-12-31: "Rechts am Kaminzimmer sollte
+eine Tür sein, die man öffnen muss, um nach draußen zu kommen").
 
-Writes OUT_DIR/{morning,day,evening,night}.webp (1400 or 1800 x 1536).
+  python3 scripts/stube-weite.py kamin|gaststube|diele OUT_DIR [samples] [scale]
+
+Writes OUT_DIR/{morning,day,evening,night}.webp (1400, 1800 or 900 x 1536).
 """
 import importlib.util
 import math
@@ -24,9 +28,9 @@ WHICH = sys.argv.pop(1)
 spec = importlib.util.spec_from_file_location('hobby', Path(__file__).with_name('stube-hobby.py'))
 h = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(h)
-h.W = {'kamin': 1400, 'gaststube': 1800}[WHICH]
+h.W = {'kamin': 1400, 'gaststube': 1800, 'diele': 900}[WHICH]
 HALF = h.W / 2 / h.PXM  # half the opening, in metres at the front wall
-D = {'kamin': 2.6, 'gaststube': 3.0}[WHICH]  # how far behind it the back wall is
+D = {'kamin': 2.6, 'gaststube': 3.0, 'diele': 0.7}[WHICH]  # how far behind it the back wall is
 Z = 2.6
 
 
@@ -378,12 +382,93 @@ def gaststube():
     h.light('AREA', (0, -2.4, 2.3), (0, 0.5, 0.6), 1.6, 12, (1, 0.62, 0.3), h.LAMPS)
 
 
+def coat(x, z, col, long, m):
+    """A coat on its hook, in soft folds."""
+    n, k = 40, 12
+    v = []
+    for j in range(k + 1):
+        t = j / k
+        w = 0.07 + 0.13 * min(1, t * 3.2) + 0.03 * t
+        for i in range(n + 1):
+            u = 2 * i / n - 1
+            v.append((x + u * w, D - 0.06 - (0.11 + 0.02 * t) * math.sqrt(max(0, 1 - u * u)) - 0.014 * math.sin(u * 11 + z * 9) * t, z - t * long))
+    me = bpy.data.meshes.new('coat')
+    me.from_pydata(v, [], [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(k) for i in range(n)])
+    o = bpy.data.objects.new('coat', me)
+    bpy.context.collection.objects.link(o)
+    h.keep(o, h.mat(col, 0.95), smooth=True)
+    for s in (-1, 1):
+        for a, b in (((0.13, 0.12), (0.19, 0.3)), ((0.19, 0.3), (0.2, 0.6))):
+            h.rod((x + s * a[0], D - 0.12, z - a[1]), (x + s * b[0], D - 0.13, z - b[1]), 0.047, h.mat(col, 0.95))
+        h.ball(x + s * 0.19, D - 0.125, z - 0.3, 0.047, h.mat(col, 0.95))
+    h.rod((x, D - 0.02, z + 0.02), (x, D - 0.1, z + 0.035), 0.01, m)
+
+
+def diele():
+    """Coats, an umbrella, a mat, and the front door (components/FrontDoor.tsx)."""
+    cream = h.tint(Image.new('RGB', (2048, 1100), '#d9c6a2'), '#a98a5c', 0.1 + 0.35 * h.blotches(2048, 1100, 420, 4))
+    dark = h.mat('#4a2812', 0.4, coat=0.3, wood=True)
+    shell(h.mat(image=cream, rough=0.9), h.mat(image=h.planks('#4a2a16', '#7a4a26', 30, 2048, 512), rough=0.5), h.mat(image=h.planks('#8a5a34', '#b98352', 90, 4096, 2048, True), rough=0.55), h.mat('#dccbb0', 0.9), dark, 0.9)
+    gold = h.mat('#c39a42', 0.25, 1)
+    x, w, hh, y = 0.36, 0.98, 2.1, D - 0.1
+    # Frame and leaf: heavy oak, with small panes at the height of the eyes.
+    for s in (-1, 1):
+        h.box(x + s * (w / 2 + 0.06), y, hh / 2, 0.12, 0.14, hh, dark, 0.014)
+    h.box(x, y, hh + 0.06, w + 0.28, 0.16, 0.12, dark, 0.014)
+    oak = h.mat(image=h.planks('#6d3a18', '#a5662f', 6, 900, 1900), rough=0.38, coat=0.35)
+    trim = h.mat('#7d461d', 0.35, coat=0.4, wood=True)
+    h.sheet([(x - w / 2, y, 0.012), (x + w / 2, y, 0.012), (x + w / 2, y, hh), (x - w / 2, y, hh)], oak)
+    gx, gz, gw, gh = x, 1.68, 0.56, 0.52
+    pic = h.mat(image=night_street(600, 560, 3, True), rough=0.1, glow=0.7, coat=1)
+    h.sheet([(gx - gw / 2, y - 0.008, gz - gh / 2), (gx + gw / 2, y - 0.008, gz - gh / 2), (gx + gw / 2, y - 0.008, gz + gh / 2), (gx - gw / 2, y - 0.008, gz + gh / 2)], pic)
+    for q in (-1, 0, 1):
+        t = 0.028 if q == 0 else 0.055
+        h.box(gx + q * gw / 2, y - 0.014, gz, t, 0.03, gh + 0.055, trim, 0.006)
+        h.box(gx, y - 0.014, gz + q * gh / 2, gw + 0.055, 0.03, t, trim, 0.006)
+    for z0, z1 in ((0.2, 0.72), (0.84, 1.3)):
+        for s in (-1, 1):
+            cx = x + s * 0.2
+            h.box(cx, y - 0.012, (z0 + z1) / 2, 0.32, 0.024, z1 - z0, trim, 0.012)
+            h.box(cx, y - 0.026, (z0 + z1) / 2, 0.22, 0.02, z1 - z0 - 0.1, trim, 0.012)
+    h.box(x + 0.42, y - 0.012, 1.02, 0.055, 0.016, 0.26, gold, 0.006)  # plate; the handle is the app's
+    h.rod((x + 0.42, y - 0.02, 0.95), (x + 0.42, y - 0.024, 0.95), 0.01, h.mat('#0a0705', 0.8))
+    for z in (0.3, 1.05, 1.8):
+        h.rod((x - w / 2 - 0.004, y - 0.03, z - 0.05), (x - w / 2 - 0.004, y - 0.03, z + 0.05), 0.013, gold)
+    h.box(x, y - 0.42, 0.012, 0.92, 0.5, 0.022, h.mat('#4a3a24', 1), 0.008)
+    h.box(x, y - 0.42, 0.018, 0.8, 0.38, 0.02, h.mat('#7a6238', 1), 0.006)
+    # Coats and a hat on the board, shoes and an umbrella under it.
+    h.box(-0.72, D - 0.02, 1.76, 0.86, 0.03, 0.13, dark, 0.01)
+    h.box(-0.72, D - 0.12, 1.9, 0.9, 0.24, 0.03, dark, 0.008)
+    coat(-1.0, 1.74, '#8c2f22', 0.72, gold)
+    coat(-0.49, 1.74, '#2d4a5e', 0.86, gold)
+    felt = h.mat('#3a3029', 0.95)
+    h.rod((-0.8, D - 0.13, 1.917), (-0.8, D - 0.13, 1.926), 0.13, felt, 48)
+    h.rod((-0.8, D - 0.13, 1.926), (-0.8, D - 0.13, 2.02), 0.078, felt, 48)
+    for i, c in enumerate(('#a8261c', '#a8261c', '#3b2415', '#3b2415')):
+        o = h.ball(-0.98 + i * 0.12 + (0.08 if i > 1 else 0), D - 0.2, 0.05, 0.05, h.mat(c, 0.5), (0.95, 2.3, 1.0))
+    tin = h.mat('#1f5a43', 0.4, coat=0.5)
+    h.rod((-0.34, D - 0.16, 0), (-0.34, D - 0.16, 0.42), 0.09, tin, 48)
+    h.rod((-0.34, D - 0.16, 0.4), (-0.31, D - 0.15, 0.78), 0.028, h.mat('#b3271e', 0.8))
+    h.rod((-0.31, D - 0.15, 0.78), (-0.305, D - 0.148, 0.9), 0.012, dark)
+    h.place(None, 0, 0)
+    # A lamp beside the door.
+    lx, lz = -0.36, 2.12
+    h.rod((lx, D, lz - 0.06), (lx, D - 0.13, lz - 0.06), 0.012, gold)
+    o = h.ball(lx, D - 0.14, lz + 0.02, 0.075, h.mat('#ffce8a', 0.8, glow=1.8)); o.visible_shadow = False
+    h.LAMPS.append(o.data.materials[0])
+    h.light('POINT', (lx, D - 0.24, lz), (lx, 0, 0), 0.07, 14, (1, 0.68, 0.38), h.LAMPS)
+    h.light('AREA', (0, -1.0, 2.45), (0, 0.4, 0.8), 1.4, 34, (1, 0.7, 0.42), h.LAMPS)
+    h.light('AREA', (-0.8, -4.4, 2.3), (0, 0.6, 0.9), 2.4, 190, (1, 0.96, 0.9), h.DAY)
+    for n, p in (('leaf', (x - w / 2, y, hh)), ('leaf end', (x + w / 2, y, 0.012)), ('lamp', (lx, D - 0.14, lz + 0.02)), ('handle', (x + 0.42, y, 1.07))):
+        print(n, [round(v, 1) for v in h.seen(h.Vector(p))], flush=True)
+
+
 h.stage()
 globals()[WHICH]()
 day, lamps = h.render('day'), h.render('lamps')
 np.savez_compressed(f'/tmp/{WHICH}.npz', day=day.astype(np.float16), lamps=lamps.astype(np.float16))
 warm = lambda *c: np.array(c, np.float32)
-if WHICH == 'kamin':
+if WHICH != 'gaststube':
     mixes = (('day', warm(0.95, 0.93, 0.9), 0.35), ('morning', warm(0.72, 0.64, 0.54), 0.45), ('evening', warm(0.3, 0.24, 0.2), 0.8), ('night', warm(0.035, 0.042, 0.065), 0.62))
 else:
     mixes = (('day', warm(0.36, 0.33, 0.29), 1.3), ('morning', warm(0.27, 0.25, 0.24), 1.3), ('evening', warm(0.06, 0.052, 0.05), 1.6), ('night', warm(0.015, 0.017, 0.024), 1.35))
