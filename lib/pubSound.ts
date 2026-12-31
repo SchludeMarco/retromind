@@ -296,6 +296,12 @@ export function leaveSound() {
   vibrate([60, 60, 50, 50, 50, 50, 50]);
 }
 
+/** The front door of the house (components/FrontDoor.tsx): the same recording, its shorter creak. */
+export function frontSound(out: boolean) {
+  void playDoor(DOOR.out);
+  vibrate(out ? [60, 120, 110, 60, 40, 50, 40, 50, 40, 260, 220] : [60, 60, 50, 300, 260]);
+}
+
 /** The bell over the door, and the thud as it falls shut behind one. */
 export function doorSound(entering: boolean) {
   vibrate(entering ? [160, 240, 320] : [30, 580, 300]);

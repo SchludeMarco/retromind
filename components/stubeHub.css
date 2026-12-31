@@ -28,7 +28,7 @@
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 /* On a computer the room leaves the narrow column of the page and goes from edge to
-   edge, but never beyond the pub's door (--rm-room-wide, a share of its height, from
+   edge, but never beyond the front door or the pub's (--rm-room-wide, a share of its height, from
    StubeHub). One stands further back: the frame shows nearly the whole height and at
    least 1.7 times that in width. */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {

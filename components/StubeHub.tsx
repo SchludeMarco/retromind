@@ -24,9 +24,10 @@ import { Hearth, Post, HEARTH_W } from './Annexes';
 import { HOBBY_THINGS, HOBBY_W, HobbyRoom, TAPROOM_AT } from './HobbyRoom';
 import { Street, STREET_W } from './Street';
 import { setStreet, streetStep } from '../lib/streetSound';
+import { FRONT_AT, FRONT_W, FrontDoor } from './FrontDoor';
 import { DOOR_AT, DOOR_W, PubDoor, type DoorState } from './PubDoor';
 import './pubDoor.css';
-import { gateSound, leaveSound, openSound, setNearPub, setPubOpening, stepSound } from '../lib/pubSound';
+import { frontSound, gateSound, leaveSound, openSound, setNearPub, setPubOpening, stepSound } from '../lib/pubSound';
 import { useTopic, type Place } from '../lib/topics';
 import type { Sparte } from '../phases/ExplorationPhase';
 import type { CapturedMemory } from '../types';
@@ -513,11 +514,13 @@ export const StubeHub: React.FC<{
   const [outside, setOutside] = useState(false);
   const caller = useRoomCall(roomRef, !atDoor && !outside && !open && !tour && !full && !landing.calling && !landing.party, callers);
   const W = roomWidth(room.wide);
-  // On the right the room with the fire, then the street, its last piece with the pub's door, and behind the door the hobby room.
-  const pubPx = W + HEARTH_W + STREET_W + DOOR_W;
+  // On the right the room with the fire and the hallway with the front door, then the street, its last piece with the pub's door, and behind the door the hobby room.
+  const housePx = W + HEARTH_W + FRONT_W;
+  const pubPx = housePx + STREET_W + DOOR_W;
   const all = pubPx + HOBBY_W;
   const main = W / all;
-  const streetFrom = (W + HEARTH_W) / all;
+  const streetFrom = housePx / all;
+  const frontX = (W + HEARTH_W + FRONT_W * FRONT_AT.x) / all;
   const hall = streetFrom + STREET_W / all;
   const pubFrom = pubPx / all;
   const doorX = hall + (DOOR_W * DOOR_AT.x) / all;
@@ -526,6 +529,11 @@ export const StubeHub: React.FC<{
   const wasIn = useRef(false);
   const [inPub, setInPub] = useState(false);
   const [door, setDoor] = useState<DoorState>('shut');
+  // The same with the front door (Marco, 2026-12-31: "eine Tür …, die man öffnen
+  // muss, um nach draußen zu kommen"). In the pub one is outdoors, too.
+  const wasOut = useRef(false);
+  const [outdoors, setOutdoors] = useState(false);
+  const [front, setFront] = useState<DoorState>('shut');
   const [veil, setVeil] = useState(false);
   const walks = useRef<number[]>([]);
   useEffect(() => () => walks.current.forEach((t) => window.clearTimeout(t)), []);
@@ -548,22 +556,41 @@ export const StubeHub: React.FC<{
     setVeil(true);
     walk([[480, () => { setInPub(false); setDoor('closing'); }], [560, () => setVeil(false)], [1400, () => setDoor('shut')]]);
   };
-  const zone = inPub ? { from: pubFrom, to: 1, at: 0.12 } : { from: 0, to: pubFrom, at: wasIn.current ? 1 : undefined };
-  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main, hall, zone, (side) => side === 'left' && inPub && goOut(), !inPub && door === 'shut' && !full ? stepSound : undefined, { from: streetFrom, to: hall }, !inPub && door === 'shut' && !full ? streetStep : undefined);
+  const goOutdoors = () => {
+    if (outdoors || front !== 'shut' || veil) return;
+    frontSound(true);
+    setStreetSeen(true);
+    lookAt(frontX, 300);
+    setFront('opening');
+    walk([[1450, () => setVeil(true)], [1950, () => { setOutdoors(true); setFront('shut'); }], [2100, () => setVeil(false)]]);
+  };
+  const goHome = () => {
+    if (!outdoors || inPub || veil || door !== 'shut') return;
+    frontSound(false);
+    setVeil(true);
+    walk([[480, () => { wasIn.current = false; setOutdoors(false); setFront('closing'); }], [560, () => setVeil(false)], [1400, () => setFront('shut')]]);
+  };
+  const zone = inPub ? { from: pubFrom, to: 1, at: 0.12 } : outdoors ? { from: streetFrom, to: pubFrom, at: wasIn.current ? 1 : 0 } : { from: 0, to: streetFrom, at: wasOut.current ? 1 : undefined };
+  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main, hall, zone, (side) => side === 'left' && (inPub ? goOut() : goHome()), !inPub && door === 'shut' && !full ? stepSound : undefined, { from: streetFrom, to: hall }, !inPub && door === 'shut' && !full ? streetStep : undefined);
   const pct = place(W);
   const pubAwake = !full && !open && !tour;
   useEffect(() => {
     if (inPub) wasIn.current = true;
-  }, [inPub]);
+    if (outdoors) wasOut.current = true;
+  }, [inPub, outdoors]);
   // Another room, or the landing: one stands in the Stube again.
   useEffect(() => {
     walks.current.forEach((t) => window.clearTimeout(t));
     setPubOpening(false);
     wasIn.current = false;
+    wasOut.current = false;
     setInPub(false);
+    setOutdoors(false);
     setDoor('shut');
+    setFront('shut');
     setVeil(false);
   }, [roomId, full]);
+  useBackStep('rmStreet', outdoors, goHome);
   useBackStep('rmPub', inPub, goOut);
   // In front of the door one hears them; drifting past by itself does not count.
   const listen = () => setNearPub(pubAwake && !inPub && !lookRef.current.drift && 1 - view.right > doorX);
@@ -573,19 +600,19 @@ export const StubeHub: React.FC<{
   // On a computer the frame shows much more than on a phone: one stands at its left side,
   // and the further right it is, the more at its right side, in front of the door.
   const frameW = 1 - view.left - view.right;
-  const along = pubFrom > frameW ? Math.min(1, view.left / (pubFrom - frameW)) : 0;
+  const along = outdoors && pubFrom - streetFrom > frameW ? Math.max(0, Math.min(1, (view.left - streetFrom) / (pubFrom - streetFrom - frameW))) : 0;
   const aside = Math.max(0, frameW / 2 - 384 / all);
   const standing = (view.left + 1 - view.right) / 2 + aside * (2 * along - 1);
   const doorOff = (doorX - standing) * all;
   // On the street: how far along it (lib/streetSound.ts, components/Street.tsx).
   const walked = (standing - streetFrom) / (hall - streetFrom);
-  const onStreet = !full && !inPub && (view.left || view.right) && !lookRef.current.drift && walked > -0.02 && walked < 1.02 ? Math.max(0, Math.min(1, walked)) : null;
-  useEffect(() => setOutside(onStreet !== null || inPub), [onStreet !== null, inPub]);
+  const onStreet = !full && outdoors && !inPub && (view.left || view.right) && !lookRef.current.drift && walked > -0.02 && walked < 1.02 ? Math.max(0, Math.min(1, walked)) : null;
+  useEffect(() => setOutside(outdoors || front !== 'shut'), [outdoors, front]);
   // Its pictures come once one looks towards it.
   const [streetSeen, setStreetSeen] = useState(false);
   const nearStreet = !!(view.left || view.right) && 1 - view.right > main + (0.25 * HEARTH_W) / all;
   useEffect(() => { if (nearStreet) setStreetSeen(true); }, [nearStreet]);
-  const gloom = full || !(view.left || view.right) ? 0 : inPub || door !== 'shut' ? 1 : Math.max(0, Math.min(1, (1050 - doorOff) / 800));
+  const gloom = full || !outdoors || !(view.left || view.right) ? 0 : inPub || door !== 'shut' ? 1 : Math.max(0, Math.min(1, (1050 - doorOff) / 800));
   useEffect(() => setAtDoor(gloom > 0.6 && !lookRef.current.drift), [gloom > 0.6, view]);
   // One hears and feels that another area begins there; the door has sounds of its own.
   const wasAtDoor = useRef(false);
@@ -909,14 +936,14 @@ export const StubeHub: React.FC<{
         />
       </React.Suspense>
     )}
-    <section ref={sectionRef} aria-label={room.name} className="rm-stube" style={{ ['--rm-room-wide' as string]: (pubPx / H).toFixed(3) }}>
+    <section ref={sectionRef} aria-label={room.name} className="rm-stube" style={{ ['--rm-room-wide' as string]: (Math.min(housePx, STREET_W + DOOR_W) / H).toFixed(3) }}>
       <div
         ref={roomRef}
         className={`rm-stube-room${covered ? ' is-covered' : ''}${dim ? ' is-dim' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
         data-lights={dark ? landing.lit : undefined}
       >
         <div ref={panRef} className="rm-stube-pan" onPointerUp={listen} style={{ aspectRatio: `${all} / ${H}` }}>
-        <div className="rm-stube-main" inert={inPub} style={{ width: `${main * 100}%` }}>
+        <div className="rm-stube-main" inert={outdoors} style={{ width: `${main * 100}%` }}>
         <div className="rm-stube-scene">
           <div className="rm-stube-breath">
           <div ref={photosRef} className="rm-stube-photos">
@@ -1022,8 +1049,9 @@ export const StubeHub: React.FC<{
         </div>
         </div>
         <div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${pubFrom * 100}%` }} aria-hidden="true" />
-        <Hearth left={main} width={HEARTH_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} load={!full} dim={dim ? DIM : 0} paused={!pubAwake || inPub} />
-        <Street left={streetFrom} width={STREET_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} dim={dim ? DIM : 0} load={!full && streetSeen} at={onStreet} awake={pubAwake && door === 'shut'} still={eco || reduced} away={inPub} />
+        <Hearth left={main} width={HEARTH_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} load={!full} dim={dim ? DIM : 0} paused={!pubAwake || outdoors} />
+        <FrontDoor left={(W + HEARTH_W) / all} width={FRONT_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} dim={dim ? DIM : 0} state={front} load={!full} away={outdoors} onOpen={goOutdoors} />
+        <Street left={streetFrom} width={STREET_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} dim={dim ? DIM : 0} load={!full && streetSeen} at={onStreet} awake={pubAwake && door === 'shut'} still={eco || reduced} away={inPub || !outdoors} onHome={goHome} />
         {!full && <Post at={W + HEARTH_W - 80} all={all} bright={(0.55 + sunny * 0.45) * (dim ? 0.8 : 1)} />}
         {!full && <Post at={W - 34} all={all} bright={(0.55 + sunny * 0.45) * (dim ? 0.8 : 1)} />}
         <PubDoor left={hall} width={DOOR_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} dim={dim ? DIM : 0} state={door} load={!full} awake={pubAwake && !inPub && !eco && !reduced && gloom > 0.3} gloom={gloom} onOpen={goIn} />
@@ -1054,12 +1082,14 @@ export const StubeHub: React.FC<{
         <div className={`rm-pubdoor-veil${veil ? ' is-on' : ''}`} aria-hidden="true" />
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {
-          if (view[side] - (inPub ? (side === 'left' ? pubFrom : 0) : side === 'right' ? 1 - pubFrom : 0) < 0.03) return null;
-          const beyond = (inPub ? [{ id: 'out', label: tr('Way out', 'Ausgang'), at: pubFrom }, ...HOBBY_THINGS.map((t) => ({ id: t.id as string, label: t.label, at: (pubPx + t.at[0] + t.at[2] / 2) / all })), { id: 'taproom', label: tr('Taproom', 'Gaststube'), at: (pubPx + TAPROOM_AT) / all }] : [
+          if (view[side] - (side === 'left' ? zone.from : 1 - zone.to) < 0.015) return null;
+          const beyond = (inPub ? [{ id: 'out', label: tr('Way out', 'Ausgang'), at: pubFrom }, ...HOBBY_THINGS.map((t) => ({ id: t.id as string, label: t.label, at: (pubPx + t.at[0] + t.at[2] / 2) / all })), { id: 'taproom', label: tr('Taproom', 'Gaststube'), at: (pubPx + TAPROOM_AT) / all }] : outdoors ? [
+            { id: 'home', label: tr('Home', 'Nach Hause'), at: streetFrom + 210 / all },
+            { id: 'pub', label: 'S’Kneiple', at: doorX },
+          ] : [
             ...THINGS.flatMap((t) => (room.things[t.id] ? [{ id: t.id as string, label: t.label, at: spot(room.things[t.id]!) }] : [])),
             { id: 'hearth', label: tr('Fireside', 'Kaminzimmer'), at: main + HEARTH_W / 2 / all },
-            { id: 'street', label: tr('Street', 'Straße'), at: streetFrom + (0.3 * STREET_W) / all },
-            { id: 'pub', label: 'S’Kneiple', at: doorX },
+            { id: 'front', label: tr('Front door', 'Haustür'), at: frontX },
           ]).filter((t) => {
             const mid = t.at;
             return side === 'left' ? mid < view.left + 0.02 : mid > 1 - view.right - 0.02;
@@ -1118,7 +1148,7 @@ export const StubeHub: React.FC<{
             <span aria-hidden="true">{icon}</span> {name}
           </button>
         ))}
-        <button type="button" className="rm-stube-roombtn is-hobby" onClick={() => { playTap(); if (inPub) goOut(); else lookAt(doorX, 7000); }}>
+        <button type="button" className="rm-stube-roombtn is-hobby" onClick={() => { playTap(); if (inPub) goOut(); else if (outdoors) lookAt(doorX, 7000); else lookAt(frontX, 2600); }}>
           <span aria-hidden="true">{inPub ? '🚪' : '🍺'}</span> {inPub ? tr('Back to the room', 'Zurück in die Stube') : tr('Hobby room', 'Hobbyraum')}
         </button>
         <EngineSwitch />

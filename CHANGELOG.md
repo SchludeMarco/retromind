@@ -7,6 +7,12 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Eine Haustür zwischen Kaminzimmer und Straße** (2026-12-31, PR #593):
+  Rechts vom Kaminzimmer ist jetzt eine kleine Diele mit Garderobe und einer
+  schweren Haustür. Einfach hinüberwischen geht nicht mehr: Tipp auf die Tür, sie
+  geht hörbar auf, und du stehst draußen auf der Straße zum S’Kneiple. Zurück
+  kommst du durch die Haustür außen, mit einem Wisch nach links oder mit der
+  Zurück-Taste.
 - **Schnelldurchlauf auch bei „Dein Thema“ unten** (2026-12-31, PR #592):
   Gleich nach dem Start siehst du jetzt zuerst die Frage und alle Themen. Der
   Knopf für den Schnelldurchlauf steht darunter.

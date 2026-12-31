@@ -159,7 +159,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/stube-weite.py`](scripts/stube-weite.py), die Balken an den
   Übergängen mit [`scripts/stube-balken.py`](scripts/stube-balken.py)); am PC
   reicht das Zimmer fast über die ganze Bildschirmbreite.
-  Dahinter führt eine Straße zur Kneipe
+  Rechts davon endet das Haus in einer Diele mit der Haustür
+  ([`components/FrontDoor.tsx`](components/FrontDoor.tsx), ebenfalls
+  `scripts/stube-weite.py`): Erst wenn man sie antippt und sie aufgeht, steht man
+  draußen; zurück geht es durch dieselbe Tür von außen.
+  Von dort führt eine Straße zur Kneipe
   ([`components/Street.tsx`](components/Street.tsx), gerendert mit
   [`scripts/stube-strasse.py`](scripts/stube-strasse.py)), die von neu und sauber
   zu alt und dreckig wird. Schritte, Umgebung und Musik altern mit
