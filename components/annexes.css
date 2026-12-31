@@ -1,0 +1,35 @@
+/* The room with the fire and the taproom (components/Annexes.tsx). */
+.rm-annex { position: absolute; top: 0; height: 100%; container-type: inline-size; overflow: hidden; overflow: clip; background: #1c110a; isolation: isolate; pointer-events: none; }
+.rm-annex > i, .rm-annex > div { position: absolute; }
+.rm-annex-dim { inset: 0; z-index: 3; background: #06030f; transition: opacity var(--rm-fade) ease; }
+/* In front of a seam. */
+.rm-post { position: absolute; top: 0; height: 100%; max-width: none; z-index: 5; pointer-events: none; transition: filter var(--rm-fade) ease; }
+.is-taproom .rm-pub-smoke { opacity: 0.4; }
+.is-taproom .rm-pub-smoke.is-second { opacity: 0.24; }
+/* The fire: tongues of light over the embers, and its light on carpet and walls. */
+.rm-hearth-fire { z-index: 4; mix-blend-mode: screen; overflow: hidden; overflow: clip; filter: blur(0.22cqi); }
+.rm-hearth-fire i {
+  position: absolute; bottom: -8%; left: calc(var(--rm-i) * 8.6%); width: 31%; height: 62%;
+  border-radius: 62% 38% 46% 46% / 86% 74% 22% 26%; transform-origin: 50% 100%;
+  background: radial-gradient(52% 62% at 50% 84%, #ffe9a0, #ffa726 30%, rgb(240 78 20 / 0.75) 58%, transparent 84%);
+  animation: rm-hearth-flame calc(0.7s + var(--rm-i) * 0.083s) ease-in-out calc(var(--rm-i) * -0.37s) infinite alternate;
+}
+.rm-hearth-fire i:nth-child(even) { height: 84%; border-radius: 38% 62% 46% 46% / 74% 86% 26% 22%; opacity: 0.8; }
+.rm-hearth-fire i:nth-child(3n + 2) { height: 104%; opacity: 0.7; }
+.rm-hearth-fire i:is(:first-child, :last-child) { height: 40%; }
+@keyframes rm-hearth-flame {
+  0% { transform: scale(0.82, 0.7) skewX(7deg); }
+  35% { transform: scale(1, 1.02) skewX(-5deg); }
+  70% { transform: scale(0.88, 0.84) skewX(4deg); }
+  100% { transform: scale(1.06, 1.1) skewX(-8deg); }
+}
+.rm-hearth-glow { z-index: 4; mix-blend-mode: screen; background: radial-gradient(50% 50% at 50% 46%, rgb(255 128 40 / 0.34), rgb(255 96 24 / 0.12) 55%, transparent); animation: rm-hearth-glow 2.9s ease-in-out infinite; }
+@keyframes rm-hearth-glow { 0%, 100% { opacity: 0.75; } 17% { opacity: 1; } 34% { opacity: 0.68; } 52% { opacity: 0.94; } 71% { opacity: 0.6; } 86% { opacity: 0.9; } }
+.rm-hearth-lamp, .rm-taproom-lamp { z-index: 4; border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(closest-side, rgb(255 216 150 / 0.4), rgb(255 170 80 / 0.12) 48%, transparent); }
+.rm-taproom-lamp { animation: rm-taproom-lamp calc(7s + var(--rm-i) * 1.9s) ease-in-out infinite; }
+@keyframes rm-taproom-lamp { 0%, 100% { opacity: 1; } 47% { opacity: 0.72; } 49% { opacity: 0.95; } 70% { opacity: 0.8; } }
+.rm-taproom-stove { border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(closest-side, rgb(255 120 36 / 0.6), rgb(255 90 20 / 0.16) 50%, transparent); animation: rm-hearth-glow 3.4s ease-in-out infinite; }
+.rm-annex.is-paused i { animation-play-state: paused; }
+.rm-hobby.is-shut .rm-annex i, .rm-hobby.is-shut .rm-annex img { animation: none; }
+html.rm-eco .rm-annex i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .rm-annex i { animation: none; } }

@@ -50,12 +50,13 @@ export interface PanView { left: number; right: number }
 /** room: a new one starts afresh, with `middle` (a share of its width) in the frame's middle.
  *  busy: an area is open, which ends the drift.
  *  still: no drifting (eco).
- *  main: how much of the width is the Stube itself; the rest is the hobby room next to it.
+ *  main: how much of the width is the Stube itself; the rest are the rooms next to it.
+ *  hall: where the hall with the pub's door begins.
  *  zone: the part of the width one can look around in (from, to); a new one jumps there,
  *  to its `at` (0 … 1 between its edges). Pulling on past an edge calls onPull.
  *  onStep: one trudges a step nearer to the door; without it the way is not heavy.
  *  led: the landing leads the view (lib/landing.ts), the drift waits. */
-export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false, main = 1, zone: { from: number; to: number; at?: number } = WHOLE, onPull?: (side: 'left' | 'right') => void, onStep?: () => void) {
+export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false, main = 1, hall = main, zone: { from: number; to: number; at?: number } = WHOLE, onPull?: (side: 'left' | 'right') => void, onStep?: () => void) {
   const stepRef = useRef(onStep);
   stepRef.current = onStep;
   const zoneRef = useRef(zone);
@@ -94,7 +95,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     let hi = 1;
     const within = (x: number) => clamp(x, lo, hi);
     // How far (px) the view is into the heavy part of the way; 0 or less: not yet.
-    const deep = (x = pan.x) => (stepRef.current ? x * spare.x - (width * main - 0.75 * el.clientWidth) : 0);
+    const deep = (x = pan.x) => (stepRef.current ? x * spare.x - (width * hall - 0.75 * el.clientWidth) : 0);
     const slower = (to: number) => (to > pan.x && deep(to) > 0 ? HEAVY_SLOW : 1);
     let strides = 0;
     const trudge = () => {
@@ -384,7 +385,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       el.removeEventListener('dragstart', noDrag);
       el.removeEventListener('focusin', onFocus);
     };
-  }, [roomRef, panRef, room, middle, still, main]);
+  }, [roomRef, panRef, room, middle, still, main, hall]);
   useEffect(() => {
     if (busy) settle.current();
   }, [busy]);
