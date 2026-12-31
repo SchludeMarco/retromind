@@ -563,11 +563,12 @@ export const StubeHub: React.FC<{
   useEffect(listen, [view, doorX, pubAwake, inPub]);
   useEffect(() => () => { setNearPub(false); setPubOpening(false); }, []);
   // On the way to the door it gets darker and foggier, in the pixels of the photos.
-  // On a computer the frame shows much more than on a phone: the further right it is,
-  // the more one stands at its right side, so one gets to the door there, too.
+  // On a computer the frame shows much more than on a phone: one stands at its left side,
+  // and the further right it is, the more at its right side, in front of the door.
   const frameW = 1 - view.left - view.right;
   const along = pubFrom > frameW ? Math.min(1, view.left / (pubFrom - frameW)) : 0;
-  const standing = (view.left + 1 - view.right) / 2 + Math.max(0, frameW / 2 - 384 / all) * along;
+  const aside = Math.max(0, frameW / 2 - 384 / all);
+  const standing = (view.left + 1 - view.right) / 2 + aside * (2 * along - 1);
   const doorOff = (doorX - standing) * all;
   const gloom = full || !(view.left || view.right) ? 0 : inPub || door !== 'shut' ? 1 : Math.max(0, Math.min(1, (1050 - doorOff) / 800));
   useEffect(() => setAtDoor(gloom > 0.6 && !lookRef.current.drift), [gloom > 0.6, view]);
@@ -891,7 +892,7 @@ export const StubeHub: React.FC<{
         />
       </React.Suspense>
     )}
-    <section ref={sectionRef} aria-label={room.name} className="rm-stube" style={{ ['--rm-room-wide' as string]: room.wide ? W / H : 1 }}>
+    <section ref={sectionRef} aria-label={room.name} className="rm-stube" style={{ ['--rm-room-wide' as string]: room.wide ? 1.6 : 1 }}>
       <div
         ref={roomRef}
         className={`rm-stube-room${covered ? ' is-covered' : ''}${dim ? ' is-dim' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}

@@ -1,0 +1,143 @@
+/* RetroMind on a computer (Marco, 2026-12-31: "achte darauf, dass sie auch auf dem
+   pc gut passt und die bildschirmbreite entsprechend ausgenutzt wird"). Everything
+   here only counts on wide, lying screens; phones and upright tablets never see it.
+   html:root in front, so it also wins over styles that are loaded later on. */
+@media screen and (min-width: 900px) and (min-height: 540px) and (min-aspect-ratio: 1/1) {
+  html:root {
+    /* The Stube is 1.6 times as wide as it is high (StubeHub); what stands around it lines up with it. */
+    --rm-home-w: min(100%, 157svh);
+
+    /* ----- The page: up to 1600 pixels instead of 1152 ----- */
+    .rm-app, header.rm-fixed > .max-w-6xl { max-width: max(1600px, 80vw); }
+    .rm-nextstep-slot { max-width: none; }
+    .rm-nextstep-slot .rm-nextstep:not(.is-collapsed) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
+    .rm-nextstep-slot .rm-nextstep:not(.is-collapsed) > * { grid-column: 1; }
+    .rm-nextstep-slot .rm-nextstep:not(.is-collapsed) > .rm-today { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+    .rm-nextstep-slot .rm-nextstep:not(.is-collapsed) > .rm-nextstep-kicker { justify-self: start; }
+    .rm-nextstep-slot .rm-nextstep:not(.is-collapsed) > .rm-nextevent { grid-column: 2; grid-row: 3; }
+    .rm-stage .cozy-frame { max-width: 56rem; }
+
+    /* ----- Home: greeting in one line, the Stube, the cards side by side ----- */
+    .rm-album-head { max-width: var(--rm-home-w); flex-wrap: nowrap; align-items: center; gap: 24px; margin-bottom: 0.75rem; }
+    .rm-album-hello { order: 0; flex: 1 1 auto; }
+    .rm-home { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; align-items: stretch; max-width: var(--rm-home-w); }
+    .rm-home > * { margin-block: 0; }
+    .rm-home > :is(.rm-tour-open, .rm-stube) { grid-column: 1 / -1; }
+    .rm-home > .rm-nextstep { grid-column: 2; grid-row: 3 / span 4; }
+
+    /* ----- The question after the landing and the lightning mission ----- */
+    .rm-mission { width: min(calc(100% - 64px), 1080px); padding: 12px 28px 26px; }
+    .rm-mission.rm-topic:has(.rm-topic-grid) { width: min(calc(100% - 96px), max(1760px, 86vw)); }
+    .rm-mission h2 { font-size: clamp(30px, 2.2vw, 44px); margin-block: 6px 10px; }
+    .rm-mission-kicker { font-size: 18px; }
+    .rm-topic-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+    .rm-topic-tile { min-height: clamp(110px, 17vh, 180px); }
+    .rm-topic-tile i { font-size: clamp(40px, 6vh, 60px); }
+    .rm-topic-tile strong { font-size: clamp(17px, 1.15vw, 22px); }
+    .rm-mission-card:not(.is-end):has(> .rm-mission-option) { display: flex; flex-wrap: wrap; gap: 14px; }
+    .rm-mission-card:not(.is-end) > * { flex: 1 1 100%; }
+    .rm-mission-card:not(.is-end) > .rm-mission-option { flex: 1 1 28%; width: auto; min-height: 92px; font-size: 19px; }
+    .rm-topic-chips button { min-height: 58px; font-size: 18px; }
+    .rm-topic-doors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rm-topic-doors button:last-child:nth-child(odd) { grid-column: auto; }
+    .rm-gy-check .rm-gy-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .rm-mission .rm-gy-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    /* ----- The areas of the Stube ----- */
+    .rm-stube-sheet { inset: 24px; margin: auto; max-width: max(1640px, 80vw); height: fit-content; max-height: calc(100vh - 48px); }
+    .rm-stube-sheet-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 28px; align-items: center; padding: 20px 32px; }
+    .rm-stube-back { grid-row: 1 / span 3; margin: 0; }
+    .rm-stube-sheet-head > :not(.rm-stube-back) { grid-column: 2; }
+    .rm-stube-sheet-body { padding: 26px 32px 32px; gap: 20px; }
+    .rm-stube-sheet-body:has(> .rm-stube-action) { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); align-content: start; }
+    .rm-stube-sheet-body > :not(.rm-stube-action) { grid-column: 1 / -1; }
+    .rm-stube-sheet-body > .rm-stube-action + .flex { grid-column: auto; align-items: center; }
+    .rm-stube-sheet-body > .rm-stube-action { min-height: 92px; padding: 16px 22px; }
+    .rm-stube-action-icon { font-size: 34px; width: 46px; }
+    .rm-stube-action-title { font-size: 19px; }
+    .rm-stube-action-sub { font-size: 16px; }
+    .rm-fav-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 10px 24px; }
+    /* Present: the news on the left, the games of the day on the right. */
+    .rm-stube-sheet-body:has(> .rm-live + *) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 28px; align-content: start; align-items: start; }
+    .rm-stube-sheet-body:has(> .rm-live + *) > * { grid-column: 2; }
+    .rm-stube-sheet-body:has(> .rm-live + *) > .rm-live { grid-column: 1; grid-row: 1 / span 2; }
+    /* TV: a big screen, the channels beside it. */
+    .rm-tv { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 28px; align-items: start; align-content: start; justify-content: center; }
+    .rm-tv > * { grid-column: 2; }
+    .rm-tv > .rm-live-stage:not(.is-big) { grid-column: 1; grid-row: 1 / span 6; width: 100%; max-width: calc((100vh - 250px) * 16 / 9); justify-self: center; }
+    .rm-tv .rm-live-screen.is-on:has(.rm-tv-note) { min-height: min(52vh, 560px); }
+    .rm-tv .rm-live-stations button { font-size: 16px; }
+    .rm-live-start { min-height: 56px; padding: 0 30px; font-size: 18px; }
+    /* My games: as many covers in a row as fit. */
+    .rm-gy-hero { margin: -26px -32px 0; }
+    .rm-gy-big { margin: 0 -32px; padding: 28px 32px 32px; }
+    .rm-gy .rm-gy-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 18px; }
+    .rm-gy-card { padding: 24px 26px; }
+    .rm-gy-big > .rm-gy-allbig, .rm-gy .rm-gy-go { max-width: 480px; margin-inline: auto; display: block; }
+
+    /* ----- Sheets and windows ----- */
+    .rm-sheet { max-width: 56rem; }
+    .rm-modal.retro-card:not(.rm-side-panel) { max-width: 42rem; }
+    .rm-lq-warmup-inner { max-width: 48rem; }
+    .rm-yearpick-wrap { align-items: center; padding: 24px; }
+    .rm-yearpick {
+      display: grid; grid-template-columns: 1fr 1.35fr; grid-template-areas: 'head head' 'show decades' 'day years' 'go go' 'dice dice'; gap: 18px 28px;
+      max-width: 60rem; padding: 24px 28px 20px; border: 3px solid #ff9a1f; border-radius: 26px;
+    }
+    .rm-yearpick-head { grid-area: head; }
+    .rm-yearpick-show { grid-area: show; align-content: center; }
+    .rm-yearpick-decades { grid-area: decades; }
+    .rm-yearpick-years { grid-area: years; }
+    .rm-yearpick-day { grid-area: day; align-content: center; }
+    .rm-yearpick-go { grid-area: go; }
+    .rm-yearpick-dice { grid-area: dice; }
+    .rm-yearpick-show b { font-size: 64px; }
+
+    /* ----- The quick tour ----- */
+    .rm-tour-card { max-width: 60rem; }
+    .rm-tour-end { max-width: 76rem; }
+    .rm-tour-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rm-tour-grid button { min-height: 84px; font-size: 16px; }
+    .rm-tour-grid button:last-child:nth-child(odd) { grid-column: auto; }
+
+    /* ----- The train ride: the window on the left, the question on the right ----- */
+    .rmt-inner { max-width: 1500px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 20px; align-items: start; padding-inline: 24px; }
+    .rmt-inner > * { grid-column: 2; }
+    .rmt-inner > .rmt-top { grid-column: 1 / -1; }
+    .rmt-inner > .rmt-window-wrap { grid-column: 1; grid-row: 2; }
+
+    .rmt-glass { height: min(52vh, 34rem); }
+    .rmt-top { position: relative; }
+    .rmt-station { position: absolute; left: 50%; top: 14px; margin: 0; translate: -50% 0; }
+    .rmt-route { margin-top: 3.2rem; }
+    .rmt-card { margin-top: 0.75rem; }
+
+    /* ----- The welcome screen: time circuits, clock and coupe, music in one row ----- */
+    .splash-content {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+      align-items: center; justify-items: center; column-gap: 2vw; padding-inline: 5vw; scrollbar-width: thin; scrollbar-color: #5a4630 transparent;
+    }
+    .splash-content > * { grid-column: 1 / -1; }
+    .splash-content > .rm-tm-title { grid-row: 1; }
+    .splash-content > .rm-tm-sub { grid-row: 2; }
+    .splash-content > .splash-circuits { grid-column: 1; grid-row: 3; width: 100%; max-width: 400px; }
+    .splash-content > .splash-clock-slot { grid-column: 2; grid-row: 3; width: 100%; height: min(50vh, 23vw); min-height: 0; margin: 0; }
+    .splash-content > .splash-music { grid-column: 3; grid-row: 3; }
+    .splash-content > .splash-start-row { grid-row: 4; }
+    .splash-clock-slot .mantel-clock-wrapper { left: calc(50cqw - 44cqh); }
+    .splash-clock-slot .rm-retro-car { left: calc(50cqw - 22cqh); width: 122cqh; }
+    .splash-content .splash-music { max-width: 100%; gap: 10px; }
+    .splash-content .splash-music button { font-size: clamp(14px, 0.95vw, 20px); }
+    .splash-content .splash-music p { max-width: 24em; font-size: clamp(12px, 0.75vw, 16px); }
+    /* Low screens hid the present time; beside the clock there is room for it. */
+    .splash-content .rm-tc-mini { display: grid; width: 100%; }
+    .splash-content .rm-tc-mini .rm-tc-row.is-green { display: grid; }
+    .splash-content .rm-tc-mini .rm-tc-cell b { font-size: clamp(24px, 2vw, 38px); }
+    .splash-content .rm-tm-logo:not(.is-full) { width: clamp(380px, 30vw, 620px); }
+    .splash-content .rm-flux-label { font-size: clamp(28px, 2.1vw, 40px); }
+  }
+
+  /* No second scroll bar beside the full-screen start, and dark ones on dark pages. */
+  html:root:has(.splash-screen, .rm-go-gate) { overflow: hidden; }
+  html:root.rm-dark-page { scrollbar-color: #6b4c33 #120905; }
+}

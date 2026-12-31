@@ -529,11 +529,11 @@ export const SplashScreen: React.FC<{
           2026-12-18). */}
       <p className={`rm-tm-sub relative ${sloganShouted ? 'is-shouted' : ''}`}>The power of your past</p>
       {onDestinationChange && destinationDate ? (
-        <TravelDatePicker mini value={destinationDate} onChange={onDestinationChange} className="relative">
+        <TravelDatePicker mini value={destinationDate} onChange={onDestinationChange} className="splash-circuits relative">
           <TimeCircuitRow label={tr('Present time', 'Gegenwart')} stamp={present} tone="green" />
         </TravelDatePicker>
       ) : (
-        <div className="rm-tc rm-tc-mini relative" aria-label={tr('Time circuits', 'Zeitschaltkreise')} role="group">
+        <div className="splash-circuits rm-tc rm-tc-mini relative" aria-label={tr('Time circuits', 'Zeitschaltkreise')} role="group">
           <TimeCircuitRow label={tr('Destination time', 'Zielzeit')} stamp={destination} tone="red" />
           <TimeCircuitRow label={tr('Present time', 'Gegenwart')} stamp={present} tone="green" />
         </div>
@@ -588,7 +588,7 @@ export const SplashScreen: React.FC<{
           tr('🔊 Tap anywhere on the screen to start RetroMind.', '🔊 Tippe irgendwo auf den Bildschirm, um RetroMind zu starten.')
         )}
       </p>
-      <div className="relative mt-2 flex flex-col items-center gap-1 max-w-xs">
+      <div className="splash-music relative mt-2 flex flex-col items-center gap-1 max-w-xs">
         <button
           type="button"
           role="switch"

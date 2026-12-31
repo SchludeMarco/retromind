@@ -272,7 +272,7 @@ export const IntroPhase: React.FC<IntroProps> = (props) => {
     },
   };
   return (
-    <div className="max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
+    <div className="rm-home max-w-2xl mx-auto space-y-4 pb-4 animate-fadeIn">
       <StubeHome panels={panels} memories={memories} chatUnread={!!props.chatUnread} music={!!props.musicPlaying} jump={props.jump} onSparte={props.onOpenSparte} onSave={onSaveMemory} />
       <TopicTeaser />
       <GameYouthTeaser birthYear={birthYear} onOpen={() => openStubeArea('games')} />

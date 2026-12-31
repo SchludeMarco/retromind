@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Auf dem PC nutzt RetroMind jetzt die ganze Breite': {
+    title: 'On a computer RetroMind now uses the whole width',
+    text: 'On the welcome screen the clock and the car now stand large in the middle, with the time circuits on the left and the music on the right, and the double scroll bar is gone. The topic question shows all twelve topics in two wide rows, and quiz answers lie side by side. The room is wider still, and Present, TV, radio, games, memories, friends, the train ride, the date picker, the quick tour, heroes, Then & Now and the arcade fill the screen. On the phone everything stays as it was.',
+  },
   'Stube: Auf dem PC schön breit': {
     title: 'The room is nice and wide on a computer',
     text: 'On a computer the room was only a narrow strip in the middle. Now you see almost the whole room at once, in the pub S’Kneiple, too. On the phone everything stays as it was.',

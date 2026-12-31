@@ -229,7 +229,7 @@ export const GlossarySection: React.FC<{
               {tr('Nothing found. Try another word, maybe the one from today.', 'Nichts gefunden. Versuch ein anderes Wort, vielleicht das von heute.')}
             </p>
           ) : (
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {entries.map((e) => (
                 <EntryCard
                   key={e.id}
