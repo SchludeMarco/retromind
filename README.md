@@ -42,7 +42,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 
 - **Schnelldurchlauf** ([`components/QuickTour.tsx`](components/QuickTour.tsx),
   [`lib/quickTour.ts`](lib/quickTour.ts)) – für alle mit wenig Zeit: Der Knopf
-  über der Stube (und über der Themenfrage gleich nach dem Start) startet einen Flug durch das Foto des Zimmers, elf Stationen
+  unter der Stube (und über der Themenfrage gleich nach dem Start) startet einen Flug durch das Foto des Zimmers, elf Stationen
   mit je einem Satz, zum schnellen Durchtippen oder Wischen. „Ausprobieren“
   öffnet den Bereich, danach geht es an der nächsten Station weiter; am Ende
   stehen alle Bereiche zum Antippen.

@@ -7,6 +7,9 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Schnelldurchlauf steht jetzt unter der Stube** (2026-12-31, PR #591):
+  Auf der Startseite kommt nach der Begrüßung gleich die Stube. Der Knopf
+  „Keine Zeit? Ab in den Schnelldurchlauf!“ steht jetzt darunter.
 - **Eine Straße zum S’Kneiple, die unterwegs alt wird** (2026-12-31, PR #590):
   Zwischen Kaminzimmer und S’Kneiple liegt jetzt eine Straße. Sie beginnt nagelneu
   mit frischem Asphalt und Glasfront und endet mit Rissen, Pfützen, Müll und
