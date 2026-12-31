@@ -899,7 +899,6 @@ export const StubeHub: React.FC<{
   );
   return (
     <>
-    <TourButton onClick={startTour} disabled={full} />
     {tour && (
       <React.Suspense fallback={null}>
         <QuickTour
@@ -1153,6 +1152,7 @@ export const StubeHub: React.FC<{
         />
       )}
     </section>
+    <TourButton onClick={startTour} disabled={full} />
     </>
   );
 };
