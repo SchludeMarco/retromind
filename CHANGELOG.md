@@ -7,6 +7,17 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Eine Straße zum S’Kneiple, die unterwegs alt wird** (2026-12-31, PR #590):
+  Zwischen Kaminzimmer und S’Kneiple liegt jetzt eine Straße. Sie beginnt nagelneu
+  mit frischem Asphalt und Glasfront und endet mit Rissen, Pfützen, Müll und
+  flackernder Laterne. Man hört es auch: Die Schritte klingen erst sauber, dann
+  knirscht und platscht es, Vögel werden zu Wind und Hundegebell. „Iron House“
+  altert mit, vom klaren Sound über eine leiernde Kassette bis zum knisternden
+  Radio, bis vor der Tür die Kneipenmusik übernimmt. Unterwegs klingelt die
+  Telefonzelle, und du kannst Kaugummis ziehen, eine Dose kicken, in die Pfütze
+  springen, die Katze ärgern und mehr. An Silvester steigen Raketen auf. Auch der
+  Eingang zum Kneiple ist jetzt verratzt: Wellblech, kaputte Scheiben,
+  Bierkästen, Kippen und eine rostige Kette statt der Kordel.
 - **Stube und S’Kneiple: Viel mehr Platz** (2026-12-31, PR #589):
   Die Stube geht jetzt in ein offenes Kaminzimmer über, mit flackerndem Feuer,
   Sofa, Sessel und Blick in die Nacht. Auch das S’Kneiple ist deutlich größer:

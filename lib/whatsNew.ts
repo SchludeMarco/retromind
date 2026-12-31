@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Eine Straße zum S’Kneiple, die unterwegs alt wird': {
+    title: 'A street to the S’Kneiple that grows old on the way',
+    text: 'Between the fireside room and the pub S’Kneiple there is now a street. It begins brand-new, with fresh asphalt and a glass front, and ends with cracks, puddles, rubbish and a flickering lamp. You hear it, too: your steps are crisp at first, then they crunch and splash, and birdsong turns into wind and a barking dog. “Iron House” ages along with it, from a clear sound to a wobbly cassette to a crackling radio, until the pub music takes over at the door. On the way the telephone box rings, and you can get chewing gum, kick a can, jump into the puddle, tease the cat and more. On New Year’s Eve rockets go up. The pub’s entrance is run-down now as well: corrugated iron, broken panes, beer crates, cigarette ends and a rusty chain instead of the rope.',
+  },
   'Stube und S’Kneiple: Viel mehr Platz': {
     title: 'Much more space in the room and the pub',
     text: 'The room now opens into a fireside room with a flickering fire, a sofa, an armchair and a view into the night. The pub S’Kneiple is much bigger, too: between the counter and the pool table lies a proper taproom with tables, candles, a tiled stove and windows onto the town. On a computer the room reaches almost from edge to edge, and you see far more of it at once. On the phone you simply swipe on into the new rooms.',

@@ -4,7 +4,9 @@ import { tr } from '../lib/i18n';
 import { bulbSound } from '../lib/pubSound';
 import { HOBBY_H, PUB_W } from './HobbyRoom';
 
-// The door between the Stube and the corner pub (Marco, 2026-12-28: "Um in den
+// The entrance of the corner pub at the old end of the street (Street.tsx), as run
+// down as the street there ("Der Kneipeneingang sollte auch entsprechend verratzt
+// sein", 2026-12-31). The door between the Stube and the pub (Marco, 2026-12-28: "Um in den
 // Hobbyraum zu kommen muss man erst durch eine Tür"), with the sign he made for
 // it, "ruhig ein kleines bisschen schief". Rendered by scripts/stube-door.py;
 // the leaf is the same picture once more, cut out, so it can swing.
@@ -34,7 +36,7 @@ const FLICKERS: Step[][] = [
 ];
 
 /** The bulb and its light on the walls; the brightness is set past React. */
-function useLooseContact(ref: React.RefObject<HTMLDivElement | null>, on: boolean) {
+export function useLooseContact(ref: React.RefObject<HTMLDivElement | null>, on: boolean, sound: (out: boolean) => void = bulbSound) {
   useEffect(() => {
     const el = ref.current;
     if (!el || !on) return;
@@ -44,7 +46,7 @@ function useLooseContact(ref: React.RefObject<HTMLDivElement | null>, on: boolea
     const run = (steps: Step[], i: number) => {
       const [v, ms] = steps[i];
       set(v);
-      if (i === 0 || v === 0 || v === 1) bulbSound(v < 1);
+      if (i === 0 || v === 0 || v === 1) sound(v < 1);
       if (i === steps.length - 1) wait();
       else t = window.setTimeout(() => run(steps, i + 1), ms);
     };
@@ -53,7 +55,7 @@ function useLooseContact(ref: React.RefObject<HTMLDivElement | null>, on: boolea
       window.clearTimeout(t);
       set(1);
     };
-  }, [ref, on]);
+  }, [ref, on, sound]);
 }
 
 const Bulb: React.FC = () => (
@@ -102,7 +104,7 @@ export const PubDoor: React.FC<{
   const ref = useRef<HTMLDivElement>(null);
   useLooseContact(ref, awake);
   const bright = (0.74 * weight('day') + 0.7 * weight('morning') + 0.6 * weight('evening') + 0.5 * weight('night')).toFixed(2);
-  const pictures = (style?: React.CSSProperties) => load && shots.map(({ s, style: own }) => <img key={s} src={`/stube/tuer/${s}.webp?v=2`} alt="" decoding="async" className="rm-stube-photo" style={{ ...own, ...style }} />);
+  const pictures = (style?: React.CSSProperties) => load && shots.map(({ s, style: own }) => <img key={s} src={`/stube/tuer/${s}.webp?v=3`} alt="" decoding="async" className="rm-stube-photo" style={{ ...own, ...style }} />);
   const box = { left: pc(left), width: pc(width) };
   return (
     <>
@@ -122,7 +124,7 @@ export const PubDoor: React.FC<{
       </div>
       <div className="rm-pubdoor-dim" style={{ opacity: dim }} aria-hidden="true" />
       <i className="rm-pubdoor-slit" style={{ left: pc((LEAF.x - 20) / DOOR_W), top: pc((LEAF.y + LEAF.h - 14) / HOBBY_H), width: pc((LEAF.w + 40) / DOOR_W), height: pc(70 / HOBBY_H) }} aria-hidden="true" />
-      {load && <img className="rm-stube-photo rm-pubdoor-light" src="/stube/tuer/licht.webp" alt="" decoding="async" />}
+      {load && <img className="rm-stube-photo rm-pubdoor-light" src="/stube/tuer/licht.webp?v=3" alt="" decoding="async" />}
       {load && (
         <div className="rm-pubdoor-lamp" aria-hidden="true">
           <Bulb />
@@ -143,12 +145,12 @@ export const PubDoor: React.FC<{
       )}
     </div>
     {/* Here the Stube ends (Marco, 2026-12-30: "dass man einfach sieht, hey, ich bin
-        jetzt in einem anderen Gebiet"): a pillar with a lit sign and a rope
-        (scripts/stube-absperrung.py), 440 pixels wide, 80 of them on the Stube's side. */}
+        jetzt in einem anderen Gebiet"): a pillar with a lit sign and a rusty chain
+        (scripts/stube-absperrung.py), 440 pixels wide, 80 of them on the street's side. */}
     {load && (
       <div className="rm-pubgate" style={{ left: pc(left - (width * 80) / DOOR_W), width: pc((width * 440) / DOOR_W) }} aria-hidden="true">
         <i />
-        <img src="/stube/tuer/absperrung.webp" alt="" decoding="async" style={{ filter: `brightness(${(0.4 + Number(bright) * 0.75).toFixed(2)})` }} />
+        <img src="/stube/tuer/absperrung.webp?v=2" alt="" decoding="async" style={{ filter: `brightness(${(0.4 + Number(bright) * 0.75).toFixed(2)})` }} />
       </div>
     )}
     {/* Over the fog, so it stays easy to read. */}

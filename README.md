@@ -159,13 +159,21 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/stube-weite.py`](scripts/stube-weite.py), die Balken an den
   Übergängen mit [`scripts/stube-balken.py`](scripts/stube-balken.py)); am PC
   reicht das Zimmer fast über die ganze Bildschirmbreite.
-  Am rechten Ende ist eine alte Tür mit Blechschild
+  Dahinter führt eine Straße zur Kneipe
+  ([`components/Street.tsx`](components/Street.tsx), gerendert mit
+  [`scripts/stube-strasse.py`](scripts/stube-strasse.py)), die von neu und sauber
+  zu alt und dreckig wird. Schritte, Umgebung und Musik altern mit
+  ([`lib/streetSound.ts`](lib/streetSound.ts), gebaut mit
+  [`scripts/strasse-ton.py`](scripts/strasse-ton.py) aus CC0-Aufnahmen und „Iron
+  House“). Antippen kann man Telefonzelle, Kaugummiautomat, Fahrrad, Klingel,
+  Litfaßsäule, Neonschild, Katze, Dose und Pfütze; an Silvester gibt es Raketen.
+  Am rechten Ende ist eine alte, verratzte Tür mit Blechschild
   ([`components/PubDoor.tsx`](components/PubDoor.tsx), gerendert mit
   [`scripts/stube-door.py`](scripts/stube-door.py)): Antippen, sie knarrt auf,
   und man steht im „S’Kneiple“; einfach hinüberwischen geht nicht. Ein
-  Backsteinpfeiler mit Leuchtschild und eine Kordel
+  Backsteinpfeiler mit Leuchtschild und eine rostige Kette
   ([`scripts/stube-absperrung.py`](scripts/stube-absperrung.py)) trennen den
-  Flur von der Stube. Zur Tür hin wird es dunkler und nebliger, die eigene
+  Eingang von der Straße. Zur Tür hin wird es dunkler und nebliger, die eigene
   Musik ganz leise (in der Spotify-App pausiert sie), die Kneipenmusik klingt
   durchs Holz, der Weg dorthin ist zäh und voller schwerer Schritte, und über der Tür flackert eine alte Glühbirne mit Wackelkontakt.
   Hinter der Tür liegt der Hobbyraum
