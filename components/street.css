@@ -1,0 +1,79 @@
+/* The street to the corner pub (components/Street.tsx): 3200 x 1536 pixels of picture,
+   so 1cqi is 32 of them. */
+.rm-street { position: absolute; top: 0; height: 100%; container-type: inline-size; overflow: hidden; overflow: clip; background: #14100d; isolation: isolate; }
+.rm-street-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.rm-street-dim { position: absolute; inset: 0; z-index: 3; background: #06030f; transition: opacity var(--rm-fade) ease; }
+.rm-street-scene > :is(i, svg, .rm-street-light) { position: absolute; z-index: 4; }
+/* --rm-bulb: how bright the old lamp is just now (useLooseContact in PubDoor.tsx). */
+.rm-street-light { top: 0; height: 100%; max-width: none; mix-blend-mode: screen; opacity: calc(max(0.14, var(--rm-bulb, 1)) * var(--rm-lit, 1)); transition: opacity 0.06s linear; }
+.rm-street-halo { border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(closest-side, rgb(255 190 90 / 0.6), rgb(255 150 50 / 0.16) 45%, transparent); opacity: calc(max(0.14, var(--rm-bulb, 1)) * var(--rm-lit, 1)); }
+.rm-street-halo.is-neon { background: radial-gradient(closest-side, rgb(255 60 110 / 0.34), rgb(255 40 90 / 0.1) 60%, transparent); }
+.rm-street-halo.is-new { background: radial-gradient(closest-side, rgb(226 238 255 / 0.42), rgb(200 220 255 / 0.1) 55%, transparent); }
+
+/* Steam, rings, a splash. */
+.rm-street-steam { border-radius: 50%; background: radial-gradient(closest-side, rgb(226 214 196 / 0.26), transparent); transform-origin: 50% 100%; animation: rm-street-steam 5.4s linear calc(var(--rm-i) * -1.8s) infinite; }
+@keyframes rm-street-steam { 0% { transform: translateY(26%) scale(0.35, 0.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(24%, -34%) scale(1.25, 1.1); opacity: 0; } }
+.rm-street-ring { box-sizing: border-box; border: 0.06cqi solid rgb(255 225 170 / 0.8); border-radius: 50%; animation: rm-street-ring 2.7s ease-out calc(var(--rm-i) * -1.13s) infinite; }
+@keyframes rm-street-ring { 0% { transform: scale(0.05); opacity: 0; } 12% { opacity: 0.9; } 70%, 100% { transform: scale(1); opacity: 0; } }
+.rm-street-splash { border-radius: 50% 50% 20% 20%; transform-origin: 50% 100%; background: radial-gradient(circle at 20% 40%, #dfe7ea 3%, transparent 5%), radial-gradient(circle at 38% 14%, #dfe7ea 4%, transparent 6%), radial-gradient(circle at 55% 32%, #dfe7ea 3%, transparent 5%), radial-gradient(circle at 68% 10%, #dfe7ea 3%, transparent 5%), radial-gradient(circle at 84% 44%, #dfe7ea 4%, transparent 6%), radial-gradient(60% 60% at 50% 100%, rgb(200 215 220 / 0.6), transparent); animation: rm-street-splash 0.7s cubic-bezier(0.2, 0.8, 0.4, 1) both; }
+@keyframes rm-street-splash { 0% { transform: scale(0.3, 0.1); opacity: 1; } 55% { transform: scale(1.1, 1.15); opacity: 0.95; } 100% { transform: scale(1.35, 0.5); opacity: 0; } }
+
+/* What the wind carries, and what runs along the kerb. */
+.rm-street-paper { animation: rm-street-paper 17s linear infinite; }
+@keyframes rm-street-paper {
+  0%, 22% { transform: translate(0, 0) rotate(0); opacity: 0; } 24% { opacity: 1; }
+  40% { transform: translate(9cqi, -2.4cqi) rotate(150deg); } 52% { transform: translate(17cqi, 1.6cqi) rotate(262deg); }
+  68% { transform: translate(27cqi, -4cqi) rotate(500deg); } 84% { transform: translate(40cqi, 1cqi) rotate(690deg); }
+  98% { transform: translate(53cqi, -3cqi) rotate(960deg); opacity: 1; } 100% { transform: translate(54cqi, -3cqi) rotate(980deg); opacity: 0; }
+}
+.rm-street-rat { animation: rm-street-rat 13s linear infinite; }
+@keyframes rm-street-rat { 0%, 60% { transform: translateX(0); opacity: 0; } 61% { opacity: 1; } 68% { transform: translateX(6cqi); } 74% { transform: translateX(6cqi); } 84% { transform: translateX(19cqi); opacity: 1; } 85%, 100% { transform: translateX(20cqi); opacity: 0; } }
+.rm-street-legs { animation: rm-street-legs 0.16s linear infinite alternate; }
+@keyframes rm-street-legs { from { transform: translateX(-2px); } to { transform: translateX(3px); } }
+
+/* The cat on the bin. */
+.rm-street-cat { position: absolute; z-index: 5; overflow: visible; pointer-events: none; transform-origin: 50% 100%; }
+.rm-street-cat.is-up { animation: rm-street-cat 0.62s cubic-bezier(0.3, 0.8, 0.4, 1); }
+@keyframes rm-street-cat { 25% { transform: scale(1.1, 0.8); } 55% { transform: translateY(-34%) scale(0.92, 1.12); } 85% { transform: scale(1.06, 0.92); } }
+.rm-street-eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: rm-street-blink 5.3s linear infinite; }
+@keyframes rm-street-blink { 0%, 91%, 97%, 100% { transform: none; } 94% { transform: scaleY(0.06); } }
+.rm-street-tail { transform-box: fill-box; transform-origin: 0 100%; animation: rm-street-tail 3.1s ease-in-out infinite alternate; }
+@keyframes rm-street-tail { from { transform: rotate(-9deg); } to { transform: rotate(15deg); } }
+
+/* The can: every kick sends it to the other place. */
+.rm-street-can { position: absolute; z-index: 5; pointer-events: none; transition: transform 1.15s cubic-bezier(0.12, 0.7, 0.3, 1); }
+.rm-street-can.is-off { transform: translateX(14.5cqi); }
+.rm-street-can svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.rm-street-can g { transform-box: fill-box; transform-origin: 50% 50%; }
+.rm-street-can .is-kicked-a g { animation: rm-street-kick-a 1.15s linear; }
+.rm-street-can .is-kicked-b g { animation: rm-street-kick-b 1.15s linear; }
+@keyframes rm-street-kick-a { 14% { transform: translateY(-3.4cqi) rotate(230deg); } 27% { transform: translateY(0) rotate(430deg); } 38% { transform: translateY(-1.6cqi) rotate(560deg); } 49% { transform: translateY(0) rotate(690deg); } 58% { transform: translateY(-0.7cqi) rotate(790deg); } 67% { transform: translateY(0) rotate(870deg); } 100% { transform: rotate(1080deg); } }
+@keyframes rm-street-kick-b { 14% { transform: translateY(-3.4cqi) rotate(-230deg); } 27% { transform: translateY(0) rotate(-430deg); } 38% { transform: translateY(-1.6cqi) rotate(-560deg); } 49% { transform: translateY(0) rotate(-690deg); } 58% { transform: translateY(-0.7cqi) rotate(-790deg); } 67% { transform: translateY(0) rotate(-870deg); } 100% { transform: rotate(-1080deg); } }
+
+/* Rockets, only where the sky is (himmel.webp). */
+.rm-street-sky { position: absolute; inset: 0; z-index: 3; -webkit-mask: url(/stube/strasse/himmel.webp) 0 0 / 100% 100% no-repeat; mask: url(/stube/strasse/himmel.webp) 0 0 / 100% 100% no-repeat; }
+.rm-street-sky svg { position: absolute; overflow: visible; animation: rm-street-fall 1.9s ease-in both; }
+.rm-street-sky g { stroke: currentColor; stroke-width: 4; stroke-linecap: round; animation: rm-street-burst 1.9s cubic-bezier(0.1, 0.8, 0.3, 1) both; }
+.rm-street-flash { fill: #fff; animation: rm-street-flash 0.5s ease-out both; }
+@keyframes rm-street-burst { 0% { transform: scale(0.04); opacity: 1; } 50% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.12); opacity: 0; } }
+@keyframes rm-street-fall { 45% { transform: none; } 100% { transform: translateY(9%); } }
+@keyframes rm-street-flash { from { transform: scale(0.4); opacity: 1; } to { transform: scale(4); opacity: 0; } }
+
+/* What one can touch. */
+.rm-street > .rm-stube-thing { z-index: 6; }
+.rm-street .rm-stube-label { font-size: 13px; }
+.rm-street .is-street-fahrrad .rm-stube-label { top: 4%; }
+.rm-street .is-street-kaugummi .rm-stube-label { top: 100%; }
+.rm-street .is-street-rakete .rm-stube-label { top: 46%; }
+.rm-street .is-street-telefon .rm-stube-label { top: 34%; font-size: 15px; background: #ffd23f; color: #1b1206; animation: rm-street-call 0.5s ease-in-out infinite alternate; }
+@keyframes rm-street-call { to { transform: translate(-50%, -4px) scale(1.09); } }
+.rm-street-ringing { position: absolute; z-index: 5; border-radius: 50%; box-shadow: 0 0 0 0.12cqi #ffd23f; pointer-events: none; animation: rm-street-ringing 0.65s ease-out infinite; }
+@keyframes rm-street-ringing { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+.rm-street-say-at { position: absolute; z-index: 8; width: 0; pointer-events: none; }
+.rm-street-say { position: absolute; left: 0; bottom: 6px; translate: -50% 0; width: max-content; max-width: 210px; margin: 0; padding: 8px 13px; border-radius: 16px; background: #fff6df; color: #20150c; font-size: 15px; font-weight: 700; line-height: 1.3; text-align: center; box-shadow: 0 6px 18px rgb(0 0 0 / 0.5); animation: rm-street-say 0.35s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.rm-street-say::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: inherit; rotate: 45deg; }
+@keyframes rm-street-say { from { transform: translateY(12px) scale(0.6); opacity: 0; } }
+
+.rm-street.is-paused :is(.rm-street-steam, .rm-street-ring, .rm-street-paper, .rm-street-rat, .rm-street-legs, .rm-street-eyes, .rm-street-tail) { animation: none; }
+.rm-street.is-paused :is(.rm-street-steam, .rm-street-ring, .rm-street-paper, .rm-street-rat) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .rm-street * { animation: none !important; transition: none !important; } }

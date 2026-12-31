@@ -2,7 +2,9 @@
 
 Marco, 2026-12-30: "zwischen der Stube und dem Kneiple einfach eine Absperrung
 oder sowas … dass man einfach sieht, hey, ich bin jetzt in einem anderen Gebiet".
-A brick pillar with a lit sign, and at its foot a red rope between brass posts.
+A brick pillar with a lit sign, and at its foot a rusty chain between two bent
+posts (until 2026-12-31 a red rope between brass ones; "der Kneipeneingang sollte
+auch entsprechend verratzt sein").
 
   python3 scripts/stube-absperrung.py OUT_DIR [samples] [scale]
 
@@ -36,7 +38,8 @@ def bricks(w=400, hh=4860):
             k = 0.72 + 0.5 * rng.random()
             d.rounded_rectangle([x + 6, r * bh + 6, x + 202, r * bh + bh - 6], 7, fill=tuple(int(v * k) for v in (134, 62, 42)))
     im = h.tint(im, '#2a1812', 0.6 * h.blotches(w, hh, 90, 3))
-    return h.tint(im, '#1a0f0a', 0.45 * h.blotches(w, hh, 14, 4))
+    im = h.tint(im, '#1a0f0a', 0.45 * h.blotches(w, hh, 14, 4))
+    return h.tint(im, '#0d0907', 0.95 * np.clip(h.blotches(w, hh, 300, 9) - 0.3, 0, 1))
 
 
 def sign(lit):
@@ -71,22 +74,25 @@ def build():
     glow = h.mat(image=sign(True), rough=0.4, glow=2.6)
     h.sheet([(m - sw / 2, front - 0.064, z - sh / 2), (m + sw / 2, front - 0.064, z - sh / 2), (m + sw / 2, front - 0.064, z + sh / 2), (m - sw / 2, front - 0.064, z + sh / 2)], glow)
     h.light('AREA', (m, front - 0.35, z), (m, front, z), 0.5, 4, (1, 0.5, 0.2), [])
-    # The rope: two posts, and it hangs between them.
-    brass = h.mat('#c79a45', 0.22, 1)
+    # The chain: two posts somebody has leant on too often.
+    rust = h.mat(image=h.tint(Image.new('RGB', (400, 400), '#7a4a2c'), '#2a160d', 0.9 * h.blotches(400, 400, 50, 2)), rough=0.85, metal=0.35)
     y = Y - 0.12
-    posts = (at(178), at(368))
-    for x in posts:
-        h.rod((x, y, 0.0), (x, y, 0.025), 0.085, brass, 64)
-        h.rod((x, y, 0.02), (x, y, 0.72), 0.014, brass, 32)
-        h.ball(x, y, 0.745, 0.032, brass)
-    red = h.mat('#8c1218', 0.75)
-    a, b = posts
-    pts = [(a + (b - a) * t, y - 0.02, 0.67 - 0.2 * (1 - (2 * t - 1) ** 2)) for t in np.linspace(0.02, 0.98, 41)]
-    for p, q in zip(pts, pts[1:]):
-        h.rod(p, q, 0.02, red, 20)
-        h.ball(*q, 0.02, red)
-    for p, q in ((pts[0], pts[2]), (pts[-3], pts[-1])):
-        h.rod(p, q, 0.024, brass)
+    a, b = at(190), at(362)
+    tops = []
+    for x, lean in ((a, -0.05), (b, 0.09)):
+        h.rod((x, y, 0.0), (x, y, 0.02), 0.09, rust, 48)
+        h.rod((x, y, 0.02), (x + lean, y, 0.74), 0.019, rust, 24)
+        h.ball(x + lean, y, 0.75, 0.027, rust)
+        tops.append(x + lean * 0.9)
+    n = 23
+    pts = [(tops[0] + (tops[1] - tops[0]) * t, y - 0.03, 0.68 - 0.3 * (1 - (2 * t - 1) ** 2)) for t in np.linspace(0, 1, n)]
+    for i, (p, q) in enumerate(zip(pts, pts[1:])):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.0165, minor_radius=0.0048, major_segments=24, minor_segments=10)
+        o = bpy.context.object
+        o.scale = (1.45, 1, 1)
+        o.location = [(p[k] + q[k]) / 2 for k in range(3)]
+        o.rotation_euler = (math.pi / 2 if i % 2 else 0.25, -math.atan2(q[2] - p[2], q[0] - p[0]), 0)
+        h.keep(o, rust, smooth=True)
     bpy.ops.mesh.primitive_plane_add(size=8, location=(0, Y, 0))
     bpy.context.object.is_shadow_catcher = True
     h.light('AREA', (0.9, -4.2, 2.5), (0, Y, 1.0), 1.4, 75, (1, 0.86, 0.68), [])

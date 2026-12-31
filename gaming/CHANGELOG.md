@@ -8,6 +8,18 @@ nicht von Hand bearbeiten.
 
 ## Unreleased
 
+- **Eine Straße zum S’Kneiple, die unterwegs alt wird** (2026-12-31, PR #590):
+  Zwischen Kaminzimmer und S’Kneiple liegt jetzt eine Straße. Sie beginnt nagelneu
+  mit frischem Asphalt und Glasfront und endet mit Rissen, Pfützen, Müll und
+  flackernder Laterne. Man hört es auch: Die Schritte klingen erst sauber, dann
+  knirscht und platscht es, Vögel werden zu Wind und Hundegebell. „Iron House“
+  altert mit, vom klaren Sound über eine leiernde Kassette bis zum knisternden
+  Radio, bis vor der Tür die Kneipenmusik übernimmt. Unterwegs klingelt die
+  Telefonzelle, und du kannst Kaugummis ziehen, eine Dose kicken, in die Pfütze
+  springen, die Katze ärgern und mehr. An Silvester steigen Raketen auf. Auch der
+  Eingang zum Kneiple ist jetzt verratzt: Wellblech, kaputte Scheiben,
+  Bierkästen, Kippen und eine rostige Kette statt der Kordel.
+
 - **Auf dem PC nutzt RetroMind jetzt die ganze Breite** (2026-12-31, PR #588):
   Auf dem Willkommensbildschirm stehen Uhr und Auto jetzt groß in der Mitte,
   links die Zeitanzeige, rechts die Musik, und der doppelte Scrollbalken ist

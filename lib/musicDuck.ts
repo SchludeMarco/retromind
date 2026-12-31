@@ -92,12 +92,16 @@ export function onMusicHold(listener: HoldListener): () => void {
 /** What is left of the volume. */
 export const QUIET = 0.18;
 const quietListeners = new Set<(on: boolean) => void>();
+/** Who wants it: the pub's door and the street in front of it. */
+const hushers = new Set<string>();
 let quiet = false;
 
-export function quietMusic(on: boolean) {
-  if (on === quiet) return;
-  quiet = on;
-  quietListeners.forEach((l) => l(on));
+export function quietMusic(on: boolean, who = 'pub') {
+  if (on) hushers.add(who);
+  else hushers.delete(who);
+  if (hushers.size > 0 === quiet) return;
+  quiet = !quiet;
+  quietListeners.forEach((l) => l(quiet));
 }
 
 export function isMusicQuiet(): boolean {

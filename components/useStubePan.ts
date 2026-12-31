@@ -36,6 +36,8 @@ const HEAVY_SLOW = 3;
 /** A step every so often (in frame widths), the view dipping by so much (px). */
 const STRIDE = 0.2;
 const DIP = 7;
+/** A step on the street, in heights of the frame. */
+const PACE = 0.17;
 
 const WHOLE = { from: 0, to: 1 };
 /** So far past an edge (px), and it is meant. */
@@ -55,10 +57,17 @@ export interface PanView { left: number; right: number }
  *  zone: the part of the width one can look around in (from, to); a new one jumps there,
  *  to its `at` (0 … 1 between its edges). Pulling on past an edge calls onPull.
  *  onStep: one trudges a step nearer to the door; without it the way is not heavy.
+ *  street: the part of the width that is the street to the pub (components/Street.tsx). One walks
+ *  there: the view bobs and onWalk hears every step, with how far along it one is (0 … 1). The
+ *  view never drifts out onto it by itself.
  *  led: the landing leads the view (lib/landing.ts), the drift waits. */
-export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false, main = 1, hall = main, zone: { from: number; to: number; at?: number } = WHOLE, onPull?: (side: 'left' | 'right') => void, onStep?: () => void) {
+export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, panRef: React.RefObject<HTMLDivElement | null>, room: string, middle: number, busy: boolean, led = false, still = false, main = 1, hall = main, zone: { from: number; to: number; at?: number } = WHOLE, onPull?: (side: 'left' | 'right') => void, onStep?: () => void, street?: { from: number; to: number }, onWalk?: (at: number) => void) {
   const stepRef = useRef(onStep);
   stepRef.current = onStep;
+  const walkRef = useRef(onWalk);
+  walkRef.current = onWalk;
+  const streetFrom = street?.from ?? 2;
+  const streetTo = street?.to ?? 2;
   const zoneRef = useRef(zone);
   const pullRef = useRef(onPull);
   pullRef.current = onPull;
@@ -100,8 +109,23 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     let strides = 0;
     const trudge = () => {
       const at = Math.max(0, Math.floor(deep() / (STRIDE * el.clientWidth)));
-      if (at > strides && drift !== 'on') stepRef.current?.();
+      if (at > strides && drift !== 'on' && along() > 1) stepRef.current?.();
       strides = at;
+    };
+    // How far along the street one is; outside 0 … 1 one is not on it.
+    const along = () => ((pan.x * spare.x + el.clientWidth / 2) / width - streetFrom) / (streetTo - streetFrom);
+    const strideOf = () => PACE * el.clientHeight;
+    let steps = 0;
+    let stepped = 0;
+    const stroll = () => {
+      const at = along();
+      const n = Math.floor((pan.x * spare.x) / strideOf());
+      if (n === steps) return;
+      steps = n;
+      const now = performance.now();
+      if (drift === 'on' || at < 0 || at > 1 || now - stepped < 210) return;
+      stepped = now;
+      walkRef.current?.(at);
     };
     const limits = () => {
       const { from, to } = zoneRef.current;
@@ -123,7 +147,9 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
 
     const update = () => {
       trudge();
-      const dip = calm || drift === 'on' || deep() <= 0 ? 0 : DIP * Math.abs(Math.sin((Math.PI * deep()) / (STRIDE * el.clientWidth)));
+      stroll();
+      const at = along();
+      const dip = calm || drift === 'on' ? 0 : at >= 0 && at <= 1 ? (2 + 5 * at) * Math.abs(Math.sin((Math.PI * pan.x * spare.x) / strideOf())) : deep() <= 0 ? 0 : DIP * Math.abs(Math.sin((Math.PI * deep()) / (STRIDE * el.clientWidth)));
       layer.style.transform = `translate3d(${(-pan.x * spare.x).toFixed(2)}px, ${(-clamp(pan.y * spare.y + dip, 0, spare.y)).toFixed(1)}px, 0)`;
       const left = Math.round((pan.x * spare.x * 50) / width) / 50;
       const right = Math.round(((1 - pan.x) * spare.x * 50) / width) / 50;
@@ -174,7 +200,8 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       const at = pan.x * spare.x;
       // Turning takes this much way, so it comes to rest right at the edge.
       const turn = Math.min(top * DRIFT_SOFT * (1 - Math.LN2), ((hi - lo) * spare.x) / 3);
-      if (way > 0 ? at >= hi * spare.x - turn : at <= lo * spare.x + turn) way = -way;
+      const end = Math.max(lo * spare.x + 2 * turn, Math.min(hi * spare.x, streetFrom * width - el.clientWidth));
+      if (way > 0 ? at >= end - turn : at <= lo * spare.x + turn) way = -way;
       pace += (way * top - pace) * (1 - Math.exp(-dt / DRIFT_SOFT));
       pan.x = within((at + pace * dt) / spare.x);
       update();
@@ -385,7 +412,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       el.removeEventListener('dragstart', noDrag);
       el.removeEventListener('focusin', onFocus);
     };
-  }, [roomRef, panRef, room, middle, still, main, hall]);
+  }, [roomRef, panRef, room, middle, still, main, hall, streetFrom, streetTo]);
   useEffect(() => {
     if (busy) settle.current();
   }, [busy]);
