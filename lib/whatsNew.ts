@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Schnelldurchlauf auch bei „Dein Thema“ unten': {
+    title: 'The quick tour is at the bottom of “Your topic” too',
+    text: 'Right after the start you now see the question and all the topics first. The button for the quick tour is below them.',
+  },
   'Schnelldurchlauf steht jetzt unter der Stube': {
     title: 'The quick tour is now below the room',
     text: 'On the start page the room now comes right after the greeting. The button “No time? Take the quick tour!” is now below it.',

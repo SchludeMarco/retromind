@@ -7,6 +7,9 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Schnelldurchlauf auch bei „Dein Thema“ unten** (2026-12-31, PR #592):
+  Gleich nach dem Start siehst du jetzt zuerst die Frage und alle Themen. Der
+  Knopf für den Schnelldurchlauf steht darunter.
 - **Schnelldurchlauf steht jetzt unter der Stube** (2026-12-31, PR #591):
   Auf der Startseite kommt nach der Begrüßung gleich die Stube. Der Knopf
   „Keine Zeit? Ab in den Schnelldurchlauf!“ steht jetzt darunter.
