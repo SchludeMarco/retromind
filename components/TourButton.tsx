@@ -4,7 +4,7 @@ import { readTour, TOUR_IDS } from '../lib/quickTour';
 import './quickTour.css';
 
 /** Starts the quick tour (components/QuickTour.tsx) or carries on with it:
- *  below the Stube, and smaller above the topics at the start of the app. */
+ *  below the Stube, and smaller below the topics at the start of the app. */
 export const TourButton: React.FC<{ onClick: () => void; disabled?: boolean; small?: boolean }> = ({ onClick, disabled, small }) => {
   const at = readTour();
   const going = at > 0 && at < TOUR_IDS.length;

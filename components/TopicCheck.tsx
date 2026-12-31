@@ -83,7 +83,6 @@ export const TopicCheck: React.FC<Props> = ({ start, onClose, onTour, ...rest })
       </div>
       {!at && (
         <div className="rm-mission-card">
-          <TourButton small onClick={onTour} />
           <h2>{tr('What are you into right now?', 'Was interessiert dich gerade am meisten?')}</h2>
           <div className="rm-topic-grid">
             {TOPICS.map((t, i) => (
@@ -94,6 +93,7 @@ export const TopicCheck: React.FC<Props> = ({ start, onClose, onTour, ...rest })
               </button>
             ))}
           </div>
+          <TourButton small onClick={onTour} />
         </div>
       )}
       {at && (
