@@ -20,7 +20,8 @@ import { BlitzMission } from './BlitzMission';
 import { TopicCheck } from './TopicCheck';
 import { tuneTv } from './StubeTv';
 import { CeilingTv } from './CeilingTv';
-import { HOBBY_THINGS, HOBBY_W, HobbyRoom } from './HobbyRoom';
+import { Hearth, Post, HEARTH_W } from './Annexes';
+import { HOBBY_THINGS, HOBBY_W, HobbyRoom, TAPROOM_AT } from './HobbyRoom';
 import { DOOR_AT, DOOR_W, PubDoor, type DoorState } from './PubDoor';
 import './pubDoor.css';
 import { gateSound, leaveSound, openSound, setNearPub, setPubOpening, stepSound } from '../lib/pubSound';
@@ -509,11 +510,13 @@ export const StubeHub: React.FC<{
   const [atDoor, setAtDoor] = useState(false);
   const caller = useRoomCall(roomRef, !atDoor && !open && !tour && !full && !landing.calling && !landing.party, callers);
   const W = roomWidth(room.wide);
-  // On the right a piece of hall with a door, and behind the door the hobby room.
-  const all = W + DOOR_W + HOBBY_W;
+  // On the right the room with the fire, then a piece of hall with a door, and behind the door the hobby room.
+  const pubPx = W + HEARTH_W + DOOR_W;
+  const all = pubPx + HOBBY_W;
   const main = W / all;
-  const pubFrom = (W + DOOR_W) / all;
-  const doorX = (W + DOOR_W * DOOR_AT.x) / all;
+  const hall = (W + HEARTH_W) / all;
+  const pubFrom = pubPx / all;
+  const doorX = hall + (DOOR_W * DOOR_AT.x) / all;
   // One is on this side of the door or on the other (Marco, 2026-12-28: "Um in
   // den Hobbyraum zu kommen muss man erst durch eine Tür").
   const wasIn = useRef(false);
@@ -542,7 +545,7 @@ export const StubeHub: React.FC<{
     walk([[480, () => { setInPub(false); setDoor('closing'); }], [560, () => setVeil(false)], [1400, () => setDoor('shut')]]);
   };
   const zone = inPub ? { from: pubFrom, to: 1, at: 0.12 } : { from: 0, to: pubFrom, at: wasIn.current ? 1 : undefined };
-  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main, zone, (side) => side === 'left' && inPub && goOut(), !inPub && door === 'shut' && !full ? stepSound : undefined);
+  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main, hall, zone, (side) => side === 'left' && inPub && goOut(), !inPub && door === 'shut' && !full ? stepSound : undefined);
   const pct = place(W);
   const pubAwake = !full && !open && !tour;
   useEffect(() => {
@@ -892,7 +895,7 @@ export const StubeHub: React.FC<{
         />
       </React.Suspense>
     )}
-    <section ref={sectionRef} aria-label={room.name} className="rm-stube" style={{ ['--rm-room-wide' as string]: room.wide ? 1.6 : 1 }}>
+    <section ref={sectionRef} aria-label={room.name} className="rm-stube" style={{ ['--rm-room-wide' as string]: (pubPx / H).toFixed(3) }}>
       <div
         ref={roomRef}
         className={`rm-stube-room${covered ? ' is-covered' : ''}${dim ? ' is-dim' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
@@ -1005,7 +1008,9 @@ export const StubeHub: React.FC<{
         </div>
         </div>
         <div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${pubFrom * 100}%` }} aria-hidden="true" />
-        <PubDoor left={main} width={DOOR_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} dim={dim ? DIM : 0} state={door} load={!full} awake={pubAwake && !inPub && !eco && !reduced && gloom > 0.3} gloom={gloom} onOpen={goIn} />
+        <Hearth left={main} width={HEARTH_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} load={!full} dim={dim ? DIM : 0} paused={!pubAwake || inPub} />
+        {!full && <Post at={W - 34} all={all} bright={(0.55 + sunny * 0.45) * (dim ? 0.8 : 1)} />}
+        <PubDoor left={hall} width={DOOR_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} dim={dim ? DIM : 0} state={door} load={!full} awake={pubAwake && !inPub && !eco && !reduced && gloom > 0.3} gloom={gloom} onOpen={goIn} />
         <HobbyRoom left={pubFrom} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} awake={pubAwake} weight={weight} inside={inPub && pubAwake} shut={!inPub} />
         </div>
         {dark && landing.film && <FilmLayer film={landing.film} className={landing.lit === LANDING_LAMP ? 'is-over' : ''} />}
@@ -1034,8 +1039,9 @@ export const StubeHub: React.FC<{
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}
         {(['left', 'right'] as const).map((side) => {
           if (view[side] - (inPub ? (side === 'left' ? pubFrom : 0) : side === 'right' ? 1 - pubFrom : 0) < 0.03) return null;
-          const beyond = (inPub ? [{ id: 'out', label: tr('Way out', 'Ausgang'), at: pubFrom }, ...HOBBY_THINGS.map((t) => ({ id: t.id as string, label: t.label, at: (W + DOOR_W + t.at[0] + t.at[2] / 2) / all }))] : [
+          const beyond = (inPub ? [{ id: 'out', label: tr('Way out', 'Ausgang'), at: pubFrom }, ...HOBBY_THINGS.map((t) => ({ id: t.id as string, label: t.label, at: (pubPx + t.at[0] + t.at[2] / 2) / all })), { id: 'taproom', label: tr('Taproom', 'Gaststube'), at: (pubPx + TAPROOM_AT) / all }] : [
             ...THINGS.flatMap((t) => (room.things[t.id] ? [{ id: t.id as string, label: t.label, at: spot(room.things[t.id]!) }] : [])),
+            { id: 'hearth', label: tr('Fireside', 'Kaminzimmer'), at: main + HEARTH_W / 2 / all },
             { id: 'pub', label: 'S’Kneiple', at: doorX },
           ]).filter((t) => {
             const mid = t.at;

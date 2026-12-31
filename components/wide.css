@@ -4,8 +4,8 @@
    html:root in front, so it also wins over styles that are loaded later on. */
 @media screen and (min-width: 900px) and (min-height: 540px) and (min-aspect-ratio: 1/1) {
   html:root {
-    /* The Stube is 1.6 times as wide as it is high (StubeHub); what stands around it lines up with it. */
-    --rm-home-w: min(100%, 157svh);
+    /* The Stube goes from edge to edge (stubeHub.css); what stands around it fills the page. */
+    --rm-home-w: 100%;
 
     /* ----- The page: up to 1600 pixels instead of 1152 ----- */
     .rm-app, header.rm-fixed > .max-w-6xl { max-width: max(1600px, 80vw); }

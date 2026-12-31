@@ -7,6 +7,7 @@ import { tr } from '../lib/i18n';
 import { noise, ROOM_GAMES, tone, type RoomGameId } from '../lib/roomGames';
 import { burp, clink, doorSound, setInPub, togglePubMusic, usePubMusic } from '../lib/pubSound';
 import { playTap } from '../lib/uiSounds';
+import { Post, Taproom, TAPROOM_W } from './Annexes';
 import { FramedPaper, PaperButton } from './Newspaper';
 import { NoticeList } from './NoticeList';
 import { OldPosters } from './OldPosters';
@@ -29,9 +30,12 @@ import './hobbyRoom.css';
 
 /** The bar: as wide as a wide Stube, in the pixels of the photos (1536 high). */
 export const PUB_W = 2048;
-/** The back room with the pool table, on its right (scripts/stube-billard.py). */
+/** On its right the taproom (components/Annexes.tsx), then the back room with the pool table (scripts/stube-billard.py). */
+const BACK_AT = PUB_W + TAPROOM_W;
 const BACK_W = 1000;
-export const HOBBY_W = PUB_W + BACK_W;
+export const HOBBY_W = BACK_AT + BACK_W;
+/** The middle of the taproom. */
+export const TAPROOM_AT = PUB_W + TAPROOM_W / 2;
 export const HOBBY_H = 1536;
 
 type HobbyId = RoomGameId | 'board' | 'coffee' | 'brands' | 'notice' | 'beer' | 'music';
@@ -48,13 +52,13 @@ export const HOBBY_THINGS: { id: HobbyId; label: string; icon: string; color: st
   { id: 'coffee', label: tr('Coffee', 'Kaffee'), icon: '☕', color: '#ffd9a0', at: [1186, 582, 280, 212] },
   { id: 'beer', label: tr('Beer tap', 'Zapfhahn'), icon: '🍺', color: '#f0a52a', at: [1474, 600, 230, 196] },
   { id: 'music', label: tr('Music box', 'Musikbox'), icon: '🎶', color: '#ff8a1f', at: [1792, 562, 242, 584] },
-  { id: 'board', label: tr('Best players', 'Bestenliste'), icon: '🏆', color: '#ffd23f', at: [PUB_W + BOARD_AT[0], ...BOARD_AT.slice(1)] as Rect },
-  { id: 'billard', label: ROOM_GAMES.billard.title, icon: ROOM_GAMES.billard.icon, color: ROOM_GAMES.billard.color, at: [PUB_W + 97, 851, 806, 460] },
+  { id: 'board', label: tr('Best players', 'Bestenliste'), icon: '🏆', color: '#ffd23f', at: [BACK_AT + BOARD_AT[0], ...BOARD_AT.slice(1)] as Rect },
+  { id: 'billard', label: ROOM_GAMES.billard.title, icon: ROOM_GAMES.billard.icon, color: ROOM_GAMES.billard.color, at: [BACK_AT + 97, 851, 806, 460] },
 ];
 const place = (full: number, from = 0) => ([x, y, w, h]: Rect): React.CSSProperties => ({ left: `${((x - from) / full) * 100}%`, top: `${(y / HOBBY_H) * 100}%`, width: `${(w / full) * 100}%`, height: `${(h / HOBBY_H) * 100}%` });
 
 const pct = place(PUB_W);
-const back = place(BACK_W, PUB_W);
+const back = place(BACK_W, BACK_AT);
 
 /** The newspaper of the gaming corner, above the pinball machine. */
 const PICTURE: Rect = [112, 306, 286, 186];
@@ -215,16 +219,18 @@ export const HobbyRoom: React.FC<{
       {load && <OldPosters pct={pct} bright={bright} inside={inside} onAll={() => setBrands(true)} />}
       {cup?.ready && <p className="rm-hobby-say" role="status" style={{ left: `${((cup.beer ? 1588 : 1326) / PUB_W) * 100}%`, top: `${((cup.beer ? 584 : 560) / HOBBY_H) * 100}%` }}>{cup.beer ? '🍺' : '☕'} {(cup.beer ? TOASTS : SAYINGS)[cup.n % SAYINGS.length]}</p>}
       </div>
-      <div className="rm-hobby-back" style={{ left: `${(PUB_W / HOBBY_W) * 100}%`, width: `${(BACK_W / HOBBY_W) * 100}%` }}>
+      <Taproom left={PUB_W / HOBBY_W} width={TAPROOM_W / HOBBY_W} shots={shots} load={load} />
+      {load && [PUB_W - 34, BACK_AT - 126].map((x) => <Post key={x} at={x} all={HOBBY_W} bright={Number(bright) * 0.95} />)}
+      <div className="rm-hobby-back" style={{ left: `${(BACK_AT / HOBBY_W) * 100}%`, width: `${(BACK_W / HOBBY_W) * 100}%` }}>
         {load && shots.map(({ s, style }) => <img key={s} src={`/stube/billard/${s}.webp?v=2`} alt="" aria-hidden="true" decoding="async" className="rm-stube-photo" style={style} />)}
         {load && (
           <div className="rm-pub-air" aria-hidden="true">
             <i className="rm-pub-cone" />
             <img className="rm-pub-smoke is-back" src="/stube/hobby/schwaden.webp" alt="" />
-            <span className="rm-pub-thread" style={{ ...back([PUB_W + 706, 440, 66, 272]), ['--rm-i' as string]: 2 }}><img src="/stube/hobby/faden.webp" alt="" /></span>
+            <span className="rm-pub-thread" style={{ ...back([BACK_AT + 706, 440, 66, 272]), ['--rm-i' as string]: 2 }}><img src="/stube/hobby/faden.webp" alt="" /></span>
           </div>
         )}
-        {load && <PoolBoard table={table} style={{ ...back([PUB_W + BOARD_AT[0], ...BOARD_AT.slice(1)] as Rect), filter: `brightness(${(0.4 + Number(bright) * 0.75).toFixed(2)})` }} />}
+        {load && <PoolBoard table={table} style={{ ...back([BACK_AT + BOARD_AT[0], ...BOARD_AT.slice(1)] as Rect), filter: `brightness(${(0.4 + Number(bright) * 0.75).toFixed(2)})` }} />}
         {HOBBY_THINGS.filter((t) => t.at[0] >= PUB_W).map((t) => (
           <button key={t.id} type="button" className={`rm-stube-thing is-hobby-${t.id}`} style={{ ...back(t.at), ['--rm-area' as string]: t.color }} onClick={() => tap(t.id)} aria-label={t.id === 'board' ? tr('Best pool players: open the table', 'Bestenliste Billard: genauer ansehen') : tr('Play pool', 'Billard spielen')}>
             <span className="rm-stube-label">{t.icon} {t.label}</span>

@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Stube und S’Kneiple: Viel mehr Platz** (2026-12-31, PR #589):
+  Die Stube geht jetzt in ein offenes Kaminzimmer über, mit flackerndem Feuer,
+  Sofa, Sessel und Blick in die Nacht. Auch das S’Kneiple ist deutlich größer:
+  Zwischen Tresen und Billard liegt eine richtige Gaststube mit Tischen,
+  Kerzen, Kachelofen und Fenstern zur Stadt. Am PC reicht das Zimmer fast von
+  Rand zu Rand, und du siehst viel mehr davon auf einmal. Am Handy wischst du
+  einfach weiter in die neuen Räume.
 - **Auf dem PC nutzt RetroMind jetzt die ganze Breite** (2026-12-31, PR #588):
   Auf dem Willkommensbildschirm stehen Uhr und Auto jetzt groß in der Mitte,
   links die Zeitanzeige, rechts die Musik, und der doppelte Scrollbalken ist

@@ -154,7 +154,12 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   auch ohne volle Effekte), darunter passende Videos zum Antippen: aus dem
   Reisejahr, von derselben Band, aus den Jahren drumherum und aus dem Jahrzehnt.
   Ist ein Fernseher stumm, läuft die eigene Musik weiter.
-  Am rechten Ende der Stube ist eine alte Tür mit Blechschild
+  Rechts geht die Stube in ein offenes Kaminzimmer mit flackerndem Feuer über
+  ([`components/Annexes.tsx`](components/Annexes.tsx), gerendert mit
+  [`scripts/stube-weite.py`](scripts/stube-weite.py), die Balken an den
+  Übergängen mit [`scripts/stube-balken.py`](scripts/stube-balken.py)); am PC
+  reicht das Zimmer fast über die ganze Bildschirmbreite.
+  Am rechten Ende ist eine alte Tür mit Blechschild
   ([`components/PubDoor.tsx`](components/PubDoor.tsx), gerendert mit
   [`scripts/stube-door.py`](scripts/stube-door.py)): Antippen, sie knarrt auf,
   und man steht im „S’Kneiple“; einfach hinüberwischen geht nicht. Ein
@@ -167,7 +172,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   ([`components/HobbyRoom.tsx`](components/HobbyRoom.tsx), gerendert mit
   [`scripts/stube-hobby.py`](scripts/stube-hobby.py) in denselben vier
   Lichtstimmungen): Flipper, Tischkicker (gegen den Computer oder zu zweit an
-  einem Handy), Dart (301) und im Hinterzimmer Billard (8-Ball gegen den Wirt
+  einem Handy), Dart (301), dahinter eine Gaststube mit Tischen, Kachelofen und
+  Fenstern zur Stadt (ebenfalls `scripts/stube-weite.py`) und im Hinterzimmer Billard (8-Ball gegen den Wirt
   oder zu zweit; der Finger führt den Queue hinter der Weißen, die Kraft zieht
   man unten nach links, Plus und Minus stellen beides fein ein, Hinweise stehen über dem Tisch, gestoßen wird
   erst per Knopf; [`lib/billard.ts`](lib/billard.ts), Raum aus
