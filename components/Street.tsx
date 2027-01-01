@@ -4,6 +4,7 @@ import { tr } from '../lib/i18n';
 import { bikeBell, doorChime, gumMachine, kickCan, lampSound, meow, phoneLift, phoneRing, ripPaper, rocket, splash } from '../lib/streetSound';
 import { useLooseContact } from './PubDoor';
 import { StreetTrees } from './StreetTrees';
+import { StreetRadio } from './StreetRadio';
 import { WayThings } from './WayThings';
 import type { WayThing } from '../lib/wayThings';
 import './street.css';
@@ -45,6 +46,8 @@ const POSTERS = () => [
   tr('Under it: a circus from 1974.', 'Darunter: ein Zirkus von 1974.'),
   tr('Under it: disco at the parish hall, 1981.', 'Darunter: Disco im Gemeindehaus, 1981.'),
   tr('Under it: another poster.', 'Darunter: noch ein Plakat.'),
+  tr('Under it: Silverstein, on tour. Your voice was gone for three days.', 'Darunter: Silverstein auf Tour. Drei Tage heiser danach.'),
+  tr('Under it: Slipknot. The mosh pit still hurts.', 'Darunter: Slipknot. Der Moshpit tut heute noch weh.'),
 ];
 
 type Say = { text: string; x: number; y: number; id: number };
@@ -77,9 +80,11 @@ interface Props {
   birthYear: number | null;
   /** One of the things on the way is tapped. */
   onThing: (t: WayThing) => void;
+  /** The boom box that plays is tapped. */
+  onSong: () => void;
 }
 
-export const Street: React.FC<Props> = ({ left, width, shots, weight, rain, load, at, awake, still, away, onHome, birthYear, onThing }) => {
+export const Street: React.FC<Props> = ({ left, width, shots, weight, rain, load, at, awake, still, away, onHome, birthYear, onThing, onSong }) => {
   const ref = useRef<HTMLDivElement>(null);
   const here = awake && at !== null;
   useLooseContact(ref, here && !still && at > 0.3, lampSound);
@@ -216,6 +221,7 @@ export const Street: React.FC<Props> = ({ left, width, shots, weight, rain, load
           {thing('neon', [1990, 343, 440, 100], tr('Sign of the video shop', 'Schild der Videothek'), () => { lampSound(false); tell(tr('Please rewind before returning!', 'Bitte vor der Rückgabe zurückspulen!'), 2210, 340); })}
           {thing('katze', [2484, 612, 124, 160], tr('Cat', 'Katze'), () => { const cross = cat % 3 === 2; meow(cross); setCat((n) => n + 1); tell(cross ? tr('Hiss!', 'Fauch!') : tr('Meow.', 'Miau.'), 2546, 605); })}
           {thing('pfuetze', [2200, 1040, 270, 80], tr('Puddle: jump in', 'Pfütze: reinspringen'), () => { splash(); setWet((n) => n + 1); })}
+          <StreetRadio still={still} here={here} onOpen={onSong} />
           {!away && <WayThings at={at} birthYear={birthYear} onOpen={onThing} />}
           {thing('dose', [can % 2 ? 2560 : 2095, 1150, 135, 100], tr('Kick the can', 'Dose kicken'), () => { kickCan(); setCan((n) => n + 1); }, `🥫 ${tr('Kick it!', 'Kick mich!')}`)}
         </>

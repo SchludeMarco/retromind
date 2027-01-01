@@ -77,6 +77,9 @@ export function isMusicHeld(): boolean {
   return held;
 }
 
+/** Held by anything but the street and the pub's door, which play music of their own. */
+export const isMusicHeldElsewhere = () => [...holders].some((w) => w !== 'pub-door');
+
 /** Calls `listener` when the music should fade out and stop (true) or come back (false). */
 export function onMusicHold(listener: HoldListener): () => void {
   holdListeners.add(listener);

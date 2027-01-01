@@ -7,6 +7,15 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Der Soundtrack deiner Jugend auf dem Weg zum S’Kneiple** (2027-01-01, PR #597):
+  Am Weg stehen jetzt drei Ghettoblaster, erst neu, dann voller Aufkleber, am Ende
+  verrostet. Aus ihnen kommen echte Songs, jedes Mal andere: erst Emo (Silverstein
+  und andere), vor der Videothek Slipknot, kurz vor der Kneipe Corey Taylor, Stone
+  Sour und die Bands von Christian Älvestam. Die Boxen springen im Takt. Es sind
+  Ausschnitte von 30 Sekunden; tippst du auf den Ghettoblaster, kannst du den ganzen
+  Song in Spotify spielen oder weiterschalten. Auch deine Lieblingsbands aus dem
+  Profil kommen vor. Die Dinge von früher sitzen jetzt höher, damit die Musikleiste
+  sie am Handy nicht mehr verdeckt.
 - **Echter Regen auf dem Weg zum S’Kneiple** (2027-01-01, PR #596):
   Wenn es draußen regnet, hörst du jetzt eine echte Regenaufnahme statt eines
   künstlichen Geräuschs.
