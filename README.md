@@ -171,7 +171,8 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/strasse-baeume.py`](scripts/strasse-baeume.py)), und manchmal regnet es
   zufällig ([`components/StreetWeather.tsx`](components/StreetWeather.tsx),
   [`lib/streetWeather.ts`](lib/streetWeather.ts)). Der Wind ist eine echte Aufnahme
-  (freesound.org 640662 von felix.blume, CC0), der Regen berechnet; beides baut
+  (freesound.org 640662 von felix.blume, CC0), der Regen auch (523722 von
+  klankbeeld, CC BY 4.0; der Name steht unten am Aushang); beides schneidet
   [`scripts/strasse-wetter.py`](scripts/strasse-wetter.py). Unterwegs erscheinen
   zufällige Dinge aus Kindheit, Jugend und Erwachsenenleben, passend zum Geburtsjahr
   ([`components/WayThings.tsx`](components/WayThings.tsx),

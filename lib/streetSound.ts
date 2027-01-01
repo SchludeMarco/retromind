@@ -24,7 +24,7 @@ const LOOPS = {
   // The old end: drops, a far dog, a low wind.
   alt: { url: '/audio/strasse-wind.mp3', lead: 0.25, seconds: 24, song: false },
   wind: { url: '/audio/strasse-wind-echt.mp3', lead: 0.25, seconds: 30, song: false },
-  regen: { url: '/audio/strasse-regen.mp3', lead: 0.25, seconds: 12, song: false },
+  regen: { url: '/audio/strasse-regen-echt.mp3', lead: 0.25, seconds: 24, song: false },
 } as const;
 type LoopId = keyof typeof LOOPS;
 const IDS = Object.keys(LOOPS) as LoopId[];

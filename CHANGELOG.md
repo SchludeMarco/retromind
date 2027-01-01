@@ -7,6 +7,9 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Echter Regen auf dem Weg zum S’Kneiple** (2027-01-01, PR #596):
+  Wenn es draußen regnet, hörst du jetzt eine echte Regenaufnahme statt eines
+  künstlichen Geräuschs.
 - **Dein Leben am Wegesrand** (2027-01-01, PR #595):
   Auf dem Weg zum S’Kneiple tauchen jetzt Dinge von früher auf, jedes Mal andere:
   erst aus der Kindheit, dann aus der Jugend, kurz vor der Kneipe aus dem

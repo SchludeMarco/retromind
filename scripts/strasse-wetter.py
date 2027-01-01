@@ -3,11 +3,13 @@
 The wind is a recording Marco picked (2027-01-01: "Ich schicke dir ein entsprechendes
 Geräusch"): "Subtle wind in house front, a tree hits the door …" by felix.blume,
 freesound.org 640662, CC0. One half minute of it goes round and round, its strongest
-gust meets one at the front door. The rain is computed.
+gust meets one at the front door. The rain is his pick, too (2027-01-01): "Room-tone
+wind rain LONG 200216_0114" by klankbeeld, freesound.org 523722, CC BY 4.0, so the name
+is in the app (components/NoticeList.tsx). Cut, filtered and looped.
 
-  python3 scripts/strasse-wetter.py RECORDING.wav
+  python3 scripts/strasse-wetter.py WIND.wav RAIN.ogg
 
-Writes public/audio/strasse-{wind-echt,boe,regen}.mp3 and prints how strong the wind
+Writes public/audio/strasse-{wind-echt,boe,regen-echt}.mp3 and prints how strong the wind
 is every quarter of a second, 0 … 9 (WIND in lib/streetWeather.ts).
 """
 import subprocess
@@ -20,10 +22,11 @@ SR = 44100
 AUDIO = Path(__file__).resolve().parent.parent / 'public/audio'
 # Phones play nothing down there, and the body of the wind is what they can play.
 EQ = 'highpass=f=85,equalizer=f=320:t=q:w=0.8:g=3,equalizer=f=1100:t=q:w=0.7:g=6,lowpass=f=9500'
+RAIN_EQ = 'highpass=f=380,highpass=f=300,equalizer=f=2600:t=q:w=0.7:g=7,treble=g=11:f=4000,alimiter=limit=0.9'
 
 
-def cut(start, seconds):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(start), '-t', str(seconds), '-i', sys.argv[1], '-af', EQ, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+def cut(start, seconds, path=sys.argv[1], eq=EQ):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(start), '-t', str(seconds), '-i', path, '-af', eq, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
 
 
@@ -61,18 +64,6 @@ gust = cut(176.2, 8)
 t = np.arange(len(gust))[:, None] / SR
 write('strasse-boe', loud(gust, -13) * np.clip(t / 0.25, 0, 1) * np.clip((8 - t) / 3, 0, 1), '96k')
 
-# Rain: a hiss, and drops on slabs and tin over it.
-rng = np.random.default_rng(5)
-n = 14 * SR
-f = np.fft.rfftfreq(n, 1 / SR)
-shape = np.where(f > 250, (np.maximum(f, 250) / 1400) ** -0.55, 0) * np.exp(-((f / 9000) ** 2))
-hiss = np.stack([np.fft.irfft(np.fft.rfft(rng.standard_normal(n)) * shape, n) for _ in range(2)], 1)
-hiss *= 0.06 / hiss.std()
-for _ in range(1500):
-    i, ln = rng.integers(0, n - 4000), int(rng.uniform(0.006, 0.03) * SR)
-    q = np.arange(ln) / SR
-    fr = rng.uniform(900, 4200)
-    d = np.sin(2 * np.pi * (fr * q + fr * 6 * q * q)) * np.exp(-q * rng.uniform(150, 420)) * 0.22 * rng.random() ** 2.5
-    side = rng.uniform(0.2, 0.8)
-    hiss[i:i + ln] += d[:, None] * [1 - side, side]
-write('strasse-regen', loud(ring(hiss, 12)[1], -21), '80k')
+# Rain against the windows, where it is strongest and most even. The storm's rumble goes
+# (the street has its own wind), the highs the pane took away come back.
+write('strasse-regen-echt', loud(ring(cut(1188.5, 26, sys.argv[2], RAIN_EQ), 24)[1], -21), '96k')
