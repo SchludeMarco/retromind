@@ -368,3 +368,4 @@ gebaut oder ausgeliefert.
 - `stube-tuer-hell/`: die helleren Bilder der Kneipentür mit der Wandlampe (bis 2026-12-30); jetzt hängt dort eine flackernde Glühbirne.
 - `stube-billard-strichliste/`: das Billardzimmer mit der aufgemalten Strichliste „Gast/Wirt“ (bis 2026-12-30); jetzt hängt dort die echte Bestenliste.
 - `stube-tuer-hausflur/`: der Eingang zum S’Kneiple als Hausflur mit Tapete, Holzboden, Schirm und roter Kordel, samt Skripten (bis 2026-12-31); jetzt endet dort die Straße, und der Eingang ist verratzt.
+- `stube-diele-gerade/`: die Diele mit der Haustür in der Rückwand (bis 2027-01-01); jetzt ist die Tür seitlich.

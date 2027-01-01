@@ -2,7 +2,6 @@
    so 1cqi is 32 of them. */
 .rm-street { position: absolute; top: 0; height: 100%; container-type: inline-size; overflow: hidden; overflow: clip; background: #14100d; isolation: isolate; }
 .rm-street-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.rm-street-dim { position: absolute; inset: 0; z-index: 3; background: #06030f; transition: opacity var(--rm-fade) ease; }
 .rm-street-scene > :is(i, svg, .rm-street-light) { position: absolute; z-index: 4; }
 /* --rm-bulb: how bright the old lamp is just now (useLooseContact in PubDoor.tsx). */
 .rm-street-light { top: 0; height: 100%; max-width: none; mix-blend-mode: screen; opacity: calc(max(0.14, var(--rm-bulb, 1)) * var(--rm-lit, 1)); transition: opacity 0.06s linear; }

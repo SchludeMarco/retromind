@@ -3,6 +3,9 @@ import type { RoomShot } from '../lib/daylight';
 import { tr } from '../lib/i18n';
 import { bikeBell, doorChime, gumMachine, kickCan, lampSound, meow, phoneLift, phoneRing, ripPaper, rocket, splash } from '../lib/streetSound';
 import { useLooseContact } from './PubDoor';
+import { StreetTrees } from './StreetTrees';
+import { WayThings } from './WayThings';
+import type { WayThing } from '../lib/wayThings';
 import './street.css';
 
 // The street from the room with the fire to the corner pub. Marco, 2026-12-31:
@@ -58,8 +61,8 @@ interface Props {
   width: number;
   shots: { s: RoomShot; style: React.CSSProperties }[];
   weight: (s: RoomShot) => number;
-  /** How much the Stube is darkened, the street with it. */
-  dim: number;
+  /** A shower: clouds take light away. */
+  rain: boolean;
   load: boolean;
   /** How far along it one is (0 … 1), or null. */
   at: number | null;
@@ -71,9 +74,12 @@ interface Props {
   away: boolean;
   /** Back through the front door (components/FrontDoor.tsx). */
   onHome: () => void;
+  birthYear: number | null;
+  /** One of the things on the way is tapped. */
+  onThing: (t: WayThing) => void;
 }
 
-export const Street: React.FC<Props> = ({ left, width, shots, weight, dim, load, at, awake, still, away, onHome }) => {
+export const Street: React.FC<Props> = ({ left, width, shots, weight, rain, load, at, awake, still, away, onHome, birthYear, onThing }) => {
   const ref = useRef<HTMLDivElement>(null);
   const here = awake && at !== null;
   useLooseContact(ref, here && !still && at > 0.3, lampSound);
@@ -140,7 +146,7 @@ export const Street: React.FC<Props> = ({ left, width, shots, weight, dim, load,
     return () => window.clearTimeout(t);
   }, [party, here, still]);
 
-  const lit = Math.min(1, 0.3 * weight('day') + 0.5 * weight('morning') + weight('evening') + weight('night') + (dim ? 0.35 : 0));
+  const lit = Math.min(1, 0.3 * weight('day') + 0.5 * weight('morning') + weight('evening') + weight('night') + (rain ? 0.2 : 0));
   const thing = (id: string, r: [number, number, number, number], label: string, onClick: () => void, call?: string) => (
     <button key={id} type="button" className={`rm-stube-thing is-street-${id}`} style={{ ...box(...r), ['--rm-area' as string]: '#ffd36b' }} onClick={onClick} aria-label={label}>
       {call && <span className="rm-stube-label">{call}</span>}
@@ -151,7 +157,8 @@ export const Street: React.FC<Props> = ({ left, width, shots, weight, dim, load,
     <div ref={ref} className={`rm-street${run}`} style={{ left: `${left * 100}%`, width: `${width * 100}%` }} inert={away}>
       <div className="rm-street-scene" aria-hidden="true">
         {load && shots.map(({ s, style }) => <img key={s} src={`/stube/strasse/${s}.webp`} alt="" decoding="async" className="rm-stube-photo" style={style} />)}
-        <div className="rm-street-dim" style={{ opacity: dim * 0.8 }} />
+        {load && <StreetTrees weight={weight} run={!still && awake && !away} />}
+        <div className={`rm-street-clouds${rain ? ' is-on' : ''}`} />
         {load && (
           <>
             {party && (
@@ -209,6 +216,7 @@ export const Street: React.FC<Props> = ({ left, width, shots, weight, dim, load,
           {thing('neon', [1990, 343, 440, 100], tr('Sign of the video shop', 'Schild der Videothek'), () => { lampSound(false); tell(tr('Please rewind before returning!', 'Bitte vor der Rückgabe zurückspulen!'), 2210, 340); })}
           {thing('katze', [2484, 612, 124, 160], tr('Cat', 'Katze'), () => { const cross = cat % 3 === 2; meow(cross); setCat((n) => n + 1); tell(cross ? tr('Hiss!', 'Fauch!') : tr('Meow.', 'Miau.'), 2546, 605); })}
           {thing('pfuetze', [2200, 1040, 270, 80], tr('Puddle: jump in', 'Pfütze: reinspringen'), () => { splash(); setWet((n) => n + 1); })}
+          {!away && <WayThings at={at} birthYear={birthYear} onOpen={onThing} />}
           {thing('dose', [can % 2 ? 2560 : 2095, 1150, 135, 100], tr('Kick the can', 'Dose kicken'), () => { kickCan(); setCan((n) => n + 1); }, `🥫 ${tr('Kick it!', 'Kick mich!')}`)}
         </>
       )}

@@ -181,3 +181,25 @@ export function roomShots(d: Daylight): { from: RoomShot; to: RoomShot; t: numbe
   if (sun >= -0.65) return { from: 'evening', to: 'night', t: 1 - lerp(-0.65, -0.25) };
   return { from: 'night', to: 'night', t: 0 };
 }
+
+/** The light outdoors, on the street to the pub: always the real time, every few minutes
+ *  anew, whatever light is picked in the Stube (Marco, 2027-01-01: "das licht sich
+ *  entsprechend der echten Tageszeit verhalten"). */
+export function useStreetLight(): { shots: ReturnType<typeof roomShots>; weight: (s: RoomShot) => number } {
+  const p = useWeatherPlace() ?? DEFAULT_PLACE;
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const tick = () => { if (document.visibilityState === 'visible') setNow(new Date()); };
+    const t = window.setInterval(tick, 180000);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(t);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, []);
+  const times = sunTimes(now, p.lat, p.lon);
+  const polarDay = times.rise == null && Math.abs(p.lat) > 60 && (p.lat > 0) === (now.getMonth() >= 3 && now.getMonth() <= 8);
+  // daylightAt looks at the middle of an hour; here it is the minute that counts.
+  const shots = roomShots(daylightAt(now.getHours() + now.getMinutes() / 60 - 0.5, times, polarDay));
+  return { shots, weight: (s) => (shots.from === s ? 1 - shots.t : 0) + (shots.to === s ? shots.t : 0) };
+}

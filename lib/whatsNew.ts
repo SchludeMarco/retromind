@@ -32,6 +32,14 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Dein Leben am Wegesrand': {
+    title: 'Your life along the way',
+    text: 'On the way to the pub S’Kneiple, things from back then now appear, different ones every time: first from childhood, then from your youth, and shortly before the pub from grown-up life. What exactly appears is chance; if your year of birth is known, it fits your own years. Tap one to see it large.',
+  },
+  'Raus in Wind und Wetter': {
+    title: 'Out into wind and weather',
+    text: 'The front door is now in the side wall. Tap it and you are asked first: “Sure you want out? (Caution: dangerous)”. On “Yes” a gust tears the door open, leaves blow in, and outside the wind takes hold of you, with its sound and a strong vibration. Along the way to the pub S’Kneiple there are now trees whose hanging branches move with the wind you hear. Sometimes it rains, purely by chance. Outside, the light always matches the real time of day, even while the room stays dark, and you can already see it through the panes of the door.',
+  },
   'Eine Haustür zwischen Kaminzimmer und Straße': {
     title: 'A front door between the fireside room and the street',
     text: 'To the right of the fireside room there is now a small hallway with coats and a heavy front door. You can no longer just swipe past it: tap the door, hear it open, and you stand outside on the street to the pub S’Kneiple. You get back through the front door outside, with a swipe to the left or with the back button.',
