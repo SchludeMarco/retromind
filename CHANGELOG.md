@@ -7,6 +7,19 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Dein Leben am Wegesrand** (2027-01-01, PR #595):
+  Auf dem Weg zum S’Kneiple tauchen jetzt Dinge von früher auf, jedes Mal andere:
+  erst aus der Kindheit, dann aus der Jugend, kurz vor der Kneipe aus dem
+  Erwachsenenleben. Was genau erscheint, ist Zufall; ist dein Geburtsjahr bekannt,
+  passt es zu deinen Jahren. Tipp etwas an, dann siehst du es groß.
+- **Raus in Wind und Wetter** (2027-01-01, PR #595):
+  Die Haustür ist jetzt seitlich in der Wand. Tippst du sie an, wirst du erst
+  gefragt: „Sicher raus? (Vorsicht: Gefährlich)“. Bei „Ja“ reißt eine Böe die Tür
+  auf, Blätter wehen herein, und draußen packt dich der Wind, hörbar und mit
+  kräftiger Vibration. Am Weg zum S’Kneiple stehen jetzt Bäume mit hängenden
+  Ästen, die sich mit dem Wind bewegen, den du hörst. Manchmal regnet es, ganz
+  zufällig. Draußen ist das Licht immer wie zur echten Tageszeit, auch wenn die
+  Stube dunkel bleibt, und durch das Türfenster siehst du es schon von innen.
 - **Eine Haustür zwischen Kaminzimmer und Straße** (2026-12-31, PR #593):
   Rechts vom Kaminzimmer ist jetzt eine kleine Diele mit Garderobe und einer
   schweren Haustür. Einfach hinüberwischen geht nicht mehr: Tipp auf die Tür, sie

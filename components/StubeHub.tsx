@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { MusicBar, musicPanelOpen } from './MusicBar';
 import { tr } from '../lib/i18n';
 import { playPop, playTap } from '../lib/uiSounds';
-import { clock, roomShots, useDaylight, type Daylight, type RoomShot } from '../lib/daylight';
+import { clock, roomShots, useDaylight, useStreetLight, type Daylight, type RoomShot } from '../lib/daylight';
 import { useWindowWeather } from '../lib/weather';
 import { setStubeRoom, stubeRoomKind, useStubeRoom, type StubeRoomId, type StubeRoomKind } from '../lib/stubeRoom';
 import { useStubeTime, useStubeTints, type StubeTints } from '../lib/stubeStyle';
@@ -23,7 +23,12 @@ import { CeilingTv } from './CeilingTv';
 import { Hearth, Post, HEARTH_W } from './Annexes';
 import { HOBBY_THINGS, HOBBY_W, HobbyRoom, TAPROOM_AT } from './HobbyRoom';
 import { Street, STREET_W } from './Street';
-import { setStreet, streetStep } from '../lib/streetSound';
+import { vibrate } from '../lib/haptics';
+import { gustFelt, gustSound, readyGust, setStreet, streetStep } from '../lib/streetSound';
+import { pushWind, useStreetRain } from '../lib/streetWeather';
+import { WayCard } from './WayThings';
+import type { WayThing } from '../lib/wayThings';
+import { ExitAsk, StreetWeather } from './StreetWeather';
 import { FRONT_AT, FRONT_W, FrontDoor } from './FrontDoor';
 import { DOOR_AT, DOOR_W, PubDoor, type DoorState } from './PubDoor';
 import './pubDoor.css';
@@ -556,23 +561,48 @@ export const StubeHub: React.FC<{
     setVeil(true);
     walk([[480, () => { setInPub(false); setDoor('closing'); }], [560, () => setVeil(false)], [1400, () => setDoor('shut')]]);
   };
-  const goOutdoors = () => {
+  // First one is asked (Marco, 2027-01-01: "Sicher raus? (Vorsicht: Gefährlich) Ja/Nein").
+  const [asking, setAsking] = useState(false);
+  const [cold, setCold] = useState(false);
+  useBackStep('rmExit', asking, () => setAsking(false));
+  const askOut = () => {
     if (outdoors || front !== 'shut' || veil) return;
-    frontSound(true);
+    playTap();
+    vibrate([90, 70, 90, 70, 160]);
+    readyGust();
     setStreetSeen(true);
     lookAt(frontX, 300);
+    setAsking(true);
+  };
+  // "Wenn man raus geht sollte es deutlich spürbar sein": the gust tears the door open,
+  // leaves blow in, and outside it takes hold of one.
+  const goOutdoors = () => {
+    setAsking(false);
+    if (outdoors || front !== 'shut' || veil) return;
+    frontSound(true);
     setFront('opening');
-    walk([[1450, () => setVeil(true)], [1950, () => { setOutdoors(true); setFront('shut'); }], [2100, () => setVeil(false)]]);
+    walk([
+      [350, () => void gustSound()],
+      [1550, () => setVeil(true)],
+      [2050, () => { setOutdoors(true); setFront('shut'); }],
+      [2200, () => { setVeil(false); setCold(true); pushWind(); }],
+      // After the street's own buzz (setStreet), which would cut it short.
+      [2420, gustFelt],
+      [3800, () => setCold(false)],
+    ]);
   };
   const goHome = () => {
     if (!outdoors || inPub || veil || door !== 'shut') return;
     frontSound(false);
+    setCold(false);
     setVeil(true);
     walk([[480, () => { wasIn.current = false; setOutdoors(false); setFront('closing'); }], [560, () => setVeil(false)], [1400, () => setFront('shut')]]);
   };
   const zone = inPub ? { from: pubFrom, to: 1, at: 0.12 } : outdoors ? { from: streetFrom, to: pubFrom, at: wasIn.current ? 1 : 0 } : { from: 0, to: streetFrom, at: wasOut.current ? 1 : undefined };
   const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main, hall, zone, (side) => side === 'left' && (inPub ? goOut() : goHome()), !inPub && door === 'shut' && !full ? stepSound : undefined, { from: streetFrom, to: hall }, !inPub && door === 'shut' && !full ? streetStep : undefined);
   const pct = place(W);
+  const [found, setFound] = useState<WayThing | null>(null);
+  useBackStep('rmFound', !!found, () => setFound(null));
   const pubAwake = !full && !open && !tour;
   useEffect(() => {
     if (inPub) wasIn.current = true;
@@ -589,6 +619,9 @@ export const StubeHub: React.FC<{
     setDoor('shut');
     setFront('shut');
     setVeil(false);
+    setAsking(false);
+    setCold(false);
+    setFound(null);
   }, [roomId, full]);
   useBackStep('rmStreet', outdoors, goHome);
   useBackStep('rmPub', inPub, goOut);
@@ -736,8 +769,12 @@ export const StubeHub: React.FC<{
   const weight = (s: RoomShot) => (shots.from === s ? 1 - shots.t : 0) + (shots.to === s ? shots.t : 0);
   const lit = weight('evening') + weight('night');
   const sunny = weight('day') + weight('morning');
-  const daylight = Math.round((weight('day') + 0.7 * weight('morning') + 0.2 * weight('evening')) * 10) / 10;
-  useEffect(() => setStreet(pubAwake && door === 'shut' ? onStreet : null, daylight), [onStreet, pubAwake, door, daylight]);
+  // Out there it is always the real time of day, and now and then it rains.
+  const outLight = useStreetLight();
+  const outShots = [...new Set([outLight.shots.from, outLight.shots.to])].map((s, i) => ({ s, style: { opacity: i ? outLight.shots.t : 1, zIndex: i + 1 } as React.CSSProperties }));
+  const outBright = Math.round((outLight.weight('day') + 0.75 * outLight.weight('morning') + 0.25 * outLight.weight('evening')) * 20) / 20;
+  const rain = useStreetRain(outdoors);
+  useEffect(() => setStreet(pubAwake && door === 'shut' ? onStreet : null, outBright), [onStreet, pubAwake, door, outBright]);
   useEffect(() => () => setStreet(null), []);
 
   // Only the photos of the current light are loaded; another one comes when
@@ -1050,11 +1087,11 @@ export const StubeHub: React.FC<{
         </div>
         <div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${pubFrom * 100}%` }} aria-hidden="true" />
         <Hearth left={main} width={HEARTH_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} load={!full} dim={dim ? DIM : 0} paused={!pubAwake || outdoors} />
-        <FrontDoor left={(W + HEARTH_W) / all} width={FRONT_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} dim={dim ? DIM : 0} state={front} load={!full} away={outdoors} onOpen={goOutdoors} />
-        <Street left={streetFrom} width={STREET_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} dim={dim ? DIM : 0} load={!full && streetSeen} at={onStreet} awake={pubAwake && door === 'shut'} still={eco || reduced} away={inPub || !outdoors} onHome={goHome} />
+        <FrontDoor left={(W + HEARTH_W) / all} width={FRONT_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} street={outShots} bright={outBright} dim={dim ? DIM : 0} state={front} load={!full} away={outdoors} onOpen={askOut} />
+        <Street left={streetFrom} width={STREET_W / all} shots={outShots} weight={outLight.weight} rain={rain} load={!full && streetSeen} at={onStreet} awake={pubAwake && door === 'shut'} still={eco || reduced} away={inPub || !outdoors} onHome={goHome} birthYear={birthYear} onThing={(t) => { playTap(); setFound(t); }} />
         {!full && <Post at={W + HEARTH_W - 80} all={all} bright={(0.55 + sunny * 0.45) * (dim ? 0.8 : 1)} />}
         {!full && <Post at={W - 34} all={all} bright={(0.55 + sunny * 0.45) * (dim ? 0.8 : 1)} />}
-        <PubDoor left={hall} width={DOOR_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} weight={weight} dim={dim ? DIM : 0} state={door} load={!full} awake={pubAwake && !inPub && !eco && !reduced && gloom > 0.3} gloom={gloom} onOpen={goIn} />
+        <PubDoor left={hall} width={DOOR_W / all} shots={outShots} weight={outLight.weight} dim={0} state={door} load={!full} awake={pubAwake && !inPub && !eco && !reduced && gloom > 0.3} gloom={gloom} onOpen={goIn} />
         <HobbyRoom left={pubFrom} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} awake={pubAwake} weight={weight} inside={inPub && pubAwake} shut={!inPub} />
         </div>
         {dark && landing.film && <FilmLayer film={landing.film} className={landing.lit === LANDING_LAMP ? 'is-over' : ''} />}
@@ -1078,6 +1115,19 @@ export const StubeHub: React.FC<{
           />
         )}
         {landing.stage === 'mission' && landing.ask === 'mission' && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
+        {!full && !eco && !reduced && !inPub && (outdoors || front === 'opening') && pubAwake && <StreetWeather rain={rain} bright={outBright} inward={!outdoors} />}
+        {cold && <div className="rm-street-cold" aria-hidden="true" />}
+        {found && <WayCard thing={found} onClose={() => { playTap(); setFound(null); }} />}
+        {asking && (
+          <ExitAsk
+            title={tr('Sure you want out?', 'Sicher raus?')}
+            warning={tr('(Caution: dangerous)', '(Vorsicht: Gefährlich)')}
+            yes={tr('Yes', 'Ja')}
+            no={tr('No', 'Nein')}
+            onYes={goOutdoors}
+            onNo={() => { playTap(); setAsking(false); }}
+          />
+        )}
         {inPub && <button type="button" className="rm-pub-exit" onClick={() => { playTap(); goOut(); }}>🚪 {tr('Go out', 'Rausgehen')}</button>}
         <div className={`rm-pubdoor-veil${veil ? ' is-on' : ''}`} aria-hidden="true" />
         {/* What lies beyond the edge: swipe there, or tap the arrow. */}

@@ -8,7 +8,9 @@ open fire (kamin), and the pub has a taproom between the bar and the pool table
 
 And the end of the house, right of the fire (diele), with the front door one has to
 open to get out onto the street (Marco, 2026-12-31: "Rechts am Kaminzimmer sollte
-eine Tür sein, die man öffnen muss, um nach draußen zu kommen").
+eine Tür sein, die man öffnen muss, um nach draußen zu kommen"). Since 2027-01-01 the
+door is in the side wall ("Der Ausgang sollte seitlich sein"), and the eye stands
+further left, where it stands for the room with the fire.
 
   python3 scripts/stube-weite.py kamin|gaststube|diele OUT_DIR [samples] [scale]
 
@@ -30,7 +32,7 @@ h = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(h)
 h.W = {'kamin': 1400, 'gaststube': 1800, 'diele': 900}[WHICH]
 HALF = h.W / 2 / h.PXM  # half the opening, in metres at the front wall
-D = {'kamin': 2.6, 'gaststube': 3.0, 'diele': 0.7}[WHICH]  # how far behind it the back wall is
+D = {'kamin': 2.6, 'gaststube': 3.0, 'diele': 2.4}[WHICH]  # how far behind it the back wall is
 Z = 2.6
 
 
@@ -404,63 +406,99 @@ def coat(x, z, col, long, m):
     h.rod((x, D - 0.02, z + 0.02), (x, D - 0.1, z + 0.035), 0.01, m)
 
 
+EYE_X = -3.0  # where the eye of the hallway stands, in metres from its middle
+
+
+def aside(p):
+    """h.seen for an eye that far to the left; what is at the front wall stays in place."""
+    k = h.PXM * h.EYE / (p[1] + h.EYE)
+    return h.W / 2 + EYE_X * h.PXM + (p[0] - EYE_X) * k, 650 - (p[2] - h.HIGH) * k
+
+
+def outside(w, hh):
+    """By day, through the panes: sky, a house, the tree before the door."""
+    rng = random.Random(4)
+    im = Image.new('RGB', (w, hh))
+    d = ImageDraw.Draw(im)
+    for y in range(hh):
+        t = y / hh
+        d.line([(0, y), (w, y)], fill=(int(120 + 90 * t), int(165 + 60 * t), int(215 + 25 * t)))
+    d.rectangle([w * 0.3, hh * 0.45, w, hh], fill=(206, 176, 104))
+    d.polygon([(w * 0.24, hh * 0.47), (w * 0.4, hh * 0.26), (w, hh * 0.26), (w, hh * 0.47)], fill=(150, 66, 46))
+    for _ in range(420):
+        a, b = rng.gauss(w * 0.2, w * 0.16), rng.random() ** 1.5 * hh * 0.8
+        d.ellipse([a, b, a + 12, b + 26], fill=(70 + rng.randint(-20, 30), 104 + rng.randint(-20, 30), 46))
+    return im.filter(ImageFilter.GaussianBlur(3))
+
+
 def diele():
-    """Coats, an umbrella, a mat, and the front door (components/FrontDoor.tsx)."""
+    """Coats, an umbrella, and in the wall on the right the front door (components/FrontDoor.tsx)."""
+    cam = bpy.context.scene.camera
+    cam.location.x = EYE_X
+    cam.data.shift_x = -EYE_X * h.PXM / h.W
     cream = h.tint(Image.new('RGB', (2048, 1100), '#d9c6a2'), '#a98a5c', 0.1 + 0.35 * h.blotches(2048, 1100, 420, 4))
     dark = h.mat('#4a2812', 0.4, coat=0.3, wood=True)
     shell(h.mat(image=cream, rough=0.9), h.mat(image=h.planks('#4a2a16', '#7a4a26', 30, 2048, 512), rough=0.5), h.mat(image=h.planks('#8a5a34', '#b98352', 90, 4096, 2048, True), rough=0.55), h.mat('#dccbb0', 0.9), dark, 0.9)
     gold = h.mat('#c39a42', 0.25, 1)
-    x, w, hh, y = 0.36, 0.98, 2.1, D - 0.1
-    # Frame and leaf: heavy oak, with small panes at the height of the eyes.
+    # The door is built facing the eye, then turned into the side wall: w runs along it.
+    w, hh, y = 1.3, 2.12, 0.0
     for s in (-1, 1):
-        h.box(x + s * (w / 2 + 0.06), y, hh / 2, 0.12, 0.14, hh, dark, 0.014)
-    h.box(x, y, hh + 0.06, w + 0.28, 0.16, 0.12, dark, 0.014)
+        h.box(s * (w / 2 + 0.07), y, hh / 2, 0.14, 0.16, hh, dark, 0.014)
+    h.box(0, y, hh + 0.07, w + 0.32, 0.18, 0.14, dark, 0.014)
+    y = -0.05
     oak = h.mat(image=h.planks('#6d3a18', '#a5662f', 6, 900, 1900), rough=0.38, coat=0.35)
     trim = h.mat('#7d461d', 0.35, coat=0.4, wood=True)
-    h.sheet([(x - w / 2, y, 0.012), (x + w / 2, y, 0.012), (x + w / 2, y, hh), (x - w / 2, y, hh)], oak)
-    gx, gz, gw, gh = x, 1.68, 0.56, 0.52
-    pic = h.mat(image=night_street(600, 560, 3, True), rough=0.1, glow=0.7, coat=1)
-    h.sheet([(gx - gw / 2, y - 0.008, gz - gh / 2), (gx + gw / 2, y - 0.008, gz - gh / 2), (gx + gw / 2, y - 0.008, gz + gh / 2), (gx - gw / 2, y - 0.008, gz + gh / 2)], pic)
+    h.sheet([(-w / 2, y, 0.012), (w / 2, y, 0.012), (w / 2, y, hh), (-w / 2, y, hh)], oak)
+    gz, gw, gh = 1.66, 0.8, 0.58
+    pane = lambda q: [(-gw / 2, q, gz - gh / 2), (gw / 2, q, gz - gh / 2), (gw / 2, q, gz + gh / 2), (-gw / 2, q, gz + gh / 2)]
+    h.sheet(pane(y - 0.006), h.mat(image=night_street(700, 520, 3, True), rough=0.1, glow=0.7, coat=1))
+    h.DAY.append(h.sheet(pane(y - 0.009), h.mat(image=outside(700, 520), rough=0.1, glow=0.8, coat=1)))
     for q in (-1, 0, 1):
-        t = 0.028 if q == 0 else 0.055
-        h.box(gx + q * gw / 2, y - 0.014, gz, t, 0.03, gh + 0.055, trim, 0.006)
-        h.box(gx, y - 0.014, gz + q * gh / 2, gw + 0.055, 0.03, t, trim, 0.006)
-    for z0, z1 in ((0.2, 0.72), (0.84, 1.3)):
+        t = 0.032 if q == 0 else 0.06
+        h.box(q * gw / 2, y - 0.016, gz, t, 0.03, gh + 0.06, trim, 0.006)
+        h.box(0, y - 0.016, gz + q * gh / 2, gw + 0.06, 0.03, t, trim, 0.006)
+    for z0, z1 in ((0.2, 0.7), (0.82, 1.26)):
         for s in (-1, 1):
-            cx = x + s * 0.2
-            h.box(cx, y - 0.012, (z0 + z1) / 2, 0.32, 0.024, z1 - z0, trim, 0.012)
-            h.box(cx, y - 0.026, (z0 + z1) / 2, 0.22, 0.02, z1 - z0 - 0.1, trim, 0.012)
-    h.box(x + 0.42, y - 0.012, 1.02, 0.055, 0.016, 0.26, gold, 0.006)  # plate; the handle is the app's
-    h.rod((x + 0.42, y - 0.02, 0.95), (x + 0.42, y - 0.024, 0.95), 0.01, h.mat('#0a0705', 0.8))
+            h.box(s * 0.27, y - 0.014, (z0 + z1) / 2, 0.44, 0.026, z1 - z0, trim, 0.012)
+            h.box(s * 0.27, y - 0.03, (z0 + z1) / 2, 0.32, 0.022, z1 - z0 - 0.1, trim, 0.012)
+    # Its handle is on the far side; the hinges are near the eye.
+    h.box(-0.575, y - 0.014, 1.02, 0.07, 0.016, 0.28, gold, 0.006)
+    h.rod((-0.575, y - 0.02, 1.07), (-0.575, y - 0.075, 1.07), 0.014, gold)
+    h.rod((-0.59, y - 0.075, 1.07), (-0.42, y - 0.075, 1.065), 0.013, gold)
     for z in (0.3, 1.05, 1.8):
-        h.rod((x - w / 2 - 0.004, y - 0.03, z - 0.05), (x - w / 2 - 0.004, y - 0.03, z + 0.05), 0.013, gold)
-    h.box(x, y - 0.42, 0.012, 0.92, 0.5, 0.022, h.mat('#4a3a24', 1), 0.008)
-    h.box(x, y - 0.42, 0.018, 0.8, 0.38, 0.02, h.mat('#7a6238', 1), 0.006)
+        h.rod((w / 2, y - 0.03, z - 0.05), (w / 2, y - 0.03, z + 0.05), 0.013, gold)
+    h.box(0, y - 0.48, 0.012, 1.05, 0.62, 0.022, h.mat('#4a3a24', 1), 0.008)
+    h.box(0, y - 0.48, 0.018, 0.92, 0.5, 0.02, h.mat('#7a6238', 1), 0.006)
+    wall, mid = HALF - 0.12, 1.0
+    h.place(None, wall - 0.03, mid, -90)
     # Coats and a hat on the board, shoes and an umbrella under it.
-    h.box(-0.72, D - 0.02, 1.76, 0.86, 0.03, 0.13, dark, 0.01)
-    h.box(-0.72, D - 0.12, 1.9, 0.9, 0.24, 0.03, dark, 0.008)
-    coat(-1.0, 1.74, '#8c2f22', 0.72, gold)
-    coat(-0.49, 1.74, '#2d4a5e', 0.86, gold)
+    ox = 1.02
+    h.box(ox - 0.72, D - 0.02, 1.76, 0.86, 0.03, 0.13, dark, 0.01)
+    h.box(ox - 0.72, D - 0.12, 1.9, 0.9, 0.24, 0.03, dark, 0.008)
+    coat(ox - 1.0, 1.74, '#8c2f22', 0.72, gold)
+    coat(ox - 0.49, 1.74, '#2d4a5e', 0.86, gold)
     felt = h.mat('#3a3029', 0.95)
-    h.rod((-0.8, D - 0.13, 1.917), (-0.8, D - 0.13, 1.926), 0.13, felt, 48)
-    h.rod((-0.8, D - 0.13, 1.926), (-0.8, D - 0.13, 2.02), 0.078, felt, 48)
+    h.rod((ox - 0.8, D - 0.13, 1.917), (ox - 0.8, D - 0.13, 1.926), 0.13, felt, 48)
+    h.rod((ox - 0.8, D - 0.13, 1.926), (ox - 0.8, D - 0.13, 2.02), 0.078, felt, 48)
     for i, c in enumerate(('#a8261c', '#a8261c', '#3b2415', '#3b2415')):
-        o = h.ball(-0.98 + i * 0.12 + (0.08 if i > 1 else 0), D - 0.2, 0.05, 0.05, h.mat(c, 0.5), (0.95, 2.3, 1.0))
+        h.ball(ox - 0.98 + i * 0.12 + (0.08 if i > 1 else 0), D - 0.2, 0.05, 0.05, h.mat(c, 0.5), (0.95, 2.3, 1.0))
     tin = h.mat('#1f5a43', 0.4, coat=0.5)
-    h.rod((-0.34, D - 0.16, 0), (-0.34, D - 0.16, 0.42), 0.09, tin, 48)
-    h.rod((-0.34, D - 0.16, 0.4), (-0.31, D - 0.15, 0.78), 0.028, h.mat('#b3271e', 0.8))
-    h.rod((-0.31, D - 0.15, 0.78), (-0.305, D - 0.148, 0.9), 0.012, dark)
+    ux = 1.13
+    h.rod((ux, D - 0.18, 0), (ux, D - 0.18, 0.42), 0.09, tin, 48)
+    h.rod((ux, D - 0.18, 0.4), (ux + 0.03, D - 0.17, 0.78), 0.028, h.mat('#b3271e', 0.8))
+    h.rod((ux + 0.03, D - 0.17, 0.78), (ux + 0.035, D - 0.168, 0.9), 0.012, dark)
     h.place(None, 0, 0)
-    # A lamp beside the door.
-    lx, lz = -0.36, 2.12
+    # A lamp between the coats and the door.
+    lx, lz = 1.08, 2.12
     h.rod((lx, D, lz - 0.06), (lx, D - 0.13, lz - 0.06), 0.012, gold)
     o = h.ball(lx, D - 0.14, lz + 0.02, 0.075, h.mat('#ffce8a', 0.8, glow=1.8)); o.visible_shadow = False
     h.LAMPS.append(o.data.materials[0])
-    h.light('POINT', (lx, D - 0.24, lz), (lx, 0, 0), 0.07, 14, (1, 0.68, 0.38), h.LAMPS)
-    h.light('AREA', (0, -1.0, 2.45), (0, 0.4, 0.8), 1.4, 34, (1, 0.7, 0.42), h.LAMPS)
-    h.light('AREA', (-0.8, -4.4, 2.3), (0, 0.6, 0.9), 2.4, 190, (1, 0.96, 0.9), h.DAY)
-    for n, p in (('leaf', (x - w / 2, y, hh)), ('leaf end', (x + w / 2, y, 0.012)), ('lamp', (lx, D - 0.14, lz + 0.02)), ('handle', (x + 0.42, y, 1.07))):
-        print(n, [round(v, 1) for v in h.seen(h.Vector(p))], flush=True)
+    h.light('POINT', (lx - 0.1, D - 0.3, lz), (lx, 0, 0), 0.07, 20, (1, 0.68, 0.38), h.LAMPS)
+    h.light('AREA', (-0.4, -1.2, 2.45), (0.6, 1.0, 0.9), 1.4, 44, (1, 0.7, 0.42), h.LAMPS)
+    h.light('AREA', (-2.4, -4.2, 2.3), (0.8, 1.2, 0.9), 2.4, 230, (1, 0.96, 0.9), h.DAY)
+    face = wall - 0.03 - 0.05
+    for n, p in (('far top', (mid + w / 2, hh)), ('near top', (mid - w / 2, hh)), ('near foot', (mid - w / 2, 0.012)), ('far foot', (mid + w / 2, 0.012))):
+        print(n, [round(v, 1) for v in aside((face, *p))], flush=True)
 
 
 h.stage()

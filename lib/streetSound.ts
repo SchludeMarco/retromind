@@ -12,6 +12,8 @@ import { whenRunning } from './startupFade';
 // worn cassette to a crackling radio, until the ballad behind the pub's door takes
 // over (lib/pubSound.ts). Birds stay behind, wind, drops and a far dog come nearer,
 // and every step sounds like the ground it falls on. All made by scripts/strasse-ton.py.
+// Since 2027-01-01 a real wind blows all the way, a recording Marco picked, and at
+// times it rains (scripts/strasse-wetter.py, lib/streetWeather.ts).
 
 const LONG = 15.36; // the song's loop
 const LOOPS = {
@@ -19,7 +21,10 @@ const LOOPS = {
   kassette: { url: '/audio/strasse-musik-kassette.mp3', lead: 0.24, seconds: LONG, song: true },
   radio: { url: '/audio/strasse-musik-radio.mp3', lead: 0.24, seconds: LONG, song: true },
   vogel: { url: '/audio/strasse-vogel.mp3', lead: 0.25, seconds: 12, song: false },
-  wind: { url: '/audio/strasse-wind.mp3', lead: 0.25, seconds: 24, song: false },
+  // The old end: drops, a far dog, a low wind.
+  alt: { url: '/audio/strasse-wind.mp3', lead: 0.25, seconds: 24, song: false },
+  wind: { url: '/audio/strasse-wind-echt.mp3', lead: 0.25, seconds: 30, song: false },
+  regen: { url: '/audio/strasse-regen.mp3', lead: 0.25, seconds: 12, song: false },
 } as const;
 type LoopId = keyof typeof LOOPS;
 const IDS = Object.keys(LOOPS) as LoopId[];
@@ -28,6 +33,7 @@ const IDS = Object.keys(LOOPS) as LoopId[];
 let at: number | null = null;
 /** Daylight, for the birds. */
 let bright = 1;
+let raining = false;
 
 const rise = (from: number, to: number, v: number) => Math.max(0, Math.min(1, (v - from) / (to - from)));
 /** How loud each is there. The three songs always add up to the same. */
@@ -39,7 +45,9 @@ function mix(id: LoopId, v: number): number {
     case 'kassette': return Math.sin((first * Math.PI) / 2) * Math.cos((second * Math.PI) / 2);
     case 'radio': return 0.95 * Math.sin((second * Math.PI) / 2);
     case 'vogel': return (0.35 + 0.65 * bright) * (1 - rise(0.1, 0.55, v));
-    case 'wind': return 0.12 + 0.88 * rise(0.3, 0.9, v);
+    case 'alt': return 0.8 * rise(0.3, 0.9, v);
+    case 'wind': return 0.75 + 0.25 * rise(0.2, 0.8, v);
+    case 'regen': return raining ? 0.9 : 0;
   }
 }
 const level = (id: LoopId) => {
@@ -49,7 +57,7 @@ const level = (id: LoopId) => {
   return mix(id, at) * (isMusicDucked() ? 0.3 : 1) * (song ? 0.8 * Math.max(0.5, Math.sqrt(getMusicVolume())) : 0.9);
 };
 
-let playing: { c: AudioContext; out: AudioNode; loops: Record<LoopId, { src: AudioBufferSourceNode; gain: GainNode }>; stop?: number } | null = null;
+let playing: { c: AudioContext; out: AudioNode; loops: Record<LoopId, { src: AudioBufferSourceNode; gain: GainNode }>; since: number; stop?: number } | null = null;
 let starting = false;
 
 function apply() {
@@ -61,7 +69,7 @@ function apply() {
   for (const id of IDS) {
     const g = playing.loops[id].gain.gain;
     g.cancelScheduledValues(t);
-    g.setTargetAtTime(level(id), t, isMuted() ? 0.03 : at === null ? 0.45 : 0.22);
+    g.setTargetAtTime(level(id), t, isMuted() ? 0.03 : at === null ? 0.45 : id === 'regen' ? 1.1 : 0.22);
   }
   window.clearTimeout(playing.stop);
   playing.stop = undefined;
@@ -110,7 +118,7 @@ async function start() {
       src.start(when, lead);
       return [id, { src, gain }];
     })) as Record<LoopId, { src: AudioBufferSourceNode; gain: GainNode }>;
-    playing = { c, out, loops };
+    playing = { c, out, loops, since: when };
     apply();
   });
 }
@@ -132,6 +140,45 @@ export function setStreet(next: number | null, light = 1) {
   }
   apply();
 }
+
+export function setStreetRain(on: boolean) {
+  if (on === raining) return;
+  raining = on;
+  apply();
+}
+
+/** How many seconds into its round the recorded wind is, or null while it is silent. */
+export const windClock = (): number | null =>
+  playing && at !== null && !isMuted() && playing.c.state === 'running' ? Math.max(0, playing.c.currentTime - playing.since) % LOOPS.wind.seconds : null;
+
+// The strongest gust of the same recording meets one in the open front door.
+const GUST = '/audio/strasse-boe.mp3';
+/** Fetched as soon as one is asked whether one really wants to go out. */
+export function readyGust() {
+  const c = sharedAudioContext();
+  if (c) IDS.map((id) => LOOPS[id].url as string).concat(GUST).forEach((url) => void loadRecording(c, url));
+}
+export async function gustSound() {
+  const c = isMuted() ? null : sharedAudioContext();
+  if (!c) return;
+  const asked = performance.now();
+  const buffer = await loadRecording(c, GUST);
+  if (!buffer) return;
+  whenRunning(c, () => {
+    const late = (performance.now() - asked) / 1000;
+    if (isMuted() || late > 3) return;
+    const src = c.createBufferSource();
+    const gain = c.createGain();
+    src.buffer = buffer;
+    gain.gain.value = 0.95;
+    src.connect(gain).connect(c.destination);
+    const un = subscribeMuted(() => { if (isMuted()) src.stop(); });
+    src.onended = () => { gain.disconnect(); un(); };
+    src.start(0, late);
+  });
+}
+/** Outside: the wind takes hold of one, hard at first, then in waves. */
+export const gustFelt = () => vibrate([420, 50, 300, 60, 220, 80, 160, 120, 110, 160, 70, 220, 50]);
 
 subscribeMuted(apply);
 onMusicDuck(apply);
@@ -240,6 +287,14 @@ export function lampSound(out: boolean) {
   if (at === null || at < 0.45 || isMuted() || document.hidden) return;
   noise(out ? 2600 : 3800, 0.05, (out ? 0.06 : 0.09) * at, 2);
   if (!out) tone(100, 100, 0.3, 'sawtooth', 0.02 * at, 0.02);
+}
+
+/** Something of one's life appears: three notes, lower the older one was then. */
+export function thingAppears(stage: number) {
+  vibrate([50, 40, 90]);
+  if (isMuted()) return;
+  const root = [1047, 784, 587][stage];
+  [1, 1.25, 1.5].forEach((f, i) => tone(root * f, root * f, 0.5, 'sine', 0.07, i * 0.08));
 }
 
 /** Paper off the pillar. */
