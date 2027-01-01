@@ -7,7 +7,7 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
-- **Android-App: Vorlesen hat jetzt eine Stimme** (2027-01-01, PR #PRNUM):
+- **Android-App: Vorlesen hat jetzt eine Stimme** (2027-01-01, PR #594):
   In Back to the Future kam beim Vorlesen und bei „Erzählen lassen“ nur der
   Hinweis, dass der Browser keine Stimme hat. Jetzt liest in der Android-App die
   Stimme deines Handys vor, und die Musik wird solange leiser. Dafür einmal die
