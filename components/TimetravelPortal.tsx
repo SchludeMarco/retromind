@@ -3,6 +3,7 @@ import { getLang, tr } from '../lib/i18n';
 import { useTheme } from '../lib/theme';
 import { isMuted } from '../lib/mute';
 import { vibrateFor } from '../lib/haptics';
+import { downloadApp, speakNative, stopNativeVoice, voiceState } from '../lib/nativeVoice';
 import { loadRecording, sharedAudioContext } from '../lib/clockSounds';
 import { duckMusic, holdMusic } from '../lib/musicDuck';
 import { pausePreload } from '../lib/preload';
@@ -762,6 +763,16 @@ export const TimetravelPortal: React.FC<{
         setReady(true);
         setForeign(false);
         setFailed(false);
+        // In the Android app this page lends the layer the phone's voice.
+        const voice = voiceState();
+        if (voice) post({ type: 'rm-tt:voice', state: voice });
+      } else if (type === 'rm-tt:say') {
+        const { id, text, lang } = e.data;
+        if (phaseRef.current === 'open') void speakNative(text, lang).then((result) => post({ type: 'rm-tt:said', id, result }));
+      } else if (type === 'rm-tt:hush') {
+        stopNativeVoice();
+      } else if (type === 'rm-tt:get-app') {
+        if (phaseRef.current === 'open') downloadApp();
       } else if (type === 'rm-tt:buzz') {
         if (phaseRef.current === 'open') vibrateFor(e.data.pattern, e.data.tick);
       } else if (type === 'rm-tt:close') {
@@ -778,7 +789,12 @@ export const TimetravelPortal: React.FC<{
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [reload, requestClose]);
+  }, [reload, requestClose, post]);
+
+  // Nobody keeps talking once the layer closes.
+  useEffect(() => {
+    if (phase === 'closing') stopNativeVoice();
+  }, [phase]);
 
   // The phone's back button closes it, like a page of the app.
   useEffect(() => {

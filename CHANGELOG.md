@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Android-App: Vorlesen hat jetzt eine Stimme** (2027-01-01, PR #594):
+  In Back to the Future kam beim Vorlesen und bei „Erzählen lassen“ nur der
+  Hinweis, dass der Browser keine Stimme hat. Jetzt liest in der Android-App die
+  Stimme deines Handys vor, und die Musik wird solange leiser. Dafür einmal die
+  neue App installieren, der Knopf dazu steht dort, wo vorher der Hinweis war.
 - **Eine Haustür zwischen Kaminzimmer und Straße** (2026-12-31, PR #593):
   Rechts vom Kaminzimmer ist jetzt eine kleine Diele mit Garderobe und einer
   schweren Haustür. Einfach hinüberwischen geht nicht mehr: Tipp auf die Tür, sie
