@@ -1,0 +1,28 @@
+/* The boom boxes on the street to the pub (components/StreetRadio.tsx). --beat is the bass, 0 … 1. */
+.rm-radios { position: absolute; inset: 0; z-index: 6; pointer-events: none; --beat: 0; }
+.rm-radio { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
+.rm-radio > img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0.25cqi 0.2cqi rgb(0 0 0 / 0.6)) brightness(0.85); }
+.rm-radio::after { content: ''; position: absolute; inset: -14%; }
+.rm-radio.is-on { transform: scale(calc(1 + 0.05 * var(--beat)), calc(1 + 0.1 * var(--beat))); --c: hsl(calc(318 - 130 * var(--i)) 100% 60%); }
+.rm-radio.is-on > img { filter: drop-shadow(0 0 calc(0.5cqi + 1.1cqi * var(--beat)) var(--c)); }
+.rm-radio:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 8px; }
+.rm-radio-speaker { position: absolute; top: 47%; width: 25.8%; aspect-ratio: 1; border-radius: 50%; opacity: 0; }
+.is-on > .rm-radio-speaker { opacity: calc(0.25 + 0.75 * var(--beat)); transform: scale(calc(0.9 + 0.3 * var(--beat))); border: 0.16cqi solid var(--c); box-shadow: 0 0 0.9cqi var(--c), inset 0 0 0.9cqi var(--c); }
+.rm-radio em { position: absolute; left: calc(20% + 30% * var(--n)); top: 0; color: var(--c); font-size: 1.5cqi; font-style: normal; text-shadow: 0 0 0.6cqi var(--c); animation: rm-radio-note 2.6s linear calc(var(--n) * -0.87s) infinite; }
+.rm-radio-song { position: absolute; left: 50%; top: 103%; width: max-content; max-width: 10cqi; padding: 0.35cqi 0.7cqi; border: 2px solid var(--c); border-radius: 1cqi; background: rgb(10 6 14 / 0.86); color: #fff; font-size: max(12px, 0.8cqi); font-weight: 700; line-height: 1.2; text-align: center; box-shadow: 0 0 1cqi var(--c); transform: translateX(-50%); animation: rm-radio-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.rm-radio-song b { display: block; color: var(--c); font-size: 1.12em; font-weight: 800; }
+@keyframes rm-radio-note { 0% { transform: translateY(0) rotate(-12deg); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(1.2cqi, -6cqi) rotate(20deg); opacity: 0; } }
+@keyframes rm-radio-pop { from { transform: translateX(-50%) scale(0.3); opacity: 0; } }
+
+.rm-song-card { width: min(100%, 340px); max-height: 100%; overflow: auto; padding: 16px; border: 3px solid #ff2fa0; border-radius: 22px; background: linear-gradient(#23102b, #0e0712); color: #fff; text-align: center; outline: none; box-shadow: 0 0 46px rgb(255 47 160 / 0.7); animation: rm-exit-in 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.rm-song-card > img { width: 62%; margin: 0 auto 8px; }
+.rm-song-card small { color: #ffb3dc; font-size: 14px; font-weight: 700; }
+.rm-song-card h2 { margin: 2px 0 0; font-size: 27px; font-weight: 800; line-height: 1.15; }
+.rm-song-card p { margin: 8px 0; font-size: 16px; line-height: 1.35; }
+.rm-song-card p.is-title { margin: 2px 0 8px; color: #ffe14a; font-size: 19px; font-weight: 700; }
+.rm-song-card :is(button, a) { display: grid; flex: 1; place-items: center; min-height: 50px; padding: 0 10px; border: 0; border-radius: 25px; background: #43284f; color: #fff; font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer; }
+.rm-song-card .is-main { width: 100%; margin: 12px 0 10px; background: #1ed760; color: #06210f; font-size: 18px; }
+.rm-song-card div { display: flex; gap: 10px; }
+.rm-song-card :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .rm-radio em, .rm-radio-song, .rm-song-card { animation: none; } .rm-radio em { display: none; } }
+html.rm-eco .rm-radio em { display: none; }

@@ -26,6 +26,7 @@ import { Street, STREET_W } from './Street';
 import { vibrate } from '../lib/haptics';
 import { gustFelt, gustSound, readyGust, setStreet, streetStep } from '../lib/streetSound';
 import { pushWind, useStreetRain } from '../lib/streetWeather';
+import { SongCard } from './StreetRadio';
 import { WayCard } from './WayThings';
 import type { WayThing } from '../lib/wayThings';
 import { ExitAsk, StreetWeather } from './StreetWeather';
@@ -603,6 +604,8 @@ export const StubeHub: React.FC<{
   const pct = place(W);
   const [found, setFound] = useState<WayThing | null>(null);
   useBackStep('rmFound', !!found, () => setFound(null));
+  const [songOpen, setSongOpen] = useState(false);
+  useBackStep('rmSong', songOpen, () => setSongOpen(false));
   const pubAwake = !full && !open && !tour;
   useEffect(() => {
     if (inPub) wasIn.current = true;
@@ -622,6 +625,7 @@ export const StubeHub: React.FC<{
     setAsking(false);
     setCold(false);
     setFound(null);
+    setSongOpen(false);
   }, [roomId, full]);
   useBackStep('rmStreet', outdoors, goHome);
   useBackStep('rmPub', inPub, goOut);
@@ -1088,7 +1092,7 @@ export const StubeHub: React.FC<{
         <div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${pubFrom * 100}%` }} aria-hidden="true" />
         <Hearth left={main} width={HEARTH_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} load={!full} dim={dim ? DIM : 0} paused={!pubAwake || outdoors} />
         <FrontDoor left={(W + HEARTH_W) / all} width={FRONT_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} street={outShots} bright={outBright} dim={dim ? DIM : 0} state={front} load={!full} away={outdoors} onOpen={askOut} />
-        <Street left={streetFrom} width={STREET_W / all} shots={outShots} weight={outLight.weight} rain={rain} load={!full && streetSeen} at={onStreet} awake={pubAwake && door === 'shut'} still={eco || reduced} away={inPub || !outdoors} onHome={goHome} birthYear={birthYear} onThing={(t) => { playTap(); setFound(t); }} />
+        <Street left={streetFrom} width={STREET_W / all} shots={outShots} weight={outLight.weight} rain={rain} load={!full && streetSeen} at={onStreet} awake={pubAwake && door === 'shut'} still={eco || reduced} away={inPub || !outdoors} onHome={goHome} birthYear={birthYear} onThing={(t) => { playTap(); setFound(t); }} onSong={() => setSongOpen(true)} />
         {!full && <Post at={W + HEARTH_W - 80} all={all} bright={(0.55 + sunny * 0.45) * (dim ? 0.8 : 1)} />}
         {!full && <Post at={W - 34} all={all} bright={(0.55 + sunny * 0.45) * (dim ? 0.8 : 1)} />}
         <PubDoor left={hall} width={DOOR_W / all} shots={outShots} weight={outLight.weight} dim={0} state={door} load={!full} awake={pubAwake && !inPub && !eco && !reduced && gloom > 0.3} gloom={gloom} onOpen={goIn} />
@@ -1117,6 +1121,7 @@ export const StubeHub: React.FC<{
         {landing.stage === 'mission' && landing.ask === 'mission' && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
         {!full && !eco && !reduced && !inPub && (outdoors || front === 'opening') && pubAwake && <StreetWeather rain={rain} bright={outBright} inward={!outdoors} />}
         {cold && <div className="rm-street-cold" aria-hidden="true" />}
+        {songOpen && <SongCard onClose={() => { playTap(); setSongOpen(false); }} />}
         {found && <WayCard thing={found} onClose={() => { playTap(); setFound(null); }} />}
         {asking && (
           <ExitAsk

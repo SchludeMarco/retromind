@@ -22,6 +22,8 @@ import { ControlCenter, ControlHandle } from './components/ControlHandle';
 import { HelpBot } from './components/HelpBot';
 import { GuestChat } from './components/GuestChat';
 import { useChatOpenRequest, useChatUnread } from './lib/chat';
+import { setSongPlayer } from './lib/playSong';
+import { setStreetFavorites } from './lib/streetSongs';
 import { MusicMini } from './components/MusicMini';
 import { MusicBarContext } from './components/MusicBar';
 import { openMusicDock } from './components/MusicDock';
@@ -1002,6 +1004,12 @@ const App: React.FC = () => {
   const autoTheme = useAutoTheme();
   const spotifyRef = useRef(spotify);
   spotifyRef.current = spotify;
+  // The boom boxes on the street to the pub may play a whole song (components/StreetRadio.tsx).
+  useEffect(() => {
+    setSongPlayer(spotify.allowed ? (hit) => spotifyRef.current.playUri(hit) : null);
+    return () => setSongPlayer(null);
+  }, [spotify.allowed]);
+  useEffect(() => setStreetFavorites(user.favoriteArtists ?? []), [user.favoriteArtists]);
   const themeWord = selectedWord
     ? DECADES_DB[selectedWord.decade]?.buzzwords.find((b) => b.id === selectedWord.id && b.category === 'music') ?? null
     : null;

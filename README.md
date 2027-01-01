@@ -176,7 +176,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/strasse-wetter.py`](scripts/strasse-wetter.py). Unterwegs erscheinen
   zufällige Dinge aus Kindheit, Jugend und Erwachsenenleben, passend zum Geburtsjahr
   ([`components/WayThings.tsx`](components/WayThings.tsx),
-  [`lib/wayThings.ts`](lib/wayThings.ts), Bilder von Wikimedia Commons).
+  [`lib/wayThings.ts`](lib/wayThings.ts), Bilder von Wikimedia Commons). Drei
+  Ghettoblaster spielen dazu die Songs der Jugend (Emo, Slipknot, Corey Taylor, die
+  Bands von Christian Älvestam, Lieblingsbands aus dem Profil) als 30-Sekunden-Ausschnitte
+  über `api/spotify-preview`, auf Wunsch ganz in Spotify
+  ([`lib/streetSongs.ts`](lib/streetSongs.ts),
+  [`components/StreetRadio.tsx`](components/StreetRadio.tsx), gerendert mit
+  [`scripts/strasse-radio.py`](scripts/strasse-radio.py)).
   Von dort führt eine Straße zur Kneipe
   ([`components/Street.tsx`](components/Street.tsx), gerendert mit
   [`scripts/stube-strasse.py`](scripts/stube-strasse.py)), die von neu und sauber

@@ -1,10 +1,11 @@
 import { loadRecording, sharedAudioContext } from './clockSounds';
 import { vibrate } from './haptics';
-import { isMusicDucked, isMusicHeld, onMusicDuck, onMusicHold, quietMusic } from './musicDuck';
+import { isMusicDucked, isMusicHeldElsewhere, onMusicDuck, onMusicHold, quietMusic } from './musicDuck';
 import { getMusicVolume, onMusicVolume } from './musicVolume';
 import { isMuted, subscribeMuted } from './mute';
 import { noise, tone } from './roomGames';
 import { whenRunning } from './startupFade';
+import { onStreetSong, songPlays, streetSongs } from './streetSongs';
 
 // What one hears on the street to the corner pub (components/Street.tsx). Marco,
 // 2026-12-31: "Man soll es hören und sehen", "Auch musiktechnisch sollte der weg
@@ -13,7 +14,8 @@ import { whenRunning } from './startupFade';
 // over (lib/pubSound.ts). Birds stay behind, wind, drops and a far dog come nearer,
 // and every step sounds like the ground it falls on. All made by scripts/strasse-ton.py.
 // Since 2027-01-01 a real wind blows all the way, a recording Marco picked, and at
-// times it rains (scripts/strasse-wetter.py, lib/streetWeather.ts).
+// times it rains (scripts/strasse-wetter.py, lib/streetWeather.ts). And the songs of one's
+// youth play from three boom boxes; "Iron House" fills the gaps (lib/streetSongs.ts).
 
 const LONG = 15.36; // the song's loop
 const LOOPS = {
@@ -53,14 +55,37 @@ function mix(id: LoopId, v: number): number {
 const level = (id: LoopId) => {
   if (at === null || isMuted()) return 0;
   const { song } = LOOPS[id];
-  if (song && isMusicHeld()) return 0;
+  // On the phone the visitor's own music waits while one is out here ("pub-door"); only
+  // a video or a game silences the street's, too.
+  if (song && (ownSong || songPlays() || isMusicHeldElsewhere())) return 0;
   return mix(id, at) * (isMusicDucked() ? 0.3 : 1) * (song ? 0.8 * Math.max(0.5, Math.sqrt(getMusicVolume())) : 0.9);
 };
 
 let playing: { c: AudioContext; out: AudioNode; loops: Record<LoopId, { src: AudioBufferSourceNode; gain: GainNode }>; since: number; stop?: number } | null = null;
 let starting = false;
 
+/** The visitor plays a whole song of their own out here. */
+let ownSong = false;
+export function ownSongOutside() {
+  if (at === null) return;
+  ownSong = true;
+  quietMusic(false, 'street');
+  apply();
+}
+/** A finger on one of the boom boxes. */
+export const radioTouched = () => { vibrate([70, 40, 110]); if (!isMuted()) noise(1900, 0.05, 0.25, 2); };
+
+/** The clips of the boom boxes: as loud as the street's own song, a little less at the pub's door. */
+function songs() {
+  const on = at !== null && !isMuted() && !ownSong && !isMusicHeldElsewhere();
+  streetSongs(on ? at : null, on ? 0.5 * Math.max(0.5, Math.sqrt(getMusicVolume())) * (isMusicDucked() ? 0.3 : 1) * (1 - 0.45 * rise(0.9, 1, at!)) : 0);
+}
+
 function apply() {
+  songs();
+  loops();
+}
+function loops() {
   if (!playing) {
     if (at !== null && !isMuted()) void start();
     return;
@@ -132,7 +157,10 @@ export function setStreet(next: number | null, light = 1) {
   at = next;
   bright = light;
   // One's own music stays at home, behind the front door.
-  if (came || left) quietMusic(next !== null, 'street');
+  if (came || left) {
+    ownSong = false;
+    quietMusic(next !== null, 'street');
+  }
   if (came) {
     vibrate([60, 60, 130]);
     const c = sharedAudioContext();
@@ -181,6 +209,7 @@ export async function gustSound() {
 export const gustFelt = () => vibrate([420, 50, 300, 60, 220, 80, 160, 120, 110, 160, 70, 220, 50]);
 
 subscribeMuted(apply);
+onStreetSong(loops);
 onMusicDuck(apply);
 onMusicHold(apply);
 onMusicVolume(apply);

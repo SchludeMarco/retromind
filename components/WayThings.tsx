@@ -14,7 +14,9 @@ import './wayThings.css';
 
 const STAGE = () => [tr('Childhood', 'Kindheit'), tr('Youth', 'Jugend'), tr('Grown up', 'Erwachsen')];
 const COLOR = ['#ffd23f', '#29d4ff', '#ff7a4d'];
-const SPOTS = [330, 660, 980, 1300, 1620, 1930, 2290, 2640, 2960];
+// Between the boom boxes (components/StreetRadio.tsx), and high enough: on a phone the
+// music bar lies over everything below about 1100.
+const SPOTS: [number, Stage][] = [[400, 0], [645, 0], [1285, 1], [1510, 1], [1735, 1], [2350, 2], [2560, 2]];
 /** How near one has to be, as a share of the street. */
 const NEAR = 0.1;
 
@@ -29,15 +31,13 @@ const Spot: React.FC<{ x: number; stage: Stage; near: boolean; birthYear: number
     let gone = false;
     let wait = 0;
     const t = wayThing(stage, birthYear);
-    // The can lies there (components/Street.tsx).
-    const low = x > 1980 && x < 2800;
     const file = answerPic(t.pic);
     const since = performance.now();
     const show = (src: string | null) => {
       if (gone) return;
       window.clearTimeout(wait);
       wait = window.setTimeout(() => {
-        setIt({ t, src, dx: (Math.random() - 0.5) * 110, y: low ? 1262 : 1020 + Math.random() * 200, tilt: (Math.random() - 0.5) * 14 });
+        setIt({ t, src, dx: (Math.random() - 0.5) * 20, y: 838 + Math.random() * 34, tilt: (Math.random() - 0.5) * 14 });
         setOn(true);
         thingAppears(stage);
       }, Math.max(0, 250 + Math.random() * 900 - (performance.now() - since)));
@@ -81,7 +81,7 @@ export const WayThings: React.FC<{ at: number | null; birthYear: number | null; 
   const v = last.current;
   return (
     <>
-      {SPOTS.map((x, i) => <Spot key={x} x={x} stage={Math.floor(i / 3) as Stage} near={v !== null && Math.abs(v - x / 3200) < NEAR} birthYear={birthYear} onOpen={onOpen} />)}
+      {SPOTS.map(([x, stage]) => <Spot key={x} x={x} stage={stage} near={v !== null && Math.abs(v - x / 3200) < NEAR} birthYear={birthYear} onOpen={onOpen} />)}
     </>
   );
 };
