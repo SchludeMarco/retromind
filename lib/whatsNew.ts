@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Echter Regen auf dem Weg zum S’Kneiple': {
+    title: 'Real rain on the way to the S’Kneiple',
+    text: 'When it rains outside, you now hear a real recording of rain instead of an artificial sound.',
+  },
   'Dein Leben am Wegesrand': {
     title: 'Your life along the way',
     text: 'On the way to the pub S’Kneiple, things from back then now appear, different ones every time: first from childhood, then from your youth, and shortly before the pub from grown-up life. What exactly appears is chance; if your year of birth is known, it fits your own years. Tap one to see it large.',

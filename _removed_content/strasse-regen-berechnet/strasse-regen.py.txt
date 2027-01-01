@@ -1,0 +1,16 @@
+# Der berechnete Regen aus scripts/strasse-wetter.py (bis 2027-01-01).
+# Rain: a hiss, and drops on slabs and tin over it.
+rng = np.random.default_rng(5)
+n = 14 * SR
+f = np.fft.rfftfreq(n, 1 / SR)
+shape = np.where(f > 250, (np.maximum(f, 250) / 1400) ** -0.55, 0) * np.exp(-((f / 9000) ** 2))
+hiss = np.stack([np.fft.irfft(np.fft.rfft(rng.standard_normal(n)) * shape, n) for _ in range(2)], 1)
+hiss *= 0.06 / hiss.std()
+for _ in range(1500):
+    i, ln = rng.integers(0, n - 4000), int(rng.uniform(0.006, 0.03) * SR)
+    q = np.arange(ln) / SR
+    fr = rng.uniform(900, 4200)
+    d = np.sin(2 * np.pi * (fr * q + fr * 6 * q * q)) * np.exp(-q * rng.uniform(150, 420)) * 0.22 * rng.random() ** 2.5
+    side = rng.uniform(0.2, 0.8)
+    hiss[i:i + ln] += d[:, None] * [1 - side, side]
+write('strasse-regen', loud(ring(hiss, 12)[1], -21), '80k')
