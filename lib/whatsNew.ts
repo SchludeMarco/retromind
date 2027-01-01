@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Android-App: Vorlesen hat jetzt eine Stimme': {
+    title: 'Android app: reading aloud now has a voice',
+    text: 'In Back to the Future, “Read aloud” and “Have it told” only showed a note that the browser has no voice. Now your phone’s own voice reads in the Android app, and the music gets quieter meanwhile. You need to install the new app once; the button for it is where the note used to be.',
+  },
   'Eine Haustür zwischen Kaminzimmer und Straße': {
     title: 'A front door between the fireside room and the street',
     text: 'To the right of the fireside room there is now a small hallway with coats and a heavy front door. You can no longer just swipe past it: tap the door, hear it open, and you stand outside on the street to the pub S’Kneiple. You get back through the front door outside, with a swipe to the left or with the back button.',

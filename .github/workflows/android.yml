@@ -73,6 +73,14 @@ jobs:
           sed -i 's#^</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' AndroidManifest.xml
           grep -q 'android.permission.VIBRATE' AndroidManifest.xml
 
+      # Reading aloud (native/VoicePlugin.java): since Android 11 an app only
+      # finds the phone's speech engine when it says it looks for one.
+      - name: Find the phone's voice
+        working-directory: android-app/android/app/src/main
+        run: |
+          sed -i 's#^</manifest>#    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>\n</manifest>#' AndroidManifest.xml
+          grep -q 'android.intent.action.TTS_SERVICE' AndroidManifest.xml
+
       # Spotify in the background: RetroMind's own plugin (native/) with
       # Spotify's App Remote SDK, registered in our MainActivity.
       - name: Spotify App Remote plugin
@@ -80,7 +88,7 @@ jobs:
         run: |
           src=android/app/src/main/java/app/vercel/retromind
           test -f "$src/MainActivity.java"
-          cp native/MainActivity.java native/SpotifyRemotePlugin.java native/HapticsPlugin.java "$src/"
+          cp native/MainActivity.java native/SpotifyRemotePlugin.java native/HapticsPlugin.java native/VoicePlugin.java "$src/"
           mkdir -p android/app/libs
           cp native/libs/spotify-app-remote-release-0.8.0.aar android/app/libs/
           cat >> android/app/build.gradle <<'GRADLE'
@@ -146,6 +154,9 @@ jobs:
           aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
           "$aapt" dump permissions "$GITHUB_WORKSPACE/RetroMind.apk" | tee /tmp/permissions
           grep -q 'android.permission.VIBRATE' /tmp/permissions
+          # … and be allowed to find the phone's voice.
+          "$aapt" dump xmltree --file AndroidManifest.xml "$GITHUB_WORKSPACE/RetroMind.apk" > /tmp/manifest
+          grep -q 'android.intent.action.TTS_SERVICE' /tmp/manifest
 
       - uses: actions/upload-artifact@v4
         with:
