@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { sharedAudioContext } from './clockSounds';
 import { whenRunning } from './startupFade';
+import { bandsOf, GENRES, genreName, youthMusic, youthYears } from './youthBands';
 
 // The songs of one's youth on the street to the corner pub. Marco, 2027-01-01: "Da mir
 // persönlich Musik so extrem wichtig ist, sowieso was meine Jugend betrifft (Emo Musik,
@@ -10,7 +11,9 @@ import { whenRunning } from './startupFade';
 // the pub what became of it, Corey Taylor and the bands Christian Älvestam sang in. What
 // plays is a 30-second clip from our own server (api/spotify-preview), by chance each time;
 // favorite bands from the profile turn up in between. Without a clip the song "Iron House"
-// plays on (lib/streetSound.ts).
+// plays on (lib/streetSound.ts). That is the mix for whoever skipped the question: since
+// 2027-01-02 one is asked for the genres and bands of one's youth on leaving the house
+// (lib/youthBands.ts), and then only those play, with songs from the years of one's youth.
 
 export type Part = 0 | 1 | 2;
 export interface StreetSong {
@@ -20,6 +23,10 @@ export interface StreetSong {
   year?: number;
   /** What to say about the band, [English, German]. */
   about?: [string, string];
+  /** Its clip on Deezer, when the server named it. */
+  clip?: number;
+  /** One of the chosen bands. */
+  chosen?: boolean;
 }
 
 const ABOUT: Record<string, [string, string]> = {
@@ -79,6 +86,58 @@ export const partAt = (v: number, now: Part | null = null): Part => {
 
 let favorites: string[] = [];
 export const setStreetFavorites = (bands: string[]) => { favorites = bands; };
+let birthYear: number | null = null;
+export const setStreetBirthYear = (y: number | null) => { birthYear = y; };
+
+/** The chosen genres of each part of the way: in turn, so that each box has its own. */
+export function partGenres(part: Part): string[] {
+  const v = youthMusic();
+  const names = [...GENRES.filter((g) => v?.genres.includes(g.id)).map(genreName), ...(v?.ownGenres ?? [])];
+  return names.length ? names.filter((_, i) => (names.length < 3 ? i === part % names.length : i % 3 === part)) : [];
+}
+/** The chosen bands for a part: those of its genres, and the ones of the visitor's own. */
+function partBands(part: Part): string[] {
+  const v = youthMusic();
+  if (!v?.bands.length) return [];
+  const mine = partGenres(part);
+  const known = GENRES.filter((g) => v.genres.includes(g.id));
+  const here = new Set(known.filter((g) => mine.includes(genreName(g))).flatMap((g) => bandsOf(g, null)));
+  const anywhere = new Set(known.flatMap((g) => bandsOf(g, null)));
+  const list = v.bands.filter((b) => here.has(b) || !anywhere.has(b));
+  return list.length ? list : v.bands;
+}
+
+/** Songs of a band from the years of one's youth; asked for once. */
+const songLists = new Map<string, Promise<StreetSong[]>>();
+function songsOf(band: string): Promise<StreetSong[]> {
+  const y = youthYears(birthYear);
+  const key = `${band}|${y?.[0] ?? ''}`;
+  const known = songLists.get(key);
+  if (known) return known;
+  const asked = fetch(`/api/spotify-preview?band=${encodeURIComponent(band.replace(/’/g, "'"))}${y ? `&from=${y[0]}&to=${y[1]}` : ''}`)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then((d: { songs?: { id: number; title: string; year: number | null }[] }) => (d.songs ?? []).map((s): StreetSong => ({ artist: band, title: s.title, year: s.year ?? undefined, clip: s.id, about: ABOUT[band], chosen: true })));
+  songLists.set(key, asked);
+  asked.catch(() => songLists.delete(key));
+  return asked;
+}
+/** The band that played longest ago, then a song of it that did not play lately. */
+let bandsLately: string[] = [];
+async function chosenSong(part: Part): Promise<StreetSong | null> {
+  const bands = partBands(part).filter((b) => !missing.has(b));
+  if (!bands.length) return null;
+  const ago = (b: string) => bandsLately.lastIndexOf(b);
+  const least = Math.min(...bands.map(ago));
+  const band = any(bands.filter((b) => ago(b) === least));
+  bandsLately = [...bandsLately, band].slice(-40);
+  const list = (await songsOf(band)).filter((s) => !missing.has(keyOf(s)));
+  if (!list.length) {
+    missing.add(band);
+    return chosenSong(part);
+  }
+  const fresh = list.filter((s) => !lately.includes(keyOf(s)));
+  return any(fresh.length ? fresh : list);
+}
 
 const keyOf = (s: StreetSong) => `${s.title}|${s.artist}`;
 let lately: string[] = [];
@@ -152,13 +211,19 @@ async function begin(part: Part) {
   const c = sharedAudioContext();
   if (!c) return;
   for (let i = 0; i < 5; i++) {
-    const song = pickSong(part);
+    let song: StreetSong | null;
+    try {
+      song = youthMusic()?.bands.length ? await chosenSong(part) : pickSong(part);
+    } catch {
+      continue; // the server could not say just now: another band
+    }
+    if (mine !== run) return;
     if (!song) break;
     let buffer: AudioBuffer | null = null;
-    let named = song;
+    let named: StreetSong = song;
     try {
       const q = song.title ? `${song.title} · ${song.artist}` : song.artist;
-      const res = await fetch(`/api/spotify-preview?strict=1&q=${encodeURIComponent(q)}`);
+      const res = await fetch(song.clip ? `/api/spotify-preview?deezer=${song.clip}` : `/api/spotify-preview?strict=1&q=${encodeURIComponent(q)}`);
       if (mine !== run) return;
       if (res.status === 404) {
         missing.add(keyOf(song));
@@ -172,7 +237,7 @@ async function begin(part: Part) {
       break;
     }
     if (mine !== run) return;
-    lately = [...lately, keyOf(song)].slice(-12);
+    lately = [...lately, keyOf(song)].slice(-30);
     const ready = buffer;
     whenRunning(c, () => {
       if (mine !== run || at === null) return;
@@ -198,6 +263,8 @@ async function begin(part: Part) {
         sync();
       };
       src.start();
+      // The next one fades in over its end.
+      window.setTimeout(() => { if (cur === me && at !== null && loadingPart === null) void begin(me.part); }, Math.max(4, ready.duration - 4) * 1000);
       tune();
       show();
     });
@@ -237,6 +304,13 @@ export function streetSongs(next: number | null, volume: number) {
   }
   tune();
   sync();
+}
+
+/** Other bands were chosen: start with those. */
+export function restartStreetSongs() {
+  lately = [];
+  missing.clear();
+  nextStreetSong();
 }
 
 /** Another one, at once. */

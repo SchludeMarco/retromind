@@ -1,0 +1,30 @@
+/* Genres and bands of one's youth, asked at the front door (components/MusicAsk.tsx). */
+.rm-music-ask { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: rgb(6 3 10 / 0.78); animation: rm-exit-dark 0.25s ease-out both; }
+.rm-music-box { display: flex; flex-direction: column; width: min(100%, 560px); max-height: min(100%, 760px); overflow: hidden; border: 3px solid #ff2fa0; border-radius: 24px; background: linear-gradient(#26112f, #0d0712); color: #fff; outline: none; box-shadow: 0 0 50px rgb(255 47 160 / 0.6); animation: rm-exit-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.rm-music-box header { padding: 16px 16px 8px; text-align: center; }
+.rm-music-box header small { color: #ffb3dc; font-size: 14px; font-weight: 700; }
+.rm-music-box h2 { margin: 4px 0; font-size: 22px; font-weight: 800; line-height: 1.2; }
+.rm-music-box p { margin: 0; color: #e9d9f0; font-size: 15px; line-height: 1.35; }
+.rm-music-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 14px 14px; }
+.rm-music-box section { margin-bottom: 14px; }
+.rm-music-box h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: #ffe14a; font-size: 17px; font-weight: 800; }
+.rm-music-box h3 button { min-height: 44px; margin-left: auto; padding: 0 14px; border: 0; background: none; color: #ffb3dc; font-size: 15px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.rm-music-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rm-music-chips button { min-height: 46px; padding: 6px 14px; border: 2px solid #6b4a7a; border-radius: 23px; background: #331a3e; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.2; text-align: left; cursor: pointer; transition: transform 0.15s, background 0.15s, box-shadow 0.15s; -webkit-tap-highlight-color: transparent; }
+.rm-music-chips button:active { transform: scale(0.94); }
+.rm-music-chips button.is-on { border-color: #fff; background: #ff2fa0; color: #1d0512; box-shadow: 0 0 18px rgb(255 47 160 / 0.8); animation: rm-music-tick 0.35s cubic-bezier(0.2, 1.8, 0.4, 1); }
+.rm-music-chips button.is-on::before { content: '✓ '; }
+.rm-music-chips i { margin-right: 7px; font-style: normal; }
+.rm-music-own { display: flex; gap: 8px; margin-top: 12px; }
+.rm-music-own input { flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; border: 2px solid #6b4a7a; border-radius: 24px; background: #1a0d21; color: #fff; font-size: 16px; }
+.rm-music-own input::placeholder { color: #c7aed3; }
+.rm-music-own button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: #29d4ff; color: #04202a; font-size: 22px; font-weight: 800; cursor: pointer; }
+.rm-music-own button:disabled { opacity: 0.4; }
+.rm-music-box footer { padding: 10px 14px 12px; border-top: 1px solid #4a2b58; background: #150a1b; }
+.rm-music-box footer .is-main { width: 100%; min-height: 54px; border: 0; border-radius: 27px; background: linear-gradient(#ffc13d, #f08a12); color: #241002; font-size: 18px; font-weight: 800; cursor: pointer; }
+.rm-music-box footer .is-main:disabled { background: #4a3a50; color: #d9c9e0; cursor: default; }
+.rm-music-box footer div { display: flex; justify-content: center; gap: 12px; }
+.rm-music-box footer div button { min-height: 44px; padding: 0 14px; border: 0; background: none; color: #f3e3fa; font-size: 15px; font-weight: 700; cursor: pointer; }
+.rm-music-box :focus-visible { outline: 3px solid #29d4ff; outline-offset: 2px; }
+@keyframes rm-music-tick { from { transform: scale(0.88); } }
+@media (prefers-reduced-motion: reduce) { .rm-music-ask, .rm-music-box, .rm-music-chips button.is-on { animation: none; } }

@@ -177,8 +177,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   zufällige Dinge aus Kindheit, Jugend und Erwachsenenleben, passend zum Geburtsjahr
   ([`components/WayThings.tsx`](components/WayThings.tsx),
   [`lib/wayThings.ts`](lib/wayThings.ts), Bilder von Wikimedia Commons). Drei
-  Ghettoblaster spielen dazu die Songs der Jugend (Emo, Slipknot, Corey Taylor, die
-  Bands von Christian Älvestam, Lieblingsbands aus dem Profil) als 30-Sekunden-Ausschnitte
+  Ghettoblaster spielen dazu Songs der Jugend als 30-Sekunden-Ausschnitte: Beim ersten
+  Verlassen des Hauses wird einmal nach Genres und dann nach Bands gefragt
+  ([`components/MusicAsk.tsx`](components/MusicAsk.tsx),
+  [`lib/youthBands.ts`](lib/youthBands.ts)), gespielt wird, was diese Bands zwischen dem
+  12. und 20. Lebensjahr veröffentlicht haben; wer überspringt, hört eine feste Mischung
   über `api/spotify-preview`, auf Wunsch ganz in Spotify
   ([`lib/streetSongs.ts`](lib/streetSongs.ts),
   [`components/StreetRadio.tsx`](components/StreetRadio.tsx), gerendert mit

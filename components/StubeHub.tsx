@@ -27,6 +27,9 @@ import { vibrate } from '../lib/haptics';
 import { gustFelt, gustSound, readyGust, setStreet, streetStep } from '../lib/streetSound';
 import { pushWind, useStreetRain } from '../lib/streetWeather';
 import { SongCard } from './StreetRadio';
+import { MusicAsk } from './MusicAsk';
+import { restartStreetSongs, setStreetBirthYear } from '../lib/streetSongs';
+import { saveYouthMusic, youthMusic } from '../lib/youthBands';
 import { WayCard } from './WayThings';
 import type { WayThing } from '../lib/wayThings';
 import { ExitAsk, StreetWeather } from './StreetWeather';
@@ -565,7 +568,6 @@ export const StubeHub: React.FC<{
   // First one is asked (Marco, 2027-01-01: "Sicher raus? (Vorsicht: Gefährlich) Ja/Nein").
   const [asking, setAsking] = useState(false);
   const [cold, setCold] = useState(false);
-  useBackStep('rmExit', asking, () => setAsking(false));
   const askOut = () => {
     if (outdoors || front !== 'shut' || veil) return;
     playTap();
@@ -577,6 +579,24 @@ export const StubeHub: React.FC<{
   };
   // "Wenn man raus geht sollte es deutlich spürbar sein": the gust tears the door open,
   // leaves blow in, and outside it takes hold of one.
+  // Before the first walk one is asked for the music of one's youth (Marco, 2027-01-02).
+  const [musicAsk, setMusicAsk] = useState(false);
+  const [songOpen, setSongOpen] = useState(false);
+  // One step back for all three: one question follows another, and a step taken back
+  // for the first would close the next.
+  useBackStep('rmExit', asking || musicAsk || songOpen, () => {
+    setAsking(false);
+    setMusicAsk(false);
+    setSongOpen(false);
+  });
+  useEffect(() => setStreetBirthYear(birthYear), [birthYear]);
+  const leave = () => {
+    if (youthMusic()) return goOutdoors();
+    setAsking(false);
+    playTap();
+    vibrate([80, 50, 120]);
+    setMusicAsk(true);
+  };
   const goOutdoors = () => {
     setAsking(false);
     if (outdoors || front !== 'shut' || veil) return;
@@ -604,8 +624,6 @@ export const StubeHub: React.FC<{
   const pct = place(W);
   const [found, setFound] = useState<WayThing | null>(null);
   useBackStep('rmFound', !!found, () => setFound(null));
-  const [songOpen, setSongOpen] = useState(false);
-  useBackStep('rmSong', songOpen, () => setSongOpen(false));
   const pubAwake = !full && !open && !tour;
   useEffect(() => {
     if (inPub) wasIn.current = true;
@@ -626,6 +644,7 @@ export const StubeHub: React.FC<{
     setCold(false);
     setFound(null);
     setSongOpen(false);
+    setMusicAsk(false);
   }, [roomId, full]);
   useBackStep('rmStreet', outdoors, goHome);
   useBackStep('rmPub', inPub, goOut);
@@ -1121,15 +1140,30 @@ export const StubeHub: React.FC<{
         {landing.stage === 'mission' && landing.ask === 'mission' && <BlitzMission year={stubeTime?.year ?? 1985} next={afterMission} onFuture={go('window')} onDone={() => gas('mission')} onClose={endLanding} />}
         {!full && !eco && !reduced && !inPub && (outdoors || front === 'opening') && pubAwake && <StreetWeather rain={rain} bright={outBright} inward={!outdoors} />}
         {cold && <div className="rm-street-cold" aria-hidden="true" />}
-        {songOpen && <SongCard onClose={() => { playTap(); setSongOpen(false); }} />}
+        {songOpen && <SongCard onClose={() => { playTap(); setSongOpen(false); }} onChoose={() => { playTap(); setSongOpen(false); setMusicAsk(true); }} />}
         {found && <WayCard thing={found} onClose={() => { playTap(); setFound(null); }} />}
+        {musicAsk && createPortal(
+          <MusicAsk
+            birthYear={birthYear}
+            onTick={() => { playTap(); vibrate([45]); }}
+            onClose={() => { playTap(); setMusicAsk(false); }}
+            onDone={(v) => {
+              playTap();
+              saveYouthMusic(v);
+              setMusicAsk(false);
+              if (outdoors) restartStreetSongs();
+              else goOutdoors();
+            }}
+          />,
+          document.body
+        )}
         {asking && (
           <ExitAsk
             title={tr('Sure you want out?', 'Sicher raus?')}
             warning={tr('(Caution: dangerous)', '(Vorsicht: Gefährlich)')}
             yes={tr('Yes', 'Ja')}
             no={tr('No', 'Nein')}
-            onYes={goOutdoors}
+            onYes={leave}
             onNo={() => { playTap(); setAsking(false); }}
           />
         )}

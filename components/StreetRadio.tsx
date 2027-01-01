@@ -3,7 +3,8 @@ import { tr } from '../lib/i18n';
 import { findSong, playFull, useSongPlayer } from '../lib/playSong';
 import { useSpotifyApi } from '../lib/spotifyApi';
 import { ownSongOutside, radioTouched } from '../lib/streetSound';
-import { nextStreetSong, streetBeat, useStreetSong, type Part, type StreetSong } from '../lib/streetSongs';
+import { nextStreetSong, partGenres, streetBeat, useStreetSong, type Part, type StreetSong } from '../lib/streetSongs';
+import { useYouthMusic } from '../lib/youthBands';
 import './streetRadio.css';
 
 // Three boom boxes along the street, from which the music of one's youth comes
@@ -12,11 +13,12 @@ import './streetRadio.css';
 
 /** Middle and lower edge in the picture of the street, and its width. */
 const BOXES: [number, number, number][] = [[1000, 962, 200], [2072, 966, 206], [2868, 972, 220]];
-const KIND = () => [tr('Emo', 'Emo'), tr('Metal', 'Metal'), tr('Grown up, still loud', 'Erwachsen, immer noch laut')];
+const kind = (part: Part) => partGenres(part).join(', ') || [tr('Emo', 'Emo'), tr('Metal', 'Metal'), tr('Grown up, still loud', 'Erwachsen, immer noch laut')][part];
 const SPEAKERS = [118, 362];
 
 export const StreetRadio: React.FC<{ still: boolean; here: boolean; onOpen: () => void }> = ({ still, here, onOpen }) => {
   const now = useStreetSong();
+  useYouthMusic();
   const ref = useRef<HTMLDivElement>(null);
   const on = now !== null;
   useEffect(() => {
@@ -41,7 +43,7 @@ export const StreetRadio: React.FC<{ still: boolean; here: boolean; onOpen: () =
             className={`rm-radio${song ? ' is-on' : ''}`}
             style={{ left: `${((x - w / 2) / 3200) * 100}%`, top: `${((y - h) / 1536) * 100}%`, width: `${(w / 3200) * 100}%`, height: `${(h / 1536) * 100}%`, ['--i' as string]: i }}
             onClick={() => { radioTouched(); if (song) onOpen(); else nextStreetSong(); }}
-            aria-label={song ? tr(`Boom box: ${song.artist}, ${song.title}`, `Ghettoblaster: ${song.artist}, ${song.title}`) : tr(`Boom box: ${KIND()[i]}`, `Ghettoblaster: ${KIND()[i]}`)}
+            aria-label={song ? tr(`Boom box: ${song.artist}, ${song.title}`, `Ghettoblaster: ${song.artist}, ${song.title}`) : tr(`Boom box: ${kind(i as Part)}`, `Ghettoblaster: ${kind(i as Part)}`)}
           >
             <img src={`/stube/strasse/radio/radio${i + 1}.webp`} alt="" decoding="async" />
             {SPEAKERS.map((s) => <i key={s} className="rm-radio-speaker" style={{ left: `${((s - 62) / 480) * 100}%` }} />)}
@@ -59,7 +61,7 @@ export const StreetRadio: React.FC<{ still: boolean; here: boolean; onOpen: () =
 };
 
 /** What plays there, large: the whole song in Spotify, or another one. */
-export const SongCard: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+export const SongCard: React.FC<{ onClose: () => void; /** Other genres and bands. */ onChoose: () => void }> = ({ onClose, onChoose }) => {
   const now = useStreetSong();
   const [kept, setKept] = useState<{ part: Part; song: StreetSong } | null>(now);
   useEffect(() => { if (now) setKept(now); }, [now]);
@@ -90,7 +92,7 @@ export const SongCard: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     <div className="rm-exit-ask" onClick={(e) => e.target === e.currentTarget && onClose()} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
       <div ref={ref} role="dialog" aria-modal="true" aria-label={`${song.artist}: ${song.title}`} tabIndex={-1} className="rm-song-card">
         <img src={`/stube/strasse/radio/radio${kept.part + 1}.webp`} alt="" />
-        <small>{song.year ? `${KIND()[kept.part]} · ${song.year}` : tr('From your favorite bands', 'Aus deinen Lieblingsbands')}</small>
+        <small>{song.year || song.chosen ? [kind(kept.part), song.year].filter(Boolean).join(' · ') : tr('From your favorite bands', 'Aus deinen Lieblingsbands')}</small>
         <h2>{song.artist}</h2>
         <p className="is-title">{song.title}</p>
         {song.about && <p>{tr(...song.about)}</p>}
@@ -103,6 +105,7 @@ export const SongCard: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           <button type="button" onClick={() => { radioTouched(); nextStreetSong(); }}>⏭ {tr('Next song', 'Nächster Song')}</button>
           <button type="button" onClick={onClose}>{tr('Walk on', 'Weiterlaufen')}</button>
         </div>
+        <button type="button" className="is-choose" onClick={onChoose}>🎸 {tr('Choose other bands', 'Andere Bands wählen')}</button>
       </div>
     </div>
   );
