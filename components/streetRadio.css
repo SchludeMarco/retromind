@@ -23,6 +23,7 @@
 .rm-song-card :is(button, a) { display: grid; flex: 1; place-items: center; min-height: 50px; padding: 0 10px; border: 0; border-radius: 25px; background: #43284f; color: #fff; font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer; }
 .rm-song-card .is-main { width: 100%; margin: 12px 0 10px; background: #1ed760; color: #06210f; font-size: 18px; }
 .rm-song-card div { display: flex; gap: 10px; }
+.rm-song-card .is-choose { width: 100%; margin-top: 10px; background: none; color: #ffb3dc; text-decoration: underline; }
 .rm-song-card :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .rm-radio em, .rm-radio-song, .rm-song-card { animation: none; } .rm-radio em { display: none; } }
 html.rm-eco .rm-radio em { display: none; }

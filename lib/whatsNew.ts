@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Deine Genres, deine Bands': {
+    title: 'Your genres, your bands',
+    text: 'The first time you leave the house, RetroMind asks what you liked to listen to most in your youth: first the genres (for example emocore, melodic death metal, heavy metal, rock), then the matching bands from those years. Pick several, add your own, or skip. On the way to the S’Kneiple, short clips of songs by exactly these bands play, from the years when you were 12 to 20. You are asked only once and your choice is saved; to change it, tap the boom box that is playing on the street.',
+  },
   'Der Soundtrack deiner Jugend auf dem Weg zum S’Kneiple': {
     title: 'The soundtrack of your youth on the way to the S’Kneiple',
     text: 'Three boom boxes now stand along the way, first new, then full of stickers, at the end rusty. Real songs come out of them, different ones every time: first emo (Silverstein and others), by the video shop Slipknot, and shortly before the pub Corey Taylor, Stone Sour and the bands of Christian Älvestam. The speakers jump to the beat. They are 30-second clips; tap the boom box to play the whole song in Spotify or to skip to the next one. Favorite bands from your profile turn up, too. The things from back then now sit higher, so the music bar no longer covers them on a phone.',

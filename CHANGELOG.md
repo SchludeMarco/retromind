@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Deine Genres, deine Bands** (2027-01-02, PR #598):
+  Gehst du zum ersten Mal aus dem Haus, fragt RetroMind, was du in deiner Jugend am
+  liebsten gehört hast: erst die Genres (zum Beispiel Emocore, Melodic Death Metal,
+  Heavy Metal, Rock), dann die passenden Bands aus deiner Jugendzeit. Du kannst
+  mehrere wählen, eigene eintragen oder überspringen. Auf dem Weg zum S’Kneiple
+  laufen dann kurze Ausschnitte aus Songs genau dieser Bands, aus den Jahren, in
+  denen du 12 bis 20 warst. Gefragt wird nur einmal, die Auswahl bleibt gespeichert;
+  ändern kannst du sie, wenn du unterwegs auf den spielenden Ghettoblaster tippst.
 - **Der Soundtrack deiner Jugend auf dem Weg zum S’Kneiple** (2027-01-01, PR #597):
   Am Weg stehen jetzt drei Ghettoblaster, erst neu, dann voller Aufkleber, am Ende
   verrostet. Aus ihnen kommen echte Songs, jedes Mal andere: erst Emo (Silverstein
