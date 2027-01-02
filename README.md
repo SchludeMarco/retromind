@@ -144,6 +144,13 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   direkt zurück. Der Wechsel fließt: das nächste Bild wird erst fertig
   geladen, dann blenden Foto, Lampenschein, Staub und Fernsehflimmern in
   etwa 2,5 Sekunden ineinander über (auch beim stündlichen Lichtwechsel).
+  Am **Fernseher** der Stube wird beim ersten Mal nach den Sendern und dann nach den
+  Sendungen von früher gefragt ([`components/TvAsk.tsx`](components/TvAsk.tsx), Listen in
+  [`lib/youthTv.ts`](lib/youthTv.ts), nach Geburtsjahr gefiltert: 4 bis 20 Jahre); die
+  gewählten laufen dort als eigene Programme mit ihren Intros
+  ([`components/StubeTv.tsx`](components/StubeTv.tsx)). Die Frage in zwei Schritten
+  teilt sich der Fernseher mit der Haustür
+  ([`components/TwoStepAsk.tsx`](components/TwoStepAsk.tsx)).
   Unter der Decke hängt ein Fernseher, in dem ohne Ende Musikvideos aus dem
   Reisejahr und den Jahren drumherum laufen
   ([`components/CeilingTv.tsx`](components/CeilingTv.tsx), gerendert mit

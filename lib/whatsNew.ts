@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Deine Sender, deine Sendungen': {
+    title: 'Your stations, your shows',
+    text: 'The first time you go to the TV in the Stube, RetroMind asks which stations were on at your place back then (for example Super RTL, RTL II, ProSieben, MTV) and then lists the shows from your childhood and youth. Pick several, add your own or skip. After that your shows are right there at the TV, sorted by station: tap one and its opening titles play; “Zap on” takes you to the next. You are only asked once and can change your choice at the TV.',
+  },
   'Dinge am Weg als Aufkleber': {
     title: 'Things on the way as stickers',
     text: 'What appears on the way to the S’Kneiple is now cut out: no frame and no card, only a thick white line around the thing itself. Photos from which nothing can be cut out cleanly appear as a symbol; you see the real photo, and the name, after a tap.',
