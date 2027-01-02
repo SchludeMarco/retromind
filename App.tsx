@@ -1438,6 +1438,7 @@ const App: React.FC = () => {
               birthYear={birthYear}
               memories={memories}
               onSaveMemory={upsertMemory}
+              onRemoveMemory={(id) => setMemories((prev) => prev.filter((m) => m.id !== id))}
               jump={jump}
               onOpenLifeLine={() => { playSFX('click'); setLifeLineOpen(true); }}
               onGuestChat={verified ? () => { playSFX('click'); setChatWith(null); setIsGuestChatOpen(true); } : undefined}

@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Fundstücke vom Weg merken** (2027-01-02, PR #599):
+  Erscheint auf dem Weg zum S’Kneiple etwas, das dir wichtig war, tipp es an und
+  dann auf „War mir wichtig: merken“. Es kommt mit Bild in dein Erinnerungsbuch, und
+  du kannst dazuschreiben, was du damit verbindest. Gemerktes trägt unterwegs ein
+  Herz. Alle Fundstücke findest du in der Stube im Fotoalbum unter „Fundstücke vom
+  Weg“; dort kannst du sie auch wieder entfernen. Außerdem werden die Bilder auf den
+  kleinen Karten am Weg nicht mehr unten abgeschnitten.
 - **Deine Genres, deine Bands** (2027-01-02, PR #598):
   Gehst du zum ersten Mal aus dem Haus, fragt RetroMind, was du in deiner Jugend am
   liebsten gehört hast: erst die Genres (zum Beispiel Emocore, Melodic Death Metal,

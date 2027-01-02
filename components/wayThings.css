@@ -4,14 +4,15 @@
 .rm-way::before { content: ''; position: absolute; inset: -38%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent); opacity: 0; pointer-events: none; }
 .rm-way.is-on::before { animation: rm-way-flash 0.9s ease-out; }
 .rm-way:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
-.rm-way-pic { display: grid; place-items: center; height: 4.5cqi; overflow: hidden; border-radius: 0.25cqi; background: #fff; }
-.rm-way-pic img { width: 100%; height: 100%; object-fit: contain; }
+.rm-way-pic { position: relative; display: grid; place-items: center; height: 4.5cqi; overflow: hidden; border-radius: 0.25cqi; background: #fff; }
+.rm-way-pic img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0.15cqi; object-fit: contain; }
 .rm-way-pic i { font-size: 3cqi; font-style: normal; line-height: 1; }
 .rm-way b { display: block; margin-top: 0.25cqi; font-size: max(11px, 0.78cqi); font-weight: 800; line-height: 1.15; text-align: center; hyphens: auto; overflow-wrap: break-word; }
+.rm-way em { position: absolute; right: -0.7cqi; top: -0.8cqi; font-size: 1.7cqi; font-style: normal; line-height: 1; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5)); }
 @keyframes rm-way-float { to { translate: 0 -0.45cqi; } }
 @keyframes rm-way-flash { 0% { transform: scale(0.2); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
 
-.rm-way-card { width: min(100%, 330px); max-height: 100%; overflow: auto; padding: 16px; border: 3px solid var(--c); border-radius: 22px; background: #fffaf0; color: #23170c; text-align: center; box-shadow: 0 0 44px var(--c); animation: rm-exit-in 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.rm-way-card { width: min(100%, 330px); max-height: 100%; overflow: auto; padding: 16px; border: 3px solid var(--c); border-radius: 22px; background: #fffaf0; color: #23170c; text-align: center; outline: none; box-shadow: 0 0 44px var(--c); animation: rm-exit-in 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
 .rm-way-card small { display: inline-block; padding: 3px 12px; border-radius: 99px; background: var(--c); font-size: 14px; font-weight: 800; }
 .rm-way-card h2 { margin: 8px 0; font-size: 23px; font-weight: 800; line-height: 1.2; }
 .rm-way-card figure { margin: 0; }
@@ -21,3 +22,20 @@
 .rm-way-card button { min-height: 50px; width: 100%; border: 0; border-radius: 25px; background: #2a170b; color: #fff3dc; font-size: 17px; font-weight: 800; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .rm-way, .rm-way.is-on, .rm-way.is-on::before, .rm-way-card { animation: none; transition: none; } }
 html.rm-eco .rm-way.is-on { animation: none; }
+.rm-way-card .is-keep { margin-bottom: 10px; background: linear-gradient(#ff5f8f, #e01f5c); color: #fff; box-shadow: 0 0 18px rgb(255 60 120 / 0.6); text-shadow: 0 1px 2px rgb(90 0 30 / 0.7); }
+.rm-way-card .is-forget { min-height: 44px; margin-top: 4px; background: none; color: #5d4330; font-size: 15px; text-decoration: underline; }
+.rm-way-card button:focus-visible { outline: 3px solid #0b6bcb; outline-offset: 2px; }
+.rm-way-kept { margin-bottom: 10px; }
+.rm-way-kept strong { display: block; margin-bottom: 8px; color: #a30f3f; font-size: 17px; animation: rm-exit-in 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) both; }
+.rm-way-kept textarea { display: block; width: 100%; margin-bottom: 10px; padding: 10px 12px; border: 2px solid #b89b78; border-radius: 14px; background: #fff; color: #23170c; font-size: 16px; line-height: 1.35; resize: none; }
+.rm-way-kept textarea::placeholder { color: #6f5a45; }
+.rm-exit-ask.is-page { position: fixed; z-index: 1200; }
+
+/* What was kept, in the photo album (components/WayFinds.tsx). */
+.rm-way-finds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 4px 0 14px; }
+.rm-way-finds button { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 10px; border: 2px solid #e0b36a; border-radius: 16px; background: #fffaf0; color: #23170c; font-size: 14px; line-height: 1.25; text-align: left; cursor: pointer; }
+.rm-way-finds i { font-size: 28px; font-style: normal; }
+.rm-way-finds span { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.rm-way-finds b { display: block; font-size: 16px; }
+.rm-way-none { margin: 4px 0 14px; font-size: 16px; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .rm-way-kept strong { animation: none; } }
