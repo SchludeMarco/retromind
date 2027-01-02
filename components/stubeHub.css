@@ -41,6 +41,10 @@
 }
 /* The Stube itself; next to it is the hobby room (hobbyRoom.css). */
 .rm-stube-main { position: absolute; left: 0; top: 0; height: 100%; container-type: inline-size; overflow: hidden; overflow: clip; }
+/* Far from the frame (StubeHub): not drawn, and its animations rest. What can be reached
+   with the keyboard stays: the front door's button, and the Stube while one is in the house. */
+.rm-stube-pan > [data-far]:not(.rm-stube-main, .rm-pubdoor-front), .rm-stube-main[inert][data-far] { content-visibility: hidden; }
+.rm-stube-pan > img[data-far] { visibility: hidden; }
 /* What lies beyond the edge, with an arrow there. */
 .rm-stube-more {
   position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px;

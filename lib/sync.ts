@@ -53,6 +53,7 @@ const DEVICE_ONLY = new Set([
   'retromind.safe.clock',
   // Each device its own (lib/powerMode.ts).
   'retromind.powerMode',
+  'retromind.powerMode.warned',
   'retromind.ceilingTv',
   'retromind.engine',
   'retromind.stubeParty',

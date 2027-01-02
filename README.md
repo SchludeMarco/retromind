@@ -1318,7 +1318,10 @@ Quests, eine kurze Blitz-Challenge am Tag, Coins, Preis-Tresen und Easter Eggs. 
   Landung und NOS Injection. *Voll*: alle Effekte, und die Stube lädt die
   Fotos aller Tageszeiten vor. Schafft ein Handy auf der Startseite weniger
   als 24 Bilder pro Sekunde oder kommt es später in der Stube nicht mit,
-  schaltet sich der Sparmodus selbst ein, außer man hat schon selbst gewählt.
+  geht es von selbst eine Stufe herunter, mit kurzem Hinweis
+  ([`components/SmoothNote.tsx`](components/SmoothNote.tsx)), auch wenn man die Stufe
+  selbst gewählt hat; wer danach wieder hochstellt, behält sie. Was in der Stube
+  weit vom Ausschnitt liegt (Kaminzimmer, Straße, Kneipe), wird nicht gezeichnet.
   Wer den Knopf aus *Voll* heraus an- und wieder ausschaltet, landet wieder
   bei *Voll*.
   Gilt je Gerät und wandert nicht über das Google-Konto mit.

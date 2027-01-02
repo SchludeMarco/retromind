@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'RetroMind läuft flüssiger': {
+    title: 'RetroMind runs smoother',
+    text: 'Until now the slightest tremble of your hand had the whole room drawn anew, and fire, smoke and lamps kept running even where you were not. Both are over: only what you see is drawn. If your phone still can’t keep up, RetroMind takes the effects one step down by itself (from “Full” to “Normal”, then to “Eco”) and tells you so, even if you picked the step yourself. Turn it back up after that, and it stays.',
+  },
   'Jedes Antippen ist sofort gespeichert': {
     title: 'Every tap is saved at once',
     text: 'If the phone restarts the app, say because the battery saver kicks in, nothing is lost any more: whatever you tap or type in a question is kept that very moment, not only with the last button. That goes for the stations and shows at the TV, the music and bands before the way to the S’Kneiple, the notes on what you find there, games, the train ride, life questions, the question of the day, the cookbook and feedback. When you come back, you go on where you were. There is also a second copy of everything saved on the device, because the browser writes its storage down only with a delay: memories, high scores and settings survive a sudden end now, too.',

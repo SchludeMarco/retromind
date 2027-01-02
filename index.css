@@ -1592,6 +1592,12 @@ html[data-theme="retro-warm"] .splash-start:active {
 .rm-preload-spin { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #5a4630; border-top-color: #e8a838; animation: rmPreloadSpin 0.9s linear infinite; }
 @keyframes rmPreloadSpin { to { transform: rotate(360deg); } }
 /* The small note when a part has finished preloading (PreloadToast). */
+.rm-smooth-note {
+  position: fixed; z-index: 900; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%);
+  width: min(92vw, 400px); display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; text-align: left;
+  background: #1b120a; color: #fbf2df; border: 2px solid #ffb347; border-radius: 16px; font-size: 14px; line-height: 1.4; cursor: pointer;
+}
+.rm-smooth-note strong { color: #ffc46b; font-size: 15px; }
 .rm-preload-toast {
   position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); z-index: 2147483647;
   display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(360px, 92vw); padding: 8px 14px 8px 10px;

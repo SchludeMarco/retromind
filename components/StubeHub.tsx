@@ -689,6 +689,23 @@ export const StubeHub: React.FC<{
   }, [atDoor]);
   const deepAt = (near: number) => deepVar(near, W);
 
+  // The Stube, the fire, the street and the pub lie side by side, some seventeen screens wide.
+  // What is far from the frame is not drawn at all (data-far, stubeHub.css): its flames,
+  // smoke and lamps used to run on unseen (Marco, 2027-01-02: it stutters all the way through).
+  useEffect(() => {
+    const pan = panRef.current;
+    if (!pan) return;
+    const sight = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute('data-far', !e.isIntersecting)), { root: roomRef.current, rootMargin: '0px 70%' });
+    const watch = () => [...pan.children].forEach((c) => sight.observe(c));
+    watch();
+    const added = new MutationObserver(watch);
+    added.observe(pan, { childList: true });
+    return () => {
+      added.disconnect();
+      sight.disconnect();
+    };
+  }, []);
+
   // The landing (lib/landing.ts): the room fills the screen from where it sits
   // in the page, whose layout stays as it is, and shrinks back into its card.
   const sectionRef = useRef<HTMLElement>(null);

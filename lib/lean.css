@@ -23,6 +23,12 @@ html.rm-lean .rm-glow-party i:nth-of-type(3n) { display: none; }
 /* The slow breath of the whole room moved some sixty layers on every frame. */
 html.rm-lean .rm-stube-breath { animation: none; }
 
+/* These changed colours, shadows and filters, which the processor paints anew for every
+   picture, all the time the Stube is open. Now they only fade. */
+html.rm-lean .rm-nextstep.is-due { animation: rmLeanFade 1.3s ease-in-out infinite; }
+html.rm-lean :is(.rm-stube-tv, .rm-stube-lampglow, .rm-stube-lava) { animation: none; }
+@keyframes rmLeanFade { 50% { opacity: 0.82; } }
+
 /* The room behind the start screen: nobody sees it, so it is not drawn at all. */
 html.rm-splash-up .rm-stube-room { content-visibility: hidden; }
 

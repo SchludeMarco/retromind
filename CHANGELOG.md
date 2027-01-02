@@ -7,6 +7,13 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **RetroMind läuft flüssiger** (2027-01-02, PR #604):
+  Bisher ließ schon das kleinste Zittern der Hand das ganze Zimmer neu zeichnen, und
+  Feuer, Rauch und Lampen liefen auch dort weiter, wo du gerade gar nicht bist. Beides
+  ist vorbei: Gezeichnet wird nur noch, was du siehst. Kommt dein Handy trotzdem nicht
+  mit, nimmt RetroMind von selbst eine Stufe Effekte zurück (von „Voll“ auf „Normal“,
+  dann auf „Sparen“) und sagt dir Bescheid, auch wenn du die Stufe selbst gewählt hast.
+  Stellst du sie danach wieder hoch, bleibt es dabei.
 - **Jedes Antippen ist sofort gespeichert** (2027-01-02, PR #603):
   Startet das Handy die App neu, etwa weil der Stromsparmodus anspringt, ist nichts
   mehr verloren: Was du in einer Frage antippst oder schreibst, wird im selben Moment

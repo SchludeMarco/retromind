@@ -55,6 +55,9 @@ const FADE_MS = 5200; // twice --rm-fade in stubeHub.css (the old photos leave a
 const WALL = [42 / 255, 29 / 255, 20 / 255]; // behind the photos: #2a1d14
 const FRAME_MS = 1000 / 30;
 const LEAN_FRAME_MS = 1000 / 20;
+/** While one looks around; without a limit a 90 Hz phone drew the whole room 90 times a second. */
+const MOVE_MS = 1000 / 60;
+const LEAN_MOVE_MS = 1000 / 30;
 const ORDER: RoomShot[] = ['morning', 'day', 'evening', 'night'];
 
 const vert = (W: number) => `attribute vec2 a; varying vec2 q;
@@ -250,6 +253,7 @@ export const StubeWind: React.FC<{
     // Without the power mode fewer pixels from the start (lib/powerMode.ts).
     const power = isPowerMode();
     const frameMs = power ? FRAME_MS : LEAN_FRAME_MS;
+    const moveMs = power ? MOVE_MS : LEAN_MOVE_MS;
     let scale = power ? 1 : 0.65;
     let rests = false; // drawn once in full, nothing more to do
     let whole = true; // the whole picture has to be drawn, not only the spots
@@ -305,9 +309,11 @@ export const StubeWind: React.FC<{
     let still: Look = { x: 0, y: 0 };
     let seenFrom = 0;
     let seenTo = 1;
+    // On the Stube alone, as in useStubePan.
+    const stube = host.closest<HTMLElement>('.rm-stube-main') ?? roomEl;
     const showLook = (l: Look) => {
-      roomEl?.style.setProperty('--rm-look-x', l.x.toFixed(4));
-      roomEl?.style.setProperty('--rm-look-y', l.y.toFixed(4));
+      stube?.style.setProperty('--rm-look-x', l.x.toFixed(4));
+      stube?.style.setProperty('--rm-look-y', l.y.toFixed(4));
     };
 
     const stop = (softly = false) => {
@@ -329,7 +335,8 @@ export const StubeWind: React.FC<{
       raf = requestAnimationFrame(frame);
       const gap = now - last;
       // The slow drift does not need every frame either.
-      if ((!moving || lookRef.current.drift) && gap < frameMs - 4) return;
+      const pace = moving && !lookRef.current.drift ? moveMs : frameMs;
+      if (gap < pace - 4) return;
       last = now;
       if (!visible || live.current.paused || document.hidden || document.documentElement.classList.contains('rm-splash-up')) return;
       const rest = live.current.resting && !power;
@@ -371,8 +378,8 @@ export const StubeWind: React.FC<{
       if (rest && rests && !whole) return;
 
       // A phone that cannot keep up gets fewer pixels, then the still photo.
-      if (gap < 1000) slow = gap > 90 ? slow + 1 : Math.max(0, slow - 0.5);
-      if (slow > 40) {
+      if (gap < 1000) slow = gap > Math.max(50, pace * 1.75) ? slow + 1 : Math.max(0, slow - 0.5);
+      if (slow > 25) {
         if (scale < 0.65) {
           phoneTooSlow();
           return stop(true);
