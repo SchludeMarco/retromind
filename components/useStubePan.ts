@@ -76,7 +76,7 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
   const go = useRef<(way: -1 | 1) => void>(() => {});
   const settle = useRef<() => void>(() => {});
   const lead = useRef<(on: boolean) => void>(() => {});
-  const aim = useRef<(share: number, ms: number, y?: number) => void>(() => {});
+  const aim = useRef<(share: number, ms: number, y?: number, past?: boolean) => void>(() => {});
   // In steps, for the arrows at the edges: no render on every frame.
   const [view, setView] = useState<PanView>({ left: 0, right: 0 });
 
@@ -252,14 +252,15 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     };
 
     // The landing: a spot (a share of the room's width) comes to the middle.
-    aim.current = (share, ms, y) => {
+    aim.current = (share, ms, y, past) => {
       if (drag || !spare.x) return;
       halt();
       moved = true;
       if (y !== undefined) pan.y = y;
       const from = pan.x;
-      // A spot in the Stube never pulls the hobby room into the picture.
-      const last = share < main ? Math.min(hi, spareMain / spare.x) : hi;
+      // A spot in the Stube never pulls the next room into the picture, unless it has to
+      // stand in the middle (`past`: the red thread).
+      const last = share < main && !past ? Math.min(hi, spareMain / spare.x) : hi;
       const to = clamp((share * width - el.clientWidth / 2) / spare.x, share < main ? lo : Math.max(lo, Math.min(last, spareMain / spare.x)), last);
       endDriftIf(share >= main);
       const t0 = performance.now();
@@ -424,6 +425,6 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
   useEffect(() => lead.current(led), [led, room]);
 
   const step = useCallback((way: -1 | 1) => go.current(way), []);
-  const lookAt = useCallback((share: number, ms: number, y?: number) => aim.current(share, ms, y), []);
+  const lookAt = useCallback((share: number, ms: number, y?: number, past?: boolean) => aim.current(share, ms, y, past), []);
   return { lookRef: look, view, step, lookAt };
 }

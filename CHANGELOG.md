@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Ein roter Faden statt einer Frage zum Start** (2027-01-02, PR #602):
+  Nach dem Start fragt RetroMind nicht mehr „Was interessiert dich gerade am
+  meisten?“ mit zwölf Themen. Du stehst direkt in der Stube, und ein einziges Ding
+  leuchtet: „Fang hier an“, zum Beispiel am Fernseher, am Radio oder am Fenster in
+  die Zukunft. Warst du dort, leuchtet das nächste, insgesamt bis zu drei kleine Stationen,
+  und an jedem Tag und Reiseziel wird neu gemischt. Nichts verdeckt das Zimmer, du
+  kannst jederzeit etwas anderes antippen. Dein Thema wählst du weiterhin auf der
+  Karte unter der Stube.
 - **Deine Sender, deine Sendungen** (2027-01-02, PR #601):
   Gehst du zum ersten Mal an den Fernseher in der Stube, fragt RetroMind, welche
   Sender früher bei dir liefen (zum Beispiel Super RTL, RTL II, ProSieben, MTV), und

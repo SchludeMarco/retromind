@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Ein roter Faden statt einer Frage zum Start': {
+    title: 'A red thread instead of a question at the start',
+    text: 'After the start RetroMind no longer asks “What are you into right now?” with twelve topics. You stand right in the living room, and one single thing glows: “Start here”, for example the TV, the radio or the window into the future. Once you have been there the next one glows, up to three little stops in all, shuffled anew for every day and destination. Nothing covers the room, and you can tap something else at any time. You still pick your topic on the card below the room.',
+  },
   'Deine Sender, deine Sendungen': {
     title: 'Your stations, your shows',
     text: 'The first time you go to the TV in the Stube, RetroMind asks which stations were on at your place back then (for example Super RTL, RTL II, ProSieben, MTV) and then lists the shows from your childhood and youth. Pick several, add your own or skip. After that your shows are right there at the TV, sorted by station: tap one and its opening titles play; “Zap on” takes you to the next. You are only asked once and can change your choice at the TV.',

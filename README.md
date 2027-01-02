@@ -42,7 +42,7 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
 
 - **Schnelldurchlauf** ([`components/QuickTour.tsx`](components/QuickTour.tsx),
   [`lib/quickTour.ts`](lib/quickTour.ts)) – für alle mit wenig Zeit: Der Knopf
-  unter der Stube (und unter der Themenauswahl gleich nach dem Start) startet einen Flug durch das Foto des Zimmers, elf Stationen
+  unter der Stube (und unter der Themenauswahl) startet einen Flug durch das Foto des Zimmers, elf Stationen
   mit je einem Satz, zum schnellen Durchtippen oder Wischen. „Ausprobieren“
   öffnet den Bereich, danach geht es an der nächsten Station weiter; am Ende
   stehen alle Bereiche zum Antippen.
@@ -62,10 +62,15 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Aufleuchten ([`lib/microFx.ts`](lib/microFx.ts),
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
+- **Der rote Faden** ([`lib/redThread.ts`](lib/redThread.ts),
+  [`components/StubeHub.tsx`](components/StubeHub.tsx)) – nach dem Start wird nichts
+  gefragt: Ein Ding in der Stube leuchtet und sagt, wozu es da ist („Fang hier an“),
+  danach das nächste, bis zu drei Stationen je Tag und Reiseziel. Wer etwas anderes will,
+  tippt einfach das an. Der Tacho nennt dieselbe Station.
 - **Dein Thema** ([`lib/topics.ts`](lib/topics.ts), [`lib/topicQuiz.ts`](lib/topicQuiz.ts),
   [`components/TopicCheck.tsx`](components/TopicCheck.tsx),
-  [`components/TopicTeaser.tsx`](components/TopicTeaser.tsx)) – bei jedem Start nach
-  der Landung: „Was interessiert dich gerade am meisten?“ mit zwölf Themen (Hobbys und
+  [`components/TopicTeaser.tsx`](components/TopicTeaser.tsx)) – auf der Karte
+  unter der Stube (bis 2027-01-02 bei jedem Start): „Was interessiert dich gerade am meisten?“ mit zwölf Themen (Hobbys und
   Spielzeug sind seit 2026-12-30 eines davon). Dann
   drei Fragen dazu, eine über einen selbst (die Antwort kommt ins
   Erinnerungsbuch) und zwei zum Raten mit einer kleinen Geschichte. Fragen über

@@ -20,10 +20,10 @@ import type { TopicId } from './topics';
 //
 //   dark    under the arrival show, set up unseen
 //   lights  strikes 1 … 5 (LIGHTS)
-//   mission at a start "What are you into right now?" and the questions of that
-//           topic (components/TopicCheck.tsx), else three quick questions
-//           (components/BlitzMission.tsx): nobody stands in the room looking
-//           for something to do
+//   mission after a time jump three quick questions (components/BlitzMission.tsx).
+//           At a start nothing is asked any more (Marco, 2027-01-02: "zu viel"):
+//           the red thread in the room takes over (lib/redThread.ts). The topics
+//           (components/TopicCheck.tsx) come when one taps their card
 //   open    the room is its card again; there the small NOS button always hangs
 //           (Marco, 2026-12-25: "nicht mehr so brutal, aber trotzdem immer
 //           aktivierbar"), and this stage lasts while it is held or burns
@@ -32,6 +32,8 @@ import type { TopicId } from './topics';
 
 /** What the stage "mission" asks: the topics, one topic right away, or the lightning mission. */
 export type LandingAsk = 'mission' | 'topics' | TopicId;
+/** What follows the lights; 'room': nothing is asked, one simply stands in the Stube. */
+type Then = 'mission' | 'room';
 export type LandingStage = 'off' | 'dark' | 'lights' | 'mission' | 'open';
 export interface Landing {
   stage: LandingStage;
@@ -48,6 +50,7 @@ export interface Landing {
   /** Not the first start today: everything twice as fast. */
   quick: boolean;
   ask: LandingAsk;
+  then: Then;
 }
 
 export const LIGHTS = 5;
@@ -56,12 +59,14 @@ const FIRST_LIGHT_MS = 750;
 const STRIKE_MS = BEAT_S * 1000;
 /** From the last light to the mission. */
 const MISSION_AFTER_MS = 900;
+/** How long the greeting after a start has the room to itself (components/YouthGreeting.tsx). */
+const GREETING_MS = 2600;
 /** How long stage 2 burns. */
 export const BURN_MS = 3000;
 /** Let go too early, and the needle falls back this long. */
 const BACK_MS = 1400;
 
-let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, burning: false, film: null, quick: false, ask: 'mission' };
+let state: Landing = { stage: 'off', lit: LIGHTS, calling: false, party: false, burning: false, film: null, quick: false, ask: 'mission', then: 'mission' };
 const PARTY_MS = 7000;
 let partyTimer: number | undefined;
 let dropping = false;
@@ -135,7 +140,7 @@ export function prepareLanding(quick = false, start = false) {
   window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   // The film is upright; on a wide screen the room lights up by itself.
   const film = window.innerWidth / window.innerHeight < 0.72 ? readyFilm('landing', getStubeRoom()) : null;
-  set({ stage: 'dark', lit: 0, calling: false, film, quick, ask: start ? 'topics' : 'mission' });
+  set({ stage: 'dark', lit: 0, calling: false, film, quick, then: start ? 'room' : 'mission' });
   // Should the show never come to its end, nobody stays in the dark.
   later(startLights, 9000);
 }
@@ -171,7 +176,10 @@ export function startLights() {
 
 function landed() {
   fadeBeat(4);
-  startAsking(state.ask);
+  if (state.then === 'mission') return startAsking('mission');
+  // The greeting first, then the red thread.
+  set({ stage: 'open', lit: LIGHTS, calling: false, film: null });
+  later(endLanding, GREETING_MS);
 }
 
 /** A tap while the lights go on: all of them at once. */

@@ -45,6 +45,8 @@ import { Speedometer, type SpeedTask } from './Speedometer';
 import { useBackStep } from '../lib/backStep';
 import { YearPicker, type JumpProps } from './YearPicker';
 import { gas, useSpeedo, type GasId } from '../lib/speedo';
+import { redThread } from '../lib/redThread';
+import './redThread.css';
 import { loadThingFilms, playThingFilm, warmThingFilm } from '../lib/thingFilms';
 import { BURN_MS, endLanding, fireNos, landingFull, roomMounted, skipLights, startMission, startTopics, useLanding } from '../lib/landing';
 import { lazyLoad } from '../lib/lazyLoad';
@@ -507,6 +509,7 @@ export const StubeHub: React.FC<{
   // The quick tour lies over the room, which rests meanwhile.
   const [tour, setTour] = useState(false);
   useBackStep('rmTour', tour, () => setTour(false));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const landing = useLanding();
   const full = landingFull(landing.stage);
   const dark = landing.stage === 'dark' || landing.stage === 'lights';
@@ -516,14 +519,19 @@ export const StubeHub: React.FC<{
   const [videosBig, setVideosBig] = useState(false);
   const covered = dark && !!landing.film && landing.lit < 4;
   // After a while without a touch something calls: first a phone with news, else what gives gas.
-  const spun = useSpeedo().done;
+  const round = useSpeedo();
+  const spun = round.done;
+  // The red thread: one thing to go to next, as long as nothing is asked or open.
+  // In the small rooms the beam at the edge would cut off the sign on the radio.
+  const thread = jump ? redThread(round, (id) => !!room.things[id] && (!!room.wide || id !== 'radio')) : null;
+  const guide = thread && !full && landing.stage === 'off' ? thread : null;
   const callers = ([badges.phone ? 'phone' : null, 'train', 'tv', 'phone'] as (Caller | null)[])
     .filter((id): id is Caller => !!id && !!room.things[id])
     .sort((a, b) => Number(!(a === 'phone' && badges.phone) && spun.includes(a)) - Number(!(b === 'phone' && badges.phone) && spun.includes(b)));
   // … but not while one is out on the street or stands in front of the pub's door: it would turn the view away.
   const [atDoor, setAtDoor] = useState(false);
   const [outside, setOutside] = useState(false);
-  const caller = useRoomCall(roomRef, !atDoor && !outside && !open && !tour && !full && !landing.calling && !landing.party, callers);
+  const caller = useRoomCall(roomRef, !thread && !atDoor && !outside && !open && !tour && !full && !landing.calling && !landing.party, callers);
   const W = roomWidth(room.wide);
   // On the right the room with the fire and the hallway with the front door, then the street, its last piece with the pub's door, and behind the door the hobby room.
   const housePx = W + HEARTH_W + FRONT_W;
@@ -622,7 +630,7 @@ export const StubeHub: React.FC<{
     walk([[480, () => { wasIn.current = false; setOutdoors(false); setFront('closing'); }], [560, () => setVeil(false)], [1400, () => setFront('shut')]]);
   };
   const zone = inPub ? { from: pubFrom, to: 1, at: 0.12 } : outdoors ? { from: streetFrom, to: pubFrom, at: wasIn.current ? 1 : 0 } : { from: 0, to: streetFrom, at: wasOut.current ? 1 : undefined };
-  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller, eco, main, hall, zone, (side) => side === 'left' && (inPub ? goOut() : goHome()), !inPub && door === 'shut' && !full ? stepSound : undefined, { from: streetFrom, to: hall }, !inPub && door === 'shut' && !full ? streetStep : undefined);
+  const { lookRef, view, step, lookAt } = useStubePan(roomRef, panRef, roomId, (room.wide ? 0.25 : 0.5) * main, !!open, full || !!caller || !!guide, eco, main, hall, zone, (side) => side === 'left' && (inPub ? goOut() : goHome()), !inPub && door === 'shut' && !full ? stepSound : undefined, { from: streetFrom, to: hall }, !inPub && door === 'shut' && !full ? streetStep : undefined);
   const pct = place(W);
   const [found, setFound] = useState<WayThing | null>(null);
   useBackStep('rmFound', !!found, () => setFound(null));
@@ -742,6 +750,19 @@ export const StubeHub: React.FC<{
     if (caller) lookAt(spot(room.things[caller]!), 1600);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [caller]);
+  // The view goes along with the red thread, once per stop, never while one is elsewhere.
+  const led = useRef<string | null>(null);
+  const leadTo = guide && !open && !tour && !outside && !inPub ? guide.at : null;
+  useEffect(() => {
+    if (full) led.current = null;
+    if (!leadTo || led.current === `${roomId}-${leadTo}`) return;
+    const t = window.setTimeout(() => {
+      led.current = `${roomId}-${leadTo}`;
+      lookAt(spot(room.things[leadTo]!), reduced ? 0 : 1600, undefined, true);
+    }, 400);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [leadTo, full, roomId]);
   useEffect(() => {
     if (open) endLanding();
   }, [open]);
@@ -875,8 +896,6 @@ export const StubeHub: React.FC<{
 
   // The speedometer (lib/speedo.ts): the one next thing to do. First what one
   // does, then what one has a look at; the last one that gave gas sends the sparks.
-  const round = useSpeedo();
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Its film grows out of the thing itself, also when the speedometer was tapped.
   const film = (id: StubeArea) => playThingFilm(id, roomRef.current?.querySelector(`.rm-stube-thing.is-${id}`)?.getBoundingClientRect(), music);
   useEffect(() => {
@@ -924,7 +943,7 @@ export const StubeHub: React.FC<{
     // Last: it should not push itself forward (Marco, 2026-12-25).
     ...(reduced ? [] : [{ id: 'nos' as const, at: 'radio' as const, icon: '🔥', text: tr('Fire the NOS Injection', 'NOS Injection zünden'), run: fireNos }]),
   ];
-  const task = tasks.find((t) => !round.done.includes(t.id) && (t.id === 'arcade' || t.id === 'games' || !!room.things[t.at])) ?? null;
+  const task = (thread && tasks.find((t) => t.id === thread.id)) ?? tasks.find((t) => !round.done.includes(t.id) && (t.id === 'arcade' || t.id === 'games' || !!room.things[t.at])) ?? null;
   // What the mission leads on to: never itself, not the button that was just there,
   // and not the future, which has its own button there.
   const afterMission = tasks.find((t) => t.id !== 'nos' && t.id !== 'mission' && t.id !== 'window' && !round.done.includes(t.id) && (t.id === 'arcade' || t.id === 'games' || !!room.things[t.at])) ?? null;
@@ -1001,7 +1020,7 @@ export const StubeHub: React.FC<{
     <section ref={sectionRef} aria-label={room.name} className="rm-stube" style={{ ['--rm-room-wide' as string]: (Math.min(housePx, STREET_W + DOOR_W) / H).toFixed(3) }}>
       <div
         ref={roomRef}
-        className={`rm-stube-room${covered ? ' is-covered' : ''}${dim ? ' is-dim' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
+        className={`rm-stube-room${covered ? ' is-covered' : ''}${dim ? ' is-dim' : ''}${guide ? ' has-guide' : ''} is-${phase}${full ? ' is-landing' : ''}${landing.calling ? ' is-calling' : ''}${landing.burning ? ' is-drop' : ''}`}
         data-lights={dark ? landing.lit : undefined}
       >
         <div ref={panRef} className="rm-stube-pan" onPointerUp={listen} style={{ aspectRatio: `${all} / ${H}` }}>
@@ -1096,7 +1115,7 @@ export const StubeHub: React.FC<{
             <button
               key={t.id}
               type="button"
-              className={`rm-stube-thing rm-deep is-${t.id}${speedoOn && task?.at === t.id ? ' is-next' : ''}${caller === t.id ? ' is-caller' : ''}`}
+              className={`rm-stube-thing rm-deep is-${t.id}${guide?.at === t.id ? ' is-guide' : speedoOn && task?.at === t.id ? ' is-next' : ''}${caller === t.id ? ' is-caller' : ''}`}
               style={{ ...pct(...at), ...deepAt(near), ['--rm-area' as string]: t.color }}
               onPointerDown={() => warmThingFilm(t.id)}
               onClick={go(t.id)}
@@ -1104,6 +1123,13 @@ export const StubeHub: React.FC<{
             >
               <span className="rm-stube-label">{t.label}</span>
               {caller === t.id && <span className="rm-stube-bubble" aria-hidden="true">{CALL_TEXT[t.id as Caller]}</span>}
+              {guide?.at === t.id && task && (
+                <span className="rm-guide" aria-hidden="true">
+                  <small>{guide.done ? tr('Next stop', 'Weiter geht’s hier') : tr('Start here', 'Fang hier an')}</small>
+                  <span>{task.icon} {task.text}</span>
+                  <span className="rm-guide-dots">{Array.from({ length: guide.of }, (_, i) => <i key={i} className={i < guide.done ? 'is-done' : i === guide.done ? 'is-now' : ''} />)}</span>
+                </span>
+              )}
               {b && <span className={`rm-stube-badge is-${b.tone ?? 'red'}`}>{b.text}</span>}
             </button>
           );
