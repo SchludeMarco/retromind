@@ -39,6 +39,10 @@ const DIP = 7;
 /** A step on the street, in heights of the frame. */
 const PACE = 0.17;
 
+/** Tilting counts from about 0.6 degrees on: a hand is never quite still, and every tremble
+ *  had the whole room drawn anew (Marco, 2027-01-02: "ruckelt das von vorne bis hinten"). */
+const TILT_STEP = 0.03;
+
 const WHOLE = { from: 0, to: 1 };
 /** So far past an edge (px), and it is meant. */
 const PULL = 90;
@@ -85,6 +89,9 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
     const layer = panRef.current;
     if (!el || !layer) return;
     const calm = reduceMotion();
+    // Where the look is written: not on the whole room, or every picture of the street and the pub gets new styles, too.
+    const stube = el.querySelector<HTMLElement>('.rm-stube-main') ?? el;
+    let placed = '';
     const pan: Pan = { x: 0, y: START_Y };
     const tilt: Look = { x: 0, y: 0 };
     const mouse: Look = { x: 0, y: 0 };
@@ -150,7 +157,8 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       stroll();
       const at = along();
       const dip = calm || drift === 'on' ? 0 : at >= 0 && at <= 1 ? (2 + 5 * at) * Math.abs(Math.sin((Math.PI * pan.x * spare.x) / strideOf())) : deep() <= 0 ? 0 : DIP * Math.abs(Math.sin((Math.PI * deep()) / (STRIDE * el.clientWidth)));
-      layer.style.transform = `translate3d(${(-pan.x * spare.x).toFixed(2)}px, ${(-clamp(pan.y * spare.y + dip, 0, spare.y)).toFixed(1)}px, 0)`;
+      const to = `translate3d(${(-pan.x * spare.x).toFixed(2)}px, ${(-clamp(pan.y * spare.y + dip, 0, spare.y)).toFixed(1)}px, 0)`;
+      if (to !== placed) layer.style.transform = placed = to;
       const left = Math.round((pan.x * spare.x * 50) / width) / 50;
       const right = Math.round(((1 - pan.x) * spare.x * 50) / width) / 50;
       if (`${left}|${right}` !== shown) {
@@ -160,14 +168,15 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       // The look and what is drawn (StubeWind) belong to the Stube alone.
       const from = (pan.x * spare.x) / (width * main);
       const seen = { from: Math.min(1, from), to: Math.min(1, from + el.clientWidth / (width * main)) };
-      if (calm) return;
+      // Eco shows no depth, so nothing has to follow the look.
+      if (calm || still) return;
       look.current = { ...seen, drift: drift === 'on', x: clamp((spareMain ? Math.min(1, (pan.x * spare.x) / spareMain) * 2 - 1 : 0) + tilt.x + mouse.x), y: clamp(tilt.y + mouse.y) };
       if (el.hasAttribute(DEEP_ATTR)) return;
       // Drifting, tiny steps are enough: the scene eases between them (stubeHub.css).
       if (drift === 'on' && Math.abs(look.current.x - set.x) + Math.abs(look.current.y - set.y) < 0.02) return;
       set = look.current;
-      el.style.setProperty('--rm-look-x', look.current.x.toFixed(4));
-      el.style.setProperty('--rm-look-y', look.current.y.toFixed(4));
+      stube.style.setProperty('--rm-look-x', look.current.x.toFixed(4));
+      stube.style.setProperty('--rm-look-y', look.current.y.toFixed(4));
     };
     const measure = () => {
       width = layer.offsetWidth || 1;
@@ -384,12 +393,15 @@ export function useStubePan(roomRef: React.RefObject<HTMLDivElement | null>, pan
       // However the phone is held becomes the middle again after a while.
       const k = 1 - Math.exp(-Math.max(0, Math.min(1000, e.timeStamp - base.at)) / 12000);
       base = { b: base.b + (e.beta - base.b) * k, g: base.g + (e.gamma - base.g) * k, at: e.timeStamp };
-      tilt.x = clamp((e.gamma - base.g) / 20);
-      tilt.y = clamp((e.beta - base.b) / 20);
+      const x = clamp((e.gamma - base.g) / 20);
+      const y = clamp((e.beta - base.b) / 20);
+      if (Math.abs(x - tilt.x) < TILT_STEP && Math.abs(y - tilt.y) < TILT_STEP) return;
+      tilt.x = x;
+      tilt.y = y;
       update();
     };
 
-    if (!calm) window.addEventListener('deviceorientation', onTilt);
+    if (!calm && !still) window.addEventListener('deviceorientation', onTilt);
     el.addEventListener('pointerdown', onDown);
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerup', onEnd);

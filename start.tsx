@@ -30,7 +30,8 @@ import './components/wide.css';
 // Applies the saved design before the first render, so it doesn't flash.
 import './lib/theme';
 // Lean effects unless the power mode is on (settings).
-import './lib/powerMode';
+import { guardSpeed } from './lib/powerMode';
+import { SmoothNote } from './components/SmoothNote';
 import { countAppStart } from './lib/usage';
 import { startPreload } from './lib/preload';
 import { PreloadToast } from './components/PreloadStatus';
@@ -105,9 +106,13 @@ ReactDOM.createRoot(rootElement).render(
     <ErrorBoundary>
       <App />
       <PreloadToast />
+      <SmoothNote />
     </ErrorBoundary>
   </React.StrictMode>
 );
+
+// Too slow for the phone: fewer effects (lib/powerMode.ts).
+guardSpeed();
 
 // Installable as an app (public/manifest.webmanifest, lib/install.ts).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
