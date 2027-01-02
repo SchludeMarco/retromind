@@ -2,9 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { CapturedMemory } from '../types';
 import { answerPic } from '../lib/answerPics';
-import { pooledPortrait } from '../lib/heroes';
+import { sticker } from '../lib/stickers';
 import { tr } from '../lib/i18n';
-import { viaProxy } from '../lib/privacy';
 import { thingAppears } from '../lib/streetSound';
 import { wayMemory, wayMemoryId, wayNote, wayThing, type Stage, type WayThing } from '../lib/wayThings';
 import { vibrate } from '../lib/haptics';
@@ -47,20 +46,10 @@ const Spot: React.FC<{ x: number; stage: Stage; near: boolean; birthYear: number
         thingAppears(stage);
       }, Math.max(0, 250 + Math.random() * 900 - (performance.now() - since)));
     };
-    const load = async () => {
-      const p = file ? await pooledPortrait(file, 240) : null;
-      if (!p) return show(null);
-      const img = new Image();
-      img.src = viaProxy(p.src);
-      await img.decode().then(() => show(img.src), () => show(null));
-    };
-    // No connection: it comes with its emoji.
-    const late = window.setTimeout(() => show(null), 6000);
-    void load().catch(() => show(null)).finally(() => window.clearTimeout(late));
+    void sticker(t.emoji, file).then(show);
     return () => {
       gone = true;
       window.clearTimeout(wait);
-      window.clearTimeout(late);
     };
   }, [near, stage, birthYear, x]);
   if (!it) return null;
@@ -73,8 +62,7 @@ const Spot: React.FC<{ x: number; stage: Stage; near: boolean; birthYear: number
       onClick={() => onOpen(it.t)}
       aria-label={`${STAGE()[stage]}: ${it.t.name}`}
     >
-      <span className="rm-way-pic">{it.src ? <img src={it.src} alt="" /> : <i>{it.t.emoji}</i>}</span>
-      <b>{it.t.name}</b>
+      {it.src ? <img src={it.src} alt="" /> : <i>{it.t.emoji}</i>}
       {kept.has(wayMemoryId(it.t)) && <em role="img" aria-label={tr('kept', 'gemerkt')}>❤️</em>}
     </button>
   );
