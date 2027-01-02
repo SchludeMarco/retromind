@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { dropDraft, useDraft } from '../lib/drafts';
 import type { CapturedMemory } from '../types';
 import { isGerman, tr } from '../lib/i18n';
 import { holdMusic } from '../lib/musicDuck';
@@ -335,7 +336,7 @@ const GameDetail: React.FC<{ item: ShelfGame; birthYear: number | null; memory?:
   const mine = s.games[item.id];
   const g: YouthGame | undefined = item.game;
   const [about, setAbout] = useState<WikiSummary | null>(null);
-  const [text, setText] = useState(memory?.answer ?? '');
+  const [text, setText] = useDraft(`story-${item.id}/text`, memory?.answer ?? '');
   const saved = !!memory && memory.answer === text.trim();
   useEffect(() => {
     let live = true;
@@ -471,6 +472,7 @@ const GameDetail: React.FC<{ item: ShelfGame; birthYear: number | null; memory?:
               id: gameMemoryId(item.id), kind: 'note', term: item.title, prompt: tr('My gaming youth', 'Meine Gaming-Jugend'), answer: text.trim(),
               decade: String(Math.min(2020, Math.max(1960, Math.floor((item.year || 2000) / 10) * 10))), year, createdAt: memory?.createdAt ?? Date.now(),
             });
+            dropDraft(`story-${item.id}`);
             playChime();
             celebrate();
           }}

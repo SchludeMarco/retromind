@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Jedes Antippen ist sofort gespeichert': {
+    title: 'Every tap is saved at once',
+    text: 'If the phone restarts the app, say because the battery saver kicks in, nothing is lost any more: whatever you tap or type in a question is kept that very moment, not only with the last button. That goes for the stations and shows at the TV, the music and bands before the way to the S’Kneiple, the notes on what you find there, games, the train ride, life questions, the question of the day, the cookbook and feedback. When you come back, you go on where you were. There is also a second copy of everything saved on the device, because the browser writes its storage down only with a delay: memories, high scores and settings survive a sudden end now, too.',
+  },
   'Ein roter Faden statt einer Frage zum Start': {
     title: 'A red thread instead of a question at the start',
     text: 'After the start RetroMind no longer asks “What are you into right now?” with twelve topics. You stand right in the living room, and one single thing glows: “Start here”, for example the TV, the radio or the window into the future. Once you have been there the next one glows, up to three little stops in all, shuffled anew for every day and destination. Nothing covers the room, and you can tap something else at any time. You still pick your topic on the card below the room.',

@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { tr } from '../lib/i18n';
+import { dropDraft, hasDraft, useDraft } from '../lib/drafts';
 import './musicAsk.css';
 
 // A question in two steps: first the groups (genres, TV stations), then what belongs to
@@ -27,8 +28,8 @@ export interface AskTexts {
   back: string;
 }
 
-const Own: React.FC<{ label: string; onAdd: (v: string) => void }> = ({ label, onAdd }) => {
-  const [v, setV] = useState('');
+const Own: React.FC<{ draft: string; label: string; onAdd: (v: string) => void }> = ({ draft, label, onAdd }) => {
+  const [v, setV] = useDraft(draft, '');
   const add = (e: React.FormEvent) => {
     e.preventDefault();
     // Several at once, with commas.
@@ -44,6 +45,8 @@ const Own: React.FC<{ label: string; onAdd: (v: string) => void }> = ({ label, o
 };
 
 export const TwoStepAsk: React.FC<{
+  /** Under which name every tap is kept at once (lib/drafts.ts). */
+  draft: string;
   groups: AskGroup[];
   /** The years it is about. */
   years: [number, number] | null;
@@ -55,13 +58,19 @@ export const TwoStepAsk: React.FC<{
   onTick: () => void;
   onDone: (v: AskPicks) => void;
   onClose: () => void;
-}> = ({ groups: all, years, before: earlier, texts, look, onTick, onDone, onClose }) => {
+}> = ({ draft, groups: all, years, before: earlier, texts, look, onTick, onDone, onClose }) => {
   const [before] = useState(earlier);
   const titleId = useId();
-  const [step, setStep] = useState<0 | 1>(0);
-  const [groups, setGroups] = useState<string[]>(before?.groups ?? []);
-  const [ownGroups, setOwnGroups] = useState<string[]>(before?.ownGroups ?? []);
-  const [items, setItems] = useState<string[]>(before?.items ?? []);
+  // Picked earlier, but never finished: it is all still there.
+  const [resumed] = useState(() => hasDraft(draft));
+  const finish = (v: AskPicks) => {
+    dropDraft(draft);
+    onDone(v);
+  };
+  const [step, setStep] = useDraft<0 | 1>(`${draft}/step`, 0);
+  const [groups, setGroups] = useDraft<string[]>(`${draft}/groups`, before?.groups ?? []);
+  const [ownGroups, setOwnGroups] = useDraft<string[]>(`${draft}/ownGroups`, before?.ownGroups ?? []);
+  const [items, setItems] = useDraft<string[]>(`${draft}/items`, before?.items ?? []);
   const shown = all.filter((g) => groups.includes(g.id));
   const offered = new Set(shown.flatMap((g) => g.items));
   const known = new Set(all.flatMap((g) => g.items));
@@ -100,6 +109,7 @@ export const TwoStepAsk: React.FC<{
           <small>{tr(`Step ${step + 1} of 2`, `Schritt ${step + 1} von 2`)}{years ? ` · ${years[0]}–${years[1]}` : ''}</small>
           <h2 id={titleId}>{texts.title[step]}</h2>
           <p>{texts.sub[step]}</p>
+          {resumed && groups.length + ownGroups.length + items.length > 0 && <p role="status"><b>✔ {tr('Your picks from before are still here.', 'Deine Auswahl von vorhin ist noch da.')}</b></p>}
         </header>
         <div ref={scroll} className="rm-music-scroll">
           {step === 0 ? (
@@ -108,7 +118,7 @@ export const TwoStepAsk: React.FC<{
                 {all.map((g) => chip(g.id, <><i aria-hidden="true">{g.icon}</i>{g.name}</>, groups.includes(g.id), () => setGroups(toggle(groups, g.id))))}
                 {ownGroups.map((v) => chip(`own-${v}`, <><i aria-hidden="true">{texts.ownIcon}</i>{v}</>, true, () => setOwnGroups(ownGroups.filter((x) => x !== v))))}
               </div>
-              <Own label={texts.otherGroup} onAdd={(v) => {
+              <Own key="group" draft={`${draft}/newGroup`} label={texts.otherGroup} onAdd={(v) => {
                 // Written out although it is on the list: tick that one.
                 const hit = all.find((g) => [g.name, ...(g.alias ?? [])].some((n) => n.toLowerCase() === v.toLowerCase()));
                 if (hit) setGroups((l) => add(l, hit.id));
@@ -134,7 +144,7 @@ export const TwoStepAsk: React.FC<{
                   <div className="rm-music-chips">{ownItems.map((b) => chip(b, b, true, () => setItems(items.filter((x) => x !== b))))}</div>
                 </section>
               )}
-              <Own label={texts.otherItem} onAdd={(v) => {
+              <Own key="item" draft={`${draft}/newItem`} label={texts.otherItem} onAdd={(v) => {
                 const hit = [...offered].find((b) => b.toLowerCase() === v.toLowerCase());
                 setItems((l) => add(l, hit ?? v));
               }} />
@@ -145,11 +155,11 @@ export const TwoStepAsk: React.FC<{
           {step === 0 ? (
             <button type="button" className="is-main" disabled={!picked} onClick={() => { onTick(); setStep(1); }}>{picked ? texts.next(picked) : texts.pickGroup}</button>
           ) : (
-            <button type="button" className="is-main" disabled={!mine.length} onClick={() => onDone({ groups, ownGroups, items: mine })}>{mine.length ? texts.done(mine.length) : texts.pickItem}</button>
+            <button type="button" className="is-main" disabled={!mine.length} onClick={() => finish({ groups, ownGroups, items: mine })}>{mine.length ? texts.done(mine.length) : texts.pickItem}</button>
           )}
           <div>
             {step === 1 && <button type="button" onClick={() => { onTick(); setStep(0); }}>‹ {texts.back}</button>}
-            <button type="button" onClick={() => (before ? onClose() : onDone({ groups: [], ownGroups: [], items: [] }))}>{before ? tr('Cancel', 'Abbrechen') : tr('Skip question', 'Frage überspringen')}</button>
+            <button type="button" onClick={() => { if (!before) return finish({ groups: [], ownGroups: [], items: [] }); dropDraft(draft); onClose(); }}>{before ? tr('Cancel', 'Abbrechen') : tr('Skip question', 'Frage überspringen')}</button>
           </div>
         </footer>
       </div>

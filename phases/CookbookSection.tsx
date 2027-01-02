@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useDraft } from '../lib/drafts';
 import { Recipe, RECIPES, recipeDecades, t, XMAS, XMAS_RECIPES } from '../lib/recipes';
 import { tr } from '../lib/i18n';
 import { daysUntilChristmasTime, useChristmas } from '../lib/season';
@@ -20,14 +21,9 @@ const RecipePage: React.FC<{
   onBack: () => void;
 }> = ({ recipe, remembered, onRemember, onBack }) => {
   const ingredients = t(recipe.ingredients);
-  const [have, setHave] = useState<Set<number>>(new Set());
-  const toggle = (i: number) =>
-    setHave((s) => {
-      const next = new Set(s);
-      if (next.has(i)) next.delete(i);
-      else next.add(i);
-      return next;
-    });
+  const [ticked, setTicked] = useDraft<number[]>(`recipe-${recipe.id}/have`, []);
+  const have = new Set(ticked);
+  const toggle = (i: number) => setTicked((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]));
 
   return (
     <article className="cookbook-page space-y-6">

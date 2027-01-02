@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { dropDraft, useDraft } from '../lib/drafts';
 import { CapturedMemory, GoogleUser, UserProfile } from '../types';
 import { GoogleAuthStatus } from '../hooks/useGoogleAuth';
 import { tr, LOCALE } from '../lib/i18n';
@@ -607,13 +608,14 @@ const QuestionScreen: React.FC<InterviewProps & {
   onLifeSaved: (m: CapturedMemory) => void;
 }> = ({ q, ctx, pos, total, canBack, onBack, onSkip, rewinding, onSave, onLifeSaved, profile, onProfile, googleStatus, googleUser, onGoogleSignIn }) => {
   const prev = ctx.answers[q.id];
-  const [text, setText] = useState(() =>
+  const draft = `ride-${q.id}`;
+  const [text, setText] = useDraft<string>(`${draft}/text`, () =>
     q.kind === 'name' ? profile.name || googleUser?.name || '' : q.kind === 'date' ? profile.birthDate : prev && !prev.skipped && q.kind === 'text' ? prev.v : ''
   );
-  const [picks, setPicks] = useState<string[]>(() =>
+  const [picks, setPicks] = useDraft<string[]>(`${draft}/picks`, () =>
     q.kind === 'multi' ? profile.interests : prev && !prev.skipped ? prev.opts ?? (prev.opt ? [prev.opt] : []) : []
   );
-  const [extra, setExtra] = useState(prev?.extra ?? '');
+  const [extra, setExtra] = useDraft<string>(`${draft}/extra`, prev?.extra ?? '');
   const [listening, setListening] = useState(false);
   const recRef = useRef<any>(null);
   useEffect(() => {
@@ -646,7 +648,7 @@ const QuestionScreen: React.FC<InterviewProps & {
   const toggle = (id: string) =>
     setPicks((p) => (p.includes(id) ? p.filter((x) => x !== id) : q.single ? [id] : [...p, id]));
 
-  const [bandDraft, setBandDraft] = useState('');
+  const [bandDraft, setBandDraft] = useDraft(`${draft}/band`, '');
   const ready =
     q.kind === 'name' ? !!text.trim()
       : q.kind === 'date' ? /^\d{4}-\d{2}-\d{2}$/.test(text) && text <= todayIso()
@@ -683,6 +685,7 @@ const QuestionScreen: React.FC<InterviewProps & {
 
   const commit = () => {
     setSending(false);
+    dropDraft(draft);
     const at = Date.now();
     if (q.kind === 'name') return onSave(null, undefined, { name: text.trim() });
     if (q.kind === 'date') return onSave(null, undefined, { birthDate: text });
@@ -824,7 +827,7 @@ const QuestionScreen: React.FC<InterviewProps & {
                   : tr('Write your answer first.', 'Schreib erst deine Antwort.')}
               </p>
             )}
-            {!q.required && <button type="button" className="rmt-soft" onClick={onSkip}>{tr('Skip', 'Überspringen')}</button>}
+            {!q.required && <button type="button" className="rmt-soft" onClick={() => { dropDraft(draft); onSkip(); }}>{tr('Skip', 'Überspringen')}</button>}
           </div>
         </>
       )}

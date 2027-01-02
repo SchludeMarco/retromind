@@ -1,6 +1,7 @@
 import { tr } from './i18n';
 import { deleteAllAnswers } from './familyBook';
 import { leaveChat } from './chat';
+import { clearCopy } from './safeStore';
 
 // "Your data" in the settings of both editions (DSGVO Art. 15, 17 and 20):
 // everything RetroMind keeps lives in this browser under keys that start
@@ -89,7 +90,7 @@ export function deleteMyData(): boolean {
   } catch {
     /* storage blocked: nothing stored either */
   }
-  Promise.all([family, chat, deleteEmulatorData(), stopRivalAlerts()]).finally(() => window.location.reload());
+  Promise.all([family, chat, deleteEmulatorData(), stopRivalAlerts(), clearCopy()]).finally(() => window.location.reload());
   return true;
 }
 

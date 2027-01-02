@@ -62,6 +62,11 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   Aufleuchten ([`lib/microFx.ts`](lib/microFx.ts),
   [`lib/uiSounds.ts`](lib/uiSounds.ts),
   [`components/AmbientLife.tsx`](components/AmbientLife.tsx)).
+- **Sofort gespeichert** ([`lib/drafts.ts`](lib/drafts.ts)) – jede Auswahl und jeder
+  Text in einer Frage liegt ab dem Antippen auf dem Gerät. Nach einem Neustart der App
+  steht alles wieder da, bis die Frage beantwortet oder übersprungen ist. Von allem
+  Gespeicherten liegt eine zweite Kopie in IndexedDB
+  ([`lib/safeStore.ts`](lib/safeStore.ts)), die auch ein hartes Beenden übersteht.
 - **Der rote Faden** ([`lib/redThread.ts`](lib/redThread.ts),
   [`components/StubeHub.tsx`](components/StubeHub.tsx)) – nach dem Start wird nichts
   gefragt: Ein Ding in der Stube leuchtet und sagt, wozu es da ist („Fang hier an“),

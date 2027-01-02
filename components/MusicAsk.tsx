@@ -30,6 +30,7 @@ export const MusicAsk: React.FC<{
   const v = youthMusic();
   return (
     <TwoStepAsk
+      draft="music"
       groups={groups}
       years={youthYears(birthYear)}
       before={v && { groups: v.genres, ownGroups: v.ownGenres, items: v.bands }}

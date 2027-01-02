@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { dropDraft, useDraft } from '../lib/drafts';
 import { CapturedMemory } from '../types';
 import { DECADES_DB } from '../constants';
 import { tr, LOCALE } from '../lib/i18n';
@@ -72,15 +73,17 @@ export const QuestionCard: React.FC<{
   /** The label of the main button (the interview says "Weiter"). */
   goLabel?: string;
 }> = ({ q, birthYear, saved, onSaved, onSkip, skipLabel, step, toMemory, title, bare = false, goLabel }) => {
-  const [year, setYear] = useState(saved?.year ?? guessYear(q, birthYear));
-  const [showAll, setShowAll] = useState(false);
+  // The question of the day keeps its own page, and so its own draft.
+  const draft = `life-${q.id}${toMemory ? '-day' : ''}`;
+  const [year, setYear] = useDraft<number>(`${draft}/year`, saved?.year ?? guessYear(q, birthYear));
+  const [showAll, setShowAll] = useDraft(`${draft}/all`, false);
   const chips = useMemo(() => catalogFor(q, year, showAll), [q, year, showAll]);
   // One pick, or for questions where several fit (q.multi) any number of
   // cards plus your own words; the saved answer is then "A, B, own".
   const multi = !!q.multi;
   const savedParts = saved ? (multi ? saved.answer.split(', ') : [saved.answer]) : [];
-  const [picks, setPicks] = useState<string[]>(() => savedParts.filter((p) => chips.includes(p)));
-  const [own, setOwn] = useState(() => savedParts.filter((p) => !chips.includes(p)).join(', '));
+  const [picks, setPicks] = useDraft<string[]>(`${draft}/picks`, () => savedParts.filter((p) => chips.includes(p)));
+  const [own, setOwn] = useDraft(`${draft}/own`, () => savedParts.filter((p) => !chips.includes(p)).join(', '));
   const [listening, setListening] = useState(false);
   const recRef = useRef<any>(null);
   const minYear = birthYear ?? 1940;
@@ -144,6 +147,7 @@ export const QuestionCard: React.FC<{
           createdAt: saved?.createdAt ?? Date.now(),
         };
     playChime();
+    dropDraft(draft);
     onSaved(memory);
   };
 
@@ -220,7 +224,7 @@ export const QuestionCard: React.FC<{
           {sending && goLabel ? tr('🚂 Off we go …', '🚂 Es geht los …') : goLabel ?? (saved ? tr('Save changes', 'Änderung speichern') : tr('Add to my life line', 'In meine Lebensleiste'))}
         </button>
         {onSkip && (
-          <button type="button" className="rm-lq-skip" onClick={onSkip}>
+          <button type="button" className="rm-lq-skip" onClick={() => { dropDraft(draft); onSkip(); }}>
             {skipLabel ?? tr('Another question', 'Andere Frage')}
           </button>
         )}

@@ -7,6 +7,16 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Jedes Antippen ist sofort gespeichert** (2027-01-02, PR #603):
+  Startet das Handy die App neu, etwa weil der Stromsparmodus anspringt, ist nichts
+  mehr verloren: Was du in einer Frage antippst oder schreibst, wird im selben Moment
+  gesichert, nicht erst mit dem letzten Knopf. Das gilt für die Sender und Sendungen am
+  Fernseher, die Musik und die Bands vor dem Weg zum S’Kneiple, die Notizen zu den
+  Fundstücken dort, Spiele, Zugfahrt, Lebensfragen, Frage des Tages, Kochbuch und
+  Feedback. Kommst du zurück, geht es dort weiter, wo du warst. Dazu gibt es von allem
+  Gespeicherten eine zweite Kopie auf dem Gerät, denn der Browser schreibt seinen
+  Speicher nur verzögert fest: Auch Erinnerungen, Bestenlisten und Einstellungen
+  überstehen jetzt ein plötzliches Aus.
 - **Ein roter Faden statt einer Frage zum Start** (2027-01-02, PR #602):
   Nach dem Start fragt RetroMind nicht mehr „Was interessiert dich gerade am
   meisten?“ mit zwölf Themen. Du stehst direkt in der Stube, und ein einziges Ding

@@ -66,6 +66,8 @@
     you follow a link from one to the other, the link takes this data along in the part of the address after “#”
     (that part never reaches a server), so both are up to date, including your Google and Spotify sign-ins. Your
     privacy choices stay on their own address.
+    So that nothing is lost when the phone closes the app, the browser keeps a second copy of this data on the same
+    device (IndexedDB); the delete button removes it, too.
     The Gaming edition’s retro console (an emulator we serve ourselves) also keeps its settings, saves, the emulator
     files and recently played game files only in your browser (localStorage and IndexedDB). A game file you pick on
     your device is not sent to our server or to anyone else. The delete button under “My data” removes this data too.
