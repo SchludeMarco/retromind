@@ -32,6 +32,10 @@ const HIDDEN_TITLES = /^(Dokumentation|Entwicklung)\b/;
 // "German only". Only the newest entries ship (NEWS_IN_APP in vite.config.ts), so
 // older translations can go.
 const EN: Record<string, { title: string; text: string }> = {
+  'Dinge am Weg als Aufkleber': {
+    title: 'Things on the way as stickers',
+    text: 'What appears on the way to the S’Kneiple is now cut out: no frame and no card, only a thick white line around the thing itself. Photos from which nothing can be cut out cleanly appear as a symbol; you see the real photo, and the name, after a tap.',
+  },
   'Fundstücke vom Weg merken': {
     title: 'Keep what you find on the way',
     text: 'When something that mattered to you appears on the way to the S’Kneiple, tap it and then “That mattered to me: keep it”. It goes into your memory book with its picture, and you can add what you connect with it. Things you kept carry a heart on the street. You find them all in the photo album in your room under “Found on the way”, where you can also remove them. The pictures on the small cards along the way are no longer cut off at the bottom, either.',

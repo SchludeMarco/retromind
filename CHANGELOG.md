@@ -7,6 +7,11 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Dinge am Weg als Aufkleber** (2027-01-02, PR #600):
+  Was auf dem Weg zum S’Kneiple erscheint, ist jetzt ausgeschnitten: kein Rahmen
+  und keine Karte mehr, nur eine dicke weiße Linie um das Ding selbst. Fotos, aus
+  denen sich nichts sauber ausschneiden lässt, erscheinen als Symbol; das echte Foto
+  siehst du nach dem Antippen, ebenso den Namen.
 - **Fundstücke vom Weg merken** (2027-01-02, PR #599):
   Erscheint auf dem Weg zum S’Kneiple etwas, das dir wichtig war, tipp es an und
   dann auf „War mir wichtig: merken“. Es kommt mit Bild in dein Erinnerungsbuch, und
