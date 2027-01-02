@@ -9,8 +9,8 @@ import { QUIZ } from './topicQuiz';
 
 // "What are you into right now?" (Marco, 2026-12-25: "Direkt zum App-Start …
 // soll gefragt werden, welche Themen einen im Moment am meisten interessieren.
-// Daraufhin reagiert die App mit entsprechendem Content"). Asked at every start
-// once the lights are on (lib/landing.ts); one tap, and the questions of that
+// Daraufhin reagiert die App mit entsprechendem Content"). Asked when one
+// taps its card below the room (at every start until 2027-01-02); one tap, and the questions of that
 // topic come (components/TopicCheck.tsx): one about oneself, the answer goes
 // into the memory book, and two to guess (lib/topicQuiz.ts). The door that
 // belongs to the topic hangs at the top right as a button. The room keeps the

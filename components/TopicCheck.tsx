@@ -15,7 +15,7 @@ import { TourButton } from './TourButton';
 import './blitzMission.css';
 import './topicCheck.css';
 
-// "What are you into right now?" at every start (lib/topics.ts), in the frame
+// "What are you into right now?" (lib/topics.ts), in the frame
 // of the lightning mission: twelve topics to tap, then three questions about
 // the chosen one. The button at the top right leads straight to where the topic
 // lives, RetroMind Gaming for example.

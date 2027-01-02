@@ -1,0 +1,25 @@
+/* The red thread (lib/redThread.ts): the one thing in the room that is next glows
+   and says what it is for. Only opacity and transform move. */
+.rm-stube-thing.is-guide::before {
+  content: ''; position: absolute; inset: 0; border: 4px solid var(--rm-area, #ffd36b); border-radius: 22px; pointer-events: none;
+  box-shadow: 0 0 26px var(--rm-area, #ffd36b), inset 0 0 22px var(--rm-area, #ffd36b); animation: rm-guide-glow 2.6s ease-in-out infinite;
+}
+.rm-stube-thing.is-guide { z-index: 3; }
+.rm-stube-thing.is-guide :is(.rm-stube-label, .rm-stube-badge) { opacity: 0; }
+.rm-guide {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 5px; padding: 10px 16px 11px; border-radius: 18px; width: max-content; max-width: 212px; text-align: center; text-wrap: balance; pointer-events: none;
+  background: #fff8ec; color: #2b211a; font: 800 17px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; box-shadow: 0 6px 20px rgb(0 0 0 / 0.5), 0 0 0 3px var(--rm-area, #ffd36b);
+  animation: rm-guide-in 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.rm-guide small { font: 700 13px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; color: #6b4a2c; }
+.rm-guide-dots { display: flex; gap: 6px; }
+.rm-guide-dots i { width: 8px; height: 8px; border-radius: 50%; background: #d9c7ac; }
+.rm-guide-dots i.is-done { background: #c2372b; }
+.rm-guide-dots i.is-now { background: #c2372b; width: 20px; border-radius: 4px; }
+/* On a phone the signs at the edges would lie over it: only their arrows stay. */
+@media (max-width: 700px) { .rm-stube-room.has-guide .rm-stube-more-text { display: none; } }
+@keyframes rm-guide-in { from { transform: scale(0.6); opacity: 0; } }
+@keyframes rm-guide-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+html.rm-nos .rm-guide, .rm-stube-room.is-drop .rm-guide { visibility: hidden; }
+html.rm-eco .rm-stube-thing.is-guide::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { .rm-guide, .rm-stube-thing.is-guide::before { animation: none; } }

@@ -33,7 +33,7 @@ import { YouthGreeting } from './components/YouthGreeting';
 import { lifeStage, type LifeStage } from './lib/lifeStage';
 import { setStubeTime } from './lib/stubeStyle';
 import { TimeWarp } from './components/TimeWarp';
-import { getLanding, landingFull, prepareLanding, startedToday, startLights, startTopics, useLanding } from './lib/landing';
+import { getLanding, landingFull, prepareLanding, startedToday, startLights, useLanding } from './lib/landing';
 import { wantFilms } from './lib/films';
 import { useBackStep } from './lib/backStep';
 import { LeaveGuard } from './components/LeaveGuard';
@@ -832,12 +832,7 @@ const App: React.FC = () => {
     if (atStart && birthYear && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // After the gong of the arrival / while the iris opens.
     const t = window.setTimeout(() => (atStart ? announceWelcomeBack(finishGreeting) : announceYear(travelYear!)), 900);
-    // … and no landing that would ask for the topic.
-    const ask = window.setTimeout(() => atStart && !document.querySelector('[aria-modal="true"], .rm-iv') && startTopics(), 1200);
-    return () => {
-      window.clearTimeout(t);
-      window.clearTimeout(ask);
-    };
+    return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [travel]);
   // Back on the welcome screen, the next start greets again before the music.
