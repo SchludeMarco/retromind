@@ -35,8 +35,8 @@
     box-shadow: 0 2px 0 #0b070e, 0 0 14px color-mix(in srgb, var(--rm-area, #39ff88) 14%, transparent);
   }
   .rm-stube-action:focus-visible, .rm-live-stations button:focus-visible { outline-color: #ffd36b; }
-  .rm-stube-action-sub, .rm-stube-group-title, .rm-live-head, .rm-live-list p, .rm-live-list small { color: #cbb8a2; }
-  .rm-live-head h2, .rm-tv-title { color: #f8ecd8; }
+  .rm-stube-action-sub, .rm-stube-group-title, .rm-live-head, .rm-live-list p, .rm-live-list small, .rm-tv-mine h4 { color: #cbb8a2; }
+  .rm-live-head h2, .rm-tv-title, .rm-tv-mine h3 { color: #f8ecd8; }
   .rm-live-stations button { background: #2c2135; border-color: #55405f; color: #f8ecd8; }
   .rm-live-stations button[aria-pressed='true'] { background: #1f6474; border-color: #55b4c6; }
   .rm-live-list { background: #231a2b; border-color: #4a3752; }

@@ -19,7 +19,8 @@ try {
 
 const has = (key: string) => !!window.history.state?.[key];
 
-export function useBackStep(key: string, active: boolean, close: () => void) {
+/** overSheet: a question on top of an open sheet, which stays open when it goes. */
+export function useBackStep(key: string, active: boolean, close: () => void, overSheet = false) {
   const closeRef = useRef(close);
   closeRef.current = close;
   const was = useRef(false);
@@ -29,7 +30,8 @@ export function useBackStep(key: string, active: boolean, close: () => void) {
       const { [key]: _mine, [SHEET_KEY]: sheet, ...rest } = window.history.state || {};
       if (active && !has(key)) {
         const state = { ...rest, [key]: true };
-        if (sheet) window.history.replaceState(state, '');
+        if (sheet && overSheet) window.history.pushState({ ...state, [SHEET_KEY]: sheet }, '');
+        else if (sheet) window.history.replaceState(state, '');
         else window.history.pushState(state, '');
       } else if (!active && has(key)) {
         if (was.current) window.history.back();
@@ -46,5 +48,5 @@ export function useBackStep(key: string, active: boolean, close: () => void) {
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
-  }, [key, active]);
+  }, [key, active, overSheet]);
 }

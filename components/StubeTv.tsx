@@ -1,9 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useBackStep } from '../lib/backStep';
+import { vibrate } from '../lib/haptics';
 import { getLang, isGerman, tr } from '../lib/i18n';
 import { holdMusicFor, isMusicQuiet, onMusicQuiet, QUIET } from '../lib/musicDuck';
 import { isMuted, setMuted } from '../lib/mute';
 import { PRIVACY_URL, setConsent, useConsent } from '../lib/privacy';
 import { playTap } from '../lib/uiSounds';
+import { saveYouthTv, showLists, useYouthTv, youthTv, type YouthTv } from '../lib/youthTv';
+import { TvAsk } from './TvAsk';
 
 // The tube TV of the Stube shows videos from the time you travelled to (Marco,
 // 2026-12-23: "Der Fernseher ist zum Anschauen von Videos aus der
@@ -11,10 +16,12 @@ import { playTap } from '../lib/uiSounds';
 // search box: a tap on one looks for videos of the year through /api/youtube
 // and plays the first, "Zap on" the next. Nothing from YouTube loads before
 // the visitor allows it (lib/privacy); the music pauses while the TV runs.
+// The first time, it asks for the stations and shows of one's youth (Marco,
+// 2027-01-02; components/TvAsk.tsx); those come first, as programmes of their own.
 
 export interface Video { id: string; title: string; /** How long it runs, 0 if unknown. */ seconds?: number; /** Whose channel it is on. */ by?: string }
 
-interface Channel { id: string; label: string; query: (year: number, decade: string) => string }
+interface Channel { /** One show of one's youth (lib/youthTv.ts) instead of a year. */ show?: string; id: string; label: string; query: (year: number, decade: string) => string }
 
 const CHANNELS: Channel[] = [
   { id: 'year', label: tr('The year', 'Das Jahr'), query: (y) => tr(`${y} year in review`, `Jahresrückblick ${y}`) },
@@ -79,7 +86,23 @@ function find(q: string, fits: (title: string, by: string) => number): Promise<V
   return p;
 }
 
+/** Words that say nothing about which show it is. */
+const FILLERS = new Set(['der', 'die', 'das', 'und', 'the', 'and', 'ein', 'eine', 'mit', 'von', 'für', 'of']);
+/** Opening titles of one show: short ones whose title names it, if there are any. */
+function videosOfShow(show: string): Promise<Video[]> {
+  const words = show.toLowerCase().split(/[^\p{L}\p{N}½]+/u).filter((w) => w && !FILLERS.has(w)).map(bare).filter(Boolean);
+  const misses = (t: string) => words.filter((w) => !bare(t).includes(w)).length;
+  const isIntro = (t: string) => /intro|opening|vorspann|titelsong|titellied|theme/i.test(t);
+  return find(`${show} Intro deutsch`, (t) => misses(t) * 2 + (isIntro(t) ? 0 : 1)).then((all) => {
+    const named = all.filter((v) => misses(v.title) * 2 <= words.length);
+    const short = named.filter((v) => !v.seconds || v.seconds <= 900);
+    return short.length ? short : named;
+  });
+}
+const showChannel = (show: string): Channel => ({ id: `show:${show}`, show, label: show, query: () => show });
+
 function videosFor(channel: Channel, year: number): Promise<Video[]> {
+  if (channel.show) return videosOfShow(channel.show);
   const decade = decadeName(year);
   // Those that name the year come first, then the decade, then the rest.
   return find(channel.query(year, decade), (t) => (t.includes(String(year)) ? 0 : new RegExp(`\\b${decade}(er|s|ies|’s|'s)`, 'i').test(t) ? 1 : 2));
@@ -225,12 +248,25 @@ export const Player: React.FC<{ video: Video; onNext: (failed: boolean) => void;
   return <iframe ref={frame} src={src} title={video.title || 'YouTube'} tabIndex={bare ? -1 : undefined} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" />;
 };
 
-export const StubeTv: React.FC<{ year: number }> = ({ year }) => {
+export const StubeTv: React.FC<{ year: number; birthYear?: number | null }> = ({ year, birthYear = null }) => {
   const allowed = useConsent('youtube') === true;
   const [channel, setChannel] = useState<Channel | null>(() => CHANNELS.find((c) => c.id === tuned) ?? null);
   useEffect(() => {
     tuned = null;
   }, []);
+  const chosen = useYouthTv();
+  const lists = useMemo(() => showLists(chosen), [chosen]);
+  const shows = useMemo(() => lists.flatMap((l) => l.shows), [lists]);
+  const [asking, setAsking] = useState(false);
+  // The first time one goes to the TV, once it stands there. Not if a topic sent one
+  // to a certain channel.
+  const [sent] = useState(!!channel);
+  useEffect(() => {
+    if (sent || youthTv()) return;
+    const t = window.setTimeout(() => setAsking(true), 700);
+    return () => window.clearTimeout(t);
+  }, [sent]);
+  useBackStep('rmTvAsk', asking, () => setAsking(false), true);
   const [videos, setVideos] = useState<Video[] | null>(null);
   const [n, setN] = useState(0);
   const [big, setBig] = useState(false);
@@ -281,13 +317,32 @@ export const StubeTv: React.FC<{ year: number }> = ({ year }) => {
     playTap();
     setChannel(c);
   };
+  /** From one show on to the next one; false: none there, or only this one. */
+  const nextShow = () => {
+    const at = shows.indexOf(channel?.show ?? '');
+    if (at < 0 || shows.length < 2) return false;
+    setChannel(showChannel(shows[(at + 1) % shows.length]));
+    return true;
+  };
+  const answered = (v: YouthTv) => {
+    playTap();
+    vibrate([60, 40, 160]);
+    saveYouthTv(v);
+    setAsking(false);
+    const first = showLists(v)[0]?.shows[0];
+    // Changed while a show runs that is still on the list: it runs on.
+    if (first && !(channel?.show && v.shows.includes(channel.show))) setChannel(showChannel(first));
+    else if (!first && channel?.show) setChannel(null);
+  };
   const zap = () => {
     playTap();
     misses.current = 0;
+    if (nextShow()) return;
     if (videos?.length) setN((v) => (v + 1) % videos.length);
   };
   const onNext = (failed: boolean) => {
     const count = videos?.length ?? 0;
+    if (!failed && nextShow()) return;
     misses.current = failed ? misses.current + 1 : 0;
     // Nothing of this channel may be shown here: say so instead of going round.
     if (misses.current >= count) setVideos([]);
@@ -312,7 +367,7 @@ export const StubeTv: React.FC<{ year: number }> = ({ year }) => {
             <div className="rm-live-note rm-tv-note" role="status">
               {!allowed ? (
                 <>
-                  <button type="button" className="rm-live-start" onClick={() => { playTap(); setConsent('youtube', true); setChannel(channel ?? CHANNELS[0]); }}>
+                  <button type="button" className="rm-live-start" onClick={() => { playTap(); setConsent('youtube', true); setChannel(channel ?? (shows.length ? showChannel(shows[0]) : CHANNELS[0])); }}>
                     <span aria-hidden="true">▶</span> {tr('Switch on the TV', 'Fernseher einschalten')}
                   </button>
                   <p className="rm-live-small">
@@ -324,7 +379,7 @@ export const StubeTv: React.FC<{ year: number }> = ({ year }) => {
                   </p>
                 </>
               ) : !channel ? (
-                <button type="button" className="rm-live-start" onClick={() => pick(CHANNELS[0])}>
+                <button type="button" className="rm-live-start" onClick={() => pick(shows.length ? showChannel(shows[0]) : CHANNELS[0])}>
                   <span aria-hidden="true">▶</span> {tr('Switch on the TV', 'Fernseher einschalten')}
                 </button>
               ) : videos === null ? (
@@ -337,6 +392,23 @@ export const StubeTv: React.FC<{ year: number }> = ({ year }) => {
         </div>
       </div>
       {video && <p className="rm-tv-title" lang={isGerman ? 'de' : 'en'}>{video.title}</p>}
+      <div className="rm-tv-mine">
+        {lists.length > 0 && <h3>{tr('Your shows from back then', 'Deine Sendungen von früher')}</h3>}
+        {lists.map((l) => (
+          <div key={l.id}>
+            <h4><span aria-hidden="true">{l.icon}</span> {l.name || tr('Your own', 'Deine eigenen')}</h4>
+            <div className="rm-live-stations">
+              {l.shows.map((s) => (
+                <button key={s} type="button" aria-pressed={on && channel?.show === s} onClick={() => pick(showChannel(s))} disabled={!allowed}>{s}</button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <button type="button" className="rm-tv-ask" onClick={() => { playTap(); setAsking(true); }}>
+          {lists.length ? tr('Change stations and shows', 'Sender und Sendungen ändern') : tr('📺 What did you watch back then?', '📺 Was lief früher bei dir?')}
+        </button>
+      </div>
+      {lists.length > 0 && <div className="rm-tv-mine"><h3>{tr(`More from ${year}`, `Mehr aus ${year}`)}</h3></div>}
       <div className="rm-live-stations" role="group" aria-label={tr('Channels', 'Programme')}>
         {CHANNELS.map((c, i) => (
           <button key={c.id} type="button" aria-pressed={on && c === channel} onClick={() => pick(c)} disabled={!allowed}>
@@ -344,6 +416,10 @@ export const StubeTv: React.FC<{ year: number }> = ({ year }) => {
           </button>
         ))}
       </div>
+      {asking && createPortal(
+        <TvAsk birthYear={birthYear} onTick={() => { playTap(); vibrate([45]); }} onClose={() => { playTap(); setAsking(false); }} onDone={answered} />,
+        document.body
+      )}
     </section>
   );
 };

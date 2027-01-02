@@ -1,0 +1,17 @@
+/* Stations and shows of one's youth, asked at the TV (components/TvAsk.tsx): the question
+   of the front door (musicAsk.css) in the blue of a tube that lights up. */
+.rm-music-ask.is-tv .rm-music-box { border-color: #29b6ff; background: linear-gradient(#0e2340, #060b16); box-shadow: 0 0 50px rgb(41 182 255 / 0.6); animation: rm-tv-on 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.is-tv .rm-music-box header small, .is-tv .rm-music-box h3 button { color: #a9deff; }
+.is-tv .rm-music-box p { color: #d5e6f5; }
+.is-tv .rm-music-chips button { border-color: #41678f; background: #16304f; }
+.is-tv .rm-music-chips button.is-on { border-color: #fff; background: #29b6ff; color: #03192a; box-shadow: 0 0 18px rgb(41 182 255 / 0.8); }
+.is-tv .rm-music-own input { border-color: #41678f; background: #081526; }
+.is-tv .rm-music-own input::placeholder { color: #a8c0d8; }
+.is-tv .rm-music-box footer { border-top-color: #23456b; background: #071120; }
+.is-tv .rm-music-box footer .is-main:disabled { background: #2c3f55; color: #cfdeec; }
+.is-tv .rm-music-box footer div button { color: #e3f1fc; }
+.is-tv .rm-music-box :focus-visible { outline-color: #ffe14a; }
+/* A thin bright line first, then the picture, like an old set. */
+@keyframes rm-tv-on { 0% { transform: scale(0.2, 0.004); filter: brightness(6); } 45% { transform: scale(1, 0.008); filter: brightness(5); } 100% { transform: none; filter: none; } }
+
+@media (prefers-reduced-motion: reduce) { .rm-music-ask.is-tv .rm-music-box { animation: none; } }

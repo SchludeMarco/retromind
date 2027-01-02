@@ -7,6 +7,14 @@ Eintrag in Alltagssprache: was sich für Nutzer:innen ändert, nicht wie.
 
 ## Unreleased
 
+- **Deine Sender, deine Sendungen** (2027-01-02, PR #601):
+  Gehst du zum ersten Mal an den Fernseher in der Stube, fragt RetroMind, welche
+  Sender früher bei dir liefen (zum Beispiel Super RTL, RTL II, ProSieben, MTV), und
+  zeigt dann Listen mit den Sendungen aus deiner Kindheit und Jugend. Du kannst
+  mehrere wählen, eigene eintragen oder überspringen. Deine Sendungen stehen danach
+  nach Sendern sortiert direkt am Fernseher: antippen, und das Intro läuft; mit
+  „Weiterzappen“ geht es zur nächsten. Gefragt wird nur einmal, ändern kannst du die
+  Auswahl am Fernseher.
 - **Dinge am Weg als Aufkleber** (2027-01-02, PR #600):
   Was auf dem Weg zum S’Kneiple erscheint, ist jetzt ausgeschnitten: kein Rahmen
   und keine Karte mehr, nur eine dicke weiße Linie um das Ding selbst. Fotos, aus

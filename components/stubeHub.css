@@ -319,6 +319,13 @@
 .rm-tv-title { margin: 0 2px; font-size: 14px; line-height: 1.4; color: #2b211a; }
 .rm-tv .rm-live-stations button:disabled { opacity: 0.55; cursor: default; }
 .rm-tv .rm-live-stations button span { opacity: 0.6; }
+/* The chosen shows next to the TV. */
+.rm-tv-mine { display: flex; flex-direction: column; gap: 10px; }
+.rm-tv-mine h3 { margin: 4px 2px 0; font-size: 18px; font-weight: 800; color: #2b211a; }
+.rm-tv-mine h4 { margin: 0 2px 6px; font-size: 15px; font-weight: 700; color: #5a4636; }
+.rm-tv-ask { align-self: flex-start; min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: #0b78b8; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+.rm-tv-ask:focus-visible { outline: 3px solid #ffb347; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .rm-tv .rm-live-screen iframe { animation: rm-tv-on 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) both; } }
 /* The big picture: across the whole screen, turned on an upright phone. */
 .rm-live-stage.is-big { position: fixed; z-index: 5; inset: 0; width: 100vw; width: 100dvw; height: 100vh; height: 100dvh; border: 0; border-radius: 0; display: flex; flex-direction: column; }
 .rm-live-stage.is-big .rm-live-screen { flex: 1; aspect-ratio: auto; min-height: 0; }

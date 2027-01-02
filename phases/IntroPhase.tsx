@@ -144,7 +144,7 @@ export const IntroPhase: React.FC<IntroProps> = (props) => {
       kicker: tr('Television', 'Fernseher'),
       title: tr(`TV from ${tvYear}`, `Fernsehen aus ${tvYear}`),
       intro: tr('Videos from the year you travelled to: pick a channel and zap on.', 'Videos aus dem Jahr, in das du gereist bist: Programm wählen und weiterzappen.'),
-      body: <StubeTv year={tvYear} />,
+      body: <StubeTv year={tvYear} birthYear={birthYear} />,
     },
     games: {
       kicker: tr('Your gaming youth', 'Deine Gaming-Jugend'),
