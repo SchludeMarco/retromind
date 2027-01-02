@@ -78,13 +78,15 @@ interface Props {
   /** Back through the front door (components/FrontDoor.tsx). */
   onHome: () => void;
   birthYear: number | null;
+  /** Ids of the memories: what was kept carries a heart. */
+  kept: Set<string>;
   /** One of the things on the way is tapped. */
   onThing: (t: WayThing) => void;
   /** The boom box that plays is tapped. */
   onSong: () => void;
 }
 
-export const Street: React.FC<Props> = ({ left, width, shots, weight, rain, load, at, awake, still, away, onHome, birthYear, onThing, onSong }) => {
+export const Street: React.FC<Props> = ({ left, width, shots, weight, rain, load, at, awake, still, away, onHome, birthYear, kept, onThing, onSong }) => {
   const ref = useRef<HTMLDivElement>(null);
   const here = awake && at !== null;
   useLooseContact(ref, here && !still && at > 0.3, lampSound);
@@ -222,7 +224,7 @@ export const Street: React.FC<Props> = ({ left, width, shots, weight, rain, load
           {thing('katze', [2484, 612, 124, 160], tr('Cat', 'Katze'), () => { const cross = cat % 3 === 2; meow(cross); setCat((n) => n + 1); tell(cross ? tr('Hiss!', 'Fauch!') : tr('Meow.', 'Miau.'), 2546, 605); })}
           {thing('pfuetze', [2200, 1040, 270, 80], tr('Puddle: jump in', 'Pfütze: reinspringen'), () => { splash(); setWet((n) => n + 1); })}
           <StreetRadio still={still} here={here} onOpen={onSong} />
-          {!away && <WayThings at={at} birthYear={birthYear} onOpen={onThing} />}
+          {!away && <WayThings at={at} birthYear={birthYear} kept={kept} onOpen={onThing} />}
           {thing('dose', [can % 2 ? 2560 : 2095, 1150, 135, 100], tr('Kick the can', 'Dose kicken'), () => { kickCan(); setCan((n) => n + 1); }, `🥫 ${tr('Kick it!', 'Kick mich!')}`)}
         </>
       )}

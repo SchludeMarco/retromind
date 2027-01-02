@@ -6,6 +6,16 @@ import { treasureLines } from '../lib/treasures';
 import { BookProgress } from '../components/BookProgress';
 import { useWarmChrome } from '../lib/theme';
 import { PhaseNav } from '../components/PhaseNav';
+import { CommonsPhoto } from '../components/CommonsPic';
+import { answerPic } from '../lib/answerPics';
+import { thingOfMemory } from '../lib/wayThings';
+
+/** The picture of something kept on the way to the pub (components/WayThings.tsx). */
+const FoundPhoto: React.FC<{ id: string }> = ({ id }) => {
+  const thing = thingOfMemory(id);
+  const file = thing && answerPic(thing.pic);
+  return file ? <div className="my-3"><CommonsPhoto file={file} alt={thing.name} /></div> : null;
+};
 
 export const BookPhase: React.FC<{
   user: UserProfile;
@@ -65,6 +75,7 @@ export const BookPhase: React.FC<{
             {m.photo && (
               <img src={m.photo} alt="" className="my-3 max-h-64 border-2 border-retro-ink retro-photo" />
             )}
+            <FoundPhoto id={m.id} />
             <p className="whitespace-pre-wrap leading-relaxed">{m.answer.trim() || tr('(no note)', '(keine Notiz)')}</p>
           </div>
         ))}

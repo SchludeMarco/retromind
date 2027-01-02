@@ -31,7 +31,7 @@ import { MusicAsk } from './MusicAsk';
 import { restartStreetSongs, setStreetBirthYear } from '../lib/streetSongs';
 import { saveYouthMusic, youthMusic } from '../lib/youthBands';
 import { WayCard } from './WayThings';
-import type { WayThing } from '../lib/wayThings';
+import { wayMemoryId, type WayThing } from '../lib/wayThings';
 import { ExitAsk, StreetWeather } from './StreetWeather';
 import { FRONT_AT, FRONT_W, FrontDoor } from './FrontDoor';
 import { DOOR_AT, DOOR_W, PubDoor, type DoorState } from './PubDoor';
@@ -475,10 +475,12 @@ export const StubeHub: React.FC<{
   jump?: JumpProps;
   memories: CapturedMemory[];
   onSave: (memory: CapturedMemory) => void;
+  onRemove: (id: string) => void;
   /** Into a section of Explore. */
   onSparte: (s: Sparte) => void;
-}> = ({ panels, badges = {}, music = false, today = [], jump, memories, onSave, onSparte }) => {
+}> = ({ panels, badges = {}, music = false, today = [], jump, memories, onSave, onRemove, onSparte }) => {
   const light = useDaylight();
+  const keptIds = useMemo(() => new Set(memories.map((m) => m.id)), [memories]);
   const roomId = useStubeRoom();
   const birthYear = jump?.birthYear ?? null;
   const gamesOn = hasGameYouth(birthYear);
@@ -1111,7 +1113,7 @@ export const StubeHub: React.FC<{
         <div className={`rm-pub-dusk${inPub ? ' is-on' : ''}`} style={{ width: `${pubFrom * 100}%` }} aria-hidden="true" />
         <Hearth left={main} width={HEARTH_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} load={!full} dim={dim ? DIM : 0} paused={!pubAwake || outdoors} />
         <FrontDoor left={(W + HEARTH_W) / all} width={FRONT_W / all} shots={shotsShown.map((s) => ({ s, style: shotStyle(s) }))} street={outShots} bright={outBright} dim={dim ? DIM : 0} state={front} load={!full} away={outdoors} onOpen={askOut} />
-        <Street left={streetFrom} width={STREET_W / all} shots={outShots} weight={outLight.weight} rain={rain} load={!full && streetSeen} at={onStreet} awake={pubAwake && door === 'shut'} still={eco || reduced} away={inPub || !outdoors} onHome={goHome} birthYear={birthYear} onThing={(t) => { playTap(); setFound(t); }} onSong={() => setSongOpen(true)} />
+        <Street left={streetFrom} width={STREET_W / all} shots={outShots} weight={outLight.weight} rain={rain} load={!full && streetSeen} at={onStreet} awake={pubAwake && door === 'shut'} still={eco || reduced} away={inPub || !outdoors} onHome={goHome} birthYear={birthYear} kept={keptIds} onThing={(t) => { playTap(); setFound(t); }} onSong={() => setSongOpen(true)} />
         {!full && <Post at={W + HEARTH_W - 80} all={all} bright={(0.55 + sunny * 0.45) * (dim ? 0.8 : 1)} />}
         {!full && <Post at={W - 34} all={all} bright={(0.55 + sunny * 0.45) * (dim ? 0.8 : 1)} />}
         <PubDoor left={hall} width={DOOR_W / all} shots={outShots} weight={outLight.weight} dim={0} state={door} load={!full} awake={pubAwake && !inPub && !eco && !reduced && gloom > 0.3} gloom={gloom} onOpen={goIn} />
@@ -1141,7 +1143,7 @@ export const StubeHub: React.FC<{
         {!full && !eco && !reduced && !inPub && (outdoors || front === 'opening') && pubAwake && <StreetWeather rain={rain} bright={outBright} inward={!outdoors} />}
         {cold && <div className="rm-street-cold" aria-hidden="true" />}
         {songOpen && <SongCard onClose={() => { playTap(); setSongOpen(false); }} onChoose={() => { playTap(); setSongOpen(false); setMusicAsk(true); }} />}
-        {found && <WayCard thing={found} onClose={() => { playTap(); setFound(null); }} />}
+        {found && <WayCard key={found.pic} thing={found} memory={memories.find((m) => m.id === wayMemoryId(found))} birthYear={birthYear} onSave={onSave} onRemove={onRemove} onClose={() => { playTap(); setFound(null); }} />}
         {musicAsk && createPortal(
           <MusicAsk
             birthYear={birthYear}

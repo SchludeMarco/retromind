@@ -176,7 +176,9 @@ eigenen Google Drive ist freiwillig, und es gibt keinen zentralen Speicher.
   [`scripts/strasse-wetter.py`](scripts/strasse-wetter.py). Unterwegs erscheinen
   zufällige Dinge aus Kindheit, Jugend und Erwachsenenleben, passend zum Geburtsjahr
   ([`components/WayThings.tsx`](components/WayThings.tsx),
-  [`lib/wayThings.ts`](lib/wayThings.ts), Bilder von Wikimedia Commons). Drei
+  [`lib/wayThings.ts`](lib/wayThings.ts), Bilder von Wikimedia Commons); was wichtig war,
+  lässt sich ins Erinnerungsbuch merken und steht im Fotoalbum unter „Fundstücke vom Weg“
+  ([`components/WayFinds.tsx`](components/WayFinds.tsx)). Drei
   Ghettoblaster spielen dazu Songs der Jugend als 30-Sekunden-Ausschnitte: Beim ersten
   Verlassen des Hauses wird einmal nach Genres und dann nach Bands gefragt
   ([`components/MusicAsk.tsx`](components/MusicAsk.tsx),

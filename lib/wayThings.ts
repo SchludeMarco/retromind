@@ -1,4 +1,5 @@
-import { LANG } from './i18n';
+import type { CapturedMemory } from '../types';
+import { LANG, tr } from './i18n';
 
 // Things that mattered between childhood and growing up; they appear by chance on the
 // street to the pub (components/WayThings.tsx). Marco, 2027-01-01: "Auf dem Weg zum
@@ -79,4 +80,26 @@ export function wayThing(stage: Stage, birthYear: number | null): WayThing {
   const one = list[Math.floor(Math.random() * list.length)];
   lately = [...lately, one.pic].slice(-16);
   return one;
+}
+
+// What mattered to one can be kept (Marco, 2027-01-02: "Wenn auf dem Weg ein Symbol
+// erscheint, dass für mich von Bedeutung war (hier ICQ) soll man das auch speichern
+// können"). It goes into the memory book like every other memory.
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ID = 'way-';
+export const wayMemoryId = (t: WayThing) => ID + slug(t.pic);
+/** The thing a memory is about, or null if it did not come from the way. */
+export const thingOfMemory = (id: string): WayThing | null => (id.startsWith(ID) ? ALL.find((t) => ID + slug(t.pic) === id) ?? null : null);
+const plainAnswer = () => tr('It mattered to me.', 'War mir wichtig.');
+/** What the visitor wrote to it; nothing if it was only kept. */
+export const wayNote = (m: CapturedMemory) => (['It mattered to me.', 'War mir wichtig.'].includes(m.answer) ? '' : m.answer);
+export function wayMemory(t: WayThing, note: string, birthYear: number | null, before?: CapturedMemory): CapturedMemory {
+  const row = ALL.find((r) => r.pic === t.pic)!;
+  const [a, b] = AGES[t.stage];
+  // The middle of that age, but not before the thing was there.
+  const year = Math.min(new Date().getFullYear(), Math.max(row.from, birthYear ? birthYear + Math.round((a + b) / 2) : Math.min(row.to, 1995)));
+  return {
+    id: wayMemoryId(t), kind: 'note', term: `${t.emoji} ${t.name}`, prompt: tr('Found on the way to the S’Kneiple', 'Gefunden auf dem Weg zum S’Kneiple'),
+    answer: note.trim() || plainAnswer(), decade: String(Math.min(2020, Math.max(1950, Math.floor(year / 10) * 10))), createdAt: before?.createdAt ?? Date.now(),
+  };
 }
