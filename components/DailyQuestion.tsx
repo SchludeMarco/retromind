@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { dropDraft, useDraft } from '../lib/drafts';
 import { CapturedMemory } from '../types';
 import { tr, LOCALE } from '../lib/i18n';
 import { dailyMemoryId, dayKey, lifeLinkOfDay, questionOfDay } from '../lib/dailyQuestion';
@@ -25,7 +26,7 @@ export const DailyQuestion: React.FC<{
   const question = questionOfDay(day);
   const saved = memories.find((m) => m.id === id);
   const answered = memories.filter((m) => m.id.startsWith('dq-')).length;
-  const [draft, setDraft] = useState(saved?.answer ?? '');
+  const [draft, setDraft] = useDraft(`${id}/text`, saved?.answer ?? '');
   const [editing, setEditing] = useState(!saved);
   const life = lifeLinkOfDay(day);
   const term = tr(`Question of the day, ${new Date().toLocaleDateString(LOCALE)}`, `Frage des Tages, ${new Date().toLocaleDateString(LOCALE)}`);
@@ -42,6 +43,7 @@ export const DailyQuestion: React.FC<{
       createdAt: saved?.createdAt ?? Date.now(),
     });
     playChime();
+    dropDraft(id);
     setEditing(false);
   };
 
@@ -68,7 +70,7 @@ export const DailyQuestion: React.FC<{
             birthYear={birthYear}
             saved={saved}
             toMemory={(answer, year) => ({ id, kind: 'note', decade: String(Math.min(2020, Math.max(1960, Math.floor(year / 10) * 10))), term, prompt: question, answer, year, createdAt: saved?.createdAt ?? Date.now() })}
-            onSaved={(m) => { onSave(m); setDraft(m.answer); setEditing(false); }}
+            onSaved={(m) => { onSave(m); setDraft(m.answer); dropDraft(id); setEditing(false); }}
             onCancel={saved ? () => setEditing(false) : undefined}
           />
         </React.Suspense>
@@ -88,7 +90,7 @@ export const DailyQuestion: React.FC<{
               {saved ? tr('Save changes', 'Änderung speichern') : tr('Into my memory book', 'Ins Erinnerungsbuch')}
             </button>
             {saved && (
-              <button onClick={() => { setDraft(saved.answer); setEditing(false); }} className="px-4 py-2 border-2 border-retro-ink bg-white font-semibold text-sm">
+              <button onClick={() => { setDraft(saved.answer); dropDraft(id); setEditing(false); }} className="px-4 py-2 border-2 border-retro-ink bg-white font-semibold text-sm">
                 {tr('Cancel', 'Abbrechen')}
               </button>
             )}

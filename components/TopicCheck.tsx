@@ -10,6 +10,7 @@ import { catalogFor, guessYear, questionText, type LifeQuestion } from '../lib/l
 import { playChime, playPop } from '../lib/uiSounds';
 import { TOPICS, personalMemory, personalQuestion, quizFor, setTopic, skipPersonal, topicById, useTopic, type Place, type QuizQuestion, type Topic, type TopicId } from '../lib/topics';
 import { AnswerThumb, CommonsPhoto, PicCredits } from './CommonsPic';
+import { dropDraft, useDraft } from '../lib/drafts';
 import { CoverPick, LittleQuestion, OwnAnswer, SkipButton, useRound } from './GameRound';
 import { TourButton } from './TourButton';
 import './blitzMission.css';
@@ -183,8 +184,9 @@ const Round: React.FC<Omit<Props, 'start' | 'onTour'> & { topic: Topic; score: (
 /** About oneself: tap what fits; it goes into the memory book. */
 const Personal: React.FC<{ q: LifeQuestion; birthYear: number | null; onDone: (picks: string[]) => void }> = ({ q, birthYear, onDone }) => {
   const options = useMemo(() => catalogFor(q, guessYear(q, birthYear), false, 8), [q, birthYear]);
-  const [picks, setPicks] = useState<string[]>([]);
-  const [own, setOwn] = useState('');
+  const draft = `topic-${q.id}`;
+  const [picks, setPicks] = useDraft<string[]>(`${draft}/picks`, []);
+  const [own, setOwn] = useDraft(`${draft}/own`, '');
   const all = [...picks, own.trim()].filter(Boolean);
   const toggle = (o: string) => {
     const on = !picks.includes(o);
@@ -210,7 +212,7 @@ const Personal: React.FC<{ q: LifeQuestion; birthYear: number | null; onDone: (p
           if (text.trim() && !q.multi) setPicks([]);
         }}
       />
-      {!all.length ? <SkipButton onSkip={() => onDone([])} /> : (
+      {!all.length ? <SkipButton onSkip={() => { dropDraft(draft); onDone([]); }} /> : (
         <button
           type="button"
           data-quiet
@@ -218,6 +220,7 @@ const Personal: React.FC<{ q: LifeQuestion; birthYear: number | null; onDone: (p
           onClick={() => {
             celebrate();
             playPop();
+            dropDraft(draft);
             onDone(all);
           }}
         >

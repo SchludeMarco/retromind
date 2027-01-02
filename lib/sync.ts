@@ -1,5 +1,6 @@
 import { deleteDriveFile, loadDriveJson, loadSessionFromDrive, saveDriveJson } from '../services/googleDriveService';
 import { ensureGoogleSession, googleSessionLikely, onGoogleSessionChange } from './googleLogin';
+import { mirror, restoreLost } from './safeStore';
 import { addHandoffPart, b64urlToBytes, bytesToB64url, takeHandoff } from './handoff';
 
 // One RetroMind: the Zeitreise and the Gaming edition keep their data like a
@@ -47,6 +48,9 @@ const DEVICE_ONLY = new Set([
   'retromind.gaming.cloud',
   'retromind.gaming.fromZeitreise',
   'retromind.page',
+  // Questions half answered (lib/drafts.ts).
+  'retromind.drafts',
+  'retromind.safe.clock',
   // Each device its own (lib/powerMode.ts).
   'retromind.powerMode',
   'retromind.ceilingTv',
@@ -118,6 +122,7 @@ function put(key: string, value: string | null) {
   try {
     if (value === null) nativeRemove.call(s, key);
     else nativeSet.call(s, key, value);
+    mirror(key, value);
   } catch {
     /* storage full or blocked — this key stays as it was */
   }
@@ -169,16 +174,20 @@ function install() {
   const setItem = nativeSet;
   const removeItem = nativeRemove;
   proto.setItem = function (this: Storage, key: string, value: string) {
-    if (this !== ls() || !isSynced(key)) return setItem.call(this, key, value);
+    if (this !== ls()) return setItem.call(this, key, value);
     const before = getItem.call(this, key);
     setItem.call(this, key, value);
-    if (before !== String(value)) touched(key);
+    if (before === String(value)) return;
+    mirror(key, String(value));
+    if (isSynced(key)) touched(key);
   };
   proto.removeItem = function (this: Storage, key: string) {
-    if (this !== ls() || !isSynced(key)) return removeItem.call(this, key);
+    if (this !== ls()) return removeItem.call(this, key);
     const before = getItem.call(this, key);
     removeItem.call(this, key);
-    if (before !== null) touched(key);
+    if (before === null) return;
+    mirror(key, null);
+    if (isSynced(key)) touched(key);
   };
 }
 
@@ -433,6 +442,7 @@ const sleep = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
  */
 export async function bootSync(which: SyncApp): Promise<void> {
   app = which;
+  await restoreLost();
   try {
     readMeta();
     install();

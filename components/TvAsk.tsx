@@ -31,6 +31,7 @@ export const TvAsk: React.FC<{
   const v = youthTv();
   return (
     <TwoStepAsk
+      draft="tv"
       look="is-tv"
       groups={groups}
       years={tvYears(birthYear)}

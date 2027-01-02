@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { dropDraft, useDraft } from '../lib/drafts';
 import { Modal } from './Modal';
 import { submitFeedback, FeedbackCategory } from '../services/feedbackService';
 import { tr } from '../lib/i18n';
@@ -23,7 +24,7 @@ export const FeedbackModal: React.FC<{
   aboveSplash?: boolean;
 }> = ({ onDismiss, onCloseClick, aboveSplash = false }) => {
   const [category, setCategory] = useState<FeedbackCategory>('wunsch');
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useDraft('feedback/message', '');
   const [contactEmail, setContactEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'sent' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -38,6 +39,7 @@ export const FeedbackModal: React.FC<{
     setErrorMessage('');
     try {
       await submitFeedback(category, trimmed, contactEmail.trim() || undefined);
+      dropDraft('feedback');
       setStatus('done');
       playUiSound('success');
       celebrate();

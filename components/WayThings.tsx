@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import type { CapturedMemory } from '../types';
 import { answerPic } from '../lib/answerPics';
 import { sticker } from '../lib/stickers';
+import { dropDraft, useDraft } from '../lib/drafts';
 import { tr } from '../lib/i18n';
 import { thingAppears } from '../lib/streetSound';
 import { wayMemory, wayMemoryId, wayNote, wayThing, type Stage, type WayThing } from '../lib/wayThings';
@@ -97,9 +98,10 @@ export const WayCard: React.FC<{
   useEffect(() => ref.current?.focus({ preventScroll: true }), []);
   const file = answerPic(thing.pic);
   const kept = memory ? wayNote(memory) : '';
-  const [note, setNote] = useState(kept);
+  const [note, setNote] = useDraft(`${wayMemoryId(thing)}/note`, kept);
   const keep = () => {
     onSave(wayMemory(thing, note, birthYear, memory));
+    dropDraft(wayMemoryId(thing));
     playChime();
     vibrate([60, 50, 60, 50, 180]);
     if (!memory) celebrate();
@@ -107,6 +109,7 @@ export const WayCard: React.FC<{
   // What was typed is not lost when one walks on.
   const close = () => {
     if (memory && note.trim() !== kept) onSave(wayMemory(thing, note, birthYear, memory));
+    dropDraft(wayMemoryId(thing));
     onClose();
   };
   const card = (
@@ -126,7 +129,7 @@ export const WayCard: React.FC<{
           <button type="button" className="is-keep" onClick={keep}>🤍 {tr('That mattered to me: keep it', 'War mir wichtig: merken')}</button>
         )}
         <button type="button" onClick={close}>{closeLabel ?? tr('Walk on', 'Weiterlaufen')}</button>
-        {memory && <button type="button" className="is-forget" onClick={() => { playTap(); setNote(''); onRemove(memory.id); }}>{tr('Don’t keep it after all', 'Doch nicht merken')}</button>}
+        {memory && <button type="button" className="is-forget" onClick={() => { playTap(); setNote(''); dropDraft(wayMemoryId(thing)); onRemove(memory.id); }}>{tr('Don’t keep it after all', 'Doch nicht merken')}</button>}
       </div>
     </div>
   );

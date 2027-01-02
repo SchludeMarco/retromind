@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { dropDraft, useDraft } from '../lib/drafts';
 import { tr } from '../lib/i18n';
 import { vibrate } from '../lib/haptics';
 import { celebrate } from '../lib/microFx';
@@ -44,7 +45,7 @@ export const OwnAnswer: React.FC<{ value: string; onChange: (text: string) => vo
 );
 
 export const CoverPick: React.FC<{ games: YouthGame[]; first: boolean; onDone: (tapped: string[]) => void }> = ({ games, first, onDone }) => {
-  const [touched, setTapped] = useState<string[]>([]);
+  const [touched, setTapped] = useDraft<string[]>('covers/tapped', []);
   const tapped = touched.filter((id) => games.some((g) => g.id === id));
   const toggle = (id: string) => {
     const on = !tapped.includes(id);
@@ -72,6 +73,7 @@ export const CoverPick: React.FC<{ games: YouthGame[]; first: boolean; onDone: (
         className="rm-gy-go"
         onClick={() => {
           answerRound(games, tapped);
+          dropDraft('covers');
           gas('games');
           if (tapped.length) celebrate();
           playPop();
@@ -86,8 +88,9 @@ export const CoverPick: React.FC<{ games: YouthGame[]; first: boolean; onDone: (
 };
 
 export const LittleQuestion: React.FC<{ q: Question; onDone: () => void }> = ({ q, onDone }) => {
-  const [picked, setPicked] = useState<number[]>([]);
-  const [own, setOwn] = useState('');
+  const draft = `game-${q.game.id}-${q.kind}`;
+  const [picked, setPicked] = useDraft<number[]>(`${draft}/picked`, []);
+  const [own, setOwn] = useDraft(`${draft}/own`, '');
   // Under a long list nobody would find it.
   const long = q.options.length > 8;
   const n = picked.length + (own.trim() ? 1 : 0);
@@ -117,12 +120,13 @@ export const LittleQuestion: React.FC<{ q: Question; onDone: () => void }> = ({ 
         ))}
       </div>
       {!long && <OwnAnswer value={own} onChange={setOwn} />}
-      {!n ? <SkipButton onSkip={() => { answerOwn(q.game.id, q.kind, ''); onDone(); }} /> : <button
+      {!n ? <SkipButton onSkip={() => { answerOwn(q.game.id, q.kind, ''); dropDraft(draft); onDone(); }} /> : <button
         type="button"
         data-quiet
         className="rm-gy-go"
         onClick={() => {
           answerPicks(q.game.id, q.kind, picked);
+          dropDraft(draft);
           if (own.trim()) answerOwn(q.game.id, q.kind, own);
           gas('games');
           celebrate();
